@@ -40817,7 +40817,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(preferredcontentsizecategory:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.preferredContentSizeCategory",
@@ -40833,7 +40833,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/preferredcontentsizecategory",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UIContentSizeCategory",
@@ -49196,7 +49196,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
     },
     {
       "name": "UITraitCollection:CustomDebugStringConvertible",
@@ -49211,7 +49211,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
     },
     {
       "name": "UITraitCollection:CustomStringConvertible",
@@ -49226,7 +49226,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
     },
     {
       "name": "UITraitCollection:Equatable",
@@ -49241,7 +49241,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
     },
     {
       "name": "UITraitCollection:Hashable",
@@ -49256,7 +49256,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
     },
     {
       "name": "UITraitCollection:NSCoding",
@@ -49271,7 +49271,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_coding"
     },
     {
       "name": "UITraitCollection:NSCopying",
@@ -49286,7 +49286,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_coding"
     },
     {
       "name": "UITraitCollection:NSObjectProtocol",
@@ -49301,7 +49301,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
     },
     {
       "name": "UITraitCollection:NSSecureCoding",
@@ -49316,7 +49316,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_coding"
     },
     {
       "name": "UITraitCollection:Sendable",
@@ -49331,7 +49331,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
     },
     {
       "name": "UITraitCollection:SendableMetatype",
@@ -49346,7 +49346,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_conformances_UITraitCollection"
     },
     {
       "name": "UITraitCollection.current",
@@ -49362,7 +49362,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/current",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.systemTraitsAffectingColorAppearance",
@@ -49377,7 +49377,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/systemtraitsaffectingcolorappearance-64z7q",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.systemTraitsAffectingImageLookup",
@@ -49392,7 +49392,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/systemtraitsaffectingimagelookup-4jv5",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.systemTraitsAffectingVerticalBarEdge",
@@ -49422,7 +49422,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(mutations:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.modifyingTraits(_:)",
@@ -49437,7 +49437,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/modifyingtraits(_:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.TraitMutations",
@@ -49452,7 +49452,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/traitmutations",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.changedTraits(from:)",
@@ -49467,7 +49467,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/changedtraits(from:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.hasDifferentColorAppearance(comparedTo:)",
@@ -49483,7 +49483,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/hasdifferentcolorappearance(comparedto:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.performAsCurrent(_:)",
@@ -49499,7 +49499,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/performascurrent(_:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.horizontalSizeClass",
@@ -49514,7 +49514,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/horizontalsizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.verticalSizeClass",
@@ -49529,7 +49529,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/verticalsizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.displayScale",
@@ -49544,7 +49544,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/displayscale",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.displayGamut",
@@ -49560,7 +49560,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/displaygamut",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.userInterfaceIdiom",
@@ -49575,7 +49575,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/userinterfaceidiom",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.userInterfaceLevel",
@@ -49590,7 +49590,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/userinterfacelevel",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.layoutDirection",
@@ -49606,7 +49606,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/layoutdirection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.resolvesNaturalAlignmentWithBaseWritingDirection",
@@ -49622,7 +49622,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/resolvesnaturalalignmentwithbasewritingdirection-58wlh",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_properties"
     },
     {
       "name": "UITraitCollection.accessibilityContrast",
@@ -49638,7 +49638,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/accessibilitycontrast",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.legibilityWeight",
@@ -49654,7 +49654,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/legibilityweight",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.activeAppearance",
@@ -49670,7 +49670,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/activeappearance",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.toolbarItemPresentationSize",
@@ -49685,7 +49685,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/toolbaritempresentationsize",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_properties"
     },
     {
       "name": "UITraitCollection.hdrHeadroomUsageLimit",
@@ -49701,7 +49701,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/hdrheadroomusagelimit",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_properties"
     },
     {
       "name": "UITraitCollection.verticalBarEdge",
@@ -49733,7 +49733,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/forcetouchcapability",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_properties"
     },
     {
       "name": "UITraitCollection.listEnvironment",
@@ -49749,7 +49749,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/listenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_properties"
     },
     {
       "name": "UITraitCollection.splitViewControllerLayoutEnvironment",
@@ -49765,7 +49765,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/splitviewcontrollerlayoutenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.tabAccessoryEnvironment",
@@ -49779,7 +49779,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/tabaccessoryenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.sceneCaptureState",
@@ -49795,7 +49795,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/scenecapturestate",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_properties"
     },
     {
       "name": "UITraitCollection.imageDynamicRange",
@@ -49811,7 +49811,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/imagedynamicrange",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_properties"
     },
     {
       "name": "UITraitCollection.typesettingLanguage",
@@ -49826,7 +49826,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/typesettinglanguage-6i635",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_properties"
     },
     {
       "name": "UITraitCollection.imageConfiguration",
@@ -49842,7 +49842,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/imageconfiguration",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.init()",
@@ -49857,7 +49857,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init()",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(userInterfaceIdiom:)",
@@ -49872,7 +49872,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(userinterfaceidiom:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(horizontalSizeClass:)",
@@ -49887,7 +49887,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(horizontalsizeclass:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(verticalSizeClass:)",
@@ -49902,7 +49902,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(verticalsizeclass:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(accessibilityContrast:)",
@@ -49918,7 +49918,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(accessibilitycontrast:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(userInterfaceLevel:)",
@@ -49933,7 +49933,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(userinterfacelevel:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(legibilityWeight:)",
@@ -49949,7 +49949,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(legibilityweight:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(forceTouchCapability:)",
@@ -49965,7 +49965,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(forcetouchcapability:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(displayScale:)",
@@ -49980,7 +49980,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(displayscale:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(displayGamut:)",
@@ -49996,7 +49996,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(displaygamut:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(layoutDirection:)",
@@ -50012,7 +50012,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(layoutdirection:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(activeAppearance:)",
@@ -50028,7 +50028,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(activeappearance:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_inits"
     },
     {
       "name": "UITraitCollection.init(toolbarItemPresentationSize:)",
@@ -50043,7 +50043,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(toolbaritempresentationsize:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_inits"
     },
     {
       "name": "UITraitCollection.init(hdrHeadroomUsageLimit:)",
@@ -50059,7 +50059,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(hdrheadroomusagelimit:)-5zqph",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_inits"
     },
     {
       "name": "UITraitCollection.init(imageDynamicRange:)",
@@ -50075,7 +50075,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(imagedynamicrange:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_inits"
     },
     {
       "name": "UITraitCollection.init(listEnvironment:)",
@@ -50091,7 +50091,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(listenvironment:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_inits"
     },
     {
       "name": "UITraitCollection.init(resolvesNaturalAlignmentWithBaseWritingDirection:)",
@@ -50107,7 +50107,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(resolvesnaturalalignmentwithbasewritingdirection:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_inits"
     },
     {
       "name": "UITraitCollection.init(sceneCaptureState:)",
@@ -50123,7 +50123,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(scenecapturestate:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_inits"
     },
     {
       "name": "UITraitCollection.init(tabAccessoryEnvironment:)",
@@ -50137,7 +50137,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(tabaccessoryenvironment:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.init(typesettingLanguage:)",
@@ -50152,7 +50152,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(typesettinglanguage:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_newer_inits"
     },
     {
       "name": "UITraitCollection.init(coder:)",
@@ -50167,7 +50167,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(coder:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_coding"
     },
     {
       "name": "UITraitCollection.containsTraits(in:)",
@@ -50182,7 +50182,7 @@
       "deprecated": true,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/containstraits(in:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.init(traitsFrom:)",
@@ -50197,7 +50197,7 @@
       "deprecated": true,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(traitsfrom:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_operations"
     },
     {
       "name": "UITraitCollection.init(traitsFromCollections:)",
@@ -50212,7 +50212,7 @@
       "deprecated": true,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(traitsfromcollections:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_alternate_spellings"
     },
     {
       "name": "UITraitCollection.init(HDRHeadroomUsageLimit:)",
@@ -50228,7 +50228,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(hdrheadroomusagelimit:)-3nnko",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_alternate_spellings"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50243,7 +50243,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-3as8f",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50258,7 +50258,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-3fg2",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50273,7 +50273,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-4100d",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50288,7 +50288,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-48zja",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50303,7 +50303,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-4shto",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50318,7 +50318,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-4slti",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50333,7 +50333,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-55rvq",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50348,7 +50348,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-58ia2",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50363,7 +50363,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-59di1",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50378,7 +50378,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-59u4e",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50393,7 +50393,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-6h22m",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50408,7 +50408,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-7sd52",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50423,7 +50423,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-7toc9",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50438,7 +50438,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-836bk",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50453,7 +50453,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-8k1t1",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(_:value:)",
@@ -50468,7 +50468,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(_:value:)-vvgw",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_custom_inits"
     },
     {
       "name": "UITraitCollection.init(systemPrefersReducedResourceUsage:)",
@@ -50531,7 +50531,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-162et",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50546,7 +50546,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-1n0uk",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50561,7 +50561,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-1wvrv",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50576,7 +50576,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-227ps",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50591,7 +50591,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-3p47",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50606,7 +50606,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-418p6",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50621,7 +50621,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-4c3s8",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50636,7 +50636,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-5swjm",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50651,7 +50651,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-7jssv",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50666,7 +50666,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-8gf97",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50681,7 +50681,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-8yat4",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50696,7 +50696,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-8z10u",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50711,7 +50711,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-8z152",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50726,7 +50726,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-8zl00",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50741,7 +50741,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-9op5s",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.replacing(_:value:)",
@@ -50756,7 +50756,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/replacing(_:value:)-o6qa",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_replacing"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50771,7 +50771,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-10ujz",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50786,7 +50786,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-1kkve",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50801,7 +50801,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-1n030",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50816,7 +50816,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-2bvk",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50831,7 +50831,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-32r6h",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50846,7 +50846,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-3ztj",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50861,7 +50861,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-43in7",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50876,7 +50876,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-4gjs6",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50891,7 +50891,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-4zpi4",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50906,7 +50906,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-5wwet",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50921,7 +50921,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-6cdgq",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50936,7 +50936,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-6jr9c",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50951,7 +50951,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-8rqo4",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50966,7 +50966,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-90z0t",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50981,7 +50981,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-96v58",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UITraitCollection.subscript(_:)",
@@ -50996,7 +50996,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/subscript(_:)-9nfd8",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitCollection_subscripts"
     },
     {
       "name": "UIUserInterfaceSizeClass",
@@ -51011,7 +51011,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -51027,7 +51027,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceSizeClass:Equatable",
@@ -51042,7 +51042,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceSizeClass:Hashable",
@@ -51057,7 +51057,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceSizeClass:RawRepresentable",
@@ -51072,7 +51072,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceSizeClass:Sendable",
@@ -51087,7 +51087,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceSizeClass:SendableMetatype",
@@ -51102,7 +51102,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceSizeClass.unspecified",
@@ -51117,7 +51117,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceSizeClass.compact",
@@ -51132,7 +51132,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass/compact",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceSizeClass.regular",
@@ -51147,7 +51147,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass/regular",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceSizeClass.init(_:)",
@@ -51161,7 +51161,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass/init(_:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_SwiftUI_inits"
     },
     {
       "name": "UIUserInterfaceSizeClass.init(rawValue:)",
@@ -51176,7 +51176,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacesizeclass/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceSizeClass.rawValue",
@@ -51191,7 +51191,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -51208,7 +51208,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -51225,7 +51225,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIDisplayGamut:Equatable",
@@ -51241,7 +51241,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIDisplayGamut:Hashable",
@@ -51257,7 +51257,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIDisplayGamut:RawRepresentable",
@@ -51273,7 +51273,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIDisplayGamut:Sendable",
@@ -51289,7 +51289,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIDisplayGamut:SendableMetatype",
@@ -51305,7 +51305,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIDisplayGamut.unspecified",
@@ -51321,7 +51321,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIDisplayGamut.SRGB",
@@ -51337,7 +51337,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut/srgb",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIDisplayGamut.P3",
@@ -51353,7 +51353,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut/p3",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIDisplayGamut.init(rawValue:)",
@@ -51369,7 +51369,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uidisplaygamut/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIDisplayGamut.rawValue",
@@ -51385,7 +51385,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -51396,7 +51396,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -51407,7 +51407,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceIdiom:Equatable",
@@ -51417,7 +51417,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceIdiom:Hashable",
@@ -51427,7 +51427,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceIdiom:RawRepresentable",
@@ -51437,7 +51437,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceIdiom:Sendable",
@@ -51447,7 +51447,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceIdiom:SendableMetatype",
@@ -51457,7 +51457,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceIdiom.unspecified",
@@ -51467,7 +51467,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceIdiom.phone",
@@ -51482,7 +51482,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/phone",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceIdiom.pad",
@@ -51497,7 +51497,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/pad",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceIdiom.tv",
@@ -51513,7 +51513,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/tv",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceIdiom.carPlay",
@@ -51529,7 +51529,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/carplay",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceIdiom.mac",
@@ -51545,7 +51545,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/mac",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceIdiom.vision",
@@ -51561,7 +51561,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/vision",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceIdiom.init(rawValue:)",
@@ -51571,7 +51571,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceidiom/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceIdiom.rawValue",
@@ -51581,7 +51581,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -51597,7 +51597,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -51613,7 +51613,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceLevel:Equatable",
@@ -51628,7 +51628,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceLevel:Hashable",
@@ -51643,7 +51643,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceLevel:RawRepresentable",
@@ -51658,7 +51658,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceLevel:Sendable",
@@ -51673,7 +51673,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceLevel:SendableMetatype",
@@ -51688,7 +51688,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceLevel.unspecified",
@@ -51703,7 +51703,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceLevel.base",
@@ -51718,7 +51718,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel/base",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceLevel.elevated",
@@ -51733,7 +51733,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel/elevated",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceLevel.init(rawValue:)",
@@ -51748,7 +51748,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacelevel/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceLevel.rawValue",
@@ -51763,7 +51763,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -51780,7 +51780,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -51797,7 +51797,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection:Equatable",
@@ -51813,7 +51813,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection:Hashable",
@@ -51829,7 +51829,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection:RawRepresentable",
@@ -51845,7 +51845,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection:Sendable",
@@ -51861,7 +51861,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection:SendableMetatype",
@@ -51877,7 +51877,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection.unspecified",
@@ -51893,7 +51893,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection.leftToRight",
@@ -51909,7 +51909,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection/lefttoright",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection.rightToLeft",
@@ -51925,7 +51925,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection/righttoleft",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection.init(_:)",
@@ -51940,7 +51940,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection/init(_:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_SwiftUI_inits"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection.init(rawValue:)",
@@ -51956,7 +51956,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironmentlayoutdirection/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UITraitEnvironmentLayoutDirection.rawValue",
@@ -51972,7 +51972,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -51989,7 +51989,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -52006,7 +52006,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIAccessibilityContrast:Equatable",
@@ -52022,7 +52022,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIAccessibilityContrast:Hashable",
@@ -52038,7 +52038,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIAccessibilityContrast:RawRepresentable",
@@ -52054,7 +52054,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIAccessibilityContrast:Sendable",
@@ -52070,7 +52070,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIAccessibilityContrast:SendableMetatype",
@@ -52086,7 +52086,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIAccessibilityContrast.unspecified",
@@ -52102,7 +52102,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIAccessibilityContrast.normal",
@@ -52118,7 +52118,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast/normal",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIAccessibilityContrast.high",
@@ -52134,7 +52134,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast/high",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIAccessibilityContrast.init(_:)",
@@ -52149,7 +52149,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast/init(_:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_SwiftUI_inits"
     },
     {
       "name": "UIAccessibilityContrast.init(rawValue:)",
@@ -52165,7 +52165,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontrast/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIAccessibilityContrast.rawValue",
@@ -52181,7 +52181,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -52198,7 +52198,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -52215,7 +52215,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UILegibilityWeight:Equatable",
@@ -52231,7 +52231,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UILegibilityWeight:Hashable",
@@ -52247,7 +52247,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UILegibilityWeight:RawRepresentable",
@@ -52263,7 +52263,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UILegibilityWeight:Sendable",
@@ -52279,7 +52279,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UILegibilityWeight:SendableMetatype",
@@ -52295,7 +52295,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UILegibilityWeight.unspecified",
@@ -52311,7 +52311,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UILegibilityWeight.regular",
@@ -52327,7 +52327,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight/regular",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UILegibilityWeight.bold",
@@ -52343,7 +52343,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight/bold",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UILegibilityWeight.init(_:)",
@@ -52358,7 +52358,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight/init(_:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_SwiftUI_inits"
     },
     {
       "name": "UILegibilityWeight.init(rawValue:)",
@@ -52374,7 +52374,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilegibilityweight/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UILegibilityWeight.rawValue",
@@ -52390,7 +52390,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -52407,7 +52407,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -52424,7 +52424,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceActiveAppearance:Equatable",
@@ -52440,7 +52440,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceActiveAppearance:Hashable",
@@ -52456,7 +52456,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceActiveAppearance:RawRepresentable",
@@ -52472,7 +52472,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceActiveAppearance:Sendable",
@@ -52488,7 +52488,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceActiveAppearance:SendableMetatype",
@@ -52504,7 +52504,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIUserInterfaceActiveAppearance.unspecified",
@@ -52520,7 +52520,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceActiveAppearance.inactive",
@@ -52536,7 +52536,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance/inactive",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceActiveAppearance.active",
@@ -52552,7 +52552,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance/active",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceActiveAppearance.init(rawValue:)",
@@ -52568,7 +52568,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiuserinterfaceactiveappearance/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members"
     },
     {
       "name": "UIUserInterfaceActiveAppearance.rawValue",
@@ -52584,7 +52584,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -52597,7 +52597,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -52610,7 +52610,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UINSToolbarItemPresentationSize:Equatable",
@@ -52622,7 +52622,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UINSToolbarItemPresentationSize:Hashable",
@@ -52634,7 +52634,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UINSToolbarItemPresentationSize:RawRepresentable",
@@ -52646,7 +52646,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UINSToolbarItemPresentationSize:Sendable",
@@ -52658,7 +52658,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UINSToolbarItemPresentationSize:SendableMetatype",
@@ -52670,7 +52670,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UINSToolbarItemPresentationSize.regular",
@@ -52682,7 +52682,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize/regular",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UINSToolbarItemPresentationSize.small",
@@ -52694,7 +52694,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize/small",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UINSToolbarItemPresentationSize.large",
@@ -52706,7 +52706,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize/large",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UINSToolbarItemPresentationSize.unspecified",
@@ -52718,7 +52718,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UINSToolbarItemPresentationSize.init(rawValue:)",
@@ -52730,7 +52730,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uinstoolbaritempresentationsize/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UINSToolbarItemPresentationSize.rawValue",
@@ -52742,7 +52742,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -52753,7 +52753,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -52764,7 +52764,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIHDRHeadroomUsageLimit:Equatable",
@@ -52774,7 +52774,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIHDRHeadroomUsageLimit:Hashable",
@@ -52784,7 +52784,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIHDRHeadroomUsageLimit:RawRepresentable",
@@ -52794,7 +52794,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIHDRHeadroomUsageLimit:Sendable",
@@ -52804,7 +52804,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIHDRHeadroomUsageLimit:SendableMetatype",
@@ -52814,7 +52814,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIHDRHeadroomUsageLimit.active",
@@ -52824,7 +52824,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit/active",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIHDRHeadroomUsageLimit.inactive",
@@ -52834,7 +52834,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit/inactive",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIHDRHeadroomUsageLimit.unspecified",
@@ -52844,7 +52844,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIHDRHeadroomUsageLimit.init(rawValue:)",
@@ -52854,7 +52854,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uihdrheadroomusagelimit/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIHDRHeadroomUsageLimit.rawValue",
@@ -52864,7 +52864,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -52875,7 +52875,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -52886,7 +52886,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIForceTouchCapability:Equatable",
@@ -52896,7 +52896,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIForceTouchCapability:Hashable",
@@ -52906,7 +52906,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIForceTouchCapability:RawRepresentable",
@@ -52916,7 +52916,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIForceTouchCapability:Sendable",
@@ -52926,7 +52926,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIForceTouchCapability:SendableMetatype",
@@ -52936,7 +52936,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIForceTouchCapability.unknown",
@@ -52946,7 +52946,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability/unknown",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIForceTouchCapability.available",
@@ -52956,7 +52956,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability/available",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIForceTouchCapability.unavailable",
@@ -52966,7 +52966,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability/unavailable",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIForceTouchCapability.init(rawValue:)",
@@ -52976,7 +52976,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiforcetouchcapability/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIForceTouchCapability.rawValue",
@@ -52986,7 +52986,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -53003,7 +53003,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -53020,7 +53020,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIListEnvironment:Equatable",
@@ -53036,7 +53036,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIListEnvironment:Hashable",
@@ -53052,7 +53052,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIListEnvironment:RawRepresentable",
@@ -53068,7 +53068,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIListEnvironment:Sendable",
@@ -53084,7 +53084,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIListEnvironment:SendableMetatype",
@@ -53100,7 +53100,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UIListEnvironment.unspecified",
@@ -53116,7 +53116,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIListEnvironment.none",
@@ -53132,7 +53132,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/none",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIListEnvironment.plain",
@@ -53148,7 +53148,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/plain",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIListEnvironment.grouped",
@@ -53164,7 +53164,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/grouped",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIListEnvironment.insetGrouped",
@@ -53179,7 +53179,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/insetgrouped",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIListEnvironment.sidebar",
@@ -53194,7 +53194,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/sidebar",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIListEnvironment.sidebarPlain",
@@ -53209,7 +53209,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/sidebarplain",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIListEnvironment.init(rawValue:)",
@@ -53225,7 +53225,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uilistenvironment/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UIListEnvironment.rawValue",
@@ -53241,7 +53241,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -53258,7 +53258,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
       "membersTranscribed": true
     },
     {
@@ -53275,7 +53275,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UISceneCaptureState:Equatable",
@@ -53291,7 +53291,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UISceneCaptureState:Hashable",
@@ -53307,7 +53307,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UISceneCaptureState:RawRepresentable",
@@ -53323,7 +53323,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UISceneCaptureState:Sendable",
@@ -53339,7 +53339,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UISceneCaptureState:SendableMetatype",
@@ -53355,7 +53355,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_trait_enumeration_conformances"
     },
     {
       "name": "UISceneCaptureState.active",
@@ -53371,7 +53371,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate/active",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UISceneCaptureState.inactive",
@@ -53387,7 +53387,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate/inactive",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UISceneCaptureState.unspecified",
@@ -53403,7 +53403,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate/unspecified",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UISceneCaptureState.init(rawValue:)",
@@ -53419,7 +53419,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiscenecapturestate/init(rawvalue:)",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members"
     },
     {
       "name": "UISceneCaptureState.rawValue",
@@ -53435,7 +53435,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_newer_trait_enumeration_members",
       "requirementOf": "RawRepresentable"
     },
     {
@@ -53451,7 +53451,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties",
       "membersTranscribed": true
     },
     {
@@ -53467,7 +53467,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitDefinition_requirements",
       "membersTranscribed": true
     },
     {
@@ -53483,7 +53483,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitrait-9423",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitDefinition_requirements"
     },
     {
       "name": "UIMutableTraits.accessibilityContrast",
@@ -53498,7 +53498,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/accessibilitycontrast",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.activeAppearance",
@@ -53513,7 +53513,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/activeappearance",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.displayGamut",
@@ -53528,7 +53528,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/displaygamut",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.displayScale",
@@ -53543,7 +53543,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/displayscale",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.forceTouchCapability",
@@ -53558,7 +53558,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/forcetouchcapability",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.headroomUsageLimit",
@@ -53573,7 +53573,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/headroomusagelimit",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UIMutableTraits.horizontalSizeClass",
@@ -53588,7 +53588,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/horizontalsizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.imageDynamicRange",
@@ -53603,7 +53603,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/imagedynamicrange",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.layoutDirection",
@@ -53618,7 +53618,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/layoutdirection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.legibilityWeight",
@@ -53633,7 +53633,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/legibilityweight",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.listEnvironment",
@@ -53649,7 +53649,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/listenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.preferredContentSizeCategory",
@@ -53664,7 +53664,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/preferredcontentsizecategory",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.resolvesNaturalAlignmentWithBaseWritingDirection",
@@ -53680,7 +53680,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/resolvesnaturalalignmentwithbasewritingdirection",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.sceneCaptureState",
@@ -53696,7 +53696,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/scenecapturestate",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.splitViewControllerLayoutEnvironment",
@@ -53712,7 +53712,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/splitviewcontrollerlayoutenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UIMutableTraits.tabAccessoryEnvironment",
@@ -53726,7 +53726,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/tabaccessoryenvironment",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UIMutableTraits.toolbarItemPresentationSize",
@@ -53741,7 +53741,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/toolbaritempresentationsize",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.typesettingLanguage",
@@ -53756,7 +53756,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/typesettinglanguage",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.userInterfaceIdiom",
@@ -53771,7 +53771,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/userinterfaceidiom",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.userInterfaceLevel",
@@ -53785,7 +53785,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/userinterfacelevel",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.userInterfaceStyle",
@@ -53800,7 +53800,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/userinterfacestyle",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.verticalSizeClass",
@@ -53815,7 +53815,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/verticalsizeclass",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_properties"
     },
     {
       "name": "UIMutableTraits.navigationTitleAlignment",
@@ -53862,7 +53862,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-19j2e",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -53877,7 +53877,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-1b2k9",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -53892,7 +53892,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-1k64j",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -53907,7 +53907,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-2n1bn",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -53922,7 +53922,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-2tbov",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -53937,7 +53937,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-4tqsr",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -53952,7 +53952,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-5h7go",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -53967,7 +53967,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-6s6f5",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -53982,7 +53982,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-7jap6",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -53997,7 +53997,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-7kxs",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -54012,7 +54012,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-7m9p0",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -54027,7 +54027,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-8vqxe",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_undeclared_trait_members"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -54042,7 +54042,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-9ld0y",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -54057,7 +54057,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-9za2c",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -54072,7 +54072,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-dwij",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UIMutableTraits.subscript(_:)",
@@ -54087,7 +54087,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uimutabletraits-13ja5/subscript(_:)-ve6h",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UIMutableTraits_subscripts"
     },
     {
       "name": "UITraitDefinition.Value",
@@ -54102,7 +54102,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/value",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitDefinition_requirements"
     },
     {
       "name": "UITraitDefinition.affectsColorAppearance",
@@ -54117,7 +54117,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/affectscolorappearance",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitDefinition_requirements"
     },
     {
       "name": "UITraitDefinition.defaultValue",
@@ -54132,7 +54132,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/defaultvalue",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitDefinition_requirements"
     },
     {
       "name": "UITraitDefinition.identifier",
@@ -54147,7 +54147,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/identifier",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitDefinition_requirements"
     },
     {
       "name": "UITraitDefinition.name",
@@ -54162,7 +54162,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitdefinition-64c15/name",
       "area": "UIKit/UITraitCollection",
-      "compileProbe": null
+      "compileProbe": "UIKit/UITraitCollection/compile_UITraitDefinition_requirements"
     }
   ]
 }

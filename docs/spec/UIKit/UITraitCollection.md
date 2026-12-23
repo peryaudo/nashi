@@ -148,8 +148,15 @@ The defaults the pages state [props]:
 - U15. The defaults of `UITraitDefinition`'s `name`, `identifier` and `affectsColorAppearance`; a subscript read of a
   custom trait that a collection does not specify.
 
-## Not probed
+## Probes
 
-Nothing is recorded at run time. The compile behavior of the two members of `UITraitCollection` and of
-`UIUserInterfaceStyle` that already have goldens is in [TraitStyleInventory.md](TraitStyleInventory.md); every other
-entry here awaits its probes.
+The public probes are under `conformance/probes/UIKit/UITraitCollection/`; the compile behavior of the two members of
+`UITraitCollection` and of `UIUserInterfaceStyle` that already had goldens is in
+[TraitStyleInventory.md](TraitStyleInventory.md). The holdout repeats behaviors of the public set with other inputs.
+Nothing has been observed yet.
+
+Probes that set `current` restore the value they found. Values that depend on the device's settings are read under the
+simulator's standing state.
+
+The entries constrained to `_UICustomRawRepresentableTraitDefinition` cannot be referenced by documented API, so they
+name `compile_undeclared_trait_members` as their compile probe.

@@ -17,6 +17,10 @@ Listed in `api-docs/UIKit.json` and not declared:
   `rawValue` and `init(rawValue:)` trap and the enumerations have no raw type yet.
 - Symbols introduced after iOS 26.2.
 
+Public probes that wait for these gaps: `compile_undeclared_trait_members` (the undeclared types and members),
+`compile_trait_enumeration_SwiftUI_inits` (SwiftUI's types) and `compile_UITraitCollection_coding` (the coding
+conformances).
+
 Not specified by this area:
 
 - The system trait types (`UITraitUserInterfaceStyle`, `UITraitPreferredContentSizeCategory` and the rest), which the
