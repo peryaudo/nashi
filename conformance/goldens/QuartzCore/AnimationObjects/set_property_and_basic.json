@@ -1,0 +1,50 @@
+{
+  "probe": "QuartzCore/AnimationObjects/set_property_and_basic",
+  "records": [
+    {
+      "key": "keyPath",
+      "kind": "value",
+      "value": "opacity"
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": "bounds.size"
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "valueFunction",
+      "kind": "value",
+      "value": "scaleY"
+    },
+    {
+      "key": "sameFunction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        ["number", 0.5],
+        ["string", "end"],
+        ["array", 2]
+      ]
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": [
+        ["nil"],
+        [true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ada0ab2cbf040f6e9a4cf2896071bd4d72cd282d10f7243d43c3999e00145d2b"
+}

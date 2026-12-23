@@ -1,0 +1,72 @@
+{
+  "probe": "QuartzCore/AnimationObjects/defaults_abstract_classes",
+  "records": [
+    {
+      "key": "animation",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "keyPathIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isAdditive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isCumulative",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueFunctionIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a9371e71fb158b752ef696c13c4c8588655c859ee19ad2a350cebce01e5b7a7"
+}

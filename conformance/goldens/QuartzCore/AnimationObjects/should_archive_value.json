@@ -1,0 +1,43 @@
+{
+  "probe": "QuartzCore/AnimationObjects/should_archive_value",
+  "records": [
+    {
+      "key": "animation",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "basic",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "keyframe",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "spring",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "group",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "transition",
+      "kind": "value",
+      "value": [false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a84f883049833efe613ed9bb36a06155bc4f5ad65e3b5cf346716cf49572e8e3"
+}

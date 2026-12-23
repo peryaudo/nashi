@@ -1,0 +1,68 @@
+{
+  "probe": "QuartzCore/AnimationObjects/perceptual_parameters_changed",
+  "records": [
+    {
+      "key": "new",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": 0.25,
+        "damping": 11.780972,
+        "duration": 1.30137,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.8,
+        "settlingDuration": 1.30137,
+        "stiffness": 61.685028
+      }
+    },
+    {
+      "key": "damping",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": -0.476401,
+        "damping": 30.0,
+        "duration": 1.30137,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.8,
+        "settlingDuration": 2.1,
+        "stiffness": 61.685028
+      }
+    },
+    {
+      "key": "stiffness",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": -0.367544,
+        "damping": 30.0,
+        "duration": 1.30137,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.662306,
+        "settlingDuration": 1.5,
+        "stiffness": 90.0
+      }
+    },
+    {
+      "key": "mass",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": 0.087129,
+        "damping": 30.0,
+        "duration": 1.30137,
+        "initialVelocity": 0.0,
+        "mass": 3.0,
+        "perceptualDuration": 1.147147,
+        "settlingDuration": 1.616423,
+        "stiffness": 90.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee8702c1ece97945eb5248feb574e96e9a0d761068b4196ef2228e9b588793a0"
+}

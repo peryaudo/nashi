@@ -1,0 +1,84 @@
+{
+  "probe": "QuartzCore/AnimationObjects/copy_classes_and_values",
+  "records": [
+    {
+      "key": "isBasic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timing",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "duration": 3.0,
+        "fillMode": "both",
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0
+      }
+    },
+    {
+      "key": "keyPath",
+      "kind": "value",
+      "value": "opacity"
+    },
+    {
+      "key": "fromValue",
+      "kind": "value",
+      "value": ["number", 0.25]
+    },
+    {
+      "key": "arbitrary",
+      "kind": "value",
+      "value": ["string", "tag"]
+    },
+    {
+      "key": "equalToOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twinsEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twinsSameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyAfterChanges",
+      "kind": "value",
+      "value": [
+        ["number", 3.0],
+        ["string", "opacity"],
+        ["string", "tag"]
+      ]
+    },
+    {
+      "key": "originalAfterChanges",
+      "kind": "value",
+      "value": [
+        ["number", 1.0],
+        ["nil"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2767fead5b8f079f7d6e9d73f2de76d94fde6585d24dc5167f37a630dc4d06c3"
+}

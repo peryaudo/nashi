@@ -1,0 +1,66 @@
+{
+  "probe": "QuartzCore/AnimationObjects/defaults_spring",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "spring",
+      "kind": "value",
+      "value": {
+        "damping": 10.0,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "settlingDuration": 1.4727,
+        "stiffness": 100.0
+      }
+    },
+    {
+      "key": "allowsOverdamping",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "perceptualDuration",
+      "kind": "value",
+      "value": 0.628319
+    },
+    {
+      "key": "bounce",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35d2f80af7af1dd97712e1cb3b9ef3bcab8bc4ab67d7616f28a5dbc20e936f61"
+}

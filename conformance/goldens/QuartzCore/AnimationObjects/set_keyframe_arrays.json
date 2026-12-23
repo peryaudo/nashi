@@ -1,0 +1,57 @@
+{
+  "probe": "QuartzCore/AnimationObjects/set_keyframe_arrays",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        ["number", 0.0],
+        ["number", 0.5],
+        ["string", "x"]
+      ]
+    },
+    {
+      "key": "keyTimes",
+      "kind": "value",
+      "value": [0.0, 0.25, 1.0]
+    },
+    {
+      "key": "timingFunctionsCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "modes",
+      "kind": "value",
+      "value": ["cubicPaced", "autoReverse"]
+    },
+    {
+      "key": "tension",
+      "kind": "value",
+      "value": [1.0, -1.0]
+    },
+    {
+      "key": "continuity",
+      "kind": "value",
+      "value": [0.5]
+    },
+    {
+      "key": "biasCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptied",
+      "kind": "value",
+      "value": [0, -1]
+    },
+    {
+      "key": "sameElement",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91b90d976ec1257729ba33dc32a34bf4741fe9c1303b53cb425790cb24aeb006"
+}

@@ -1,0 +1,49 @@
+{
+  "probe": "QuartzCore/AnimationObjects/defaults_basic",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "keyPathIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        ["nil"],
+        ["nil"],
+        ["nil"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfcd5ca365d8537300eba828d03585682900ce567a1afd32655b2af0a84488f4"
+}

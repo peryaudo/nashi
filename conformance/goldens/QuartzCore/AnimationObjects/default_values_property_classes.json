@@ -1,0 +1,83 @@
+{
+  "probe": "QuartzCore/AnimationObjects/default_values_property_classes",
+  "records": [
+    {
+      "key": "animation",
+      "kind": "value",
+      "value": {
+        "autoreverses": ["nil"],
+        "beginTime": ["nil"],
+        "delegate": ["nil"],
+        "duration": ["nil"],
+        "fillMode": ["string", "removed"],
+        "isRemovedOnCompletion": ["nil"],
+        "preferredFrameRateRange": ["nil"],
+        "removedOnCompletion": ["number", 1.0],
+        "repeatCount": ["nil"],
+        "repeatDuration": ["nil"],
+        "speed": ["number", 1.0],
+        "timeOffset": ["nil"],
+        "timingFunction": ["nil"],
+        "unsetKey": ["nil"]
+      }
+    },
+    {
+      "key": "property",
+      "kind": "value",
+      "value": {
+        "additive": ["nil"],
+        "autoreverses": ["nil"],
+        "beginTime": ["nil"],
+        "cumulative": ["nil"],
+        "delegate": ["nil"],
+        "duration": ["nil"],
+        "fillMode": ["string", "removed"],
+        "isAdditive": ["nil"],
+        "isCumulative": ["nil"],
+        "isRemovedOnCompletion": ["nil"],
+        "keyPath": ["nil"],
+        "preferredFrameRateRange": ["nil"],
+        "removedOnCompletion": ["number", 1.0],
+        "repeatCount": ["nil"],
+        "repeatDuration": ["nil"],
+        "speed": ["number", 1.0],
+        "timeOffset": ["nil"],
+        "timingFunction": ["nil"],
+        "unsetKey": ["nil"],
+        "valueFunction": ["nil"]
+      }
+    },
+    {
+      "key": "basic",
+      "kind": "value",
+      "value": {
+        "additive": ["nil"],
+        "autoreverses": ["nil"],
+        "beginTime": ["nil"],
+        "byValue": ["nil"],
+        "cumulative": ["nil"],
+        "delegate": ["nil"],
+        "duration": ["nil"],
+        "fillMode": ["string", "removed"],
+        "fromValue": ["nil"],
+        "isAdditive": ["nil"],
+        "isCumulative": ["nil"],
+        "isRemovedOnCompletion": ["nil"],
+        "keyPath": ["nil"],
+        "preferredFrameRateRange": ["nil"],
+        "removedOnCompletion": ["number", 1.0],
+        "repeatCount": ["nil"],
+        "repeatDuration": ["nil"],
+        "speed": ["number", 1.0],
+        "timeOffset": ["nil"],
+        "timingFunction": ["nil"],
+        "toValue": ["nil"],
+        "unsetKey": ["nil"],
+        "valueFunction": ["nil"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebfa919e39650e80998464301c74e02db9b3715fc72f7e9b564815bcb08312b4"
+}

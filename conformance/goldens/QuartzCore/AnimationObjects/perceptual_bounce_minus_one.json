@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/AnimationObjects/perceptual_bounce_minus_one",
+  "records": [
+    {
+      "key": "spring",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": -1.0,
+        "damping": "+Infinity",
+        "duration": 0.0,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.5,
+        "settlingDuration": 0.0,
+        "stiffness": 157.91367
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89556fee85fee239a12518c3cb6799810a1bad4fdd4895362e4e22862cfe4e5d"
+}

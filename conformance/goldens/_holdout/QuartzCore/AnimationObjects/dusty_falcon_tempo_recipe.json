@@ -1,0 +1,48 @@
+{
+  "probe": "QuartzCore/AnimationObjects/dusty_falcon_tempo_recipe",
+  "records": [
+    {
+      "key": "d0.4_b0.15",
+      "kind": "value",
+      "value": [1.0, 246.74011, 26.703538, 0.589321, 0.589321, 0.4, 0.15]
+    },
+    {
+      "key": "after0.4",
+      "kind": "value",
+      "value": [0.4, 0.713521]
+    },
+    {
+      "key": "d1.25_b0.6",
+      "kind": "value",
+      "value": [1.0, 25.266187, 4.021239, 3.615762, 3.615762, 1.25, 0.6]
+    },
+    {
+      "key": "after1.25",
+      "kind": "value",
+      "value": [1.25, 0.104753]
+    },
+    {
+      "key": "d0.7_b-0.35",
+      "kind": "value",
+      "value": [1.0, 80.568199, 27.618397, 1.6, 1.6, 0.7, -0.35]
+    },
+    {
+      "key": "after0.7",
+      "kind": "value",
+      "value": [0.7, 0.498662]
+    },
+    {
+      "key": "d3.0_b-0.75",
+      "kind": "value",
+      "value": [1.0, 4.386491, 16.755161, 10.6, 10.6, 3.0, -0.75]
+    },
+    {
+      "key": "after3.0",
+      "kind": "value",
+      "value": [3.0, -0.534579]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "103fc7a6348e2303cb82a87ab4252b5ba34291df6848fe142e9fa2be9e7a3dc4"
+}

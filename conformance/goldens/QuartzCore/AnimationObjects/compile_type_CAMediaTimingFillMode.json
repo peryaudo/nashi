@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/AnimationObjects/compile_type_CAMediaTimingFillMode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13f300894c9d048f5f76a83dc6c9865830bc2d67d1ea8c222385a491a2c4bc87"
+}

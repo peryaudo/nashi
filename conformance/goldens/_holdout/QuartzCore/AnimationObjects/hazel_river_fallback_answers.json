@@ -1,0 +1,53 @@
+{
+  "probe": "QuartzCore/AnimationObjects/hazel_river_fallback_answers",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "speed",
+      "kind": "value",
+      "value": ["number", 1.0]
+    },
+    {
+      "key": "damping",
+      "kind": "value",
+      "value": ["number", 10.0]
+    },
+    {
+      "key": "endProgress",
+      "kind": "value",
+      "value": ["number", 1.0]
+    },
+    {
+      "key": "color",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "keyedRepeat",
+      "kind": "value",
+      "value": ["number", 11.0]
+    },
+    {
+      "key": "typedRepeat",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "overridden",
+      "kind": "value",
+      "value": ["string", "kiwi"]
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": ["nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d9b858169ccf05fcbca667ff1599d605f71fc5d17b4906e8c127742c933bcf5"
+}

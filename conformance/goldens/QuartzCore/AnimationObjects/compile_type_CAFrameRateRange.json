@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8820145c5dd94dd398230333d8f0a7ae653a90e0bfcc0ac53d9789d20d10fb94"
+}

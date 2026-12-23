@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/AnimationObjects/compile_type_CAValueFunctionName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "680de77ba362dc88dcebcd7a9e367cd70b86dfc198b6e09d9816696402adc373"
+}

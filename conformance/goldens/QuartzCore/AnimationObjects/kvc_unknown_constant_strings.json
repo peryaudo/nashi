@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/AnimationObjects/kvc_unknown_constant_strings",
+  "records": [
+    {
+      "key": "fillMode",
+      "kind": "value",
+      "value": "sideways"
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "swirl"
+    },
+    {
+      "key": "calculationMode",
+      "kind": "value",
+      "value": "wobbly"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba3ef018a7ea3819bc8c34cc702bd5b76a6da0118f5d1dabb5d532fd5e82afc7"
+}

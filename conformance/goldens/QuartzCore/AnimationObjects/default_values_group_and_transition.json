@@ -1,0 +1,54 @@
+{
+  "probe": "QuartzCore/AnimationObjects/default_values_group_and_transition",
+  "records": [
+    {
+      "key": "group",
+      "kind": "value",
+      "value": {
+        "animations": ["nil"],
+        "autoreverses": ["nil"],
+        "beginTime": ["nil"],
+        "delegate": ["nil"],
+        "duration": ["nil"],
+        "fillMode": ["string", "removed"],
+        "isRemovedOnCompletion": ["nil"],
+        "preferredFrameRateRange": ["nil"],
+        "removedOnCompletion": ["number", 1.0],
+        "repeatCount": ["nil"],
+        "repeatDuration": ["nil"],
+        "speed": ["number", 1.0],
+        "timeOffset": ["nil"],
+        "timingFunction": ["nil"],
+        "unsetKey": ["nil"]
+      }
+    },
+    {
+      "key": "transition",
+      "kind": "value",
+      "value": {
+        "autoreverses": ["nil"],
+        "beginTime": ["nil"],
+        "delegate": ["nil"],
+        "duration": ["nil"],
+        "endProgress": ["number", 1.0],
+        "fillMode": ["string", "removed"],
+        "filter": ["nil"],
+        "isRemovedOnCompletion": ["nil"],
+        "preferredFrameRateRange": ["nil"],
+        "removedOnCompletion": ["number", 1.0],
+        "repeatCount": ["nil"],
+        "repeatDuration": ["nil"],
+        "speed": ["number", 1.0],
+        "startProgress": ["nil"],
+        "subtype": ["nil"],
+        "timeOffset": ["nil"],
+        "timingFunction": ["nil"],
+        "type": ["string", "fade"],
+        "unsetKey": ["nil"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fb9273452d7b2d3d63539c4b039064110d542a180a51e461651f1899cfe3f57"
+}

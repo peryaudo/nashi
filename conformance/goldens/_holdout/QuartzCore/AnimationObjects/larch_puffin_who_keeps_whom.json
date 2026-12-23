@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/AnimationObjects/larch_puffin_who_keeps_whom",
+  "records": [
+    {
+      "key": "heldThroughChild",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterGroupFreed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "129f7a90d91afaee221e301be396f0ccb0514236565684dae6fbf287450c4814"
+}

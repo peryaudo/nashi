@@ -1,0 +1,108 @@
+{
+  "probe": "QuartzCore/AnimationObjects/kvc_reading_properties",
+  "records": [
+    {
+      "key": "removedOnCompletion",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "isRemovedOnCompletion",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "additive",
+      "kind": "value",
+      "value": ["number", 1.0]
+    },
+    {
+      "key": "isAdditive",
+      "kind": "value",
+      "value": ["number", 1.0]
+    },
+    {
+      "key": "cumulative",
+      "kind": "value",
+      "value": ["number", 1.0]
+    },
+    {
+      "key": "isCumulative",
+      "kind": "value",
+      "value": ["number", 1.0]
+    },
+    {
+      "key": "beginTime",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "timeOffset",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "repeatCount",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "repeatDuration",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": ["number", 2.0]
+    },
+    {
+      "key": "speed",
+      "kind": "value",
+      "value": ["number", 0.5]
+    },
+    {
+      "key": "autoreverses",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "fillMode",
+      "kind": "value",
+      "value": ["string", "forwards"]
+    },
+    {
+      "key": "timingFunction",
+      "kind": "value",
+      "value": ["timingFunction"]
+    },
+    {
+      "key": "delegate",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "keyPath",
+      "kind": "value",
+      "value": ["string", "opacity"]
+    },
+    {
+      "key": "valueFunction",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "fromValue",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "preferredFrameRateRange",
+      "kind": "value",
+      "value": ["nsvalue"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b65dc0d5b44fa6c4e0d8f6f90fd098390a0366fbceff8d5a551ebb6cf4e6795"
+}

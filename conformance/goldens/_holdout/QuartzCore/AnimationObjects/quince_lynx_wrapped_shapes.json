@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/AnimationObjects/quince_lynx_wrapped_shapes",
+  "records": [
+    {
+      "key": "corner",
+      "kind": "value",
+      "value": [-8.5, 2.25]
+    },
+    {
+      "key": "span",
+      "kind": "value",
+      "value": ["nsvalue"]
+    },
+    {
+      "key": "modes",
+      "kind": "value",
+      "value": ["sideways", "paced"]
+    },
+    {
+      "key": "speed",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de06e9b943a3f82a38e74d9ab20153113d2272ce366d5fbc964d16010095c03d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/AnimationObjects/juniper_marten_nested_copies",
+  "records": [
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leaf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a8dbed54e65cb75a51e74dda779bea1ab2516813e889d686bf6ef396491957c"
+}

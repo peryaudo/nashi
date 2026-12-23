@@ -1,0 +1,160 @@
+{
+  "probe": "QuartzCore/AnimationObjects/defaults_by_initializer",
+  "records": [
+    {
+      "key": "basicNil",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "keyPath": "nil",
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "basicPath",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "keyPath": "opacity",
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "keyframeNil",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "keyPath": "nil",
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "keyframePath",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "keyPath": "position",
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "springNil",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "keyPath": "nil",
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "spring": {
+          "damping": 10.0,
+          "initialVelocity": 0.0,
+          "mass": 1.0,
+          "settlingDuration": 1.4727,
+          "stiffness": 100.0
+        },
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "springPath",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "keyPath": "bounds",
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "spring": {
+          "damping": 10.0,
+          "initialVelocity": 0.0,
+          "mass": 1.0,
+          "settlingDuration": 1.4727,
+          "stiffness": 100.0
+        },
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29e1738b8d30c0a3bd366e58e2afbb06ff1fac6a68a812d0706e02c8c059d0dd"
+}

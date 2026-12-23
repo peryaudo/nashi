@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/AnimationObjects/default_override_after_setting",
+  "records": [
+    {
+      "key": "set",
+      "kind": "value",
+      "value": ["string", "fig"]
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "zeroDuration",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "twoDuration",
+      "kind": "value",
+      "value": ["number", 2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97c2e4fdf919a831cadf6cf50efc8a8feede7fd5548fc91a753ccdeb8dda7bab"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/AnimationObjects/value_function_identity_and_unknown",
+  "records": [
+    {
+      "key": "unknownIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknownName",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "sameInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8015de39cfcf13cd9f4f26241d4ae5c0fdb3be7236ba1ee814bf83bb87fd7fbf"
+}

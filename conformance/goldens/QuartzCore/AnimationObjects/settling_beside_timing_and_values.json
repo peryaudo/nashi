@@ -1,0 +1,43 @@
+{
+  "probe": "QuartzCore/AnimationObjects/settling_beside_timing_and_values",
+  "records": [
+    {
+      "key": "lightly",
+      "kind": "value",
+      "value": 2.854975
+    },
+    {
+      "key": "heavier",
+      "kind": "value",
+      "value": 1.022094
+    },
+    {
+      "key": "afterDuration",
+      "kind": "value",
+      "value": 1.022094
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 9.0
+    },
+    {
+      "key": "afterSpeed",
+      "kind": "value",
+      "value": 0.255523
+    },
+    {
+      "key": "afterValue",
+      "kind": "value",
+      "value": 0.255523
+    },
+    {
+      "key": "afterAllowing",
+      "kind": "value",
+      "value": 0.255523
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed4d88c88e61ceecc40b5e3bb8b1b4f2ef56629cd92afbce6146c8fed8c1e552"
+}

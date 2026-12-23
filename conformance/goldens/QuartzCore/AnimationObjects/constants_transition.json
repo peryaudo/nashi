@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/AnimationObjects/constants_transition",
+  "records": [
+    {
+      "key": "CATransitionType",
+      "kind": "value",
+      "value": ["fade", "moveIn", "push", "reveal"]
+    },
+    {
+      "key": "CATransitionType.rebuilt",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "CATransitionSubtype",
+      "kind": "value",
+      "value": ["fromRight", "fromLeft", "fromTop", "fromBottom"]
+    },
+    {
+      "key": "CATransitionSubtype.rebuilt",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e7177ab31351b9c4d1ef8c827a30afacea0e28fce8fbecc042c1a63f8d5aebd"
+}

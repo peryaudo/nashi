@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/AnimationObjects/copy_app_subclass",
+  "records": [
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "note",
+      "kind": "value",
+      "value": "initial"
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "arbitrary",
+      "kind": "value",
+      "value": ["string", "kept"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90a84663d57a055bc8d315a2e8cd7c04260f354f26eb9987d575b66a7c49b265"
+}

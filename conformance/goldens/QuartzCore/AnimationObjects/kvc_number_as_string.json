@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/AnimationObjects/kvc_number_as_string",
+  "records": [
+    {
+      "key": "typed",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "keyed",
+      "kind": "value",
+      "value": ["number", 2.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f329711533004dd3ec675e7fdef3020a5fce0c44dae1ebb3f6e8e67ff043c5b6"
+}

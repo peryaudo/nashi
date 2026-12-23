@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/AnimationObjects/perceptual_zero_duration",
+  "records": [
+    {
+      "key": "spring",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": "NaN",
+        "damping": "+Infinity",
+        "duration": 0.0,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.0,
+        "settlingDuration": 0.0,
+        "stiffness": "+Infinity"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac3cc820bfd3aff608e29328497265ea632773cd558a336d143e956292ecc0ec"
+}

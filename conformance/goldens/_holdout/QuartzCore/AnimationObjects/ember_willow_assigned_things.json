@@ -1,0 +1,43 @@
+{
+  "probe": "QuartzCore/AnimationObjects/ember_willow_assigned_things",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        ["number", 4.0],
+        ["number", 8.0],
+        ["number", 15.0],
+        ["number", 16.0]
+      ]
+    },
+    {
+      "key": "keyTimes",
+      "kind": "value",
+      "value": [0.0, 0.75, 0.5, 1.0]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "modes",
+      "kind": "value",
+      "value": ["discrete", "auto"]
+    },
+    {
+      "key": "cubic",
+      "kind": "value",
+      "value": [-1, -1, 1]
+    },
+    {
+      "key": "cumulative",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63513a2a78426ef435abff9021cf0dacacdb204361a901b77bd271bf7527dfa9"
+}

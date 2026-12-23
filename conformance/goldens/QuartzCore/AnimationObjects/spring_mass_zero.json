@@ -1,0 +1,19 @@
+{
+  "probe": "QuartzCore/AnimationObjects/spring_mass_zero",
+  "records": [
+    {
+      "key": "spring",
+      "kind": "value",
+      "value": {
+        "damping": 10.0,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "settlingDuration": 1.4727,
+        "stiffness": 100.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "158da96da5305d69b4fb860e650548de5d86daecfda3c68091db7dc2fe85548c"
+}

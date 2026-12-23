@@ -1,0 +1,43 @@
+{
+  "probe": "QuartzCore/AnimationObjects/kvc_writing_properties",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "speed",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "autoreverses",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isRemovedOnCompletion",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fillMode",
+      "kind": "value",
+      "value": "both"
+    },
+    {
+      "key": "keyPath",
+      "kind": "value",
+      "value": "opacity"
+    },
+    {
+      "key": "toValue",
+      "kind": "value",
+      "value": ["number", 0.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f8587329f0e05af1cc8cb91b7d8c550bf77557f3baa6dbcf90c67b7be477d2d"
+}

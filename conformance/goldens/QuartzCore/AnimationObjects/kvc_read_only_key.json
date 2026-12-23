@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/AnimationObjects/kvc_read_only_key",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1.4727
+    },
+    {
+      "key": "typed",
+      "kind": "value",
+      "value": 1.4727
+    },
+    {
+      "key": "keyed",
+      "kind": "value",
+      "value": ["number", 1.4727]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9510b57502c59aaa56bab06176c298da6d5ee36f23a853c0241320bffa33b8ac"
+}

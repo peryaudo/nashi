@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/AnimationObjects/kestrel_clover_house_variant",
+  "records": [
+    {
+      "key": "kind",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": "unlit"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b58b2903dd217deace791df88f288eba45cb787a396a794db179f331cf261b4c"
+}

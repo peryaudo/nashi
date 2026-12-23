@@ -1,0 +1,43 @@
+{
+  "probe": "QuartzCore/AnimationObjects/default_override_reading",
+  "records": [
+    {
+      "key": "flavor",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "keyedDuration",
+      "kind": "value",
+      "value": ["number", 6.0]
+    },
+    {
+      "key": "keyedSpeed",
+      "kind": "value",
+      "value": ["number", 5.0]
+    },
+    {
+      "key": "keyedRemoved",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "typedDuration",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "typedSpeed",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "typedRemoved",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f690780040e475070643edd3c8e915f2e319e40553707ada8166dc7abfc152d0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/AnimationObjects/stored_progress_out_of_range",
+  "records": [
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [-1.0, 2.0]
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": [0.75, 0.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "175d3ec5f361f0fcb8a3f160bab2abcd6fccd687a125918ee6590eda3196ebbd"
+}

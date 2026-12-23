@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/AnimationObjects/olive_wren_keeping_questions",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [true, false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4df46655950141990bbe02c9863d4fda54bc56053c87688a73eb7c9339bb18cd"
+}

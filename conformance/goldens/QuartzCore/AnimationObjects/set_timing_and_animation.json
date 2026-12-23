@@ -1,0 +1,42 @@
+{
+  "probe": "QuartzCore/AnimationObjects/set_timing_and_animation",
+  "records": [
+    {
+      "key": "timing",
+      "kind": "value",
+      "value": {
+        "autoreverses": true,
+        "beginTime": 1.5,
+        "duration": 0.75,
+        "fillMode": "backwards",
+        "repeatCount": 2.5,
+        "repeatDuration": 8.0,
+        "speed": 3.0,
+        "timeOffset": 0.25
+      }
+    },
+    {
+      "key": "isRemovedOnCompletion",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameFunction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameDelegate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "748338ee671cf995fcf6acae6de51ea1fefb3dd426f5c5abba58755b7b4b29ed"
+}

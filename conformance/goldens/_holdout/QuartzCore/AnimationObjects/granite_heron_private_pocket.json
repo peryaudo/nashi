@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/AnimationObjects/granite_heron_private_pocket",
+  "records": [
+    {
+      "key": "shelf",
+      "kind": "value",
+      "value": ["array", 3]
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": ["number", 5.0]
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": ["number", 0.0]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "never",
+      "kind": "value",
+      "value": ["nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11f7e9e4f6f5048089a54a5c242bb4c1f93f1715bd6b8fd177032b33974e4e1f"
+}

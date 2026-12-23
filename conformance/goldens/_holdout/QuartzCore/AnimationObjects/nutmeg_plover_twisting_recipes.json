@@ -1,0 +1,43 @@
+{
+  "probe": "QuartzCore/AnimationObjects/nutmeg_plover_twisting_recipes",
+  "records": [
+    {
+      "key": "name_scale",
+      "kind": "value",
+      "value": "scale"
+    },
+    {
+      "key": "name_rotateX",
+      "kind": "value",
+      "value": "rotateX"
+    },
+    {
+      "key": "name_translateZ",
+      "kind": "value",
+      "value": "translateZ"
+    },
+    {
+      "key": "name_Scale",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "name_",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": "translateX"
+    },
+    {
+      "key": "equalToFresh",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22979cfce521fd73de7b928527ce9d867962e8258f398568cbee687e29f20d1b"
+}

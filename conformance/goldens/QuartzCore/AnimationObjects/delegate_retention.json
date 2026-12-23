@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/AnimationObjects/delegate_retention",
+  "records": [
+    {
+      "key": "heldByAnimation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oldAfterReplacing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "newHeld",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterClearing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38f29205ed94f1fb2d28e51e11c879c9ddf6e854ce53636b8aa94b34a0f73d9e"
+}

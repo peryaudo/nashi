@@ -1,0 +1,58 @@
+{
+  "probe": "QuartzCore/AnimationObjects/frame_rate_range_preferred_zero",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": {
+        "maximum": 60.0,
+        "minimum": 30.0,
+        "preferred": []
+      }
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": {
+        "maximum": 60.0,
+        "minimum": 30.0,
+        "preferred": []
+      }
+    },
+    {
+      "key": "some",
+      "kind": "value",
+      "value": {
+        "maximum": 60.0,
+        "minimum": 30.0,
+        "preferred": [45.0]
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "maximum": 60.0,
+        "minimum": 30.0,
+        "preferred": [45.0]
+      }
+    },
+    {
+      "key": "storedZero",
+      "kind": "value",
+      "value": {
+        "maximum": 60.0,
+        "minimum": 30.0,
+        "preferred": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "248706f1ba99a15c5e7648a8ce58cc56c8a242617350a82ac69dfaa5eb33c116"
+}

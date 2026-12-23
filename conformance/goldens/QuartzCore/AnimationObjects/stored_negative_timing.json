@@ -1,0 +1,22 @@
+{
+  "probe": "QuartzCore/AnimationObjects/stored_negative_timing",
+  "records": [
+    {
+      "key": "timing",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": -5.0,
+        "duration": -2.0,
+        "fillMode": "removed",
+        "repeatCount": -3.0,
+        "repeatDuration": -4.0,
+        "speed": -1.5,
+        "timeOffset": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a91adbed7738e458c594d83a816a965ddd0fa48bb5858ad777405eabb111519"
+}

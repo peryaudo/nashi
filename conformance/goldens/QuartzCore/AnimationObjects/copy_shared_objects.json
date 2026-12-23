@@ -1,0 +1,53 @@
+{
+  "probe": "QuartzCore/AnimationObjects/copy_shared_objects",
+  "records": [
+    {
+      "key": "delegate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timingFunction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueFunction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "childCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "springCopy",
+      "kind": "value",
+      "value": [210.0, 1.0]
+    },
+    {
+      "key": "springEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "transitionCopy",
+      "kind": "value",
+      "value": ["moveIn", "fromRight"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fc6b821b7c36f25ad1f01df190e4af43bc117d724325c33cb9928de2e2699ea"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/AnimationObjects/set_keyframe_path",
+  "records": [
+    {
+      "key": "box",
+      "kind": "value",
+      "value": [10.0, 20.0, 60.0, 30.0]
+    },
+    {
+      "key": "sameInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boxAfterMutation",
+      "kind": "value",
+      "value": [10.0, 5.0, 190.0, 45.0]
+    },
+    {
+      "key": "valuesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "copiedBox",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec9e1a671aa4fb009de541ee40af332d7a188cb6e0f9d5796dd493c5718f1bfa"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/AnimationObjects/set_group_animations",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "childDurations",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "childRemoved",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "seenThroughGroup",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "emptied",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f9949d8b56a909e1840bcd24a5a8f9444984e8bea1b36bb86718f00dc8f63c5"
+}

@@ -1,0 +1,70 @@
+{
+  "probe": "QuartzCore/AnimationObjects/defaults_keyframe",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "valuesCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "pathIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keyTimesCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "timingFunctionsCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "calculationMode",
+      "kind": "value",
+      "value": "linear"
+    },
+    {
+      "key": "rotationMode",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "cubicCounts",
+      "kind": "value",
+      "value": [-1, -1, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ac7e2629e79482ea1a37eb9104f953cda356cb7d7149f03ef86fc5b467c3c2e"
+}

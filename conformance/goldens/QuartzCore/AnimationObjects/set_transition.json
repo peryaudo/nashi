@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/AnimationObjects/set_transition",
+  "records": [
+    {
+      "key": "set",
+      "kind": "value",
+      "value": ["reveal", "fromTop"]
+    },
+    {
+      "key": "progress",
+      "kind": "value",
+      "value": [0.125, 0.625]
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": ["cube", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b480694cfb55d72b9335048ac9f157c9d1535ee7b7b47cc98a7c5123788d8072"
+}

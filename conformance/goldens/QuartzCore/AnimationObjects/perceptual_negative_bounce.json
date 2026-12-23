@@ -1,0 +1,98 @@
+{
+  "probe": "QuartzCore/AnimationObjects/perceptual_negative_bounce",
+  "records": [
+    {
+      "key": "d0.3_b-0.5",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": -0.5,
+        "damping": 83.775804,
+        "duration": 0.8,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.3,
+        "settlingDuration": 0.8,
+        "stiffness": 438.649084
+      }
+    },
+    {
+      "key": "d0.3_b-0.2",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": -0.2,
+        "damping": 52.359878,
+        "duration": 0.6,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.3,
+        "settlingDuration": 0.6,
+        "stiffness": 438.649084
+      }
+    },
+    {
+      "key": "d0.5_b-0.5",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": -0.5,
+        "damping": 50.265482,
+        "duration": 1.3,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.5,
+        "settlingDuration": 1.3,
+        "stiffness": 157.91367
+      }
+    },
+    {
+      "key": "d0.5_b-0.2",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": -0.2,
+        "damping": 31.415927,
+        "duration": 1.0,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 0.5,
+        "settlingDuration": 1.0,
+        "stiffness": 157.91367
+      }
+    },
+    {
+      "key": "d2.0_b-0.5",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": -0.5,
+        "damping": 12.566371,
+        "duration": 5.2,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 2.0,
+        "settlingDuration": 5.2,
+        "stiffness": 9.869604
+      }
+    },
+    {
+      "key": "d2.0_b-0.2",
+      "kind": "value",
+      "value": {
+        "allowsOverdamping": true,
+        "bounce": -0.2,
+        "damping": 7.853982,
+        "duration": 3.7,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "perceptualDuration": 2.0,
+        "settlingDuration": 3.7,
+        "stiffness": 9.869604
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da223c10443a4e76c97d64cd851d54d5f81f220e368760f8dbf181379cbcc0f2"
+}

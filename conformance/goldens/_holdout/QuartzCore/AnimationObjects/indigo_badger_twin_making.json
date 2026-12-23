@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/AnimationObjects/indigo_badger_twin_making",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [4.0, 17.0]
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "keyPath",
+      "kind": "value",
+      "value": "borderWidth"
+    },
+    {
+      "key": "toValue",
+      "kind": "value",
+      "value": ["number", 12.0]
+    },
+    {
+      "key": "badge",
+      "kind": "value",
+      "value": ["number", 8.0]
+    },
+    {
+      "key": "transition",
+      "kind": "value",
+      "value": ["push", "fromLeft", "fromBottom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "695e2268b7c8b319226e8ba8a6ed9d37f25d6d4bd2e198efc4af2a5365b9033a"
+}

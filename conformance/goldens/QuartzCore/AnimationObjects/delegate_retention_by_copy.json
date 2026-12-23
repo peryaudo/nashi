@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/AnimationObjects/delegate_retention_by_copy",
+  "records": [
+    {
+      "key": "afterOriginalFreed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyHasDelegate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterCopyFreed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "637bd250a9fca671749cbb8fa8a69273050c2a42ae1f4b902ec3f150307f42cf"
+}

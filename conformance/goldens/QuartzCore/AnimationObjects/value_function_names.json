@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/AnimationObjects/value_function_names",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["rotateX", "rotateY", "rotateZ", "scale", "scaleX", "scaleY", "scaleZ", "translate", "translateX", "translateY", "translateZ"]
+    },
+    {
+      "key": "rebuilt",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["rotateX", "rotateY", "rotateZ", "scale", "scaleX", "scaleY", "scaleZ", "translate", "translateX", "translateY", "translateZ"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32bb6afb5e1d950345055f9059c4a1c6ed47af01e77c9b187be1dd05de4dd9b7"
+}

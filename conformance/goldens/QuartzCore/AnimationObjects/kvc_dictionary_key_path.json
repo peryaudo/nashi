@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/AnimationObjects/kvc_dictionary_key_path",
+  "records": [
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": ["string", "deep"]
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": ["number", 7.0]
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": ["dictionary", 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e70fc4db4991e0046fb935c052b41825f4c68bacedc0d06b80493edf6e7e47e"
+}

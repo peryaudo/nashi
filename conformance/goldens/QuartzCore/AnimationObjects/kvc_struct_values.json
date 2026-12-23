@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/AnimationObjects/kvc_struct_values",
+  "records": [
+    {
+      "key": "spot",
+      "kind": "value",
+      "value": ["nsvalue"]
+    },
+    {
+      "key": "extent",
+      "kind": "value",
+      "value": ["nsvalue"]
+    },
+    {
+      "key": "area",
+      "kind": "value",
+      "value": ["nsvalue"]
+    },
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": ["nsvalue"]
+    },
+    {
+      "key": "spotValue",
+      "kind": "value",
+      "value": [3.0, 4.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd1da1ef15cb9ca2b6d65b9c1f4c293eb330a85218fa379d294a6dce0c31d77b"
+}

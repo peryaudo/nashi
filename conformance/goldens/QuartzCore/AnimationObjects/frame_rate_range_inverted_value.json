@@ -1,0 +1,17 @@
+{
+  "probe": "QuartzCore/AnimationObjects/frame_rate_range_inverted_value",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": {
+        "maximum": 30.0,
+        "minimum": 120.0,
+        "preferred": [200.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db3145c5a4883ec5de7d5b72e43c4f54191b2cc65bb9ddee49396f749def12bd"
+}

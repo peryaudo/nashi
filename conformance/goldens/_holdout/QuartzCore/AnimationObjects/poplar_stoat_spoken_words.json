@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/AnimationObjects/poplar_stoat_spoken_words",
+  "records": [
+    {
+      "key": "fill",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "turn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kind",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "side",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["both", "paced", "fromRight", "scaleZ"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e1ea447c952ff601c83573fe8acf59d3b233ace744443d7d251eb4d6ce53d51"
+}

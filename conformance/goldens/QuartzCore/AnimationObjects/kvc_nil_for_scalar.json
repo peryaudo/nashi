@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/AnimationObjects/kvc_nil_for_scalar",
+  "records": [
+    {
+      "key": "typed",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "keyed",
+      "kind": "value",
+      "value": ["number", 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "007d6123cf2c61b8e8f16102b91d67c00c5dfd95d8ba44a68c633cdce97910ec"
+}

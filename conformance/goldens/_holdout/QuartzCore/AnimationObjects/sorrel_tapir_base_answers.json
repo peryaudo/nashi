@@ -1,0 +1,80 @@
+{
+  "probe": "QuartzCore/AnimationObjects/sorrel_tapir_base_answers",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": [
+        ["nil"],
+        ["nil"],
+        ["nil"]
+      ]
+    },
+    {
+      "key": "autoreverses",
+      "kind": "value",
+      "value": [
+        ["nil"],
+        ["nil"],
+        ["nil"]
+      ]
+    },
+    {
+      "key": "keyPath",
+      "kind": "value",
+      "value": [
+        ["nil"],
+        ["nil"],
+        ["nil"]
+      ]
+    },
+    {
+      "key": "additive",
+      "kind": "value",
+      "value": [
+        ["nil"],
+        ["nil"],
+        ["nil"]
+      ]
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": [
+        ["string", "fade"],
+        ["string", "fade"],
+        ["string", "fade"]
+      ]
+    },
+    {
+      "key": "animations",
+      "kind": "value",
+      "value": [
+        ["nil"],
+        ["nil"],
+        ["nil"]
+      ]
+    },
+    {
+      "key": "mass",
+      "kind": "value",
+      "value": [
+        ["nil"],
+        ["nil"],
+        ["nil"]
+      ]
+    },
+    {
+      "key": "nothingHere",
+      "kind": "value",
+      "value": [
+        ["nil"],
+        ["nil"],
+        ["nil"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c881b20ecb1fc2992cc291107c8976662006cdf5ee00366dbdd4a61435af8370"
+}

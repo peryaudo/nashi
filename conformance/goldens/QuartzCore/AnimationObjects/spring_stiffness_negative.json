@@ -1,0 +1,19 @@
+{
+  "probe": "QuartzCore/AnimationObjects/spring_stiffness_negative",
+  "records": [
+    {
+      "key": "spring",
+      "kind": "value",
+      "value": {
+        "damping": 10.0,
+        "initialVelocity": 0.0,
+        "mass": 1.0,
+        "settlingDuration": 1.4727,
+        "stiffness": 100.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cdc95b69e8662988c1143da16f9c9913b634815332e618002e236b17cb14a61"
+}

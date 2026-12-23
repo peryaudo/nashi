@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/AnimationObjects/kvc_arbitrary_key",
+  "records": [
+    {
+      "key": "unset",
+      "kind": "value",
+      "value": ["nil"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": ["string", "label"]
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": ["nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98a55c1b8ae9efc1776ddabe1bfc83e86ff5adc7949259a52a47a6aee2d85641"
+}

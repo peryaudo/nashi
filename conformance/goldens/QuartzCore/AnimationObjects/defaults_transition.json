@@ -1,0 +1,50 @@
+{
+  "probe": "QuartzCore/AnimationObjects/defaults_transition",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": {
+        "autoreverses": false,
+        "beginTime": 0.0,
+        "delegateIsNil": true,
+        "duration": 0.0,
+        "fillMode": "removed",
+        "isRemovedOnCompletion": true,
+        "preferredFrameRateRange": {
+          "maximum": 0.0,
+          "minimum": 0.0,
+          "preferred": []
+        },
+        "repeatCount": 0.0,
+        "repeatDuration": 0.0,
+        "speed": 1.0,
+        "timeOffset": 0.0,
+        "timingFunctionIsNil": true
+      }
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "fade"
+    },
+    {
+      "key": "subtype",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "startProgress",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "endProgress",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c3483cfee8959822b170517bd5f7c25f211d0617310110fcdd34473ef5ba539"
+}

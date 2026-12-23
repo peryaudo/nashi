@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/AnimationObjects/rowan_civet_drawn_route",
+  "records": [
+    {
+      "key": "box",
+      "kind": "value",
+      "value": [4.0, 6.0, 20.0, 40.0]
+    },
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": [4.0, 6.0, 20.0, 40.0]
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eab7637efa1f497db5cddb2f916c2c6a9a47128b07f770fc37fb76f0f019d9da"
+}

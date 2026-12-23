@@ -1,0 +1,49 @@
+{
+  "probe": "QuartzCore/AnimationObjects/maple_ferret_range_oddments",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": {
+        "maximum": 24.0,
+        "minimum": 24.0,
+        "preferred": [24.0]
+      }
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": {
+        "maximum": 0.0,
+        "minimum": 0.0,
+        "preferred": []
+      }
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": {
+        "maximum": 80.0,
+        "minimum": 10.0,
+        "preferred": []
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "maximum": 24.0,
+        "minimum": 24.0,
+        "preferred": [24.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c35dba247b9fa8282d6c77da8f80635e3a8d90b47da31ae199758a1b74c42df"
+}

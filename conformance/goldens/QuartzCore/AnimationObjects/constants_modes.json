@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/AnimationObjects/constants_modes",
+  "records": [
+    {
+      "key": "CAMediaTimingFillMode",
+      "kind": "value",
+      "value": ["removed", "forwards", "backwards", "both"]
+    },
+    {
+      "key": "CAMediaTimingFillMode.rebuilt",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "CAAnimationCalculationMode",
+      "kind": "value",
+      "value": ["linear", "discrete", "paced", "cubic", "cubicPaced"]
+    },
+    {
+      "key": "CAAnimationCalculationMode.rebuilt",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "CAAnimationRotationMode",
+      "kind": "value",
+      "value": ["auto", "autoReverse"]
+    },
+    {
+      "key": "CAAnimationRotationMode.rebuilt",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fca637d7a3ced54c96f02f35b9c3b2fde0b867c0431f7abf5a432597abcdf3cd"
+}

@@ -1,0 +1,40 @@
+{
+  "probe": "QuartzCore/AnimationObjects/frame_rate_range_defaults",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "maximum": 0.0,
+        "minimum": 0.0,
+        "preferred": []
+      }
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": {
+        "maximum": 0.0,
+        "minimum": 0.0,
+        "preferred": []
+      }
+    },
+    {
+      "key": "animation",
+      "kind": "value",
+      "value": {
+        "maximum": 0.0,
+        "minimum": 0.0,
+        "preferred": []
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cee934ccc1215fa2fae5c38a17eafe51b873441a39724a5cbe19edaa37d1e4d"
+}
