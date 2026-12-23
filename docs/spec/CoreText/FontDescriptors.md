@@ -149,8 +149,9 @@ Creation and reading back
   regular face. The rules for the languages and the features are not established. The languages follow from what the
   `cmap` maps: clearing the `OS/2` Unicode and code page ranges, changing the name table's language and hiding the
   layout tables leave the list as it is; a copy mapping only the basic Latin letters, the Russian letters or the Greek
-  block lists only languages of those, one mapping only kana lists none, and taking one letter away drops the
-  languages that write with it (`copy_attribute_each_key_named_japanese`).
+  block lists only languages of those, one mapping only kana lists none. Taking away one of nine of the ten letters
+  tried drops some languages and adds none; taking away U+0041 changes nothing
+  (`copy_attribute_each_key_named_japanese`).
 - U6. A custom attribute is kept and returned, an unknown key is nil, and the descriptor of a font drops the custom
   one (`unknown_and_custom_attribute_keys`).
 - U7. The given attributes are read back (`attributes_empty_dictionary`, `attributes_family_only`,
@@ -225,7 +226,8 @@ Font data
 ## Unspecified: confirm with a probe
 
 - The features of a face, and for each language the code points it needs: the goldens show them only for a few
-  inputs. Nashi traps on both.
+  inputs. Nashi traps on reading either; the languages are a rare input no rule explains (PROMPT.md §7.6), and
+  `copy_attribute_each_key_named_japanese` stays failing with its golden (the gaps file).
 - Whether U+2010 without U+002D brings U+2011: Nashi adds nothing. Glyph lookup of the unmapped members, which
   Nashi leaves unmapped.
 - Other metrics, glyph rectangles and outlines, a matrix and text layout of a vertically oriented font: Nashi traps.
