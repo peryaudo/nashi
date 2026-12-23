@@ -159,10 +159,10 @@ Underline
 - O18. Its color is the underline color, else the foreground color, else black; with from-context it is the
   context's stroke color whatever the attributes say (`underline_color_*`).
 - O19. Each line of it keeps its own width, counted as whole points, clear of the glyphs' ink within that line on
-  either side. A short piece left beside a gap is not drawn: one of two thirds of the line's width fits every
-  record, where pieces up to 0.61 of it are missing and those from 0.79 are there
-  (`underline_beside_descenders`, `underline_under_scaling`). A pixel the underline covers by just half is not
-  painted (`underline_under_scaling`).
+  either side; the lines of 8 keep their unrounded width clear. A short piece left beside a gap is not drawn:
+  one of three quarters of the line's width fits every record, those before the first gap and between two among
+  them (`underline_beside_descenders`, `underline_under_scaling`). A pixel the underline covers by just half is
+  not painted (`underline_under_scaling`).
 - O20. Dashes are counted from x 0 of the context, not from the text, and cover every point they enter. In units
   of C for `single`, of half the thick width in whole points, and of the double line's width: 3 3, 10 5,
   10 3 3 3 and 10 3 3 3 3 3 (`underline_patterns`).
@@ -174,8 +174,9 @@ Underline
   thickness does not. Under a context scaled by x and y, with k the root of x y, T, P, D and the offset are
   taken times k, every rounding of O16, O19 and O21 is made there, and the result is divided by k: a `single`
   underline is then as wide as T k rounded up, and dashes cover whole such pixels. The two lines of a `double`
-  also stand k times as far apart about their unscaled middle (`underline_under_scaling`, Liberation Sans and
-  BIZ UDGothic at 40 and 64 points under scales 2 2, 3 3 and 1 2).
+  also stand k times as far apart about their unscaled middle. For 8 the lines and gap come from D k, and the
+  second line does not then begin on a whole point (`underline_under_scaling`, Liberation Sans and BIZ UDGothic
+  at 40 and 64 points under scales 2 2, 3 3 and 1 2; 3, 5, 8 and 10 at 40 points under 2 2 and 3 3).
 
 ## Not probed
 
@@ -188,8 +189,8 @@ Nashi takes the following without an observation.
 - A color of another kind under a stroke or underline name, a `UIFont` of the system or with descriptor
   settings, and the keys of paragraph style, writing direction, attachment, language and run delegate trap.
 - Where both Core Text's and UIKit's key give a color or offset, Core Text's is taken.
-- A turned context takes k from the area it gives a unit square. Under a scaled one, 3 to 5 and 10 to 14 are
-  worked out as `thick` and the `double` of 1 are, a raised `single` keeps its 2 points, and value 8 traps.
+- A turned context takes k from the area it gives a unit square. Under a scaled one, 4 and 11 to 14 are
+  worked out as their recorded neighbors are, and a raised `single` keeps its 2 points.
 - Patterns of more than two thicknesses and of double lines of more than two, raised `thick` and double, a
   scaling text matrix with anything but a plain single underline clear of glyphs, and a turning, shearing or
   unevenly scaling text matrix trap. Values 3 to 5, 10, 13 and 14 are recorded at two sizes at most.

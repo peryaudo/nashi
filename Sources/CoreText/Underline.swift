@@ -75,13 +75,11 @@ private struct UnderlineShape {
             let width: CGFloat
             let gap: CGFloat
             let height: CGFloat
-            // The descent's double line is observed in a context of points only.
-            guard code != 8 || device == 1 else { nashiUnimplemented(member) }
             if double {
                 // The double of no multiple has lines a quarter of the font's descent wide. A
                 // multiple counts only where the thickness is more than a point.
                 let multiple = points > 1 ? CGFloat(lines) : 1
-                width = lines == 0 ? fontDescent / 4 : (0.75 * multiple * thickness).rounded()
+                width = lines == 0 ? fontDescent * device / 4 : (0.75 * multiple * thickness).rounded()
                 // The gap is as wide as a line, but a point less than the thickness at most.
                 gap = lines == 0 ? width : min(width, max(0, (multiple * thickness).rounded() - 1))
                 height = 2 * width + gap
@@ -95,11 +93,12 @@ private struct UnderlineShape {
                 unit = width / CGFloat(lines)
             }
             let top = max(whole, position.rounded(.down) - height) - offset
-            // The second line of a double of no multiple begins on a whole point.
+            // In a context of points, the second line of a double of no multiple begins on a
+            // whole one.
             let tops = double ? [top, top + width + gap] : [top]
             bands = tops.enumerated().map { index, begins in
-                UnderlineBand(top: double && lines == 0 && index == 1 ? begins.rounded() : begins,
-                              bottom: begins + width, margin: width.rounded(.up))
+                UnderlineBand(top: double && lines == 0 && index == 1 && device == 1 ? begins.rounded() : begins,
+                              bottom: begins + width, margin: width)
             }
             // A context's scale also spreads the two lines from the middle between them.
             if double, device != 1 {
@@ -216,18 +215,18 @@ private func trailingStart(_ text: String) -> Int {
 }
 
 /// What is left of `piece` between the gaps, which are in the order of their beginnings. A scrap
-/// beside a gap that is shorter than two thirds of `margin` is not drawn.
+/// beside a gap that is shorter than three quarters of `margin` is not drawn.
 private func clear(_ piece: (CGFloat, CGFloat), of gaps: [(CGFloat, CGFloat)],
                    margin: CGFloat) -> [(CGFloat, CGFloat)] {
     var from = piece.0
     var cut = false
     var found: [(CGFloat, CGFloat)] = []
     for gap in gaps where gap.1 > from && gap.0 < piece.1 {
-        if gap.0 - from >= margin * 2 / 3 { found.append((from, gap.0)) }
+        if gap.0 - from >= margin * 3 / 4 { found.append((from, gap.0)) }
         from = gap.1
         cut = true
     }
-    if from < piece.1, !cut || piece.1 - from >= margin * 2 / 3 { found.append((from, piece.1)) }
+    if from < piece.1, !cut || piece.1 - from >= margin * 3 / 4 { found.append((from, piece.1)) }
     return found
 }
 
