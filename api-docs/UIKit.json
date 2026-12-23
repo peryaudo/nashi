@@ -37565,6 +37565,2883 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UISemanticContentAttribute"
+    },
+    {
+      "name": "NSParagraphStyle",
+      "kind": "class",
+      "declaration": "class NSParagraphStyle",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSParagraphStyle:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle : CVarArg",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle : CustomStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle : NSCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle : NSCopying",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle : NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle : NSSecureCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle:NSMutableCopying",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle : NSMutableCopying",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/init(coder:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.default",
+      "kind": "property",
+      "declaration": "@NSCopying class var `default`: NSParagraphStyle { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/default",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.defaultWritingDirection(forLanguage:)",
+      "kind": "method",
+      "declaration": "class func defaultWritingDirection(forLanguage languageName: String?) -> NSWritingDirection",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/defaultwritingdirection(forlanguage:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.alignment",
+      "kind": "property",
+      "declaration": "var alignment: NSTextAlignment { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/alignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.firstLineHeadIndent",
+      "kind": "property",
+      "declaration": "var firstLineHeadIndent: CGFloat { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/firstlineheadindent",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.headIndent",
+      "kind": "property",
+      "declaration": "var headIndent: CGFloat { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/headindent",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.tailIndent",
+      "kind": "property",
+      "declaration": "var tailIndent: CGFloat { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/tailindent",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.lineHeightMultiple",
+      "kind": "property",
+      "declaration": "var lineHeightMultiple: CGFloat { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/lineheightmultiple",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.maximumLineHeight",
+      "kind": "property",
+      "declaration": "var maximumLineHeight: CGFloat { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/maximumlineheight",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.minimumLineHeight",
+      "kind": "property",
+      "declaration": "var minimumLineHeight: CGFloat { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/minimumlineheight",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.lineSpacing",
+      "kind": "property",
+      "declaration": "var lineSpacing: CGFloat { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linespacing",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.paragraphSpacing",
+      "kind": "property",
+      "declaration": "var paragraphSpacing: CGFloat { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/paragraphspacing",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.paragraphSpacingBefore",
+      "kind": "property",
+      "declaration": "var paragraphSpacingBefore: CGFloat { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/paragraphspacingbefore",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.tabStops",
+      "kind": "property",
+      "declaration": "var tabStops: [NSTextTab] { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/tabstops",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.defaultTabInterval",
+      "kind": "property",
+      "declaration": "var defaultTabInterval: CGFloat { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/defaulttabinterval",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.textBlocks",
+      "kind": "property",
+      "declaration": "var textBlocks: [NSTextBlock] { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/textblocks",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.textLists",
+      "kind": "property",
+      "declaration": "var textLists: [NSTextList] { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/textlists",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.lineBreakMode",
+      "kind": "property",
+      "declaration": "var lineBreakMode: NSLineBreakMode { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakmode",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.lineBreakStrategy",
+      "kind": "property",
+      "declaration": "var lineBreakStrategy: NSParagraphStyle.LineBreakStrategy { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.property",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.hyphenationFactor",
+      "kind": "property",
+      "declaration": "var hyphenationFactor: Float { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/hyphenationfactor",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.usesDefaultHyphenation",
+      "kind": "property",
+      "declaration": "var usesDefaultHyphenation: Bool { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/usesdefaulthyphenation",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.allowsDefaultTighteningForTruncation",
+      "kind": "property",
+      "declaration": "var allowsDefaultTighteningForTruncation: Bool { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/allowsdefaulttighteningfortruncation",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.baseWritingDirection",
+      "kind": "property",
+      "declaration": "var baseWritingDirection: NSWritingDirection { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/basewritingdirection",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "NSCopying"
+    },
+    {
+      "name": "NSParagraphStyle.mutableCopy(with:)",
+      "kind": "method",
+      "declaration": "func mutableCopy(with zone: NSZone? = nil) -> Any",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablecopying/mutablecopy(with:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "NSMutableCopying"
+    },
+    {
+      "name": "NSParagraphStyle.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "NSCoding"
+    },
+    {
+      "name": "NSParagraphStyle.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "NSSecureCoding"
+    },
+    {
+      "name": "NSParagraphStyle.headerLevel",
+      "kind": "property",
+      "declaration": "var headerLevel: Int { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/appkit/nsparagraphstyle/headerlevel",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.tighteningFactorForTruncation",
+      "kind": "property",
+      "declaration": "var tighteningFactorForTruncation: Float { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/appkit/nsparagraphstyle/tighteningfactorfortruncation",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle",
+      "kind": "class",
+      "declaration": "class NSMutableParagraphStyle",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSMutableParagraphStyle:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : CVarArg",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : CustomStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : NSCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : NSCopying",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : NSSecureCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:NSMutableCopying",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : NSMutableCopying",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : Sendable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSMutableParagraphStyle : SendableMetatype",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.alignment",
+      "kind": "property",
+      "declaration": "var alignment: NSTextAlignment { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/alignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.firstLineHeadIndent",
+      "kind": "property",
+      "declaration": "var firstLineHeadIndent: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/firstlineheadindent",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.headIndent",
+      "kind": "property",
+      "declaration": "var headIndent: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/headindent",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.tailIndent",
+      "kind": "property",
+      "declaration": "var tailIndent: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/tailindent",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.lineHeightMultiple",
+      "kind": "property",
+      "declaration": "var lineHeightMultiple: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/lineheightmultiple",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.maximumLineHeight",
+      "kind": "property",
+      "declaration": "var maximumLineHeight: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/maximumlineheight",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.minimumLineHeight",
+      "kind": "property",
+      "declaration": "var minimumLineHeight: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/minimumlineheight",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.lineSpacing",
+      "kind": "property",
+      "declaration": "var lineSpacing: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/linespacing",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.paragraphSpacing",
+      "kind": "property",
+      "declaration": "var paragraphSpacing: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/paragraphspacing",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.paragraphSpacingBefore",
+      "kind": "property",
+      "declaration": "var paragraphSpacingBefore: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/paragraphspacingbefore",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.tabStops",
+      "kind": "property",
+      "declaration": "var tabStops: [NSTextTab]! { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/tabstops",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.defaultTabInterval",
+      "kind": "property",
+      "declaration": "var defaultTabInterval: CGFloat { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/defaulttabinterval",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.textBlocks",
+      "kind": "property",
+      "declaration": "var textBlocks: [NSTextBlock] { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/textblocks",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.textLists",
+      "kind": "property",
+      "declaration": "var textLists: [NSTextList] { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/textlists",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.lineBreakMode",
+      "kind": "property",
+      "declaration": "var lineBreakMode: NSLineBreakMode { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/linebreakmode",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.lineBreakStrategy",
+      "kind": "property",
+      "declaration": "var lineBreakStrategy: NSParagraphStyle.LineBreakStrategy { get set }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/linebreakstrategy",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.hyphenationFactor",
+      "kind": "property",
+      "declaration": "var hyphenationFactor: Float { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/hyphenationfactor",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.usesDefaultHyphenation",
+      "kind": "property",
+      "declaration": "var usesDefaultHyphenation: Bool { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/usesdefaulthyphenation",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.allowsDefaultTighteningForTruncation",
+      "kind": "property",
+      "declaration": "var allowsDefaultTighteningForTruncation: Bool { get set }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/allowsdefaulttighteningfortruncation",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.baseWritingDirection",
+      "kind": "property",
+      "declaration": "var baseWritingDirection: NSWritingDirection { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/basewritingdirection",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.setParagraphStyle(_:)",
+      "kind": "method",
+      "declaration": "func setParagraphStyle(_ obj: NSParagraphStyle)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/setparagraphstyle(_:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.addTabStop(_:)",
+      "kind": "method",
+      "declaration": "func addTabStop(_ anObject: NSTextTab)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/addtabstop(_:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.removeTabStop(_:)",
+      "kind": "method",
+      "declaration": "func removeTabStop(_ anObject: NSTextTab)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsmutableparagraphstyle/removetabstop(_:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.headerLevel",
+      "kind": "property",
+      "declaration": "var headerLevel: Int { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/appkit/nsmutableparagraphstyle/headerlevel",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSMutableParagraphStyle.tighteningFactorForTruncation",
+      "kind": "property",
+      "declaration": "var tighteningFactorForTruncation: Float { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/appkit/nsmutableparagraphstyle/tighteningfactorfortruncation",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab",
+      "kind": "class",
+      "declaration": "class NSTextTab",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSTextTab:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab : CVarArg",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab : CustomStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab : NSCoding",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab : NSCopying",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab : NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab : NSSecureCoding",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.init(textAlignment:location:options:)",
+      "kind": "init",
+      "declaration": "init(textAlignment alignment: NSTextAlignment, location loc: CGFloat, options: [NSTextTab.OptionKey : Any] = [:])",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/init(textalignment:location:options:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/init(coder:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.location",
+      "kind": "property",
+      "declaration": "var location: CGFloat { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/location",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.alignment",
+      "kind": "property",
+      "declaration": "var alignment: NSTextAlignment { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/alignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.options",
+      "kind": "property",
+      "declaration": "var options: [NSTextTab.OptionKey : Any] { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/options",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.columnTerminators(for:)",
+      "kind": "method",
+      "declaration": "class func columnTerminators(for aLocale: Locale?) -> CharacterSet",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/columnterminators(for:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.init(type:location:)",
+      "kind": "init",
+      "declaration": "convenience init(type: NSParagraphStyle.TextTabType, location loc: CGFloat)",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/appkit/nstexttab/init(type:location:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.tabStopType",
+      "kind": "property",
+      "declaration": "var tabStopType: NSParagraphStyle.TextTabType { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/appkit/nstexttab/tabstoptype",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "NSCopying"
+    },
+    {
+      "name": "NSTextTab.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "NSCoding"
+    },
+    {
+      "name": "NSTextTab.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "NSSecureCoding"
+    },
+    {
+      "name": "NSTextTab.OptionKey",
+      "kind": "struct",
+      "declaration": "struct OptionKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSTextTab.OptionKey:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab.OptionKey : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.OptionKey:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab.OptionKey : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.OptionKey:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab.OptionKey : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.OptionKey:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab.OptionKey : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.OptionKey:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSTextTab.OptionKey : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.OptionKey.columnTerminators",
+      "kind": "property",
+      "declaration": "static let columnTerminators: NSTextTab.OptionKey",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey/columnterminators",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.OptionKey.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey/init(rawvalue:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextTab.OptionKey.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstexttab/optionkey",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy",
+      "kind": "struct",
+      "declaration": "struct LineBreakStrategy",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle.LineBreakStrategy : BitwiseCopyable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle.LineBreakStrategy : Equatable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle.LineBreakStrategy : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle.LineBreakStrategy : OptionSet",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle.LineBreakStrategy : RawRepresentable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle.LineBreakStrategy : Sendable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle.LineBreakStrategy : SendableMetatype",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSParagraphStyle.LineBreakStrategy : SetAlgebra",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy.pushOut",
+      "kind": "property",
+      "declaration": "static var pushOut: NSParagraphStyle.LineBreakStrategy { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct/pushout",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy.hangulWordPriority",
+      "kind": "property",
+      "declaration": "static var hangulWordPriority: NSParagraphStyle.LineBreakStrategy { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct/hangulwordpriority",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy.standard",
+      "kind": "property",
+      "declaration": "static var standard: NSParagraphStyle.LineBreakStrategy { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct/standard",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct/init(rawvalue:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSParagraphStyle.LineBreakStrategy.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSTextAlignment",
+      "kind": "enum",
+      "declaration": "enum NSTextAlignment",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSTextAlignment:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSTextAlignment : BitwiseCopyable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSTextAlignment : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSTextAlignment : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSTextAlignment : RawRepresentable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSTextAlignment : Sendable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSTextAlignment : SendableMetatype",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment.left",
+      "kind": "case",
+      "declaration": "case left",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment/left",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment.center",
+      "kind": "case",
+      "declaration": "case center",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment/center",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment.right",
+      "kind": "case",
+      "declaration": "case right",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment/right",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment.justified",
+      "kind": "case",
+      "declaration": "case justified",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment/justified",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment.natural",
+      "kind": "case",
+      "declaration": "case natural",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment/natural",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment/init(rawvalue:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAlignment.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSLineBreakMode",
+      "kind": "enum",
+      "declaration": "enum NSLineBreakMode",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLineBreakMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSLineBreakMode : BitwiseCopyable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLineBreakMode : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLineBreakMode : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSLineBreakMode : RawRepresentable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLineBreakMode : Sendable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSLineBreakMode : SendableMetatype",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode.byWordWrapping",
+      "kind": "case",
+      "declaration": "case byWordWrapping",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/bywordwrapping",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode.byCharWrapping",
+      "kind": "case",
+      "declaration": "case byCharWrapping",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/bycharwrapping",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode.byClipping",
+      "kind": "case",
+      "declaration": "case byClipping",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/byclipping",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode.byTruncatingHead",
+      "kind": "case",
+      "declaration": "case byTruncatingHead",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/bytruncatinghead",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode.byTruncatingTail",
+      "kind": "case",
+      "declaration": "case byTruncatingTail",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/bytruncatingtail",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode.byTruncatingMiddle",
+      "kind": "case",
+      "declaration": "case byTruncatingMiddle",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/bytruncatingmiddle",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode/init(rawvalue:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSLineBreakMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslinebreakmode",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSWritingDirection",
+      "kind": "enum",
+      "declaration": "enum NSWritingDirection",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSWritingDirection:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSWritingDirection : BitwiseCopyable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSWritingDirection:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSWritingDirection : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSWritingDirection:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSWritingDirection : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSWritingDirection:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSWritingDirection : RawRepresentable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSWritingDirection:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSWritingDirection : Sendable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSWritingDirection:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSWritingDirection : SendableMetatype",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSWritingDirection.natural",
+      "kind": "case",
+      "declaration": "case natural",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection/natural",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSWritingDirection.leftToRight",
+      "kind": "case",
+      "declaration": "case leftToRight",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection/lefttoright",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSWritingDirection.rightToLeft",
+      "kind": "case",
+      "declaration": "case rightToLeft",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection/righttoleft",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSWritingDirection.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection/init(rawvalue:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSWritingDirection.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nswritingdirection",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSTextAlignment.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ ctTextAlignment: CTTextAlignment)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextalignment/init(_:)",
+      "area": "UIKit/ParagraphStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextBlock",
+      "kind": "class",
+      "declaration": "class NSTextBlock",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextblock",
+      "area": "UIKit/TypeIndex",
+      "compileProbe": null,
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSTextBlock.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextblock/init()",
+      "area": "UIKit/TypeIndex",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextList",
+      "kind": "class",
+      "declaration": "class NSTextList",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextlist",
+      "area": "UIKit/TypeIndex",
+      "compileProbe": null,
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSTextList.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "UIKit/TypeIndex",
+      "compileProbe": null
     }
   ]
 }
