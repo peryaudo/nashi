@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/CALayer/view_drawing_layer_class_flush",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": ["draw(in:)"]
+    },
+    {
+      "key": "needsDisplay",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasContents",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "814e8bf73b4727db298461a96cf53f24dfe7d85eac619f84b2fef23e125f8ee4"
+}

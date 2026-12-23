@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/marked_base_class_layer_flush",
+  "records": [
+    {
+      "key": "markedBeforeFlush",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "markedAfterFlush",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasContents",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "357084836224a4ae257e94b3b38d6b4b231b0db5855c9c3237cc59abd964275d"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/marked_drawing_layer_flush",
+  "records": [
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": ["draw(in:)"]
+    },
+    {
+      "key": "needsDisplay",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasContents",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b785ae8679ae2f2e9c7cc8c9e5e8990257d89c0e80f880644dcb09438932b1f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/plain_layer_resize_then_flush",
+  "records": [
+    {
+      "key": "needsLayout",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": ["layoutSublayers"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f01305c406a0053df289a6e00f407bc6388f4951a05617e64d67e52a43919e34"
+}

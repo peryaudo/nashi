@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/plain_layer_child_removed_then_flush",
+  "records": [
+    {
+      "key": "needsLayout",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": ["layoutSublayers"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90b3f3dacd46bf1211224e89d6582521f90f22501c416ad328e9235e020c084b"
+}

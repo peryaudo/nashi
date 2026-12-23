@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/plain_layer_move_then_flush",
+  "records": [
+    {
+      "key": "needsLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "flush",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cd1a902374ee6791d43bd8fd14fd476b2a7af9a8bf8e8b510f5acbcecddd6cd"
+}
