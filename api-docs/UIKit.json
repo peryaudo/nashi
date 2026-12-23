@@ -43303,6 +43303,2520 @@
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/systemdesign/serif",
       "area": "UIKit/UIFontDescriptor",
       "compileProbe": "UIKit/UIFontDescriptor/compile_UIFontDescriptor_SystemDesign"
+    },
+    {
+      "name": "NSAttributedString.Key.backgroundColor",
+      "kind": "property",
+      "declaration": "static let backgroundColor: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/backgroundcolor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.baselineOffset",
+      "kind": "property",
+      "declaration": "static let baselineOffset: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/baselineoffset",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.foregroundColor",
+      "kind": "property",
+      "declaration": "static let foregroundColor: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/foregroundcolor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.glyphInfo",
+      "kind": "property",
+      "declaration": "static let glyphInfo: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/glyphinfo",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.kern",
+      "kind": "property",
+      "declaration": "static let kern: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/kern",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.ligature",
+      "kind": "property",
+      "declaration": "static let ligature: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/ligature",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.paragraphStyle",
+      "kind": "property",
+      "declaration": "static let paragraphStyle: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/paragraphstyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.strikethroughColor",
+      "kind": "property",
+      "declaration": "static let strikethroughColor: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/strikethroughcolor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.strikethroughStyle",
+      "kind": "property",
+      "declaration": "static let strikethroughStyle: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/strikethroughstyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.strokeColor",
+      "kind": "property",
+      "declaration": "static let strokeColor: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/strokecolor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.strokeWidth",
+      "kind": "property",
+      "declaration": "static let strokeWidth: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/strokewidth",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.superscript",
+      "kind": "property",
+      "declaration": "static let superscript: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/superscript",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.tracking",
+      "kind": "property",
+      "declaration": "static let tracking: NSAttributedString.Key",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/tracking",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.underlineColor",
+      "kind": "property",
+      "declaration": "static let underlineColor: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/underlinecolor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.underlineStyle",
+      "kind": "property",
+      "declaration": "static let underlineStyle: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/underlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.writingDirection",
+      "kind": "property",
+      "declaration": "static let writingDirection: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/writingdirection",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_rendering"
+    },
+    {
+      "name": "NSAttributedString.Key.cursor",
+      "kind": "property",
+      "declaration": "static let cursor: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/cursor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.link",
+      "kind": "property",
+      "declaration": "static let link: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/link",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_text"
+    },
+    {
+      "name": "NSAttributedString.Key.markedClauseSegment",
+      "kind": "property",
+      "declaration": "static let markedClauseSegment: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/markedclausesegment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.replacementIndex",
+      "kind": "property",
+      "declaration": "static let replacementIndex: NSAttributedString.Key",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/replacementindex",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_text"
+    },
+    {
+      "name": "NSAttributedString.Key.shadow",
+      "kind": "property",
+      "declaration": "static let shadow: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/shadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_text"
+    },
+    {
+      "name": "NSAttributedString.Key.spellingState",
+      "kind": "property",
+      "declaration": "static let spellingState: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/spellingstate",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.suggestionHighlight",
+      "kind": "property",
+      "declaration": "static let suggestionHighlight: NSAttributedString.Key",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/suggestionhighlight",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_text"
+    },
+    {
+      "name": "NSAttributedString.Key.textAlternatives",
+      "kind": "property",
+      "declaration": "static let textAlternatives: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.8"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/textalternatives",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.textEffect",
+      "kind": "property",
+      "declaration": "static let textEffect: NSAttributedString.Key",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/texteffect",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_text"
+    },
+    {
+      "name": "NSAttributedString.Key.textHighlightColorScheme",
+      "kind": "property",
+      "declaration": "static let textHighlightColorScheme: NSAttributedString.Key",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/texthighlightcolorscheme",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_text"
+    },
+    {
+      "name": "NSAttributedString.Key.textHighlightStyle",
+      "kind": "property",
+      "declaration": "static let textHighlightStyle: NSAttributedString.Key",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/texthighlightstyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_text"
+    },
+    {
+      "name": "NSAttributedString.Key.textItemTag",
+      "kind": "property",
+      "declaration": "static let textItemTag: NSAttributedString.Key",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/textitemtag",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_text"
+    },
+    {
+      "name": "NSAttributedString.Key.toolTip",
+      "kind": "property",
+      "declaration": "static let toolTip: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/tooltip",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.adaptiveImageGlyph",
+      "kind": "property",
+      "declaration": "static let adaptiveImageGlyph: NSAttributedString.Key",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/adaptiveimageglyph",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_attachment"
+    },
+    {
+      "name": "NSAttributedString.Key.attachment",
+      "kind": "property",
+      "declaration": "static let attachment: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/attachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_attachment"
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityAlignment",
+      "kind": "property",
+      "declaration": "static let accessibilityAlignment: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.12"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityalignment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityAnnotationTextAttribute",
+      "kind": "property",
+      "declaration": "static let accessibilityAnnotationTextAttribute: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.13"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityannotationtextattribute",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityAttachment",
+      "kind": "property",
+      "declaration": "static let accessibilityAttachment: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityAutocorrected",
+      "kind": "property",
+      "declaration": "static let accessibilityAutocorrected: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.7"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityautocorrected",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityBackgroundColor",
+      "kind": "property",
+      "declaration": "static let accessibilityBackgroundColor: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitybackgroundcolor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityCustomText",
+      "kind": "property",
+      "declaration": "static let accessibilityCustomText: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.13"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitycustomtext",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityFont",
+      "kind": "property",
+      "declaration": "static let accessibilityFont: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityfont",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityFontBoldAttribute",
+      "kind": "property",
+      "declaration": "static let accessibilityFontBoldAttribute: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityfontboldattribute",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityFontItalicAttribute",
+      "kind": "property",
+      "declaration": "static let accessibilityFontItalicAttribute: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityfontitalicattribute",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityForegroundColor",
+      "kind": "property",
+      "declaration": "static let accessibilityForegroundColor: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityforegroundcolor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityLanguage",
+      "kind": "property",
+      "declaration": "static let accessibilityLanguage: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.13"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitylanguage",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityLink",
+      "kind": "property",
+      "declaration": "static let accessibilityLink: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitylink",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityListItemIndex",
+      "kind": "property",
+      "declaration": "static let accessibilityListItemIndex: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.11"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitylistitemindex",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityListItemLevel",
+      "kind": "property",
+      "declaration": "static let accessibilityListItemLevel: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.11"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitylistitemlevel",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityListItemPrefix",
+      "kind": "property",
+      "declaration": "static let accessibilityListItemPrefix: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.11"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitylistitemprefix",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityMarkedMisspelled",
+      "kind": "property",
+      "declaration": "static let accessibilityMarkedMisspelled: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitymarkedmisspelled",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityMisspelled",
+      "kind": "property",
+      "declaration": "static let accessibilityMisspelled: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitymisspelled",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityShadow",
+      "kind": "property",
+      "declaration": "static let accessibilityShadow: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilitySpeechAnnouncementPriority",
+      "kind": "property",
+      "declaration": "static let accessibilitySpeechAnnouncementPriority: NSAttributedString.Key",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechannouncementpriority",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_accessibility"
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilitySpeechIPANotation",
+      "kind": "property",
+      "declaration": "static let accessibilitySpeechIPANotation: NSAttributedString.Key",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechipanotation",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_accessibility"
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilitySpeechLanguage",
+      "kind": "property",
+      "declaration": "static let accessibilitySpeechLanguage: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechlanguage",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_accessibility"
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilitySpeechPitch",
+      "kind": "property",
+      "declaration": "static let accessibilitySpeechPitch: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechpitch",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_accessibility"
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilitySpeechPunctuation",
+      "kind": "property",
+      "declaration": "static let accessibilitySpeechPunctuation: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechpunctuation",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_accessibility"
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilitySpeechQueueAnnouncement",
+      "kind": "property",
+      "declaration": "static let accessibilitySpeechQueueAnnouncement: NSAttributedString.Key",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechqueueannouncement",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_accessibility"
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilitySpeechSpellOut",
+      "kind": "property",
+      "declaration": "static let accessibilitySpeechSpellOut: NSAttributedString.Key",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityspeechspellout",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_accessibility"
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityTextCustom",
+      "kind": "property",
+      "declaration": "static let accessibilityTextCustom: NSAttributedString.Key",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitytextcustom",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_accessibility"
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityTextHeadingLevel",
+      "kind": "property",
+      "declaration": "static let accessibilityTextHeadingLevel: NSAttributedString.Key",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitytextheadinglevel",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_accessibility"
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityStrikethrough",
+      "kind": "property",
+      "declaration": "static let accessibilityStrikethrough: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitystrikethrough",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityStrikethroughColor",
+      "kind": "property",
+      "declaration": "static let accessibilityStrikethroughColor: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitystrikethroughcolor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilitySuperscript",
+      "kind": "property",
+      "declaration": "static let accessibilitySuperscript: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilitysuperscript",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityUnderline",
+      "kind": "property",
+      "declaration": "static let accessibilityUnderline: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityunderline",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.accessibilityUnderlineColor",
+      "kind": "property",
+      "declaration": "static let accessibilityUnderlineColor: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/accessibilityunderlinecolor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.UIAccessibilityTextAttributeContext",
+      "kind": "property",
+      "declaration": "static let UIAccessibilityTextAttributeContext: NSAttributedString.Key",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/uiaccessibilitytextattributecontext",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_accessibility"
+    },
+    {
+      "name": "NSAttributedString.Key.inlinePresentationIntent",
+      "kind": "property",
+      "declaration": "static let inlinePresentationIntent: NSAttributedString.Key",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/inlinepresentationintent",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_markdown"
+    },
+    {
+      "name": "NSAttributedString.Key.presentationIntentAttributeName",
+      "kind": "property",
+      "declaration": "static let presentationIntentAttributeName: NSAttributedString.Key",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/presentationintentattributename",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_markdown"
+    },
+    {
+      "name": "NSAttributedString.Key.markdownSourcePosition",
+      "kind": "property",
+      "declaration": "static let markdownSourcePosition: NSAttributedString.Key",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/markdownsourceposition",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_markdown"
+    },
+    {
+      "name": "NSAttributedString.Key.alternateDescription",
+      "kind": "property",
+      "declaration": "static let alternateDescription: NSAttributedString.Key",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/alternatedescription",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_markdown"
+    },
+    {
+      "name": "NSAttributedString.Key.imageURL",
+      "kind": "property",
+      "declaration": "static let imageURL: NSAttributedString.Key",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/imageurl",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_markdown"
+    },
+    {
+      "name": "NSAttributedString.Key.languageIdentifier",
+      "kind": "property",
+      "declaration": "static let languageIdentifier: NSAttributedString.Key",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/languageidentifier",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_translation"
+    },
+    {
+      "name": "NSAttributedString.Key.morphology",
+      "kind": "property",
+      "declaration": "static let morphology: NSAttributedString.Key",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/morphology",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_translation"
+    },
+    {
+      "name": "NSAttributedString.Key.inflectionRule",
+      "kind": "property",
+      "declaration": "static let inflectionRule: NSAttributedString.Key",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/inflectionrule",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_translation"
+    },
+    {
+      "name": "NSAttributedString.Key.inflectionAlternative",
+      "kind": "property",
+      "declaration": "static let inflectionAlternative: NSAttributedString.Key",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/inflectionalternative",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_translation"
+    },
+    {
+      "name": "NSAttributedString.Key.agreeWithArgument",
+      "kind": "property",
+      "declaration": "static let agreeWithArgument: NSAttributedString.Key",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/agreewithargument",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_translation"
+    },
+    {
+      "name": "NSAttributedString.Key.agreeWithConcept",
+      "kind": "property",
+      "declaration": "static let agreeWithConcept: NSAttributedString.Key",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/agreewithconcept",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_translation"
+    },
+    {
+      "name": "NSAttributedString.Key.referentConcept",
+      "kind": "property",
+      "declaration": "static let referentConcept: NSAttributedString.Key",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/referentconcept",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_translation"
+    },
+    {
+      "name": "NSAttributedString.Key.localizedNumberFormat",
+      "kind": "property",
+      "declaration": "static let localizedNumberFormat: NSAttributedString.Key",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/localizednumberformat",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_translation"
+    },
+    {
+      "name": "NSAttributedString.Key.listItemDelimiter",
+      "kind": "property",
+      "declaration": "static let listItemDelimiter: NSAttributedString.Key",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/listitemdelimiter",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_formatting"
+    },
+    {
+      "name": "NSAttributedString.Key.writingToolsExclusionAttributeName",
+      "kind": "property",
+      "declaration": "static let writingToolsExclusionAttributeName: NSAttributedString.Key",
+      "availability": {
+        "iOS": "18.2",
+        "iPadOS": "18.2",
+        "macCatalyst": "18.2",
+        "macOS": "15.2",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/writingtoolsexclusionattributename",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_writingTools"
+    },
+    {
+      "name": "NSAttributedString.Key.expansion",
+      "kind": "property",
+      "declaration": "static let expansion: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/expansion",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.obliqueness",
+      "kind": "property",
+      "declaration": "static let obliqueness: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/obliqueness",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.verticalGlyphForm",
+      "kind": "property",
+      "declaration": "static let verticalGlyphForm: NSAttributedString.Key",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/verticalglyphform",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.characterShapeAttributeName",
+      "kind": "property",
+      "declaration": "static let characterShapeAttributeName: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/charactershapeattributename",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.usesScreenFontsDocumentAttribute",
+      "kind": "property",
+      "declaration": "static let usesScreenFontsDocumentAttribute: NSAttributedString.Key",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.8"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/usesscreenfontsdocumentattribute",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSAttributedString.Key.AXSpeechAttributeSSML",
+      "kind": "property",
+      "declaration": "static let AXSpeechAttributeSSML: NSAttributedString.Key",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/axspeechattributessml",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_other"
+    },
+    {
+      "name": "NSAttributedString.Key.possessorMorphology",
+      "kind": "property",
+      "declaration": "static let possessorMorphology: NSAttributedString.Key",
+      "availability": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/possessormorphology",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_Key_other"
+    },
+    {
+      "name": "NSUnderlineStyle",
+      "kind": "struct",
+      "declaration": "struct NSUnderlineStyle",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSUnderlineStyle.single",
+      "kind": "property",
+      "declaration": "static var single: NSUnderlineStyle { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle/single",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle.thick",
+      "kind": "property",
+      "declaration": "static var thick: NSUnderlineStyle { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle/thick",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle.double",
+      "kind": "property",
+      "declaration": "static var double: NSUnderlineStyle { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle/double",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle.patternDot",
+      "kind": "property",
+      "declaration": "static var patternDot: NSUnderlineStyle { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle/patterndot",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle.patternDash",
+      "kind": "property",
+      "declaration": "static var patternDash: NSUnderlineStyle { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle/patterndash",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle.patternDashDot",
+      "kind": "property",
+      "declaration": "static var patternDashDot: NSUnderlineStyle { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle/patterndashdot",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle.patternDashDotDot",
+      "kind": "property",
+      "declaration": "static var patternDashDotDot: NSUnderlineStyle { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle/patterndashdotdot",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle.byWord",
+      "kind": "property",
+      "declaration": "static var byWord: NSUnderlineStyle { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle/byword",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle/init(rawvalue:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ lineStyle: Text.LineStyle)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle/init(_:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle_init_LineStyle"
+    },
+    {
+      "name": "NSUnderlineStyle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSUnderlineStyle : BitwiseCopyable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle_conformances"
+    },
+    {
+      "name": "NSUnderlineStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSUnderlineStyle : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle_conformances"
+    },
+    {
+      "name": "NSUnderlineStyle:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSUnderlineStyle : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle_conformances"
+    },
+    {
+      "name": "NSUnderlineStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSUnderlineStyle : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle_conformances"
+    },
+    {
+      "name": "NSUnderlineStyle:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSUnderlineStyle : OptionSet",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle_conformances"
+    },
+    {
+      "name": "NSUnderlineStyle:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSUnderlineStyle : RawRepresentable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle_conformances"
+    },
+    {
+      "name": "NSUnderlineStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSUnderlineStyle : Sendable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle_conformances"
+    },
+    {
+      "name": "NSUnderlineStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSUnderlineStyle : SendableMetatype",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle_conformances"
+    },
+    {
+      "name": "NSUnderlineStyle:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSUnderlineStyle : SetAlgebra",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsunderlinestyle",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSUnderlineStyle_conformances"
+    },
+    {
+      "name": "NSShadow",
+      "kind": "class",
+      "declaration": "class NSShadow",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSShadow.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow/init()",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow"
+    },
+    {
+      "name": "NSShadow.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow/init(coder:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow"
+    },
+    {
+      "name": "NSShadow.shadowOffset",
+      "kind": "property",
+      "declaration": "var shadowOffset: CGSize { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow/shadowoffset",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow"
+    },
+    {
+      "name": "NSShadow.shadowBlurRadius",
+      "kind": "property",
+      "declaration": "var shadowBlurRadius: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow/shadowblurradius",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow"
+    },
+    {
+      "name": "NSShadow.shadowColor",
+      "kind": "property",
+      "declaration": "var shadowColor: Any? { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow/shadowcolor",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow"
+    },
+    {
+      "name": "NSShadow.set()",
+      "kind": "method",
+      "declaration": "func set()",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/appkit/nsshadow/set()",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSShadow:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSShadow : CVarArg",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSShadow:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSShadow : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSShadow:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSShadow : CustomStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSShadow:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSShadow : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSShadow:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSShadow : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSShadow:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSShadow : NSCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSShadow:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSShadow : NSCopying",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSShadow:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSShadow : NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSShadow:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSShadow : NSSecureCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nsshadow",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSShadow_conformances"
+    },
+    {
+      "name": "NSTextAttachment",
+      "kind": "class",
+      "declaration": "class NSTextAttachment",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSTextAttachment.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.init(data:ofType:)",
+      "kind": "init",
+      "declaration": "init(data contentData: Data?, ofType uti: String?)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/init(data:oftype:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.init(image:)",
+      "kind": "init",
+      "declaration": "init(image: UIImage)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/init(image:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/init(coder:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.init(fileWrapper:)",
+      "kind": "init",
+      "declaration": "convenience init(fileWrapper: FileWrapper?)",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/appkit/nstextattachment/init(filewrapper:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAttachment.bounds",
+      "kind": "property",
+      "declaration": "var bounds: CGRect { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/bounds",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.contents",
+      "kind": "property",
+      "declaration": "var contents: Data? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/contents",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.fileType",
+      "kind": "property",
+      "declaration": "var fileType: String? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/filetype",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.image",
+      "kind": "property",
+      "declaration": "var image: UIImage? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/image",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.fileWrapper",
+      "kind": "property",
+      "declaration": "var fileWrapper: FileWrapper? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/filewrapper",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.allowsTextAttachmentView",
+      "kind": "property",
+      "declaration": "var allowsTextAttachmentView: Bool { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/allowstextattachmentview",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.usesTextAttachmentView",
+      "kind": "property",
+      "declaration": "var usesTextAttachmentView: Bool { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/usestextattachmentview",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.lineLayoutPadding",
+      "kind": "property",
+      "declaration": "var lineLayoutPadding: CGFloat { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/linelayoutpadding",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.character",
+      "kind": "property",
+      "declaration": "class var character: Int { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/character",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment"
+    },
+    {
+      "name": "NSTextAttachment.attachmentCell",
+      "kind": "property",
+      "declaration": "var attachmentCell: (any NSTextAttachmentCellProtocol)? { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/appkit/nstextattachment/attachmentcell",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTextAttachment.registerViewProviderClass(_:forFileType:)",
+      "kind": "method",
+      "declaration": "class func registerViewProviderClass(_ textAttachmentViewProviderClass: AnyClass, forFileType fileType: String)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/registerviewproviderclass(_:forfiletype:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_viewProviderClass"
+    },
+    {
+      "name": "NSTextAttachment.textAttachmentViewProviderClass(forFileType:)",
+      "kind": "method",
+      "declaration": "class func textAttachmentViewProviderClass(forFileType fileType: String) -> AnyClass?",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment/textattachmentviewproviderclass(forfiletype:)",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_viewProviderClass"
+    },
+    {
+      "name": "NSTextAttachment:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : CVarArg",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances"
+    },
+    {
+      "name": "NSTextAttachment:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances"
+    },
+    {
+      "name": "NSTextAttachment:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : CustomStringConvertible",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances"
+    },
+    {
+      "name": "NSTextAttachment:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances"
+    },
+    {
+      "name": "NSTextAttachment:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances"
+    },
+    {
+      "name": "NSTextAttachment:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : NSCoding",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances"
+    },
+    {
+      "name": "NSTextAttachment:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances"
+    },
+    {
+      "name": "NSTextAttachment:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : NSSecureCoding",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_conformances"
+    },
+    {
+      "name": "NSTextAttachment:NSTextAttachmentContainer",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : NSTextAttachmentContainer",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_TextKit_conformances"
+    },
+    {
+      "name": "NSTextAttachment:NSTextAttachmentLayout",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : NSTextAttachmentLayout",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_TextKit_conformances"
+    },
+    {
+      "name": "NSTextAttachment:UIAccessibilityContentSizeCategoryImageAdjusting",
+      "kind": "conformance",
+      "declaration": "extension NSTextAttachment : UIAccessibilityContentSizeCategoryImageAdjusting",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nstextattachment",
+      "area": "UIKit/TextAttributes",
+      "compileProbe": "UIKit/TextAttributes/compile_NSTextAttachment_TextKit_conformances"
     }
   ]
 }
