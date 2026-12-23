@@ -45,7 +45,9 @@ name `UIFont` finds, and for another name whether it is as wide as with a name n
 
 The recording shows R1 to R3 for these four names: the face at the root and the one in `Fonts` are found by
 `UIFont` and `CTFontCreateWithName`, the file the bundle does not hold and the one named without its folder
-are not, and registering the root file again fails. `Font.custom` uses the face in `Fonts` (164.666667 wide).
+are not, and registering the root file again fails. `Font.custom` uses both faces (151.333333 and 164.666667
+wide) and shows the other two names as it shows a name no font has. The target's log is the same, line for
+line.
 
 A first recording, of the app before it logged the width of every face `UIFont` finds, showed `Text` in
 `LiberationSans` as wide as `Text` in
