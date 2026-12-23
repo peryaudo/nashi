@@ -215,7 +215,7 @@ struct TextMeasurement {
 
     private func metrics(_ lineFonts: [UIFont]) -> Metrics {
         guard !lineFonts.isEmpty else {
-            // The default font: Helvetica at 12 points, as the empty_size golden records it.
+            // The default font, Helvetica at 12 points: docs/spec/UIKit/StringMeasurement.md, U2.
             return Metrics(ascent: 11.040234, descent: 2.759766, leading: 0)
         }
         return Metrics(ascent: lineFonts.map(\.ascender).max()!, descent: lineFonts.map { -$0.descender }.max()!,
