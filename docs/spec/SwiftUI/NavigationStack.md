@@ -387,7 +387,7 @@ by `setContentOffset` to the resting offset (-168) plus d, and record both title
   inline title stands at y 88.666667 with opacity 0.
 - A set at d = 52 or more while expanded collapses the title and the offset ends 52 higher than set (`switch_offsets` 52 ends at
   104; `far_offset` 200 ends at 252). The large title's opacity is 0, and the inline one stands at y 73.666667 with opacity 1.
-- While collapsed, a further set of 56 or more stays as set.
+- While collapsed, a further set of 60 stays as set.
 - A set of 44 or less while collapsed expands the title and the offset ends 52 lower than set (`switch_offsets` 0 ends at -52;
   `descending_offsets` 44 ends at -8). The next set, while expanded, stays as set.
 - An offset above the resting one stays (`small_offsets` -20; the -52 after an expansion).
@@ -400,7 +400,7 @@ The drawing is the target's own (ADR-0301): while the list's offset is past its 
 the list's ground color from the screen's top edge downward, full at the edge, 0.92 at 40 points below the bar's top, nothing at
 64 points below it. `Tests/NashiBuildTests/SwiftUIScrolledBar.swift` holds the drawing and the offsets.
 
-Not probed: where between d = 48 and 52 the title collapses, and between 44 and 56 it expands; the list's insets and the bar's
+Not probed: where between d = 48 and 52 the title collapses, and between 44 and 60, while collapsed, it expands; the list's insets and the bar's
 frame while collapsed (the target keeps the expanded ones), which `adjustedContentInset` and the bar's frame at d = 60 would
 settle; an offset beyond the bottom, and an offset above the top in a list without a large title (the target clamps both).
 
