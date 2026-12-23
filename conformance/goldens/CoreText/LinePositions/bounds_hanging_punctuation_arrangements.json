@@ -1,0 +1,463 @@
+{
+  "probe": "CoreText/LinePositions/bounds_hanging_punctuation_arrangements",
+  "records": [
+    {
+      "key": "spaceAfter.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "spaceAfter.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "spaceAfter.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "spaceAfter.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 40.0, 20.0]
+    },
+    {
+      "key": "spaceAfter.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "spaceBefore.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "spaceBefore.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "spaceBefore.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "spaceBefore.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 40.0, 20.0]
+    },
+    {
+      "key": "spaceBefore.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 40.0, 20.0]
+    },
+    {
+      "key": "feedAfter.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "feedAfter.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "feedAfter.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "feedAfter.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 30.0, 20.0]
+    },
+    {
+      "key": "feedAfter.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "doubled.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "doubled.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "doubled.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "doubled.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 40.0, 20.0]
+    },
+    {
+      "key": "doubled.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "stopQuote.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "stopQuote.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "stopQuote.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "stopQuote.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 40.0, 20.0]
+    },
+    {
+      "key": "stopQuote.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "quoteQuote.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "quoteQuote.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "quoteQuote.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "quoteQuote.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 40.0, 20.0]
+    },
+    {
+      "key": "quoteQuote.hanging",
+      "kind": "geometry",
+      "value": [20.0, -2.402344, 20.0, 20.0]
+    },
+    {
+      "key": "loneStop.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "loneStop.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loneStop.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 1],
+            "width": 10.0
+          }
+        ],
+        "width": 10.0
+      }
+    },
+    {
+      "key": "loneStop.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 10.0, 20.0]
+    },
+    {
+      "key": "loneStop.hanging",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 0.0, 20.0]
+    },
+    {
+      "key": "loneQuote.metrics",
+      "kind": "geometry",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "loneQuote.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loneQuote.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 1],
+            "width": 10.0
+          }
+        ],
+        "width": 10.0
+      }
+    },
+    {
+      "key": "loneQuote.none",
+      "kind": "geometry",
+      "value": [0.0, -2.402344, 10.0, 20.0]
+    },
+    {
+      "key": "loneQuote.hanging",
+      "kind": "geometry",
+      "value": [10.0, -2.402344, -10.0, 20.0]
+    },
+    {
+      "key": "kernStop.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "kernStop.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kernStop.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 23.132813
+          }
+        ],
+        "width": 23.132813
+      }
+    },
+    {
+      "key": "kernStop.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 23.132813, 18.398438]
+    },
+    {
+      "key": "kernStop.hanging",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 18.6875, 18.398438]
+    },
+    {
+      "key": "kernComma.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "kernComma.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kernComma.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 17.789063
+          }
+        ],
+        "width": 17.789063
+      }
+    },
+    {
+      "key": "kernComma.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 17.789063, 18.398438]
+    },
+    {
+      "key": "kernComma.hanging",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 13.34375, 18.398438]
+    },
+    {
+      "key": "kernApostrophe.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "kernApostrophe.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kernApostrophe.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 22.242188
+          }
+        ],
+        "width": 22.242188
+      }
+    },
+    {
+      "key": "kernApostrophe.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 22.242188, 18.398438]
+    },
+    {
+      "key": "kernApostrophe.hanging",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 18.6875, 18.398438]
+    },
+    {
+      "key": "kernHyphen.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "kernHyphen.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kernHyphen.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 3],
+            "width": 24.601563
+          }
+        ],
+        "width": 24.601563
+      }
+    },
+    {
+      "key": "kernHyphen.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 24.601563, 18.398438]
+    },
+    {
+      "key": "kernHyphen.hanging",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 19.273438, 18.398438]
+    },
+    {
+      "key": "kernQuotes.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "kernQuotes.glyphs",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "kernQuotes.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 6],
+            "width": 31.4375
+          }
+        ],
+        "width": 31.4375
+      }
+    },
+    {
+      "key": "kernQuotes.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 31.4375, 18.398438]
+    },
+    {
+      "key": "kernQuotes.hanging",
+      "kind": "geometry",
+      "value": [6.820313, -3.914063, 17.796875, 18.398438]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a8fb57d40366ea6d75d9aa52ab071bc9255d08ba351b7118f85eaf95d2de070"
+}

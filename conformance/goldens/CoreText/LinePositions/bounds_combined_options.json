@@ -90,9 +90,89 @@
       "key": "japanese.leadingExtents",
       "kind": "geometry",
       "value": [-3.73048, -7.438144, 65.9705, 28.18036]
+    },
+    {
+      "key": "punctuated.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "punctuated.glyphs",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "punctuated.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 7],
+            "width": 50.492188
+          }
+        ],
+        "width": 50.492188
+      }
+    },
+    {
+      "key": "punctuated.none",
+      "kind": "geometry",
+      "value": [0.0, -3.914063, 50.492188, 18.398438]
+    },
+    {
+      "key": "punctuated.hanging",
+      "kind": "geometry",
+      "value": [5.679688, -3.914063, 34.6875, 18.398438]
+    },
+    {
+      "key": "punctuated.path",
+      "kind": "geometry",
+      "value": [0.679688, -3.320313, 49.132813, 14.328125]
+    },
+    {
+      "key": "punctuated.extents",
+      "kind": "geometry",
+      "value": [-2.984384, -7.419265, 55.268587, 24.419288]
+    },
+    {
+      "key": "punctuated.leading",
+      "kind": "geometry",
+      "value": [0.0, -3.390625, 50.492188, 17.875]
+    },
+    {
+      "key": "punctuated.hangingPath",
+      "kind": "geometry",
+      "value": [6.039063, -3.320313, 33.65625, 14.328125]
+    },
+    {
+      "key": "punctuated.hangingExtents",
+      "kind": "geometry",
+      "value": [2.695304, -7.419265, 39.4639, 24.419288]
+    },
+    {
+      "key": "punctuated.hangingLeading",
+      "kind": "geometry",
+      "value": [5.679688, -3.390625, 34.6875, 17.875]
+    },
+    {
+      "key": "punctuated.opticalHanging",
+      "kind": "geometry",
+      "value": [5.679688, -3.914063, 34.6875, 18.398438]
+    },
+    {
+      "key": "punctuated.opticalExtents",
+      "kind": "geometry",
+      "value": [-2.984384, -7.419265, 55.268587, 24.419288]
+    },
+    {
+      "key": "punctuated.opticalLeading",
+      "kind": "geometry",
+      "value": [0.0, -3.390625, 50.492188, 17.875]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b94c41414b4cbb559dbd8a42b91f6a4b12aa67e06263b1757566d6b2fd158511"
+  "source_sha256": "c8f72f78be96c812981ba58f6952982df4d2e8c888e450a295b8e67757d4b09a"
 }

@@ -105,9 +105,289 @@
       "key": "sans.extents",
       "kind": "geometry",
       "value": [-2.984384, -7.419265, 88.385775, 24.419288]
+    },
+    {
+      "key": "bizLine10.metrics",
+      "kind": "geometry",
+      "value": [8.798828, 1.201172, 0.0]
+    },
+    {
+      "key": "bizLine10.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bizLine10.measure",
+      "kind": "text",
+      "value": {
+        "height": 10.0,
+        "lines": [
+          {
+            "height": 10.0,
+            "range": [0, 5],
+            "width": 25.0
+          }
+        ],
+        "width": 25.0
+      }
+    },
+    {
+      "key": "bizLine10.none",
+      "kind": "geometry",
+      "value": [0.0, -1.201172, 25.0, 10.0]
+    },
+    {
+      "key": "bizLine10.extents",
+      "kind": "geometry",
+      "value": [-1.86524, -3.719072, 27.98525, 14.09018]
+    },
+    {
+      "key": "bizLine40.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "bizLine40.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bizLine40.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 5],
+            "width": 100.0
+          }
+        ],
+        "width": 100.0
+      }
+    },
+    {
+      "key": "bizLine40.none",
+      "kind": "geometry",
+      "value": [0.0, -4.804688, 100.0, 40.0]
+    },
+    {
+      "key": "bizLine40.extents",
+      "kind": "geometry",
+      "value": [-7.46096, -14.876288, 111.941, 56.36072]
+    },
+    {
+      "key": "libLine10.metrics",
+      "kind": "geometry",
+      "value": [9.052734, 2.119141, 0.327148]
+    },
+    {
+      "key": "libLine10.glyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "libLine10.measure",
+      "kind": "text",
+      "value": {
+        "height": 11.499023,
+        "lines": [
+          {
+            "height": 11.499023,
+            "range": [0, 10],
+            "width": 52.255859
+          }
+        ],
+        "width": 52.255859
+      }
+    },
+    {
+      "key": "libLine10.none",
+      "kind": "geometry",
+      "value": [0.0, -2.446289, 52.255859, 11.499023]
+    },
+    {
+      "key": "libLine10.extents",
+      "kind": "geometry",
+      "value": [-1.86524, -4.637041, 55.241109, 15.262055]
+    },
+    {
+      "key": "libLine40.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "libLine40.glyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "libLine40.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 10],
+            "width": 209.023438
+          }
+        ],
+        "width": 209.023438
+      }
+    },
+    {
+      "key": "libLine40.none",
+      "kind": "geometry",
+      "value": [0.0, -9.785156, 209.023438, 45.996094]
+    },
+    {
+      "key": "libLine40.extents",
+      "kind": "geometry",
+      "value": [-7.46096, -18.548163, 220.964438, 61.04822]
+    },
+    {
+      "key": "bizBoldLine10.metrics",
+      "kind": "geometry",
+      "value": [8.798828, 1.201172, 0.0]
+    },
+    {
+      "key": "bizBoldLine10.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bizBoldLine10.measure",
+      "kind": "text",
+      "value": {
+        "height": 10.0,
+        "lines": [
+          {
+            "height": 10.0,
+            "range": [0, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "bizBoldLine10.none",
+      "kind": "geometry",
+      "value": [0.0, -1.201172, 40.0, 10.0]
+    },
+    {
+      "key": "bizBoldLine10.extents",
+      "kind": "geometry",
+      "value": [-2.04753, -3.859072, 43.47754, 14.23018]
+    },
+    {
+      "key": "bizBoldLine40.metrics",
+      "kind": "geometry",
+      "value": [35.195313, 4.804688, 0.0]
+    },
+    {
+      "key": "bizBoldLine40.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bizBoldLine40.measure",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 40.0,
+            "range": [0, 4],
+            "width": 160.0
+          }
+        ],
+        "width": 160.0
+      }
+    },
+    {
+      "key": "bizBoldLine40.none",
+      "kind": "geometry",
+      "value": [0.0, -4.804688, 160.0, 40.0]
+    },
+    {
+      "key": "bizBoldLine40.extents",
+      "kind": "geometry",
+      "value": [-8.19012, -15.436288, 173.91016, 56.92072]
+    },
+    {
+      "key": "libBoldLine10.metrics",
+      "kind": "geometry",
+      "value": [9.052734, 2.119141, 0.327148]
+    },
+    {
+      "key": "libBoldLine10.glyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "libBoldLine10.measure",
+      "kind": "text",
+      "value": {
+        "height": 11.499023,
+        "lines": [
+          {
+            "height": 11.499023,
+            "range": [0, 10],
+            "width": 56.484375
+          }
+        ],
+        "width": 56.484375
+      }
+    },
+    {
+      "key": "libBoldLine10.none",
+      "kind": "geometry",
+      "value": [0.0, -2.446289, 56.484375, 11.499023]
+    },
+    {
+      "key": "libBoldLine10.extents",
+      "kind": "geometry",
+      "value": [-2.04753, -4.777041, 59.961915, 15.402055]
+    },
+    {
+      "key": "libBoldLine40.metrics",
+      "kind": "geometry",
+      "value": [36.210938, 8.476563, 1.308594]
+    },
+    {
+      "key": "libBoldLine40.glyphs",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "libBoldLine40.measure",
+      "kind": "text",
+      "value": {
+        "height": 45.996094,
+        "lines": [
+          {
+            "height": 45.996094,
+            "range": [0, 10],
+            "width": 225.9375
+          }
+        ],
+        "width": 225.9375
+      }
+    },
+    {
+      "key": "libBoldLine40.none",
+      "kind": "geometry",
+      "value": [0.0, -9.785156, 225.9375, 45.996094]
+    },
+    {
+      "key": "libBoldLine40.extents",
+      "kind": "geometry",
+      "value": [-8.19012, -19.108162, 239.84766, 61.60822]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bf2254b098edb311908e07c683f5b1fd66c09487c5dd8912e704285fdbceb9f9"
+  "source_sha256": "a9a99913ff40e02176c487ca249ba8d2b59e31ea37971387db5db6a2e4bab2cb"
 }

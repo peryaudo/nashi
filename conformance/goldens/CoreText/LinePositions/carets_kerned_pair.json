@@ -100,9 +100,316 @@
       "key": "to.offsets",
       "kind": "geometry",
       "value": [0.0, 8.886719, 8.886719, 16.898438]
+    },
+    {
+      "key": "wrapped.AVAV12.lines",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "narrow0.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "narrow0.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "narrow0.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 1],
+            "width": 9.484375
+          }
+        ],
+        "width": 9.484375
+      }
+    },
+    {
+      "key": "narrow0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "narrow0.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "narrow0.stopOnEntry",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "narrow0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.671875]
+    },
+    {
+      "key": "narrow1.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "narrow1.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "narrow1.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [1, 1],
+            "width": 9.484375
+          }
+        ],
+        "width": 9.484375
+      }
+    },
+    {
+      "key": "narrow1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "narrow1.calls",
+      "kind": "value",
+      "value": [
+        [1, 1],
+        [1, 0]
+      ]
+    },
+    {
+      "key": "narrow1.stopOnEntry",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "narrow1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.671875]
+    },
+    {
+      "key": "wrapped.AVAV22.lines",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "pairs0.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "pairs0.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "pairs0.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 2],
+            "width": 18.96875
+          }
+        ],
+        "width": 18.96875
+      }
+    },
+    {
+      "key": "pairs0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "pairs0.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0],
+        [1, 1],
+        [1, 0]
+      ]
+    },
+    {
+      "key": "pairs0.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "pairs0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.078125, 10.078125, 20.15625]
+    },
+    {
+      "key": "pairs1.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "pairs1.glyphs",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "pairs1.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [2, 2],
+            "width": 20.15625
+          }
+        ],
+        "width": 20.15625
+      }
+    },
+    {
+      "key": "pairs1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "pairs1.calls",
+      "kind": "value",
+      "value": [
+        [2, 1],
+        [2, 0],
+        [3, 1],
+        [3, 0]
+      ]
+    },
+    {
+      "key": "pairs1.stopOnEntry",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "pairs1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.078125, 10.078125, 20.15625]
+    },
+    {
+      "key": "wrapped.ToTo12.lines",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "other0.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "other0.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other0.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [0, 1],
+            "width": 8.0
+          }
+        ],
+        "width": 8.0
+      }
+    },
+    {
+      "key": "other0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "other0.calls",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [0, 0]
+      ]
+    },
+    {
+      "key": "other0.stopOnEntry",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "other0.offsets",
+      "kind": "geometry",
+      "value": [0.0, 9.773438]
+    },
+    {
+      "key": "other1.metrics",
+      "kind": "geometry",
+      "value": [14.484375, 3.390625, 0.523438]
+    },
+    {
+      "key": "other1.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other1.measure",
+      "kind": "text",
+      "value": {
+        "height": 18.398438,
+        "lines": [
+          {
+            "height": 18.398438,
+            "range": [1, 1],
+            "width": 8.898438
+          }
+        ],
+        "width": 8.898438
+      }
+    },
+    {
+      "key": "other1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "other1.calls",
+      "kind": "value",
+      "value": [
+        [1, 1],
+        [1, 0]
+      ]
+    },
+    {
+      "key": "other1.stopOnEntry",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "other1.offsets",
+      "kind": "geometry",
+      "value": [0.0, 8.898438]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c45c9a49734dbdf2e68fa893e6990a520097480058e1c90f6b7ddda5894a1a35"
+  "source_sha256": "2be8a13d0567f4ec0f4d1ab5e3ccf2c89351b58a3fcbe0195c255a977780c811"
 }
