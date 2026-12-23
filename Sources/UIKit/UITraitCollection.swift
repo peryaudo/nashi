@@ -32,7 +32,9 @@ public protocol UITraitDefinition {
 }
 
 extension UITraitDefinition {
+    // The defaults are the oracle's (docs/spec/UIKit/UITraitCollection.md, U15).
     public static var affectsColorAppearance: Bool { false }
+    // docs/spec/UIKit/UITraitCollection.md, U15.
     public static var identifier: String { "" }
     public static var name: String { String(describing: Self.self) }
 }
@@ -132,6 +134,7 @@ open class UITraitCollection: NSObject, NSCopying, NSSecureCoding, @unchecked Se
         super.init()
     }
 
+    // https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding
     public static var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {

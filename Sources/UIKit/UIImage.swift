@@ -21,6 +21,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         public convenience init(locale: Locale?) { nashiUnimplemented("UIImage.Configuration.init(locale:)") }
         public required init?(coder: NSCoder) { nashiUnimplemented("UIImage.Configuration.init(coder:)") }
 
+        // https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding
         public static var supportsSecureCoding: Bool { true }
         open func encode(with coder: NSCoder) { nashiUnimplemented("UIImage.Configuration.encode(with:)") }
         open func copy(with zone: NSZone? = nil) -> Any { self }
