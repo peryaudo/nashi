@@ -16,11 +16,11 @@ Unattributed member references excluded: 716367.
 | CoreText | 53 | 51 | 45 | 88.2% | 3/6 | 50.0% |
 | Dispatch | 0 | 0 | 0 | N/A | 0/0 | N/A |
 | Foundation | 76348 | 72558 | 72558 | 100.0% | 191/191 | 100.0% |
-| ImageIO | 171 | 163 | 105 | 64.4% | 14/20 | 70.0% |
+| ImageIO | 171 | 163 | 163 | 100.0% | 20/20 | 100.0% |
 | QuartzCore | 47 | 45 | 45 | 100.0% | 4/4 | 100.0% |
 | SwiftData | 447 | 425 | 389 | 91.5% | 15/21 | 71.4% |
-| SwiftUI | 73540 | 69891 | 17672 | 25.2% | 25/98 | 25.5% |
-| UIKit | 28625 | 27197 | 17476 | 64.2% | 84/170 | 49.4% |
+| SwiftUI | 73544 | 69891 | 17672 | 25.2% | 25/98 | 25.5% |
+| UIKit | 28625 | 27197 | 18231 | 67.0% | 87/170 | 51.1% |
 | UserNotifications | 404 | 384 | 247 | 64.3% | 6/13 | 46.1% |
 
 ## Combine
@@ -68,16 +68,9 @@ None.
 
 ## ImageIO
 
-Unimplemented rows in the top 95% (6).
+Unimplemented rows in the top 95% (0).
 
-| Reference | Kind | Count | Cause |
-|---|---|---:|---|
-| CGImageDestinationFinalize | types | 11 | ImageIO/ImageDestination: area is not listed in conformance/TARGET_AREAS.txt<br>ImageIO/ImageDestination: its compile probe ImageIO/ImageDestination/compile_CGImageDestinationFinalize is not listed in conformance/PASSING.txt |
-| CGImageDestinationFinalize.init(_:) | members | 11 | ImageIO/ImageDestination: area is not listed in conformance/TARGET_AREAS.txt<br>ImageIO/ImageDestination: its compile probe ImageIO/ImageDestination/compile_CGImageDestinationFinalize is not listed in conformance/PASSING.txt |
-| CGImageDestinationAddImage | types | 9 | ImageIO/ImageDestination: area is not listed in conformance/TARGET_AREAS.txt<br>ImageIO/ImageDestination: its compile probe ImageIO/ImageDestination/compile_CGImageDestinationAddImage is not listed in conformance/PASSING.txt |
-| CGImageDestinationAddImage.init(_:_:_:) | members | 9 | ImageIO/ImageDestination: area is not listed in conformance/TARGET_AREAS.txt<br>ImageIO/ImageDestination: its compile probe ImageIO/ImageDestination/compile_CGImageDestinationAddImage is not listed in conformance/PASSING.txt |
-| CGImageDestinationCreateWithData | types | 9 | ImageIO/ImageDestination: area is not listed in conformance/TARGET_AREAS.txt<br>ImageIO/ImageDestination: its compile probe ImageIO/ImageDestination/compile_CGImageDestinationCreateWithData is not listed in conformance/PASSING.txt |
-| CGImageDestinationCreateWithData.init(_:_:_:_:) | members | 9 | ImageIO/ImageDestination: area is not listed in conformance/TARGET_AREAS.txt<br>ImageIO/ImageDestination: its compile probe ImageIO/ImageDestination/compile_CGImageDestinationCreateWithData is not listed in conformance/PASSING.txt |
+None.
 
 ## QuartzCore
 
@@ -180,13 +173,12 @@ Unimplemented rows in the top 95% (73).
 
 ## UIKit
 
-Unimplemented rows in the top 95% (86).
+Unimplemented rows in the top 95% (83).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
 | UILabel | types | 1496 | UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
 | UIApplication | types | 1135 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
-| UIImage.init(named:) | members | 703 | UIKit/UIImage: an unimplemented trap names UIImage.init(named:) |
 | UIApplication.shared | members | 648 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
 | UIBarButtonItem | types | 533 | UIKit/UIBarButtonItem: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextField | types | 285 | UIKit/UITextField: area is not listed in conformance/TARGET_AREAS.txt |
@@ -235,7 +227,6 @@ Unimplemented rows in the top 95% (86).
 | UIScrollViewDelegate | types | 35 | UIKit/UIScrollViewDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UIRefreshControl | types | 33 | UIKit/UIRefreshControl: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIRefreshControl: its compile probe UIKit/UIRefreshControl/compile_UIRefreshControl is not listed in conformance/PASSING.txt |
 | UIView.animate(withDuration:delay:options:animations:completion:) | members | 33 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:) |
-| UIImage.init(contentsOfFile:) | members | 32 | UIKit/UIImage: an unimplemented trap names UIImage.init(contentsOfFile:) |
 | UIScene.ConnectionOptions | types | 32 | UIKit/UIScene: area is not listed in conformance/TARGET_AREAS.txt |
 | UIApplication.willResignActiveNotification | members | 30 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
 | UISceneConfiguration | types | 30 | UIKit/UISceneConfiguration: area is not listed in conformance/TARGET_AREAS.txt |
@@ -250,7 +241,6 @@ Unimplemented rows in the top 95% (86).
 | UITraitCollection.init(userInterfaceStyle:) | members | 23 | UIKit/UITraitCollection: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UITraitCollection: its compile probe UIKit/TraitStyleInventory/compile_UITraitCollection_init_userInterfaceStyle is not listed in conformance/PASSING.txt |
 | UIControl.State | types | 21 | No area: no api-docs entry |
 | UIView.animate(withDuration:delay:options:animations:) | members | 21 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
-| UIImage.init(imageLiteralResourceName:) | members | 20 | UIKit/UIImage: an unimplemented trap names UIImage.init(imageLiteralResourceName:) |
 | UIResponder.keyboardFrameEndUserInfoKey | members | 20 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextField.lens | members | 20 | No area: no api-docs entry |
 | UIWindowSceneDelegate | types | 20 | UIKit/UIWindowSceneDelegate: area is not listed in conformance/TARGET_AREAS.txt |

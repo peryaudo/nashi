@@ -15,15 +15,15 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 |---|---|---|---|
 | Combine | 7341 | 7338 | 100.0% |
 | CoreFoundation | 40 | 38 | 95.0% |
-| CoreGraphics | 4998 | 4065 | 81.3% |
+| CoreGraphics | 5034 | 4777 | 94.9% |
 | CoreText | 138 | 138 | 100.0% |
 | Dispatch | 10 | 10 | 100.0% |
 | Foundation | 30191 | 30004 | 99.4% |
-| ImageIO | 1136 | 492 | 43.3% |
+| ImageIO | 1136 | 1051 | 92.5% |
 | QuartzCore | 774 | 753 | 97.3% |
 | SwiftData | 381 | 365 | 95.8% |
-| SwiftUI | 1809 | 1633 | 90.3% |
-| UIKit | 5503 | 4606 | 83.7% |
+| SwiftUI | 1836 | 1650 | 89.9% |
+| UIKit | 5528 | 5195 | 94.0% |
 | UserNotifications | 152 | 152 | 100.0% |
 <!-- status:end -->
 
