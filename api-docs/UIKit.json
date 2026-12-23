@@ -46196,6 +46196,2992 @@
       "area": "UIKit/UITextField",
       "compileProbe": "UIKit/TextInput/textfield_default_appearance",
       "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSLayoutConstraint",
+      "kind": "class",
+      "declaration": "class NSLayoutConstraint",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLayoutConstraint:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint : CVarArg",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint : CustomStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint : NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint : Sendable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.init(item:attribute:relatedBy:toItem:attribute:multiplier:constant:)",
+      "kind": "init",
+      "declaration": "convenience init(item view1: Any, attribute attr1: NSLayoutConstraint.Attribute, relatedBy relation: NSLayoutConstraint.Relation, toItem view2: Any?, attribute attr2: NSLayoutConstraint.Attribute, multiplier: CGFloat, constant c: CGFloat)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/init(item:attribute:relatedby:toitem:attribute:multiplier:constant:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.constraints(withVisualFormat:options:metrics:views:)",
+      "kind": "method",
+      "declaration": "class func constraints(withVisualFormat format: String, options opts: NSLayoutConstraint.FormatOptions = [], metrics: [String : Any]?, views: [String : Any]) -> [NSLayoutConstraint]",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/constraints(withvisualformat:options:metrics:views:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.isActive",
+      "kind": "property",
+      "declaration": "var isActive: Bool { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/isactive",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.activate(_:)",
+      "kind": "method",
+      "declaration": "class func activate(_ constraints: [NSLayoutConstraint])",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/activate(_:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.deactivate(_:)",
+      "kind": "method",
+      "declaration": "class func deactivate(_ constraints: [NSLayoutConstraint])",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/deactivate(_:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.firstItem",
+      "kind": "property",
+      "declaration": "unowned(unsafe) var firstItem: AnyObject? { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/firstitem",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.firstAttribute",
+      "kind": "property",
+      "declaration": "var firstAttribute: NSLayoutConstraint.Attribute { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/firstattribute",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.relation",
+      "kind": "property",
+      "declaration": "var relation: NSLayoutConstraint.Relation { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.property",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.secondItem",
+      "kind": "property",
+      "declaration": "unowned(unsafe) var secondItem: AnyObject? { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/seconditem",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.secondAttribute",
+      "kind": "property",
+      "declaration": "var secondAttribute: NSLayoutConstraint.Attribute { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/secondattribute",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.multiplier",
+      "kind": "property",
+      "declaration": "var multiplier: CGFloat { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/multiplier",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.constant",
+      "kind": "property",
+      "declaration": "var constant: CGFloat { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/constant",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.firstAnchor",
+      "kind": "property",
+      "declaration": "@NSCopying var firstAnchor: NSLayoutAnchor<AnyObject> { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/firstanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.secondAnchor",
+      "kind": "property",
+      "declaration": "@NSCopying var secondAnchor: NSLayoutAnchor<AnyObject>? { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/secondanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.priority",
+      "kind": "property",
+      "declaration": "var priority: UILayoutPriority { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/priority",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.identifier",
+      "kind": "property",
+      "declaration": "var identifier: String? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/identifier",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.shouldBeArchived",
+      "kind": "property",
+      "declaration": "var shouldBeArchived: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/shouldbearchived",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation",
+      "kind": "enum",
+      "declaration": "enum Relation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLayoutConstraint.Relation:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Relation : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Relation : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Relation : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Relation : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Relation : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Relation : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation.lessThanOrEqual",
+      "kind": "case",
+      "declaration": "case lessThanOrEqual",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum/lessthanorequal",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation.equal",
+      "kind": "case",
+      "declaration": "case equal",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum/equal",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation.greaterThanOrEqual",
+      "kind": "case",
+      "declaration": "case greaterThanOrEqual",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum/greaterthanorequal",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/relation-swift.enum/init(rawvalue:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSLayoutConstraint.Relation.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute",
+      "kind": "enum",
+      "declaration": "enum Attribute",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Attribute : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Attribute : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Attribute : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Attribute : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Attribute : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Attribute : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.left",
+      "kind": "case",
+      "declaration": "case left",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/left",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.right",
+      "kind": "case",
+      "declaration": "case right",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/right",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.top",
+      "kind": "case",
+      "declaration": "case top",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/top",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.bottom",
+      "kind": "case",
+      "declaration": "case bottom",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/bottom",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.leading",
+      "kind": "case",
+      "declaration": "case leading",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/leading",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.trailing",
+      "kind": "case",
+      "declaration": "case trailing",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/trailing",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.width",
+      "kind": "case",
+      "declaration": "case width",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/width",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.height",
+      "kind": "case",
+      "declaration": "case height",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/height",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.centerX",
+      "kind": "case",
+      "declaration": "case centerX",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/centerx",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.centerY",
+      "kind": "case",
+      "declaration": "case centerY",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/centery",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.lastBaseline",
+      "kind": "case",
+      "declaration": "case lastBaseline",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/lastbaseline",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.firstBaseline",
+      "kind": "case",
+      "declaration": "case firstBaseline",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/firstbaseline",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.leftMargin",
+      "kind": "case",
+      "declaration": "case leftMargin",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/leftmargin",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.rightMargin",
+      "kind": "case",
+      "declaration": "case rightMargin",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/rightmargin",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.topMargin",
+      "kind": "case",
+      "declaration": "case topMargin",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/topmargin",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.bottomMargin",
+      "kind": "case",
+      "declaration": "case bottomMargin",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/bottommargin",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.leadingMargin",
+      "kind": "case",
+      "declaration": "case leadingMargin",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/leadingmargin",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.trailingMargin",
+      "kind": "case",
+      "declaration": "case trailingMargin",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/trailingmargin",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.centerXWithinMargins",
+      "kind": "case",
+      "declaration": "case centerXWithinMargins",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/centerxwithinmargins",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.centerYWithinMargins",
+      "kind": "case",
+      "declaration": "case centerYWithinMargins",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/centerywithinmargins",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.notAnAttribute",
+      "kind": "case",
+      "declaration": "case notAnAttribute",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/notanattribute",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/attribute/init(rawvalue:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSLayoutConstraint.Attribute.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSLayoutConstraint.Axis",
+      "kind": "enum",
+      "declaration": "enum Axis",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/axis",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLayoutConstraint.Axis:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Axis : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/axis",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Axis:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Axis : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/axis",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Axis:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Axis : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/axis",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Axis:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Axis : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/axis",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Axis:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Axis : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/axis",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Axis:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.Axis : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/axis",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.Axis.horizontal",
+      "kind": "case",
+      "declaration": "case horizontal",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/axis/horizontal",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Axis.vertical",
+      "kind": "case",
+      "declaration": "case vertical",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/axis/vertical",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums"
+    },
+    {
+      "name": "NSLayoutConstraint.Axis.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/axis/init(rawvalue:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSLayoutConstraint.Axis.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions",
+      "kind": "struct",
+      "declaration": "struct FormatOptions",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.FormatOptions : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.FormatOptions : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.FormatOptions : ExpressibleByArrayLiteral",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.FormatOptions : OptionSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.FormatOptions : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.FormatOptions : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.FormatOptions : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutConstraint.FormatOptions : SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignAllLeft",
+      "kind": "property",
+      "declaration": "static var alignAllLeft: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignallleft",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignAllRight",
+      "kind": "property",
+      "declaration": "static var alignAllRight: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignallright",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignAllTop",
+      "kind": "property",
+      "declaration": "static var alignAllTop: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignalltop",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignAllBottom",
+      "kind": "property",
+      "declaration": "static var alignAllBottom: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignallbottom",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignAllLeading",
+      "kind": "property",
+      "declaration": "static var alignAllLeading: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignallleading",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignAllTrailing",
+      "kind": "property",
+      "declaration": "static var alignAllTrailing: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignalltrailing",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignAllCenterX",
+      "kind": "property",
+      "declaration": "static var alignAllCenterX: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignallcenterx",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignAllCenterY",
+      "kind": "property",
+      "declaration": "static var alignAllCenterY: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignallcentery",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignAllLastBaseline",
+      "kind": "property",
+      "declaration": "static var alignAllLastBaseline: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignalllastbaseline",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignAllFirstBaseline",
+      "kind": "property",
+      "declaration": "static var alignAllFirstBaseline: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignallfirstbaseline",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.alignmentMask",
+      "kind": "property",
+      "declaration": "static var alignmentMask: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/alignmentmask",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.directionLeadingToTrailing",
+      "kind": "property",
+      "declaration": "static var directionLeadingToTrailing: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/directionleadingtotrailing",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.directionLeftToRight",
+      "kind": "property",
+      "declaration": "static var directionLeftToRight: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/directionlefttoright",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.directionRightToLeft",
+      "kind": "property",
+      "declaration": "static var directionRightToLeft: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/directionrighttoleft",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.directionMask",
+      "kind": "property",
+      "declaration": "static var directionMask: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/directionmask",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.spacingBaselineToBaseline",
+      "kind": "property",
+      "declaration": "static var spacingBaselineToBaseline: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/spacingbaselinetobaseline",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.spacingMask",
+      "kind": "property",
+      "declaration": "static var spacingMask: NSLayoutConstraint.FormatOptions { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/spacingmask",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutconstraint/formatoptions/init(rawvalue:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSLayoutConstraint.FormatOptions.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "NSLayoutAnchor",
+      "kind": "class",
+      "declaration": "class NSLayoutAnchor<AnchorType> where AnchorType : AnyObject",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutAnchor",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLayoutAnchor:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutAnchor : CVarArg",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutAnchor:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutAnchor : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutAnchor:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutAnchor : CustomStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutAnchor:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutAnchor : Equatable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutAnchor:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutAnchor : Hashable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutAnchor:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutAnchor : NSCoding",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutAnchor:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutAnchor : NSCopying",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutAnchor:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutAnchor : NSObjectProtocol",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutAnchor:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutAnchor : Sendable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutAnchor.constraint(equalTo:)",
+      "kind": "method",
+      "declaration": "func constraint(equalTo anchor: NSLayoutAnchor<AnchorType>) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor/constraint(equalto:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutAnchor"
+    },
+    {
+      "name": "NSLayoutAnchor.constraint(equalTo:constant:)",
+      "kind": "method",
+      "declaration": "func constraint(equalTo anchor: NSLayoutAnchor<AnchorType>, constant c: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor/constraint(equalto:constant:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutAnchor"
+    },
+    {
+      "name": "NSLayoutAnchor.constraint(greaterThanOrEqualTo:)",
+      "kind": "method",
+      "declaration": "func constraint(greaterThanOrEqualTo anchor: NSLayoutAnchor<AnchorType>) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor/constraint(greaterthanorequalto:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutAnchor"
+    },
+    {
+      "name": "NSLayoutAnchor.constraint(greaterThanOrEqualTo:constant:)",
+      "kind": "method",
+      "declaration": "func constraint(greaterThanOrEqualTo anchor: NSLayoutAnchor<AnchorType>, constant c: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor/constraint(greaterthanorequalto:constant:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutAnchor"
+    },
+    {
+      "name": "NSLayoutAnchor.constraint(lessThanOrEqualTo:)",
+      "kind": "method",
+      "declaration": "func constraint(lessThanOrEqualTo anchor: NSLayoutAnchor<AnchorType>) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor/constraint(lessthanorequalto:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutAnchor"
+    },
+    {
+      "name": "NSLayoutAnchor.constraint(lessThanOrEqualTo:constant:)",
+      "kind": "method",
+      "declaration": "func constraint(lessThanOrEqualTo anchor: NSLayoutAnchor<AnchorType>, constant c: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor/constraint(lessthanorequalto:constant:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutAnchor"
+    },
+    {
+      "name": "NSLayoutAnchor.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutanchor/init(coder:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutAnchor"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor",
+      "kind": "class",
+      "declaration": "class NSLayoutXAxisAnchor",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutXAxisAnchor",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLayoutXAxisAnchor:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutXAxisAnchor : CVarArg",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutXAxisAnchor : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutXAxisAnchor : CustomStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutXAxisAnchor : Equatable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutXAxisAnchor : Hashable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutXAxisAnchor : NSCoding",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutXAxisAnchor : NSCopying",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutXAxisAnchor : NSObjectProtocol",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutXAxisAnchor : Sendable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutXAxisAnchor : SendableMetatype",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor.constraint(equalToSystemSpacingAfter:multiplier:)",
+      "kind": "method",
+      "declaration": "func constraint(equalToSystemSpacingAfter anchor: NSLayoutXAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor/constraint(equaltosystemspacingafter:multiplier:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutXAxisAnchor"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor.constraint(greaterThanOrEqualToSystemSpacingAfter:multiplier:)",
+      "kind": "method",
+      "declaration": "func constraint(greaterThanOrEqualToSystemSpacingAfter anchor: NSLayoutXAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor/constraint(greaterthanorequaltosystemspacingafter:multiplier:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutXAxisAnchor"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor.constraint(lessThanOrEqualToSystemSpacingAfter:multiplier:)",
+      "kind": "method",
+      "declaration": "func constraint(lessThanOrEqualToSystemSpacingAfter anchor: NSLayoutXAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor/constraint(lessthanorequaltosystemspacingafter:multiplier:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutXAxisAnchor"
+    },
+    {
+      "name": "NSLayoutXAxisAnchor.anchorWithOffset(to:)",
+      "kind": "method",
+      "declaration": "func anchorWithOffset(to otherAnchor: NSLayoutXAxisAnchor) -> NSLayoutDimension",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutxaxisanchor/anchorwithoffset(to:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutXAxisAnchor"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor",
+      "kind": "class",
+      "declaration": "class NSLayoutYAxisAnchor",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutYAxisAnchor",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLayoutYAxisAnchor:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutYAxisAnchor : CVarArg",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutYAxisAnchor : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutYAxisAnchor : CustomStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutYAxisAnchor : Equatable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutYAxisAnchor : Hashable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutYAxisAnchor : NSCoding",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutYAxisAnchor : NSCopying",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutYAxisAnchor : NSObjectProtocol",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutYAxisAnchor : Sendable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutYAxisAnchor : SendableMetatype",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor.constraint(equalToSystemSpacingBelow:multiplier:)",
+      "kind": "method",
+      "declaration": "func constraint(equalToSystemSpacingBelow anchor: NSLayoutYAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor/constraint(equaltosystemspacingbelow:multiplier:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutYAxisAnchor"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor.constraint(greaterThanOrEqualToSystemSpacingBelow:multiplier:)",
+      "kind": "method",
+      "declaration": "func constraint(greaterThanOrEqualToSystemSpacingBelow anchor: NSLayoutYAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor/constraint(greaterthanorequaltosystemspacingbelow:multiplier:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutYAxisAnchor"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor.constraint(lessThanOrEqualToSystemSpacingBelow:multiplier:)",
+      "kind": "method",
+      "declaration": "func constraint(lessThanOrEqualToSystemSpacingBelow anchor: NSLayoutYAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor/constraint(lessthanorequaltosystemspacingbelow:multiplier:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutYAxisAnchor"
+    },
+    {
+      "name": "NSLayoutYAxisAnchor.anchorWithOffset(to:)",
+      "kind": "method",
+      "declaration": "func anchorWithOffset(to otherAnchor: NSLayoutYAxisAnchor) -> NSLayoutDimension",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutyaxisanchor/anchorwithoffset(to:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutYAxisAnchor"
+    },
+    {
+      "name": "NSLayoutDimension",
+      "kind": "class",
+      "declaration": "class NSLayoutDimension",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutDimension",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NSLayoutDimension:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutDimension : CVarArg",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutDimension:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutDimension : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutDimension:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutDimension : CustomStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutDimension:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutDimension : Equatable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutDimension:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutDimension : Hashable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutDimension:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutDimension : NSCoding",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutDimension:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutDimension : NSCopying",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutDimension:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutDimension : NSObjectProtocol",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutDimension:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutDimension : Sendable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutDimension:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSLayoutDimension : SendableMetatype",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "NSLayoutDimension.constraint(equalToConstant:)",
+      "kind": "method",
+      "declaration": "func constraint(equalToConstant c: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension/constraint(equaltoconstant:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutDimension"
+    },
+    {
+      "name": "NSLayoutDimension.constraint(equalTo:multiplier:)",
+      "kind": "method",
+      "declaration": "func constraint(equalTo anchor: NSLayoutDimension, multiplier m: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension/constraint(equalto:multiplier:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutDimension"
+    },
+    {
+      "name": "NSLayoutDimension.constraint(equalTo:multiplier:constant:)",
+      "kind": "method",
+      "declaration": "func constraint(equalTo anchor: NSLayoutDimension, multiplier m: CGFloat, constant c: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension/constraint(equalto:multiplier:constant:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutDimension"
+    },
+    {
+      "name": "NSLayoutDimension.constraint(greaterThanOrEqualToConstant:)",
+      "kind": "method",
+      "declaration": "func constraint(greaterThanOrEqualToConstant c: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension/constraint(greaterthanorequaltoconstant:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutDimension"
+    },
+    {
+      "name": "NSLayoutDimension.constraint(greaterThanOrEqualTo:multiplier:)",
+      "kind": "method",
+      "declaration": "func constraint(greaterThanOrEqualTo anchor: NSLayoutDimension, multiplier m: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension/constraint(greaterthanorequalto:multiplier:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutDimension"
+    },
+    {
+      "name": "NSLayoutDimension.constraint(greaterThanOrEqualTo:multiplier:constant:)",
+      "kind": "method",
+      "declaration": "func constraint(greaterThanOrEqualTo anchor: NSLayoutDimension, multiplier m: CGFloat, constant c: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension/constraint(greaterthanorequalto:multiplier:constant:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutDimension"
+    },
+    {
+      "name": "NSLayoutDimension.constraint(lessThanOrEqualToConstant:)",
+      "kind": "method",
+      "declaration": "func constraint(lessThanOrEqualToConstant c: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension/constraint(lessthanorequaltoconstant:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutDimension"
+    },
+    {
+      "name": "NSLayoutDimension.constraint(lessThanOrEqualTo:multiplier:)",
+      "kind": "method",
+      "declaration": "func constraint(lessThanOrEqualTo anchor: NSLayoutDimension, multiplier m: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension/constraint(lessthanorequalto:multiplier:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutDimension"
+    },
+    {
+      "name": "NSLayoutDimension.constraint(lessThanOrEqualTo:multiplier:constant:)",
+      "kind": "method",
+      "declaration": "func constraint(lessThanOrEqualTo anchor: NSLayoutDimension, multiplier m: CGFloat, constant c: CGFloat) -> NSLayoutConstraint",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/nslayoutdimension/constraint(lessthanorequalto:multiplier:constant:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_NSLayoutDimension"
+    },
+    {
+      "name": "UILayoutGuide",
+      "kind": "class",
+      "declaration": "class UILayoutGuide",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UILayoutGuide:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UILayoutGuide : CVarArg",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutGuide:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UILayoutGuide : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutGuide:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UILayoutGuide : CustomStringConvertible",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutGuide:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UILayoutGuide : Equatable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutGuide:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UILayoutGuide : Hashable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutGuide:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UILayoutGuide : NSCoding",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutGuide:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UILayoutGuide : NSObjectProtocol",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutGuide:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UILayoutGuide : Sendable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutGuide:UIPopoverPresentationControllerSourceItem",
+      "kind": "conformance",
+      "declaration": "extension UILayoutGuide : UIPopoverPresentationControllerSourceItem",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutGuide.identifier",
+      "kind": "property",
+      "declaration": "var identifier: String { get set }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/identifier",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.layoutFrame",
+      "kind": "property",
+      "declaration": "var layoutFrame: CGRect { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/layoutframe",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.owningView",
+      "kind": "property",
+      "declaration": "weak var owningView: UIView? { get set }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/owningview",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.bottomAnchor",
+      "kind": "property",
+      "declaration": "var bottomAnchor: NSLayoutYAxisAnchor { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/bottomanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.centerXAnchor",
+      "kind": "property",
+      "declaration": "var centerXAnchor: NSLayoutXAxisAnchor { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/centerxanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.centerYAnchor",
+      "kind": "property",
+      "declaration": "var centerYAnchor: NSLayoutYAxisAnchor { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/centeryanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.heightAnchor",
+      "kind": "property",
+      "declaration": "var heightAnchor: NSLayoutDimension { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/heightanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.leadingAnchor",
+      "kind": "property",
+      "declaration": "var leadingAnchor: NSLayoutXAxisAnchor { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/leadinganchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.leftAnchor",
+      "kind": "property",
+      "declaration": "var leftAnchor: NSLayoutXAxisAnchor { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/leftanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.rightAnchor",
+      "kind": "property",
+      "declaration": "var rightAnchor: NSLayoutXAxisAnchor { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/rightanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.topAnchor",
+      "kind": "property",
+      "declaration": "var topAnchor: NSLayoutYAxisAnchor { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/topanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.trailingAnchor",
+      "kind": "property",
+      "declaration": "var trailingAnchor: NSLayoutXAxisAnchor { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/trailinganchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.widthAnchor",
+      "kind": "property",
+      "declaration": "var widthAnchor: NSLayoutDimension { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/widthanchor",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.hasAmbiguousLayout",
+      "kind": "property",
+      "declaration": "var hasAmbiguousLayout: Bool { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/hasambiguouslayout",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.constraintsAffectingLayout(for:)",
+      "kind": "method",
+      "declaration": "func constraintsAffectingLayout(for axis: NSLayoutConstraint.Axis) -> [NSLayoutConstraint]",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/constraintsaffectinglayout(for:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutGuide.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutguide/init(coder:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutGuide"
+    },
+    {
+      "name": "UILayoutPriority",
+      "kind": "struct",
+      "declaration": "struct UILayoutPriority",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UILayoutPriority:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UILayoutPriority : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutPriority:Comparable",
+      "kind": "conformance",
+      "declaration": "extension UILayoutPriority : Comparable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutPriority:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UILayoutPriority : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutPriority:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UILayoutPriority : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutPriority:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UILayoutPriority : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutPriority:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UILayoutPriority : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutPriority:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UILayoutPriority : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_conformances"
+    },
+    {
+      "name": "UILayoutPriority.required",
+      "kind": "property",
+      "declaration": "static var required: UILayoutPriority { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority/required",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority"
+    },
+    {
+      "name": "UILayoutPriority.defaultHigh",
+      "kind": "property",
+      "declaration": "static var defaultHigh: UILayoutPriority { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority/defaulthigh",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority"
+    },
+    {
+      "name": "UILayoutPriority.dragThatCanResizeScene",
+      "kind": "property",
+      "declaration": "static var dragThatCanResizeScene: UILayoutPriority { get }",
+      "availability": {
+        "macCatalyst": "13.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority/dragthatcanresizescene",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority"
+    },
+    {
+      "name": "UILayoutPriority.sceneSizeStayPut",
+      "kind": "property",
+      "declaration": "static var sceneSizeStayPut: UILayoutPriority { get }",
+      "availability": {
+        "macCatalyst": "13.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority/scenesizestayput",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority"
+    },
+    {
+      "name": "UILayoutPriority.dragThatCannotResizeScene",
+      "kind": "property",
+      "declaration": "static var dragThatCannotResizeScene: UILayoutPriority { get }",
+      "availability": {
+        "macCatalyst": "13.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority/dragthatcannotresizescene",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority"
+    },
+    {
+      "name": "UILayoutPriority.defaultLow",
+      "kind": "property",
+      "declaration": "static var defaultLow: UILayoutPriority { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority/defaultlow",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority"
+    },
+    {
+      "name": "UILayoutPriority.fittingSizeLevel",
+      "kind": "property",
+      "declaration": "static var fittingSizeLevel: UILayoutPriority { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority/fittingsizelevel",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority"
+    },
+    {
+      "name": "UILayoutPriority.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: Float)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority/init(_:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority"
+    },
+    {
+      "name": "UILayoutPriority.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Float)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilayoutpriority/init(rawvalue:)",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UILayoutPriority.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Float { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/LayoutConstraints",
+      "compileProbe": "UIKit/LayoutConstraints/compile_UILayoutPriority",
+      "requirementOf": "RawRepresentable"
     }
   ]
 }
