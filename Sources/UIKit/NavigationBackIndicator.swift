@@ -42,15 +42,14 @@ internal final class NavigationBackIndicator: UIView {
               let context = CGContext(data: nil, width: pixelWidth, height: pixelHeight, bitsPerComponent: 8,
                                       bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
-        // A thin angle drawn locally, three points across, filling the recorded box.
-        let line = 3 * scale
+        let arm = width / 4
         context.setFillColor(tintColor.cgColor)
         context.move(to: CGPoint(x: 0, y: height / 2))
-        context.addLine(to: CGPoint(x: width - line, y: 0))
-        context.addLine(to: CGPoint(x: width, y: 0))
-        context.addLine(to: CGPoint(x: line, y: height / 2))
-        context.addLine(to: CGPoint(x: width, y: height))
-        context.addLine(to: CGPoint(x: width - line, y: height))
+        context.addLine(to: CGPoint(x: width - arm, y: 0))
+        context.addLine(to: CGPoint(x: width, y: arm))
+        context.addLine(to: CGPoint(x: 2 * arm, y: height / 2))
+        context.addLine(to: CGPoint(x: width, y: height - arm))
+        context.addLine(to: CGPoint(x: width - arm, y: height))
         context.closePath()
         context.fillPath()
         return context.makeImage().map { UIImage(cgImage: $0, scale: scale, orientation: .up) }

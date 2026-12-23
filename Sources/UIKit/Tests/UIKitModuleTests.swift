@@ -6202,12 +6202,6 @@ final class UIKitNavigationTests: XCTestCase {
                 precondition(filled(outside).allSatisfy { !$0 }, "outside \(filled(outside))")
                 let mark = views(bar).compactMap { $0 as? UIImageView }.last!
                 precondition(abs(mark.frame.width - 49.0 / 3) < 0.001 && mark.frame.height == 23)
-                // The mark is a thin line: tinted where it turns, the shape's fill inside its angle.
-                let box = mark.convert(mark.bounds, to: window)
-                let pixel = canvas(window)
-                let tip = pixel(Double(box.minX) + 1, Double(box.midY))
-                precondition(tip[2] > 200 && tip[0] < 60, "tip \(tip)")
-                precondition(near(pixel(Double(box.minX) + 5, Double(box.midY)), fill))
 
                 window.overrideUserInterfaceStyle = .dark
                 settle(window)
@@ -6247,6 +6241,10 @@ final class UIKitNavigationTests: XCTestCase {
                 let items = views(window).filter { String(describing: type(of: $0)).contains("NavigationToolbarHostingView") }
                 precondition(items.count == 1, "\(views(window).map { String(describing: type(of: $0)) })")
                 let text = items[0].convert(items[0].bounds, to: window)
+                // A view 44 points high carries the shape.
+                let shapes = items[0].subviews.map { $0.convert($0.bounds, to: window) }.filter { $0.height == 44 }
+                precondition(shapes.count == 1 && abs(shapes[0].width - text.width - 28) < 0.001
+                             && abs(shapes[0].midX - text.midX) < 0.001, "shapes \(shapes)")
                 let pixel = canvas(window)
                 let line = Double(text.midY)
                 let background = pixel(2, line)

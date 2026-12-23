@@ -392,8 +392,8 @@ The text of the golden's button lies in the middle of the shape: its black pixel
 
 The target gives the only toolbar item of a screen, when it is a `Button<Text>`, a capsule of the layout that is 14 points wider than the
 text on each side and at least 44, so the text is in its middle and the capsule is 115.333333 wide for a text of 87.333333, ending 16 points
-from the bar's edge. In the light appearance it fills that capsule, 44 high, with (251, 251, 255). The fill is a layer, so the view tree is
-unchanged. For a title narrower than 16 points the shape is 44 wide around the text.
+from the bar's edge. In the light appearance it fills that capsule, 44 high, with (251, 251, 255). A private view of the capsule's size carries
+the fill; the oracle's trees hold private views of that size there. For a title narrower than 16 points the shape is 44 wide around the text.
 The rim, the shadow and the dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
 
 A probe of the shape around `A`, `toolbar_short_button_drawing`, was discarded after three oracle runs did not agree (ADR-0075).
@@ -412,33 +412,29 @@ The long title's shape and text are also those of
 `toolbar_long_button_drawing`, which does not build on the target because it makes its button from a title string.
 
 A sheet's bar is the same bar: the first app's `flag` step ([trees](../../first-app-trees.md)) records the views of its `Close` item as 75 by
-44 at (311, 78), with the content 67 by 36 inside them. The target's rule above covers it, and a unit test reads the pixels of a sheet's
-button.
+44 at (311, 78), with the content 67 by 36 inside them, and `SwiftUI/SystemFont/sheet_close_fill_settled` records the same frame, the fill
+(251, 251, 255) 4 points inside each of its sides and darker pixels 5 points outside them. The target's rule above covers it. Its shape is
+71.666667 wide at x 314.333333, 28 points wider than its text `Close` in the replacement font
+([known gaps](../../known-gaps/SwiftUI/SystemFont.md#the-shapes-behind-the-bars-buttons)).
 
 ## The shape behind the back button
 
 The first app's `country` step records the views of the back button without a text as 44 by 44 at (16, 62), with a corner radius of 22, and
-its mark's image view as 16.333333 by 23 at (29.666667, 72.666667). The target fills that circle in the light appearance with the fill of the
-text button's shape, (251, 251, 255), as a layer, on every bar that shows such a button, SwiftUI's or UIKit's. The rim, the shadow and the
+its mark's image view as 16.333333 by 23 at (29.666667, 72.666667). `SwiftUI/SystemFont/return_circle_fill_points` records (251, 251, 255) at
+four points inside the circle and darker pixels at a corner of its box and beside it. The target fills that circle in the light appearance with
+the fill of the text button's shape, as a layer, on every bar that shows such a button, SwiftUI's or UIKit's. The rim, the shadow and the
 dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5). No shape is drawn beside a back title, which no
-observation records. The mark is a thin angle of Nashi's own, three points across, that fills the recorded box (PROMPT.md §2.1.8).
+observation records.
 
-### Probes
+`SwiftUI/SystemFont/return_mark_dark_standing` records the darkest point of the mark's box as (25, 25, 29), and `return_mark_ink_tinted`
+records (25, 25, 28) with a tint on the stack, under which the image view's `tintColor` is that tint. The target paints the mark in the image
+view's tint; its color is open for `SwiftUI/ControlIcons`.
 
-Probes of `SwiftUI/SystemFont`, in the light appearance, drawn offscreen at three pixels per point; no golden records them yet, so nothing
-here is verified against the oracle beyond the recorded frames.
+### Shapes the target does not draw
 
-- `return_mark_dark_standing` and `return_mark_ink_tinted`: the darkest point in the mark's box and the frame of each shown image view of
-  the bar, with the default tint and with a tint on the stack; the tinted one also records `tintColor`. An earlier probe of the default tint
-  that recorded `tintColor` too did not agree over three oracle runs, so no probe records the default tint.
-- `return_circle_fill_points`: four points inside the circle clear of the mark, and whether a corner of its box and a point beside it are
-  darker than the fill. Their own colors are not recorded, since the material's shadow decides them.
-- `sheet_close_fill_settled`: the frames of the bar views 44 points high in a sheet with `Close`, points inside and outside the widest,
-  and the darkest point of the text.
-- `paired_text_capsule_points` and `swatch_label_capsule_points`: the same frames and points for two text buttons and for a button whose
-  label is a colored rectangle. The target draws no shape behind either.
-
-The holdout samples two of these behaviors with other inputs: the mark under a tint, and the text button of a sheet.
+`paired_text_capsule_points` records one shape, 112 by 44 at (274, 62), around the two buttons `Edit` and `Add`, and
+`swatch_label_capsule_points` one of 50 by 44 at (336, 62) around a button whose label is a colored rectangle. Both fill it at (251, 251, 255)
+or (252, 252, 255). The target draws no shape behind either: one recording of each does not give the rule of its width.
 
 ### Not probed
 

@@ -245,7 +245,7 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   (ADR-0075). Which record varied is not known. Their replacements record one family each and all have goldens, so both quarantine lines
   are cleared. The drawn outline of the button's shape, its shadow and rim pixels, and the prompt's full pixel row are no longer asked for.
   `toolbar_letter_button_grouped_fill` passes on the target. The other four fail:
-  - `toolbar_letter_button_layout`: the bar has 27 views over the list and 29 over the color, the system's private views; the target has 8 and 9.
+  - `toolbar_letter_button_layout`: the bar has 27 views over the list and 29 over the color, the system's private views; the target has 9 and 10.
   - `toolbar_letter_button_painted_fill`: over (33, 105, 196) the oracle's shape is (186, 239, 255); the target draws (251, 251, 255) over
     any backdrop. The material is not drawn (PROMPT.md §8, L5).
   - `search_prompt_field_layout`: the label is at x 74.333333, 125.666667 wide, on the oracle and at x 75, 124 wide, on the target, whose
@@ -301,3 +301,14 @@ and glyph extents of the replacement font; their color samples agree. See [List]
 `return_mark_ink_default` and `sheet_close_capsule_points` were quarantined and are discarded with `tools/conform --discard`; where the
 text above calls one of them quarantined, it is history. What the last two asked is asked again by `return_mark_dark_standing` and
 `sheet_close_fill_settled`, which wait longer before reading; why the earlier runs disagreed is not known.
+
+## The shapes behind the bar's buttons
+
+- `sheet_close_fill_settled` fails on `shapeFrames` alone: the oracle's shape around `Close` is 75 wide at x 311, the target's 71.666667 at
+  314.333333. The target's shape is 28 points wider than its own text, which the replacement font draws narrower than 47; no golden records the
+  text's width or font there.
+- `paired_text_capsule_points` fails: the oracle records one shape 112 wide around two text buttons, and the target draws none.
+- `swatch_label_capsule_points` does not build: the target declares no `Color.RGBColorSpace`, so no `Color(.sRGB, red:green:blue:)`, a type of
+  the area `SwiftUI/Color`. It also records a shape 50 wide around a label that is not a `Text`, which the target does not draw.
+- Open for `SwiftUI/ControlIcons`: `return_mark_dark_standing` fails on the mark's color, (25, 25, 29) on the oracle and the tint on the target.
+  `return_mark_ink_tinted`, which records the same under a tint, does not build for the missing `Color.RGBColorSpace`.

@@ -3969,18 +3969,22 @@ private struct NavigationScreenIdentity: Hashable {
 }
 
 @MainActor private final class NavigationHostingContentView: UIView {}
+// The oracle's tree holds private views of the capsule's size around a bar's text button.
+@MainActor private final class NavigationButtonShapeView: UIView {}
 @MainActor private final class NavigationToolbarHostingView: UIView {
-    private var buttonShape: CALayer?
+    private var buttonShape: NavigationButtonShapeView?
 
     // The shape behind a text button (NavigationStack memo, "The shape behind a text button"):
-    // the item's capsule of the layout, 44 points high. A layer adds no view to the tree.
+    // the item's capsule of the layout, 44 points high.
     func showsButtonShape(_ capsuleWidth: CGFloat?) {
-        buttonShape?.removeFromSuperlayer()
+        buttonShape?.removeFromSuperview()
         buttonShape = nil
         guard let capsuleWidth else { return }
-        let shape = nashiMakeBarShapeLayer(CGRect(x: (bounds.width - capsuleWidth) / 2, y: (bounds.height - 44) / 2,
-                                         width: capsuleWidth, height: 44))
-        layer.insertSublayer(shape, at: 0)
+        let shape = NavigationButtonShapeView(frame: CGRect(x: (bounds.width - capsuleWidth) / 2,
+                                                            y: (bounds.height - 44) / 2,
+                                                            width: capsuleWidth, height: 44))
+        shape.layer.addSublayer(nashiMakeBarShapeLayer(shape.bounds))
+        insertSubview(shape, at: 0)
         buttonShape = shape
     }
 }
