@@ -275,11 +275,36 @@ with the larger image. About a second later, with no step of the app in between,
 image is read smaller. The client's arrival is a change of the environment under a presented field ("A change under a presented field"). In the
 standalone launch the value stays false, and there the image shrinks while the field's rows and button arrive.
 
-**When the client arrives.** No step of the app precedes it: the app is at rest, and the test runner is reading it. The target takes for this a read
-of the session's screen (`nashi tree`, or the read of an input command) that finds the screen as the read before it left it. That read is answered
-with the screen without the client, and the app reacts after the answer. No time is fitted: an app nothing reads has no client. The target cannot
-see work that is still outstanding, so an app whose launch work leaves the screen unchanged between two reads gets the client before that work ends
-("Not probed").
+**When the client arrives.** The client does not wait for the app's work or for its animations.
+[Tests/ClientArrivesApp](../../../Tests/ClientArrivesApp/src/Sources/ClientArrives/ClientArrivesApp.swift) is an app of the project's own that
+shows a progress view alone while its own task sleeps for three seconds, then a searchable list of three rows with a toolbar button. Its request
+file [SwiftUI_ClientArrivesAtRest.json](../../../Tests/app-recordings/SwiftUI_ClientArrivesAtRest.json) asks for the launch under the UI test
+runner, [recorded-trees.json](../../../Tests/ClientArrivesApp/recorded-trees.json):
+
+| Step | Milliseconds since the app's initializer |
+|---|---|
+| `accessibilityEnabled` first read false, the progress view appeared | 538.3, 538.4 |
+| no search field | 639.5 |
+| `accessibilityEnabled` changed to true | 1686.7 |
+| the load ended | 3645.1 |
+| `accessibilityEnabled` read true again, the list appeared | 3706.4, 3706.5 |
+| image first read in the field, 20.666667 x 19.333333 | 3882.8 |
+
+The value changed while the progress view ran and the task was asleep, about 2 seconds before the load ended. **The field that is presented after
+the client arrived keeps the larger image**: the log has no later size, and the recorded tree of the step has 20.666667 by 19.333333.
+
+So in the two recordings under the runner, how long an app loads decides what its searchable screen ends as: the client arrived after the field
+of the launch-order app, whose list came about 0.2 seconds after its first screen, and before the field of this app. The value changed 1148 ms
+after it was first read here and 1240 ms in the launch-order scenario; no step of either app precedes the change. The two recordings do not
+determine what sets that time.
+
+The target takes for the client a read of the session's screen (`nashi tree`, or the read of an input command) that finds the screen as the read
+before it left it. That read is answered with the screen without the client, and the app reacts after the answer. No time is fitted: an app
+nothing reads has no client. A loading screen that is read twice gets the client, as this app's does in the recording; replayed on the target,
+reading twice a second as the scenario runner does (through `nashi install`, since the app has no package manifest), the step's
+tree matches the recording, with the larger image. The log differs in its
+times and in the second reading of true. A loading screen that the target reads twice but that is over before the recorded runner would have
+brought the client also gets it, where the recordings have the client arriving under the field ("Not probed").
 
 **Order of the rows and the write.** In the scenario log, and in the standalone log recorded before the value was logged, what a `@ModelActor` saves
 reached the `@Query`'s `onChange` before the awaited call returned, and the list's first body had 6 rows; the target follows this, as
@@ -323,8 +348,8 @@ observed.
 ## Not probed
 
 - The drawn color and baseline of the placeholder: sample points of an empty field with a prompt, drawn by `drawHierarchy(in:afterScreenUpdates:)`.
-- When the accessibility client arrives relative to work of the app that is still outstanding and changes nothing on the screen. A recording under
-  the test runner of an app whose list comes several seconds after its spinner, logging `accessibilityEnabled`, would settle it.
+- What sets the time at which the test runner's client arrives. Recordings of apps whose list comes at several times between 0.2 and 3 seconds
+  after the first screen would bound it for one oracle run.
 - Whether a modifier's view behind `if`/`else` content is new when the branch changes, as the second false reading suggests.
 - A change under a presented field on a screen with no toolbar button, on an inline-title or pushed screen, or on the first screen after a return
   from a pushed one. The same four probes without the button would settle the first. The target keeps the larger image in all of these.

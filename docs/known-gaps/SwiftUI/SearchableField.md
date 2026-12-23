@@ -103,8 +103,11 @@ Under the UI test runner the image shrinks when the accessibility client arrives
 follows it. With that rule, `tools/clone-apps clean-architecture-swiftui && tools/app-scenario clean-architecture-swiftui --steps 0` exits 0 and
 prints `launch: PASS` (run three times from the item worktree, 2026-12-22).
 
-- The target's client arrives with a read of the screen that finds it as the read before left it. It does not see outstanding work of the app, so an
-  app whose launch work leaves the screen unchanged between two reads gets the client early.
+- The target's client arrives with a read of the screen that finds it as the read before left it. In the recordings the test runner's client
+  arrived about 1.1 to 1.2 seconds after the app first read the value, during a load too (`Tests/ClientArrivesApp`,
+  [memo](../../spec/SwiftUI/SearchableField.md#the-launch-of-a-list-that-is-loaded-written-and-then-queried)); the target has no such time. So an app
+  whose loading screen is shorter than that and is read twice on the target, as `clean-architecture-swiftui` can be on a loaded machine, keeps the
+  larger image where the simulator's recording of that app has the smaller one. The three runs above do not show that the step passes under load.
 - Both oracle logs read `accessibilityEnabled` a second time when the list replaces the progress view; the target keeps the view behind the content
   and reads it once.
 
