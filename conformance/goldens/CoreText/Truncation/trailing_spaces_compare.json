@@ -1097,9 +1097,109 @@
       "key": "visibleWide.noToken.middle79.ink",
       "kind": "geometry",
       "value": [0.878906, -2.382813, 97.626953, 18.984375]
+    },
+    {
+      "key": "shared.token55.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 50.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0]
+    },
+    {
+      "key": "shared.token55.secondary",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 50.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0]
+    },
+    {
+      "key": "shared.noToken55.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0]
+    },
+    {
+      "key": "shared.noToken55.secondary",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0]
+    },
+    {
+      "key": "shared.token79.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0]
+    },
+    {
+      "key": "shared.token79.secondary",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0]
+    },
+    {
+      "key": "shared.noToken79.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 60.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0]
+    },
+    {
+      "key": "shared.noToken79.secondary",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 60.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0]
+    },
+    {
+      "key": "lost.hello.start.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.hello.start.secondary",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.two.start.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.two.start.secondary",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.hello.end.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.hello.end.secondary",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.two.end.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.two.end.secondary",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.hello.middle.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.hello.middle.secondary",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.two.middle.offsets",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "lost.two.middle.secondary",
+      "kind": "geometry",
+      "value": [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 0.0, 0.0, 0.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "38d4a9a7f34567e92e75473926f9203727158ed01c0b8116e99e2bd1a1d1b5a9"
+  "source_sha256": "13a006a1ed6184ba20ccf01c51fd75c03f8677977e256338bbe9105328992502"
 }
