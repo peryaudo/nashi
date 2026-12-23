@@ -154,4 +154,15 @@ func probe_CoreText_Truncation_justify_japanese(_ r: Recorder) {
             }
         }
     }
+    do {
+        guard let biz20 = checkedFont("BIZUDGothic-Regular", 20) else { return }
+        let texts: [(String, String)] = [("latinFirst", "a\u{8A9E} \u{65E5}\u{672C}"), ("afterStop", "\u{65E5}\u{3002} a\u{8A9E}"), ("ideographFirst", "\u{8A9E}a \u{65E5}\u{672C}"), ("both", "\u{65E5}a \u{672C}b")]
+        for (name, text) in texts {
+            let line = makeLine(text, biz20)
+            describe(line, name + ".mixedGap.source")
+            for less in [1, 3, 4, 5, 6, 8, 20] {
+                justify("\(name).mixedGap\(less)", line, 1, measured(line) - Double(less))
+            }
+        }
+    }
 }

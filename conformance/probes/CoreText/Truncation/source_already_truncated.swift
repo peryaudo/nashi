@@ -176,4 +176,13 @@ func probe_CoreText_Truncation_source_already_truncated(_ r: Recorder) {
             justify(name + ".spread", source, 1, measured(source) + 30)
         }
     }
+    do {
+        let six = makeLine("\u{3042}\u{3044}\u{3046}\u{3048}\u{304A}\u{304B}", biz20)
+        if let made = cut("dots7", six, 111, .end, makeLine(".......", biz20)) {
+            for (name, type) in types {
+                cut("dots7.again.\(name)", made, 55, type, token)
+                cut("dots7.againNoToken.\(name)", made, 55, type, nil)
+            }
+        }
+    }
 }

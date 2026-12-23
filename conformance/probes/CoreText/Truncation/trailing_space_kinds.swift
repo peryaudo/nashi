@@ -130,4 +130,14 @@ func probe_CoreText_Truncation_trailing_space_kinds(_ r: Recorder) {
         cut(name + ".bare", line, bare, .end, token)
         cut(name + ".belowFull", line, width - 0.01, .end, token)
     }
+    do {
+        let line = makeLine("ab\tcdefgh", biz20)
+        describe(line, "tab.source")
+        for width in [40.0, 60, 80] {
+            for (name, type) in [("start", CTLineTruncationType.start), ("end", CTLineTruncationType.end), ("middle", CTLineTruncationType.middle)] {
+                cut("tab.\(name)\(Int(width))", line, width, type, token)
+                cut("tab.noToken.\(name)\(Int(width))", line, width, type, nil)
+            }
+        }
+    }
 }

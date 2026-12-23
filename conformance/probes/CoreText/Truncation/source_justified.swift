@@ -146,4 +146,18 @@ func probe_CoreText_Truncation_source_justified(_ r: Recorder) {
             }
         }
     }
+    do {
+        guard let biz32 = checkedFont("BIZUDGothic-Regular", 32) else { return }
+        let line = makeLine("ab cd ef gh", biz20)
+        for (tokenName, text) in [("behind", "\u{2026} "), ("before", " \u{2026}"), ("both", " \u{2026} ")] {
+            let large = makeLine(text, biz32)
+            for (name, type) in types {
+                let key = "largeSpace.\(tokenName).\(name)"
+                guard let mixed = cut(key, line, 115, type, large) else { continue }
+                for change in [-20, -6, -3, 3, 20, 60, 150] {
+                    justify("\(key)\(change)", mixed, 1, measured(mixed) + Double(change))
+                }
+            }
+        }
+    }
 }
