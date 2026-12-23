@@ -110,4 +110,17 @@ func probe_CoreText_LineDrawing_mode_painted_clips(_ r: Recorder) {
     colored.setFillColor(red: 0.2, green: 0.3, blue: 0.9, alpha: 0.5)
     colored.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
     sample("runs.filled", colored, [(37, 70), (73, 70), (55, 70)])
+    for (name, mode) in [("strokeRuns", CGTextDrawingMode.strokeClip), ("bothRuns", .fillStrokeClip)] {
+        guard let context = canvas() else { return }
+        context.setStrokeColor(red: 1, green: 0.4, blue: 0, alpha: 1)
+        context.setLineWidth(8)
+        context.setTextDrawingMode(mode)
+        context.textPosition = CGPoint(x: 20, y: 30)
+        CTLineDraw(CTLineCreateWithAttributedString(text as CFAttributedString), context)
+        let points: [(Double, Double)] = [(31, 70), (37, 70), (67, 70), (73, 70), (55, 70)]
+        sample(name + ".painted", context, points)
+        context.setFillColor(red: 0.2, green: 0.3, blue: 0.9, alpha: 0.5)
+        context.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
+        sample(name + ".filled", context, points)
+    }
 }

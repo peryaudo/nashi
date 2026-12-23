@@ -100,4 +100,6 @@ func probe_CoreText_LineDrawing_frame_two_lines(_ r: Recorder) {
     origins("matrixFont.origins", tall)
     CTFrameDraw(tall, other)
     sample("matrixFont.pixels", other, [(23, 190), (23, 150), (23, 100), (23, 60), (40, 190)])
+    position("matrixFont.position", other)
+    matrix("matrixFont.matrix", other)
 }

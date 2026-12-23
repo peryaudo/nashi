@@ -75,6 +75,8 @@ func probe_CoreText_LineDrawing_line_scaled_matrix(_ r: Recorder) {
     func position(_ key: String, _ context: CGContext) {
         r.record(key, context.textPosition, as: .geometry)
     }
+    let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName as String)
+    let contextKey = NSAttributedString.Key(kCTForegroundColorFromContextAttributeName as String)
     func line(_ text: String, _ font: CTFont, _ extra: [NSAttributedString.Key: Any] = [:]) -> CTLine {
         var attributes: [NSAttributedString.Key: Any] = [NSAttributedString.Key(kCTFontAttributeName as String): font]
         for (key, value) in extra { attributes[key] = value }
@@ -91,4 +93,36 @@ func probe_CoreText_LineDrawing_line_scaled_matrix(_ r: Recorder) {
     CTLineDraw(line("T\u{0304}", font), marked)
     sample("mark.pixels", marked, [(12, 131), (30, 131), (50, 131), (70, 131), (25, 122), (50, 122)])
     position("mark.position", marked)
+    // A mark placed by glyph offset in a line of a font with a matrix.
+    let marked2: [(String, CGAffineTransform, [(Double, Double)])] = [
+        ("stretchedFont", CGAffineTransform(a: 2, b: 0, c: 0, d: 1.5, tx: 0, ty: 0),
+         [(50, 106), (50, 100), (68, 106), (85, 106), (85, 100)]),
+        ("shearedFont", CGAffineTransform(a: 1, b: 0, c: 1, d: 1, tx: 0, ty: 0),
+         [(75, 80), (85, 80), (94, 80)]),
+    ]
+    for (name, matrix, points) in marked2 {
+        var copy = matrix
+        let made = CTFontCreateWithName("LiberationSans" as CFString, 64, &copy)
+        guard let context = canvas() else { return }
+        context.textPosition = CGPoint(x: 20, y: 30)
+        let drawn = line("T\u{0304}", made)
+        CTLineDraw(drawn, context)
+        sample(name + ".pixels", context, points)
+        r.record(name + ".width", CTLineGetTypographicBounds(drawn, nil, nil, nil), as: .geometry)
+    }
+    // A line whose two colors split a kerning pair.
+    let pair = NSMutableAttributedString(string: "AV", attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font])
+    for colored in [false, true] {
+        if colored {
+            pair.addAttribute(colorKey, value: CGColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1), range: NSRange(location: 0, length: 1))
+            pair.addAttribute(colorKey, value: CGColor(red: 0.2, green: 0.3, blue: 0.9, alpha: 1), range: NSRange(location: 1, length: 1))
+        }
+        guard let context = canvas() else { return }
+        context.textPosition = CGPoint(x: 20, y: 30)
+        let drawn = CTLineCreateWithAttributedString(pair as CFAttributedString)
+        CTLineDraw(drawn, context)
+        let key = colored ? "pair.colored" : "pair.plain"
+        r.record(key + ".width", CTLineGetTypographicBounds(drawn, nil, nil, nil), as: .geometry)
+        position(key + ".position", context)
+    }
 }

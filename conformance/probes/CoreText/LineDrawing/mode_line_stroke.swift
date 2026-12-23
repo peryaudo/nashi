@@ -89,4 +89,21 @@ func probe_CoreText_LineDrawing_mode_line_stroke(_ r: Recorder) {
     CTLineDraw(line("I", font), context)
     sample("pixels", context, [(31, 70), (37, 70), (43, 70), (26, 70)])
     position("position", context)
+    // The line width under a text matrix and under a font matrix that scale by 2.
+    for name in ["textMatrix", "fontMatrix"] {
+        guard checkedFont(64) != nil, let other = canvas() else { return }
+        other.setStrokeColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1)
+        other.setLineWidth(8)
+        other.setTextDrawingMode(.stroke)
+        var double = CGAffineTransform(a: 2, b: 0, c: 0, d: 2, tx: 0, ty: 0)
+        if name == "textMatrix" {
+            guard let small = checkedFont(64) else { return }
+            other.textMatrix = CGAffineTransform(a: 2, b: 0, c: 0, d: 2, tx: 20, ty: 30)
+            CTLineDraw(line("I", small), other)
+        } else {
+            other.textPosition = CGPoint(x: 20, y: 30)
+            CTLineDraw(line("I", CTFontCreateWithName("LiberationSans" as CFString, 64, &double)), other)
+        }
+        sample(name + ".width", other, [(25, 70), (31, 70), (37, 70)])
+    }
 }

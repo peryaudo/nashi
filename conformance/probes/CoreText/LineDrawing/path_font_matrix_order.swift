@@ -161,4 +161,42 @@ func probe_CoreText_LineDrawing_path_font_matrix_order(_ r: Recorder) {
         position(name + ".position", context)
         sample(name + ".pixels", context, [(13, 122), (28, 133), (29, 122), (33, 123), (39, 122), (40, 122), (46, 122), (58, 122)])
     }
+    // The other signs of a rotation and of each shear: vertical metrics and line bounds.
+    let signs: [(String, CGAffineTransform)] = [
+        ("turnedBack", CGAffineTransform(a: 0.8, b: -0.6, c: 0.6, d: 0.8, tx: 0, ty: 0)),
+        ("lowered", CGAffineTransform(a: 1, b: -0.25, c: 0, d: 1, tx: 0, ty: 0)),
+        ("backslanted", CGAffineTransform(a: 1, b: 0, c: -0.5, d: 1, tx: 0, ty: 0)),
+        ("opposed", CGAffineTransform(a: 1, b: -0.25, c: 0.5, d: 1, tx: 0, ty: 0)),
+    ]
+    for (name, matrix) in signs {
+        var copy = matrix
+        let made = CTFontCreateWithName("LiberationSans" as CFString, 64, &copy)
+        let drawn = line("II", made)
+        var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
+        let width = CTLineGetTypographicBounds(drawn, &ascent, &descent, &leading)
+        r.record(name + ".bounds", [width, Double(ascent), Double(descent), Double(leading)], as: .geometry)
+        r.record(name + ".metrics", [CTFontGetAscent(made), CTFontGetDescent(made), CTFontGetLeading(made), CTFontGetCapHeight(made)], as: .geometry)
+    }
+    // Flips and a flat matrix: outlines and glyph drawing only.
+    let flips: [(String, CGAffineTransform)] = [
+        ("flipped", CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: 0)),
+        ("mirrored", CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: 0, ty: 0)),
+        ("flat", CGAffineTransform(a: 1, b: 0, c: 0, d: 0, tx: 0, ty: 0)),
+    ]
+    for (name, matrix) in flips {
+        var copy = matrix
+        let made = CTFontCreateWithName("LiberationSans" as CFString, 64, &copy)
+        box(name + ".box", CTFontCreatePathForGlyph(made, glyphs("I", made)[0], nil))
+        guard let context = canvas() else { return }
+        draw("I", made, [CGPoint(x: 60, y: 100)], context)
+        sample(name + ".pixels", context, [(51, 122), (69, 78), (69, 122)])
+    }
+    // Fonts that differ in nothing but the translation of their matrix.
+    var right = CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: 10, ty: 5)
+    var left = CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: -10, ty: 0)
+    let plain = CTFontCreateWithName("LiberationSans" as CFString, 64, nil)
+    let movedRight = CTFontCreateWithName("LiberationSans" as CFString, 64, &right)
+    let movedLeft = CTFontCreateWithName("LiberationSans" as CFString, 64, &left)
+    r.record("translation.equalsPlain", movedRight == plain)
+    r.record("translation.equalsOther", movedRight == movedLeft)
 }

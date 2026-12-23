@@ -118,4 +118,35 @@ func probe_CoreText_LineDrawing_mode_clip_joins_glyphs(_ r: Recorder) {
     framed.setFillColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1)
     framed.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
     sample("frame", framed, [(39, 165), (38, 90), (100, 100)])
+    // A call without any outline: a space glyph, and a count of 0.
+    for (name, count) in [("spaceGlyph", 1), ("countZero", 0)] {
+        guard let context = canvas() else { return }
+        context.setTextDrawingMode(.clip)
+        CTFontDrawGlyphs(font, glyphs(" ", font), [CGPoint(x: 20, y: 30)], count, context)
+        context.setFillColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1)
+        context.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
+        sample(name, context, [(37, 70), (200, 200)])
+    }
+    // Drawing invisibly after a clip was made.
+    guard let kept = canvas() else { return }
+    kept.setTextDrawingMode(.clip)
+    draw("I", font, [CGPoint(x: 20, y: 30)], kept)
+    kept.setTextDrawingMode(.invisible)
+    draw("I", font, [CGPoint(x: 100, y: 30)], kept)
+    kept.setFillColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1)
+    kept.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
+    sample("thenInvisible", kept, [(37, 70), (117, 70), (200, 200)])
+    // Two ranges that differ only in a color attribute that the context's color overrides.
+    guard let same = canvas() else { return }
+    let shared = NSMutableAttributedString(string: "II", attributes: [
+        NSAttributedString.Key(kCTFontAttributeName as String): font, contextKey: true,
+    ])
+    shared.addAttribute(colorKey, value: CGColor(red: 0.1, green: 0.7, blue: 0.3, alpha: 1), range: NSRange(location: 0, length: 1))
+    shared.addAttribute(colorKey, value: CGColor(red: 0.2, green: 0.3, blue: 0.9, alpha: 1), range: NSRange(location: 1, length: 1))
+    same.setTextDrawingMode(.clip)
+    same.textPosition = CGPoint(x: 20, y: 30)
+    CTLineDraw(CTLineCreateWithAttributedString(shared as CFAttributedString), same)
+    same.setFillColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1)
+    same.fill(CGRect(x: 0, y: 0, width: 256, height: 256))
+    sample("contextColorRanges", same, [(37, 70), (73, 70), (55, 70)])
 }
