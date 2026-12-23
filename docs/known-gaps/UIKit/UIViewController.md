@@ -198,3 +198,4 @@ and protocol compile probes listed above, `present_then_dismiss_animated`, and `
   loading. All five `UIKitPublicSymbolTests` pass.
 - The earlier AppLaunch regression run reported 102/111 passing, with the nine failures already named in
   `docs/known-gaps/UIKit/AppLaunch.md`. The landing judges verify the affected modules again.
+- Review finding open, not verified against the oracle: `docs/spec/UIKit/UIViewController.md`:295: UIView.safeAreaInsets of the root and the window, as first shown without a later move or resize, for a window of height below 480 whose top lies in the top strip (width 300, x 40, y 0, 20 and 40, heights 40 to 479).
