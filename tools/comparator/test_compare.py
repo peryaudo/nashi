@@ -743,7 +743,8 @@ class AppTrees(unittest.TestCase):
         output = io.StringIO()
         with mock.patch.dict(runner["replay_steps"].__globals__, {"capture": mock.Mock(return_value=(raw(json.dumps(actual)), True))}), \
                 contextlib.redirect_stdout(output):
-            status = runner["replay_steps"](mock.Mock(), [step], [{"tree": raw(json.dumps(golden))}])
+            status = runner["replay_steps"](mock.Mock(), [step],
+                                            [{"tree": raw(json.dumps(golden)), "waitHeldAtFirstReading": True}])
         lines = output.getvalue().splitlines()
         self.assertEqual(status, 0 if lines == ["launch: PASS"] else 1)
         return [] if status == 0 else [line.replace("launch: FAIL: ", "", 1) for line in lines]
@@ -805,7 +806,7 @@ class AppTrees(unittest.TestCase):
         step = {"id": "launch", "action": "launch", "wait": {}}
         with mock.patch.dict(runner["replay_steps"].__globals__, {"capture": mock.Mock(return_value=(raw(text), True))}), \
                 self.assertRaises(compare.decimal.Overflow) as raised:
-            runner["replay_steps"](mock.Mock(), [step], [{"tree": raw(text)}])
+            runner["replay_steps"](mock.Mock(), [step], [{"tree": raw(text), "waitHeldAtFirstReading": True}])
         output = io.StringIO()
         with mock.patch.dict(runner["main"].__globals__, {"replay": mock.Mock(side_effect=raised.exception)}), \
                 mock.patch.object(sys, "argv", ["app-scenario", "--fixture", "name"]), contextlib.redirect_stderr(output):
