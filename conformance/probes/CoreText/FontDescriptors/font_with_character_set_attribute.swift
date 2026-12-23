@@ -162,4 +162,15 @@ func probe_CoreText_FontDescriptors_font_with_character_set_attribute(_ r: Recor
     r.record("advanceZ", advance(font, "Z"))
     r.record("set", members(CTFontCopyCharacterSet(font) as NSCharacterSet))
     r.record("setHasZ", (CTFontCopyCharacterSet(font) as NSCharacterSet).longCharacterIsMember(0x5A))
+    let fallback = CTFontDescriptorCreateWithNameAndSize("BIZUDGothic-Regular" as CFString, 0)
+    let cascading = CTFontDescriptorCreateWithAttributes(dict([
+        kCTFontNameAttribute as String: "LiberationSans",
+        kCTFontCascadeListAttribute as String: [fallback],
+    ]))
+    let cascaded = CTFontCreateWithFontDescriptor(cascading, 20, nil)
+    fontInfo("cascade", cascaded)
+    var kanaGlyphs: [CGGlyph] = [0]
+    let kana = Array("\u{3042}".utf16)
+    r.record("cascade.kanaFound", CTFontGetGlyphsForCharacters(cascaded, kana, &kanaGlyphs, 1))
+    r.record("cascade.set", members(CTFontCopyCharacterSet(cascaded) as NSCharacterSet))
 }

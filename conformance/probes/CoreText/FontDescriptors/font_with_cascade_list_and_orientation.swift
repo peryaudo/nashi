@@ -149,16 +149,29 @@ func probe_CoreText_FontDescriptors_font_with_cascade_list_and_orientation(_ r: 
             r.record(key + ".advanceA", advance(font, "A"))
         }
     }
-    let fallback = CTFontDescriptorCreateWithNameAndSize("BIZUDGothic-Regular" as CFString, 0)
-    let d = CTFontDescriptorCreateWithAttributes(dict([
-        kCTFontNameAttribute as String: "LiberationSans",
-        kCTFontCascadeListAttribute as String: [fallback],
-        kCTFontOrientationAttribute as String: NSNumber(value: 2),
-    ]))
-    let font = CTFontCreateWithFontDescriptor(d, 20, nil)
-    fontInfo("font", font)
-    var glyphs: [CGGlyph] = [0]
-    let units = Array("\u{3042}".utf16)
-    r.record("kanaFound", CTFontGetGlyphsForCharacters(font, units, &glyphs, 1))
-    r.record("set", members(CTFontCopyCharacterSet(font) as NSCharacterSet))
+    for name in testNames {
+        for size in [12.0, 20.0] {
+            let d = CTFontDescriptorCreateWithAttributes(dict([
+                kCTFontNameAttribute as String: name,
+                kCTFontOrientationAttribute as String: NSNumber(value: 2),
+            ]))
+            let font = CTFontCreateWithFontDescriptor(d, CGFloat(size), nil)
+            let key = name + ".\(Int(size))"
+            let isFace = CTFontCopyPostScriptName(font) as String == name
+            r.record(key + ".sameFace", isFace)
+            guard isFace else { continue }
+            r.record(key + ".ascent", Double(CTFontGetAscent(font)))
+            r.record(key + ".descent", Double(CTFontGetDescent(font)))
+            r.record(key + ".leading", Double(CTFontGetLeading(font)))
+            let box = CTFontGetBoundingBox(font)
+            r.record(key + ".box", [box.origin.x, box.origin.y, box.size.width, box.size.height].map { Double($0) })
+            r.record(key + ".advances", advance(font, "Ai"))
+            let units = Array("Ai".utf16)
+            var glyphs: [CGGlyph] = [0, 0]
+            _ = CTFontGetGlyphsForCharacters(font, units, &glyphs, 2)
+            var sizes = [CGSize.zero, CGSize.zero]
+            _ = CTFontGetAdvancesForGlyphs(font, .horizontal, glyphs, &sizes, 2)
+            r.record(key + ".horizontalAdvances", sizes.flatMap { [Double($0.width), Double($0.height)] })
+        }
+    }
 }

@@ -132,4 +132,27 @@ func probe_CoreText_FontDescriptors_character_set_of_japanese(_ r: Recorder) {
     var supplementary = 0
     for point in 0x10000...0x2FFFF where set.longCharacterIsMember(UInt32(point)) { supplementary += 1 }
     r.record("supplementaryCount", supplementary)
+    func ranges(_ key: String, _ set: NSCharacterSet) {
+        var total = 0
+        for block in Array(0..<0x30) + [0xE0] {
+            var runs: [String] = []
+            var first: Int? = nil
+            let base = block * 0x1000
+            for point in base...(base + 0x1000) {
+                if point < base + 0x1000 && set.longCharacterIsMember(UInt32(point)) {
+                    total += 1
+                    if first == nil { first = point }
+                } else if let start = first {
+                    runs.append(String(start, radix: 16) + "-" + String(point - 1, radix: 16))
+                    first = nil
+                }
+            }
+            if !runs.isEmpty {
+                r.record(key + ".block" + String(block, radix: 16), runs.joined(separator: ","))
+            }
+        }
+        r.record(key + ".total", total)
+    }
+    ranges("BIZUDGothic-Regular", CTFontCopyCharacterSet(face("BIZUDGothic-Regular", 12)) as NSCharacterSet)
+    ranges("BIZUDGothic-Bold", CTFontCopyCharacterSet(face("BIZUDGothic-Bold", 12)) as NSCharacterSet)
 }

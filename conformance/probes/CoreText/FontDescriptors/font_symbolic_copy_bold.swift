@@ -151,4 +151,8 @@ func probe_CoreText_FontDescriptors_font_symbolic_copy_bold(_ r: Recorder) {
     let base = face("LiberationSans", 18)
     fontInfo("kept", CTFontCreateCopyWithSymbolicTraits(base, 0, nil, .traitBold, .traitBold))
     fontInfo("resized", CTFontCreateCopyWithSymbolicTraits(base, 30, nil, .traitBold, .traitBold))
+    var matrix = CGAffineTransform(a: 2, b: 0, c: 0, d: 3, tx: 0, ty: 0)
+    let stretched = CTFontCreateWithName("LiberationSans" as CFString, 18, &matrix)
+    fontInfo("stretched", stretched)
+    fontInfo("stretchedBold", CTFontCreateCopyWithSymbolicTraits(stretched, 0, nil, .traitBold, .traitBold))
 }

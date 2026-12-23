@@ -125,18 +125,20 @@ func probe_CoreText_FontDescriptors_copy_attribute_each_key_named_japanese(_ r: 
         }
         r.record(key + ".attributes", out)
     }
-    let d = CTFontDescriptorCreateWithNameAndSize("BIZUDGothic-Regular" as CFString, 20)
-    let keys: [(String, CFString)] = [("URL", kCTFontURLAttribute), ("Name", kCTFontNameAttribute), ("DisplayName", kCTFontDisplayNameAttribute), ("FamilyName", kCTFontFamilyNameAttribute), ("StyleName", kCTFontStyleNameAttribute), ("Traits", kCTFontTraitsAttribute), ("Variation", kCTFontVariationAttribute), ("Size", kCTFontSizeAttribute), ("Matrix", kCTFontMatrixAttribute), ("CascadeList", kCTFontCascadeListAttribute), ("CharacterSet", kCTFontCharacterSetAttribute), ("Languages", kCTFontLanguagesAttribute), ("BaselineAdjust", kCTFontBaselineAdjustAttribute), ("MacintoshEncodings", kCTFontMacintoshEncodingsAttribute), ("Features", kCTFontFeaturesAttribute), ("FeatureSettings", kCTFontFeatureSettingsAttribute), ("FixedAdvance", kCTFontFixedAdvanceAttribute), ("Orientation", kCTFontOrientationAttribute), ("Format", kCTFontFormatAttribute), ("RegistrationScope", kCTFontRegistrationScopeAttribute), ("Priority", kCTFontPriorityAttribute), ("Enabled", kCTFontEnabledAttribute), ("Downloadable", kCTFontDownloadableAttribute), ("Downloaded", kCTFontDownloadedAttribute)]
-    for (label, key) in keys {
-        let value = CTFontDescriptorCopyAttribute(d, key)
-        r.record(label + ".present", value != nil)
-        guard let value else { continue }
-        if label == "Languages", let list = value as? NSArray {
-            r.record(label, list.compactMap { $0 as? String }.sorted())
-        } else if label == "Features" || label == "FeatureSettings", let list = value as? NSArray {
-            r.record(label + ".count", list.count)
-        } else {
-            r.record(label, encodeAttribute(key as String, value as AnyObject))
+    let named = CTFontDescriptorCreateWithNameAndSize("BIZUDGothic-Regular" as CFString, 20)
+    let family = CTFontDescriptorCreateWithAttributes([
+        kCTFontFamilyNameAttribute as String: "Liberation Sans",
+    ] as CFDictionary)
+    for (label, d) in [("named", named), ("family", family)] {
+        let languages = CTFontDescriptorCopyAttribute(d, kCTFontLanguagesAttribute)
+        r.record(label + ".Languages.present", languages != nil)
+        if let list = languages as? NSArray {
+            r.record(label + ".Languages", list.compactMap { $0 as? String }.sorted())
+        }
+        let features = CTFontDescriptorCopyAttribute(d, kCTFontFeaturesAttribute)
+        r.record(label + ".Features.present", features != nil)
+        if let list = features as? NSArray {
+            r.record(label + ".Features.count", list.count)
         }
     }
 }

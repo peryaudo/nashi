@@ -126,4 +126,15 @@ func probe_CoreText_FontDescriptors_name_and_size_attributes(_ r: Recorder) {
     }
     let d = CTFontDescriptorCreateWithNameAndSize("BIZUDGothic-Regular" as CFString, 20)
     dump("descriptor", d)
+    let keys: [(String, CFString)] = [("URL", kCTFontURLAttribute), ("Name", kCTFontNameAttribute), ("DisplayName", kCTFontDisplayNameAttribute), ("FamilyName", kCTFontFamilyNameAttribute), ("StyleName", kCTFontStyleNameAttribute), ("Traits", kCTFontTraitsAttribute), ("Variation", kCTFontVariationAttribute), ("Size", kCTFontSizeAttribute), ("Matrix", kCTFontMatrixAttribute), ("CascadeList", kCTFontCascadeListAttribute), ("CharacterSet", kCTFontCharacterSetAttribute), ("BaselineAdjust", kCTFontBaselineAdjustAttribute), ("MacintoshEncodings", kCTFontMacintoshEncodingsAttribute), ("FeatureSettings", kCTFontFeatureSettingsAttribute), ("FixedAdvance", kCTFontFixedAdvanceAttribute), ("Orientation", kCTFontOrientationAttribute), ("Format", kCTFontFormatAttribute), ("RegistrationScope", kCTFontRegistrationScopeAttribute), ("Priority", kCTFontPriorityAttribute), ("Enabled", kCTFontEnabledAttribute), ("Downloadable", kCTFontDownloadableAttribute), ("Downloaded", kCTFontDownloadedAttribute)]
+    for (label, key) in keys {
+        let value = CTFontDescriptorCopyAttribute(d, key)
+        r.record(label + ".present", value != nil)
+        guard let value else { continue }
+        if label == "FeatureSettings", let list = value as? NSArray {
+            r.record(label + ".count", list.count)
+        } else {
+            r.record(label, encodeAttribute(key as String, value as AnyObject))
+        }
+    }
 }

@@ -232,8 +232,21 @@ its raw value in U3 and its effect in U24 are not observed.
 ## Unstable on the oracle
 
 Reading each of the 24 keys of a descriptor made from `BIZUDGothic-Regular` and size 20 did not record the same in
-three runs (which key differed is not known). `copy_attribute_each_key_named_japanese` sorts the languages and
-records only the count of the feature arrays.
+three runs (which key differed is not known). `name_and_size_attributes` now reads 22 of the keys of that
+descriptor; `copy_attribute_each_key_named_japanese` reads the languages (sorted) and the count of the features, of
+it and of a descriptor of the family `Liberation Sans`.
+
+## Where later observations are recorded
+
+The set holds at most eighty public probes, so these share a probe with a neighbouring behaviour:
+
+- U5: languages and features in `copy_attribute_each_key_named_japanese`; the 22 other keys of a name and size in
+  `name_and_size_attributes`, of a family in `copy_attribute_each_key_family`.
+- U17: a cascade list in `font_with_character_set_attribute`; the vertical orientation (metrics, bounding box and
+  advances of the four faces at 12 and 20) in `font_with_cascade_list_and_orientation`.
+- U21: a bold copy of a font with the matrix a=2, d=3 and a nil matrix in `font_symbolic_copy_bold`.
+- U23: the whole set of each test face, as ranges by block of 4096 code points over planes 0 to 2 and the start of
+  plane 14, in `character_set_of_liberation` and `character_set_of_japanese`.
 
 ## Not probed
 
