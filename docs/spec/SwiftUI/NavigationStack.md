@@ -379,25 +379,30 @@ goldens record no traits at all: accessibility is not active in the probe host.
 
 ## The bar over scrolled content
 
-No golden records a large-title stack with its list scrolled, so this is a look of the target's own (ADR-0301), for a list that
-carries the large title, scrolled by a distance d past its resting offset.
+Public `scrolled_title_small_offsets`, `scrolled_title_switch_offsets`, `scrolled_title_far_offset`,
+`scrolled_title_descending_offsets` and `scrolled_title_fine_offsets` scroll a large-title stack's list of 40 rows of 44 points
+by `setContentOffset` to the resting offset (-168) plus d, and record both title labels at rest.
 
-- At d <= 0 the bar and the screen are as at rest.
-- At d > 0 a private view at the back of the bar paints the list's ground color from the screen's top edge downward: full at the
-  edge, 0.92 at 40 points below the bar's top, nothing at 64 points below it. The list scrolls and keeps its own views.
-- At d >= 52, the height of the large title's track, the inline title is opaque; below that it is transparent. The large title
-  keeps its place in the list and goes behind the fade.
+- Up to d = 48 the title is expanded: the offset stays as set, the large title stands at y 119.666667 - d with opacity 1, and the
+  inline title stands at y 88.666667 with opacity 0.
+- A set at d = 52 or more while expanded collapses the title and the offset ends 52 higher than set (`switch_offsets` 52 ends at
+  104; `far_offset` 200 ends at 252). The large title's opacity is 0, and the inline one stands at y 73.666667 with opacity 1.
+- While collapsed, a further set of 56 or more stays as set.
+- A set of 44 or less while collapsed expands the title and the offset ends 52 lower than set (`switch_offsets` 0 ends at -52;
+  `descending_offsets` 44 ends at -8). The next set, while expanded, stays as set.
+- An offset above the resting one stays (`small_offsets` -20; the -52 after an expansion).
 
-Held by `Tests/NashiBuildTests/SwiftUIScrolledBar.swift`.
+The target collapses and expands at the same 52 points, in a list that carries its screen's large title, and keeps an offset
+above the top while the top inset is the one it was set against. The probes' remaining differences are the x and width of the
+title labels, from the replacement font.
 
-Probed, with goldens pending, so not yet verified against the oracle: public `scrolled_title_small_offsets`, `scrolled_title_switch_offsets`,
-`scrolled_title_far_offset`, `scrolled_title_descending_offsets` and `scrolled_title_fine_offsets` scroll a large-title stack's list
-of 40 rows of 44 points by `setContentOffset` to the resting offset plus d and back. At rest they record, for each label showing the
-title, whether the bar or the list holds it, its point size, window frame, hidden state (its own and an ancestor's), its alpha and
-the product of its alpha with every ancestor's. The offsets are -20, 0, 10, 30, 36, 40, 44, 48, 52, 56, 60 and 200. The product is
-recorded in place of each ancestor's alpha, which would tie the record to private views. The holdout samples the same behavior with
-other inputs. These would settle where the inline title appears, whether it is partly opaque at rest, and whether the large one's
-opacity changes.
+The drawing is the target's own (ADR-0301): while the list's offset is past its top, a private view at the back of the bar paints
+the list's ground color from the screen's top edge downward, full at the edge, 0.92 at 40 points below the bar's top, nothing at
+64 points below it. `Tests/NashiBuildTests/SwiftUIScrolledBar.swift` holds the drawing and the offsets.
+
+Not probed: where between d = 48 and 52 the title collapses, and between 44 and 56 it expands; the list's insets and the bar's
+frame while collapsed (the target keeps the expanded ones), which `adjustedContentInset` and the bar's frame at d = 60 would
+settle; an offset beyond the bottom, and an offset above the top in a list without a large title (the target clamps both).
 
 ## The shape behind a text button in the bar
 

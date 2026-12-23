@@ -48,7 +48,9 @@ import CoreGraphics
         precondition(partly.classes.count == top.classes.count + 1, "One view joins the bar over scrolled content")
 
         precondition(scrolled(51).inlineAlpha == 0, "No inline title before the large one has left")
+        precondition(scroll.contentOffset.y == rest + 51, "An expanded title leaves the offset as set")
         precondition(scrolled(52).inlineAlpha == 1, "The inline title once the large one has left")
+        precondition(scroll.contentOffset.y == rest + 104, "Collapsing moves the offset by the title's height")
 
         // A blue row runs from the screen's top edge to below the bar.
         let far = scrolled(400)
@@ -58,6 +60,10 @@ import CoreGraphics
         precondition(edge[0] > 250 && edge[1] > 250, "Content is gone at the top edge: \(edge)")
         precondition(behind[0] > 180 && behind[0] < edge[0], "Content behind the title is faint, not gone: \(behind)")
 
+        precondition(scrolled(0).inlineAlpha == 0, "Returning expands the title")
+        precondition(scroll.contentOffset.y == rest - 52, "Expanding moves the offset by the title's height")
+        precondition(scrolled(-20).inlineAlpha == 0, "No inline title above the top")
+        precondition(scroll.contentOffset.y == rest - 20, "An offset above the top is kept")
         let back = scrolled(0)
         precondition(back.inlineAlpha == 0, "No inline title back at the top")
         precondition(back.classes == top.classes, "The tree is as before back at the top")

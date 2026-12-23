@@ -2805,6 +2805,16 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var emptyUnderField: Int?
     var renderedScrollRevision = 0
     var presentsSearch = false
+    /// The list's large title scrolls with its rows (NavigationStack memo, "The bar over scrolled content").
+    var carriesTitle = false
+    private(set) var titleCollapsed = false
+    // The top inset an app's offset was set against.
+    private var placedTop: CGFloat?
+
+    /// An offset the app left above the top, which a layout under the same inset does not take back.
+    var keptOverscroll: CGFloat? {
+        carriesTitle && placedTop == insets.top && bounds.origin.y < -insets.top ? bounds.origin.y : nil
+    }
 
     override var adjustedContentInset: UIEdgeInsets { insets }
     // S31: the recorded lists have no content inset, so their safe area is the adjusted inset.
@@ -2815,8 +2825,15 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
         set {
             precondition(newValue.x.isFinite && newValue.y.isFinite)
             let scale = UIScreen.main.scale
-            let offset = CGPoint(x: (newValue.x * scale).rounded() / scale, y: (newValue.y * scale).rounded() / scale)
+            var offset = CGPoint(x: (newValue.x * scale).rounded() / scale, y: (newValue.y * scale).rounded() / scale)
             guard offset != bounds.origin else { return }
+            if !updating && carriesTitle {
+                // The title's 52 points collapse or return, and the offset moves by as much.
+                let collapses = offset.y + insets.top >= 52
+                if collapses != titleCollapsed { offset.y += collapses ? 52 : -52 }
+                titleCollapsed = collapses
+                placedTop = insets.top
+            }
             bounds.origin = offset
             if !updating {
                 scrollRevision += 1
@@ -3034,6 +3051,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 return [:]
             }
             scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && engine.navigationScreen?.search == nil
+            scroll.carriesTitle = engine.navigationRegion?.title != nil
+            let overscroll = scroll.keptOverscroll
             if scroll.hasLaidOut {
                 let maximum = max(-top, scroll.contentSize.height - viewport.height + bottom)
                 scroll.contentOffset = CGPoint(x: 0, y: min(maximum, max(-top, scroll.contentOffset.y)))
@@ -3246,6 +3265,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 scroll.contentOffset = CGPoint(x: 0, y: -top)
                 scroll.hasLaidOut = true
             }
+            // A new content size clamps in UIScrollView.
+            if let overscroll { scroll.contentOffset.y = overscroll }
             scroll.backgroundColor = sections.isEmpty ? environment.resolved(.systemBackground) : fill
             for child in scroll.subviews { child.removeFromSuperview() }
             @MainActor func decoration(_ frame: CGRect, on parent: UIView, color: UIColor? = nil) -> UIView {
@@ -3368,10 +3389,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 // A pushed screen's scrolling title reads as static text as well as a header.
                 if region.isPushed { label.accessibilityTraits = [.header, .staticText] }
                 titleBlock.addSubview(label)
+                titleBlock.alpha = scroll.titleCollapsed ? 0 : 1
                 scroll.addSubview(titleBlock)
-                let distance = scroll.contentOffset.y + top
-                if distance > 0, !HiddenLayout.active, let ground = scroll.backgroundColor {
-                    engine.navigationMount?.scrolledContent = (distance, ground)
+                if scroll.contentOffset.y > -top, !HiddenLayout.active, let ground = scroll.backgroundColor {
+                    engine.navigationMount?.scrolledContent = (scroll.titleCollapsed, ground)
                 }
             }
             let previous = scroll.preferenceOrder.filter { identifiedPreferences[$0] != nil }
@@ -4418,11 +4439,11 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     var retainsEmptyTitle = false
     private var emptyTitle: UILabel?
     private weak var hostedRefreshControl: UIView?
-    private var scrolledContent: (distance: CGFloat, ground: UIColor)?
+    private var scrolledContent: (collapsed: Bool, ground: UIColor)?
     private let fade = NavigationBarFade(frame: .zero)
 
     // The look over scrolled content is the target's own (NavigationStack memo, "The bar over scrolled content").
-    func showScrolledContent(_ content: (distance: CGFloat, ground: UIColor)?) {
+    func showScrolledContent(_ content: (collapsed: Bool, ground: UIColor)?) {
         guard scrolledContent != nil || content != nil else { return }
         scrolledContent = content
         setNeedsLayout()
@@ -4444,8 +4465,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
             fade.show(scrolledContent.ground, above: above, width: bounds.width)
             insertSubview(fade, at: 0)
         }
-        // The large title's 52 points have passed under the bar.
-        let showsInlineTitle = (scrolledContent?.distance ?? 0) >= 52
+        let collapsed = scrolledContent?.collapsed ?? false
         func updateLabels(_ view: UIView) {
             for subview in view.subviews {
                 if let label = subview as? UILabel {
@@ -4455,8 +4475,11 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
                         // Respect the screen margin when the enclosing stack is already inset (G9).
                         let inset = max(0, convert(bounds, to: window).minX - window.bounds.minX)
                         label.frame.origin.x -= min(label.frame.minX, inset)
-                    } else if label.font.pointSize == 17 && showsInlineTitle && label.superview?.alpha == 0 {
-                        label.superview?.alpha = 1
+                    } else if label.font.pointSize == 17 && collapsed, let container = label.superview,
+                              container.alpha == 0 {
+                        // The inline title of a collapsed bar stands where an inline bar has it.
+                        container.alpha = 1
+                        container.frame.origin.y -= 15
                     }
                 } else { updateLabels(subview) }
             }
@@ -4506,7 +4529,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
 }
 
 @MainActor private final class NavigationMount {
-    var scrolledContent: (distance: CGFloat, ground: UIColor)?
+    var scrolledContent: (collapsed: Bool, ground: UIColor)?
     var path = NavigationPath()
     var elementType: ObjectIdentifier?
     var pushed: [AnyView] = []

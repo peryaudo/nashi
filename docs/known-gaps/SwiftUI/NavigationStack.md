@@ -47,9 +47,13 @@ The entries of the types named here that exist are under `SwiftUI/<Type>`, which
 ## The bar's look and its transitions
 
 - The swipe back, the menu of a long press on the back button, the motion of the large title into the bar while the content scrolls, and custom transitions (`navigationTransition(_:)`).
-- The bar over a scrolled list is [a look of the target's own](../../spec/SwiftUI/NavigationStack.md#the-bar-over-scrolled-content),
-  not verified against the oracle: the inline title switches at 52 points without a transition, and a gradient of the list's
-  ground color stands for the fade. A bar over other scrolled content is not changed.
+- [The bar over a scrolled list](../../spec/SwiftUI/NavigationStack.md#the-bar-over-scrolled-content): the titles and offsets
+  follow the oracle; the gradient of the list's ground color that stands for the fade is the target's own. The list's insets and
+  the bar's frame stay the expanded ones while the title is collapsed, not verified. A bar over other scrolled content is not
+  changed.
+- Public `scrolled_title_small_offsets`, `scrolled_title_switch_offsets`, `scrolled_title_far_offset`,
+  `scrolled_title_descending_offsets` and `scrolled_title_fine_offsets` fail by the x and width of the title labels alone, from
+  the replacement font's advances (below).
 - The frames during a push or a pop. Probes record the state at rest.
 - The glass of the bar and of its items, and the shape of the back indicator, as in [UINavigationController](../UIKit/UINavigationController.md).
 
