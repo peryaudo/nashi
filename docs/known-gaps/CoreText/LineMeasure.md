@@ -17,11 +17,12 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
 - **Drawing**: `CTLineDraw`, `CTFrameDraw`, `CTFontDrawGlyphs`, `CTFontCreatePathForGlyph`.
 - **Other measures of a line**: `CTLineGetImageBounds`. Positions, bounds with options and the flush offset are
   [CoreText/LinePositions](../../spec/CoreText/LinePositions.md).
-- **Typesetter**: `CTTypesetter`, `CTFramesetterCreateWithTypesetter`, `CTFramesetterGetTypesetter`.
-- **Frames**: `CTFrameGetPath`, `CTFrameGetFrameAttributes`, the frame attribute keys, `CTFrameProgression`,
-  `CTFramePathFillRule`, and paths other than one upright rectangle. Non-nil frame attributes cannot be used:
-  `CFDictionary` is a name without members in `CoreGraphics`. The frame APIs reach `nashiUnimplemented` for unsupported
-  paths or non-nil frame attributes.
+- **Typesetter and frame paths**: `CTTypesetter`, the framesetter's typesetter, `CTFrameGetPath` and paths other than one
+  upright rectangle are [CoreText/Typesetter](../../spec/CoreText/Typesetter.md).
+- **Frames**: `CTFrameGetFrameAttributes`, the frame attribute keys, `CTFrameProgression`, `CTFramePathFillRule`
+  ([the gaps of Typesetter](Typesetter.md)). Non-nil frame attributes cannot be used: `CFDictionary` is a name without
+  members in `CoreGraphics`. The frame APIs reach `nashiUnimplemented` for non-nil frame attributes, and until the
+  Typesetter area is implemented also for paths other than one upright rectangle.
 - **Fonts**: `CTFontDescriptor` and creation from it, the eight initializers of `CTFont`, creation from a
   `CGFont`, with options, for a string, for the user interface, and as a changed copy with other traits or another
   family; traits, variations, features, tables, character sets. A font matrix other than nil or the identity. Metrics,

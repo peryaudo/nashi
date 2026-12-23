@@ -2755,6 +2755,267 @@
       "url": "https://developer.apple.com/documentation/coretext/ctlinecreatejustifiedline(_:_:_:)",
       "area": "CoreText/Truncation",
       "compileProbe": "CoreText/Truncation/compile_CTLineCreateJustifiedLine"
+    },
+    {
+      "name": "CTTypesetter",
+      "kind": "class",
+      "declaration": "class CTTypesetter",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesetter",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_type_CTTypesetter"
+    },
+    {
+      "name": "CTTypesetter:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTTypesetter : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesetter",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_conformances_CTTypesetter"
+    },
+    {
+      "name": "CTTypesetter:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTTypesetter : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesetter",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_conformances_CTTypesetter"
+    },
+    {
+      "name": "CTTypesetter.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CTTypesetter, rhs: CTTypesetter) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetter_equal"
+    },
+    {
+      "name": "CTTypesetter.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetter_hash"
+    },
+    {
+      "name": "CTTypesetter.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetter_hashValue"
+    },
+    {
+      "name": "CTTypesetterCreateWithAttributedString(_:)",
+      "kind": "function",
+      "declaration": "func CTTypesetterCreateWithAttributedString(_ string: CFAttributedString) -> CTTypesetter",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesettercreatewithattributedstring(_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetterCreateWithAttributedString"
+    },
+    {
+      "name": "CTTypesetterCreateWithAttributedStringAndOptions(_:_:)",
+      "kind": "function",
+      "declaration": "func CTTypesetterCreateWithAttributedStringAndOptions(_ string: CFAttributedString, _ options: CFDictionary?) -> CTTypesetter?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesettercreatewithattributedstringandoptions(_:_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetterCreateWithAttributedStringAndOptions"
+    },
+    {
+      "name": "CTTypesetterCreateLine(_:_:)",
+      "kind": "function",
+      "declaration": "func CTTypesetterCreateLine(_ typesetter: CTTypesetter, _ stringRange: CFRange) -> CTLine",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesettercreateline(_:_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetterCreateLine"
+    },
+    {
+      "name": "CTTypesetterCreateLineWithOffset(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTTypesetterCreateLineWithOffset(_ typesetter: CTTypesetter, _ stringRange: CFRange, _ offset: Double) -> CTLine",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesettercreatelinewithoffset(_:_:_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetterCreateLineWithOffset"
+    },
+    {
+      "name": "CTTypesetterSuggestLineBreak(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTTypesetterSuggestLineBreak(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double) -> CFIndex",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesettersuggestlinebreak(_:_:_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetterSuggestLineBreak"
+    },
+    {
+      "name": "CTTypesetterSuggestLineBreakWithOffset(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTTypesetterSuggestLineBreakWithOffset(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double, _ offset: Double) -> CFIndex",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesettersuggestlinebreakwithoffset(_:_:_:_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetterSuggestLineBreakWithOffset"
+    },
+    {
+      "name": "CTTypesetterSuggestClusterBreak(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTTypesetterSuggestClusterBreak(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double) -> CFIndex",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesettersuggestclusterbreak(_:_:_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetterSuggestClusterBreak"
+    },
+    {
+      "name": "CTTypesetterSuggestClusterBreakWithOffset(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTTypesetterSuggestClusterBreakWithOffset(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double, _ offset: Double) -> CFIndex",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/cttypesettersuggestclusterbreakwithoffset(_:_:_:_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTTypesetterSuggestClusterBreakWithOffset"
+    },
+    {
+      "name": "CTFramesetterCreateWithTypesetter(_:)",
+      "kind": "function",
+      "declaration": "func CTFramesetterCreateWithTypesetter(_ typesetter: CTTypesetter) -> CTFramesetter",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframesettercreatewithtypesetter(_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTFramesetterCreateWithTypesetter"
+    },
+    {
+      "name": "CTFramesetterGetTypesetter(_:)",
+      "kind": "function",
+      "declaration": "func CTFramesetterGetTypesetter(_ framesetter: CTFramesetter) -> CTTypesetter",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframesettergettypesetter(_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTFramesetterGetTypesetter"
+    },
+    {
+      "name": "CTFrameGetPath(_:)",
+      "kind": "function",
+      "declaration": "func CTFrameGetPath(_ frame: CTFrame) -> CGPath",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframegetpath(_:)",
+      "area": "CoreText/Typesetter",
+      "compileProbe": "CoreText/Typesetter/compile_CTFrameGetPath"
     }
   ]
 }
