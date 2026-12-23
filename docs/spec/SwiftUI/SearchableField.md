@@ -356,9 +356,14 @@ the target draws the prompt in `UIColor.placeholderText`.
 
 An earlier probe, `search_prompt_drawing`, asked for the field's layout and the prompt's pixels together and was discarded after three oracle
 runs did not agree (ADR-0075). `SwiftUI/SystemFont/search_prompt_field_layout` records one field at (33, 803), 336 by 38, with one label,
-`Search products`, at (74.333333, 812), 125.666667 by 20.333333, whose `textColor` resolves to (60, 60, 67) at alpha 0.6.
-`SwiftUI/SystemFont/search_prompt_inked_box` records the same frames after a drawing, and the prompt's drawn pixels from
-(75.333333, 815.666667) to (199.333333, 831.333333). The target's label reports `UIColor.secondaryLabel`, which resolves to the recorded
+`Search products`, whose `textColor` resolves to (60, 60, 67) at alpha 0.6.
+
+The label's box is not settled. `search_prompt_field_layout` records it at (74.333333, 812), 125.666667 by 20.333333, and the second golden
+of `SwiftUI/SystemFont/search_prompt_inked_box` records the same box after a drawing, with the drawn pixels from (75.333333, 815.666667) to
+(199.333333, 831.333333). The first golden of that probe had pixels out to x 203, which that box does not reach, so the box differed
+between oracle requests ([known gaps](../../known-gaps/SwiftUI/SystemFont.md#the-toolbar-buttons-drawing)).
+
+The target's label reports `UIColor.secondaryLabel`, which resolves to the recorded
 color, as its `textColor` and draws the pixels in (113, 113, 115). While it shows a query it reports `UIColor.label`, which is not observed.
 
 `UILabel.textColor` starts as `UIColor.label`, and setting `nil` restores that

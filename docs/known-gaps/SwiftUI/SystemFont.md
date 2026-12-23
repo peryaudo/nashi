@@ -251,10 +251,14 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   - `search_prompt_field_layout`: the label is at x 74.333333, 125.666667 wide, on the oracle and at x 75, 124 wide, on the target, whose
     font is a substitute. The field, the texts and the label's color agree.
   - `search_prompt_inked_box`: the same label frame difference, and the drawn pixels run from (75.333333, 815.666667) to (199.333333,
-    831.333333) on the oracle and from (75.666667, 815.666667) to (198.333333, 832) on the target. An earlier recording, before the probe
-    also recorded the frames, gave (75.666667, 815.666667) to (203, 831.333333). Its three runs agreed, and its right edge lies outside
-    that label frame. What differed between the two requests is not known.
+    831.333333) on the oracle and from (75.666667, 815.666667) to (198.333333, 832) on the target.
   With these five the area judge reports 72/173 public probes passing, 99 failing and 2 quarantined.
+- The prompt label's box is not repeatable across oracle requests, so `search_prompt_inked_box` does not yet record only what does not
+  vary. Its first golden gave ink from (75.666667, 815.666667) to (203, 831.333333), its second, after the probe also recorded the frames,
+  from (75.333333, 815.666667) to (199.333333, 831.333333). The probe scans only inside the label's box, and the box now recorded ends at
+  x 200, so the first run scanned a different box. The three runs inside each request agreed, so §7.2 did not quarantine the probe. The
+  cause is not known and no record of one request shows it. The values of `inkBounds` and `labelFrame` here, and of `labelFrames` in
+  `search_prompt_field_layout`, are each one request's observation and may change on the next.
 - `lone_text_button_points` is quarantined: three oracle runs did not agree.
 - `lone_narrow_button_points` fails at `at340` and `at389`, two points just outside the shape: the oracle records (235, 235, 240) and
   (236, 236, 241), the material's shadow over the grouped background, and the target gives the background (242, 242, 247). The shadow is not
