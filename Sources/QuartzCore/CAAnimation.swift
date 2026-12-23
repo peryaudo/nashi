@@ -70,6 +70,9 @@ private func number(_ value: Any?) -> Double? {
     }
 }
 
+// What a key holds after nil was written to it: no value, and not the default either.
+private struct NoValue {}
+
 @objc(CAAnimation)
 open class CAAnimation: NSObject, NSSecureCoding, NSCopying, CAMediaTiming, CAAction {
     // The values set so far, by the key that names them. A property with no value here
@@ -109,13 +112,20 @@ open class CAAnimation: NSObject, NSSecureCoding, NSCopying, CAMediaTiming, CAAc
     @objc(nashiSetValue:forUndefinedKey:) private func setKeyedValue(_ value: Any?, _ key: String) {
         storage[key] = value
     }
-    @objc(nashiSetNilValueForKey:) private func removeKeyedValue(_ key: String) { storage[key] = nil }
+    // Nil for a scalar property writes zero.
+    @objc(nashiSetNilValueForKey:) private func setKeyedZero(_ key: String) {
+        setValue(NSNumber(value: 0), forKey: key)
+    }
 
-    fileprivate func object(_ key: String) -> Any? { storage[key] ?? type(of: self).defaultValue(forKey: key) }
+    fileprivate func object(_ key: String) -> Any? {
+        guard let value = storage[key] else { return type(of: self).defaultValue(forKey: key) }
+        return value is NoValue ? nil : value
+    }
     // A cast of no value to Any would give an Any holding nil, so `object` serves those.
     fileprivate func stored<T>(_ key: String) -> T? { object(key) as? T }
     fileprivate func storedNumber(_ key: String) -> Double { number(object(key)) ?? 0 }
     fileprivate func store(_ value: Any?, _ key: String) { storage[key] = value }
+    fileprivate func storeString(_ value: String?, _ key: String) { storage[key] = value ?? NoValue() as Any }
 
     @objc open var beginTime: CFTimeInterval {
         get { storedNumber("beginTime") }
@@ -149,8 +159,8 @@ open class CAAnimation: NSObject, NSSecureCoding, NSCopying, CAMediaTiming, CAAc
         get { CAMediaTimingFillMode(rawValue: stored("fillMode") ?? "") }
         set { store(newValue.rawValue, "fillMode") }
     }
-    @objc(fillMode) private func keyedFillMode() -> String { fillMode.rawValue }
-    @objc(setFillMode:) private func setKeyedFillMode(_ value: String?) { store(value, "fillMode") }
+    @objc(fillMode) private func keyedFillMode() -> String? { stored("fillMode") }
+    @objc(setFillMode:) private func setKeyedFillMode(_ value: String?) { storeString(value, "fillMode") }
 
     @objc open var timingFunction: CAMediaTimingFunction? {
         get { stored("timingFunction") }
@@ -319,9 +329,9 @@ open class CAKeyframeAnimation: CAPropertyAnimation {
         get { CAAnimationCalculationMode(rawValue: stored("calculationMode") ?? "") }
         set { store(newValue.rawValue, "calculationMode") }
     }
-    @objc(calculationMode) private func keyedCalculationMode() -> String { calculationMode.rawValue }
+    @objc(calculationMode) private func keyedCalculationMode() -> String? { stored("calculationMode") }
     @objc(setCalculationMode:) private func setKeyedCalculationMode(_ value: String?) {
-        store(value, "calculationMode")
+        storeString(value, "calculationMode")
     }
     open var rotationMode: CAAnimationRotationMode? {
         get { (stored("rotationMode") as String?).map(CAAnimationRotationMode.init(rawValue:)) }
@@ -358,43 +368,46 @@ open class CASpringAnimation: CABasicAnimation {
 
     public convenience init(perceptualDuration: CFTimeInterval, bounce: CGFloat) {
         self.init()
-        guard perceptualDuration >= 0, !bounce.isNaN else {
+        guard !perceptualDuration.isNaN else {
             nashiUnimplemented("CASpringAnimation.init(perceptualDuration:bounce:)")
         }
-        let frequency = 2 * Double.pi / perceptualDuration
+        // The stiffness takes a negative duration as 0; the damping takes it as given.
+        let frequency = 2 * Double.pi / max(perceptualDuration, 0)
         let bounce = Double(bounce)
         allowsOverdamping = true
         stiffness = CGFloat(frequency * frequency)
         // A damping the setter refuses, as a bounce above 1 gives, leaves the default.
+        // A NaN bounce gives a NaN damping, which the setter takes.
         damping = CGFloat(bounce < 0
             ? 4 * Double.pi / (perceptualDuration * (1 + bounce))
             : (1 - bounce) * 4 * Double.pi / perceptualDuration)
         duration = settlingDuration
     }
 
-    // The setters of the three parameters keep the value they hold when offered one out of range.
+    // The setters of the three parameters return to the default when offered a value out of range.
     @objc open var mass: CGFloat {
         get { CGFloat(storedNumber("mass")) }
-        set { if newValue > 0 { store(newValue, "mass") } }
+        set { store(newValue <= 0 ? nil : newValue, "mass") }
     }
     @objc open var stiffness: CGFloat {
         get { CGFloat(storedNumber("stiffness")) }
-        set { if newValue > 0 { store(newValue, "stiffness") } }
+        set { store(newValue <= 0 ? nil : newValue, "stiffness") }
     }
     @objc open var damping: CGFloat {
         get { CGFloat(storedNumber("damping")) }
-        set { if newValue >= 0 { store(newValue, "damping") } }
+        set { store(newValue < 0 ? nil : newValue, "damping") }
     }
     @objc open var initialVelocity: CGFloat {
         get { CGFloat(storedNumber("initialVelocity")) }
         set { store(newValue, "initialVelocity") }
     }
     @objc open var settlingDuration: CFTimeInterval {
-        let rate = Double(speed)
-        guard rate > 0 else { nashiUnimplemented("CASpringAnimation.settlingDuration") }
-        return nashiSettlingDuration(
+        let rate = abs(Double(speed))
+        guard !rate.isNaN else { nashiUnimplemented("CASpringAnimation.settlingDuration") }
+        let atSpeedOne = nashiSettlingDuration(
             mass: Double(mass), stiffness: Double(stiffness), damping: Double(damping),
-            initialVelocity: Double(initialVelocity), allowsOverdamping: allowsOverdamping) / rate
+            initialVelocity: Double(initialVelocity), allowsOverdamping: allowsOverdamping)
+        return atSpeedOne == 0 ? 0 : min(atSpeedOne / rate, Double(Float.greatestFiniteMagnitude))
     }
     @objc open var allowsOverdamping: Bool {
         get { storedNumber("allowsOverdamping") != 0 }
@@ -451,8 +464,8 @@ open class CATransition: CAAnimation {
         get { CATransitionType(rawValue: stored("type") ?? "") }
         set { store(newValue.rawValue, "type") }
     }
-    @objc(type) private func keyedType() -> String { type.rawValue }
-    @objc(setType:) private func setKeyedType(_ value: String?) { store(value, "type") }
+    @objc(type) private func keyedType() -> String? { stored("type") }
+    @objc(setType:) private func setKeyedType(_ value: String?) { storeString(value, "type") }
 
     open var subtype: CATransitionSubtype? {
         get { (stored("subtype") as String?).map(CATransitionSubtype.init(rawValue:)) }

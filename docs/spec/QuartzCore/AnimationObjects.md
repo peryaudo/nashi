@@ -131,18 +131,23 @@ Probe names are under `QuartzCore/AnimationObjects/`. The numbers are those of t
 - U2 (`constants_*`, `value_function_names`): each raw value is the constant's name, except the rotation modes,
   `auto` and `autoReverse`. A value built from the string equals the constant.
 - U3 (`stored_*`, `spring_*`): timing values, progresses, key times and all three of from, by and to are stored as
-  given. A new spring given mass 0 or -2, stiffness 0 or -50, or damping -3 still answers the default.
-- U4, U5: see "Settling". `duration` does not change `settlingDuration`; `speed` 4 divides it by 4
-  (`settling_beside_timing_and_values`). `damping` answers what was set whatever `allowsOverdamping` is.
+  given. A spring given mass 0 or negative, stiffness 0 or negative, or negative damping answers the default,
+  whatever it held before (`spring_*`). Infinite values are taken.
+- U4, U5: see "Settling". `duration` does not change `settlingDuration`; `speed` 4 divides it by 4, 0.5 doubles
+  it, 0 gives the greatest finite `Float` and -1 leaves it (`settling_beside_timing_and_values`). `damping` answers what was set whatever `allowsOverdamping` is.
 - U6 (`perceptual_*`): mass 1, stiffness (2π / duration)², damping (1 - bounce) · 4π / duration for bounce ≥ 0 and
   4π / (duration · (1 + bounce)) below, `allowsOverdamping` true, and `duration` set to the settling duration.
   Bounce 1.5 leaves damping 10; bounce -1 and duration 0 give infinite damping and a settling duration of 0.
+  A NaN bounce gives a NaN damping and `bounce`, and settles as a critical spring. Duration -1 gives infinite
+  stiffness and leaves damping 10.
   `perceptualDuration` is 2π · √(mass / stiffness) and `bounce` is 1 - ζ up to ζ = 1 and 1/ζ - 1 above, both from
   the present parameters (ζ = damping / (2 · √(stiffness · mass))).
 - U7, U8 (`kvc_*`): numbers come as `NSNumber`, the string-backed types as strings, structures as `NSValue`.
   `removedOnCompletion`, `additive`, `cumulative` answer with and without `is`. Writing by key sets the typed
-  property; the string "2.5" sets a duration of 2.5, nil zeroes a duration, an unknown constant string is kept,
-  and a write to `settlingDuration` does not change it.
+  property; the string "2.5" sets a duration of 2.5, an unknown constant string is kept, and a write to
+  `settlingDuration` does not change it. Nil zeroes `duration`, `speed` and `removedOnCompletion`; under
+  `fillMode` it leaves nil by key and an empty raw value. False under `isRemovedOnCompletion` does not change the
+  property (`kvc_nil_for_scalar`).
 - U9: an arbitrary key is nil until set, answers the same object, and is nil again after nil. A dotted key path
   reads into a stored dictionary.
 - U10 (`default_values_*`): only `removedOnCompletion` (true; `isRemovedOnCompletion` answers nil), `speed` 1,
@@ -154,40 +159,28 @@ Probe names are under `QuartzCore/AnimationObjects/`. The numbers are those of t
   later changes do not cross. A subclass's stored property starts afresh. Equality and hash are by identity.
 - U14 (`delegate_retention*`): the animation and its copy retain the delegate until it is replaced or they die.
 - U15 (`should_archive_value`): false for a property never set and for a key never set, true for an arbitrary key
-  that has a value. The simulator contradicts the documented default of true [A].
+  that has a value; true for `duration` and `speed` once set. The simulator contradicts the documented default of true [A].
 - U16 (`value_function_*`): one instance per name; nil for an unknown name.
 - U17 (`frame_rate_range_*`): `init()` and `default` are 0, 0, nil; a preference of 0 reads nil and equals none.
 
 ## Settling
 
-Fitted to `settling_by_*`, `set_spring_parameters`, `perceptual_*` and `defaults_spring`; no page states it.
+Fitted to `settling_by_*`, `set_spring_parameters`, `perceptual_*`, `spring_*` and `defaults_spring`; no page
+states it.
 With m, k, c the parameters, v the initial velocity, β = c / 2m, ω = √(k / m), ζ as above. The spring starts one
 unit from rest.
 
-- c = 0: the greatest finite `Float`. c infinite: 0.
+- c infinite: 0. Otherwise c = 0, or an infinite m, k or v: the greatest finite `Float`.
 - ζ < 1: ln(1000 · (1 + |β - v| / √(ω² - β²))) / β.
-- ζ = 1, or ζ > 1 with `allowsOverdamping` false: the first tenth of a second at which
+- ζ = 1, ζ NaN, or ζ > 1 with `allowsOverdamping` false: the first tenth of a second at which
   |(1 + (ω - v) t) · e^(-ωt)| stays below 0.001.
-- ζ > 1 with `allowsOverdamping` true and v = 0: the same search over e^(-βt) · (cosh wt - (β / w) sinh wt),
-  w = √(β² - ω²). The sign of the second term is opposite to the released spring's equation of motion; the
+- ζ > 1 with `allowsOverdamping` true: the same search over e^(-βt) · (cosh wt - ((β + v) / w) sinh wt),
+  w = √(β² - ω²). Its slope at the start, -2β - v, is not that of the released spring's equation of motion; the
   recordings follow this form.
-- The answer is divided by `speed`.
+- The answer is divided by the magnitude of `speed`, and capped at the greatest finite `Float`.
 
-"Stays": at ζ = 1.00005 the distance passes zero near 0.1 s and the answer is 0.9 s (`settling_by_damping`).
-
-## Inputs added after review
-
-- U3, U4: a mass, stiffness or damping refused after another value was held (`spring_mass_zero`,
-  `spring_mass_negative`, `spring_stiffness_zero`, `spring_damping_negative`); infinite mass, stiffness and
-  initial velocity (the first three of those); duration -1 and a NaN bounce (`perceptual_zero_duration`,
-  `perceptual_bounce_beyond_one`).
-- U4, U5: overdamped and near-critical damping with `allowsOverdamping` true and nonzero velocities
-  (`settling_by_initial_velocity`); speeds 0.5, 0, -1, and 2 on a perceptual spring
-  (`settling_beside_timing_and_values`); `bounce` of an overdamped spring with `allowsOverdamping` false
-  (`perceptual_of_key_path_spring`).
-- U8: nil after a value under `speed`, `fillMode` and `removedOnCompletion`, and false under
-  `isRemovedOnCompletion` (`kvc_nil_for_scalar`).
-- U15: a property set explicitly (`should_archive_value`).
+"Stays": at ζ = 1.00005, and at critical damping with v = 20, the distance passes zero near 0.1 s and the answer
+is 0.9 s (`settling_by_damping`, `settling_by_initial_velocity`).
 
 ## Ended the process
 
@@ -204,18 +197,12 @@ In oracle request 001798050696565-c824906b:
 
 Nashi's choice, and the input that would settle it:
 
-- A starting velocity on an overdamped spring that may overdamp: traps. Damping 25 and 100 with
-  `allowsOverdamping` true and velocities ±5 and ±100.
-- A search past 10 000 s, a `speed` of 0 or below, an infinite mass, stiffness or velocity: `settlingDuration`
-  traps. A very weak critical spring; speeds 0 and -1; each infinity.
-- Speeds other than 4 are taken to divide too: speed 0.5.
-- Whether a zero crossing before the last swing counts at critical damping: damping 20 with velocity 20.
-- A refused spring parameter keeps the value held: mass 2, then -1.
-- `bounce` of an overdamped spring that may not overdamp follows the same formula: damping 40, default flag.
-- A negative perceptual duration or a NaN bounce: traps.
-- Setting nil by key removes the value, so a property with a default answers it: `speed`, `fillMode`.
-- `isRemovedOnCompletion` written by key is an arbitrary key; only `removedOnCompletion` sets the property.
-- `shouldArchiveValue` is true for a property that was set: `duration` after `duration = 2`.
+- A search past 10 000 s traps: a very weak critical spring.
+- A NaN mass, stiffness, velocity, speed or perceptual duration: `settlingDuration` or the initializer traps.
+- A negative speed counts by its magnitude: speed -2.
+- A negative perceptual duration with a negative bounce follows the same two rules: duration -1, bounce -0.5.
+- Nil by key under `mass`, `stiffness` or `damping` is a refused 0; under `calculationMode` or `type` it acts as
+  under `fillMode`: each written nil and read.
 - `run(forKey:object:arguments:)`: with a layer it would add the animation, which is outside the area; the
   input would be a detached layer and a key, then the layer's `animationKeys()`.
 - The delegate's two calls, which need an animation on a layer in a shown window.

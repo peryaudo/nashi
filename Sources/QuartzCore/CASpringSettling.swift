@@ -15,7 +15,9 @@ private func untraced() -> Never { nashiUnimplemented("CASpringAnimation.settlin
 func nashiSettlingDuration(mass: Double, stiffness: Double, damping: Double,
                            initialVelocity: Double, allowsOverdamping: Bool) -> Double {
     if damping == .infinity { return 0 }
-    guard mass.isFinite, stiffness.isFinite, initialVelocity.isFinite else { untraced() }
+    if mass == .infinity || stiffness == .infinity || initialVelocity.isInfinite { return forever }
+    // A NaN damping is recorded and rests as a critical spring does; the others are not recorded.
+    guard !mass.isNaN, !stiffness.isNaN, !initialVelocity.isNaN else { untraced() }
     let decay = damping / (2 * mass)
     if decay == 0 { return forever }
     let natural = (stiffness / mass).squareRoot()
@@ -26,17 +28,17 @@ func nashiSettlingDuration(mass: Double, stiffness: Double, damping: Double,
         let envelope = 1 + abs((decay - initialVelocity) / damped)
         return min(log(envelope / restDistance) / decay, forever)
     }
-    if !allowsOverdamping || ratio == 1 {
+    if !(allowsOverdamping && ratio > 1) {
         let slope = natural - initialVelocity
         return firstTenth(turningAt: -initialVelocity / (natural * slope)) { t in (1 + slope * t) * exp(-natural * t) }
     }
-    // How a starting velocity enters an overdamped spring is not recorded.
-    guard initialVelocity == 0 else { untraced() }
+    // The starting velocity enters with the sign opposite to the one it has below critical damping.
     let root = (decay * decay - natural * natural).squareRoot()
     let fast = decay + root
     let slow = natural * natural / fast
-    return firstTenth(turningAt: log(fast / slow) / root) { t in
-        (fast * exp(-fast * t) - slow * exp(-slow * t)) / (2 * root)
+    let fastTerm = fast + initialVelocity, slowTerm = slow + initialVelocity
+    return firstTenth(turningAt: log(fast * fastTerm / (slow * slowTerm)) / (2 * root)) { t in
+        (fastTerm * exp(-fast * t) - slowTerm * exp(-slow * t)) / (2 * root)
     }
 }
 
