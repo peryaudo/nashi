@@ -24,3 +24,4 @@ Without a documentation page:
 - `underline_beside_descenders`: in one row of the double underline five edge pixels of the glyphs' own ink
   differ. The rows drawn with a transparent foreground, which hold the underline only, are as recorded; what
   is left is how the glyphs are rasterized.
+- Review finding open, not verified against the oracle: `Sources/CoreText/Underline.swift`:284: CTLineDraw of an underlined line under a text matrix of scale (1, -1), and under the text drawing modes .invisible, .stroke and .clip: whether and where the underline is painted.
