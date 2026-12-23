@@ -93,6 +93,16 @@
       "value": true
     },
     {
+      "key": "kept.u2d.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept.u2d.member",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "kept.u3a.mapped",
       "kind": "value",
       "value": true
@@ -169,6 +179,16 @@
     },
     {
       "key": "noZeroWidth.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.u2d.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidth.u2d.member",
       "kind": "value",
       "value": true
     },
@@ -253,6 +273,16 @@
       "value": true
     },
     {
+      "key": "noA789.u2d.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789.u2d.member",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "noA789.u3a.mapped",
       "kind": "value",
       "value": true
@@ -329,6 +359,16 @@
     },
     {
       "key": "noA789Colon.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.u2d.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noA789Colon.u2d.member",
       "kind": "value",
       "value": true
     },
@@ -413,6 +453,16 @@
       "value": true
     },
     {
+      "key": "noHyphen.u2d.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphen.u2d.member",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "noHyphen.u3a.mapped",
       "kind": "value",
       "value": true
@@ -481,9 +531,279 @@
       "key": "noHyphen.ufeff.member",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "noHyphenMinus.registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphenMinus.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphenMinus.u2d.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphenMinus.u2d.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphenMinus.u3a.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphenMinus.u3a.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphenMinus.u200b.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphenMinus.u200b.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphenMinus.u2010.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphenMinus.u2010.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphenMinus.u2011.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphenMinus.u2011.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphenMinus.u2060.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphenMinus.u2060.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphenMinus.ua789.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphenMinus.ua789.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noHyphenMinus.ufeff.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noHyphenMinus.ufeff.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.u2d.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.u2d.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.u3a.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.u3a.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.u200b.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidthSpace.u200b.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidthSpace.u2010.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.u2010.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.u2011.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidthSpace.u2011.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.u2060.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidthSpace.u2060.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidthSpace.ua789.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.ua789.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroWidthSpace.ufeff.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noZeroWidthSpace.ufeff.member",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "onlyZeroWidthSpace.registered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.sameFace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.u2d.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.u2d.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.u3a.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.u3a.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.u200b.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.u200b.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.u2010.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.u2010.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.u2011.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "onlyZeroWidthSpace.u2011.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.u2060.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "onlyZeroWidthSpace.u2060.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.ua789.mapped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.ua789.member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onlyZeroWidthSpace.ufeff.mapped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "onlyZeroWidthSpace.ufeff.member",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e4648d82679766f00069979fe7204542d6dff487c83ba8e654b747b3ae8cd217"
+  "source_sha256": "606ef3486f5ffa84ded6597b4b71de4ddbc1104001ef56edfcc77f4558cb8143"
 }
