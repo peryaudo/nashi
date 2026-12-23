@@ -242,3 +242,7 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   frames of the system's private bar views and the pixels of a material and its shadow, which the target does not have
   (see [NavigationStack](NavigationStack.md)).
 - `toolbar_short_button_drawing` and `search_prompt_drawing` are quarantined.
+- `lone_text_button_points` is quarantined: three oracle runs did not agree.
+- `lone_narrow_button_points` fails at `at340` and `at389`, two points just outside the shape: the oracle records (235, 235, 240) and
+  (236, 236, 241), the material's shadow over the grouped background, and the target gives the background (242, 242, 247). The shadow is not
+  drawn (PROMPT.md §8, L5). Its six points inside the shape agree.

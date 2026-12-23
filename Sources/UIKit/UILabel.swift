@@ -86,6 +86,12 @@ internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
 // Search placeholders use a dedicated internal label in the hosted field. Showing the query, it is no element:
 // docs/spec/UIKit/AccessibilityBasics.md, D2.
 @MainActor private final class SearchPlaceholderLabel: UILabel {
+    // The darkest point of a prompt in the light style (SearchableField memo, "The placeholder's drawing").
+    // The dark style is not observed and keeps the documented placeholder color.
+    static let promptColor = UIColor { traits in
+        traits.userInterfaceStyle == .dark ? UIColor.placeholderText.resolvedColor(with: traits)
+            : UIColor(red: 113 / 255, green: 113 / 255, blue: 115 / 255, alpha: 1)
+    }
     var showsQuery = false
     override var accessibilityDefaults: AccessibilityDefaults {
         showsQuery ? AccessibilityDefaults() : super.accessibilityDefaults
@@ -96,7 +102,7 @@ internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
 @usableFromInline
 @MainActor
 internal func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel {
-    SearchPlaceholderLabel(navigationFrame: frame, drawingColor: .placeholderText)
+    SearchPlaceholderLabel(navigationFrame: frame, drawingColor: SearchPlaceholderLabel.promptColor)
 }
 
 @_silgen_name("_NashiSetSearchLabelShowsQuery")
@@ -105,7 +111,7 @@ internal func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel {
 internal func nashiSetSearchLabelShowsQuery(_ label: UILabel, _ showsQuery: Bool) {
     guard let label = label as? SearchPlaceholderLabel, label.showsQuery != showsQuery else { return }
     label.showsQuery = showsQuery
-    label.drawingColor = showsQuery ? .label : .placeholderText
+    label.drawingColor = showsQuery ? .label : SearchPlaceholderLabel.promptColor
 }
 
 @_silgen_name("_NashiMakeRefreshStatusLabel")

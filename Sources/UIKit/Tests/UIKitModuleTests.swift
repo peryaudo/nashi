@@ -2673,7 +2673,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
     }
 
     // Pixels of a bar's own views: the text of a lone button in the middle of its shape, the
-    // search field's fill and its magnifier, a thin outline in the image view's tint.
+    // search field's fill, its placeholder's color and its magnifier, a thin outline in the image view's tint.
     func testNavigationBarButtonAndSearchFieldContentPixels() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
@@ -2740,9 +2740,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 precondition(!near(pixel(capsule.minX + 3, capsule.minY + 3), fill), "square corner")
                 precondition(!near(pixel(capsule.midX, capsule.minY - 1), fill), "fill outside the field")
 
-                let icon = views(field).compactMap { $0 as? UIImageView }.first { $0.image != nil && abs($0.frame.minX - 13) < 0.01 }!
-                func darkest(_ read: (Double, Double) -> [Int]) -> [Int] {
-                    let frame = icon.convert(icon.bounds, to: window)
+                func darkest(of view: UIView, _ read: (Double, Double) -> [Int]) -> [Int] {
+                    let frame = view.convert(view.bounds, to: window)
                     var found = [255, 255, 255]
                     for y in stride(from: frame.minY + step / 2, to: frame.maxY, by: step) {
                         for x in stride(from: frame.minX + step / 2, to: frame.maxX, by: step) {
@@ -2752,7 +2751,12 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     }
                     return found
                 }
-                precondition(darkest(pixel).max()! <= 10, "magnifier \(darkest(pixel))")
+                let prompt = views(field).compactMap { $0 as? UILabel }.first { $0.text == "Hunt" }!
+                let ink = darkest(of: prompt, pixel)
+                precondition(zip(ink, [113, 113, 115]).allSatisfy { abs($0 - $1) <= 2 }, "prompt \(ink)")
+
+                let icon = views(field).compactMap { $0 as? UIImageView }.first { $0.image != nil && abs($0.frame.minX - 13) < 0.01 }!
+                precondition(darkest(of: icon, pixel).max()! <= 10, "magnifier \(darkest(of: icon, pixel))")
                 // Thin: the ring's left side is at most two points wide and its middle is the field's fill.
                 let frame = icon.convert(icon.bounds, to: window)
                 let across = frame.minY + frame.height * (7.8 / (58.0 / 3))
@@ -2764,7 +2768,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 change()
                 settle()
                 precondition(field.text == "a")
-                let repainted = darkest(canvas())
+                let repainted = darkest(of: icon, canvas())
                 precondition(repainted[0] >= 245 && repainted[1] <= 80 && repainted[2] <= 80, "tinted \(repainted)")
                 print("content verified")
                 exit(0)
