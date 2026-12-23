@@ -329,6 +329,6 @@ is asked:
   for a `ToolbarItemGroup`.
 - Items that are not buttons. `nonbutton_item_capsule_points` is quarantined (three oracle runs did not agree), so the shape around a
   `NavigationLink`, a `Text` or a view, and its padding, are the target's own.
-- An image label. The one recording, an image 30 by 20 in a shape 44 wide, is from a golden since removed
+- An image label. Its padding is not verified: the one observation, an image 30 by 20 in a shape 44 wide, is from a golden since removed
   ([memo](../../spec/SwiftUI/NavigationStack.md#several-items-and-a-label-that-is-not-a-text)); the target pads an image by 4 to at least 44.
   Wider images are not recorded.

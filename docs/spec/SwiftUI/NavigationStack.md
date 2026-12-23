@@ -514,9 +514,10 @@ them.
 (251, 251, 255) or (252, 252, 255). The rule above gives 50 for the swatch. For the two buttons it gives one shape that ends at 386 as
 recorded and is 107.666667 wide, since the replacement font draws the two texts narrower.
 
-Three probes ask the simulator what these two goldens leave open, and all three are quarantined: three oracle runs did not agree. The golden of the
-first form of `drawn_label_capsule_points`, which made its image's rendering mode with `Image.renderingMode(_:)`, recorded these values for one
-button each. It was removed with the quarantine of the repaired probe and is read at commit 7d3e31fcc0:
+Three probes ask the simulator what these two goldens leave open, and all three are quarantined: three oracle runs did not agree. No golden
+holds a value of theirs. The table is historical and unverified: it is what a golden of the first form of `drawn_label_capsule_points` held
+(`source_sha256` d2950319d0d940b85d6fecac535a729e488b719f55b6e5f2bb4e6b979086c5a2), which made its image's rendering mode with
+`Image.renderingMode(_:)`, before the quarantine of the repaired probe removed it. One button each:
 
 | Label | Shape | Label frame |
 |---|---|---|
@@ -525,8 +526,8 @@ button each. It was removed with the quarantine of the repaired probe and is rea
 | `Path` rectangle 100 wide | 120 by 44 at (266, 62) | 100 by 20 at (276, 74) |
 | `HStack` of a text and a rectangle 20 wide | 70 by 44 at (316, 62) | 50 by 20.333333 at (326, 73.833333) |
 
-So a drawn label has 10 points on each side, and an image 30 wide has a shape 44 wide, narrower than that rule's 50. The target pads an image
-label by 4, the content view's inset, to at least 44.
+By these values a drawn label has 10 points on each side, and an image 30 wide has a shape 44 wide, narrower than that rule's 50. The target pads
+an image label by 4, the content view's inset, to at least 44. That padding is not verified.
 
 `nonbutton_item_capsule_points` (a `NavigationLink`, a `Text`, a colored rectangle, and a button beside a rectangle) and
 `several_item_capsule_points` (two and three buttons with other titles) have no recording at all. Which records varied in the three is not known.
