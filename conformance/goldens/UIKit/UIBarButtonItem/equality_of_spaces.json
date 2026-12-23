@@ -15,9 +15,49 @@
       "key": "setCount",
       "kind": "value",
       "value": 3
+    },
+    {
+      "key": "fixedWidths",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "flexibleAndFixed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fixed.tag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fixed.tintColor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fixed.enabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flexible.tag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flexible.tintColor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flexible.enabled",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ea9046264cd4ce67f9bf3ee146bc16ef7aac2a2da03aff862f68e765a20adcb5"
+  "source_sha256": "74077295e64dcb5b15f91d068943115b4d4ff1238d254f47ab8f0199f5d1425a"
 }
