@@ -259,16 +259,33 @@ public final class FontFace: @unchecked Sendable {
         return (0..<Int(count)).map { (glyphs[$0], positions[$0]) }
     }
 
+    /// The advance of the missing glyph in font units.
+    public var missingAdvance: CGFloat { CGFloat(hb_font_get_glyph_h_advance(font, 0)) }
+
+    /// Whether shaping puts the start of `following` into a glyph of `text`, as a ligature does.
+    public func joins(_ text: String, _ following: String, member: String) -> Bool {
+        let own = text.utf16.count
+        return !following.isEmpty
+            && !positioned(Array((text + following).utf16), member: member).contains { $0.info.cluster == own }
+    }
+
     /// The glyphs of `text`, shaped together with `following` so that the last glyph keeps its
     /// kerning with what comes after it.
     public func shape(_ text: String, following: String = "", member: String) -> [ShapedGlyph] {
         let own = text.utf16.count
-        return positioned(Array((text + following).utf16), member: member)
-            .filter { $0.info.cluster < own }.map { info, position in
+        let shaped = positioned(Array((text + following).utf16), member: member)
+        // A mark with no base before it keeps its own advance.
+        let bare: Bool
+        switch text.unicodeScalars.first?.properties.generalCategory {
+        case .nonspacingMark, .spacingMark, .enclosingMark: bare = true
+        default: bare = false
+        }
+        return shaped.filter { $0.info.cluster < own }.map { info, position in
                 guard info.codepoint != 0 else { nashiUnimplemented(member) }
-                let advance = CGFloat(position.x_advance)
                 // Shaping takes a mark's advance away; only a glyph that keeps one is kerned.
                 let nominal = CGFloat(hb_font_get_glyph_h_advance(font, info.codepoint))
+                let advance = bare && info.cluster == 0 && position.x_advance == 0
+                    ? nominal : CGFloat(position.x_advance)
                 return ShapedGlyph(glyph: info.codepoint, cluster: Int(info.cluster),
                                    advance: advance, adjustment: advance == 0 ? 0 : advance - nominal,
                                    offset: CGPoint(x: CGFloat(position.x_offset), y: CGFloat(position.y_offset)))

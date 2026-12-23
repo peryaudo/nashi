@@ -8,7 +8,7 @@ rectangle and the test fonts are in [LineMeasure.md](LineMeasure.md), positions 
 [LinePositions.md](LinePositions.md), drawing in [LineDrawing.md](LineDrawing.md). The gaps are in
 [the gaps file](../../known-gaps/CoreText/Typesetter.md).
 
-State of this memo (2026-12-23): the oracle has not run for this area.
+State of this memo (2026-12-23): the public probes are recorded, and what they show is under "Answers of the oracle".
 
 ## Sources
 
@@ -84,98 +84,88 @@ Liberation Sans at 16: A and V advance 10.671875, the pairs AV and VA are -1.187
   finite coordinates. Text for the shaped paths is long enough not to run out, and in one case shorter.
 - Inputs that may end the process (indexes outside the string) go in probes of their own, or are left out.
 
-## Unspecified: confirm with a probe
+## Answers of the oracle
+
+The names in brackets are probes under `conformance/probes/CoreText/Typesetter/`. Fonts are BIZ UDGothic at 20
+unless a line says otherwise.
 
 Creation
-- U1. `CreateWithAttributedStringAndOptions` with nil: non-nil, and the same lines and breaks as the plain one.
-  A typesetter of the empty string: exists, and what (0, 0) and a suggested break at 0 give.
-- U2. Equality and hash of a typesetter with itself and with another of the same string: identity or value.
+- U1. With nil options the typesetter exists and breaks and makes lines as the plain one does
+  [create_options_nil_matches_plain]. Of the empty string, (0, 0) is an empty line and both breaks at 0 give 0
+  [line_empty_range_at_end, linebreak_start_at_length].
+- U2. A typesetter equals only itself [equality_and_hash].
 
 Lines
-- U3. A line of (location, length): its string range (in the whole string, or from 0), and whether its width,
-  glyph count and trailing white space width are those of the substring shaped alone or keep the kerning with
-  what lies outside the range. Liberation Sans, "AVAV": (0, 1) is 10.671875 alone and 9.484375 with the next
-  pair; also a range ending in a space before "A", and one starting after a letter that kerns.
-- U4. Length 0: (0, 0) and (4, 0) run to the end of the string. (length, 0) and (0, 0) of the empty string: an
-  empty line with which range, or a failure.
-- U5. A range that ends or starts inside a surrogate pair, a composed character (e + U+0301), a CRLF, a ligature
-  of separate characters (U+02E5 U+02E9, BIZ) or か + U+309A: range, glyph count and width of both parts.
-- U6. A range over a line feed ("ab\ncd", whole and (0, 3)): one line, as `CTLineCreateWithAttributedString`
-  gives, with which width, trailing width and glyph count.
-- U7. A line of the whole string against `CTLineCreateWithAttributedString` of the same string: `==`, hash. Two
-  lines of one typesetter and range: equal or not.
-- U8. Positions on a line with a location above 0: whether `CTLineGetOffsetForStringIndex` and the hit test
-  count indexes in the whole string, and offsets from the line's own start.
-- U9. The offset of `CreateLineWithOffset` (0, 5, 100, -5, without tabs): range, width, the offset of the first
-  index and the bounds with no options unchanged, or shifted by the offset.
+- U3. The string range counts in the whole string. A line keeps the kerning of its last glyph with the
+  character behind the range: Liberation Sans 16 "AVAV", (0, 1) is 9.484375 wide [line_range_kerning_context].
+- U4. Length 0 goes on to the end. An empty line has the range (0, 0), no glyphs, width 0 and metrics 0, also at
+  (3, 0) of "abc" [line_length_zero_runs_to_end, line_empty_range_at_end].
+- U5. A range may cut a character. Each half of U+2000B takes one glyph of width 20; a combining mark, or U+309A,
+  at the start of a line takes a glyph of its own width; the two tone letters apart are 10 wide each, so a line
+  does not take in the ligature its last character makes with the next one [the line_split_ probes].
+- U6. A range over a line feed makes one line; (0, 3) of "ab\ncd" is 20 wide with 3 glyphs
+  [line_range_over_line_feed].
+- U7. A line of the whole string equals that of `CTLineCreateWithAttributedString`, with another hash; two lines
+  of one typesetter and range are equal and are not one object [line_equality_with_direct_line].
+- U8. A line of a later range counts string indexes in the whole string and offsets from its own start
+  [line_positions_of_subrange].
+- U9. The offset changes nothing recorded [line_offset_values].
 
 Suggested line break
-- U10. Against the frame's breaking (LineMeasure U18, U19, U22 to U24, U41, U45), with "aaa bbb ccc" in BIZ at 20:
-  at 70, 69.5, 30 and 29.5, the same counts, trailing spaces included, or not. Also multiple spaces, hyphen,
-  slash, comma, soft hyphen, zero width space and no-break space.
-- U11. Hard breaks: whether the count includes LF, CR, CRLF (2), U+2028, U+2029, also when the text before them
-  exactly fills the width, and the count when the start index is at one.
-- U12. A start index in the middle of a word, and at or among spaces: whether leading spaces count in the width.
-- U13. A width below one character (5), 0 and negative: 0, 1, a whole cluster, or all. A width of
-  `Double.greatestFiniteMagnitude` and infinity: the rest of the paragraph or of the string.
-- U14. A start index equal to the length: 0, or a failure.
-- U15. A word wider than the width: whether the forced break divides a surrogate pair, a composed character, a
-  ligature or か + U+309A.
-- U16. Kerning in the fit: Liberation Sans 16, "AVAVAVAV" at 29. Three letters are 29.640625 shaped alone (count
-  2) and 28.453125 with the pair to the next letter (count 3). Then the width of the line of that count.
-- U17. A trailing space that kerns with the last letter: "STOP A" in Liberation Sans 16 at the typographic width
-  of the line "STOP" and 0.1 and 0.3 below it; count 5 or less.
-- U18. The offset (0, 10, 30, -10) with "aaa bbb ccc" at 70 and without tabs: the same count, or the count for
-  the width less the offset (8 against 4 at offset 10 would tell).
+- U10. The breaks are those of the frame's breaking [the linebreak_ probes].
+- U11. The count takes in the hard break, CRLF as 2, also when the text before it fills the width; a start index
+  between CR and LF gives 1 [linebreak_hard_breaks, linebreak_start_at_hard_break].
+- U12. A start index in a word or at spaces breaks as at a start of the string: leading spaces count
+  [linebreak_start_inside_words_and_spaces].
+- U13. A width below one character, 0 or negative takes 1; `greatestFiniteMagnitude` and infinity run to the
+  end of the paragraph [linebreak_width_below_one_character, …_not_positive, …_huge].
+- U14. A start index equal to the length gives 0 [linebreak_start_at_length].
+- U15. A forced break divides no surrogate pair, composed character or か + U+309A. It divides the tone letters'
+  ligature: "˥˩˥˩" gives 1, 1, 2, 2 at 5, 15, 25, 35, as if the ligature's whole advance stood at its first
+  character [linebreak_forced_inside_cluster].
+- U16. The fit counts the last glyph's kerning with the next one: 3 at 29 [linebreak_kerning_in_fit].
+- U17. It counts the kerning of the last letter with a trailing space: "STOP A" gives 5 at the width of "STOP"
+  and 0.1 below, 3 at 0.3 below [linebreak_trailing_space_kerning].
+- U18. The offset changes nothing [linebreak_with_offset].
 
 Suggested cluster break
-- U19. Against the line break: "aaa bbb ccc" at 50 (5 characters for a character break, 4 for a word break).
-- U20. Spaces at the edge: "aaa    bbb" at 30: 3 (spaces count against the width), or 7 (they stay on the line).
-- U21. What a cluster is: decomposed é, U+2000B, U+845B U+E0100, か + U+309A, U+304B U+3099, æ + U+0300, the
-  tone letters U+02E5 U+02E9 (two characters, one glyph) and CRLF, each placed where half of it would fit.
-  The answers tell grapheme clusters from glyphs and from UTF-16 units.
-- U22. Hard breaks as in U11, and widths below one cluster, 0 and negative as in U13; a start index inside a
-  cluster; start index equal to the length.
-- U23. Kerning in the fit as in U16; the offset as in U18.
+- U19. It falls between any two characters [clusterbreak_against_linebreak].
+- U20. Spaces count against the width [clusterbreak_spaces_at_edge].
+- U21. It keeps surrogate pairs, composed characters, variation sequences and か + U+309A together, and takes the
+  tone letters one at a time, 10 wide each [the clusterbreak_ probes on combined characters and ligatures].
+- U22. A hard break ends the count, but of CRLF only the CR is taken, and the LF alone next. A width of 5, 0 or
+  negative takes 1. A start index inside a cluster counts from that unit
+  [clusterbreak_hard_breaks, …_narrow_widths, …_start_inside_cluster].
+- U23. Kerning counts as in U16, and the offset changes nothing [clusterbreak_kerning_in_fit, …_with_offset].
 
 Framesetter and typesetter
-- U24. `CTFramesetterCreateWithTypesetter`: the suggested size, fit range and frame lines equal to those of a
-  framesetter made from the string.
-- U25. `CTFramesetterGetTypesetter`: for a framesetter made from a typesetter, that very object (`===`) or
-  another; the same object on two calls; for one made from a string, a typesetter that breaks and makes lines
-  as a new one does. Two framesetters of one typesetter: equal or not.
+- U24, U25. A framesetter made from a typesetter gives that very object and the frames a framesetter of the
+  string gives. One made from a string gives the same typesetter on every call. Two framesetters of one
+  typesetter are not equal [the framesetter_ probes].
+- U26. `CTFrameGetPath` is the very path given; a subpath added to it later shows in the frame's path and not in
+  its lines. The elements of a rectangle of negative size are standardized by `CGPath` itself
+  [path_identity_of_rect, path_mutated_after_framing, path_elements_of_shapes].
 
-The frame's path
-- U26. `CTFrameGetPath`: `==` to the path given, the same object (`===`) or a copy; after the given
-  `CGMutablePath` gets another subpath, whether the frame's path and lines change. Its elements for a rectangle,
-  an ellipse and two subpaths: as given, or normalized (closed, standardized).
-
-Frames in other paths. Each is BIZ at 20 with a simple text, such as words of three letters.
-- U27. A rectangle drawn with move, lines and close, in both directions and from another corner, without the
-  close, with `transform` for translation and scale, and from a rect of negative size: the lines and origins of
-  `CGPath(rect:)`, or not.
-- U28. What origins are measured from: the path's `boundingBox` or `boundingBoxOfPath`. A curve whose control
-  points lie far outside the curve tells them apart; a path away from (0, 0) tells both from the path's space.
-- U29. A width step (an L-shaped polygon, narrow above and then wide, and the reverse), with the step at
-  heights that lie above, below and inside a line's extent: which width each line gets. Candidates: the span at
-  the baseline, at the line's top, at its bottom, or the narrowest over ascent plus descent (rounded or not).
-- U30. Slanted and curved sides (triangle with its tip up and down, diamond, ellipse): each line's range and
-  origin x and y. Whether lines stay on the step of 20 from the top, or move down until something fits; what
-  happens to a band too narrow for one character (skipped, or one character anyway).
-- U31. Two disjoint rectangles one above the other, with a gap that is no multiple of 20: whether both are
-  filled, and whether baselines restart at 18 below the second top or continue the first grid.
-- U32. Two disjoint rectangles side by side at the same height, and with tops offset: which is filled first,
-  row by row across both or one column then the other, and whether a row gives two `CTLine`s.
-- U33. A hole: a rectangle within a rectangle (even-odd by D11, whatever the directions of the two), a squashed
-  donut as in [guide] and two partly overlapping rectangles: lines left and right of the hole, their order,
-  origins and ranges; the overlap left empty.
-- U34. A parallelogram and a rectangle rotated by 30 degrees: ranges and origins.
-- U35. A path without area (empty, one line segment, a rectangle of width 0, a rectangle smaller than a line):
-  no lines, with which string range and visible range.
-- U36. A hard break and an empty line ("aaa\n\nbbb") in a shaped path: whether the break moves to the next span
-  in the same row or to the next row.
-- U37. `CTFrameGetStringRange`, `CTFrameGetVisibleStringRange` and `CTFrameGetLineOrigins` of such frames: as for
-  a rectangle, and the next frame started at the visible end continues the text.
+Frames in other paths
+- U27. A rectangle drawn by hand, either way round and from either corner, gives the lines of `CGPath(rect:)`.
+  Without the close it gives no line [shape_rect_drawn_by_hand, shape_rect_transformed_and_negative].
+- U28. Origins are measured from the `boundingBox`, control points included, and the rows of lines too: the
+  baselines are the rounded ascent below its top and then one line step apart [shape_curve_with_far_controls].
+- U29, U30. Each row takes the stretches of x inside the path at every height from the rounded descent below its
+  baseline to the rounded ascent above. A curve counts as chords of equal parameter steps, 16 for a quarter of
+  the 200 by 160 ellipse, 64 for the far curve, which `CGPath.flattened(threshold:)` of 0.25 gives. A row with
+  no stretch is passed over. A stretch too narrow for the next character gets an empty line at that location
+  [shape_step_narrow_above, …_wide_above, shape_triangles, shape_diamond_and_oval,
+  shape_neck_narrower_than_character].
+- U31, U32. One grid of rows serves all subpaths; a row's stretches fill from left to right, each with its own
+  `CTLine` [shape_two_rects_stacked, shape_two_rects_abreast].
+- U33, U34. The fill is even-odd whatever the directions: holes and overlaps stay empty. Slanted sides follow
+  U29 [shape_hole_in_rect, shape_squashed_donut, shape_overlapping_rects, shape_parallelogram_and_rotated].
+- U35. The empty path, a segment and a 100 by 10 rectangle give no line. A rectangle of width 0 and height 100
+  gives four lines of one character each, the space after "c" with it [shape_without_room].
+- U36. What follows a hard break starts on the next row [shape_hard_breaks_around_hole].
+- U37. Ranges and origins read as for a rectangle, and a frame from the visible end continues the text
+  [shape_continuation_frame].
 
 ## Not probed
 
@@ -186,3 +176,15 @@ Frames in other paths. Each is BIZ at 20 with a simple text, such as words of th
   and frame progression.
 - A string that needs unreasonable effort (D2).
 - Right-to-left, mixed direction, tabs and hyphenation.
+- A NaN width of a suggested break traps, as do the breaks of a rotated or sheared font.
+- The glyph of half a surrogate pair is taken to be the font's missing glyph. A font whose missing glyph and
+  U+2000B differ in width would tell: BIZ's are both 20. Positions on and drawing of such a line trap.
+- An open subpath counts for nothing, also one that ends at its start, or one beside closed subpaths. Inputs: the
+  rectangle's four sides back to the start without a close; a closed rectangle and an open triangle.
+- The flattening threshold lies between 0.212 and 0.53 by the recorded origins; 0.25 is taken. A curve whose
+  segment count differs between 0.25 and 0.5 would settle it (a quarter ellipse with radii 60 and 60).
+- A rectangle is told by its shape, however drawn. A hand-drawn 100 by 60 rectangle would show whether the
+  rectangle rule (two lines) or the row rule (three) holds for it.
+- The rows of other paths are recorded with BIZ alone, which has no leading: a path with Liberation Sans 16
+  (ascent 14.48, descent 3.39, leading 0.52) would show how each metric rounds.
+- A path without finite bounds, or with more than 100,000 rows, traps.

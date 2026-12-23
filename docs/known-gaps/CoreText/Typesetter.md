@@ -7,7 +7,7 @@ https://developer.apple.com/documentation/coretext on 2026-12-23.
 
 - **Options and frame attributes other than nil**: `CFDictionary` is not yet a reference type with members.
   `CTTypesetterCreateWithAttributedStringAndOptions` and `CTFramesetterCreateFrame` are declared, and a non-nil
-  argument is to trap with the function's name; the suggested frame size likewise.
+  argument traps with the function's name; the suggested frame size likewise.
 - **Typesetter options**: `kCTTypesetterOptionAllowUnboundedLayout`, `kCTTypesetterOptionForcedEmbeddingLevel`,
   `kCTTypesetterOptionDisableBidiProcessing` (https://developer.apple.com/documentation/coretext/typesetter-options).
 - **Frame attributes**: `CTFrameGetFrameAttributes`, `kCTFramePathFillRuleAttributeName`,
@@ -17,3 +17,6 @@ https://developer.apple.com/documentation/coretext on 2026-12-23.
 - **Text**: what [LineMeasure](LineMeasure.md) lists for attributes, scripts, tabs and font fallback. Tabs are the
   only documented content for which a line offset is known to matter elsewhere in text layout; no page of the
   typesetter says what its offset changes.
+- **Unobserved inputs that trap**: a NaN width of a suggested break; a break of a rotated or sheared font; positions
+  on and drawing of a line whose range cuts a surrogate pair; a frame path without finite bounds or with more than
+  100,000 rows of lines.

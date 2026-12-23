@@ -57,6 +57,9 @@ public class CTFont: Hashable {
         }
     }
 
+    /// The advance of the glyph that stands for what the font cannot show.
+    internal var missingAdvance: CGFloat { face.missingAdvance * size / CGFloat(face.units) * matrix.a }
+
     internal func measure(_ text: String, following: String = "", member: String) -> (CGFloat, Int) {
         guard let runs = runs(text) else { nashiUnimplemented(member) }
         // The text that follows is context for the last run only, and only as far as the same face draws it.

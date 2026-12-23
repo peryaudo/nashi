@@ -2,87 +2,126 @@
 
 import CoreGraphics
 import Foundation
-internal import NashiFontBackend
 internal import NashiRuntime
 
 public class CTFramesetter: Hashable {
-    internal let text: NSAttributedString
-    internal let font: CTFont?
-    internal let paints: [TextPaint]
+    internal let typesetter: CTTypesetter
 
-    internal init(_ text: NSAttributedString) {
-        self.text = NSAttributedString(attributedString: text)
-        let member = "CTFramesetterCreateWithAttributedString(_:)"
-        (font, paints) = lineStyle(self.text, member: member)
+    internal init(_ typesetter: CTTypesetter, member: String) {
+        self.typesetter = typesetter
         // Frames of a rotated or sheared font are not observed.
-        guard font?.isUpright != false else { nashiUnimplemented(member) }
+        guard typesetter.font?.isUpright != false else { nashiUnimplemented(member) }
     }
 
     public static func == (lhs: CTFramesetter, rhs: CTFramesetter) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
-    internal func layout(_ requested: CFRange, width: CGFloat, height: CGFloat, member: String) -> CTFrame {
-        precondition(requested.location >= 0 && requested.location <= text.length && requested.length >= 0)
-        let length = requested.length == 0 ? text.length - requested.location : requested.length
-        precondition(length <= text.length - requested.location)
-        let range = CFRangeMake(requested.location, length)
-        let substring = text.attributedSubstring(from: NSRange(location: range.location, length: range.length))
-        guard let font, length > 0, width > 0, height > 0 else {
-            return CTFrame(range: range, lines: [], origins: [])
+    private func range(_ requested: CFRange) -> CFRange {
+        let count = typesetter.text.length
+        precondition(requested.location >= 0 && requested.location <= count && requested.length >= 0)
+        let length = requested.length == 0 ? count - requested.location : requested.length
+        precondition(length <= count - requested.location)
+        return CFRangeMake(requested.location, length)
+    }
+
+    /// The lines of a rectangle of `width` and `height`.
+    internal func layout(_ requested: CFRange, width: CGFloat, height: CGFloat, path: CGPath,
+                         member: String) -> CTFrame {
+        let range = range(requested)
+        guard let font = typesetter.font, range.length > 0, width >= 0, height > 0 else {
+            return CTFrame(range: range, lines: [], origins: [], path: path)
         }
-        let chars = Array(substring.string)
-        guard let breakOffsets = lineBreakOffsets(substring.string) else { nashiUnimplemented(member) }
-        var offsets = [0]
-        for char in chars { offsets.append(offsets.last! + char.utf16.count) }
-        let ascent = CTFontGetAscent(font).rounded()
-        let descent = CTFontGetDescent(font)
-        let step = ascent + descent.rounded() + CTFontGetLeading(font).rounded()
+        let metrics = LineMetrics(font)
         var lines: [CTLine] = []
         var origins: [CGPoint] = []
-        var start = 0
         var location = range.location
-        // A range may end inside a character of the text, whose units then count once each.
-        func paint(_ location: Int, _ count: Int) -> [TextPaint] {
-            (location..<location + count).map { paints[min($0, paints.count - 1)] }
-        }
-        while start < chars.count {
-            let offset = ascent + CGFloat(lines.count) * step
-            guard offset + descent <= height else { break }
-            var end = start
-            var opportunity = start
-            while end < chars.count {
-                let char = chars[end]
-                if char.isLineSeparator {
-                    end += 1
-                    break
-                }
-                let candidate = String(chars[start...end])
-                let line = CTLine(text: candidate, font: font,
-                                  paints: paint(location, candidate.utf16.count), location: location, member: member)
-                if line.visibleWidth > width {
-                    if opportunity > start { end = opportunity }
-                    if end == start { end += 1 }
-                    break
-                }
-                end += 1
-                if breakOffsets.contains(offsets[end]) {
-                    opportunity = end
-                }
-            }
-            let content = String(chars[start..<end])
-            let line = CTLine(text: content, font: font, paints: paint(location, content.utf16.count), location: location,
-                              following: end < chars.count ? String(chars[end]) : "", member: member)
-            lines.append(line)
+        let limit = range.location + range.length
+        while location < limit {
+            let offset = metrics.ascent + CGFloat(lines.count) * metrics.step
+            guard offset + metrics.descent <= height else { break }
+            lines.append(line(&location, limit: limit, width: width, member: member).line)
             origins.append(CGPoint(x: 0, y: height - offset))
-            location += line.range.length
-            start = end
         }
-        return CTFrame(range: range, lines: lines, origins: origins)
+        return CTFrame(range: range, lines: lines, origins: origins, path: path)
+    }
+
+    /// The lines of any other path: each takes a band one line step high, from the top of the
+    /// path's bounding box down, and a band may leave several stretches beside each other.
+    internal func layout(_ requested: CFRange, shape path: CGPath, member: String) -> CTFrame {
+        let range = range(requested)
+        let bounds = path.boundingBox
+        guard let font = typesetter.font, range.length > 0, !bounds.isNull else {
+            return CTFrame(range: range, lines: [], origins: [], path: path)
+        }
+        let shape = PathShape(path)
+        let metrics = LineMetrics(font)
+        // No answer covers a path without finite bounds, a font without a step, or more rows than
+        // can be walked one by one.
+        guard [bounds.minX, bounds.minY, bounds.width, bounds.height].allSatisfy({ $0.isFinite }),
+              metrics.step > 0, bounds.height / metrics.step <= 100_000 else { nashiUnimplemented(member) }
+        var lines: [CTLine] = []
+        var origins: [CGPoint] = []
+        var location = range.location
+        let limit = range.location + range.length
+        var row: CGFloat = 0
+        while location < limit {
+            let baseline = bounds.maxY - metrics.ascent - row * metrics.step
+            let bottom = baseline - metrics.descent.rounded()
+            // The band of the last row ends on the lowest point of the path, within rounding.
+            guard bottom > bounds.minY - 0.5 else { break }
+            for span in shape.spans(from: bottom, to: baseline + metrics.ascent) where location < limit {
+                let next = line(&location, limit: limit, width: span.maxX - span.minX,
+                                emptyBelowOne: true, member: member)
+                lines.append(next.line)
+                origins.append(CGPoint(x: span.minX - bounds.minX, y: baseline - bounds.minY))
+                // What follows a hard break starts on the next row.
+                if next.ends { break }
+            }
+            row += 1
+        }
+        return CTFrame(range: range, lines: lines, origins: origins, path: path)
+    }
+
+    /// The line that starts at `location`, which moves past it, and whether it ends in a hard
+    /// break. A stretch of a shaped path too narrow for one character stays empty.
+    private func line(_ location: inout Int, limit: Int, width: CGFloat, emptyBelowOne: Bool = false,
+                      member: String) -> (line: CTLine, ends: Bool) {
+        let start = location
+        var count = typesetter.breakCount(from: start, limit: limit, width: Double(width), cluster: false,
+                                          member: member)
+        if emptyBelowOne {
+            let string = typesetter.text.string as NSString
+            let first = NSMaxRange(string.rangeOfComposedCharacterSequence(at: start))
+            let alone = typesetter.line(start..<min(first, limit), following: "", member: member)
+            if alone.visibleWidth > width { count = 0 }
+        }
+        location += count
+        let following = location < limit
+            ? (typesetter.text.string as NSString)
+                .substring(with: (typesetter.text.string as NSString).rangeOfComposedCharacterSequence(at: location))
+            : ""
+        var line = typesetter.line(start..<location, following: following, member: member)
+        // An empty line of a frame keeps its place in the string.
+        if count == 0 { line = line.moved(to: start) }
+        return (line, line.text.last?.isLineSeparator == true)
+    }
+}
+
+private struct LineMetrics {
+    let ascent: CGFloat
+    let descent: CGFloat
+    let step: CGFloat
+
+    init(_ font: CTFont) {
+        ascent = CTFontGetAscent(font).rounded()
+        descent = CTFontGetDescent(font)
+        step = ascent + descent.rounded() + CTFontGetLeading(font).rounded()
     }
 }
 
 public func CTFramesetterCreateWithAttributedString(_ attrString: CFAttributedString) -> CTFramesetter {
-    CTFramesetter(attrString)
+    let member = "CTFramesetterCreateWithAttributedString(_:)"
+    return CTFramesetter(CTTypesetter(attrString, member: member), member: member)
 }
 
 public func CTFramesetterSuggestFrameSizeWithConstraints(
@@ -90,12 +129,13 @@ public func CTFramesetterSuggestFrameSizeWithConstraints(
     _ constraints: CGSize, _ fitRange: UnsafeMutablePointer<CFRange>?
 ) -> CGSize {
     // Nor is the size suggested for a font with a matrix.
-    guard frameAttributes == nil, framesetter.font?.hasIdentityMatrix != false else {
+    guard frameAttributes == nil, framesetter.typesetter.font?.hasIdentityMatrix != false else {
         nashiUnimplemented("CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)")
     }
     let frame = framesetter.layout(stringRange,
         width: constraints.width == 0 ? .greatestFiniteMagnitude : constraints.width,
         height: constraints.height == 0 ? .greatestFiniteMagnitude : constraints.height,
+        path: CGPath(rect: .zero, transform: nil),
         member: "CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)")
     fitRange?.pointee = frame.visible
     guard let first = frame.lines.first, let last = frame.lines.last else { return .zero }
@@ -108,13 +148,13 @@ public func CTFramesetterSuggestFrameSizeWithConstraints(
 public func CTFramesetterCreateFrame(
     _ framesetter: CTFramesetter, _ stringRange: CFRange, _ path: CGPath, _ frameAttributes: CFDictionary?
 ) -> CTFrame {
+    let member = "CTFramesetterCreateFrame(_:_:_:_:)"
+    guard frameAttributes == nil else { nashiUnimplemented(member) }
     let bounds = path.boundingBox
-    guard frameAttributes == nil, path == CGPath(rect: bounds, transform: nil) else {
-        nashiUnimplemented("CTFramesetterCreateFrame(_:_:_:_:)")
-    }
-    let frame = framesetter.layout(stringRange, width: bounds.width, height: bounds.height,
-        member: "CTFramesetterCreateFrame(_:_:_:_:)")
-    frame.pathOrigin = bounds.origin
+    let frame = PathShape.isRectangle(path)
+        ? framesetter.layout(stringRange, width: bounds.width, height: bounds.height, path: path, member: member)
+        : framesetter.layout(stringRange, shape: path, member: member)
+    if !bounds.isNull { frame.pathOrigin = bounds.origin }
     return frame
 }
 
@@ -122,14 +162,17 @@ public class CTFrame: Hashable {
     internal let range: CFRange
     internal let lines: [CTLine]
     internal let origins: [CGPoint]
+    // The caller's path itself, which it may go on changing.
+    internal let path: CGPath
     // Where the line origins are measured from, when a path gave the frame.
     internal var pathOrigin = CGPoint.zero
     internal var visible: CFRange {
         CFRangeMake(range.location, lines.reduce(0) { $0 + $1.range.length })
     }
 
-    internal init(range: CFRange, lines: [CTLine], origins: [CGPoint]) {
+    internal init(range: CFRange, lines: [CTLine], origins: [CGPoint], path: CGPath) {
         self.range = range
+        self.path = path
         self.lines = lines
         self.origins = origins
     }
