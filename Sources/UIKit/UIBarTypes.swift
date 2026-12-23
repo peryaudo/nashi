@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // The types that members of the navigation classes name, declared after docs/spec/UIKit/UINavigationController.md
-// and unimplemented. What is left out is in docs/known-gaps/UIKit/UINavigationController.md.
+// unimplemented unless a memo says more. What is left out is in docs/known-gaps/UIKit/UINavigationController.md.
 import Foundation
 internal import NashiRuntime
 
@@ -38,8 +38,17 @@ internal import NashiRuntime
 @MainActor
 @objc(UIBarButtonItemGroup)
 open class UIBarButtonItemGroup: NSObject {
+    // An item is in one group at a time (docs/spec/UIKit/UIBarButtonItem.md, B14).
+    private var barButtonItems: [UIBarButtonItem]
+    private let representativeItem: UIBarButtonItem?
     @MainActor @preconcurrency public init(barButtonItems: [UIBarButtonItem], representativeItem: UIBarButtonItem?) {
-        nashiUnimplemented("UIBarButtonItemGroup.init(barButtonItems:representativeItem:)")
+        self.barButtonItems = barButtonItems
+        self.representativeItem = representativeItem
+        super.init()
+        for item in barButtonItems {
+            if let old = item.group, old !== self { old.barButtonItems.removeAll { $0 === item } }
+            item.group = self
+        }
     }
 }
 

@@ -211,3 +211,4 @@ UIKit/UITraitCollection
 UIKit/SystemFontMetrics
 UIKit/FeedbackGenerators
 CoreText/FontDescriptors
+UIKit/UIBarButtonItem

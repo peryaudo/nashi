@@ -31,8 +31,8 @@ The memo is `docs/spec/UIKit/UIBarButtonItem.md`. `api-docs/UIKit.json` holds ev
   call in the oracle's host app taps an item.
 - Drawing of items in a bar, of system items, badges, shared backgrounds and symbol animation: not part of the area.
 - Coding: `init(coder:)` and `encode(with:)` have no specified archive form.
-- `backgroundVerticalPositionAdjustment(for:)`, `backButtonBackgroundVerticalPositionAdjustment(for:)` and their setters customize
-  drawing; their storage per `UIBarMetrics` is not specified.
+- A `UINavigationBar` draws no bar button items: laying out a top item that has left or right items traps
+  (`nashiUnimplemented`). `leftItemsSupplementBackButton` and the `animated` flags only matter to that drawing.
 - Of `UIBarButtonItemGroup` only the initializer is declared (`docs/known-gaps/UIKit/UINavigationController.md`), so a group's items
   cannot be read.
 

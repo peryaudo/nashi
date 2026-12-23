@@ -4,187 +4,284 @@
 // docs/known-gaps/UIKit/UIBarButtonItem.md.
 import Foundation
 import CoreGraphics
+import NashiUIKitTypes
 internal import NashiRuntime
 
 @MainActor
 @objc(UIBarItem)
 open class UIBarItem: NSObject, @preconcurrency NSCoding {
-    @MainActor @preconcurrency public override init() { nashiUnimplemented("UIBarItem.init()") }
+    @MainActor @preconcurrency public override init() { super.init() }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIBarItem.init(coder:)") }
     public nonisolated func encode(with coder: NSCoder) { nashiUnimplemented("UIBarItem.encode(with:)") }
+    // The abstract class answers only the large content size image, its insets and the tag; a
+    // message for another accessor ends the process (memo, "Ended the process").
     open var title: String? {
-        get { nashiUnimplemented("UIBarItem.title") }
-        set { nashiUnimplemented("UIBarItem.title") }
+        get { unrecognized("title") }
+        set { unrecognized("setTitle:") }
     }
     open var image: UIImage? {
-        get { nashiUnimplemented("UIBarItem.image") }
-        set { nashiUnimplemented("UIBarItem.image") }
+        get { unrecognized("image") }
+        set { unrecognized("setImage:") }
     }
     open var landscapeImagePhone: UIImage? {
-        get { nashiUnimplemented("UIBarItem.landscapeImagePhone") }
-        set { nashiUnimplemented("UIBarItem.landscapeImagePhone") }
+        get { unrecognized("landscapeImagePhone") }
+        set { unrecognized("setLandscapeImagePhone:") }
     }
-    open var largeContentSizeImage: UIImage? {
-        get { nashiUnimplemented("UIBarItem.largeContentSizeImage") }
-        set { nashiUnimplemented("UIBarItem.largeContentSizeImage") }
-    }
+    @objc open var largeContentSizeImage: UIImage?
     open var imageInsets: UIEdgeInsets {
-        get { nashiUnimplemented("UIBarItem.imageInsets") }
-        set { nashiUnimplemented("UIBarItem.imageInsets") }
+        get { unrecognized("imageInsets") }
+        set { unrecognized("setImageInsets:") }
     }
     open var landscapeImagePhoneInsets: UIEdgeInsets {
-        get { nashiUnimplemented("UIBarItem.landscapeImagePhoneInsets") }
-        set { nashiUnimplemented("UIBarItem.landscapeImagePhoneInsets") }
+        get { unrecognized("landscapeImagePhoneInsets") }
+        set { unrecognized("setLandscapeImagePhoneInsets:") }
     }
-    open var largeContentSizeImageInsets: UIEdgeInsets {
-        get { nashiUnimplemented("UIBarItem.largeContentSizeImageInsets") }
-        set { nashiUnimplemented("UIBarItem.largeContentSizeImageInsets") }
-    }
+    @objc open var largeContentSizeImageInsets: UIEdgeInsets = .zero
     open var isEnabled: Bool {
-        get { nashiUnimplemented("UIBarItem.isEnabled") }
-        set { nashiUnimplemented("UIBarItem.isEnabled") }
+        get { unrecognized("isEnabled") }
+        set { unrecognized("setEnabled:") }
     }
-    open var tag: Int {
-        get { nashiUnimplemented("UIBarItem.tag") }
-        set { nashiUnimplemented("UIBarItem.tag") }
+    @objc open var tag: Int = 0
+
+    private func unrecognized(_ selector: String) -> Never {
+        preconditionFailure("-[\(type(of: self)) \(selector)]: unrecognized selector")
     }
 }
 
 @MainActor
 @objc(UIBarButtonItem)
 open class UIBarButtonItem: UIBarItem {
-    @MainActor @preconcurrency public override init() { nashiUnimplemented("UIBarButtonItem.init()") }
+    /// The system item this was made as; nil for the others.
+    private var systemItem: SystemItem?
+    private var storedTitle: String?
+    private var storedImage: UIImage?
+    private var storedLandscapeImagePhone: UIImage?
+    private var storedImageInsets = UIEdgeInsets.zero
+    private var storedLandscapeImagePhoneInsets = UIEdgeInsets.zero
+    private var storedIsEnabled = true
+    private var storedStyle = Style.plain
+    private var storedWidth: CGFloat = 0
+    private weak var storedTarget: AnyObject?
+    private var backgroundAdjustments = MetricsAdjustments()
+    private var backButtonBackgroundAdjustments = MetricsAdjustments()
+    internal weak var group: UIBarButtonItemGroup?
+
+    @MainActor @preconcurrency public override init() { super.init() }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIBarButtonItem.init(coder:)") }
     public convenience init(title: String?, style: UIBarButtonItem.Style, target: Any?, action: Selector?) {
-        nashiUnimplemented("UIBarButtonItem.init(title:style:target:action:)")
+        self.init()
+        self.title = title
+        connect(style: style, target: target, action: action)
     }
     public convenience init(image: UIImage?, style: UIBarButtonItem.Style, target: Any?, action: Selector?) {
-        nashiUnimplemented("UIBarButtonItem.init(image:style:target:action:)")
+        self.init()
+        self.image = image
+        connect(style: style, target: target, action: action)
     }
     public convenience init(image: UIImage?, landscapeImagePhone: UIImage?, style: UIBarButtonItem.Style, target: Any?,
                             action: Selector?) {
-        nashiUnimplemented("UIBarButtonItem.init(image:landscapeImagePhone:style:target:action:)")
+        self.init()
+        self.image = image
+        self.landscapeImagePhone = landscapeImagePhone
+        connect(style: style, target: target, action: action)
     }
     public convenience init(barButtonSystemItem systemItem: UIBarButtonItem.SystemItem, target: Any?, action: Selector?) {
-        nashiUnimplemented("UIBarButtonItem.init(barButtonSystemItem:target:action:)")
+        self.init()
+        become(systemItem)
+        connect(style: systemItem == .done ? .done : .plain, target: target, action: action)
     }
     public convenience init(customView: UIView) {
-        nashiUnimplemented("UIBarButtonItem.init(customView:)")
+        self.init()
+        self.customView = customView
     }
+
+    private func connect(style: Style, target: Any?, action: Selector?) {
+        self.style = style
+        self.target = target.map { $0 as AnyObject }
+        self.action = action
+    }
+    private func become(_ systemItem: SystemItem) {
+        self.systemItem = systemItem
+        hidesSharedBackground = systemItem == .flexibleSpace || systemItem == .fixedSpace
+    }
+    private class func space(_ systemItem: SystemItem) -> Self {
+        let item = unsafeDowncast((self as NSObject.Type).init(), to: Self.self)
+        item.become(systemItem)
+        return item
+    }
+
     open class func fixedSpace(_ width: CGFloat) -> Self {
-        nashiUnimplemented("UIBarButtonItem.fixedSpace(_:)")
+        let item = space(.fixedSpace)
+        item.width = width
+        return item
     }
-    open class func fixedSpace() -> Self {
-        nashiUnimplemented("UIBarButtonItem.fixedSpace()")
-    }
-    open class func flexibleSpace() -> Self {
-        nashiUnimplemented("UIBarButtonItem.flexibleSpace()")
-    }
+    open class func fixedSpace() -> Self { space(.fixedSpace) }
+    open class func flexibleSpace() -> Self { space(.flexibleSpace) }
+
+    // No member that reads a group's customization is declared (docs/known-gaps/UIKit/UIBarButtonItem.md).
     open func creatingOptionalGroup(customizationIdentifier: String,
                                     isInDefaultCustomization: Bool = true) -> UIBarButtonItemGroup {
-        nashiUnimplemented("UIBarButtonItem.creatingOptionalGroup(customizationIdentifier:isInDefaultCustomization:)")
+        UIBarButtonItemGroup(barButtonItems: [self], representativeItem: nil)
     }
     open func creatingFixedGroup() -> UIBarButtonItemGroup {
-        nashiUnimplemented("UIBarButtonItem.creatingFixedGroup()")
+        UIBarButtonItemGroup(barButtonItems: [self], representativeItem: nil)
     }
     open func creatingMovableGroup(customizationIdentifier: String) -> UIBarButtonItemGroup {
-        nashiUnimplemented("UIBarButtonItem.creatingMovableGroup(customizationIdentifier:)")
+        UIBarButtonItemGroup(barButtonItems: [self], representativeItem: nil)
+    }
+
+    @objc open override var title: String? {
+        get { storedTitle }
+        set { if systemItem == nil { storedTitle = newValue } }
+    }
+    @objc open override var image: UIImage? {
+        get { storedImage }
+        set { if systemItem == nil { storedImage = newValue } }
+    }
+    @objc open override var landscapeImagePhone: UIImage? {
+        get { storedLandscapeImagePhone }
+        set { storedLandscapeImagePhone = newValue }
+    }
+    @objc open override var imageInsets: UIEdgeInsets {
+        get { storedImageInsets }
+        set { storedImageInsets = newValue }
+    }
+    @objc open override var landscapeImagePhoneInsets: UIEdgeInsets {
+        get { storedLandscapeImagePhoneInsets }
+        set { storedLandscapeImagePhoneInsets = newValue }
+    }
+    @objc open override var isEnabled: Bool {
+        @objc(isEnabled) get { storedIsEnabled }
+        @objc(setEnabled:) set {
+            storedIsEnabled = newValue
+            (customView as? UIControl)?.isEnabled = newValue
+        }
     }
     open var customView: UIView? {
-        get { nashiUnimplemented("UIBarButtonItem.customView") }
-        set { nashiUnimplemented("UIBarButtonItem.customView") }
+        didSet { if !isEnabled { (customView as? UIControl)?.isEnabled = false } }
     }
-    open var changesSelectionAsPrimaryAction: Bool {
-        get { nashiUnimplemented("UIBarButtonItem.changesSelectionAsPrimaryAction") }
-        set { nashiUnimplemented("UIBarButtonItem.changesSelectionAsPrimaryAction") }
-    }
-    open var action: Selector? {
-        get { nashiUnimplemented("UIBarButtonItem.action") }
-        set { nashiUnimplemented("UIBarButtonItem.action") }
-    }
+    open var changesSelectionAsPrimaryAction = false
+    open var action: Selector?
     open var target: AnyObject? {
-        get { nashiUnimplemented("UIBarButtonItem.target") }
-        set { nashiUnimplemented("UIBarButtonItem.target") }
+        get { storedTarget }
+        set { storedTarget = newValue }
     }
     open var style: UIBarButtonItem.Style {
-        get { nashiUnimplemented("UIBarButtonItem.style") }
-        set { nashiUnimplemented("UIBarButtonItem.style") }
+        get { storedStyle }
+        set { storedStyle = newValue == .bordered ? .plain : newValue }
     }
-    open var tintColor: UIColor? {
-        get { nashiUnimplemented("UIBarButtonItem.tintColor") }
-        set { nashiUnimplemented("UIBarButtonItem.tintColor") }
-    }
-    open var isHidden: Bool {
-        get { nashiUnimplemented("UIBarButtonItem.isHidden") }
-        set { nashiUnimplemented("UIBarButtonItem.isHidden") }
-    }
-    open var isSelected: Bool {
-        get { nashiUnimplemented("UIBarButtonItem.isSelected") }
-        set { nashiUnimplemented("UIBarButtonItem.isSelected") }
-    }
+    open var tintColor: UIColor?
+    open var isHidden = false
+    open var isSelected = false
     open var width: CGFloat {
-        get { nashiUnimplemented("UIBarButtonItem.width") }
-        set { nashiUnimplemented("UIBarButtonItem.width") }
+        get { storedWidth }
+        set { if systemItem == nil || systemItem == .fixedSpace { storedWidth = newValue } }
     }
-    open var possibleTitles: Set<String>? {
-        get { nashiUnimplemented("UIBarButtonItem.possibleTitles") }
-        set { nashiUnimplemented("UIBarButtonItem.possibleTitles") }
-    }
-    open var isSymbolAnimationEnabled: Bool {
-        get { nashiUnimplemented("UIBarButtonItem.isSymbolAnimationEnabled") }
-        set { nashiUnimplemented("UIBarButtonItem.isSymbolAnimationEnabled") }
-    }
-    open var buttonGroup: UIBarButtonItemGroup? { nashiUnimplemented("UIBarButtonItem.buttonGroup") }
-    open var badge: UIBarButtonItem.Badge? {
-        get { nashiUnimplemented("UIBarButtonItem.badge") }
-        set { nashiUnimplemented("UIBarButtonItem.badge") }
-    }
-    open var hidesSharedBackground: Bool {
-        get { nashiUnimplemented("UIBarButtonItem.hidesSharedBackground") }
-        set { nashiUnimplemented("UIBarButtonItem.hidesSharedBackground") }
-    }
-    open var sharesBackground: Bool {
-        get { nashiUnimplemented("UIBarButtonItem.sharesBackground") }
-        set { nashiUnimplemented("UIBarButtonItem.sharesBackground") }
-    }
+    open var possibleTitles: Set<String>?
+    open var isSymbolAnimationEnabled = false
+    open var buttonGroup: UIBarButtonItemGroup? { group }
+    open var badge: UIBarButtonItem.Badge?
+    open var hidesSharedBackground = false
+    open var sharesBackground = true
     open var axisBehavior: UIBarButtonItem.AxisBehavior {
         get { nashiUnimplemented("UIBarButtonItem.axisBehavior") }
         set { nashiUnimplemented("UIBarButtonItem.axisBehavior") }
     }
-    open var identifier: String? {
-        get { nashiUnimplemented("UIBarButtonItem.identifier") }
-        set { nashiUnimplemented("UIBarButtonItem.identifier") }
-    }
+    open var identifier: String?
     open var isPaddingRemoved: Bool {
         get { nashiUnimplemented("UIBarButtonItem.isPaddingRemoved") }
         set { nashiUnimplemented("UIBarButtonItem.isPaddingRemoved") }
     }
     open func backButtonBackgroundVerticalPositionAdjustment(for barMetrics: UIBarMetrics) -> CGFloat {
-        nashiUnimplemented("UIBarButtonItem.backButtonBackgroundVerticalPositionAdjustment(for:)")
+        backButtonBackgroundAdjustments[barMetrics]
     }
     open func setBackButtonBackgroundVerticalPositionAdjustment(_ adjustment: CGFloat, for barMetrics: UIBarMetrics) {
-        nashiUnimplemented("UIBarButtonItem.setBackButtonBackgroundVerticalPositionAdjustment(_:for:)")
+        backButtonBackgroundAdjustments[barMetrics] = adjustment
     }
     open func backgroundVerticalPositionAdjustment(for barMetrics: UIBarMetrics) -> CGFloat {
-        nashiUnimplemented("UIBarButtonItem.backgroundVerticalPositionAdjustment(for:)")
+        backgroundAdjustments[barMetrics]
     }
     open func setBackgroundVerticalPositionAdjustment(_ adjustment: CGFloat, for barMetrics: UIBarMetrics) {
-        nashiUnimplemented("UIBarButtonItem.setBackgroundVerticalPositionAdjustment(_:for:)")
+        backgroundAdjustments[barMetrics] = adjustment
     }
 
-    @frozen public enum SystemItem: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case done, cancel, edit, save, add, flexibleSpace, fixedSpace, compose, reply, action, organize, bookmarks
-        case search, refresh, stop, camera, trash, play, pause, rewind, fastForward, undo, redo, pageCurl, close
-        case writingTools
-        public init?(rawValue: Int) { nashiUnimplemented("UIBarButtonItem.SystemItem.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIBarButtonItem.SystemItem.rawValue") }
+    // A space equals a space of the same system item and width; another item equals itself only.
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard systemItem == .flexibleSpace || systemItem == .fixedSpace, let other = object as? UIBarButtonItem else {
+            return super.isEqual(object)
+        }
+        return other === self || other.systemItem == systemItem && other.width == width
+    }
+    open override var hash: Int {
+        guard systemItem == .flexibleSpace || systemItem == .fixedSpace else { return super.hash }
+        var hasher = Hasher()
+        hasher.combine(systemItem)
+        hasher.combine(width)
+        return hasher.finalize()
     }
 
-    @frozen public enum Style: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case plain, bordered, prominent
-        public static var done: UIBarButtonItem.Style { nashiUnimplemented("UIBarButtonItem.Style.done") }
-        public init?(rawValue: Int) { nashiUnimplemented("UIBarButtonItem.Style.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIBarButtonItem.Style.rawValue") }
+    // A prompt metric without a value of its own reads that of the metric without a prompt.
+    private struct MetricsAdjustments {
+        private var regular: CGFloat?, compact: CGFloat?, regularPrompt: CGFloat?, compactPrompt: CGFloat?
+        subscript(barMetrics: UIBarMetrics) -> CGFloat {
+            get {
+                switch barMetrics {
+                case .default: regular ?? 0
+                case .compact: compact ?? 0
+                case .defaultPrompt: regularPrompt ?? regular ?? 0
+                case .compactPrompt: compactPrompt ?? compact ?? 0
+                }
+            }
+            set {
+                switch barMetrics {
+                case .default: regular = newValue
+                case .compact: compact = newValue
+                case .defaultPrompt: regularPrompt = newValue
+                case .compactPrompt: compactPrompt = newValue
+                }
+            }
+        }
+    }
+
+    // Imported enumerations: every raw value gives a value.
+    @frozen public struct SystemItem: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public static let done = Self(rawValue: 0)!
+        public static let cancel = Self(rawValue: 1)!
+        public static let edit = Self(rawValue: 2)!
+        public static let save = Self(rawValue: 3)!
+        public static let add = Self(rawValue: 4)!
+        public static let flexibleSpace = Self(rawValue: 5)!
+        public static let fixedSpace = Self(rawValue: 6)!
+        public static let compose = Self(rawValue: 7)!
+        public static let reply = Self(rawValue: 8)!
+        public static let action = Self(rawValue: 9)!
+        public static let organize = Self(rawValue: 10)!
+        public static let bookmarks = Self(rawValue: 11)!
+        public static let search = Self(rawValue: 12)!
+        public static let refresh = Self(rawValue: 13)!
+        public static let stop = Self(rawValue: 14)!
+        public static let camera = Self(rawValue: 15)!
+        public static let trash = Self(rawValue: 16)!
+        public static let play = Self(rawValue: 17)!
+        public static let pause = Self(rawValue: 18)!
+        public static let rewind = Self(rawValue: 19)!
+        public static let fastForward = Self(rawValue: 20)!
+        public static let undo = Self(rawValue: 21)!
+        public static let redo = Self(rawValue: 22)!
+        public static let pageCurl = Self(rawValue: 23)!
+        public static let close = Self(rawValue: 24)!
+        public static let writingTools = Self(rawValue: 25)!
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int
+    }
+
+    @frozen public struct Style: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public static let plain = Self(rawValue: 0)!
+        public static let bordered = Self(rawValue: 1)!
+        public static let prominent = Self(rawValue: 2)!
+        public static var done: UIBarButtonItem.Style { .prominent }
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int
     }
 
     @frozen public enum AxisBehavior: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
@@ -194,30 +291,27 @@ open class UIBarButtonItem: UIBarItem {
     }
 
     @MainActor public struct Badge: Equatable, Sendable {
-        public var backgroundColor: UIColor? {
-            get { nashiUnimplemented("UIBarButtonItem.Badge.backgroundColor") }
-            set { nashiUnimplemented("UIBarButtonItem.Badge.backgroundColor") }
+        private enum Content: Equatable, Sendable {
+            case count(Int), indicator, string(String)
         }
-        public var font: UIFont? {
-            get { nashiUnimplemented("UIBarButtonItem.Badge.font") }
-            set { nashiUnimplemented("UIBarButtonItem.Badge.font") }
+        private let content: Content
+        public var backgroundColor: UIColor?
+        public var font: UIFont?
+        public var foregroundColor: UIColor?
+        public var stringValue: String? {
+            switch content {
+            case .count(let count): count.formatted()
+            case .indicator: nil
+            case .string(let string): string
+            }
         }
-        public var foregroundColor: UIColor? {
-            get { nashiUnimplemented("UIBarButtonItem.Badge.foregroundColor") }
-            set { nashiUnimplemented("UIBarButtonItem.Badge.foregroundColor") }
-        }
-        public var stringValue: String? { nashiUnimplemented("UIBarButtonItem.Badge.stringValue") }
-        public static func count(_ count: Int) -> UIBarButtonItem.Badge {
-            nashiUnimplemented("UIBarButtonItem.Badge.count(_:)")
-        }
-        public static func indicator() -> UIBarButtonItem.Badge {
-            nashiUnimplemented("UIBarButtonItem.Badge.indicator()")
-        }
-        public static func string(_ string: String) -> UIBarButtonItem.Badge {
-            nashiUnimplemented("UIBarButtonItem.Badge.string(_:)")
-        }
+        private init(_ content: Content) { self.content = content }
+        public static func count(_ count: Int) -> UIBarButtonItem.Badge { Badge(.count(count)) }
+        public static func indicator() -> UIBarButtonItem.Badge { Badge(.indicator) }
+        public static func string(_ string: String) -> UIBarButtonItem.Badge { Badge(.string(string)) }
         public nonisolated static func == (lhs: UIBarButtonItem.Badge, rhs: UIBarButtonItem.Badge) -> Bool {
-            nashiUnimplemented("UIBarButtonItem.Badge.==(_:_:)")
+            lhs.content == rhs.content && lhs.backgroundColor == rhs.backgroundColor && lhs.font == rhs.font
+                && lhs.foregroundColor == rhs.foregroundColor
         }
     }
 }

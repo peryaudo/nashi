@@ -45,6 +45,9 @@ open class UINavigationBar: UIView {
         for container in titleContainers { container.removeFromSuperview() }
         titleContainers.removeAll()
         guard let item = topItem else { return }
+        if !(item.leftBarButtonItems ?? []).isEmpty || !(item.rightBarButtonItems ?? []).isEmpty {
+            nashiUnimplemented("UINavigationBar drawing of bar button items")
+        }
         let originalTitle = item.title ?? ""
         let trimmed = originalTitle.trimmingCharacters(in: .whitespacesAndNewlines)
         let title = trimmed.isEmpty && !originalTitle.isEmpty ? "“" + originalTitle + "”" : trimmed

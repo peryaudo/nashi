@@ -51,12 +51,12 @@ An entry named here has no specified behavior: it is inventory. "Traps" means `n
 
 ## Items beyond title and back button
 
-- Declared and unimplemented: `leftBarButtonItem`, `leftBarButtonItems`, `rightBarButtonItem`, `rightBarButtonItems` and their four
-  animated setters, `backBarButtonItem`, `centerItemGroups`, `leadingItemGroups`, `trailingItemGroups`, `pinnedTrailingGroup`,
+- The left and right items are held (`docs/spec/UIKit/UIBarButtonItem.md`) but not drawn: a bar traps when it lays out an item with them.
+- Declared and unimplemented: `backBarButtonItem`, `centerItemGroups`, `leadingItemGroups`, `trailingItemGroups`, `pinnedTrailingGroup`,
   `searchBarPlacementBarButtonItem`. `backBarButtonItem` traps when read or set, so the first source of D23 in the memo cannot be given.
 - Not declared, for want of `UIAction`: `backAction`.
 - Trap: `attributedTitle`, `largeTitle`, the four subtitle strings, `titleView`, `subtitleView`, `largeSubtitleView`, `prompt`,
-  `leftItemsSupplementBackButton`, `style`, `customizationIdentifier`.
+  `style`, `customizationIdentifier`.
 - Search: `searchController` is not declared; `hidesSearchBarWhenScrolling`, the two placement properties and the two permissions trap.
 - Not declared, for want of their types: `additionalOverflowItems`, `overflowPresentationSource`, `titleMenuProvider`, `documentProperties`,
   `renameDelegate`.
@@ -83,7 +83,7 @@ probe, and have their entries under an area of their own name (`UIKit/UIBarMetri
   deprecated names `landscapePhone`, `landscapePhonePrompt` and `blackOpaque` trap. The pages give no numbers and name a
   replacement for each deprecated name without saying that the two are equal. No golden records them.
 - `UIBarButtonItem` belongs to `UIKit/UIBarButtonItem`: its gaps are in `docs/known-gaps/UIKit/UIBarButtonItem.md`.
-- `UIBarButtonItemGroup`: `init(barButtonItems:representativeItem:)` only, which traps. Not declared: `init(coder:)` and every other member.
+- `UIBarButtonItemGroup`: `init(barButtonItems:representativeItem:)` only. Not declared: `init(coder:)` and every other member.
 - `UINavigationBarAppearance`: `init()` only, which traps. Not declared: every other member, of its own or inherited.
 - The superclass `UIBarAppearance` is not declared. On the target `UINavigationBarAppearance` derives from `NSObject` directly, so code that
   passes it as its superclass does not build.

@@ -48,34 +48,40 @@ open class UINavigationItem: NSObject, @preconcurrency NSCoding {
         get { nashiUnimplemented("UINavigationItem.backBarButtonItem") }
         set { nashiUnimplemented("UINavigationItem.backBarButtonItem") }
     }
+    // The left and right items (docs/spec/UIKit/UIBarButtonItem.md, "Navigation item").
     open var leftBarButtonItem: UIBarButtonItem? {
-        get { nashiUnimplemented("UINavigationItem.leftBarButtonItem") }
-        set { nashiUnimplemented("UINavigationItem.leftBarButtonItem") }
+        get { leftBarButtonItems?.first }
+        set { setFirst(newValue, of: &leftBarButtonItems) }
     }
     open var rightBarButtonItem: UIBarButtonItem? {
-        get { nashiUnimplemented("UINavigationItem.rightBarButtonItem") }
-        set { nashiUnimplemented("UINavigationItem.rightBarButtonItem") }
+        get { rightBarButtonItems?.first }
+        set { setFirst(newValue, of: &rightBarButtonItems) }
     }
-    open var leftBarButtonItems: [UIBarButtonItem]? {
-        get { nashiUnimplemented("UINavigationItem.leftBarButtonItems") }
-        set { nashiUnimplemented("UINavigationItem.leftBarButtonItems") }
+    open var leftBarButtonItems: [UIBarButtonItem]? { didSet { changed() } }
+    open var rightBarButtonItems: [UIBarButtonItem]? { didSet { changed() } }
+    private func setFirst(_ item: UIBarButtonItem?, of items: inout [UIBarButtonItem]?) {
+        var changed = items ?? []
+        if let item {
+            if let index = changed.firstIndex(where: { $0 === item }) {
+                changed.remove(at: index)
+                changed.insert(item, at: 0)
+            } else if changed.isEmpty {
+                changed = [item]
+            } else {
+                changed[0] = item
+            }
+        } else {
+            guard !changed.isEmpty else { return }
+            changed.removeFirst()
+            if changed.isEmpty { items = nil; return }
+        }
+        items = changed
     }
-    open var rightBarButtonItems: [UIBarButtonItem]? {
-        get { nashiUnimplemented("UINavigationItem.rightBarButtonItems") }
-        set { nashiUnimplemented("UINavigationItem.rightBarButtonItems") }
-    }
-    open func setLeftBarButtonItems(_ items: [UIBarButtonItem]?, animated: Bool) {
-        nashiUnimplemented("UINavigationItem.setLeftBarButtonItems(_:animated:)")
-    }
-    open func setLeftBarButton(_ item: UIBarButtonItem?, animated: Bool) {
-        nashiUnimplemented("UINavigationItem.setLeftBarButton(_:animated:)")
-    }
-    open func setRightBarButtonItems(_ items: [UIBarButtonItem]?, animated: Bool) {
-        nashiUnimplemented("UINavigationItem.setRightBarButtonItems(_:animated:)")
-    }
-    open func setRightBarButton(_ item: UIBarButtonItem?, animated: Bool) {
-        nashiUnimplemented("UINavigationItem.setRightBarButton(_:animated:)")
-    }
+    // No transition is drawn: the bar draws no items.
+    open func setLeftBarButtonItems(_ items: [UIBarButtonItem]?, animated: Bool) { leftBarButtonItems = items }
+    open func setLeftBarButton(_ item: UIBarButtonItem?, animated: Bool) { leftBarButtonItem = item }
+    open func setRightBarButtonItems(_ items: [UIBarButtonItem]?, animated: Bool) { rightBarButtonItems = items }
+    open func setRightBarButton(_ item: UIBarButtonItem?, animated: Bool) { rightBarButtonItem = item }
     open var centerItemGroups: [UIBarButtonItemGroup] {
         get { nashiUnimplemented("UINavigationItem.centerItemGroups") }
         set { nashiUnimplemented("UINavigationItem.centerItemGroups") }
@@ -109,10 +115,7 @@ open class UINavigationItem: NSObject, @preconcurrency NSCoding {
         get { nashiUnimplemented("UINavigationItem.compactScrollEdgeAppearance") }
         set { nashiUnimplemented("UINavigationItem.compactScrollEdgeAppearance") }
     }
-    open var leftItemsSupplementBackButton: Bool {
-        get { nashiUnimplemented("UINavigationItem.leftItemsSupplementBackButton") }
-        set { nashiUnimplemented("UINavigationItem.leftItemsSupplementBackButton") }
-    }
+    open var leftItemsSupplementBackButton = false
     open var style: UINavigationItem.ItemStyle {
         get { nashiUnimplemented("UINavigationItem.style") }
         set { nashiUnimplemented("UINavigationItem.style") }

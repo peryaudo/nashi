@@ -74,64 +74,92 @@ Navigation item [NI]
 - N5. The `set…(_:animated:)` methods set the items, with or without a transition. An item shared by two navigation items stays in
   place during a push or pop (drawing).
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-Read every answer as a public property; a probe needs no layout, text measurement or system image.
+Probes are under `conformance/probes/UIKit/UIBarButtonItem/`; "documented" means the pages above.
 
 Fresh items
 
-1. `UIBarItem()`: does it return an object, and with the defaults of B1?
-2. For each of `UIBarButtonItem()` and the initializers: `style`, `width`, `isEnabled`, `isSelected`, `isHidden`, `tintColor`,
-   `possibleTitles` (nil or empty), `customView`, `target`, `action`, `changesSelectionAsPrimaryAction`, `isSymbolAnimationEnabled`,
-   `badge`, `buttonGroup`, `isPaddingRemoved`.
-3. System items: is `title` nil or a string, and `image` nil or an object (only nil-ness), for each case? Is `style` `.plain` for every
-   case, `.done` and `.cancel` included? Is `width` 0?
-4. Spaces: the same for `flexibleSpace()`, `fixedSpace()`, `fixedSpace(10)`; does a fresh call give a new object; does `fixedSpace(-5)`
-   or a non-finite width keep, clamp or replace the value; on a subclass, is the result the subclass?
-5. `init(customView:)`: is `customView` the same object, what are `title`, `image` and `width`, does the view's `superview` or frame
-   change, is the view retained?
-6. The image initializers: are `image` and `landscapeImagePhone` the objects passed (identity)?
+1. `UIBarItem()` is an object whose class is `UIBarItem`. It responds to the accessors of `largeContentSizeImage`, its insets and
+   `tag`, and not to those of `title`, `image`, `landscapeImagePhone`, the other two insets or `isEnabled` (`base_item_defaults`; see
+   "Ended the process"). Two are unequal (`equality_of_equal_items`).
+2. An empty button and the initializers give the defaults of B1, B4, B10 and B13: style raw value 0 unless one is passed, width 0, no
+   tint colour, `possibleTitles` nil, no badge or group, every Boolean false except `isEnabled` and `sharesBackground`
+   (`empty_button_*`, `title_initializer_*`, `image_initializer_*`, `custom_view_initializer`). `isPaddingRemoved` is not recorded.
+3. Every system item has nil `title`, `image` and `landscapeImagePhone` and width 0; its style is plain except `.done`, which is
+   `.prominent` (`system_items_*`).
+4. `flexibleSpace()`, `fixedSpace()` and `fixedSpace(_:)` give new items with `hidesSharedBackground` true, unlike other items. The
+   width passed is kept, also negative, infinite, NaN or 1000000. On a subclass they give the subclass (`flexible_space_state`,
+   `fixed_space_*`, `space_factories_on_subclass`).
+5. `init(customView:)` keeps and retains the view and changes neither its superview, frame nor interaction
+   (`custom_view_initializer`, `custom_view_retention`).
+6. The images passed are the images read (`image_initializer_identity`, `landscape_initializer_*`).
 
 Assignment
 
-7. `target`: is it released when nothing else holds it (weak as declared)? Is a value-type or non-object `target:` accepted?
-8. `width` negative or non-finite: kept or changed? `width` on an item that is not a space: kept?
-9. `title`, `image`, `action`, `style` assigned to a system item, a space or a custom view item: does the value read back, and do the
-   others stay? Does assigning `customView` to a titled item keep the title?
-10. `style = .done`: does it read back as `.done`, and is `.done == .prominent`, `== .plain` or `== .bordered`? Does assigning
-    `.bordered` read back as `.bordered`?
-11. `isEnabled` false on a custom view item: does the view's `isUserInteractionEnabled` or a control's `isEnabled` change?
-12. `tintColor` assigned then set to nil: nil or a default colour? Does it change for a custom view?
-13. `possibleTitles`, `identifier`, `tag`, the insets, `largeContentSizeImage`: do they read back unchanged?
+7. `target` is weak; a value passed as `target:` reads nil afterwards (`target_weak_reference`, `target_value_type`).
+8. An ordinary item keeps any width. A flexible space and the `.add` item ignore an assigned width; a fixed space keeps it
+   (`width_assignment_range`, `width_on_spaces_and_system_item`).
+9. A system item ignores assigned `title` and `image` and takes `style` and `action`; so does a flexible space the title, which
+   contradicts nothing documented. A custom view item keeps all four, and assigning a view keeps the title (`assignment_to_*`,
+   `custom_view_assigned_to_titled_item`).
+10. `.done` equals `.prominent`. Assigning `.bordered` reads back `.plain` (`Style_done_equality`, `style_assignment_readback`).
+11. A disabled item disables a `UIControl` that is or becomes its custom view; `isUserInteractionEnabled` stays
+    (`disabling_custom_view_item`, `custom_view_added_to_disabled_item`).
+12. `tintColor` reads nil until assigned and after nil; it does not change the custom view's (`tintColor_*`).
+13. `possibleTitles` (also empty), `identifier`, `tag`, the images and insets read back (`possibleTitles_readback`,
+    `tag_title_identifier_readback`, `image_slots_and_insets_readback`).
+- Selection and hiding are kept on spaces and custom view items too (`selection_on_space_and_custom_view`).
+- The vertical adjustments are kept per metrics, the background and the back button apart. After setting `.default` or `.compact`
+  alone, the prompt metric of the same size reads the same value; the other size does not change (`*_vertical_adjustment_per_metrics`).
+
+Raw values
+
+- `SystemItem` is 0 to 25 in the order `done`, `cancel`, `edit`, `save`, `add`, `flexibleSpace`, `fixedSpace`, `compose`, `reply`,
+  `action`, `organize`, `bookmarks`, `search`, `refresh`, `stop`, `camera`, `trash`, `play`, `pause`, `rewind`, `fastForward`, `undo`,
+  `redo`, `pageCurl`, `close`, `writingTools`. `Style` is plain 0, bordered 1, prominent 2. Both give a value for every integer, as
+  imported enumerations do (`*_raw_value*`); Nashi declares them as `RawRepresentable` structures.
 
 Equality and groups
 
-14. Are two items with equal properties unequal (`isEqual`, `==`)?
-15. Do the group methods give a group whose `barButtonItems` holds the item and whose `representativeItem` is nil? (The group's members
-    other than its initializer are not declared, so this is read through `buttonGroup`: identity with the returned group, nil before,
-    and the second group after a second call.) Does releasing the group empty `buttonGroup`?
+14. Items with equal properties are unequal, but two flexible spaces are equal, and two fixed spaces of one width
+    (`equality_of_equal_items`, `equality_of_spaces`).
+15. A group method makes a group that `buttonGroup` reads, a second call moves the item, the group retains the item and the item does
+    not retain the group (`*_group_membership`, `group_release_and_item_retention`).
 
 Badge
 
-16. `stringValue` of `count(n)` for n = 0, 1, 1000 and a negative n, of `indicator()` and of `string("")` and `string("a")`; which of the
-    three style properties are nil on each.
-17. `==`: `count(1)` with `count(1)`, `count(2)`, `string("1")`; `indicator()` with `count(0)`; two values that differ in one colour.
+16. `stringValue` is the count with digit grouping ("1,000", "-7"), nil for the indicator, the string itself for a string. The three
+    style properties are nil (`badge_factory_values`).
+17. Badges are equal when made the same way with the same value and the same three properties (`badge_equality_between_factories`,
+    `badge_style_properties`, `badge_on_item_readback`).
 
 Navigation item
 
-18. With nothing assigned, and after assigning nil: are the arrays nil or empty?
-19. After assigning `[]`: is the array `[]` or nil, and the single property nil?
-20. Assigning the single property on a nil array: `[item]`? On `[a, b]`: `[c, b]`? Nil on `[a, b]`: `[b]`; nil on `[a]`: nil or `[]`?
-    Assigning `b` on `[a, b]`: `[b]` (moved onto the first) or `[b, a]`?
-21. An array holding one item twice: kept, or deduplicated? One item as both left and right, or in two navigation items: kept in both?
-22. Do the `set…(_:animated:)` methods leave the same state as assignment, with `animated` true or false?
-23. Are the items retained by the navigation item, and is the array a copy?
-24. `leftItemsSupplementBackButton` on an item with no bar: reads back.
+18. Both arrays are nil until assigned and after assigning nil (`navigation_initial_and_nil_assignment`).
+19. An assigned `[]` reads `[]` (`navigation_empty_array`).
+20. Assigning the single property gives `[item]` on a nil array and replaces the first element; an item already in the array is moved
+    to the front, the others kept. Nil removes the first element, and removing the last leaves nil (`navigation_single_*`).
+21. An item may repeat in an array and be in both sides and in two navigation items (`navigation_duplicate_items`).
+22. The `set…(_:animated:)` methods leave the state of assignment (`navigation_*_with_animation_flag`).
+23. The navigation item retains its items; the array is a value (`navigation_item_retention`, `navigation_array_copy`).
+24. `leftItemsSupplementBackButton` reads back with no bar (`navigation_supplement_back_button_flag`).
 
 ## Not probed
 
-No golden of this area exists. The compile probes of `UIBarButtonItem` and `UIBarButtonItem.init()` under `UIKit/UINavigationController`
-establish compilation only. No public call taps a bar button item in the oracle's host app, so B5, B8 and B12 are not observed there.
+What Nashi does is in brackets; each is settled by reading the same property on the inputs named.
+
+- Spaces made by `init(barButtonSystemItem: .flexibleSpace / .fixedSpace, …)`: `hidesSharedBackground` and equality [as the factories].
+- `isEqual` of fixed spaces of different widths, of a space with differing `tag`, `tintColor` or `isEnabled`, and of two equal
+  non-space system items [unequal widths unequal; other properties not compared; system items by identity].
+- `width` assigned to system items other than `.add`, `.flexibleSpace` and `.fixedSpace` [ignored, as `.add`]; `title` and `image`
+  assigned to a fixed space [ignored]; `landscapeImagePhone` and `largeContentSizeImage` assigned to a system item [kept].
+- `style: .bordered` passed to an initializer [plain, as assignment].
+- A prompt metric set on its own, or before its base metric [it keeps its own value].
+- Enabling a disabled item with a control, or giving an enabled item a disabled control [enabling enables; assigning leaves it].
+- `Badge.stringValue` of larger counts, and in another locale [the locale's integer format].
+- The single property assigned on an array holding the item twice [the first occurrence moves]; nil assigned on `[]` [stays `[]`].
+- No public call taps a bar button item in the oracle's host app, so B5, B8 and B12 are not observed.
 
 ## Ended the process
 
@@ -140,4 +168,5 @@ unrecognized-selector `NSInvalidArgumentException` at the `title` getter (`base_
 (`image_slots_and_insets_readback`). Precondition: the receiver is the abstract base class rather than a concrete subclass
 of the system, which answers these accessors [BI]. The other accessors were not called on it. `base_item_defaults` now stops
 one step short, asking `responds(to:)` for each accessor without calling it; `image_slots_and_insets_readback` uses a
-`UIBarButtonItem` typed as `UIBarItem`, the nearest input. Item 1 under "Unspecified" is read from these.
+`UIBarButtonItem` typed as `UIBarItem`, the nearest input. Nashi traps on those accessors of the base class, and on the others
+it does not respond to.
