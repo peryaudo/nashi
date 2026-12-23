@@ -69,3 +69,5 @@ oracle's taps and typing. The named files say what the target does.
 | `Searchable.md`, `SearchableField.md` | focus by tap, typing, cancel and `dismissSearch`; the binding writes and their order; the clear image's tap; pull to refresh |
 | `Shapes.md` | the tap region under `contentShape(_:eoFill:)` |
 | `Sheet.md` | interactive dismissal by a swipe and `interactiveDismissDisabled(_:)` |
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:1557: Which touch callbacks a hit view gets after removing itself from its window in touchesBegan(_:with:) when no gesture recognizer takes part in the tap.
