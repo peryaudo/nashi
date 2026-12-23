@@ -305,6 +305,10 @@ class FuzzChecks(unittest.TestCase):
     def test_conform_change(self):
         self.assertEqual(self.plan("tools/conform"), [TESTS, COMBINE])
 
+    def test_comparator_change(self):
+        # The fuzzers judge their cases by its functions.
+        self.assertEqual(self.plan("tools/comparator/compare.py"), [TESTS, COMBINE])
+
     def test_unrelated_change(self):
         self.assertEqual(self.plan("Sources/Combine/Publisher.swift", "tools/conform-notes"), [])
 

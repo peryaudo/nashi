@@ -10,7 +10,7 @@ change touches the tools (TOOL_PATHS) and with FULL=1; the similarity work-budge
 runs when Sources/ or ThirdParty/ changes, the api-docs merge driver's test when api-docs/ changes
 and the silent build tools' test when Sources/ObjCRuntime/build-frameworks changes; the unit
 tests run when the change touches what the package's tests build or read (UNIT_PATHS) and with
-FULL=1. Fuzz self-checks run after the build for changes under fuzz/ or to tools/conform, and with FULL=1. The live app scenario
+FULL=1. Fuzz self-checks run after the build for changes under fuzz/ or tools/comparator/ or to tools/conform, and with FULL=1. The live app scenario
 runs in its own phase after the other checks, including API usage. Any number of
 runs may execute at once, one in each worktree. Prints the seconds and the machine's CPU
 utilization of each phase, and writes them to .build/check-phases.json, which harness/land reads.
@@ -146,7 +146,7 @@ def tool_tests(changed, full):
 
 
 def fuzz_checks(root, changed, full):
-    if not full and not any(path.startswith("fuzz/") or path == "tools/conform" for path in changed):
+    if not full and not any(path.startswith(("fuzz/", "tools/comparator/")) or path == "tools/conform" for path in changed):
         return []
     directory = os.path.join(root, "fuzz")
     if os.path.islink(directory):
