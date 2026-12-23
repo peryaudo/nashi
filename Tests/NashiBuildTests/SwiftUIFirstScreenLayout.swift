@@ -215,8 +215,9 @@ private extension View {
                     String(describing: type(of: $0)) == "NavigationToolbarHostingView"
                 }!
                 let text = item.convert(item.bounds, to: window)
-                // Ten points after the text, 28 wider than the text, 44 high.
-                let shape = CGRect(x: text.maxX + 10 - (text.width + 28), y: text.midY - 22, width: text.width + 28, height: 44)
+                // The text in its middle, 28 wider than the text, 44 high, ending 16 from the bar's edge.
+                let shape = CGRect(x: text.minX - 14, y: text.midY - 22, width: text.width + 28, height: 44)
+                precondition(!shaped || abs(shape.maxX - (window.bounds.maxX - 16)) < 0.5, "the shape ends at \(shape.maxX)")
                 let inside = drawing(window, at: [
                     CGPoint(x: shape.minX + 3, y: shape.midY), CGPoint(x: shape.maxX - 4, y: shape.midY),
                     CGPoint(x: shape.midX, y: shape.minY + 2), CGPoint(x: shape.midX, y: shape.maxY - 3)])
@@ -310,6 +311,9 @@ private extension View {
     }
 
     private static func searchPlaceholderPixels() {
+        func isPrompt(_ pixel: [Int]) -> Bool {
+            zip(pixel, [113, 113, 115, 255]).allSatisfy { abs($0 - $1) <= 1 }
+        }
         func content(_ query: String, prompt: String) -> some View {
             NavigationStack {
                 List { Text("Oak") }.searchable(text: .constant(query), prompt: Text(prompt)).navigationTitle("Grove")
@@ -325,10 +329,9 @@ private extension View {
         inspect("", prompt: "Find a tree") { drawn in
             let inked = drawn.filter { $0[3] > 0 }
             precondition(inked.count > 20, "the placeholder is not drawn")
-            // UIColor.placeholderText: (60, 60, 67) at alpha 76, premultiplied.
+            // The oracle's darkest point of a prompt (SystemFont/resting_prompt_ink), opaque.
             let strongest = inked.max { $0[3] < $1[3] }!
-            precondition(abs(strongest[3] - 76) <= 1 && abs(strongest[0] - 18) <= 1 && abs(strongest[2] - 20) <= 1,
-                         "the placeholder is not in the placeholder color: \(strongest)")
+            precondition(isPrompt(strongest), "the placeholder is not in the placeholder color: \(strongest)")
         }
         inspect("", prompt: "") { drawn in precondition(drawn.allSatisfy { $0[3] == 0 }, "an empty prompt draws") }
         var alone: [[Int]] = []
@@ -343,7 +346,7 @@ private extension View {
             window.layoutIfNeeded()
             let field = descendants(host.view, of: UISearchTextField.self).first!
             let strongest = pixels(field, in: CGRect(x: 37, y: 4, width: 90, height: 21)).max { $0[3] < $1[3] }!
-            precondition(field.text == "" && abs(strongest[3] - 76) <= 1, "a cleared field draws no placeholder: \(strongest)")
+            precondition(field.text == "" && isPrompt(strongest), "a cleared field draws no placeholder: \(strongest)")
         }
     }
 

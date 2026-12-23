@@ -804,8 +804,8 @@ class OrchardDelegate: UIResponder, UIApplicationDelegate {
             (view as? UISearchTextField).map { [$0] } ?? view.subviews.flatMap { fields(in: $0) }
         }
         guard let window, let field = fields(in: window).first else { return }
-        // The strongest alpha of the text the field's label draws: opaque for a query, faint for the prompt.
-        var strongest: UInt8 = 0
+        // The darkest opaque color of the text the field's label draws: black for a query, gray for the prompt.
+        var darkest: UInt8?
         for case let label as UILabel in field.subviews {
             guard let contents = label.layer.contents else { continue }
             let image = contents as! CGImage
@@ -814,9 +814,11 @@ class OrchardDelegate: UIResponder, UIApplicationDelegate {
                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
             context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
             let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
-            for i in 0..<image.width * image.height { strongest = max(strongest, bytes[i * 4 + 3]) }
+            for i in 0..<image.width * image.height where bytes[i * 4 + 3] == 255 {
+                darkest = min(darkest ?? 255, bytes[i * 4])
+            }
         }
-        let drawn = strongest == 0 ? "none" : strongest > 200 ? "query" : "prompt"
+        let drawn = darkest.map { $0 == 0 ? "query" : (112...114).contains($0) ? "prompt" : "other \\($0)" } ?? "none"
         let reading = "report:\(field.text ?? "")|\(field.isFirstResponder)|\(drawn)\n"
         _ = reading.withCString { Glibc.write(1, $0, reading.utf8.count) }
     }
@@ -875,7 +877,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             def framed(every, frame):
                 return [(kind, seen, hidden) for kind, other, seen, hidden in every if other == frame]
 
-            bar_frame, item_frame = [0.0, 62.0, 402.0, 54.0], [344.7, 73.8, 31.3, 20.3]
+            bar_frame, item_frame = [0.0, 62.0, 402.0, 54.0], [340.7, 73.8, 31.3, 20.3]
             upper_material = [0.0, 0.0, 402.0, 170.8]
             hidden_bar, hidden_button = [16.0, 874.0, 370.0, 54.0], [341.0, 879.0, 45.0, 45.0]
             hidden_image = [352.3, 890.7, 22.3, 21.0]
