@@ -390,9 +390,14 @@ carries the large title, scrolled by a distance d past its resting offset.
 
 Held by `Tests/NashiBuildTests/SwiftUIScrolledBar.swift`.
 
-Not probed: the frames and opacity of both titles at rest at offsets d of -20, 0, 10, 30, 44, 52, 60 and 200, set by
-`setContentOffset` on a large-title stack's list, and again after the return to d = 0. They would settle where the inline title
-appears and whether the large one's opacity changes.
+Probed, with goldens pending, so not yet verified against the oracle: public `scrolled_title_small_offsets`, `scrolled_title_switch_offsets`,
+`scrolled_title_far_offset`, `scrolled_title_descending_offsets` and `scrolled_title_fine_offsets` scroll a large-title stack's list
+of 40 rows of 44 points by `setContentOffset` to the resting offset plus d and back. At rest they record, for each label showing the
+title, whether the bar or the list holds it, its point size, window frame, hidden state (its own and an ancestor's), its alpha and
+the product of its alpha with every ancestor's. The offsets are -20, 0, 10, 30, 36, 40, 44, 48, 52, 56, 60 and 200. The product is
+recorded in place of each ancestor's alpha, which would tie the record to private views. The holdout samples the same behavior with
+other inputs. These would settle where the inline title appears, whether it is partly opaque at rest, and whether the large one's
+opacity changes.
 
 ## The shape behind a text button in the bar
 
