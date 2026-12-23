@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransaction/commit_of_implicit",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f0ce2676bfb8c539103445061ec8ecf40ac26e05e7b527627aa6d26ff1b7b30"
+}

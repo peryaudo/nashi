@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransaction/duration_unusual_values",
+  "records": [
+    {
+      "key": "durations",
+      "kind": "value",
+      "value": ["-1.0", "inf", "-inf", "nan"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b6204af5d5b5762be7cc4304758bb9d1df35a69c5f1ba080c8d5ed9948261f7"
+}

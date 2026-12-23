@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CATransaction/flush_with_explicit_open",
+  "records": [
+    {
+      "key": "insideAfterFlush",
+      "kind": "value",
+      "value": [2.0, "string:explicit"]
+    },
+    {
+      "key": "afterCommit",
+      "kind": "value",
+      "value": [0.25, "nil"]
+    },
+    {
+      "key": "afterSecondFlush",
+      "kind": "value",
+      "value": [0.25, "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd6838d3461336adabf87963ce933cd1c015d3b3dbb60726fd56fca1660bd043"
+}

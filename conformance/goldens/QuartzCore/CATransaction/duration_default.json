@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/duration_default",
+  "records": [
+    {
+      "key": "noTransaction",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "afterCommit",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "afterFlush",
+      "kind": "value",
+      "value": 0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89a3d525da20adda86d1b3de92ff16a319e471dc5da503fe94fd397c69ae281a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransaction/commit_without_transaction",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nextBeginWorks",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcdaf678885094400f1f2ed3ce8f3ab8a28ef92d346ae77f914d266d92b3f07f"
+}

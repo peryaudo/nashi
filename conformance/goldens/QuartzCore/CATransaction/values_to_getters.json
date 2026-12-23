@@ -1,0 +1,43 @@
+{
+  "probe": "QuartzCore/CATransaction/values_to_getters",
+  "records": [
+    {
+      "key": "durationFromInt",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "durationFromDouble",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "durationFromNumber",
+      "kind": "value",
+      "value": 4.25
+    },
+    {
+      "key": "disabledFromBool",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabledFromZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "disabledFromSeven",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timingFromValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f4b59eccf9df504ace1824afdc5053d37ecf2846bfdbbfd6c74199ef9c5a178"
+}

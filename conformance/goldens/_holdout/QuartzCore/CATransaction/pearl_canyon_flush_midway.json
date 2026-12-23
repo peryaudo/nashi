@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/pearl_canyon_flush_midway",
+  "records": [
+    {
+      "key": "innerFlag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "innerEntry",
+      "kind": "value",
+      "value": "string:echo"
+    },
+    {
+      "key": "outerFlag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outerEntry",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d7a887bea5ee43347b3b1ccd52596701e82a521abe52a909b38e4fcc5a0e691"
+}

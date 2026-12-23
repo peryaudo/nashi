@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransaction/wrong_type_timing",
+  "records": [
+    {
+      "key": "getterNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fea029b55642d7b80ecb5831aed13545789bfcc1e9c8d7d9a1101eeb4e8b50a3"
+}

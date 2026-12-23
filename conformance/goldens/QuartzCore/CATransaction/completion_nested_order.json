@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CATransaction/completion_nested_order",
+  "records": [
+    {
+      "key": "afterInnerCommit",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterOuterCommit",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "atEnd",
+      "kind": "value",
+      "value": ["inner", "outer"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8622820184d765db63eb8a94275a32f7d1a6b34111ba0437dc4739862c892ff9"
+}

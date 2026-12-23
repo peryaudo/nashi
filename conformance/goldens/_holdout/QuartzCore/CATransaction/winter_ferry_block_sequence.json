@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/winter_ferry_block_sequence",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "end",
+      "kind": "value",
+      "value": ["hold", "cabin", "deck"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "435ff2983e38fe756fc6d2a7fbf548bddf03d8155161eff15e0ad35058fb3525"
+}

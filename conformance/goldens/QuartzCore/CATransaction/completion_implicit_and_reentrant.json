@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/CATransaction/completion_implicit_and_reentrant",
+  "records": [
+    {
+      "key": "afterSet",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterFlush",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterTurn",
+      "kind": "value",
+      "value": ["first", "first end", "second"]
+    },
+    {
+      "key": "atEnd",
+      "kind": "value",
+      "value": ["first", "first end", "second"]
+    },
+    {
+      "key": "turnWithoutFlush",
+      "kind": "value",
+      "value": ["third"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bea52bc3e59cdca0d831c571f0393a20b68b8a0503e5f28401d2922e8f882f40"
+}

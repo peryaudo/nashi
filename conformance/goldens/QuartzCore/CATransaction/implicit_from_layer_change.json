@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CATransaction/implicit_from_layer_change",
+  "records": [
+    {
+      "key": "afterChange",
+      "kind": "value",
+      "value": [0.25, false, "nil"]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": [9.0, false, "string:v"]
+    },
+    {
+      "key": "afterTurn",
+      "kind": "value",
+      "value": [0.25, false, "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04747186effbc50287f877c31d1a0a3a4fc6bf83cc5ce84eb9d94a5fb2fd1b07"
+}

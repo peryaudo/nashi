@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransaction/lock_nested_around_setter",
+  "records": [
+    {
+      "key": "locked",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "unlocked",
+      "kind": "value",
+      "value": 1.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b825e512c84cc55c8e0da7350d2878f2f060642e3b8f63769267d0e4c31c74d"
+}

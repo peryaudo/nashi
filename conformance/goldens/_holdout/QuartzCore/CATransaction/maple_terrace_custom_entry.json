@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/CATransaction/maple_terrace_custom_entry",
+  "records": [
+    {
+      "key": "array",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": "string:shade"
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "clearedState",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a328ff41745df514aff1ef256c49178bc7629ddf5bddbeda4d18a92aa2088059"
+}

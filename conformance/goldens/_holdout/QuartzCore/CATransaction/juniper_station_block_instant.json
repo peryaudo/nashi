@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/juniper_station_block_instant",
+  "records": [
+    {
+      "key": "set",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "turn",
+      "kind": "value",
+      "value": ["platform"]
+    },
+    {
+      "key": "commit",
+      "kind": "value",
+      "value": ["platform"]
+    },
+    {
+      "key": "end",
+      "kind": "value",
+      "value": ["platform", "signal"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1732fb7a3b25b20a2d657ff62285bab4d8975f0dae23c5bb7137643a311b1a35"
+}

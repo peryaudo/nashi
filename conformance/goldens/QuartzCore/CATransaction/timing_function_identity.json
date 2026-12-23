@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/timing_function_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "points",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.58, 1.0],
+        [1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc900411fa51b4425f4376bdae7aa9016b4fc8dd51bc7cdaaa1806f93a42fcaf"
+}

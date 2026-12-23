@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CATransaction/saffron_bridge_forgotten_setting",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "entry",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0a518f48a715b26ef14ef683606d4edba70641b7bde1ad1cdaa66e857338850"
+}

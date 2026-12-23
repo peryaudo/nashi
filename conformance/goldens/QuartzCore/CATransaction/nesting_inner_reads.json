@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransaction/nesting_inner_reads",
+  "records": [
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": [3.5, true, true, false, true, "string:o", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3dabc11767d4f2d0140b5c7cc0a7ed73a9fc5e4036d78b6d503236ee37015f1"
+}

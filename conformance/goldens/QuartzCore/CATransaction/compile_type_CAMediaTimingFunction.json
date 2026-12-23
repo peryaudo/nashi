@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransaction/compile_type_CAMediaTimingFunction",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d90e7c568740ff8857de9fdb44352d45df6b5422a60e598fc459beccd4d0d1f"
+}

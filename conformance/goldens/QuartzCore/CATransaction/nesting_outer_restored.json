@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransaction/nesting_outer_restored",
+  "records": [
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": [0.5, false, false, false, true, "string:changed", "string:i"]
+    },
+    {
+      "key": "outer",
+      "kind": "value",
+      "value": [3.5, true, true, false, true, "string:o", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e6b1d326d42be33083e294cfc5c7e310c353001b4fb5275c3aa58e3aeb970cd"
+}

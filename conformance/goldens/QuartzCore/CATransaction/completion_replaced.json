@@ -1,0 +1,53 @@
+{
+  "probe": "QuartzCore/CATransaction/completion_replaced",
+  "records": [
+    {
+      "key": "afterReplace",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameScopeNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "innerScopeNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "innerCallRan",
+      "kind": "value",
+      "value": ["second"]
+    },
+    {
+      "key": "sameCallRan",
+      "kind": "value",
+      "value": ["second"]
+    },
+    {
+      "key": "afterCommit",
+      "kind": "value",
+      "value": ["first", "second"]
+    },
+    {
+      "key": "afterNil",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "getterAfterNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterNilCommit",
+      "kind": "value",
+      "value": ["third"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d342e2f5fe3ec205cd73e6e0133bf0d06927481d10418e25786c5a0456490a3"
+}

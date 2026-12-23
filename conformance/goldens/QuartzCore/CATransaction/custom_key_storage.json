@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/CATransaction/custom_key_storage",
+  "records": [
+    {
+      "key": "unset",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": "string:text"
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "string:text"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "901107acf2e4e7849bd01484fb1d7f241bb9c8d742a0ebc0c33aca11ee15f18e"
+}

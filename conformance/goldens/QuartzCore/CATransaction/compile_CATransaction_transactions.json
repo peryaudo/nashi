@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransaction/compile_CATransaction_transactions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc862be14d9c8976d5a57b9fd4d95fa8ddeb039b3f4c914f8284a75e4fa4bea5"
+}

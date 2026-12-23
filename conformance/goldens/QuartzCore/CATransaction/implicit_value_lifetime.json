@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/CATransaction/implicit_value_lifetime",
+  "records": [
+    {
+      "key": "atOnce",
+      "kind": "value",
+      "value": [6.0, "string:v"]
+    },
+    {
+      "key": "insideBegin",
+      "kind": "value",
+      "value": [6.0, "string:v"]
+    },
+    {
+      "key": "afterCommit",
+      "kind": "value",
+      "value": [6.0, "string:v"]
+    },
+    {
+      "key": "afterFlush",
+      "kind": "value",
+      "value": [0.25, "nil"]
+    },
+    {
+      "key": "afterTurn",
+      "kind": "value",
+      "value": [0.25, "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7d28f5bdd68dea40e64da8fb01dfe4bf0a8e36037a780bca7a71e293fdb1553"
+}

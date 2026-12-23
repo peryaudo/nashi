@@ -1,0 +1,48 @@
+{
+  "probe": "QuartzCore/CATransaction/values_default",
+  "records": [
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [0.25, 0.0, "nil", "nil"]
+    },
+    {
+      "key": "outsideDisabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "outsideTimingNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outsideBlockNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [0.25, 0.0, "nil", "nil"]
+    },
+    {
+      "key": "insideDisabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "insideTimingNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "insideBlockNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0656f64c022d27de0f6e87962bba012f5dc15cc374b1f881b145fd5f22a9a58"
+}

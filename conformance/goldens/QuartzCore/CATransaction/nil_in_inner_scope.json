@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransaction/nil_in_inner_scope",
+  "records": [
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": [0.0, true, false, true, true, "nil", "nil"]
+    },
+    {
+      "key": "outer",
+      "kind": "value",
+      "value": [3.5, true, true, false, true, "string:o", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a649ad29c19fb77f9747b84186eabc46f9393eb3da6d073dd69d2bff82fc8fd8"
+}

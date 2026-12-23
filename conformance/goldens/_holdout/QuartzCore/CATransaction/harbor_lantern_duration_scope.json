@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/harbor_lantern_duration_scope",
+  "records": [
+    {
+      "key": "innerBefore",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "outer",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": 0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a08f0f08ed1f6ab1a80948ab9636afec038a8e69133a81f8fe42be5ee1e757ea"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/CATransaction/name_strings_and_equality",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["linear", "easeIn", "easeOut", "easeInEaseOut", "default"]
+    },
+    {
+      "key": "sameInstance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalCustom",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nameFromRaw",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68ed4f98abc392c91b9138e0766643be0d6fb86de04fd0a20cd326a9a9e8ae8c"
+}

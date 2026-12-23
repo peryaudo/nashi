@@ -1,0 +1,43 @@
+{
+  "probe": "QuartzCore/CATransaction/setters_under_keys",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["animationDuration", "disableActions", "animationTimingFunction", "completionBlock"]
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 1.75
+    },
+    {
+      "key": "durationIsNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabled",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "disabledIsNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timingSameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blockPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb3dd32511c76db5566b3f3c613eac361984cb8a51ffdcab57a195ed602048f8"
+}

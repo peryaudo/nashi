@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/control_points_outside_unit",
+  "records": [
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0],
+        [-0.5, 1.5],
+        [2.0, -1.0],
+        [1.0, 1.0]
+      ]
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0],
+        [0.3, 0.6],
+        [0.9, 0.2],
+        [1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "095850b4828257b9a676c2b1ff6040894c38a1edbf74cb3f7649f40b2204f3ca"
+}

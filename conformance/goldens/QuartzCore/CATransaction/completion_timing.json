@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransaction/completion_timing",
+  "records": [
+    {
+      "key": "afterSet",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterCommit",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterFlush",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterTurn",
+      "kind": "value",
+      "value": ["main"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da79ed472c518378af80653638c2ec0ab9c6b71d93eb0aad8cb8818046ed3e0a"
+}
