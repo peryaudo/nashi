@@ -35,3 +35,6 @@ for normalized samples), computed from the public result and golden for each pro
 These probes await the curve construction, subdivision and edge rasterization
 rules left open by U7 and U8 in the EdgeCoverage memo. The coverage differences
 also affect shared clips and compositing over earlier fills.
+
+`small_filled_ellipse_block`, the alpha block of a 7 by 7 ellipse, awaits the same rules; it has no
+golden yet.

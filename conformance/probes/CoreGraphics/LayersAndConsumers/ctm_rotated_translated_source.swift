@@ -120,6 +120,18 @@ private func observeShapes(_ r: Recorder, _ current: CGContext) {
         draw(inner)
         let drawn = flippedBitmap()
         drawn.draw(layer, at: CGPoint(x: 2, y: 2))
+        if name == "ellipse" {
+            // The values are the curve rasterizer's, so only the equality is recorded here. The direct
+            // fill is made the way the layer's is, in an unflipped bitmap that is then drawn.
+            let like = CGContext(data: nil, width: 10, height: 8, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            like.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
+            draw(like)
+            let placed = flippedBitmap()
+            placed.draw(like.makeImage()!, in: CGRect(x: 2, y: 2, width: 10, height: 8))
+            r.record(name + "LayerMatchesDirect", block(drawn) == block(placed))
+            withExtendedLifetime((drawn, like, placed)) {}
+            continue
+        }
         r.record(name + "Layer", block(drawn), as: .sample)
         let direct = flippedBitmap()
         direct.translateBy(x: 2, y: 2)

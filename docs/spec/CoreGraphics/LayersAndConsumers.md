@@ -189,7 +189,9 @@ Values and identity:
 Probe names are under `CoreGraphics/LayersAndConsumers`; no answer is recorded here yet.
 
 - A view's layer at scale 1: a corner, an ellipse, a stroke along half pixels and a translucent
-  fill, through the layer and directly (`ctm_rotated_translated_source`).
+  fill, through the layer and directly (`ctm_rotated_translated_source`). The ellipse's values are
+  the curve rasterizer's: the probe now records only whether the layer's equal a direct fill's, and
+  the values of the direct fill are `CoreGraphics/EdgeCoverage/small_filled_ellipse_block`.
 - Layers of the contexts of a `CALayer`'s `draw(in:)`, of a view's backing layer (a `layerClass`
   that overrides `draw(in:)`) at scales 1 and 2, and of a view's `draw(_:)` at scale 1.5
   (`size_source_ctm`).
