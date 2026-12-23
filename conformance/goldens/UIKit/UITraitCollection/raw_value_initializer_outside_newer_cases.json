@@ -50,9 +50,19 @@
       "key": "UISceneCaptureState.isNil",
       "kind": "value",
       "value": [false, false, false, false]
+    },
+    {
+      "key": "UIImage.DynamicRange",
+      "kind": "value",
+      "value": [-2, -1, 7, 100]
+    },
+    {
+      "key": "UIImage.DynamicRange.isNil",
+      "kind": "value",
+      "value": [false, false, false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bb74659f244bc5494acc24d943d392cc5bb017cc3e15686d8d77a89a5be3ca37"
+  "source_sha256": "ef2bf229d8f4740d5840206ad2558d2b6e06a675730fd06f15971891f436e0f1"
 }
