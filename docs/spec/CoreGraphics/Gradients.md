@@ -252,7 +252,7 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   The strips support quantizing the interpolation parameter before computing
   the color. For interior t away from a cell boundary, replace it by
   (ceil(N*t) - 0.5)/N, the midpoint of the cell ending at or immediately
-  above t. The fractional-boundary behavior below qualifies this formula.
+  above t. The exact choice of cell at a boundary is given further below.
   The tested strip lengths and corresponding N are:
 
   | Length | 8 | 16 | 24 | 32 | 48 | 64 | 128 | 239 | 240 | 255 | 256 | 257 | 1024 |
@@ -296,8 +296,7 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   The sole exception to the interval fit is column 999 on the second
   length-1024 linear row, where N*t is 1001.0009765625. Its byte 245 is
   inconsistent with the upper midpoint (246.033 before spatial rounding)
-  but agrees with selecting the lower cell, as the fractional-boundary
-  probes below suggest. These intervals identify a recurring rounding
+  but agrees with selecting the lower cell, as the cell rule below does. These intervals identify a recurring rounding
   pattern in the measured rows.
   (`quantization_linear_*`, `quantization_radial_*`)
 
@@ -394,11 +393,22 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   | 64 | 198 | 201–202 |
   | 128 | 121–122 | 123 |
 
-  Thus the lower-cell convention includes a small positive range of
-  geometric N*t above an integer and is consistent across the tested
-  directions and positions. The exact threshold within the measured
-  brackets, and its dependence on length and cell index, remain open.
-  (`quantization_fractional_*`)
+  The boundary probes (`quantization_boundary_linear_short`,
+  `quantization_boundary_linear_middle`, `quantization_boundary_linear_columns`,
+  `quantization_boundary_radial_concentric`) draw stops black, black, white,
+  white at 0, (b - 0.5)/N, (b + 0.5)/N and 1, so the lower cell at boundary b
+  draws black and the upper one white. They record N*t = b - 0.01 and b + 0
+  to 0.01 in steps of 0.00025, for lengths 24, 48, 64, 128 and 256. Every byte
+  is 0 or 255, so these stops give the same N. The offset at which the upper
+  cell starts grows with b/N: it lies between 0 and 0.00025 at b = 1, and
+  between 0.00375 and 0.004 at b = N - 1 for lengths 48, 64, 128 and 256
+  (0.0035 and 0.00375 at length 24). It is the same at columns 8 and 200 and
+  in the linear and radial ramps.
+  One form explains these and the public fractional and strip goldens: cut t
+  to a multiple of 2^-24, then take the cell floor(t*(N - 1/258)) + 1, counted
+  from 1. An exact boundary thus takes the lower cell. The two constants are a
+  fit to the recordings, not a documented rule.
+  (`quantization_boundary_*`, `quantization_fractional_*`)
 - U16. Device RGB and sRGB both interpolate the encoded components. Black-to-white
   samples at t = 11.5/32 are approximately 0.357 in both spaces.
   (`black_white_device`, `black_white_srgb`)
@@ -547,8 +557,10 @@ Each needs further oracle observation; the inputs named would settle it.
 
 Choices Nashi makes where nothing above decides:
 
-- U15. A parameter less than 1/512 of a cell above a boundary takes the lower cell (`N*t` is
-  cut to a multiple of 1/512 first), a value inside the bracket seen at lengths 24, 48 and 128.
+- U15. Within what the boundary recordings allow, the cell rule cuts `t` to 24 fractional bits
+  and uses a shortfall of 1/258 of a cell (from about 1/258.04 to 1/257.89 fits, and a cut to
+  23 bits as well). Offsets finer than 0.00025 of a cell at large `b/N`, and lengths above 1024,
+  would narrow it.
 - U15. The length of a radial gradient is the device-space distance between the centers plus the
   radius difference times the largest stretch of the transform. Eccentric circles of several
   lengths, under a shear, would settle it.
@@ -559,19 +571,6 @@ Choices Nashi makes where nothing above decides:
 - U15. The exact grid transition for fractional device-space lengths:
   black-to-white linear and radial strips at lengths between 238 and 239
   and between 254 and 255, with all interior samples recorded.
-- U15. The precise boundary threshold and its dependence on length and
-  cell index: repeat the fractional-cell probes with finer offsets between
-  +0.001 and +0.01 at several cells of each ramp. The 24 `quantization_fractional_*`
-  goldens are not explained together by cutting or rounding `t` or `N*t` to a multiple of
-  2^-k (k from 8 to 32), by a table of 2^n or 2^n - 1 parameters, or by snapping the
-  geometry's points to a 2^-k pixel grid (k from 3 to 24).
-  `quantization_boundary_linear_short`, `quantization_boundary_linear_middle`,
-  `quantization_boundary_linear_columns` and `quantization_boundary_radial_concentric` record
-  offsets -0.01 and 0 to 0.01 in steps of 0.00025 at boundaries `b` of ramps of lengths 24, 48,
-  64, 128 and 256 (radial: 64 and 128), with stops black, black, white, white at 0,
-  (b - 0.5)/N, (b + 0.5)/N and 1, so the lower cell draws black and the upper one white.
-  This assumes the two-stop cell count N also holds for these four stops: a byte at -0.01 or
-  +0.01 other than 0 or 255 respectively would contradict it. They have no golden yet.
 - U15. Whether the bounding-box-relative rounding table also fits other
   directions, clips and transforms: record equivalent interior strips
   for vertical, reversed and diagonal linear ramps, and for linear and

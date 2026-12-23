@@ -8,8 +8,10 @@ import Glibc
 // U15: the ramp is sampled at the midpoints of a number of cells that grows
 // with its device-space length.
 struct RampCells {
-    // A sample this little above a cell boundary still takes the lower cell.
-    private static let boundaryResolution = 512.0
+    // The parameter keeps 24 fractional bits, and the cells cover it as if
+    // there were 1/258 of a cell fewer (`quantization_boundary_*`).
+    private static let parameterSteps = 16_777_216.0
+    private static let shortfall = 1.0 / 258
     let count: Double
 
     init(length: Double) {
@@ -18,8 +20,8 @@ struct RampCells {
 
     // The cell, counted from 1, of a parameter within the ramp.
     func cell(_ t: Double) -> Double {
-        let boundary = (t * count * Self.boundaryResolution).rounded(.down) / Self.boundaryResolution
-        return max(1, boundary.rounded(.up))
+        let parameter = (t * Self.parameterSteps).rounded(.down) / Self.parameterSteps
+        return (parameter * (count - Self.shortfall)).rounded(.down) + 1
     }
 
     // Cell 0 and cell `count` + 1 lie just beyond the ramp's ends.
