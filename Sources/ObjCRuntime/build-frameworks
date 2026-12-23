@@ -809,6 +809,23 @@ def build_public_suffix_library(clang, triple, include, lib, timeout):
          "-o", os.path.join(lib, "libNashiPSL.so")], timeout)
 
 
+def build_interface_library(clang, triple, include, lib, directory, module, library, flags, timeout):
+    """One of Nashi's C interfaces to a library (ADR-0313) as a shared library lib<library>.so, which
+    Swift imports as <module>."""
+    source, header, module_map = (os.path.join(directory, name) for name in ("shim.c", "shim.h", "module.modulemap"))
+    for path in (source, header, module_map):
+        if not stat.S_ISREG(os.lstat(path).st_mode):
+            raise Failed("%s is not a regular file" % path)
+    staged = os.path.join(include, module)
+    os.makedirs(staged)
+    for path in (header, module_map):
+        shutil.copyfile(path, os.path.join(staged, os.path.basename(path)))
+    # The Nashi Clang configuration adds an Objective-C initializer when linking.
+    run([clang, "--no-default-config", "-target", triple, "-fPIC", "-O2", "-ffp-contract=off", "-fvisibility=hidden",
+         "-Wall", "-Werror", "-shared", "-Wl,-soname,lib%s.so" % library, "-Wl,--no-undefined", source, *flags,
+         "-o", os.path.join(lib, "lib%s.so" % library)], timeout)
+
+
 def build_clipper_archive(third_party_root, modules, objects, timeout):
     """The static library of Clipper2's engine and Nashi's C interface to it (ADR-0289). Swift
     imports the interface from <modules>/CoreGraphics/Clipper; -ffp-contract=off keeps the engine's
@@ -909,6 +926,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     threads = allowed_threads()
     ffi_cflags = pkg_config_flags("--cflags", "libffi", timeout)
     ffi_libraries = pkg_config_flags("--libs", "libffi", timeout)
+    curl_flags = [*pkg_config_flags("--cflags", "libcurl", timeout), *pkg_config_flags("--libs", "libcurl", timeout)]
     png_cflags = pkg_config_flags("--cflags", "libpng", timeout)
     png_libraries = pkg_config_flags("--libs", "libpng", timeout)
     png_flags = ["-I", os.path.join(SOURCES, "NashiHost", "PNG"), *png_libraries]
@@ -1031,6 +1049,13 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     # the value types puts into `out`/include.
     steps += compiling(foundation_commands, made_value_types[-1:])
     steps.append(Step(lambda: build_public_suffix_library(clang, triple, include, lib, timeout), 1))
+    steps.append(Step(lambda: build_interface_library(
+        clang, triple, include, lib, os.path.join(SOURCES, "Foundation", "Curl"), "CNashiCurl", "NashiCurl", curl_flags, timeout), 1))
+    # Only the two exported functions of each interface are visible. miniaudio's warnings are not
+    # Nashi's, and it opens a sound library only when a device is asked for, so none is linked.
+    steps.append(Step(lambda: build_interface_library(
+        clang, triple, include, lib, os.path.join(HERE, "AudioBackend"), "CNashiAudio", "NashiAudio",
+        ["-isystem", os.path.join(ROOT, "ThirdParty", "miniaudio"), "-lm", "-lpthread", "-ldl"], timeout), 1))
     if os.path.join(foundation_sources, "LocaleData", "AppleICULocaleData.swift") in foundation_swift:
         apple_data_object = os.path.join(objects, "Foundation-AppleICUResources.o")
         foundation_objects.append(apple_data_object)
@@ -1041,7 +1066,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     # value types, whose `package` members the conversion of Data reads
     # (ThirdParty/swift-foundation/README.md).
     steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
-                                            ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU", "-lNashiPSL",
+                                            ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU", "-lNashiPSL", "-lNashiCurl",
                                              "-Xcc", "-DNASHI_FOUNDATION_BUNDLE_INITIALIZER",
                                              "-package-name", "SwiftFoundation", "-DNASHI_PREDICATE_LOCALIZED_SEARCH", *ffi_libraries]), threads, list(steps)))
     # UIKit and CoreText need the same process-wide font registry and shaper.

@@ -183,7 +183,11 @@ CONDITIONAL = {
     "LGPL-3.0-or-later": {"system-optional"},
     "APSL-2.0": {"vendored-apple-oss"},
     "OFL-1.1": {"test-only", "system", "vendored"},
+    "curl": {"system"},
 }
+# A license that is accepted for one dependency alone: PROMPT.md §2.2 item 8 names libcurl, a
+# dependency of the official toolchain, whose license is not on the list of item 3 (ADR-0316).
+ONLY_FOR = {"curl": "libcurl"}
 # ADR-0180 (2) permits unmodified MPL-2.0 list data in the MIT libpsl directory.
 MPL_PSL_DIGESTS = {
     "ThirdParty/libpsl/public_suffix_list.dat": "be3c5efd9195a1085de3e1520363d0bce8908752a69790d561fd90a7833f78c6",
@@ -1255,6 +1259,8 @@ def check(root):
                 errors.append("%s: APSL-2.0 is accepted only for %s" % (name, ", ".join("ThirdParty/%s/" % n for n in sorted(APSL_DIRECTORIES))))
             elif kind in CONDITIONAL[license_id]:
                 apsl.add(name)
+        if license_id in ONLY_FOR and name != ONLY_FOR[license_id]:
+            errors.append("%s: the license %s is accepted for %s alone" % (name, license_id, ONLY_FOR[license_id]))
         if license_id in CONDITIONAL:
             if kind not in CONDITIONAL[license_id]:
                 errors.append("%s: %s may only be used as %s" % (name, license_id, sorted(CONDITIONAL[license_id])))
@@ -1493,6 +1499,15 @@ class SelfTest(unittest.TestCase):
     def test_apsl_in_its_directory_is_accepted(self):
         self.assertEqual(self.errors(), [])
         self.assertEqual(self.run_main(["--root", self.root]), (0, ""))
+
+    def test_curl_license_is_accepted_for_the_system_libcurl_alone(self):
+        row = ("libcurl", "system", "curl", "system", "https://curl.se/", "HTTP")
+        self.rows.append(row)
+        self.assertEqual(self.errors(), [])
+        self.rows[-1] = ("other",) + row[1:]
+        self.assertEqual(self.errors(), ["other: the license curl is accepted for libcurl alone"])
+        self.rows[-1] = row[:3] + ("package",) + row[4:]
+        self.assertEqual(self.errors(), ["libcurl: curl may only be used as ['system']"])
 
     # An APSL file anywhere else.
 

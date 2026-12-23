@@ -43,6 +43,16 @@ let package = Package(
         // into UIKit and copies the icons beside its library.
         .target(name: "SystemIcons", path: "Sources/UIKit/SystemIcons", exclude: ["Tests"]),
         .testTarget(name: "SystemIconsTests", dependencies: ["SystemIcons"], path: "Sources/UIKit/SystemIcons/Tests"),
+        // The C interfaces of the system's libcurl and of the vendored miniaudio (ADR-0313), which
+        // Sources/ObjCRuntime/build-frameworks builds for the Nashi target.
+        .systemLibrary(name: "CLibcurl", path: "Sources/Foundation/Curl/System", pkgConfig: "libcurl",
+                       providers: [.apt(["libcurl4-openssl-dev"])]),
+        .target(name: "CNashiCurl", dependencies: ["CLibcurl"], path: "Sources/Foundation/Curl",
+                exclude: ["System"], sources: ["shim.c"], publicHeadersPath: "."),
+        .testTarget(name: "CurlTests", dependencies: ["CNashiCurl"]),
+        .target(name: "CNashiAudio", path: "Sources/ObjCRuntime/AudioBackend", sources: ["shim.c"], publicHeadersPath: ".",
+                cSettings: [.headerSearchPath("../../../ThirdParty/miniaudio")]),
+        .testTarget(name: "MiniaudioTests", dependencies: ["CNashiAudio"]),
         // The framework modules, each named as Apple's is (PROMPT.md §6.1). Besides Combine, those of
         // harness/target_modules.py are built for the Nashi target alone and have no target here:
         // the official toolchain cannot compile what imports Nashi's Foundation (ADR-0315).

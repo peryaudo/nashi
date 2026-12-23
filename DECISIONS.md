@@ -1807,3 +1807,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (1): the reader is part of `nashi` and fills the Xcode reader's plan; it follows the documentation alone (`docs/spec/nashi/XcodeGenProject.md`). Rejected: running XcodeGen, which would add a tool to build and write a project and plists into the app's tree.
 - Decision (2): YAML is read by the system's PyYAML (`python3-yaml`, MIT), imported only when a description is read. By §2.2.6: widely used, maintained, on x86_64 and arm64, no network. Rejected: a parser of our own (§2.2.2); a vendored copy.
 - Consequence: without the package only a description cannot be read, and the message names it.
+
+## ADR-0316 — libcurl's own license is accepted for the system's libcurl alone
+
+- Purpose: record libcurl (ADR-0313 (2)) in `THIRD_PARTY_NOTICES.md` under its true license without widening the allowlist.
+- Situation: the license at curl.se and in the system's package is `curl`, a relative of MIT that is not the MIT license, so it is not on the list of PROMPT.md §2.2 item 3. Item 8 names libcurl among the dependencies of the official toolchain that may be used. OpenSSL 3 is Apache-2.0.
+- Decision: `tools/license-check` accepts `curl` only in a row named `libcurl` of kind `system`. Rejected: recording it as MIT (not what the file says); adding `curl` to the allowlist (only item 8 carries it, and only for this library).
+- Not covered: what the distribution's build of libcurl loads in turn (LGPL libraries among them) is the system's choice and is not recorded row by row.

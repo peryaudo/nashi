@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+module CLibcurl [system] {
+    header "system.h"
+    export *
+}
