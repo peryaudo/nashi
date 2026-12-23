@@ -238,8 +238,14 @@ Text without `.font` (D12): it needs Helvetica, which is no test font. Right-to-
 font settles them here.
 Also not probed, with what was chosen:
 
-- Shrinking with `usesFontLeading`, several fonts or a minimum close to 1: the same rule, each font scaled on its own.
+- Shrinking with a minimum close to 1: the same rule.
 - Shrinking an empty string: it is not shrunk.
-- Shrinking with a negative height, truncation or device metrics: trapped.
 - Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
-- Kerning across a wrap: a line is shaped on its own.
+
+Asked after review, awaiting the oracle:
+
+- Shrinking with `usesFontLeading`, `truncatesLastVisibleLine`, `usesDeviceMetrics`, a negative height and two fonts
+  (`context_shrink_with_leading`, `context_shrink_with_truncation`, `context_shrink_with_glyph_bounds`,
+  `context_shrink_negative_height`, `context_shrink_two_fonts`). Until it answers, shrinking with truncation, device
+  metrics or a negative height traps, and leading and several fonts follow the rule of "Shrinking".
+- Kerning across a wrap (`wrap_between_kerned_pairs`). Until it answers, the target shapes each line on its own.
