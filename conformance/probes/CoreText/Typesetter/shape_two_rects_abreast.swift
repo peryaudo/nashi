@@ -125,4 +125,16 @@ func probe_CoreText_Typesetter_shape_two_rects_abreast(_ r: Recorder) {
     mixed.addLine(to: CGPoint(x: 220, y: 0))
     mixed.addLine(to: CGPoint(x: 160, y: 100))
     shape(mixed, words(60), "closedBesideOpen")
+    // The mirror image: the open triangle on the left.
+    let mirrored = polygon([(140, 0), (220, 0), (220, 70), (140, 70)])
+    mirrored.move(to: CGPoint(x: 120, y: 0))
+    mirrored.addLine(to: CGPoint(x: 0, y: 0))
+    mirrored.addLine(to: CGPoint(x: 60, y: 100))
+    shape(mirrored, words(60), "openBesideClosed")
+    let five = polygon([(0, 0), (80, 0), (80, 70), (0, 70)])
+    five.addRect(CGRect(x: 100, y: 0, width: 80, height: 70))
+    five.move(to: CGPoint(x: 200, y: 0))
+    five.addLine(to: CGPoint(x: 320, y: 0))
+    five.addLine(to: CGPoint(x: 260, y: 100))
+    shape(five, words(60), "twoClosedBesideOpen")
 }
