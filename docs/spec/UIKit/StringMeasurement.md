@@ -246,7 +246,9 @@ Also not probed, with what was chosen:
 - Shrinking with a minimum close to 1: the same rule.
 - Shrinking an empty string: it is not shrunk.
 - Device metrics of one line wider than the width limit in fragment mode: "a" in Liberation at width 5.
-- Whether the fit at a break counts the kerning with the next character (the target's does not): "AVAVAVAV" in
-  Liberation at 16 at width 38.5, where four letters are 37.94 wide with it and 39.125 without.
-- The width of a line kept by a height limit that drops later lines, without shrinking or truncation (the target keeps
-  its trailing space): "aaa bbb ccc" in BIZ at width 100 and height 20.
+
+Asked after a later review, awaiting the oracle; until it answers, the target keeps the choice named:
+
+- Whether the fit at a break counts the kerning with the next character (`wrap_fit_at_kerned_pair`): it does not.
+- The width of a line kept by a height limit that drops later lines, without shrinking or truncation
+  (`dropped_lines_trailing_space_square`, `dropped_lines_trailing_space_proportional`): the trailing space counts.
