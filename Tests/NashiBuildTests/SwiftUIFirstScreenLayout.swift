@@ -562,18 +562,25 @@ private extension View {
             precondition(abs(status.minY - barFrame.minY - 54 - 146.0 / 3) < 0.00001)
             precondition(status.minX == barFrame.minX + 10 && status.width == barFrame.width - 20)
             let rowImages = backings.map { images($0.superview!.superview!.layer) }
-            precondition(rowImages.allSatisfy { $0.count == 2 }, "Each stacked label must paint both texts")
-            let drawn = rowImages.flatMap { $0 }
+            // Beside its two texts a linked row paints its disclosure mark, 7 by 12 points.
+            let scale = host.view.window!.screen.scale
+            func isMark(_ image: CGImage) -> Bool {
+                image.width == Int(7 * scale) && image.height == Int(12 * scale)
+            }
+            precondition(rowImages.allSatisfy { $0.count == 3 && $0.filter(isMark).count == 1 },
+                         "Each linked row must paint both texts and one disclosure mark")
+            let marks = rowImages.flatMap { $0.filter(isMark) }
+            let drawn = rowImages.flatMap { $0.filter { !isMark($0) } }
             let titles = descendants(scroll, of: UILabel.self).filter { $0.font.pointSize == 34 && $0.text == "Trees" }
             precondition(titles.count == 1)
             let titleImage = titles[0].layer.contents as! CGImage
             let allImages = images(scroll.layer)
-            precondition(allImages.count == 5 && allImages.contains { $0 === titleImage },
-                         "The scroll view must paint the four row texts and the large title")
-            precondition((drawn + [titleImage]).allSatisfy { image in
+            precondition(allImages.count == 7 && allImages.contains { $0 === titleImage },
+                         "The scroll view must paint the four row texts, the two marks and the large title")
+            precondition((drawn + marks + [titleImage]).allSatisfy { image in
                 guard let bytes = image.dataProvider?.data else { return false }
                 return bytes.contains { $0 != 0 }
-            }, "Each text image must contain painted pixels")
+            }, "Each image must contain painted pixels")
             precondition(drawn[0].dataProvider!.data != drawn[2].dataProvider!.data)
             precondition(drawn[1].dataProvider!.data == drawn[3].dataProvider!.data, "caption sizes: \(drawn[1].width)x\(drawn[1].height), \(drawn[3].width)x\(drawn[3].height)")
         }
