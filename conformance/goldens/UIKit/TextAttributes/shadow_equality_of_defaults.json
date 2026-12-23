@@ -20,9 +20,34 @@
       "key": "setCount",
       "kind": "value",
       "value": 1
+    },
+    {
+      "key": "defaultColorSet",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "defaultColorSet.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilAgainstNew",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilAgainstRed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "redAgainstNil",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "cb78a054c5fe1e6c810186cde7a7af8ed275127724d001b6d0af00730b123ee3"
+  "source_sha256": "894a9ec6efbac871b59772879c4fa6c055116e789939bd7d0a5b7f0c66c44b2a"
 }

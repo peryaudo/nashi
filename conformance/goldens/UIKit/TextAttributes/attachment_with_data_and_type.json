@@ -30,9 +30,39 @@
       "key": "made.hasWrapper",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "sameWrapperTwice",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unwrapped.image",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unwrapped.contents",
+      "kind": "value",
+      "value": 74
+    },
+    {
+      "key": "unwrapped.sameBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unwrapped.fileType",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "unwrapped.hasWrapper",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1f18ad204920eaa9e6ab2a4e2de7804e5c0bae8ba2f1f483b56005bc1c647a6c"
+  "source_sha256": "0972a3f7f60d80a0b393cb3edd7d2ff13d9211eb9cae002a2b4a77be8c1735a7"
 }

@@ -20,9 +20,69 @@
       "key": "negativePadding",
       "kind": "value",
       "value": -2.0
+    },
+    {
+      "key": "image.allows true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image.uses true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image.allows false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "image.uses false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data.allows true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data.uses true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data.allows false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data.uses false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "provider.allows true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "provider.uses true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "provider.allows false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "provider.uses false",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9f85b13f2da492f43d2e31d8db8738566ce279ede6b648b5b501c4a4c80da9ac"
+  "source_sha256": "4d1b46f2d3c47f17b2c63b40c3ac6974a60c3b763503f12d6c58bdb67822a25d"
 }

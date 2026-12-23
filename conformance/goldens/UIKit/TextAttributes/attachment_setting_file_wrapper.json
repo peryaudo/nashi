@@ -35,9 +35,69 @@
       "key": "replaced.hasWrapper",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "fromData.hasWrapper",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromData.isRegularFile",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromData.preferredFilename",
+      "kind": "value",
+      "value": "Attachment.png"
+    },
+    {
+      "key": "fromData.hasBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromData.inputBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromData.decodedSize",
+      "kind": "value",
+      "value": [3.0, 2.0]
+    },
+    {
+      "key": "fromImage.hasWrapper",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromImage.isRegularFile",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromImage.preferredFilename",
+      "kind": "value",
+      "value": "Attachment.png"
+    },
+    {
+      "key": "fromImage.hasBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromImage.inputBytes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fromImage.decodedSize",
+      "kind": "value",
+      "value": [3.0, 2.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d9659fbad0a0d1ee86ebd66c65ef686b819716601434a218640ea013c365d64f"
+  "source_sha256": "af21754d07560947ec23e228a1ff30fd135d769f3a896c23bb9dd1a748c2a372"
 }
