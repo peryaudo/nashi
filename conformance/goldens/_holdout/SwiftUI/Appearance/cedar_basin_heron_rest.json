@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/Appearance/cedar_basin_heron_rest",
+  "records": [
+    {
+      "key": "onBefore12",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "onBefore32",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "onBefore50",
+      "kind": "sample",
+      "value": [0.188235, 0.819608, 0.345098, 1.0]
+    },
+    {
+      "key": "offBefore12",
+      "kind": "sample",
+      "value": [0.27451, 0.27451, 0.286275, 1.0]
+    },
+    {
+      "key": "offBefore32",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "offBefore50",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "sliderThumb",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "sliderFilled",
+      "kind": "sample",
+      "value": [0.0, 0.568627, 1.0, 1.0]
+    },
+    {
+      "key": "sliderUnfilled",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d1c846f6974e1d5cef283dca9f0029bb471454ff02ee8c9c9b541fc55242913"
+}

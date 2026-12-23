@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Appearance/dark_lines_grounds_points",
+  "records": [
+    {
+      "key": "separatorPixel",
+      "kind": "sample",
+      "value": [0.219608, 0.219608, 0.231373, 1.0]
+    },
+    {
+      "key": "rowPoint",
+      "kind": "sample",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "groundBelowRows",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "dividerPixel",
+      "kind": "sample",
+      "value": [0.196078, 0.196078, 0.207843, 1.0]
+    },
+    {
+      "key": "dividerGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "emptyListGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c430ff47fa2c8b7f57b53cfe9d736ff694f09079914f8c9163d8cd33ef165b9c"
+}
