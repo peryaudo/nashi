@@ -153,7 +153,7 @@ Record types with `is`/`as?`, never descriptions or addresses. Use detached laye
 - U16. A block set in the implicit transaction: called at `flush()` or at the run loop turn. A block set from
   inside a block: when it is called.
 - U17. `lock()`/`unlock()` nested twice around a setter: returns, and whether the value read after `unlock()`
-  differs from one set with no lock. An unmatched `unlock()`: returns or ends the process.
+  differs from one set with no lock.
 - U18. Layout on flush: the log of `layoutSubviews()` / `layoutSublayers()` for a marked view or layer,
   detached, in a hidden window and in a shown window, with flush and with a run loop turn; and whether layout
   precedes `draw(_:)`.
@@ -163,7 +163,7 @@ Record types with `is`/`as?`, never descriptions or addresses. Use detached laye
   flush or not; detached: not or once.
 - U21. `animationTimingFunction()` after setting an instance: the identical object or another.
 - U22. `getControlPoint` for indices 0 to 3 of each name and of `init(controlPoints:)`, including control
-  points outside 0...1 (stored as given or clamped). Indices outside 0...3 only in an isolated probe.
+  points outside 0...1 (stored as given or clamped).
 - U23. The raw strings of the five names; a `CAMediaTimingFunctionName` with another raw value given to
   `init(name:)`: an object (with which points) or the process ends. Whether two `init(name:)` calls with one
   name give the same instance or `==` objects.
@@ -173,10 +173,41 @@ Record types with `is`/`as?`, never descriptions or addresses. Use detached laye
 - Threads other than the main thread, and `lock()` contention: inputs would be two threads changing one layer.
 - Completion blocks waiting for animations: no animation is played in this area.
 - Archiving of `CAMediaTimingFunction` (`init(coder:)`, `NSCoding`): inputs would be an archive round trip.
+- An `unlock()` without a `lock()`: its inputs would change the process-wide lock that later probes of the
+  same process use, with no way to restore it.
+- `getControlPoint(at:values:)` with an index outside 0...3: documented as outside the range [F]; the input
+  would be index -1 or 4.
 
 ## Probe coverage
 
-No behavior probe yet. Compile probes named in `api-docs/QuartzCore.json`: `compile_type_CATransaction`,
+No probe has an oracle answer yet. Each behavior probe starts with `flush()`, except those that only build
+timing functions or names, and closes what it opens.
+
+Compile probes named in `api-docs/QuartzCore.json`: `compile_type_CATransaction`,
 `compile_CATransaction_transactions`, `compile_CATransaction_values` (with `CFTimeInterval`),
 `compile_CATransaction_keys` (with the constants), `compile_type_CAMediaTimingFunction`,
 `compile_type_CAMediaTimingFunctionName`.
+
+| Item | Public probes |
+|---|---|
+| U1 | `duration_default` |
+| U2 | `values_default` |
+| U3, U4 | `setters_under_keys`, `values_to_getters` |
+| U5 | `wrong_type_strings`, `wrong_type_timing` |
+| U6 | `duration_unusual_values` |
+| U7 | `custom_key_storage` |
+| U8, U9 | `nesting_inner_reads`, `nesting_outer_restored`, `nil_in_inner_scope` |
+| U10 | `implicit_value_lifetime`, `implicit_from_layer_change` |
+| U11 | `flush_with_explicit_open` |
+| U12 | `commit_of_implicit`, `commit_without_transaction` |
+| U13–U16 | `completion_timing`, `completion_nested_order`, `completion_replaced`, `completion_implicit_and_reentrant` |
+| U17 | `lock_nested_around_setter` |
+| U18 | `layout_detached_layer`, `layout_detached_and_hidden_view`, `layout_shown_on_flush`, `layout_shown_on_turn` |
+| U19 | `layout_shown_on_commit`, `layout_shown_flush_inside_explicit` |
+| U20 | `layout_detached_layer`, `layer_display_shown_on_flush` |
+| U21 | `timing_function_identity` |
+| U22 | `control_points_named`, `control_points_outside_unit` |
+| U23 | `name_strings_and_equality`, `name_unknown_raw_value` |
+
+Holdout probes under `conformance/holdout/QuartzCore/CATransaction/` cover some of these behaviors with other
+inputs.

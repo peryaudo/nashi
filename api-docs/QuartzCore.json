@@ -4226,6 +4226,42 @@
       "compileProbe": "QuartzCore/CATransaction/compile_type_CAMediaTimingFunction"
     },
     {
+      "name": "CAMediaTimingFunction.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "QuartzCore/CATransaction",
+      "compileProbe": "QuartzCore/CATransaction/compile_type_CAMediaTimingFunction"
+    },
+    {
+      "name": "CAMediaTimingFunction.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "static var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "QuartzCore/CATransaction",
+      "compileProbe": "QuartzCore/CATransaction/compile_type_CAMediaTimingFunction"
+    },
+    {
       "name": "CAMediaTimingFunctionName",
       "kind": "struct",
       "declaration": "struct CAMediaTimingFunctionName",
@@ -4342,6 +4378,24 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/quartzcore/camediatimingfunctionname/init(rawvalue:)",
+      "area": "QuartzCore/CATransaction",
+      "compileProbe": "QuartzCore/CATransaction/compile_type_CAMediaTimingFunctionName"
+    },
+    {
+      "name": "CAMediaTimingFunctionName.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "QuartzCore/CATransaction",
       "compileProbe": "QuartzCore/CATransaction/compile_type_CAMediaTimingFunctionName"
     },
