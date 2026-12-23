@@ -1825,6 +1825,14 @@ open class UIWindow: UIView {
             window.layoutIfNeeded()
         }
     }
+    // A connecting scene's windows appear before it becomes active (SceneLifecycle, "Recorded launch").
+    internal static func completePendingAppearances() {
+        layOutPendingAppearances()
+        for window in shownWindows.compactMap(\.window) {
+            guard let root = window.presentedController else { continue }
+            window.finishAppearance(root, window.presentationGeneration)
+        }
+    }
     private func reattachCurrentRoot() {
         guard let outer = presentationContainer, let oldInner = contentContainer,
               let view = presentedController?.viewIfLoaded else { return }

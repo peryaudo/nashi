@@ -188,6 +188,7 @@ open class UIApplication: UIResponder {
     fileprivate static func launchSceneApplication(delegate: any UIApplicationDelegate, window: @escaping @MainActor (UIWindowScene) -> UIWindow) -> Never {
         let application = UIApplication()
         instance = application
+        application.state = .background
         application.sceneWindowFactory = window
         application.launch(delegate)
     }
@@ -201,8 +202,8 @@ open class UIApplication: UIResponder {
         if !usesScenes {
             createImplicitScene()
             windowScene?.activationState = .foregroundInactive
+            state = .inactive
         }
-        state = .inactive
         _ = delegate.application?(self, willFinishLaunchingWithOptions: nil)
         _ = delegate.application?(self, didFinishLaunchingWithOptions: nil)
         NotificationCenter.default.post(name: Self.didFinishLaunchingNotification, object: self)
@@ -255,6 +256,8 @@ open class UIApplication: UIResponder {
             scene.delegate = sceneDelegate
         }
         connectedScenes.insert(scene)
+        // The session does not give its scene yet while the delegate connects it.
+        session.scene = nil
         if let window {
             guard let windowScene = scene as? UIWindowScene else {
                 preconditionFailure("SwiftUI requires a window scene")
@@ -268,12 +271,13 @@ open class UIApplication: UIResponder {
             created.makeKeyAndVisible()
         }
         scene.delegate?.scene?(scene, willConnectTo: session, options: options)
+        session.scene = scene
         NotificationCenter.default.post(name: UIScene.willConnectNotification, object: scene)
-        scene.activationState = .foregroundInactive
         scene.delegate?.sceneWillEnterForeground?(scene)
         NotificationCenter.default.post(name: UIScene.willEnterForegroundNotification, object: scene)
-        // A SwiftUI app's views are there, with their subscriptions, before its scene becomes active.
-        if window != nil { sceneWindow?.layoutIfNeeded() }
+        scene.activationState = .foregroundInactive
+        state = .inactive
+        UIWindow.completePendingAppearances()
         setSceneActive(true)
     }
 
@@ -282,12 +286,13 @@ open class UIApplication: UIResponder {
         let target: UIScene.ActivationState = active ? .foregroundActive : .foregroundInactive
         guard scene.activationState != target else { return }
         scene.activationState = target
-        state = active ? .active : .inactive
         if active {
             scene.delegate?.sceneDidBecomeActive?(scene)
             NotificationCenter.default.post(name: UIScene.didActivateNotification, object: scene)
+            state = .active
             NotificationCenter.default.post(name: Self.didBecomeActiveNotification, object: self)
         } else {
+            state = .inactive
             scene.delegate?.sceneWillResignActive?(scene)
             NotificationCenter.default.post(name: UIScene.willDeactivateNotification, object: scene)
             NotificationCenter.default.post(name: Self.willResignActiveNotification, object: self)

@@ -4450,7 +4450,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     MainActor.assumeIsolated { Trace.events.append("sceneDelegate") }
                 }
                 func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
-                    precondition(scene.delegate === self && session.scene === scene)
+                    precondition(scene.delegate === self && session.scene !== scene)
                     let windowScene = scene as! UIWindowScene
                     precondition(windowScene.windows.count == 1)
                     precondition(windowScene.windows.first === window)
@@ -4461,7 +4461,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 func sceneWillEnterForeground(_ scene: UIScene) { Trace.events.append("foreground") }
                 func sceneDidBecomeActive(_ scene: UIScene) {
                     precondition(window?.isKeyWindow == true && window?.isHidden == false)
-                    precondition(UIApplication.shared.applicationState == .active)
+                    precondition(scene.session.scene === scene)
+                    precondition(UIApplication.shared.applicationState == .inactive)
                     Trace.events.append("active")
                     precondition(Trace.events == ["app", "delegate", "will", "did", "configure", "sceneDelegate", "body", "content", "connect", "foreground", "active"])
                     print("SwiftUI launch verified")
@@ -4571,8 +4572,9 @@ final class UIKitSceneLifecycleTests: XCTestCase {
                     Trace.events.append("delegate")
                 }
                 func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
-                    precondition(scene.delegate === self && session.scene === scene)
+                    precondition(scene.delegate === self && session.scene !== scene)
                     precondition(scene.activationState == .unattached)
+                    precondition(UIApplication.shared.applicationState == .background)
                     precondition(UIApplication.shared.connectedScenes.contains(scene))
                     precondition(session.configuration.delegateClass == SceneDelegate.self)
                     Trace.events.append("connect")
@@ -4582,12 +4584,13 @@ final class UIKitSceneLifecycleTests: XCTestCase {
                     Trace.events.append("shown")
                 }
                 func sceneWillEnterForeground(_ scene: UIScene) {
-                    precondition(scene.activationState == .foregroundInactive)
+                    precondition(scene.activationState == .unattached && scene.session.scene === scene)
+                    precondition(UIApplication.shared.applicationState == .background)
                     Trace.events.append("foreground")
                 }
                 func sceneDidBecomeActive(_ scene: UIScene) {
                     precondition(scene.activationState == .foregroundActive)
-                    precondition(UIApplication.shared.applicationState == .active)
+                    precondition(UIApplication.shared.applicationState == .inactive)
                     Trace.events.append("active")
                     if Trace.events.filter({ $0 == "active" }).count == 1 {
                         RunLoop.main.perform {
@@ -4598,8 +4601,8 @@ final class UIKitSceneLifecycleTests: XCTestCase {
                                     "appDelegate", "will", "did", "UIApplicationDidFinishLaunchingNotification",
                                     "configure", "delegate", "connect", "load", "didLoad", "willAppear", "shown",
                                     "UISceneWillConnectNotification", "foreground", "UISceneWillEnterForegroundNotification",
-                                    "active", "UISceneDidActivateNotification", "UIApplicationDidBecomeActiveNotification",
                                     "isAppearing", "willLayout", "didLayout", "didAppear",
+                                    "active", "UISceneDidActivateNotification", "UIApplicationDidBecomeActiveNotification",
                                     "resign", "UISceneWillDeactivateNotification", "UIApplicationWillResignActiveNotification",
                                     "active", "UISceneDidActivateNotification", "UIApplicationDidBecomeActiveNotification"
                                 ])
