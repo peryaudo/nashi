@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: UIKit/SystemFont
 
-With the setting in effect, the Nashi-target judge reports 47/60 PASS and 13 FAIL. The system font is
+With the setting in effect, the Nashi-target judge reports 125/152 PASS and 27 FAIL: the 13 Latin measurements below,
+the 12 of "Japanese text", and two `navigation_font_*` probes that fail by the same advance widths and are listed in
+[UINavigationController](UINavigationController.md). The system font is
 the regular and bold face of Liberation Sans, which the probe host gives by the
 setting of T6 in `docs/spec/UIKit/UIFontTextStyles.md` from `conformance/fonts`; shaping
 uses the shared HarfBuzz backend. These measurements exceed the SystemFont width

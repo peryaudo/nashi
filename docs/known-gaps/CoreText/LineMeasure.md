@@ -39,6 +39,16 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
   during line or framesetter creation. The exceptions for line separators, zero-width default-ignorable characters and
   the U+2011 hyphen substitution are described in the spec memo.
 
+## The system font's `CTFont`
+
+The values of the system font's `CTFont` (name, metrics, the bounds of its `CTLine`) are not recorded. The call that would
+record them is `CTFontCreateUIFontForLanguage`
+(https://developer.apple.com/documentation/coretext/ctfontcreateuifontforlanguage(_:_:_:)), which the target does not declare.
+
+A `CTFont` by an unknown name is Helvetica on the oracle and the default system font on the target
+([system-font-fallback](../../spec/UIKit/system-font-fallback.md), A4). The probes of such a font, `UIKit/SystemFont/japanese_ctline_12`,
+`_17` and `_34`, stay with their goldens and fail; the values are in [the gaps of SystemFont](../UIKit/SystemFont.md).
+
 ## Proportional Latin fonts
 
 The oracle's app holds the two Liberation Sans files, not registered with the system (ADR-0296), and the probes

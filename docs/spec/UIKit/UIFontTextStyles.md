@@ -184,7 +184,8 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   gives the regular face resolved by T6.
   This font is the system font and not the face of that name, so `CTFontCopyPostScriptName` gives `NashiSystemFont-Regular` and
   `CTFontCopyFamilyName` gives `NashiSystemFont`, whatever file is set. The golden `font_name_matching` of that area records
-  that the fallback is none of the test faces; the oracle's own name is not recorded, and these names are Nashi's.
+  that the fallback is none of the test faces. The oracle's fallback is Helvetica (`UIKit/SystemFont/japanese_ctline_17`,
+  A4 of [system-font-fallback](system-font-fallback.md)); these names are Nashi's.
 - T9. The sources of the backend under `Sources/ObjCRuntime` use no `NSLock`, `FileManager` or other Foundation-only API where the value types are built
   without Foundation, or lie outside that build.
 - T10. Who gives the setting: for probes the environment of the probe host (`conformance/ProbeKit/Linux`, all four faces), for unit tests the test
