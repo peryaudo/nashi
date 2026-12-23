@@ -15,3 +15,15 @@
 - The keys and members whose pages name macOS only are not declared.
 - The value types of `textHighlightStyle`, `textHighlightColorScheme`, `textEffect`,
   `writingDirection` and `adaptiveImageGlyph` are not part of this area.
+
+## Public probes that stay failing
+
+In `conformance/probes/UIKit/TextAttributes/`:
+
+- `compile_NSUnderlineStyle_init_LineStyle` and `underline_from_line_style` wait for
+  `NSUnderlineStyle.init(_:)` over SwiftUI's `Text.LineStyle`.
+- `compile_NSTextAttachment_TextKit_conformances` waits for the conformances to
+  `NSTextAttachmentContainer`, `NSTextAttachmentLayout` and
+  `UIAccessibilityContentSizeCategoryImageAdjusting`.
+- `attachment_setting_file_wrapper` waits for Foundation's `FileWrapper`, which has no public
+  initializer yet (`init(regularFileWithContents:)`, `preferredFilename`).
