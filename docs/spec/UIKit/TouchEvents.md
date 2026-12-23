@@ -161,40 +161,53 @@ Tap recognizer
   general rule for discrete recognizers of D36, speak of one. See Q13.)
 - D45. `location(in:)` is the place of the first tap, for several fingers their middle [Tap]. nil means the window's coordinates [Rec].
 
-## Delivery of an injected tap (target only)
+## Delivery of a tap
 
 No public API makes a `UITouch` with a place and a phase inside the app, and a probe must not use any other (PROMPT.md
 §2.3a). On the oracle a real tap comes only from outside the app, from a UI test with `XCUICoordinate.tap()` [coord]. So no probe
-of this area delivers a touch, and none may claim to. `UIKit/TouchDeliveryOnOracle` makes the comparison later, with an app of our own.
+of this area delivers a touch. `Tests/TouchDeliveryApp` logs one tap per case; the oracle's recording of it is
+`Tests/TouchDeliveryApp/recorded-trees.json`, and `BuildTests.test_touch_delivery_matches_recording` replays it with `nashi tap`.
+The host's injection (PROMPT.md §8 L7) makes one touch, `began` and then `ended` at one point.
 
-On the target the host's event injection (PROMPT.md §8 L7) makes one touch, `began` and then `ended` at one point in the
-window's coordinates, and enters where a real event would, at `UIApplication.sendEvent(_:)`. From there it passes through hit-testing,
-recognizers and the chain. The injection knows nothing of the expected receiver, and it is not public API of UIKit.
+What the recording shows, by the ids of its steps:
 
-Unit tests written after the documentation show the following, and say in their text that they are not oracle results:
+- O1. Hit-testing and the delegate's two `shouldReceive` methods (event, then touch, recognizer by recognizer) come before
+  `UIApplication.sendEvent(_:)`; the application and the window get an event whose touch has its `view` (`plain`, `tap`).
+- O2. The shown windows are asked `hitTest(_:with:)` with the event from the front until one gives a view, and that window is
+  asked twice (every step, `passes-through`, `front-window-view`). The tapped window becomes the key window: the tree
+  captured after `front-window-view` is that window's.
+- O3. Actions are sent inside the window's `sendEvent(_:)` of the `ended` phase, before `touchesCancelled`, with the state
+  `ended`; afterwards the recognizers are `possible`. D36 says the next cycle of the run loop; the oracle does not wait (`tap`).
+  `UITouch.view` is still the view in that `touchesCancelled`, where D11 says nil.
+- O4. `gestureRecognizerShouldBegin(_:)` is asked of the hit view, not of the recognizer's view (`on-superview`,
+  `parent-and-child`), and before the delegate; a view that says no keeps the delegate from being asked (`view-refuses`).
+  It is not asked for a recognizer whose `cancelsTouchesInView` is false (`keeps-touches`).
+- O5. All recognizers are asked before any action: the hit view's first, then its ancestors' (`parent-and-child`). Two that
+  may recognize together are asked from the outer view inwards (`simultaneous`).
+- O6. Of two recognizers on one view the one added second wins (`two-on-one`); of one on a view and one on its superview,
+  the view's (`parent-and-child`). A recognizer that must wait for another to fail loses when the other wins, and wins when the
+  other is refused (`requires-failure`, `required-fails`, `delegate-requires`).
+- O7. Of two that recognize together, the first action comes before `touchesCancelled` and the second after it (`simultaneous`).
+  All pairs of one recognizer are sent before it, in the order they were added, a repeated pair once (`targets`).
+- O8. A recognizer that loses to another is `failed` and leaves `UITouch.gestureRecognizers`. One refused by
+  `shouldBegin` stays there while another wins (`required-fails`). With no winner all are `possible` and the list is empty
+  before the view gets `touchesEnded` (`delegate-refuses`, `view-refuses`). `UIEvent.touches(for:)` of a recognizer without
+  a touch is nil (`touch-refused`).
+- O9. Without `cancelsTouchesInView` the action comes first and `touchesEnded` after it, with the recognizer `possible` and
+  the touch's list empty (`keeps-touches`). Delayed touches of a recognized tap never arrive (`delays-began`); those of a
+  refused one arrive at the end as `touchesBegan` and `touchesEnded` with another `UIEvent`, which still finds the touch by the
+  recognizer (`delayed-then-fails`). `delaysTouchesEnded` false changed nothing under a cancelling recognizer (`no-ended-delay`).
+- O10. A view that leaves its window in `touchesBegan` is no longer `UITouch.view`; its recognizer is not asked, the superview's
+  fires and no view is asked (`leaves-in-began`). A view removed by the action still gets `touchesCancelled` with itself as
+  `view` (`removes-in-action`).
+- O11. The hit view gets `touchesBegan` and `touchesEnded` or `touchesCancelled`, and the calls pass the superviews, the view
+  controller, the window, the application and its delegate until an override keeps them (`nested`, `chain-stops`). The front
+  sibling is hit; a child outside its superview, and disabled, hidden and transparent views, are passed over. The touch has
+  phase `began` then `ended`, tap count 1, type `direct`, the same touch and event objects, no `touchesMoved`, timestamps
+  in order on the scale of `systemUptime`, and an empty recognizer list where no recognizer takes part.
 
-- T1. The event reaches the application's `sendEvent(_:)`, then the window's, then the view of `hitTest(_:with:)` (D19, D20). The window is asked
-  with the event. Where no subview can be hit at the point, the view is the window itself.
-- T2. That view gets `touchesBegan` and then `touchesEnded`, with a set of the one touch. Both callbacks see the same touch and
-  the same event (D9), the phases `began` and `ended` (D10), `view` and `window` (D11, D12), the type `direct` (D16), `tapCount` 1, locations
-  converted to the view asked for (D13), and an event of type `touches` that finds the touch by view, window and all (D18).
-- T3. Views that do not override the methods pass them up `next`; an override that does not call super ends it (D21, D28).
-- T4. A nested subview is hit before its superview, the front sibling before the one behind; hidden, disabled and transparent views are
-  passed over for what lies behind (D2 to D5).
-- T5. A tap recognizer on the hit view or on a superview of it sends each of its target and action pairs one message, with the
-  recognizer as the argument if the selector takes one, at the next turn of the run loop, and is `possible` again afterwards (D30, D36,
-  D37, D43). In the action `location(in:)` is the point of the tap (D45).
-- T6. With `cancelsTouchesInView` the view gets `touchesCancelled` and no `touchesEnded`; without it, or with a recognizer that is
-  disabled or was refused by its delegate, it gets `touchesEnded` (D34, D38, D40). `delaysTouchesBegan` keeps `touchesBegan` from the view (D35).
-
-Where the pages are silent or disagree, a unit test asserts nothing, and the implementation's choice is named in the gaps file.
-These points are: the order of the action and `touchesCancelled`, `touch.view` after recognition (D11), the order in which delegate and
-view are asked, which of several recognizers wins, and the number of hit tests for one tap.
-
-A tap recognizer that requires more than one tap or more than one finger needs limits that no page gives (D14, D44). Its
-properties work; a touch delivered to such a recognizer ends in `nashiUnimplemented("UITapGestureRecognizer.numberOfTapsRequired")` or
-`nashiUnimplemented("UITapGestureRecognizer.numberOfTouchesRequired")`, not in an invented time limit. A recognizer that is disabled or
-refused by its delegate gets no touch and does not trap.
+`UITapGestureRecognizer` with more than one tap or finger ends in `nashiUnimplemented` when a touch reaches it, for want of
+the limits of D14 and D44.
 
 ## Unspecified: confirm with a probe
 
@@ -260,7 +273,7 @@ Without a delivered touch: hit-testing and chain
 
 Delivered touches: not for a probe of this area
 
-Q12 to Q18 can be answered only under a real tap. They are kept here for `UIKit/TouchDeliveryOnOracle`; write no probe for them.
+Q12 to Q17 are answered under "Delivery of a tap". Q18 is open. No probe can answer them.
 
 - Q12. The log of a tap on a plain view without recognizers, over the application's and window's `sendEvent(_:)` where the host allows a
   subclass, hit-testing with the event given or nil, `touchesBegan` and `touchesEnded`, then the forwarded calls. In each callback: `phase`, `tapCount`,
@@ -323,7 +336,12 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
 
 - The button numbers from 66 to `Int.max` - 1 and from `Int.min` + 1 to -2 (see Q1 above). The target returns an empty mask for them,
   as for the recorded numbers on both sides; a recording of their masks would settle them.
-- Q12 to Q18: a test app of our own under a tap from outside, with the trees and the logs each question names, would settle them.
+- Q18, and a tap on an empty part of a front window (Q16): further taps of the test app would settle them.
+- The order among three or more recognizers, two winners on one view, recognizers of which only some recognize together, and
+  `delaysTouchesBegan` or `delaysTouchesEnded` false combined with `cancelsTouchesInView` false: further cells of the test app.
+  The target extends O5 to O7 by the order above, which is a choice where the recording is silent.
+- A view that leaves its window in `touchesEnded`, and cancellation by the system (D23): a tap with those causes.
+- Failure requirements that form a cycle: a cell with such a pair. The target fails every member of the cycle, a choice.
 - The limits of D44 (greatest duration, greatest movement, time between two taps): taps with a chosen duration, distance and pause,
   stepped across the limit; a single `tap()` cannot settle them.
 
@@ -345,7 +363,7 @@ storage, hit-testing boundaries and traversal, responder links and direct touch
 forwarding, recognizer attachment and ownership, idle state during configuration changes,
 point containment with eligibility flags, and action dispatch.
 
-Q12–Q18 have no probes, by the bounds of the area. The direct forwarding probes
+Q12–Q18 have no probes, by the bounds of the area; see "Delivery of a tap". The direct forwarding probes
 exercise Q10 only and provide no evidence about the delivery of a touch.
 
 ## Holdout coverage

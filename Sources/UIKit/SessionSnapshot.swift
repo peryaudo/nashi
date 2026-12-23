@@ -46,9 +46,8 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         window.layoutIfNeeded()
         guard window.bounds.contains(point) else { return .failure("tap lies outside the key window") }
         let screen = CGPoint(x: point.x + window.frame.minX, y: point.y + window.frame.minY)
-        let receiver = UIWindow.receiver(of: screen) ?? (window, point)
         // TouchEvents D15: a touch's time is on the scale of systemUptime.
-        UIApplication.shared.injectTap(at: receiver.point, in: receiver.window,
+        UIApplication.shared.injectTap(onScreenAt: screen, otherwise: window,
                                        timestamp: ProcessInfo.processInfo.systemUptime)
         return .success([])
     case .type(let text):

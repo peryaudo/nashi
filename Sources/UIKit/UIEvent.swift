@@ -9,6 +9,8 @@ internal import NashiRuntime
 open class UIEvent: NSObject {
     internal var touch: UITouch?
     internal var beganDelivered = false
+    // The recognizers of a delayed delivery, which the touch itself no longer lists.
+    internal var recognizers: [UIGestureRecognizer]?
     open var allTouches: Set<UITouch>? { touch.map { [$0] } }
     open var timestamp: TimeInterval { touch?.timestamp ?? 0 }
     open var type: EventType { touch == nil ? EventType(rawValue: -1)! : .touches }
@@ -16,7 +18,8 @@ open class UIEvent: NSObject {
     open func touches(for view: UIView) -> Set<UITouch>? { allTouches?.filter { $0.view === view } }
     open func touches(for window: UIWindow) -> Set<UITouch>? { allTouches?.filter { $0.window === window } }
     open func touches(for gesture: UIGestureRecognizer) -> Set<UITouch>? {
-        allTouches?.filter { $0.gestureRecognizers?.contains { $0 === gesture } == true }
+        let found = allTouches?.filter { (recognizers ?? $0.gestureRecognizers)?.contains { $0 === gesture } == true }
+        return found?.isEmpty == false ? found : nil
     }
 
     @frozen public struct EventType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {

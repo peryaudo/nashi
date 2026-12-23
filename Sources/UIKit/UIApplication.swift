@@ -115,13 +115,33 @@ open class UIApplication: UIResponder {
     open func sendEvent(_ event: UIEvent) { event.touch?.window?.sendEvent(event) }
     package func injectTap(at point: CGPoint, in window: UIWindow, timestamp: TimeInterval = 0) {
         precondition(point.x.isFinite && point.y.isFinite && timestamp.isFinite && timestamp >= 0)
-        let touch = UITouch()
+        let (touch, event) = tap(at: timestamp)
         touch.position = point
         touch.hitWindow = window
+        // TouchEvents O2: the window that is hit is asked twice.
+        _ = window.hitTest(point, with: event)
+        deliverTap(touch, with: event)
+    }
+    // A tap at a point of the screen; `window` takes it when no shown window is hit there.
+    internal func injectTap(onScreenAt point: CGPoint, otherwise window: UIWindow, timestamp: TimeInterval) {
+        precondition(point.x.isFinite && point.y.isFinite && timestamp.isFinite && timestamp >= 0)
+        let (touch, event) = tap(at: timestamp)
+        if !UIWindow.receiver(of: point, for: touch, with: event) {
+            touch.position = CGPoint(x: point.x - window.frame.minX, y: point.y - window.frame.minY)
+            touch.hitWindow = window
+        }
+        deliverTap(touch, with: event)
+    }
+    private func tap(at timestamp: TimeInterval) -> (UITouch, UIEvent) {
+        let touch = UITouch()
         touch.count = 1
         touch.time = timestamp
         let event = UIEvent()
         event.touch = touch
+        return (touch, event)
+    }
+    private func deliverTap(_ touch: UITouch, with event: UIEvent) {
+        touch.window?.beginTouch(touch, with: event)
         sendEvent(event)
         touch.currentPhase = .ended
         sendEvent(event)
@@ -134,6 +154,7 @@ open class UIApplication: UIResponder {
         touch.count = 1
         let event = UIEvent()
         event.touch = touch
+        window.beginTouch(touch, with: event)
         sendEvent(event)
         for point in points.dropFirst().dropLast() {
             touch.position = point

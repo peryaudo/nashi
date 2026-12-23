@@ -37,10 +37,15 @@ enum Log {
 
     static func point(_ value: CGPoint) -> String { "(\(Int(value.x.rounded())),\(Int(value.y.rounded())))" }
 
-    // Only the app's own recognizers have names; the system's are not listed.
+    // The app names its recognizers "r" and a number; the system's are not listed.
+    static func own(_ recognizer: UIGestureRecognizer) -> String? {
+        guard let name = recognizer.name, name.first == "r", name.dropFirst().first?.isNumber == true else { return nil }
+        return name
+    }
+
     static func recognizers(_ values: [UIGestureRecognizer]?) -> String {
         guard let values else { return "nil" }
-        return "[" + values.compactMap(\.name).joined(separator: ",") + "]"
+        return "[" + values.compactMap(own).joined(separator: ",") + "]"
     }
 
     static func states(_ view: UIView?) -> String {
@@ -48,7 +53,7 @@ enum Log {
         var cursor = view
         while let current = cursor {
             for recognizer in current.gestureRecognizers ?? [] {
-                if let name = recognizer.name { result.append("\(name)=\(recognizer.state.rawValue)") }
+                if let name = own(recognizer) { result.append("\(name)=\(recognizer.state.rawValue)") }
             }
             cursor = current.superview
         }
@@ -77,7 +82,7 @@ enum Log {
             text += " all=\(event.allTouches?.count ?? -1) forView=\(event.touches(for: view)?.count ?? -1)"
             if let window = found.window { text += " forWindow=\(event.touches(for: window)?.count ?? -1)" }
             for recognizer in view.gestureRecognizers ?? [] {
-                if let name = recognizer.name { text += " for.\(name)=\(event.touches(for: recognizer)?.count ?? -1)" }
+                if let name = Log.own(recognizer) { text += " for.\(name)=\(event.touches(for: recognizer)?.count ?? -1)" }
             }
         } else {
             text += " event=nil"
@@ -118,7 +123,7 @@ final class LogView: UIView {
         if forwards { super.touchesCancelled(touches, with: event) }
     }
     override func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-        guard let name = gestureRecognizer.name else { return super.gestureRecognizerShouldBegin(gestureRecognizer) }
+        guard let name = Log.own(gestureRecognizer) else { return super.gestureRecognizerShouldBegin(gestureRecognizer) }
         Log.line("\(label) viewShouldBegin \(name)")
         return begins
     }
@@ -152,6 +157,14 @@ final class LogWindow: UIWindow {
         if passesThrough, !(found is LogView) || found === rootViewController?.view { found = nil }
         if event != nil { Log.line("\(label) hitTest \(Log.point(point)) -> \(Log.name(found))") }
         return found
+    }
+    override func becomeKey() {
+        super.becomeKey()
+        Log.line("\(label) becomeKey")
+    }
+    override func resignKey() {
+        super.resignKey()
+        Log.line("\(label) resignKey")
     }
     override func sendEvent(_ event: UIEvent) {
         guard event.type == .touches, let touch = event.allTouches?.first else {

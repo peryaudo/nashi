@@ -1401,12 +1401,13 @@ open class UIWindow: UIView {
         }
     }
     // A tap on the screen goes to the frontmost shown window that it hits.
-    internal static func receiver(of point: CGPoint) -> (window: UIWindow, point: CGPoint)? {
+    internal static func receiver(of point: CGPoint, for touch: UITouch, with event: UIEvent) -> Bool {
         for window in shownWindows.reversed().compactMap(\.window) where !window.isHidden {
-            let local = CGPoint(x: point.x - window.frame.minX, y: point.y - window.frame.minY)
-            if window.hitTest(local, with: nil) != nil { return (window, local) }
+            touch.position = CGPoint(x: point.x - window.frame.minX, y: point.y - window.frame.minY)
+            touch.hitWindow = window
+            if window.hitTest(touch.position, with: event) != nil { return true }
         }
-        return nil
+        return false
     }
     internal weak var focusedResponder: UIResponder? { didSet { Self.updateKeyboard() } }
     private var controller: UIViewController?
@@ -1623,96 +1624,161 @@ open class UIWindow: UIView {
     }
     private let windowResponder = WindowResponder()
     open override var next: UIResponder? { windowScene ?? windowResponder }
+    // TouchEvents O1: the view and the recognizers of a touch are settled before the event is sent.
+    internal func beginTouch(_ touch: UITouch, with event: UIEvent) {
+        guard let hit = hitTest(touch.position, with: event) else { return }
+        touch.hitView = hit
+        var candidates: [UIGestureRecognizer] = []
+        var cursor: UIView? = hit
+        while let view = cursor {
+            candidates.append(contentsOf: view.gestureRecognizers ?? [])
+            cursor = view.superview
+        }
+        touch.recognizers = candidates.filter { rec in
+            rec.isEnabled && (rec.delegate?.gestureRecognizer?(rec, shouldReceive: event) ?? true)
+                && (rec.delegate?.gestureRecognizer?(rec, shouldReceive: touch) ?? true)
+        }
+        for rec in touch.recognizers ?? [] { rec.activeTouch = touch }
+    }
     open func sendEvent(_ event: UIEvent) {
         guard let touch = event.touch else { return }
         switch touch.phase {
         case .began:
-            guard let hit = hitTest(touch.position, with: event) else { return }
-            touch.hitView = hit
-            var candidates: [UIGestureRecognizer] = []
-            var cursor: UIView? = hit
-            while let view = cursor {
-                candidates.append(contentsOf: view.gestureRecognizers ?? [])
-                cursor = view.superview
-            }
-            touch.recognizers = candidates.filter { rec in
-                rec.isEnabled && (rec.delegate?.gestureRecognizer?(rec, shouldReceive: event) ?? true)
-                    && (rec.delegate?.gestureRecognizer?(rec, shouldReceive: touch) ?? true)
-            }
-            for rec in touch.recognizers ?? [] { rec.activeTouch = touch }
+            if canBecomeKey, !isKeyWindow { makeKey() }
+            guard let hit = touch.view else { return }
             if !(touch.recognizers ?? []).contains(where: { $0.delaysTouchesBegan }) {
                 event.beganDelivered = true
                 hit.touchesBegan([touch], with: event)
             }
+            forgetRemovedView(of: touch)
         case .moved:
             if event.beganDelivered { touch.view?.touchesMoved([touch], with: event) }
         case .cancelled:
             if event.beganDelivered { touch.view?.touchesCancelled([touch], with: event) }
-            for recognizer in touch.recognizers ?? [] { recognizer.activeTouch = nil }
+            for recognizer in touch.recognizers ?? [] { recognizer.finish(touch) }
             touch.hitView = nil
         case .ended:
-            let hit = touch.view
-            var eligible: [UIGestureRecognizer] = []
-            for rec in touch.recognizers ?? [] {
-                guard rec.isEnabled, let tap = rec as? UITapGestureRecognizer else { rec.activeTouch = nil; continue }
-                guard rec.delegate?.gestureRecognizerShouldBegin?(rec) ?? true,
-                      rec.view?.gestureRecognizerShouldBegin(rec) ?? true else { rec.activeTouch = nil; continue }
-                if tap.numberOfTapsRequired > 1 { nashiUnimplemented("UITapGestureRecognizer.numberOfTapsRequired") }
-                if tap.numberOfTouchesRequired > 1 { nashiUnimplemented("UITapGestureRecognizer.numberOfTouchesRequired") }
-                if tap.numberOfTapsRequired == 1 && tap.numberOfTouchesRequired == 1 {
-                    eligible.append(rec)
-                } else { rec.activeTouch = nil }
-            }
-            // D39: failure dependencies are determined anew for each attempt.
-            var dependencies: [ObjectIdentifier: [UIGestureRecognizer]] = [:]
-            for rec in eligible {
-                dependencies[ObjectIdentifier(rec)] = eligible.filter { other in
-                    guard other !== rec else { return false }
-                    let requires = rec.delegate?.gestureRecognizer?(rec, shouldRequireFailureOf: other) ?? false
-                    let requiredBy = other.delegate?.gestureRecognizer?(other, shouldBeRequiredToFailBy: rec) ?? false
-                    return requires || requiredBy || rec.requiredRecognizers.contains { $0 === other }
-                }
-            }
-            var winners: [UIGestureRecognizer] = []
-            var pending = eligible
-            while let index = pending.firstIndex(where: { rec in
-                let required = dependencies[ObjectIdentifier(rec)] ?? []
-                return !required.contains { other in pending.contains { $0 === other } }
-            }) {
-                let rec = pending.remove(at: index)
-                let required = dependencies[ObjectIdentifier(rec)] ?? []
-                let blocked = required.contains { other in winners.contains { $0 === other } }
-                let simultaneous = winners.allSatisfy { other in
-                    (rec.delegate?.gestureRecognizer?(rec, shouldRecognizeSimultaneouslyWith: other) ?? false)
-                    || (other.delegate?.gestureRecognizer?(other, shouldRecognizeSimultaneouslyWith: rec) ?? false)
-                }
-                if !blocked && simultaneous && rec.isEnabled && rec.activeTouch === touch {
-                    winners.append(rec)
-                    rec.recognize()
-                } else { rec.activeTouch = nil }
-            }
-            // A cycle cannot resolve by recognition of any of its members.
-            for rec in pending { rec.activeTouch = nil }
-            let suppressDelayedTouches = !event.beganDelivered && winners.contains { $0.delaysTouchesBegan }
-            if suppressDelayedTouches || winners.contains(where: { $0.cancelsTouchesInView }) {
-                if event.beganDelivered {
-                    touch.currentPhase = .cancelled
-                    hit?.touchesCancelled([touch], with: event)
-                }
-                touch.hitView = nil
-            } else {
-                if !event.beganDelivered {
-                    touch.currentPhase = .began
-                    hit?.touchesBegan([touch], with: event)
-                    touch.currentPhase = .ended
-                }
-                hit?.touchesEnded([touch], with: event)
-                // TextInput D12: a tap focuses a field.
-                if let field = hit as? UITextField, field.bounds.contains(touch.location(in: field)) {
-                    _ = field.becomeFirstResponder()
-                }
-            }
+            forgetRemovedView(of: touch)
+            end(touch, with: event)
         default: nashiUnimplemented("UIWindow.sendEvent(_:)")
+        }
+    }
+    // TouchEvents O10: a view that left the window is no longer the touch's view.
+    private func forgetRemovedView(of touch: UITouch) {
+        if let view = touch.hitView, !holds(view) { touch.hitView = nil }
+    }
+    private func holds(_ view: UIView) -> Bool { view === self || view.window === self }
+    private func end(_ touch: UITouch, with event: UIEvent) {
+        let hit = touch.view
+        let collected = touch.recognizers ?? []
+        var attached: [UITapGestureRecognizer] = []
+        for rec in collected {
+            if let tap = rec as? UITapGestureRecognizer, tap.isEnabled, tap.view.map(holds) == true {
+                attached.append(tap)
+            } else {
+                rec.finish(touch)
+                touch.recognizers?.removeAll { $0 === rec }
+            }
+        }
+        func together(_ rec: UIGestureRecognizer, _ other: UIGestureRecognizer) -> Bool {
+            (rec.delegate?.gestureRecognizer?(rec, shouldRecognizeSimultaneouslyWith: other) ?? false)
+                || (other.delegate?.gestureRecognizer?(other, shouldRecognizeSimultaneouslyWith: rec) ?? false)
+        }
+        // TouchEvents O5: the views from the hit view outwards, or from the outermost when all recognize together.
+        var byView: [[UITapGestureRecognizer]] = []
+        for rec in attached {
+            if byView.last?.first?.view === rec.view { byView[byView.count - 1].append(rec) } else { byView.append([rec]) }
+        }
+        let allTogether = attached.count > 1 && attached.indices.allSatisfy { index in
+            attached[(index + 1)...].allSatisfy { together(attached[index], $0) }
+        }
+        if allTogether { byView.reverse() }
+        var willing: [[UITapGestureRecognizer]] = []
+        for group in byView {
+            willing.append(group.filter { rec in
+                // TouchEvents O4: the hit view is asked first, and only for a recognizer that cancels touches.
+                let begins = (!rec.cancelsTouchesInView || hit?.gestureRecognizerShouldBegin(rec) ?? true)
+                    && (rec.delegate?.gestureRecognizerShouldBegin?(rec) ?? true)
+                guard begins else { rec.state = .failed; return false }
+                if rec.numberOfTapsRequired > 1 { nashiUnimplemented("UITapGestureRecognizer.numberOfTapsRequired") }
+                if rec.numberOfTouchesRequired > 1 { nashiUnimplemented("UITapGestureRecognizer.numberOfTouchesRequired") }
+                return rec.numberOfTapsRequired == 1 && rec.numberOfTouchesRequired == 1
+            })
+        }
+        // TouchEvents O6: of one view's recognizers the one added last goes first.
+        var pending: [UIGestureRecognizer] = willing.flatMap { allTogether ? $0 : $0.reversed() }
+        // D39: failure dependencies are determined anew for each attempt.
+        var dependencies: [ObjectIdentifier: [UIGestureRecognizer]] = [:]
+        for rec in pending {
+            dependencies[ObjectIdentifier(rec)] = pending.filter { other in
+                guard other !== rec else { return false }
+                let requires = rec.delegate?.gestureRecognizer?(rec, shouldRequireFailureOf: other) ?? false
+                let requiredBy = other.delegate?.gestureRecognizer?(other, shouldBeRequiredToFailBy: rec) ?? false
+                return requires || requiredBy || rec.requiredRecognizers.contains { $0 === other }
+            }
+        }
+        var winners: [UIGestureRecognizer] = []
+        func lose(_ rec: UIGestureRecognizer) {
+            rec.state = .failed
+            rec.activeTouch = nil
+            touch.recognizers?.removeAll { $0 === rec }
+        }
+        var lost: [UIGestureRecognizer] = []
+        while let index = pending.firstIndex(where: { rec in
+            let required = dependencies[ObjectIdentifier(rec)] ?? []
+            return !required.contains { other in pending.contains { $0 === other } }
+        }) {
+            let rec = pending.remove(at: index)
+            let required = dependencies[ObjectIdentifier(rec)] ?? []
+            let blocked = required.contains { other in winners.contains { $0 === other } }
+            if !blocked && winners.allSatisfy({ together(rec, $0) }) && rec.isEnabled && rec.activeTouch === touch {
+                winners.append(rec)
+            } else {
+                lose(rec)
+                lost.append(rec)
+            }
+        }
+        // A cycle cannot resolve by recognition of any of its members.
+        for rec in pending {
+            lose(rec)
+            lost.append(rec)
+        }
+        for rec in winners { rec.state = .recognized }
+        // A recognizer whose touch an earlier action gave up sends nothing.
+        func send(_ rec: UIGestureRecognizer) {
+            if rec.activeTouch === touch, rec.state == .recognized { rec.sendActions() }
+        }
+        func finishAll() { for rec in collected { rec.finish(touch) } }
+        let suppressDelayedTouches = !event.beganDelivered && winners.contains { $0.delaysTouchesBegan }
+        if suppressDelayedTouches || winners.contains(where: { $0.cancelsTouchesInView }) {
+            // TouchEvents O3, O7: the first action comes before the cancellation, any further one after it.
+            winners.first.map(send)
+            if event.beganDelivered {
+                touch.currentPhase = .cancelled
+                hit?.touchesCancelled([touch], with: event)
+            }
+            winners.dropFirst().forEach(send)
+            touch.hitView = nil
+            finishAll()
+            return
+        }
+        winners.forEach(send)
+        finishAll()
+        if !collected.isEmpty { touch.recognizers = [] }
+        var delivery = event
+        if !event.beganDelivered {
+            // TouchEvents O9: delayed touches arrive with an event of their own.
+            delivery = UIEvent()
+            delivery.touch = touch
+            delivery.recognizers = collected
+            touch.currentPhase = .began
+            hit?.touchesBegan([touch], with: delivery)
+            touch.currentPhase = .ended
+        }
+        hit?.touchesEnded([touch], with: delivery)
+        // TextInput D12: a tap focuses a field.
+        if let field = hit as? UITextField, field.bounds.contains(touch.location(in: field)) {
+            _ = field.becomeFirstResponder()
         }
     }
     open func makeKeyAndVisible() {

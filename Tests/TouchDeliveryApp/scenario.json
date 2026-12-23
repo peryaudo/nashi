@@ -32,8 +32,7 @@
     {"id": "leaves-in-began", "action": "tap", "point": [0.746269, 0.755149], "wait": {"snapshot": {"fixtures": [], "changed": true}}},
     {"id": "delayed-then-fails", "action": "tap", "point": [0.248756, 0.814645], "wait": {"snapshot": {"fixtures": [], "changed": true}}},
     {"id": "delegate-requires", "action": "tap", "point": [0.746269, 0.814645], "wait": {"snapshot": {"fixtures": [], "changed": true}}},
-    {"id": "front-window-view", "action": "tap", "point": [0.149254, 0.874142], "wait": {"snapshot": {"fixtures": [], "changed": true}}},
-    {"id": "front-window-empty", "action": "tap", "point": [0.348259, 0.874142], "wait": {"snapshot": {"fixtures": [], "changed": true}}},
-    {"id": "passes-through", "action": "tap", "point": [0.845771, 0.874142], "wait": {"snapshot": {"fixtures": [], "changed": true}}}
+    {"id": "passes-through", "action": "tap", "point": [0.845771, 0.874142], "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "front-window-view", "action": "tap", "point": [0.149254, 0.874142], "wait": {"snapshot": {"fixtures": [], "changed": true}}}
   ]
 }

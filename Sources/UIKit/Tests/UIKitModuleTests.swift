@@ -4866,7 +4866,8 @@ final class UIKitTouchDeliveryTests: XCTestCase {
                 receiver.phases = []
                 app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
                 precondition(receiver.phases == [.began, .cancelled])
-                precondition(action.count == 0 && secondAction.count == 0)
+                // TouchEvents O3: the oracle records the action before the injected touch is over.
+                precondition(action.count == 1 && secondAction.count == 1 && rec.state == .possible)
                 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
                 precondition(action.count == 1 && secondAction.count == 1 && rec.state == .possible)
                 rec.cancelsTouchesInView = false
@@ -4913,7 +4914,7 @@ final class UIKitTouchDeliveryTests: XCTestCase {
                 receiver.expectedPosition = nextPoint
                 app.injectTap(at: nextPoint, in: window)
                 receiver.expectedPosition = CGPoint(x: 15, y: 15)
-                precondition(action.count == 4 && secondAction.count == 4)
+                precondition(action.count == 6 && secondAction.count == 6 && action.nextLocations.isEmpty)
                 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
                 precondition(action.count == 6 && secondAction.count == 6 && action.nextLocations.isEmpty)
                 precondition(rec.state == .possible && rec.numberOfTouches == 0)
