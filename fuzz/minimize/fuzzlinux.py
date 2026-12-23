@@ -22,7 +22,7 @@ GENERATOR = "Generator"
 # One launch runs a whole batch, so a batch gets what a probe gets for itself, many times over.
 DEFAULT_TIMEOUT = 360.0
 MAX_GENERATED = 1000
-TARGET_MODULES = frozenset({"Foundation", "CoreGraphics"})
+TARGET_MODULES = frozenset({"Foundation", "CoreGraphics", "CoreText"})
 TARGET_OUT = (".build", "nashi-target")
 TARGET_WITHOUT = tuple(name for name, group in target.PROBE_SETS.items() if group not in target.TARGET_SETS)
 
@@ -329,7 +329,7 @@ def judge_regressions(root, prefix=None, timeout=DEFAULT_TIMEOUT, **options):
                  "cases": [{"id": name, "ops": document["case"]["ops"]} for name, document in sorted(cases.items())]}
         outcomes = run(root, module, batch=batch, timeout=timeout, **options)["cases"]
         for name, document in sorted(cases.items()):
-            details = fuzzlib.differences({"status": fuzzlib.OK, "record": document["expected"]}, outcomes[name])
+            details = fuzzlib.differences({"status": fuzzlib.OK, "record": document["expected"]}, outcomes[name], module)
             if outcomes[name]["status"] != fuzzlib.OK:
                 details += outcomes[name]["detail"].splitlines()[-5:]
             entries.append({"id": "%s/%s" % (module, name), "result": "FAIL" if details else "PASS", "details": details})

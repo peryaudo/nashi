@@ -31,6 +31,7 @@ Linux probe runner in `conformance/ProbeKit/Linux/README.md`.
 | `minimize` | the minimizer's command |
 | `tests/test_fuzz.py` | tests of all of it against stand-ins; run by `tools/conform --ratchet` before the self-checks, and so by `make check` in a full run |
 | `tests/test_coregraphics.py` | a difference planted in a CoreGraphics path sequence is found and minimized; run with `test_fuzz.py` |
+| `tests/test_coretext.py` | the 0.5 point of a width or height in CoreText's cases; run with `test_fuzz.py` |
 | `../<Module>/run` | the fuzz run of one module |
 | `../<Module>/check.py` | the self-check of one module's fuzzer ("Self-check") |
 
@@ -86,7 +87,8 @@ last such line names no case of the batch, the host ended outside every case, an
 until the case whose runs disagree stands alone, which is `unstable`.
 
 A finding compares the two: `same`; `diff`, when the records differ by the rules of PROMPT.md
-§7.3 (`tools/comparator/compare.py`) or the case ended the host on Linux only; `simulator_crash`,
+§7.3 (`tools/comparator/compare.py`; in the cases of CoreText, whose records are text measurements with
+the test fonts, a number under `width`, `height` or `size` may differ by 0.5 point) or the case ended the host on Linux only; `simulator_crash`,
 when the case ended the simulator's host, whatever Linux did: there is nothing to compare with,
 and the input goes to the generator's exclusion rules (§7.7); `unstable`.
 

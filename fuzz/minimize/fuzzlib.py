@@ -51,6 +51,9 @@ OK = "ok"
 LINUX_ENDED = ("trap", "crash", "timeout")
 MAC_ENDED = ("crash", "timeout")
 UNSTABLE = "unstable"
+# Modules whose cases are text measurements with the test fonts: a width or a height in their records
+# may differ by what PROMPT.md §7.3 allows such a measurement, and everything else is exact.
+TEXT_MODULES = frozenset({"CoreText"})
 
 
 class Unusable(Exception):
@@ -195,7 +198,7 @@ def last_case(log):
     return None
 
 
-def differences(mac, linux):
+def differences(mac, linux, module=None):
     """The differences between what the simulator recorded for a case and the Linux outcome, by
     the rules of PROMPT.md §7.3; an empty list when they agree."""
     if linux["status"] != OK:
@@ -203,7 +206,11 @@ def differences(mac, linux):
     out = []
     try:
         golden, actual = (compare.loads(json.dumps(dict(side["record"], key="case"))) for side in (mac, linux))
-        compare.compare_record(golden, actual, "case", out, system_font=False, jpeg=False)
+        if module in TEXT_MODULES and golden.get("kind") == actual.get("kind") == "value":
+            compare.walk(golden["value"], actual["value"], "case.value", out,
+                         key_rule=lambda key: compare.TEXT_SIZE if key in compare.SIZE_KEYS else None)
+        else:
+            compare.compare_record(golden, actual, "case", out, system_font=False, jpeg=False)
     except (ValueError, compare.Malformed) as error:
         out.append("malformed record: %s" % error)
     except decimal.DecimalException as error:
@@ -213,7 +220,7 @@ def differences(mac, linux):
     return out
 
 
-def judge(cases, linux, mac):
+def judge(cases, linux, mac, module=None):
     """One finding for each case: `same`, `diff`, `simulator_crash` (the case ended the
     simulator's host, so there is nothing to compare with), or `unstable` (three runs of the
     simulator did not record the same)."""
@@ -228,7 +235,7 @@ def judge(cases, linux, mac):
         elif mac[identifier]["status"] == UNSTABLE:
             finding["result"] = "unstable"
         else:
-            finding["differences"] = differences(mac[identifier], linux[identifier])
+            finding["differences"] = differences(mac[identifier], linux[identifier], module)
             finding["result"] = "diff" if finding["differences"] else "same"
         findings.append(finding)
     return findings
@@ -378,7 +385,7 @@ class Sides:
         found, refused = [], []
         # Every part is run on Linux first, so that none waits there for the simulator's turn.
         for part, linux in list(self.linux_parts(name, cases, seeds, self.too_large, refused)):
-            found += judge(part, linux, self.simulator(part))
+            found += judge(part, linux, self.simulator(part), self.module)
         if refused:
             with self.lock:
                 self.too_large = min(refused + ([] if self.too_large is None else [self.too_large]))
