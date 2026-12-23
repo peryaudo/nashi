@@ -5,13 +5,15 @@ internal import FoundationEssentials
 
 public func CGImageSourceCreateThumbnailAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CGImage? {
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
+    let requested = options
+    let options = options?.propertyValues
     let always = options?[kCGImageSourceCreateThumbnailFromImageAlways] as? Bool
     let ifAbsent = options?[kCGImageSourceCreateThumbnailFromImageIfAbsent] as? Bool
     let limit = thumbnailLimit(options?[kCGImageSourceThumbnailMaxPixelSize])
     // U64: a limit with both ways of making a thumbnail turned off gives none.
     if limit != nil && always == false && ifAbsent == false { return nil }
     // A thumbnail needs pixels to be made from.
-    guard let image = CGImageSourceCreateImageAtIndex(source, index, options),
+    guard let image = CGImageSourceCreateImageAtIndex(source, index, requested),
           image.dataProvider?.nashiBytes != nil else { return nil }
 
     var width = Double(image.width), height = Double(image.height)
@@ -19,7 +21,7 @@ public func CGImageSourceCreateThumbnailAtIndex(_ source: CGImageSource, _ index
     var reshaped = false
     if options?[kCGImageSourceCreateThumbnailWithTransform] as? Bool == true,
        let type = CGImageSourceGetType(source), type == "public.png" || type == "public.jpeg",
-       let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil) {
+       let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil)?.propertyValues {
         orientation = properties[kCGImagePropertyOrientation] as? Int ?? 1
         if let x = properties[kCGImagePropertyDPIWidth] as? Double,
            let y = properties[kCGImagePropertyDPIHeight] as? Double, x > 0, y > 0, x != y {

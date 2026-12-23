@@ -20,7 +20,7 @@ private let destinationProgram = #"""
     func write(_ type: String, _ images: [CGImage], count: Int? = nil, _ properties: [String: Any]? = nil) -> (Bool, Data) {
         let data = NSMutableData()
         let destination = CGImageDestinationCreateWithData(data as CFMutableData, type, count ?? images.count, nil)!
-        for image in images { CGImageDestinationAddImage(destination, image, properties) }
+        for image in images { CGImageDestinationAddImage(destination, image, properties as CFDictionary?) }
         let finalized = CGImageDestinationFinalize(destination)
         return (finalized, data as Data)
     }
@@ -90,7 +90,7 @@ private let destinationProgram = #"""
     func copy(_ data: Data, to type: String, _ properties: [String: Any]? = nil) -> Data {
         let result = NSMutableData()
         let copy = CGImageDestinationCreateWithData(result as CFMutableData, type, 1, nil)!
-        CGImageDestinationAddImageFromSource(copy, CGImageSourceCreateWithData(data as CFData, nil)!, 0, properties)
+        CGImageDestinationAddImageFromSource(copy, CGImageSourceCreateWithData(data as CFData, nil)!, 0, properties as CFDictionary?)
         precondition(CGImageDestinationFinalize(copy))
         return result as Data
     }
@@ -106,7 +106,7 @@ private let destinationProgram = #"""
     // Images written in different sizes leave only the first.
     let uneven = NSMutableData()
     let both = CGImageDestinationCreateWithData(uneven as CFMutableData, "public.png", 2, nil)!
-    CGImageDestinationAddImage(both, opaque, [kCGImageDestinationImageMaxPixelSize: 24])
+    CGImageDestinationAddImage(both, opaque, [kCGImageDestinationImageMaxPixelSize: 24] as CFDictionary)
     CGImageDestinationAddImage(both, opaque, nil)
     let finalized = CGImageDestinationFinalize(both)
     print("uneven", finalized, CGImageSourceGetCount(CGImageSourceCreateWithData(uneven as CFData, nil)!),

@@ -3,8 +3,8 @@
 // CoreFoundation is built by Sources/ObjCRuntime/build-frameworks. It shows the Core Foundation
 // type names that CoreGraphics declares, and declares functions over them.
 @_exported import class CoreGraphics.CFData
+@_exported import class CoreGraphics.CFDictionary
 @_exported import class CoreGraphics.CFMutableData
-@_exported import typealias CoreGraphics.CFDictionary
 @_exported import typealias CoreGraphics.CFIndex
 @_exported import typealias CoreGraphics.CFString
 @_exported import typealias CoreGraphics.CFTypeID

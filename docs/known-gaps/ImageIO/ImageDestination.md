@@ -23,19 +23,9 @@
 ## On the Nashi target
 
 `ImageIO/ImageDestination` is in `conformance/TARGET_AREAS.txt`. The writer is
-`Sources/ImageIO/ImageDestination.swift`. 390 of the 451 public probes pass. The other 61 are these.
+`Sources/ImageIO/ImageDestination.swift`. 442 of the 451 public probes pass. The other 9 are these.
 
-### Orientation given as a floating-point number
-
-`{png,jpeg}_property_orientation_0` to `_9` and their `_dpi` forms (40 probes),
-`{png,jpeg}_orientation_conflict{,_dpi}` (4) and `{png,jpeg}_set_{before,after}{,_dpi}` (8).
-The probes write `[orientation: 6, quality: 1.0] as CFDictionary`. With Apple's SDK the literal is a
-dictionary of `Double`, and the oracle records no `Orientation` (U20). On the target `CFDictionary` is
-`[AnyHashable: Any]` (`CoreGraphics`), which types the literal itself: the orientation is an `Int`, and
-the target writes and reads back `Orientation`. The writer cannot tell the two apart. The `_int` and
-`_double` forms of these probes pass.
-
-### Other differences
+### Differences
 
 | Probe | Oracle | Target | Cause |
 |---|---|---|---|
@@ -46,6 +36,21 @@ the target writes and reads back `Orientation`. The writer cannot tell the two a
 | `png_layout_mask` | `ProfileName` Generic Gray Gamma 2.2 Profile | none | `png_layout_gray_alpha`, the same layout, has no name; no golden says what the file holds. |
 | `png_layout_cmyk`, `jpeg_layout_cmyk` | drawn (184,114,117) | trap in finalize | Needs the conversion of Apple's CMYK profile. |
 | `reflected_names` | `__C.CGImageDestinationRef` | `ImageIO.CGImageDestination` | Swift's name of a class whose Objective-C name differs. |
+
+### Core Foundation types
+
+`CFDictionary` is the reference type that `NSDictionary` bridges with (ADR-0306). Two names are not:
+
+- `CFMutableDictionary` is not declared. It needs an `api-docs` entry with a compile probe, a typedef
+  marked `objc_bridge_mutable(NSMutableDictionary)` in `CoreGraphics/CFDictionary.h` and, to be of use,
+  the functions that change one.
+- `CFArray` is Foundation's `NSArray`. A reference type of its own needs the same header form, a
+  conversion at each place that returns or takes one (`CoreText`, `ImageIO`, `CGGradient`, whose
+  initializer takes any `Sequence`), equality and hashing as `NSArray`'s, and a probe of the
+  reflected name `__C.CFArrayRef`.
+
+`CFDictionary` has no `Equatable` or `Hashable` conformance: each needs `api-docs` entries with compile
+probes.
 
 ### Traps
 
@@ -63,10 +68,6 @@ keys that no probe sets.
 
 Each needs a changed or new probe and an oracle answer. The item's goal admits neither.
 
-- Orientation literals. Writing `6.0` in the 52 probes of "Orientation given as a floating-point
-  number" would pass a `Double` on both platforms. Until then, a floating-point
-  `kCGImagePropertyOrientation` given with an explicit type is observed only for the value 6, in the
-  `_double` probes.
 - JPEG quality 0, 0.1, 0.5, 1 and unset: the quantization tables (DQT) and sampling factors of the
   written file, read by a marker parser in the probe. The goldens do not record them.
 - PNG from an image mask and from a gray-alpha image: the chunk types and the bodies of `iCCP`,

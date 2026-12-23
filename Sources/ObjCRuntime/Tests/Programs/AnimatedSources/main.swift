@@ -21,7 +21,7 @@ struct Seen: Equatable {
     var pixels: [[UInt8]]
 }
 func see(_ source: CGImageSource, _ index: Int, _ points: [(Int, Int)]) -> Seen? {
-    guard let image = CGImageSourceCreateImageAtIndex(source, index, [kCGImageSourceShouldCache: false]),
+    guard let image = CGImageSourceCreateImageAtIndex(source, index, [kCGImageSourceShouldCache: false] as CFDictionary),
           image.width == 8, image.height == 8, image.bytesPerRow == 32,
           let bytes = image.dataProvider?.data as Data? else { return nil }
     return Seen(alpha: image.alphaInfo, pixels: points.map { x, y in (0..<4).map { bytes[y * 32 + x * 4 + $0] } })

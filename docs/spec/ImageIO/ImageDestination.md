@@ -466,3 +466,10 @@ orientation values and identify the origins of derived text metadata.
 The U28 animation probes distinguish destination dictionary replacement
 from merging and the effect of setting the loop count before and after
 adding images. Their committed goldens are cited in the observations above.
+
+A literal cast to `CFDictionary` takes its types from the bridge with `NSDictionary`, so an integer
+beside a floating-point value is a `Double` (ADR-0306). The loop count of an animated PNG counts as a
+`Double` too: `png_animation_destination_delay` sets 3 beside a delay of 0.1 and reads back 3.
+
+Not probed: a loop count that is not whole, not finite or outside `Int` is ignored; a probe would set
+2.5, NaN and 1e30 and read the container's `LoopCount`.

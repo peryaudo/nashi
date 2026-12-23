@@ -134,8 +134,8 @@ final class GIFAnimation: ImageSourceAnimation {
         count = delays.count
     }
 
-    var containerProperties: CFDictionary? {
-        var properties: CFDictionary = [kCGImagePropertyFileSize: bytes.count]
+    var containerProperties: PropertyValues? {
+        var properties: PropertyValues = [kCGImagePropertyFileSize: bytes.count]
         // U61: the size alone before the file opens, nothing while it lacks its end.
         guard let screen else { return properties }
         guard ended else { return nil }
@@ -145,13 +145,13 @@ final class GIFAnimation: ImageSourceAnimation {
             kCGImagePropertyGIFHasGlobalColorMap: screen.globalColors,
             kCGImagePropertyGIFLoopCount: loopCount,
             kCGImagePropertyGIFFrameInfoArray: delays.map { frameTiming($0 ?? 0) },
-        ] as CFDictionary
+        ] as PropertyValues
         return properties
     }
 
-    func properties(at index: Int) -> CFDictionary {
+    func properties(at index: Int) -> PropertyValues {
         guard let screen, delays.indices.contains(index) else { return [:] }
-        var properties: CFDictionary = [
+        var properties: PropertyValues = [
             kCGImagePropertyPixelWidth: screen.width,
             kCGImagePropertyPixelHeight: screen.height,
             kCGImagePropertyDepth: 8,

@@ -84,7 +84,7 @@ public final class CGImageDestination: Hashable {
         guard !finalized else { return }
         // U28: the loop count is the one set before the first image.
         if images.isEmpty, let png = properties[kCGImagePropertyPNGDictionary] as? [AnyHashable: Any],
-           let count = integer(png[kCGImagePropertyAPNGLoopCount]) {
+           let count = wholeNumber(png[kCGImagePropertyAPNGLoopCount]) {
             loopCount = count
         }
         // The pixels are read at finalize (U19).
@@ -168,14 +168,14 @@ public func CGImageDestinationCreateWithURL(_ url: CFURL, _ type: CFString, _ co
                        member: "CGImageDestinationCreateWithURL")
 }
 public func CGImageDestinationAddImage(_ idst: CGImageDestination, _ image: CGImage, _ properties: CFDictionary?) {
-    idst.add(.init(image: image, properties: properties ?? [:]))
+    idst.add(.init(image: image, properties: properties?.propertyValues ?? [:]))
 }
 public func CGImageDestinationAddImageFromSource(_ idst: CGImageDestination, _ isrc: CGImageSource,
                                                  _ index: Int, _ properties: CFDictionary?) {
     // U16.
     guard let image = CGImageSourceCreateImageAtIndex(isrc, index, nil) else { return idst.fail() }
     let inherited = SourceMetadata(isrc.data)
-    let options = properties ?? [:]
+    let options = properties?.propertyValues ?? [:]
     let fromJPEG = CGImageSourceGetType(isrc) == "public.jpeg" && idst.writesJPEG
     let separate = fromJPEG && inherited.hasTIFFResolution
     let merged = inherited.merged(with: options, separateResolution: separate)
@@ -188,7 +188,7 @@ public func CGImageDestinationAddImageFromSource(_ idst: CGImageDestination, _ i
                    compressed: fromJPEG && !recoded ? isrc.data : nil))
 }
 public func CGImageDestinationSetProperties(_ idst: CGImageDestination, _ properties: CFDictionary?) {
-    idst.set(properties)
+    idst.set(properties?.propertyValues)
 }
 public func CGImageDestinationFinalize(_ idst: CGImageDestination) -> Bool { idst.finalize() }
 public func CGImageDestinationCopyTypeIdentifiers() -> CFArray { destinationTypes as NSArray }
@@ -205,6 +205,11 @@ private func real(_ value: Any?) -> Double? {
 private func integer(_ value: Any?) -> Int? {
     guard let number = value as? NSNumber, !["f", "d"].contains(String(cString: number.objCType)) else { return nil }
     return number.intValue
+}
+
+/// A loop count counts in either type, as long as it is whole (U28).
+private func wholeNumber(_ value: Any?) -> Int? {
+    integer(value) ?? real(value).flatMap { Int(exactly: $0) }
 }
 
 /// What the properties of one image put into its file.

@@ -255,34 +255,36 @@ public func CGImageSourceCopyTypeIdentifiers() -> CFArray {
 public func CGImageSourceCopyProperties(_ source: CGImageSource, _ options: CFDictionary?) -> CFDictionary? {
     switch source.type {
     case nil: return nil
-    case "public.png": return sourceContainerProperties(source.data, type: "public.png")
-    case "public.jpeg", "public.mpo-image": return sourceContainerProperties(source.data, type: "public.jpeg")
-    case "com.compuserve.gif", "org.webmproject.webp": return source.animation?.containerProperties
+    case "public.png": return sourceContainerProperties(source.data, type: "public.png") as CFDictionary
+    case "public.jpeg", "public.mpo-image": return sourceContainerProperties(source.data, type: "public.jpeg") as CFDictionary
+    case "com.compuserve.gif", "org.webmproject.webp":
+        return source.animation?.containerProperties.map { $0 as CFDictionary }
     default: nashiUnimplemented("CGImageSourceCopyProperties")
     }
 }
 public func CGImageSourceCopyPropertiesAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CFDictionary? {
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
-    if let animation = source.animation { return animation.properties(at: index) }
+    if let animation = source.animation { return animation.properties(at: index) as CFDictionary }
     guard let type = source.type, type == "public.png" || type == "public.jpeg" else {
         nashiUnimplemented("CGImageSourceCopyPropertiesAtIndex")
     }
-    var properties = sourceImageProperties(source.data, type: type, index: index, factor: subsampleFactor(options, type: type))
+    var properties = sourceImageProperties(source.data, type: type, index: index, factor: subsampleFactor(options?.propertyValues, type: type))
     // U58: an RGB PNG that is not final yet has alpha.
     if !source.final && type == "public.png" && isOpaqueRGBPNG(source.data) {
         properties[kCGImagePropertyHasAlpha] = true
     }
-    return properties
+    return properties as CFDictionary
 }
 
 // U29: the factor is a power of two, at most eight for JPEG.
-private func subsampleFactor(_ options: CFDictionary?, type: CFString?) -> Int {
+private func subsampleFactor(_ options: PropertyValues?, type: CFString?) -> Int {
     let requested = options?[kCGImageSourceSubsampleFactor] as? Int ?? 1
     let factor = requested < 2 ? 1 : 1 << (Int.bitWidth - 1 - requested.leadingZeroBitCount)
     return type == "public.jpeg" ? min(8, factor) : factor
 }
 public func CGImageSourceCreateImageAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CGImage? {
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
+    let options = options?.propertyValues
     let shouldCache = options?[kCGImageSourceShouldCache] as? Bool ?? true
     // U29: GIF and WebP are not subsampled.
     let supportedFactor = source.animation != nil ? 1 : subsampleFactor(options, type: source.type)
@@ -350,8 +352,8 @@ func decodeSourceImage(_ data: Data, type: CFString?, factor: Int = 1, straightA
 
 protocol ImageSourceAnimation: AnyObject {
     var count: Int { get }
-    var containerProperties: CFDictionary? { get }
-    func properties(at index: Int) -> CFDictionary
+    var containerProperties: PropertyValues? { get }
+    func properties(at index: Int) -> PropertyValues
     func image(at index: Int) -> CGImage?
 }
 

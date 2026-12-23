@@ -1831,3 +1831,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - A font with fixed-width digits is the Sans face with the ASCII digits of the Mono face of the same style: the companion family's digits are of one width and unkerned, and the line `SystemFont/variant_factory_line_sizes` records is within the rule with them, while the Sans digits fall 7% short of it.
 - The monospaced system font reports the system font's vertical metrics and, at the named weights, the x-heights `SystemFont/monospaced_factory_vertical_metrics` records; other weights' x-heights trap. The product has no face of a width other than standard, and a request for one traps.
 - Rejected: Liberation Sans glyphs forced to one advance (not a monospaced design); another monospaced family (a second upstream for no gain); Liberation Sans Narrow as a condensed width (its license is not on the allowlist for this release line).
+
+## ADR-0306 — `CFDictionary` is an imported reference type bridged with `NSDictionary`
+
+- Purpose: a literal cast to `CFDictionary` gets the value types it gets with Apple's SDK, as the recordings of `ImageIO/ImageDestination` show for an orientation beside a quality of 1.0.
+- Decision: `Sources/CoreGraphics/include/CoreGraphics/CFDictionary.h` declares `CFDictionaryRef` with `objc_bridge(NSDictionary)`, in the way ADR-0298 declares `CFData`; it replaces the alias `[AnyHashable: Any]` of ADR-0266. `ImageIO` converts to and from `[AnyHashable: Any]` at its public functions. No change of the compiler or its overlays is needed.
+- Consequences: as on iOS, a Swift dictionary reaches a `CFDictionary` parameter only through `as`, and the type has no subscript. It has no `Equatable` or `Hashable` conformance yet, and `CFMutableDictionary` and `CFArray` are not taken (docs/known-gaps/ImageIO/ImageDestination.md).
+- Rejected: a rule in `ImageIO` that guesses the type a literal would have had.

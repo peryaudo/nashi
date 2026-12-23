@@ -54,7 +54,7 @@ final class WebPAnimation: ImageSourceAnimation {
     }
 
     // U62: a file without all its chunks has an empty canvas and no frames.
-    var containerProperties: CFDictionary? {
+    var containerProperties: PropertyValues? {
         [
             kCGImagePropertyFileSize: bytes.count,
             kCGImagePropertyWebPDictionary: [
@@ -62,13 +62,13 @@ final class WebPAnimation: ImageSourceAnimation {
                 kCGImagePropertyWebPCanvasPixelHeight: canvasSize.height,
                 kCGImagePropertyWebPLoopCount: loopCount,
                 kCGImagePropertyWebPFrameInfoArray: delays.map { frameTiming($0) },
-            ] as CFDictionary,
+            ] as PropertyValues,
         ]
     }
 
-    func properties(at index: Int) -> CFDictionary {
+    func properties(at index: Int) -> PropertyValues {
         guard delays.indices.contains(index) else { return [:] }
-        var properties: CFDictionary = [
+        var properties: PropertyValues = [
             kCGImagePropertyPixelWidth: canvasSize.width,
             kCGImagePropertyPixelHeight: canvasSize.height,
             kCGImagePropertyDepth: 8,

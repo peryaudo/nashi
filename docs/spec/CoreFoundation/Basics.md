@@ -53,7 +53,8 @@ when `CFGetTypeID(number) == CFBooleanGetTypeID()`, and as a JSON number otherwi
 ## Requirements on the target
 
 - `CFData` and `CFMutableData` are the reference types that `NSData`, `NSMutableData` and `Data` bridge
-  with (ADR-0298); `CFDictionary` is `[AnyHashable: Any]` and `CFTypeRef` is `AnyObject` (ADR-0266). A
+  with (ADR-0298), `CFDictionary` is the reference type `NSDictionary` and `Dictionary` bridge with (ADR-0306)
+  and `CFTypeRef` is `AnyObject` (ADR-0266). A
   value reaches `CFGetTypeID` through `as CFTypeRef`, which on the target bridges a `Data` to an `NSData`,
   a `Bool` to an `NSNumber`.
 - A number that stands for a Boolean, including a Swift `Bool` taken out of a dictionary after

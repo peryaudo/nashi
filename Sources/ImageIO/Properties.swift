@@ -6,14 +6,14 @@ internal import FoundationEssentials
 
 /// A property dictionary with its nested format dictionaries.
 private struct ImageProperties {
-    var values: CFDictionary = [:]
+    var values: PropertyValues = [:]
 
     mutating func set(_ key: CFString, _ value: Any, in dictionary: CFString? = nil) {
         guard let dictionary else {
             values[key] = value
             return
         }
-        var nested = values[dictionary] as? CFDictionary ?? [:]
+        var nested = values[dictionary] as? PropertyValues ?? [:]
         nested[key] = value
         values[dictionary] = nested
     }
@@ -302,7 +302,7 @@ private func addText(_ keyword: String, _ text: String, to properties: inout Ima
     properties.set(key, text, in: kCGImagePropertyPNGDictionary)
 }
 
-private func pngImageProperties(_ data: Data, index: Int, factor: Int) -> CFDictionary {
+private func pngImageProperties(_ data: Data, index: Int, factor: Int) -> PropertyValues {
     let chunks = PNGChunk.all([UInt8](data))
     // U56: without a sound header the dictionary is empty.
     guard let header = chunks.first, header.kind == "IHDR", header.body.count == 13, header.intact else { return [:] }
@@ -410,7 +410,7 @@ private func jpegHeader(_ data: Data) -> (header: NashiJPEGHeader, exif: [UInt8]
     return (header, exif, iptc)
 }
 
-private func jpegImageProperties(_ data: Data, factor: Int) -> CFDictionary {
+private func jpegImageProperties(_ data: Data, factor: Int) -> PropertyValues {
     guard let (header, exif, iptc) = jpegHeader(data) else { return [:] }
     var width = Int(header.width), height = Int(header.height)
     if width / factor > 0 && height / factor > 0 {
@@ -455,13 +455,13 @@ private func jpegImageProperties(_ data: Data, factor: Int) -> CFDictionary {
 // MARK: - Sources
 
 /// The dictionary of one image of a PNG or JPEG source. `factor` is the subsample factor.
-func sourceImageProperties(_ data: Data, type: CFString, index: Int, factor: Int) -> CFDictionary {
+func sourceImageProperties(_ data: Data, type: CFString, index: Int, factor: Int) -> PropertyValues {
     type == "public.png" ? pngImageProperties(data, index: index, factor: factor)
                          : jpegImageProperties(data, factor: factor)
 }
 
 /// The dictionary of a PNG or JPEG container.
-func sourceContainerProperties(_ data: Data, type: CFString) -> CFDictionary {
+func sourceContainerProperties(_ data: Data, type: CFString) -> PropertyValues {
     var properties = ImageProperties()
     properties.set(kCGImagePropertyFileSize, data.count)
     // U22: an animated PNG adds its canvas, delays and loop count.
@@ -470,7 +470,7 @@ func sourceContainerProperties(_ data: Data, type: CFString) -> CFDictionary {
         properties.set(kCGImagePropertyAPNGCanvasPixelWidth, animation.width, in: png)
         properties.set(kCGImagePropertyAPNGCanvasPixelHeight, animation.height, in: png)
         properties.set(kCGImagePropertyAPNGFrameInfoArray, animation.frames.map {
-            [kCGImagePropertyAPNGDelayTime: clampedDelay($0.delay)] as CFDictionary
+            [kCGImagePropertyAPNGDelayTime: clampedDelay($0.delay)] as PropertyValues
         }, in: png)
         properties.set(kCGImagePropertyAPNGLoopCount, animation.loopCount, in: png)
     }
