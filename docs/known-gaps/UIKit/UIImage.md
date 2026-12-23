@@ -189,32 +189,75 @@ These trap or are undefined by the goldens; none has a public probe.
 
 `Sources/UIKit/SystemIcons/SystemIconTable.swift` maps Apple's symbol names to icons of Material
 Symbols (`ThirdParty/material-symbols`, ADR-0302). No public member uses it yet. The names below are
-written as literals in the apps of `apps/` and have no fitting icon in the set, so the table lacks
-them. The count is of the `systemName:` and `systemImage:` arguments of the 20 pinned apps that hold
-the literal, alone or as a branch of a ternary or after `??`. Names built at run time are not counted.
+symbol names that the Swift sources of the 20 pinned apps of `apps/` write as string literals,
+wherever they stand, and that have no fitting icon in the set, so the table lacks them. The count is
+of the literals without interpolation that equal the name.
+
+A literal that names an image set or a symbol set of the app's own asset catalog is not one of
+Apple's names and is neither mapped nor listed (`wallet.fill`, also an Apple name, is mapped, and
+`nsfw`, a symbol set of the app's own in mlem's list of icons, is listed). Which of the other
+literals are symbol names is one reader's judgment from where each stands: no list of Apple's names
+is at hand. Names built at run time are not counted.
 
 | Name | Uses |
 |---|---:|
+| `nsfw` | 28 |
+| `centsign.circle` | 4 |
+| `app.connected.to.app.below.fill` | 3 |
+| `pencil.tip.crop.circle` | 3 |
+| `square.and.arrow.up.badge.clock` | 3 |
+| `a.circle` | 2 |
+| `centsign.circle.fill` | 2 |
+| `dot` | 2 |
+| `m.circle` | 2 |
+| `pencil.tip.crop.circle.on` | 2 |
+| `platter.filled.bottom.iphone` | 2 |
+| `selection.pin.in.out` | 2 |
+| `star.slash.fill` | 2 |
+| `tortoise` | 2 |
 | `alternatingcurrent` | 1 |
+| `arrow.up.and.down.and.sparkles` | 1 |
+| `arrow.up.heart` | 1 |
 | `arrowtriangle.right.and.line.vertical.and.arrowtriangle.left.fill` | 1 |
+| `arrowtriangle.up.circle` | 1 |
+| `binoculars` | 1 |
+| `burn` | 1 |
+| `circle.dashed.inset.fill` | 1 |
+| `circle.dotted.and.circle` | 1 |
 | `coloncurrencysign.square.fill` | 1 |
+| `d.square.fill` | 1 |
+| `document.on.trash` | 1 |
 | `drop.triangle.fill` | 1 |
+| `eye.trianglebadge.exclamationmark` | 1 |
+| `f.circle` | 1 |
+| `f.square` | 1 |
+| `firewall` | 1 |
+| `fleuron` | 1 |
+| `fossil.shell.fill` | 1 |
 | `h.square.fill` | 1 |
 | `heart.circle.fill` | 1 |
 | `laptopcomputer.trianglebadge.exclamationmark` | 1 |
+| `lock.app.dashed` | 1 |
+| `m.square.fill` | 1 |
 | `moon.circle.fill` | 1 |
 | `newspaper.circle.fill` | 1 |
 | `number.circle` | 1 |
-| `pencil.tip.crop.circle` | 1 |
 | `person.2.crop.square.stack.fill` | 1 |
 | `person.crop.circle.badge.moon` | 1 |
+| `person.fill.questionmark` | 1 |
+| `person.icloud` | 1 |
+| `photo.badge.checkmark` | 1 |
 | `photo.circle.fill` | 1 |
-| `platter.filled.bottom.iphone` | 1 |
+| `popcorn` | 1 |
 | `rays` | 1 |
-| `selection.pin.in.out` | 1 |
+| `rectangle.portrait.center.inset.filled` | 1 |
 | `shareplay` | 1 |
-| `star.slash.fill` | 1 |
+| `square.and.arrow.up.trianglebadge.exclamationmark` | 1 |
+| `star.slash` | 1 |
 | `sun.max.circle` | 1 |
 | `sun.max.circle.fill` | 1 |
 | `text.badge.star` | 1 |
+| `text.page.slash` | 1 |
+| `w.square.fill` | 1 |
+| `xmark.seal` | 1 |
 | `xmark.seal.fill` | 1 |
