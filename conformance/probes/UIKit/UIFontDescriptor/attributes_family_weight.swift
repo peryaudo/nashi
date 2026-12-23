@@ -57,4 +57,22 @@ func probe_UIKit_UIFontDescriptor_attributes_family_weight(_ r: Recorder) {
             .family: "BIZ UDGothic", .traits: [UIFontDescriptor.TraitKey.weight: weight.rawValue]])
         r.record(label, face(UIFont(descriptor: descriptor, size: 16)))
     }
+    for (label, weight) in [("bold", UIFont.Weight.bold), ("light", .light), ("medium", .medium)] {
+        let typed = UIFontDescriptor(fontAttributes: [
+            .family: "BIZ UDGothic", .traits: [UIFontDescriptor.TraitKey.weight: weight]])
+        let raw = UIFontDescriptor(fontAttributes: [
+            .family: "BIZ UDGothic", .traits: [UIFontDescriptor.TraitKey.weight: weight.rawValue]])
+        let font = UIFont(descriptor: typed, size: 16)
+        r.record(label + "Typed", face(font))
+        r.record(label + "TypedEqualsRaw", typed == raw)
+        r.record(label + "TypedFontEqualsRaw", font == UIFont(descriptor: raw, size: 16))
+    }
+    let symbolic = UIFontDescriptor(fontAttributes: [
+        .family: "BIZ UDGothic",
+        .traits: [UIFontDescriptor.TraitKey.symbolic: UIFontDescriptor.SymbolicTraits.traitBold]])
+    let symbolicRaw = UIFontDescriptor(fontAttributes: [
+        .family: "BIZ UDGothic",
+        .traits: [UIFontDescriptor.TraitKey.symbolic: UIFontDescriptor.SymbolicTraits.traitBold.rawValue]])
+    r.record("symbolicTyped", face(UIFont(descriptor: symbolic, size: 16)))
+    r.record("symbolicTypedEqualsRaw", symbolic == symbolicRaw)
 }

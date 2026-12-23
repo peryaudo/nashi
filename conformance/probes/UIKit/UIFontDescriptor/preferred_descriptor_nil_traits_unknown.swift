@@ -52,4 +52,28 @@ func probe_UIKit_UIFontDescriptor_preferred_descriptor_nil_traits_unknown(_ r: R
     let unknown = UIFontDescriptor.preferredFontDescriptor(withTextStyle: UIFont.TextStyle(rawValue: "NashiUnknownStyle"))
     r.record("unknown", system(unknown))
     r.record("unknownIsBody", unknown == UIFontDescriptor.preferredFontDescriptor(withTextStyle: .body))
+    let headline = UIFont.TextStyle.headline
+    let forms: [(String, Any)] = [("typed", headline), ("raw", headline.rawValue)]
+    let others: [(String, [UIFontDescriptor.AttributeName: Any])] = [
+        ("alone", [:]), ("name", [.name: "BIZUDGothic-Regular"]), ("size", [.size: 31]),
+        ("nameSize", [.name: "BIZUDGothic-Regular", .size: 31])]
+    for (form, value) in forms {
+        for (other, attributes) in others {
+            var given = attributes
+            given[.textStyle] = value
+            let routes: [(String, UIFontDescriptor)] = [
+                ("made", UIFontDescriptor(fontAttributes: given)),
+                ("added", UIFontDescriptor(fontAttributes: attributes).addingAttributes([.textStyle: value]))]
+            for (route, descriptor) in routes {
+                let label = form + "_" + other + "_" + route
+                let font = UIFont(descriptor: descriptor, size: 0)
+                r.record(label, [Double(descriptor.pointSize), Double(descriptor.symbolicTraits.rawValue),
+                                 Double(font.pointSize)])
+                r.record(label + "Equals", [
+                    font == UIFont.preferredFont(forTextStyle: headline),
+                    font == UIFont(name: "BIZUDGothic-Regular", size: font.pointSize),
+                    font == UIFont(name: "BIZUDGothic-Bold", size: font.pointSize)])
+            }
+        }
+    }
 }

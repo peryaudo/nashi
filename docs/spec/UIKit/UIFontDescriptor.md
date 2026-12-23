@@ -194,6 +194,10 @@ Fonts (P19-P22)
   regular then bold, ignores case, and is empty for a PostScript, empty or unknown name. After unregistering it
   still lists both faces (`names_*`).
 
+Also asked and not yet answered: a text style among user-given attributes, typed and as its raw string
+(`preferred_descriptor_nil_traits_unknown`); a cascade list with a character the face lacks
+(`attribute_cascade_list`); weight and symbolic traits given as typed values (`attributes_family_weight`).
+
 ## Choices of Nashi
 
 Not statements about Apple.
@@ -221,9 +225,8 @@ Not statements about Apple.
 - A face without a family: which font it names depends on the fonts installed on the simulator.
   `variant_face_on_name` records it, and `variant_face_on_family` asks the descriptor's keys and `pointSize` alone.
 - A weight trait with `withDesign`.
-- A text style given to `init(fontAttributes:)` or `addingAttributes`: `pointSize`, `symbolicTraits` and the font made
-  for each style, alone and with a name, would settle it.
-- A cascade list with a character the face lacks: the width of such text and equality with the plain font.
+- A cascade list with a character neither face has: the width itself, which would come from the simulator's installed
+  fonts; only its equality with the width without the list is asked.
 - Trait combinations on a system font other than those of P11, and leading on a test font.
 - `familyNames` before any registration: the probes of a run share a process, and a family once registered stays
   listed after it is unregistered (`names_family_after_registration`), so the answer would depend on which probe ran
