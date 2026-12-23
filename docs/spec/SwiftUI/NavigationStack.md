@@ -397,8 +397,10 @@ unchanged. For a title narrower than 16 points the shape is 44 wide around the t
 The rim, the shadow and the dependence on the backdrop belong to the material and are not drawn (PROMPT.md §8, L5).
 
 A probe of the shape around `A`, `toolbar_short_button_drawing`, was discarded after three oracle runs did not agree (ADR-0075).
-`SwiftUI/SystemFont/toolbar_letter_button_layout`, `toolbar_letter_button_grouped_fill` and `toolbar_letter_button_painted_fill` ask for the
-bar's layout and for the fill over each backdrop. None has an oracle answer yet.
+`SwiftUI/SystemFont/toolbar_letter_button_layout` records the shape around `A` as 44 by 44 at (342, 62), with a corner radius of 22 on one
+view and content 4 points inside, over a grouped list and over the color (0.13, 0.41, 0.77). At y 84 and x 348, 352, 354, 374, 376 and 380,
+`toolbar_letter_button_grouped_fill` records (252, 252, 255) over the list and `toolbar_letter_button_painted_fill` records (186, 239, 255)
+over the color. The target keeps its one fill, (251, 251, 255).
 
 `SwiftUI/SystemFont/lone_narrow_button_points` records the bar's row at y 84 around the text `I`: (251, 251, 255) at x 344, 348, 354, 374,
 380 and 384, inside a shape 44 wide that ends at 386, and (235, 235, 240) at x 340 and (236, 236, 241) at x 389, outside it, where the

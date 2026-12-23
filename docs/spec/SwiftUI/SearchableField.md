@@ -355,8 +355,9 @@ light style as (113, 113, 115). The target draws the prompt in that color, opaqu
 the target draws the prompt in `UIColor.placeholderText`.
 
 An earlier probe, `search_prompt_drawing`, asked for the field's layout and the prompt's pixels together and was discarded after three oracle
-runs did not agree (ADR-0075). `SwiftUI/SystemFont/search_prompt_field_layout` asks for the field's and labels' layout and colors, and
-`SwiftUI/SystemFont/search_prompt_inked_box` for the box of the prompt's drawn pixels. Neither has an oracle answer yet.
+runs did not agree (ADR-0075). `SwiftUI/SystemFont/search_prompt_field_layout` records one field at (33, 803), 336 by 38, with one label,
+`Search products`, at (74.333333, 812), 125.666667 by 20.333333, whose `textColor` resolves to (60, 60, 67) at alpha 0.6.
+`SwiftUI/SystemFont/search_prompt_inked_box` records the prompt's drawn pixels from (75.666667, 815.666667) to (203, 831.333333).
 
 A field holding a query draws it in `UIColor.label` in place of the prompt. Neither the color nor the position of a drawn query is
 observed.

@@ -242,10 +242,18 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
   frames of the system's private bar views and the pixels of a material and its shadow, which the target does not have
   (see [NavigationStack](NavigationStack.md)).
 - `toolbar_short_button_drawing` and `search_prompt_drawing` were quarantined (three oracle runs did not agree) and are discarded
-  (ADR-0075). Which record varied is not known. Their replacements record one family each and are open, not verified against the oracle:
-  `toolbar_letter_button_layout`, `toolbar_letter_button_grouped_fill`, `toolbar_letter_button_painted_fill`,
-  `search_prompt_field_layout` and `search_prompt_inked_box`. The drawn outline of the button's shape, its shadow and rim pixels, and the
-  prompt's full pixel row are no longer asked for.
+  (ADR-0075). Which record varied is not known. Their replacements record one family each and all have goldens, so both quarantine lines
+  are cleared. The drawn outline of the button's shape, its shadow and rim pixels, and the prompt's full pixel row are no longer asked for.
+  `toolbar_letter_button_grouped_fill` passes on the target. The other four fail:
+  - `toolbar_letter_button_layout`: the bar has 27 views over the list and 29 over the color, the system's private views; the target has 8 and 9.
+  - `toolbar_letter_button_painted_fill`: over (33, 105, 196) the oracle's shape is (186, 239, 255); the target draws (251, 251, 255) over
+    any backdrop. The material is not drawn (PROMPT.md §8, L5).
+  - `search_prompt_inked_box`: the ink's left and top agree. Its right and bottom are 203 and 831.333333 on the oracle, 198.333333 and 832 on
+    the target, whose font is a substitute. The oracle's right edge lies 3 points outside the label frame that `search_prompt_field_layout`
+    records (74.333333 + 125.666667), though the probe scans only inside the label it finds. The frame in that run is not recorded.
+  - `search_prompt_field_layout` does not build: the target declares neither `UILabel.textColor` nor `UIView.traitCollection`, and
+    `api-docs/UIKit.json` has no entry for either (PROMPT.md §2.3 and R13 allow no declaration without one).
+  With these five the area judge reports 72/173 public probes passing, 99 failing and 2 quarantined.
 - `lone_text_button_points` is quarantined: three oracle runs did not agree.
 - `lone_narrow_button_points` fails at `at340` and `at389`, two points just outside the shape: the oracle records (235, 235, 240) and
   (236, 236, 241), the material's shadow over the grouped background, and the target gives the background (242, 242, 247). The shadow is not
