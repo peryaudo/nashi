@@ -10,14 +10,15 @@ public typealias CGGlyph = CGFontIndex
 @frozen
 public struct CGTextDrawingMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
     public let rawValue: Int32
-    public init?(rawValue: Int32) { nashiUnimplemented("CGTextDrawingMode.init(rawValue:)") }
+    public init?(rawValue: Int32) { self.rawValue = rawValue }
+    private init(_ rawValue: Int32) { self.rawValue = rawValue }
 
-    public static var fill: Self { nashiUnimplemented("CGTextDrawingMode.fill") }
-    public static var stroke: Self { nashiUnimplemented("CGTextDrawingMode.stroke") }
-    public static var fillStroke: Self { nashiUnimplemented("CGTextDrawingMode.fillStroke") }
-    public static var invisible: Self { nashiUnimplemented("CGTextDrawingMode.invisible") }
-    public static var fillClip: Self { nashiUnimplemented("CGTextDrawingMode.fillClip") }
-    public static var strokeClip: Self { nashiUnimplemented("CGTextDrawingMode.strokeClip") }
-    public static var fillStrokeClip: Self { nashiUnimplemented("CGTextDrawingMode.fillStrokeClip") }
-    public static var clip: Self { nashiUnimplemented("CGTextDrawingMode.clip") }
+    public static var fill: Self { Self(0) }
+    public static var stroke: Self { Self(1) }
+    public static var fillStroke: Self { Self(2) }
+    public static var invisible: Self { Self(3) }
+    public static var fillClip: Self { Self(4) }
+    public static var strokeClip: Self { Self(5) }
+    public static var fillStrokeClip: Self { Self(6) }
+    public static var clip: Self { Self(7) }
 }

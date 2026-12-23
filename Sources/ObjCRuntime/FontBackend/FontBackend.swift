@@ -195,16 +195,27 @@ public final class FontFace: @unchecked Sendable {
             }
             return commands
         }
-        guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented("Text glyph outlines") }
-        let buffer = hb_buffer_create()!
-        defer { hb_buffer_destroy(buffer) }
-        hb_buffer_add_utf8(buffer, text, length, 0, length)
-        hb_buffer_guess_segment_properties(buffer)
-        hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
-        hb_shape(font, buffer, nil, 0)
-        var count: UInt32 = 0
-        guard let glyphs = hb_buffer_get_glyph_infos(buffer, &count),
-              let positions = hb_buffer_get_glyph_positions(buffer, nil) else { return [] }
+        var pen = CGPoint.zero
+        return positioned(Array(text.utf16), member: "Text glyph outlines").flatMap { info, position in
+            let origin = CGPoint(x: pen.x + CGFloat(position.x_offset), y: pen.y + CGFloat(position.y_offset))
+            pen.x += CGFloat(position.x_advance)
+            pen.y += CGFloat(position.y_advance)
+            return outline(info.codepoint).map { kind, points in
+                (kind, points.map { CGPoint(x: $0.x + origin.x, y: $0.y + origin.y) })
+            }
+        }
+    }
+
+    /// The glyph the font's character map gives a scalar, or 0.
+    public func nominalGlyph(_ scalar: UInt32) -> UInt32 {
+        var glyph: hb_codepoint_t = 0
+        return hb_font_get_nominal_glyph(font, scalar, &glyph) != 0 ? glyph : 0
+    }
+
+    /// A glyph's contours in font units. A closing line back to the contour's start is left to
+    /// the close element (docs/spec/CoreText/LineDrawing.md U8).
+    public func outline(_ glyph: UInt32) -> [(UInt8, [CGPoint])] {
+        guard glyph < hb_face_get_glyph_count(face) else { return [] }
         let functions = hb_draw_funcs_create()!
         defer { hb_draw_funcs_destroy(functions) }
         hb_draw_funcs_set_move_to_func(functions, { _, data, _, x, y, _ in
@@ -220,45 +231,28 @@ public final class FontFace: @unchecked Sendable {
             data!.assumingMemoryBound(to: GlyphOutline.self).pointee.append(3, [CGPoint(x: CGFloat(ax), y: CGFloat(ay)), CGPoint(x: CGFloat(bx), y: CGFloat(by)), CGPoint(x: CGFloat(x), y: CGFloat(y))])
         }, nil, nil)
         hb_draw_funcs_set_close_path_func(functions, { _, data, _, _ in
-            data!.assumingMemoryBound(to: GlyphOutline.self).pointee.append(4, [])
+            data!.assumingMemoryBound(to: GlyphOutline.self).pointee.close()
         }, nil, nil)
         var outline = GlyphOutline()
-        var advance = CGPoint.zero
-        for index in 0..<Int(count) {
-            let position = positions[index]
-            outline.origin = CGPoint(x: advance.x + CGFloat(position.x_offset), y: advance.y + CGFloat(position.y_offset))
-            withUnsafeMutablePointer(to: &outline) { pointer in
-                hb_font_draw_glyph(font, glyphs[index].codepoint, functions, UnsafeMutableRawPointer(pointer))
-            }
-            advance.x += CGFloat(position.x_advance)
-            advance.y += CGFloat(position.y_advance)
+        withUnsafeMutablePointer(to: &outline) { pointer in
+            hb_font_draw_glyph(font, glyph, functions, UnsafeMutableRawPointer(pointer))
         }
         return outline.commands
     }
 
     /// The advance of what `outlines` draws of `text`, missing glyphs included, in font units.
     public func drawnAdvance(_ text: String) -> CGFloat {
-        guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented("Text glyph outlines") }
-        let buffer = hb_buffer_create()!
-        defer { hb_buffer_destroy(buffer) }
-        hb_buffer_add_utf8(buffer, text, length, 0, length)
-        hb_buffer_guess_segment_properties(buffer)
-        hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
-        hb_shape(font, buffer, nil, 0)
-        var count: UInt32 = 0
-        guard let positions = hb_buffer_get_glyph_positions(buffer, &count) else { return 0 }
-        return (0..<Int(count)).reduce(0) { $0 + CGFloat(positions[$1].x_advance) }
+        positioned(Array(text.utf16), member: "Text glyph outlines")
+            .reduce(0) { $0 + CGFloat($1.position.x_advance) }
     }
 
-    /// The glyphs of `text`, shaped together with `following` so that the last glyph keeps its
-    /// kerning with what comes after it.
-    public func shape(_ text: String, following: String = "", member: String) -> [ShapedGlyph] {
-        let shaped = Array((text + following).utf16)
-        let own = text.utf16.count
-        guard let length = Int32(exactly: shaped.count) else { nashiUnimplemented(member) }
+    // Every glyph HarfBuzz makes of UTF-16 text, whose code units the clusters count.
+    private func positioned(_ text: [UInt16], member: String)
+        -> [(info: hb_glyph_info_t, position: hb_glyph_position_t)] {
+        guard let length = Int32(exactly: text.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
         defer { hb_buffer_destroy(buffer) }
-        hb_buffer_add_utf16(buffer, shaped, length, 0, length)
+        hb_buffer_add_utf16(buffer, text, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
         hb_shape(font, buffer, nil, 0)
@@ -268,15 +262,23 @@ public final class FontFace: @unchecked Sendable {
         guard let glyphs, let positions = hb_buffer_get_glyph_positions(buffer, nil) else {
             nashiUnimplemented(member)
         }
-        return (0..<Int(count)).filter { glyphs[$0].cluster < own }.map { index in
-            guard glyphs[index].codepoint != 0 else { nashiUnimplemented(member) }
-            let advance = CGFloat(positions[index].x_advance)
-            // Shaping takes a mark's advance away; only a glyph that keeps one is kerned.
-            let nominal = CGFloat(hb_font_get_glyph_h_advance(font, glyphs[index].codepoint))
-            return ShapedGlyph(glyph: glyphs[index].codepoint, cluster: Int(glyphs[index].cluster),
-                               advance: advance, adjustment: advance == 0 ? 0 : advance - nominal,
-                               offset: CGPoint(x: CGFloat(positions[index].x_offset), y: CGFloat(positions[index].y_offset)))
-        }
+        return (0..<Int(count)).map { (glyphs[$0], positions[$0]) }
+    }
+
+    /// The glyphs of `text`, shaped together with `following` so that the last glyph keeps its
+    /// kerning with what comes after it.
+    public func shape(_ text: String, following: String = "", member: String) -> [ShapedGlyph] {
+        let own = text.utf16.count
+        return positioned(Array((text + following).utf16), member: member)
+            .filter { $0.info.cluster < own }.map { info, position in
+                guard info.codepoint != 0 else { nashiUnimplemented(member) }
+                let advance = CGFloat(position.x_advance)
+                // Shaping takes a mark's advance away; only a glyph that keeps one is kerned.
+                let nominal = CGFloat(hb_font_get_glyph_h_advance(font, info.codepoint))
+                return ShapedGlyph(glyph: info.codepoint, cluster: Int(info.cluster),
+                                   advance: advance, adjustment: advance == 0 ? 0 : advance - nominal,
+                                   offset: CGPoint(x: CGFloat(position.x_offset), y: CGFloat(position.y_offset)))
+            }
     }
 
     /// The advance and glyph count of `text`, shaped as `shape` does.
@@ -366,11 +368,17 @@ public struct ShapedGlyph {
 }
 
 private struct GlyphOutline {
-    var origin = CGPoint.zero
     var commands: [(UInt8, [CGPoint])] = []
+    private var start: CGPoint?
 
     mutating func append(_ kind: UInt8, _ points: [CGPoint]) {
-        commands.append((kind, points.map { CGPoint(x: $0.x + origin.x, y: $0.y + origin.y) }))
+        if kind == 0 { start = points.first }
+        commands.append((kind, points))
+    }
+
+    mutating func close() {
+        if let last = commands.last, last.0 == 1, last.1.first == start { commands.removeLast() }
+        commands.append((4, []))
     }
 }
 

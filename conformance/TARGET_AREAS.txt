@@ -130,6 +130,7 @@ Combine/FirstAppInventory
 UIKit/UIViewController
 UIKit/UINavigationController
 
+CoreText/LineDrawing
 CoreText/LineMeasure
 Dispatch/FirstAppInventory
 

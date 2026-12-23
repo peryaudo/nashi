@@ -7,8 +7,8 @@ test fonts. Measuring, line breaking and line origins are in `docs/spec/CoreText
 context, the CTM, fill and stroke colors and paths are in the `CoreGraphics` memos. Statements are own-words
 summaries of the cited pages.
 
-State of this memo (2026-12-22): documentation only. The oracle has not run for this area; every point under
-"Unspecified" is open.
+State of this memo (2026-12-22): the oracle has run; "Unspecified" below states its answers. Probe names are
+public probes under `conformance/probes/CoreText/LineDrawing/`.
 
 ## Sources
 
@@ -43,6 +43,7 @@ The text chapter of the Quartz 2D Programming Guide only refers to Core Text and
 - `CTFontDrawGlyphs` renders `count` glyphs of a font, each at its own position, the positions being in user
   space, one per glyph. A size or a matrix of the font is set on the context. It changes graphics state (font,
   text size, text matrix, as the font specifies them) and does not restore it. It does no text layout [glyphs].
+  The simulator contradicts the state change for the text matrix, which reads the same afterwards (U12).
 - `CTFontGetGlyphsForCharacters` maps UTF-16 units to glyphs of the font, with no layout. It answers true if the
   font could encode all of them; where it could not, the glyph written is 0 and the result false [map].
 - `CTFontCreatePathForGlyph` returns the outline of a glyph, or no path on error. The font's size, the font's
@@ -66,82 +67,94 @@ In `Sources/CoreText/LineDrawing.swift`: the five functions, the two attribute n
 `Sources/CoreGraphics/TextTypes.swift`: `CGFontIndex`, `CGGlyph` and `CGTextDrawingMode`. In
 `ContextInventory.swift`: `setTextDrawingMode(_:)` beside `textMatrix` and `textPosition`. `CGTextDrawingMode`
 is documented as an enumeration with `init?(rawValue: Int32)` [mode]; it is declared as an open raw-value type,
-as `CGLineCap` is (`docs/spec/CoreGraphics/Stroke.md` U41), so that the oracle can decide what other raw values
-give. The entries of the CoreGraphics types are filed under `CoreGraphics/CGContext`, whose member pages name them.
+as `CGLineCap` is (`docs/spec/CoreGraphics/Stroke.md` U41), so that other raw values are kept (U5). The
+entries of the CoreGraphics types are filed under `CoreGraphics/CGContext`, whose member pages name them.
 
-## Unspecified: confirm with a probe
-
-Use a bitmap context with a known background and height, and registered test fonts (`conformance/fonts/`). Sizes
-of 80 or more give stems several pixels wide, so that samples keep a pixel away from every edge. A rectangle-like
-glyph (`I`, `l`, `H`, a full block if the font maps one) gives stems whose places follow from
-`CTFontCreatePathForGlyph`.
+## Unspecified: answers of the oracle
 
 State of the context
-- U1. Of a new bitmap context: `textMatrix` and `textPosition`. Identity and zero, or other values.
-- U2. Setting `textPosition`: which of the six components of `textMatrix` change. Setting `textMatrix` with a
-  translation: what `textPosition` reads. With a scaled matrix already set, whether `textPosition` stores and
-  returns the numbers given (as tx, ty) or passes them through the matrix: setting (10, 10) after a scale by 2
-  and reading both properties tells (10, 10), (20, 20) and (5, 5) apart.
-- U3. Whether `saveGState`/`restoreGState` restores `textMatrix`, `textPosition` and the drawing mode, each by itself.
-- U4. Whether `translateBy` or `scaleBy` of the CTM changes what `textPosition` and `textMatrix` read.
+- U1. A new bitmap context reads the identity matrix and position (0, 0) (`state_initial`).
+- U2. The text position is the translation of the text matrix: setting it replaces tx and ty as given, not
+  through the matrix, and setting a matrix with a translation moves it (`position_set_identity`,
+  `position_with_scaled_matrix`).
+- U3. `restoreGState` restores the drawing mode (`state_restore_mode`), not the text matrix or position
+  (`state_restore_text`).
+- U4. `translateBy` and `scaleBy` leave both as read (`state_under_ctm`).
 
 Raw values and names
-- U5. `rawValue` of the eight modes; `init(rawValue:)` of -1, 8 and 100: nil or a value.
-- U6. The strings of the two attribute names (the value of `kCTFontAttributeName` is `NSFont`, LineMeasure U8).
+- U5. The modes are 0 to 7 in the order listed above (`mode_raw_values`); `init(rawValue:)` keeps -1, 8 and 100
+  (`mode_raw_init`).
+- U6. `CTForegroundColor` and `CTForegroundColorFromContext` (`attribute_names`).
 
 Glyphs and paths
-- U7. `CTFontGetGlyphsForCharacters` for mapped characters (space, `A`, `I`, a kana), an unmapped one among
-  mapped ones (the result and the other entries), a surrogate pair (which two numbers) and count 0.
-- U8. The path of a glyph: its axis direction and origin (baseline at y = 0 with y upward, or otherwise), its
-  unit (font units times size / units per em, rounded or not), `boundingBoxOfPath` at sizes 100 and 12.5, and the
-  sequence of element types of a simple glyph (lines, quadratic or cubic curves, where it starts, how it closes).
-- U9. The path of a space (nil or empty), of glyph 0 and of glyph number 65535.
-- U10. With a matrix argument that is a translation, a scale or a rotation: the box of the result; whether a
-  translation is itself scaled by the size (a move by 10 tells 10 from 10 times size / units).
+- U7. Each unit gets the glyph of the font's character map; an unmapped one gets 0 and makes the result false.
+  A surrogate pair gets its glyph at the first unit and 0 at the second. Count 0 answers true and writes nothing
+  (`mapping_mapped`, `mapping_unmapped`, `mapping_surrogate_pair`, `mapping_kana`).
+- U8. The baseline is at y = 0 with y upward, coordinates are font units times size / units per em, unrounded;
+  a TrueType contour is a move, lines and quadratic curves and a close, without a line back to the start
+  (`path_rectangle_glyph`, `path_curved_glyph`).
+- U9. A space and glyph 65535 give nil; glyph 0 gives the missing-glyph outline (`path_missing_glyphs`).
+- U10. The matrix argument applies after size and font matrix, its translation unscaled. A font matrix's
+  translation does not move the outline (`path_translation_matrix`, `path_scale_rotation_matrix`,
+  `path_font_matrix_order`).
 
 `CTFontDrawGlyphs`
-- U11. Where a glyph lands with an identity text matrix in an unflipped context: at the position given as its
-  baseline origin, and whether a `textPosition` set beforehand adds to it or is ignored.
-- U12. With a text matrix that scales by 2 or has a translation: whether it applies to the glyph shapes, to the
-  positions, both or neither, or is replaced; and `textMatrix` and `textPosition` read afterwards.
-- U13. The color after `setFillColor` to a non-black color (the fill color or black); whether the font's size
-  wins over an earlier `setFontSize`; count 0.
+- U11, U12. A glyph's outline, moved to its position, goes through the whole text matrix: its linear part and
+  translation (so the text position) apply to shapes and positions. Matrix and position read the same afterwards
+  (`glyphs_at_positions`, `glyphs_after_text_position`, `glyphs_scaled_matrix`, `glyphs_translated_matrix`,
+  `glyphs_state_afterwards`).
+- U13. It draws in the fill color at the font's size, whatever `setFontSize` said; count 0 draws nothing
+  (`glyphs_fill_color`, `glyphs_context_font_size`, `glyphs_count_zero`).
 
 `CTLineDraw`
-- U14. Where the line starts: at `textPosition` as set, also at fractional positions such as (10.5, 20.25); what
-  `textPosition` reads afterwards (start plus the typographic width, with or without trailing spaces, or
-  unchanged) and `textMatrix` afterwards. A second line drawn without setting the position tells the same.
-- U15. A text matrix with scale 2 or a quarter turn set before the call: where the second glyph starts (whether
-  the advance passes through the matrix) and what `textPosition` then reads.
-- U16. A CTM that flips y with an identity text matrix: glyphs mirrored about the baseline or upright. A text
-  matrix that flips back (scale 1, -1) in a flipped context. A CTM that is rotated or scaled unevenly.
-- U17. The color of a string with no color attribute after `setFillColor` to a non-black color: black or the fill
-  color. With `kCTForegroundColorFromContextAttributeName` true, and false. With a color attribute, and with both
-  the attribute and from-context true: which wins. An attribute color with alpha below 1 over the background.
-- U18. The fill color of the context after the call: restored, or left as the color drawn (fill a rectangle after).
-- U19. A string whose color attribute differs between two ranges (two colors in one line).
-- U20. The empty line, and a line ending in a line feed.
+- U14. The line starts at the text position, which then grows in x by the typographic width, trailing spaces
+  included; the matrix's linear part stays (`line_at_text_position`, `line_successive_trailing_spaces`).
+- U15. The linear part of the text matrix shapes each glyph, but neither the advances nor the position pass
+  through it (`line_scaled_matrix`, `line_quarter_turn_matrix`).
+- U16. The CTM applies to the result, so a flipped context mirrors the glyphs and a text matrix of scale
+  (1, -1) turns them upright (`line_flipped_ctm`, `line_flipped_ctm_flipped_matrix`, `line_rotated_ctm`,
+  `line_uneven_ctm`).
+- U17. From context true: the fill color, even with a color attribute. Otherwise the color attribute, else
+  black. Alpha composites (`line_color_from_context`, `line_color_attribute`, `line_without_color_attribute`).
+- U18. The color drawn stays the context's fill color (`line_fill_color_afterwards`).
+- U19. Each range takes its own color (`line_two_colors`).
+- U20. An empty line leaves the position; a final line feed draws and advances nothing
+  (`line_empty_and_newline`).
 
 `CTFrameDraw`
-- U21. Where the lines land: at the frame path's origin plus `CTFrameGetLineOrigins`, or at the line origins
-  alone, for a path not at (0, 0).
-- U22. Whether a `textPosition` or a translation in the text matrix set before the call moves the frame; whether a
-  scale in the text matrix changes the glyphs; what both read afterwards.
+- U21. Lines start at the path's origin plus their line origins (`frame_offset_path`, `frame_two_lines`).
+- U22. A position or matrix translation set before is replaced; a scale shapes the glyphs; the position is left
+  at the last line's end (`frame_preset_position`).
 
 Drawing mode
-- U23. Whether `CTLineDraw`, `CTFrameDraw` and `CTFontDrawGlyphs` each obey the context's mode: `invisible` paints
-  nothing and still moves the position; `stroke` paints the outline in the stroke color and line width (a sample
-  in the middle of a wide stem stays background); `fillStroke` both; after `clip`, a filled rectangle shows only
-  inside glyphs.
-- U24. With `stroke` mode and a color attribute, which color the outline takes.
-- U25. For the clip modes, whether the glyphs of one call join into one clip region (two glyphs apart, then a
-  fill: both show), and whether `restoreGState` removes the clip.
+- U23. All three functions obey it: `invisible` paints nothing and a line still advances; `stroke` uses the
+  stroke color and line width; `fillStroke` fills, then strokes (`mode_glyphs`, `mode_line_invisible`,
+  `mode_line_stroke`, `mode_line_fill_stroke`, `mode_frame`, `mode_line_clip`).
+- U24. The stroke color, not the color attribute (`mode_stroke_color_attribute`).
+- U25. A clip mode paints, then intersects the clip with the glyphs' fill; the glyphs of one call join, and
+  `restoreGState` removes the clip (`mode_painted_clips`, `mode_clip_joins_glyphs`, `mode_clip_restored`).
+
+## Not probed
+
+Each names what the implementation does and the inputs that would settle it.
+
+- A font with a non-identity matrix: paths and drawing apply its linear part to outlines, not to positions
+  (draw with scale (2, 1) through `CTFontDrawGlyphs` and `CTLineDraw`); its metrics and lines of it are not
+  implemented.
+- A clip mode on a line of two colors joins them into one region; on a frame of two or more lines, and on a call
+  without any outline (a space alone), it is not implemented (draw each, then fill).
+- A clip mode together with `invisible` or a count of 0 keeping the clip: count 0 changes nothing here (count 0
+  under `.clip`, then fill).
+- A glyph offset of the shaper (combining marks) does not pass through the text matrix in `CTLineDraw` (a
+  combining mark under a scaled matrix).
+- An empty line leaves the fill color (set a color, draw "", fill).
+- A negative glyph or character count, a non-finite position, matrix or font size, a drawing mode beyond 7, and
+  an attribute value of another type are not implemented.
 
 ## Probes
 
 The probes draw into a 256 by 256 bitmap filled white and record single pixels, inside stems and outside
-glyphs, at least a pixel from the edges of the placements that the open points allow. Liberation Sans is used
-where a rectangular stem or bar is needed, BIZ UDGothic for a curved outline, a kana and a surrogate pair. The
-sample points follow from the glyph tables of the test fonts. Font registration follows
+glyphs, at least a pixel from the edges. Liberation Sans is used where a rectangular stem or bar is needed,
+BIZ UDGothic for a curved outline, a kana and a surrogate pair. Font registration follows
 `docs/spec/CoreText/LineMeasure.md` and is undone at the end of each probe. The holdout observes behaviors of
 the public set with other inputs.

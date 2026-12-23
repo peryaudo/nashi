@@ -23,17 +23,16 @@
 
 ## Probes left failing on the target
 
-`make conform FILTER=CoreGraphics/CGContext` passes 78 of 82. Each of the other 4 has a golden that
-records `compiles: true`; the target gives a build error, "cannot find type" for the type named here,
-and the member is not declared. Each waits for that type to be declared by the area that owns it; none
+`make conform FILTER=CoreGraphics/CGContext` passed 78 of 82 before `setTextDrawingMode` and
+`showGlyphs(_:at:)` were declared. The two probes below remain: each has a golden that records
+`compiles: true`, the target gives a build error, "cannot find type" for the type named here, and the
+member is not declared. Each waits for that type to be declared by the area that owns it; neither type
 has an API entry yet.
 
 | Probe (`compile_CGContext_…`) | Waits for |
 |---|---|
 | `drawPDFPage` | `CGPDFPage` |
 | `setFont` | `CGFont` |
-| `setTextDrawingMode` | `CGTextDrawingMode` |
-| `showGlyphs_at` | the member itself: `CGGlyph` is declared since `CoreText/FontMetrics` |
 
 - Review finding open, not verified against the oracle: `Sources/CoreGraphics/ContextInventory.swift`:42: CGContext.typeID, CGImage.typeID and CGDataProvider.typeID: whether each equals CFGetTypeID of an instance of its type and differs from the other types' numbers.
 - Review finding open, not verified against the oracle: `Sources/CoreGraphics/ContextInventory.swift`:21: CGContext(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:) with a CGBitmapInfo and a non-nil color space: whether it accepts, rejects and lays out formats as the UInt32 initializer does.

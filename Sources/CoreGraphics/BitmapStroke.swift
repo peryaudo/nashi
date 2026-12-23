@@ -132,7 +132,7 @@ extension CGContext {
         ]), width: width)
     }
 
-    private func strokeUserPath(_ path: PathCore, width: CGFloat) {
+    func strokeUserPath(_ path: PathCore, width: CGFloat) {
         guard finiteTransform else { nashiUnimplemented("CGContext stroking") }
         // An upper bound of the factor by which the CTM lengthens a distance.
         let scale = [deviceTransform.a, deviceTransform.b, deviceTransform.c, deviceTransform.d].reduce(0) { max($0, abs($1)) } * 2

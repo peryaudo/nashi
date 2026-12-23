@@ -56,6 +56,8 @@ public final class CGContext: Hashable {
         var interpolationQuality: Int8 = 0
         var patternPhase = CGSize.zero
         var shadow: Shadow?
+        var textDrawingMode = CGTextDrawingMode.fill
+        var fontSize: CGFloat = 0
     }
 
     struct TransparencyLayer {
@@ -65,6 +67,8 @@ public final class CGContext: Hashable {
     }
 
     var state = State()
+    // Not part of the graphics state: restoreGState leaves it (CoreText/LineDrawing U3).
+    public var textMatrix = CGAffineTransform.identity
     private var allowsAntialiasing = true
     var antialias: Bool { state.shouldAntialias && allowsAntialiasing }
     private(set) var currentPath = PathCore()
@@ -951,7 +955,7 @@ public final class CGContext: Hashable {
         guard !shape.elements.isEmpty else { return }
         intersectClip(shape, bounds: bounds, rule: rule, quantization: quantization)
     }
-    private func intersectClip(_ shape: PathCore, bounds: CGRect, rule: CGPathFillRule, quantization: PathCore.ScanQuantization? = nil) {
+    func intersectClip(_ shape: PathCore, bounds: CGRect, rule: CGPathFillRule, quantization: PathCore.ScanQuantization? = nil) {
         let finiteShape = shape.finiteContours
         var mask = rasterCoverage(finiteShape, rule: rule, pathFill: false, quantization: quantization)
         intersectImageClip(path: mask)

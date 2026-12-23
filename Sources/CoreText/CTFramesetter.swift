@@ -8,10 +8,11 @@ internal import NashiRuntime
 public class CTFramesetter: Hashable {
     internal let text: NSAttributedString
     internal let font: CTFont?
+    internal let paints: [TextPaint]
 
     internal init(_ text: NSAttributedString) {
         self.text = NSAttributedString(attributedString: text)
-        font = lineFont(self.text, member: "CTFramesetterCreateWithAttributedString(_:)")
+        (font, paints) = lineStyle(self.text, member: "CTFramesetterCreateWithAttributedString(_:)")
     }
 
     public static func == (lhs: CTFramesetter, rhs: CTFramesetter) -> Bool { lhs === rhs }
@@ -37,6 +38,10 @@ public class CTFramesetter: Hashable {
         var origins: [CGPoint] = []
         var start = 0
         var location = range.location
+        // A range may end inside a character of the text, whose units then count once each.
+        func paint(_ location: Int, _ count: Int) -> [TextPaint] {
+            (location..<location + count).map { paints[min($0, paints.count - 1)] }
+        }
         while start < chars.count {
             let offset = ascent + CGFloat(lines.count) * step
             guard offset + descent <= height else { break }
@@ -49,7 +54,8 @@ public class CTFramesetter: Hashable {
                     break
                 }
                 let candidate = String(chars[start...end])
-                let line = CTLine(text: candidate, font: font, location: location, member: member)
+                let line = CTLine(text: candidate, font: font,
+                                  paints: paint(location, candidate.utf16.count), location: location, member: member)
                 if line.visibleWidth > width {
                     if opportunity > start { end = opportunity }
                     if end == start { end += 1 }
@@ -60,7 +66,8 @@ public class CTFramesetter: Hashable {
                     opportunity = end
                 }
             }
-            let line = CTLine(text: String(chars[start..<end]), font: font, location: location,
+            let content = String(chars[start..<end])
+            let line = CTLine(text: content, font: font, paints: paint(location, content.utf16.count), location: location,
                               following: end < chars.count ? String(chars[end]) : "", member: member)
             lines.append(line)
             origins.append(CGPoint(x: 0, y: height - offset))
@@ -99,14 +106,18 @@ public func CTFramesetterCreateFrame(
     guard frameAttributes == nil, path == CGPath(rect: bounds, transform: nil) else {
         nashiUnimplemented("CTFramesetterCreateFrame(_:_:_:_:)")
     }
-    return framesetter.layout(stringRange, width: bounds.width, height: bounds.height,
+    let frame = framesetter.layout(stringRange, width: bounds.width, height: bounds.height,
         member: "CTFramesetterCreateFrame(_:_:_:_:)")
+    frame.pathOrigin = bounds.origin
+    return frame
 }
 
 public class CTFrame: Hashable {
     internal let range: CFRange
     internal let lines: [CTLine]
     internal let origins: [CGPoint]
+    // Where the line origins are measured from, when a path gave the frame.
+    internal var pathOrigin = CGPoint.zero
     internal var visible: CFRange {
         CFRangeMake(range.location, lines.reduce(0) { $0 + $1.range.length })
     }

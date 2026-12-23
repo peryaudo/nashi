@@ -84,19 +84,10 @@ extension CGContext {
     public func synchronize() { nashiUnimplemented("CGContext.synchronize()") }
     public func synchronizeAttributes() { nashiUnimplemented("CGContext.synchronizeAttributes()") }
 
-    public var textMatrix: CGAffineTransform {
-        get { nashiUnimplemented("CGContext.textMatrix") }
-        set { nashiUnimplemented("CGContext.textMatrix") }
-    }
-    public var textPosition: CGPoint {
-        get { nashiUnimplemented("CGContext.textPosition") }
-        set { nashiUnimplemented("CGContext.textPosition") }
-    }
-    public func setTextDrawingMode(_ mode: CGTextDrawingMode) {
-        nashiUnimplemented("CGContext.setTextDrawingMode(_:)")
+    public func showGlyphs(_ glyphs: [CGGlyph], at positions: [CGPoint]) {
+        nashiUnimplemented("CGContext.showGlyphs(_:at:)")
     }
     public func setCharacterSpacing(_ spacing: CGFloat) { nashiUnimplemented("CGContext.setCharacterSpacing(_:)") }
-    public func setFontSize(_ size: CGFloat) { nashiUnimplemented("CGContext.setFontSize(_:)") }
     public func setAllowsFontSmoothing(_ allowsFontSmoothing: Bool) {
         nashiUnimplemented("CGContext.setAllowsFontSmoothing(_:)")
     }

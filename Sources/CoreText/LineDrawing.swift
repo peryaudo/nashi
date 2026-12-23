@@ -1,40 +1,143 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Declarations from docs/spec/CoreText/LineDrawing.md.
+// Glyph mapping, glyph paths and text drawing: docs/spec/CoreText/LineDrawing.md.
 import CoreGraphics
 import Foundation
 internal import NashiRuntime
+internal import NashiFontBackend
 
 public typealias UniChar = UInt16
 
-public var kCTForegroundColorAttributeName: CFString { nashiUnimplemented("kCTForegroundColorAttributeName") }
-public var kCTForegroundColorFromContextAttributeName: CFString {
-    nashiUnimplemented("kCTForegroundColorFromContextAttributeName")
+public let kCTForegroundColorAttributeName: CFString = "CTForegroundColor"
+public let kCTForegroundColorFromContextAttributeName: CFString = "CTForegroundColorFromContext"
+
+// CoreGraphics paints glyph outlines, whose state its public members do not show.
+@_silgen_name("_NashiDrawGlyphRuns")
+private func nashiDrawGlyphRuns(_ context: CGContext, _ runs: [(CGColor?, [(UInt8, [CGPoint])])])
+@_silgen_name("_NashiTextDrawingClips")
+private func nashiTextDrawingClips(_ context: CGContext) -> Bool
+
+/// The color a UTF-16 unit of a line is drawn in.
+internal enum TextPaint: Equatable {
+    case context
+    case color(CGColor)
+}
+
+private extension CTFont {
+    /// A glyph's contours at the font's size and under its matrix, moved by `transform` after both.
+    func outline(_ glyph: UInt32, applying transform: CGAffineTransform) -> [(UInt8, [CGPoint])] {
+        let whole = CGAffineTransform(scaleX: scale, y: scale).concatenating(matrix).concatenating(transform)
+        return face.outline(glyph).map { kind, points in (kind, points.map { $0.applying(whole) }) }
+    }
+}
+
+private extension CGAffineTransform {
+    var withoutTranslation: CGAffineTransform { CGAffineTransform(a: a, b: b, c: c, d: d, tx: 0, ty: 0) }
+    var isFinite: Bool { [a, b, c, d, tx, ty].allSatisfy { $0.isFinite } }
 }
 
 public func CTLineDraw(_ line: CTLine, _ context: CGContext) {
-    nashiUnimplemented("CTLineDraw(_:_:)")
+    let member = "CTLineDraw(_:_:)"
+    guard let font = line.font, !line.text.isEmpty else { return }
+    let matrix = context.textMatrix
+    guard matrix.isFinite else { nashiUnimplemented(member) }
+    // The paint of every UTF-8 byte of the text without its line separators.
+    var visible = ""
+    var paints: [TextPaint] = []
+    var unit = 0
+    for character in line.text {
+        if !character.isLineSeparator {
+            visible.append(character)
+            paints += repeatElement(line.paints[unit], count: character.utf8.count)
+        }
+        unit += character.utf16.count
+    }
+    var runs: [(paint: TextPaint, commands: [(UInt8, [CGPoint])])] = []
+    for glyph in font.face.shape(visible, following: line.following, member: member) {
+        let paint = paints[glyph.cluster]
+        if runs.last?.paint != paint { runs.append((paint, [])) }
+        // The text matrix shapes the glyph; the advances do not pass through it (U15).
+        let move = matrix.withoutTranslation.concatenating(CGAffineTransform(
+            translationX: matrix.tx + glyph.origin.x * font.scale, y: matrix.ty + glyph.origin.y * font.scale))
+        runs[runs.count - 1].commands += font.outline(glyph.glyph, applying: move)
+    }
+    if !runs.isEmpty {
+        nashiDrawGlyphRuns(context, runs.map { run in
+            if case .color(let color) = run.paint { return (color, run.commands) }
+            return (nil, run.commands)
+        })
+    }
+    context.textPosition.x += line.width
 }
 
 public func CTFrameDraw(_ frame: CTFrame, _ context: CGContext) {
-    nashiUnimplemented("CTFrameDraw(_:_:)")
+    // Whether the lines of a frame join into one clip is not observed.
+    guard frame.lines.count <= 1 || !nashiTextDrawingClips(context) else {
+        nashiUnimplemented("CTFrameDraw(_:_:)")
+    }
+    for (line, origin) in zip(frame.lines, frame.origins) {
+        context.textPosition = CGPoint(x: frame.pathOrigin.x + origin.x, y: frame.pathOrigin.y + origin.y)
+        CTLineDraw(line, context)
+    }
 }
 
 public func CTFontDrawGlyphs(
     _ font: CTFont, _ glyphs: UnsafePointer<CGGlyph>, _ positions: UnsafePointer<CGPoint>, _ count: Int,
     _ context: CGContext
 ) {
-    nashiUnimplemented("CTFontDrawGlyphs(_:_:_:_:_:)")
+    let member = "CTFontDrawGlyphs(_:_:_:_:_:)"
+    let matrix = context.textMatrix
+    guard count >= 0, matrix.isFinite else { nashiUnimplemented(member) }
+    guard count > 0 else { return }
+    var commands: [(UInt8, [CGPoint])] = []
+    for index in 0..<count {
+        let position = positions[index]
+        guard position.x.isFinite, position.y.isFinite else { nashiUnimplemented(member) }
+        let move = CGAffineTransform(translationX: position.x, y: position.y).concatenating(matrix)
+        commands += font.outline(UInt32(glyphs[index]), applying: move)
+    }
+    nashiDrawGlyphRuns(context, [(nil, commands)])
 }
 
 public func CTFontCreatePathForGlyph(
     _ font: CTFont, _ glyph: CGGlyph, _ matrix: UnsafePointer<CGAffineTransform>?
 ) -> CGPath? {
-    nashiUnimplemented("CTFontCreatePathForGlyph(_:_:_:)")
+    let transform = matrix?.pointee ?? .identity
+    guard transform.isFinite else { nashiUnimplemented("CTFontCreatePathForGlyph(_:_:_:)") }
+    let commands = font.outline(UInt32(glyph), applying: transform)
+    guard !commands.isEmpty else { return nil }
+    let path = CGMutablePath()
+    for (kind, points) in commands {
+        switch kind {
+        case 0: path.move(to: points[0])
+        case 1: path.addLine(to: points[0])
+        case 2: path.addQuadCurve(to: points[1], control: points[0])
+        case 3: path.addCurve(to: points[2], control1: points[0], control2: points[1])
+        default: path.closeSubpath()
+        }
+    }
+    return path
 }
 
 public func CTFontGetGlyphsForCharacters(
     _ font: CTFont, _ characters: UnsafePointer<UniChar>, _ glyphs: UnsafeMutablePointer<CGGlyph>, _ count: CFIndex
 ) -> Bool {
-    nashiUnimplemented("CTFontGetGlyphsForCharacters(_:_:_:_:)")
+    guard count >= 0 else { nashiUnimplemented("CTFontGetGlyphsForCharacters(_:_:_:_:)") }
+    var all = true
+    var index = 0
+    while index < count {
+        var scalar = UInt32(characters[index])
+        var units = 1
+        // A surrogate pair's glyph is at its first unit, and 0 at its second (U7).
+        if UTF16.isLeadSurrogate(characters[index]), index + 1 < count, UTF16.isTrailSurrogate(characters[index + 1]) {
+            scalar = 0x10000 + (scalar - 0xD800) << 10 + UInt32(characters[index + 1]) - 0xDC00
+            units = 2
+        }
+        let glyph = font.face.nominalGlyph(scalar)
+        if glyph == 0 { all = false }
+        glyphs[index] = CGGlyph(glyph)
+        if units == 2 { glyphs[index + 1] = 0 }
+        index += units
+    }
+    return all
 }

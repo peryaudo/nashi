@@ -17,6 +17,7 @@ public class CTFont: Hashable {
     internal let size: CGFloat
     internal let matrix: CGAffineTransform
     internal var scale: CGFloat { size / CGFloat(face.units) }
+    internal var hasIdentityMatrix: Bool { matrix == .identity }
 
     internal init(face: FontFace, size: CGFloat, matrix: CGAffineTransform, isSystem: Bool = false) {
         self.face = face
@@ -59,8 +60,13 @@ public func CTFontCreateWithName(
     _ name: CFString, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?
 ) -> CTFont {
     precondition(size.isFinite)
-    let transform = matrix?.pointee ?? .identity
-    guard transform == .identity else { nashiUnimplemented("CTFontCreateWithName(_:_:_:)") }
+    var transform = matrix?.pointee ?? .identity
+    // Glyph paths show that the matrix's translation does not move them (LineDrawing U10).
+    transform.tx = 0
+    transform.ty = 0
+    guard [transform.a, transform.b, transform.c, transform.d].allSatisfy({ $0.isFinite }) else {
+        nashiUnimplemented("CTFontCreateWithName(_:_:_:)")
+    }
     let face = fontRegistry.lookup(name)
     return CTFont(face: face ?? SystemFontFaces.regular, size: size > 0 ? size : 12,
                   matrix: transform, isSystem: face == nil)
@@ -68,20 +74,25 @@ public func CTFontCreateWithName(
 
 public func CTFontGetSize(_ font: CTFont) -> CGFloat { font.size }
 public func CTFontGetAscent(_ font: CTFont) -> CGFloat {
-    font.face.ascender * font.scale
+    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetAscent(_:)") }
+    return font.face.ascender * font.scale
 }
 public func CTFontGetDescent(_ font: CTFont) -> CGFloat {
-    -font.face.descender * font.scale
+    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetDescent(_:)") }
+    return -font.face.descender * font.scale
 }
 public func CTFontGetLeading(_ font: CTFont) -> CGFloat {
-    font.face.leading * font.scale
+    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetLeading(_:)") }
+    return font.face.leading * font.scale
 }
 public func CTFontGetUnitsPerEm(_ font: CTFont) -> UInt32 { font.face.units }
 public func CTFontGetCapHeight(_ font: CTFont) -> CGFloat {
-    font.face.capHeight * font.scale
+    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetCapHeight(_:)") }
+    return font.face.capHeight * font.scale
 }
 public func CTFontGetXHeight(_ font: CTFont) -> CGFloat {
-    font.face.xHeight * font.scale
+    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetXHeight(_:)") }
+    return font.face.xHeight * font.scale
 }
 public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont-Regular" : font.face.postScript }
 public func CTFontCopyFamilyName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont" : font.face.family }
@@ -102,16 +113,20 @@ private func scaled(_ rect: CGRect, by scale: CGFloat) -> CGRect {
 }
 
 public func CTFontGetBoundingBox(_ font: CTFont) -> CGRect {
-    scaled(tableValue(cgRect(font.face.boundingBox), "CTFontGetBoundingBox(_:)"), by: font.scale)
+    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetBoundingBox(_:)") }
+    return scaled(tableValue(cgRect(font.face.boundingBox), "CTFontGetBoundingBox(_:)"), by: font.scale)
 }
 public func CTFontGetUnderlinePosition(_ font: CTFont) -> CGFloat {
-    tableValue(font.face.underlinePosition, "CTFontGetUnderlinePosition(_:)") * font.scale
+    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetUnderlinePosition(_:)") }
+    return tableValue(font.face.underlinePosition, "CTFontGetUnderlinePosition(_:)") * font.scale
 }
 public func CTFontGetUnderlineThickness(_ font: CTFont) -> CGFloat {
-    tableValue(font.face.underlineThickness, "CTFontGetUnderlineThickness(_:)") * font.scale
+    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetUnderlineThickness(_:)") }
+    return tableValue(font.face.underlineThickness, "CTFontGetUnderlineThickness(_:)") * font.scale
 }
 public func CTFontGetSlantAngle(_ font: CTFont) -> CGFloat {
-    tableValue(font.face.italicAngle, "CTFontGetSlantAngle(_:)")
+    guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetSlantAngle(_:)") }
+    return tableValue(font.face.italicAngle, "CTFontGetSlantAngle(_:)")
 }
 
 // The names of the substitute for a system font are not the system font's.
@@ -177,6 +192,7 @@ public func CTFontGetAdvancesForGlyphs(
 ) -> Double {
     let member = "CTFontGetAdvancesForGlyphs(_:_:_:_:_:)"
     precondition(count >= 0)
+    guard font.hasIdentityMatrix else { nashiUnimplemented(member) }
     let vertical = orientation == .vertical
     var sum: CGFloat = 0
     for index in 0..<count {
@@ -202,6 +218,7 @@ public func CTFontGetBoundingRectsForGlyphs(
 ) -> CGRect {
     let member = "CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)"
     precondition(count >= 0)
+    guard font.hasIdentityMatrix else { nashiUnimplemented(member) }
     let vertical = orientation == .vertical
     var overall = count == 0 ? CGRect.null : CGRect.zero
     for index in 0..<count {

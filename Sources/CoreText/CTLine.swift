@@ -17,29 +17,47 @@ internal extension Character {
     }
 }
 
-internal func lineFont(_ text: NSAttributedString, member: String) -> CTFont? {
-    guard text.length > 0 else { return nil }
+// The one font of a string and the paint of each of its UTF-16 units.
+internal func lineStyle(_ text: NSAttributedString, member: String) -> (font: CTFont?, paints: [TextPaint]) {
+    guard text.length > 0 else { return (nil, []) }
     let fontKey = NSAttributedString.Key(kCTFontAttributeName)
+    let colorKey = NSAttributedString.Key(kCTForegroundColorAttributeName)
+    let contextKey = NSAttributedString.Key(kCTForegroundColorFromContextAttributeName)
     var location = 0
     var selected: CTFont?
+    var paints: [TextPaint] = []
     while location < text.length {
         var range = NSRange(location: 0, length: 0)
         let attributes = text.attributes(at: location, effectiveRange: &range)
-        guard attributes.count == 1, let font = attributes[fontKey] as? CTFont,
+        guard attributes.keys.allSatisfy({ [fontKey, colorKey, contextKey].contains($0) }),
+              let font = attributes[fontKey] as? CTFont,
               selected == nil || selected == font,
               NSMaxRange(range) > location else {
             nashiUnimplemented(member)
         }
+        var color = CGColor(gray: 0, alpha: 1)
+        if let value = attributes[colorKey] {
+            guard let given = value as? CGColor else { nashiUnimplemented(member) }
+            color = given
+        }
+        var fromContext = false
+        if let value = attributes[contextKey] {
+            guard let flag = value as? Bool else { nashiUnimplemented(member) }
+            fromContext = flag
+        }
+        paints += repeatElement(fromContext ? .context : .color(color), count: NSMaxRange(range) - location)
         selected = font
         location = NSMaxRange(range)
     }
-    guard let selected, selected.runs(text.string) != nil else { nashiUnimplemented(member) }
-    return selected
+    guard let selected, selected.hasIdentityMatrix, selected.runs(text.string) != nil else { nashiUnimplemented(member) }
+    return (selected, paints)
 }
 
 public class CTLine: Hashable {
     internal let text: String
     internal let font: CTFont?
+    internal let paints: [TextPaint]
+    internal let following: String
     internal let range: CFRange
     internal let width: CGFloat
     internal let visibleWidth: CGFloat
@@ -50,9 +68,12 @@ public class CTLine: Hashable {
     internal var leading: CGFloat { font.map(CTFontGetLeading) ?? 0 }
 
     /// `following` is what comes after the line in its paragraph.
-    internal init(text: String, font: CTFont?, location: Int, following: String = "", member: String) {
+    internal init(text: String, font: CTFont?, paints: [TextPaint], location: Int,
+                  following: String = "", member: String) {
         self.text = text
         self.font = font
+        self.paints = paints
+        self.following = following
         range = CFRangeMake(location, text.utf16.count)
         if let font {
             let visible = String(text.filter { !$0.isLineSeparator })
@@ -75,7 +96,8 @@ public class CTLine: Hashable {
     }
 
     public static func == (lhs: CTLine, rhs: CTLine) -> Bool {
-        lhs.text == rhs.text && lhs.font == rhs.font && lhs.range.location == rhs.range.location
+        lhs.text == rhs.text && lhs.font == rhs.font && lhs.paints == rhs.paints &&
+            lhs.range.location == rhs.range.location
     }
 
     public func hash(into hasher: inout Hasher) {
@@ -85,7 +107,8 @@ public class CTLine: Hashable {
 
 public func CTLineCreateWithAttributedString(_ attrString: CFAttributedString) -> CTLine {
     let member = "CTLineCreateWithAttributedString(_:)"
-    return CTLine(text: attrString.string, font: lineFont(attrString, member: member), location: 0, member: member)
+    let style = lineStyle(attrString, member: member)
+    return CTLine(text: attrString.string, font: style.font, paints: style.paints, location: 0, member: member)
 }
 
 public func CTLineGetTypographicBounds(
