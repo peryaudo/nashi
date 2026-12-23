@@ -11,7 +11,10 @@ func probe_UIKit_UIBarButtonItem_equality_of_spaces(_ r: Recorder) {
     r.record("setCount", set.count)
     r.record("fixedWidths", UIBarButtonItem.fixedSpace(5).isEqual(UIBarButtonItem.fixedSpace(10)))
     r.record("flexibleAndFixed", UIBarButtonItem.flexibleSpace().isEqual(UIBarButtonItem.fixedSpace(0)))
-    for (kind, make) in [("fixed", { UIBarButtonItem.fixedSpace(5) }), ("flexible", { UIBarButtonItem.flexibleSpace() })] as [(String, @MainActor () -> UIBarButtonItem)] {
+    for kind in ["fixed", "flexible"] {
+        func make() -> UIBarButtonItem {
+            kind == "fixed" ? UIBarButtonItem.fixedSpace(5) : UIBarButtonItem.flexibleSpace()
+        }
         let tagged = make(), tinted = make(), disabled = make()
         tagged.tag = 3
         tinted.tintColor = UIColor(red: 1, green: 0, blue: 0, alpha: 1)
