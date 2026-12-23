@@ -151,3 +151,4 @@ these states, so each needs a new recording of label, value and traits:
 - No placeholder and no text: label and value. Nashi keeps the label "Search" and reads a nil value.
 - A field with text that is not being edited: traits.
 - A disabled field: traits.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UISearchBar.swift`:113: `UISearchTextField.accessibilityValue` (and the label and traits) under an accessibility client with `isSecureTextEntry` true and non-empty text: Nashi reads the text itself as the value.
