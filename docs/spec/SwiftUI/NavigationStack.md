@@ -393,16 +393,19 @@ by `setContentOffset` to the resting offset (-168) plus d, and record both title
 - An offset above the resting one stays (`small_offsets` -20; the -52 after an expansion).
 
 The target collapses and expands at the same 52 points, in a list that carries its screen's large title, and keeps an offset
-above the top while the top inset is the one it was set against. The probes' remaining differences are the x and width of the
+above the top while the top inset is the one it was set against. A layout that moves the offset itself (content that fits, rows
+removed, an estimate corrected) leaves the title collapsed exactly when the offset it ends at is 52 or more past rest. The probes' remaining differences are the x and width of the
 title labels, from the replacement font.
 
 The drawing is the target's own (ADR-0301): while the list's offset is past its top, a private view at the back of the bar paints
-the list's ground color from the screen's top edge downward, full at the edge, 0.92 at 40 points below the bar's top, nothing at
-64 points below it. `Tests/NashiBuildTests/SwiftUIScrolledBar.swift` holds the drawing and the offsets.
+the list's ground color from the screen's top edge downward, full at the edge. Under a collapsed title it is 0.92 at 40 points
+below the bar's top and nothing at 64 points below it. Under an expanded title it ends at the bar's top: the rows are below the
+bar's upper part then, and the large title, which the goldens record at opacity 1, stays clear. `Tests/NashiBuildTests/SwiftUIScrolledBar.swift` holds the drawing and the offsets.
 
 Not probed: where between d = 48 and 52 the title collapses, and between 44 and 60, while collapsed, it expands; the list's insets and the bar's
 frame while collapsed (the target keeps the expanded ones), which `adjustedContentInset` and the bar's frame at d = 60 would
-settle; an offset beyond the bottom, and an offset above the top in a list without a large title (the target clamps both).
+settle; an offset beyond the bottom, and an offset above the top in a list without a large title (the target clamps both); a collapsing
+offset in a list whose content fits or that loses rows, which a set of 60 past rest on a list of 2 rows would settle.
 
 ## The shape behind a text button in the bar
 

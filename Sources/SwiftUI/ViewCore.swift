@@ -2816,6 +2816,11 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
         carriesTitle && placedTop == insets.top && bounds.origin.y < -insets.top ? bounds.origin.y : nil
     }
 
+    /// After a layout the title follows the offset the list was left at, which its own clamps may have moved.
+    func settleTitle() {
+        if carriesTitle { titleCollapsed = bounds.origin.y + insets.top >= 52 }
+    }
+
     override var adjustedContentInset: UIEdgeInsets { insets }
     // S31: the recorded lists have no content inset, so their safe area is the adjusted inset.
     override var safeAreaInsets: UIEdgeInsets { insets }
@@ -3267,6 +3272,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             }
             // A new content size clamps in UIScrollView.
             if let overscroll { scroll.contentOffset.y = overscroll }
+            scroll.settleTitle()
             scroll.backgroundColor = sections.isEmpty ? environment.resolved(.systemBackground) : fill
             for child in scroll.subviews { child.removeFromSuperview() }
             @MainActor func decoration(_ frame: CGRect, on parent: UIView, color: UIColor? = nil) -> UIView {
@@ -4462,7 +4468,8 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
         fade.removeFromSuperview()
         if let scrolledContent {
             let above = window.map { max(0, convert(bounds, to: $0).minY) } ?? 0
-            fade.show(scrolledContent.ground, above: above, width: bounds.width)
+            // Under an expanded title only the large title is this high, and it stays clear.
+            fade.show(scrolledContent.ground, above: above, reach: scrolledContent.collapsed ? 64 : 0, width: bounds.width)
             insertSubview(fade, at: 0)
         }
         let collapsed = scrolledContent?.collapsed ?? false
@@ -4509,8 +4516,9 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationBarFade.init(coder:)") }
 
     /// `above` is the height of the screen over the bar, which the fade covers too.
-    func show(_ ground: UIColor, above: CGFloat, width: CGFloat) {
-        let frame = CGRect(x: 0, y: -above, width: width, height: above + 64)
+    /// `reach` is how far below the bar's top the fade goes.
+    func show(_ ground: UIColor, above: CGFloat, reach: CGFloat, width: CGFloat) {
+        let frame = CGRect(x: 0, y: -above, width: width, height: above + reach)
         guard ground != self.ground || above != self.above || frame != self.frame else { return }
         self.ground = ground
         self.above = above
@@ -4519,8 +4527,10 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     }
 
     override func draw(_ rect: CGRect) {
-        let colors = [1, 0.92, 0].map { ground.withAlphaComponent($0).cgColor }
-        let locations: [CGFloat] = [0, (above + 40) / bounds.height, 1]
+        let collapsed = bounds.height > above
+        let alphas: [CGFloat] = collapsed ? [1, 0.92, 0] : [1, 0]
+        let colors = alphas.map { ground.withAlphaComponent($0).cgColor }
+        let locations: [CGFloat] = collapsed ? [0, (above + 40) / bounds.height, 1] : [0, 1]
         guard let context = UIGraphicsGetCurrentContext(),
               let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors, locations: locations)
         else { nashiUnimplemented("NavigationBarFade.draw(_:)") }
