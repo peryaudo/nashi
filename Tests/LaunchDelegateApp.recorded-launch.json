@@ -1,0 +1,28 @@
+{
+ "result": 1,
+ "ok": true,
+ "exit": 0,
+ "source_sha256": "bd8d03e9c2cec43de6364966a035628572df8591f5642e7b872c3e7c8c980279",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "lines": [
+  "delegate init delegateSet=false app=2 scenes=0 scene=none",
+  "will options=nil shared=true delegate=true class=UIApplication app=1 scenes=1 scene=1",
+  "did options=nil shared=true delegate=true class=UIApplication app=1 scenes=1 scene=1",
+  "window made hidden=true key=false frame=0.0,0.0,402.0,874.0 loaded=false inWindow=false superview=false view=nil windowScene=true",
+  "root set hidden=true key=false frame=0.0,0.0,402.0,874.0 loaded=false inWindow=false superview=false view=nil",
+  "controller loadView app=1 scenes=1 scene=1 window=false key=false view=nil",
+  "controller viewDidLoad app=1 scenes=1 scene=1 window=false key=false view=0.0,0.0,402.0,874.0",
+  "controller viewWillAppear app=1 scenes=1 scene=1 window=false key=false view=0.0,0.0,402.0,874.0",
+  "made key and visible hidden=false key=true frame=0.0,0.0,402.0,874.0 loaded=true inWindow=true superview=false view=0.0,0.0,402.0,874.0 windowScene=true",
+  "notification didFinishLaunching object=application userInfo=false app=1 scenes=1 scene=1",
+  "controller viewIsAppearing app=1 scenes=1 scene=1 window=true key=true view=0.0,0.0,402.0,874.0",
+  "controller viewWillLayoutSubviews app=1 scenes=1 scene=1 window=true key=true view=0.0,0.0,402.0,874.0",
+  "controller viewDidLayoutSubviews app=1 scenes=1 scene=1 window=true key=true view=0.0,0.0,402.0,874.0",
+  "controller viewDidAppear app=1 scenes=1 scene=1 window=true key=true view=0.0,0.0,402.0,874.0",
+  "applicationDidBecomeActive app=0 scenes=1 scene=0 hidden=false key=true frame=0.0,0.0,402.0,874.0 loaded=true inWindow=true superview=false view=0.0,0.0,402.0,874.0",
+  "notification didBecomeActive object=application userInfo=false app=0 scenes=1 scene=0",
+  "end app=0 scenes=1 scene=0 hidden=false key=true frame=0.0,0.0,402.0,874.0 loaded=true inWindow=true superview=false view=0.0,0.0,402.0,874.0"
+ ],
+ "id": "001797985271070-2a87e2db",
+ "kind": "app-launch"
+}
