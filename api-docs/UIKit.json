@@ -12685,7 +12685,7 @@
       "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
       "area": "UIKit/UIImage",
       "compileProbe": "UIKit/UIImage/compile_type_UIImage_SymbolConfiguration",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "UIImage.add",
@@ -63595,6 +63595,1552 @@
       "url": "https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:userdidacceptcloudkitsharewith:)",
       "area": "UIKit/UIApplicationDelegate",
       "compileProbe": "UIKit/UIApplication/compile_UIApplicationDelegate_absent_types"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : CVarArg",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : NSCoding",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : NSCopying",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : NSObjectProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : NSSecureCoding",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolConfiguration : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolConfiguration"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(pointSize:)",
+      "kind": "init",
+      "declaration": "convenience init(pointSize: CGFloat)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(pointsize:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_pointSize"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(pointSize:weight:)",
+      "kind": "init",
+      "declaration": "convenience init(pointSize: CGFloat, weight: UIImage.SymbolWeight)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(pointsize:weight:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_pointSize_weight"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(pointSize:weight:scale:)",
+      "kind": "init",
+      "declaration": "convenience init(pointSize: CGFloat, weight: UIImage.SymbolWeight, scale: UIImage.SymbolScale)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(pointsize:weight:scale:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_pointSize_weight_scale"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(scale:)",
+      "kind": "init",
+      "declaration": "convenience init(scale: UIImage.SymbolScale)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(scale:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_scale"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(textStyle:)",
+      "kind": "init",
+      "declaration": "convenience init(textStyle: UIFont.TextStyle)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(textstyle:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_textStyle"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(textStyle:scale:)",
+      "kind": "init",
+      "declaration": "convenience init(textStyle: UIFont.TextStyle, scale: UIImage.SymbolScale)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(textstyle:scale:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_textStyle_scale"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(weight:)",
+      "kind": "init",
+      "declaration": "convenience init(weight: UIImage.SymbolWeight)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(weight:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_weight"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(font:)",
+      "kind": "init",
+      "declaration": "convenience init(font: UIFont)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(font:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_font"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(font:scale:)",
+      "kind": "init",
+      "declaration": "convenience init(font: UIFont, scale: UIImage.SymbolScale)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(font:scale:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_font_scale"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(hierarchicalColor:)",
+      "kind": "init",
+      "declaration": "convenience init(hierarchicalColor: UIColor)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(hierarchicalcolor:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_hierarchicalColor"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(paletteColors:)",
+      "kind": "init",
+      "declaration": "convenience init(paletteColors: [UIColor])",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(palettecolors:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_paletteColors"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(colorRenderingMode:)",
+      "kind": "init",
+      "declaration": "convenience init(colorRenderingMode mode: UIImage.SymbolColorRenderingMode)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(colorrenderingmode:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_colorRenderingMode"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.init(variableValueMode:)",
+      "kind": "init",
+      "declaration": "convenience init(variableValueMode: UIImage.SymbolVariableValueMode)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/init(variablevaluemode:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_init_variableValueMode"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.unspecified",
+      "kind": "property",
+      "declaration": "class var unspecified: UIImage.SymbolConfiguration { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/unspecified",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_unspecified"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.preferringMulticolor()",
+      "kind": "method",
+      "declaration": "class func preferringMulticolor() -> Self",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/preferringmulticolor()",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_preferringMulticolor"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.preferringMonochrome()",
+      "kind": "method",
+      "declaration": "class func preferringMonochrome() -> Self",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/preferringmonochrome()",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_preferringMonochrome"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.configurationWithoutPointSizeAndWeight()",
+      "kind": "method",
+      "declaration": "func configurationWithoutPointSizeAndWeight() -> Self",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/configurationwithoutpointsizeandweight()",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_configurationWithoutPointSizeAndWeight"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.configurationWithoutScale()",
+      "kind": "method",
+      "declaration": "func configurationWithoutScale() -> Self",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/configurationwithoutscale()",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_configurationWithoutScale"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.configurationWithoutTextStyle()",
+      "kind": "method",
+      "declaration": "func configurationWithoutTextStyle() -> Self",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/configurationwithouttextstyle()",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_configurationWithoutTextStyle"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.configurationWithoutWeight()",
+      "kind": "method",
+      "declaration": "func configurationWithoutWeight() -> Self",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/configurationwithoutweight()",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_configurationWithoutWeight"
+    },
+    {
+      "name": "UIImage.SymbolConfiguration.isEqual(to:)",
+      "kind": "method",
+      "declaration": "func isEqual(to otherConfiguration: UIImage.SymbolConfiguration?) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolconfiguration-swift.class/isequal(to:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolConfiguration_isEqual_to"
+    },
+    {
+      "name": "UIImage.SymbolScale",
+      "kind": "enum",
+      "declaration": "enum SymbolScale",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_type_UIImage_SymbolScale",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIImage.SymbolScale:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolScale : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolScale"
+    },
+    {
+      "name": "UIImage.SymbolScale:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolScale : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolScale"
+    },
+    {
+      "name": "UIImage.SymbolScale:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolScale : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolScale"
+    },
+    {
+      "name": "UIImage.SymbolScale:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolScale : RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolScale"
+    },
+    {
+      "name": "UIImage.SymbolScale:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolScale : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolScale"
+    },
+    {
+      "name": "UIImage.SymbolScale:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolScale : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolScale"
+    },
+    {
+      "name": "UIImage.SymbolScale.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale/default",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolScale_default"
+    },
+    {
+      "name": "UIImage.SymbolScale.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale/unspecified",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolScale_unspecified"
+    },
+    {
+      "name": "UIImage.SymbolScale.small",
+      "kind": "case",
+      "declaration": "case small",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale/small",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolScale_small"
+    },
+    {
+      "name": "UIImage.SymbolScale.medium",
+      "kind": "case",
+      "declaration": "case medium",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale/medium",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolScale_medium"
+    },
+    {
+      "name": "UIImage.SymbolScale.large",
+      "kind": "case",
+      "declaration": "case large",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale/large",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolScale_large"
+    },
+    {
+      "name": "UIImage.SymbolScale.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolscale/init(rawvalue:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolScale_init_rawValue"
+    },
+    {
+      "name": "UIImage.SymbolScale.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolScale_rawValue"
+    },
+    {
+      "name": "UIImage.SymbolWeight",
+      "kind": "enum",
+      "declaration": "enum SymbolWeight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_type_UIImage_SymbolWeight",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIImage.SymbolWeight:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolWeight : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolWeight"
+    },
+    {
+      "name": "UIImage.SymbolWeight:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolWeight : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolWeight"
+    },
+    {
+      "name": "UIImage.SymbolWeight:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolWeight : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolWeight"
+    },
+    {
+      "name": "UIImage.SymbolWeight:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolWeight : RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolWeight"
+    },
+    {
+      "name": "UIImage.SymbolWeight:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolWeight : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolWeight"
+    },
+    {
+      "name": "UIImage.SymbolWeight:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolWeight : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolWeight"
+    },
+    {
+      "name": "UIImage.SymbolWeight.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/unspecified",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_unspecified"
+    },
+    {
+      "name": "UIImage.SymbolWeight.ultraLight",
+      "kind": "case",
+      "declaration": "case ultraLight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/ultralight",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_ultraLight"
+    },
+    {
+      "name": "UIImage.SymbolWeight.thin",
+      "kind": "case",
+      "declaration": "case thin",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/thin",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_thin"
+    },
+    {
+      "name": "UIImage.SymbolWeight.light",
+      "kind": "case",
+      "declaration": "case light",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/light",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_light"
+    },
+    {
+      "name": "UIImage.SymbolWeight.regular",
+      "kind": "case",
+      "declaration": "case regular",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/regular",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_regular"
+    },
+    {
+      "name": "UIImage.SymbolWeight.medium",
+      "kind": "case",
+      "declaration": "case medium",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/medium",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_medium"
+    },
+    {
+      "name": "UIImage.SymbolWeight.semibold",
+      "kind": "case",
+      "declaration": "case semibold",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/semibold",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_semibold"
+    },
+    {
+      "name": "UIImage.SymbolWeight.bold",
+      "kind": "case",
+      "declaration": "case bold",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/bold",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_bold"
+    },
+    {
+      "name": "UIImage.SymbolWeight.heavy",
+      "kind": "case",
+      "declaration": "case heavy",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/heavy",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_heavy"
+    },
+    {
+      "name": "UIImage.SymbolWeight.black",
+      "kind": "case",
+      "declaration": "case black",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/black",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_black"
+    },
+    {
+      "name": "UIImage.SymbolWeight.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/init(rawvalue:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_init_rawValue"
+    },
+    {
+      "name": "UIImage.SymbolWeight.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_rawValue"
+    },
+    {
+      "name": "UIImage.SymbolWeight.fontWeight()",
+      "kind": "method",
+      "declaration": "func fontWeight() -> UIFont.Weight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolweight/fontweight()",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolWeight_fontWeight"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode",
+      "kind": "enum",
+      "declaration": "enum SymbolColorRenderingMode",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_type_UIImage_SymbolColorRenderingMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolColorRenderingMode : BitwiseCopyable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolColorRenderingMode"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolColorRenderingMode : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolColorRenderingMode"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolColorRenderingMode : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolColorRenderingMode"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolColorRenderingMode : RawRepresentable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolColorRenderingMode"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolColorRenderingMode : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolColorRenderingMode"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolColorRenderingMode : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolColorRenderingMode"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode/automatic",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolColorRenderingMode_automatic"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode.flat",
+      "kind": "case",
+      "declaration": "case flat",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode/flat",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolColorRenderingMode_flat"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode.gradient",
+      "kind": "case",
+      "declaration": "case gradient",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode/gradient",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolColorRenderingMode_gradient"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolcolorrenderingmode/init(rawvalue:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolColorRenderingMode_init_rawValue"
+    },
+    {
+      "name": "UIImage.SymbolColorRenderingMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolColorRenderingMode_rawValue"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode",
+      "kind": "enum",
+      "declaration": "enum SymbolVariableValueMode",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_type_UIImage_SymbolVariableValueMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolVariableValueMode : BitwiseCopyable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolVariableValueMode"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolVariableValueMode : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolVariableValueMode"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolVariableValueMode : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolVariableValueMode"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolVariableValueMode : RawRepresentable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolVariableValueMode"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolVariableValueMode : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolVariableValueMode"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIImage.SymbolVariableValueMode : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_SymbolVariableValueMode"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode/automatic",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolVariableValueMode_automatic"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode.color",
+      "kind": "case",
+      "declaration": "case color",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode/color",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolVariableValueMode_color"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode.draw",
+      "kind": "case",
+      "declaration": "case draw",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode/draw",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolVariableValueMode_draw"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/symbolvariablevaluemode/init(rawvalue:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolVariableValueMode_init_rawValue"
+    },
+    {
+      "name": "UIImage.SymbolVariableValueMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_UIImage_SymbolVariableValueMode_rawValue"
+    },
+    {
+      "name": "UIImage.Configuration.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_Configuration"
+    },
+    {
+      "name": "UIImage.Configuration.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UIKit/SymbolLookup",
+      "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_Configuration"
     }
   ]
 }

@@ -36,7 +36,6 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         }
         public func withLocale(_ locale: Locale?) -> Self { nashiUnimplemented("UIImage.Configuration.withLocale(_:)") }
     }
-    open class SymbolConfiguration: Configuration, @unchecked Sendable {}
     // The raw values are the oracle's (docs/spec/UIKit/UITraitCollection.md, U12).
     @frozen public struct DynamicRange: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public let rawValue: Int

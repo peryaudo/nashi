@@ -1,0 +1,251 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# UIKit/SymbolLookup
+
+Spec memo for system symbol images by name: `UIImage(systemName:)` and its two siblings,
+`UIImage.Configuration`, `UIImage.SymbolConfiguration` and its value types, the symbol members of
+`UIImage`, and `UIImageView.preferredSymbolConfiguration`.
+
+State of this memo (2026-12-23): taken from the memo `docs/spec/UIKit/SymbolImages.md` of the branch
+`item/UIKit_SymbolImages`, with the size rule replaced by a closed domain (ADR-0299 for the icons).
+The oracle answers cited here are goldens of that branch,
+`conformance/goldens/UIKit/SymbolImages/<id>.json` (read them with `git show <branch>:<path>`);
+golden ids below are relative to it. This area's own goldens are not yet recorded.
+
+## Sources
+
+Read 2026-12-23, for the memo this one is taken from, on developer.apple.com, at most one page per second, in their JSON form under
+`https://developer.apple.com/tutorials/data/documentation/...`. `I` stands for
+`https://developer.apple.com/documentation/uikit/uiimage`, `S` for
+`I/symbolconfiguration-swift.class`, `C` for `I/configuration-swift.class`.
+
+| Tag | Page |
+|---|---|
+| [sym] | I/init(systemname:), I/init(systemname:withconfiguration:), I/init(systemname:compatiblewith:) |
+| [is] | I/issymbolimage |
+| [apply] | I/applyingsymbolconfiguration(_:), I/withconfiguration(_:) |
+| [prop] | I/symbolconfiguration-swift.property, I/configuration-swift.property |
+| [base] | I/baselineoffsetfrombottom-3emg, I/alignmentrectinsets, I/withbaselineoffset(frombottom:), I/imagewithoutbaseline() |
+| [C] | C, C/applying(_:), C/withtraitcollection(_:), C/traitcollection, C/init(traitcollection:), C/init(locale:), C/locale, C/withlocale(_:), C/init(coder:) |
+| [S] | S and the page of each of its initializers |
+| [color] | S/init(hierarchicalcolor:), S/init(palettecolors:), S/preferringmulticolor(), S/preferringmonochrome() |
+| [without] | S/unspecified, S/configurationwithout{pointsizeandweight,scale,textstyle,weight}(), S/isequal(to:) |
+| [val] | I/symbolscale (with `default`, `unspecified`), I/symbolweight (with `unspecified`, `fontweight()`), I/symbolcolorrenderingmode, I/symbolvariablevaluemode |
+| [IV] | https://developer.apple.com/documentation/uikit/uiimageview/preferredsymbolconfiguration |
+| [guide] | https://developer.apple.com/documentation/uikit/configuring-and-displaying-symbol-images-in-your-ui |
+
+`UIImage.SymbolColorRenderingMode`, `SymbolVariableValueMode` and the two initializers taking them
+are of iOS 26.0, and their pages give declarations only.
+
+## Documented behavior
+
+### Lookup
+
+- D1. `init(systemName:)` answers the system symbol of that name, in the variant suited to the main
+  screen, and nil when no suitable image is found. `withConfiguration:` selects the variant suited
+  to the configuration, `compatibleWith:` the one suited to the traits, with the main screen's
+  traits for nil. Images are cached and the cache may be purged. [sym]
+- D2. `isSymbolImage` is true for a system symbol and for a symbol image set of the app's catalog,
+  false for every other image. [is] For a bitmap image the oracle already records false:
+  `UIKit/UIImage/plain_bitmap` (UIImage.md U10).
+
+### Configurations
+
+- D3. A configuration is immutable. `UIImage.Configuration` carries traits (`traitCollection`,
+  `locale`); an app gets one from a trait collection or an image and derives new ones. [C]
+- D4. `applying(_:)` puts the argument's values on top of the receiver's: a trait of the argument
+  wins unless it is unspecified, and image attributes of the argument replace the receiver's.
+  `withTraitCollection(_:)` merges traits the same way. A trait unspecified in both stays so. [C]
+- D5. A `SymbolConfiguration` carries point size, weight, scale, text style or font, and a color
+  choice. [S] `init(pointSize:)` is a system font point size; weight is comparable to a font weight;
+  scale makes the symbol larger or smaller than text of the same size. A text style follows Dynamic
+  Type. A font supplies the attributes derived from it. [S] [guide]
+- D6. `unspecified` has every value unspecified. `isEqual(to:)` is true when traits and image
+  values match; a nil argument compares with `unspecified`. [without]
+- D7. `configurationWithoutPointSizeAndWeight()` sets the weight to `unspecified` and removes the
+  point size; `WithoutScale` and `WithoutWeight` set that value to `unspecified`;
+  `WithoutTextStyle` removes the text style. [without]
+- D8. Palette colors go to the symbol's layers in hierarchy order; a symbol without hierarchical
+  annotations comes out as a monochrome template image. Hierarchical derives the further colors
+  from one. Palette and hierarchical replace one another, the last applied winning. Multicolor
+  combined with either uses the multicolor variant if there is one and the other otherwise. All
+  need rendering mode `automatic` or `alwaysTemplate`. [color]
+- D9. `fontWeight()` gives the font weight matching a symbol weight, and
+  `UIFont.Weight.symbolWeight()` (area `UIKit/UIFontTextStyles`) the closest symbol weight. [val]
+  There are nine weights besides `unspecified`. [guide]
+- D10. `SymbolScale.default` is the scale the system uses for similar content; `unspecified`
+  inherits from the environment. [val]
+
+### Images and their configuration
+
+- D11. A symbol image's `symbolConfiguration` is always a `SymbolConfiguration`, by default one
+  with unspecified values; other images answer nil. `configuration` is, by default, one with
+  unspecified traits, and a `SymbolConfiguration` for a symbol image. [prop]
+- D12. `applyingSymbolConfiguration(_:)` answers a new image: traits merged, explicitly set values
+  of the argument winning, unspecified ones leaving the image's. `withConfiguration(_:)` replaces
+  the image's configuration. [apply]
+- D13. A symbol image draws in the tint color; `withTintColor(_:renderingMode:)` colors it. [guide]
+- D14. System symbols have baseline information, given as an offset from the image's bottom (the
+  property is optional; positive is up). [base] [guide]
+- D15. `preferredSymbolConfiguration` sets point size, text style, weight or scale of the symbol an
+  image view renders. [IV] The oracle records that a symbol configuration on a view showing a
+  bitmap leaves its size: `UIKit/UIImageView/mode_sizes`.
+
+## Nashi's icons (PROMPT.md §2.2 item 10, ADR-0299, ADR-0302)
+
+- The drawing is that of the icon `SystemIconTable` gives for the name, never probed. Color is by
+  rendering mode and tint; for a palette or hierarchical color the one-layer icon takes the first
+  color (D8's primary layer). This is a choice of Nashi, not an observation.
+- A name the table holds gives an image, unless the oracle records nil for it; then nil.
+- A name the table lacks traps with the name (PROMPT.md §2.3 item 2) unless the oracle records that
+  Apple has no such name. Names of `docs/known-gaps/UIKit/UIImage.md` that have no icon trap too.
+- `nil` is answered for the empty name and for a name that differs from a symbol's in case or outer
+  space alone (U1 records `Trash` and `trash `; extending this to every name is Nashi's reading).
+  A well-formed name that no recording knows traps, since nothing tells it from a name Apple has.
+  `lookup_made_up` records nil for one such name; the target does not give it, and naming it under
+  `Sources/` would be a special case (PROMPT.md §2.3 item 1).
+- A name that is not well formed and is none of the above is unspecified; the target traps.
+- Choices: two names hash alike when the icon and the recorded values agree
+  (`equality_distinct_names`); an automatic symbol without a tint or configured color draws as a
+  template.
+
+## Sizes on the target (U6)
+
+The values of one image are its width, height, the four `alignmentRectInsets` (which may be
+negative) and the baseline offset from the bottom. All are multiples of a third of a point at the
+scale 3 (goldens give them with six decimals), so they are whole pixels. One name's values under
+one configuration are one datum: no rule generates them from the icon, so the domain is recorded
+whole (every name of `SystemIconTable`, whatever the table holds when recorded).
+
+### The closed domain: exact
+
+| Point size | Weight | Scale |
+|---|---|---|
+| default configuration (equals 17, U3) | regular | medium |
+| 17 and 100 | the nine weights ultraLight to black | small, medium, large |
+| 11, 12, 13, 15, 16, 17, 20, 22, 28, 34 | regular, semibold, bold | small, medium, large |
+| each whole number from 8 to 100 | regular (default) | medium (default) |
+
+The third row is the point sizes of the text styles at the content size category `large`
+(`text_style_sizes_large`, `docs/spec/UIKit/UIFontTextStyles.md`). Each public probe of this area
+asks a size inside the table or asks no size. A configuration whose point size, weight and scale,
+however given (point size, text style, system font, merged configurations), fall in the table
+answers the recorded values. Unspecified weight is regular; unspecified and default scale are medium;
+no point size is 17 (U3, U7).
+
+The data under `Sources/` comes from this area's public goldens of these rows and from nothing else.
+
+### Outside the domain: an approximation, not an observation
+
+For any other finite point size, weight or scale the target never traps for a name it has, and
+computes each of the seven values separately, in pixels. No fitted data stands behind it, and
+`docs/known-gaps/UIKit/SymbolLookup.md` names these sizes as open. Nashi's choices:
+
+1. Point size, under a recorded weight and scale: take the recorded point sizes of that name, weight
+   and scale (those of the table's rows). Between two neighbors `p0 < p < p1` with values `v0`, `v1`:
+   `v = v0 + (v1 - v0) * (p - p0) / (p1 - p0)`. Below the smallest or above the largest recorded size
+   there is one neighbor only: the line through the smallest and the largest recorded size is
+   extended. The result is rounded `floor(v + 0.5)`; width and height are at least 0. All nine weights
+   have at least 17 and 100 under every scale, so two sizes always exist.
+2. A positive point size above 1e300 is computed as 1e300, so that no product overflows.
+3. A point size that is zero, negative or NaN is read as no point size: 17 under the configuration's
+   weight and scale (U9 records it for the default weight and scale only).
+4. Infinity is answered as U9 records: infinite width and height, NaN top and bottom insets and
+   baseline, zero left and right insets.
+5. A font weight between those of two symbol weights (`init(font:)` of a system font): each value is
+   interpolated linearly in the font weight (`weight_to_font_weight` gives each symbol weight's)
+   between the two, each first found by 1; outside ultraLight to black the nearest is taken.
+6. A `SymbolWeight` or `SymbolScale` raw value outside the cases sizes as the nearest case.
+
+A font that is not the system font sizes as its point size under regular weight (U8 records it for a
+regular face); its other weights take the font's weight as in 5.
+
+## Points the documentation leaves open: the recorded answers
+
+### Lookup and default image
+
+- U1. Nil for a made-up dotted name, `""`, `Trash` and `trash `, through all three initializers
+  (`lookup_made_up`, `lookup_empty`, `lookup_capital`, `lookup_trailing_space`).
+- U2. Scale 3, mode automatic, orientation up, zero cap insets, no images, duration 0; the baseline
+  is a number (`default_modes`, `domain_default_00`). No right-to-left flag, `chevron.forward`
+  included (`default_right_to_left`). Insets are not zero.
+- U3. The default size equals point size 17, text style body, medium and default scale and regular
+  weight (`default_matches_configuration`).
+- U4. Two lookups of a name are one object, also under one configuration (`identity_same_name`);
+  `compatibleWith: nil`, a nil configuration and `.unspecified` give the plain lookup's object
+  (`equality_configured_lookups`, `lookup_nil_configuration`). Different names are unequal;
+  `doc.on.doc` and `document.on.document` hash alike, `gear` and `gearshape` do not
+  (`equality_distinct_names`).
+- U5. A default lookup's `symbolConfiguration` carries traits and no locale, and equals none of
+  `unspecified`, a scale or body (`configuration_of_default_symbol`). A bitmap has a plain
+  configuration and no symbol configuration (`configuration_of_bitmap`).
+
+### Sizes
+
+- U6. Sizes, insets and baseline are data of each name; see "Sizes on the target" below. No rule of
+  the point size is used.
+- U7, U8. Weights and scales change each name differently (`table_point_*`); unspecified weight
+  equals regular, and unspecified and default scale equal medium. A text style gives the size of its
+  font's point size and weight (`text_style_sizes_large`), and `init(font:)` of a system font equals
+  point size and weight (`font_system_regular`, `font_system_bold`). A configuration of another font
+  (a regular test face at 23 points) is not equal to the point size's, but its three images have
+  the sizes of point size 23 (`font_test_face`).
+- U9. Point sizes 0, -12 and NaN give the default's size, baseline and insets for `trash`; infinity
+  gives an infinite width and height, NaN top and bottom insets and baseline, and zero left and right
+  insets (`point_size_extreme_*`).
+
+### Configuration values
+
+- U10. The same initializer twice gives equal, not identical, objects. `.regular` and `.default`
+  are values of their own, unequal to unspecified; monochrome is unequal to unspecified; a text
+  style is unequal to a point size or a font (`equality_*`).
+- U11. A point size and a text style replace one another, as do the color choices; `default` scale
+  replaces `large`; applying nil or nothing new answers the receiver (`applying_*`). A plain
+  configuration's traits apply to a symbol configuration.
+- U12. Removing point size and weight leaves a text style whole; removing what is absent answers
+  the receiver; a text style configuration without its style keeps the size (`without_*`).
+- U13. Empty and three-color palettes make images of the plain size (`palette_empty_colors`,
+  `palette_three_colors`).
+- U14. Scale raw values are -1 (default), 0, 1, 2, 3, weights 0 to 9, modes 0 to 2; any other raw
+  value is kept (`enum_*`). `fontWeight()` and `symbolWeight()`: `weight_to_font_weight`,
+  `font_weight_to_symbol_weight` (the heaviest symbol weight not above the font weight).
+- U15. `copy()` is equal and not identical; traits and locale are part of equality;
+  `withTraitCollection(nil)` answers the receiver and `withLocale(nil)` clears
+  (`copy_*`, `symbol_configuration_with_*`).
+
+### Derived images and the view
+
+- U16. On a bitmap and on `UIImage()` the result is a copy, unequal to the receiver
+  (`apply_to_bitmap`). Applying an equal or `unspecified` configuration answers the image itself
+  (`apply_same_again`); the result otherwise equals the lookup (`apply_to_symbol`).
+- U17. `withConfiguration(_:)` replaces the configuration and equals the lookup
+  (`with_configuration_replaces`).
+- U18. Derived copies stay symbols with their size and are unequal to the source; `imageWithoutBaseline`
+  and `withBaselineOffset` change the baseline alone (`derived_*`).
+- U19. A view of a symbol has the image's size as frame and `sizeThatFits`, and the alignment rect
+  as intrinsic size (`view_default_sizes`). Baseline anchors (`view_baseline_anchors`) depend on Auto Layout.
+- U20. The preference is nil by default and read back identical; the image's own values win,
+  value by value; `image` and the frame do not change (`view_preferred_*`).
+
+## Unspecified: confirm with a probe
+
+The area's probes ask only inside the domain or no size, so the sizes below stay unverified.
+
+- Every size outside the domain (rules 1 to 6): a golden of the size beside the two neighbors would
+  show how far the line is from it.
+- Point size 0, negative or NaN with a weight or scale given: whether the size is that of 17 under
+  them (rule 3) or of the plain default.
+- `init(font:)` of a system font whose weight is between two symbol weights: an interpolated size or
+  that of `symbolWeight()` (U14). Of another font at a weight other than regular: the font's weight
+  or regular.
+- `applying(_:)` of a plain configuration with a `SymbolConfiguration`: the result keeps the
+  receiver's class and takes the argument's traits and locale alone (D4), or also its point size,
+  weight, scale and colors. A probe would record the class and equality with the argument.
+- `symbolConfiguration` of images looked up with traits that differ in more than interface style and
+  content size category: whether the difference shows in equality.
+- `hash` of unequal configurations that both carry palette colors.
+- `init(colorRenderingMode:)` and `init(variableValueMode:)`: what their values change, in equality
+  and in `applying(_:)`.
+- A lookup of a name that differs from a symbol's in case or outer space, other than `Trash` and
+  `trash `.
+- A name that is an image set of the app's catalog; `draw(in:)` of an automatic symbol without a
+  tint (which color).
