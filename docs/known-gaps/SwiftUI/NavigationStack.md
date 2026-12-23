@@ -51,6 +51,9 @@ The entries of the types named here that exist are under `SwiftUI/<Type>`, which
   follow the oracle; the gradient of the list's ground color that stands for the fade is the target's own. The list's insets and
   the bar's frame stay the expanded ones while the title is collapsed, not verified. A bar over other scrolled content is not
   changed.
+- Open, not verified against the oracle: whether `setContentOffset` at d = 49, 50 or 51 past rest collapses an expanded large
+  title, and at d = 45, 50 or 51 expands a collapsed one (the goldens bound these by 48 and 52, and by 44 and 56; the target
+  switches at 52); and the list's `adjustedContentInset` and the navigation bar's frame at d = 60.
 - Public `scrolled_title_small_offsets`, `scrolled_title_switch_offsets`, `scrolled_title_far_offset`,
   `scrolled_title_descending_offsets` and `scrolled_title_fine_offsets` fail by the x and width of the title labels alone, from
   the replacement font's advances (below).
