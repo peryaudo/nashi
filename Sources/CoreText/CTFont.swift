@@ -146,40 +146,34 @@ public func CTFontGetGlyphsForCharacters(
     precondition(count >= 0)
     let units = UnsafeBufferPointer(start: characters, count: count)
     var complete = true
-    for index in units.indices {
-        let unit = units[index]
-        // A pair the font maps is unrecorded: which slot takes the glyph, and the result.
-        if UTF16.isLeadSurrogate(unit), index + 1 < units.count, UTF16.isTrailSurrogate(units[index + 1]) {
-            let scalar = 0x10000 + (UInt32(unit) - 0xD800) << 10 + (UInt32(units[index + 1]) - 0xDC00)
-            guard font.face.nominalGlyph(scalar) == nil else { nashiUnimplemented(member) }
+    var index = 0
+    while index < count {
+        var scalar = UInt32(units[index])
+        var width = 1
+        if UTF16.isLeadSurrogate(units[index]), index + 1 < count, UTF16.isTrailSurrogate(units[index + 1]) {
+            scalar = 0x10000 + (scalar - 0xD800) << 10 + (UInt32(units[index + 1]) - 0xDC00)
+            width = 2
         }
-        var glyph = font.face.nominalGlyph(UInt32(unit))
-        if glyph == nil, unit <= 0x1F || (0x7F...0x9F).contains(unit) {
-            // Tab and line feed take the space glyph; other unmapped controls are unrecorded.
-            guard unit == 0x09 || unit == 0x0A else { nashiUnimplemented(member) }
-            glyph = font.face.nominalGlyph(0x20)
-        }
+        var glyph = font.face.nominalGlyph(scalar)
+        // Tab, line feed and carriage return take the space glyph where the font maps none.
+        if glyph == nil, [0x09, 0x0A, 0x0D].contains(scalar) { glyph = font.face.nominalGlyph(0x20) }
+        // A pair's glyph takes the first of its two slots.
         glyphs[index] = glyph ?? 0
+        if width == 2 { glyphs[index + 1] = 0 }
         if glyph == nil { complete = false }
+        index += width
     }
     return complete
 }
 
-private func isVertical(_ orientation: CTFontOrientation, _ member: String) -> Bool {
-    switch orientation.rawValue {
-    case CTFontOrientation.default.rawValue, CTFontOrientation.horizontal.rawValue: return false
-    case CTFontOrientation.vertical.rawValue: return true
-    default: nashiUnimplemented(member)
-    }
-}
-
+// Every orientation but the vertical one measures as the horizontal one.
 public func CTFontGetAdvancesForGlyphs(
     _ font: CTFont, _ orientation: CTFontOrientation, _ glyphs: UnsafePointer<CGGlyph>,
     _ advances: UnsafeMutablePointer<CGSize>?, _ count: CFIndex
 ) -> Double {
     let member = "CTFontGetAdvancesForGlyphs(_:_:_:_:_:)"
     precondition(count >= 0)
-    let vertical = isVertical(orientation, member)
+    let vertical = orientation == .vertical
     var sum: CGFloat = 0
     for index in 0..<count {
         let glyph = glyphs[index]
@@ -204,14 +198,16 @@ public func CTFontGetBoundingRectsForGlyphs(
 ) -> CGRect {
     let member = "CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)"
     precondition(count >= 0)
-    let vertical = isVertical(orientation, member)
+    let vertical = orientation == .vertical
     var overall = count == 0 ? CGRect.null : CGRect.zero
     for index in 0..<count {
         let glyph = glyphs[index]
         var rect = CGRect.zero
         if Int(glyph) < font.face.glyphCount {
             rect = tableValue(font.face.glyphBox(glyph), member)
-            if vertical, rect != .zero {
+            if vertical {
+                // Where an empty outline's vertical rectangle lies is not established.
+                guard rect != .zero else { nashiUnimplemented(member) }
                 // The glyph lies on its side, hung from the ascender and centred on its advance.
                 let ascender = tableValue(font.face.typographicAscender, member)
                 let half = (font.face.horizontalAdvance(glyph) / 2).rounded(.down)

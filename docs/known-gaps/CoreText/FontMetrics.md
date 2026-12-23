@@ -13,5 +13,8 @@ tables and features are named in [LineMeasure.md](LineMeasure.md).
   `CTFontGetVerticalTranslationsForGlyphs`, `CTFontGetLigatureCaretPositions`, `CTFontGetMatrix`,
   `CTFontGetStringEncoding`, `CTFontCopyCharacterSet`, `CTFontCopySupportedLanguages`.
 
-All public probes of the area pass; none is left failing. Inputs that reach `nashiUnimplemented` for want of an
-oracle observation are under "Not probed" in [the memo](../../spec/CoreText/FontMetrics.md).
+## Probe left failing
+
+- `vertical_rects_liberation`: it asks for the vertical rectangle of U+00A0, a glyph without an outline, which
+  reaches `nashiUnimplemented`. It waits for recordings of further empty glyphs, which [the memo](../../spec/CoreText/FontMetrics.md)
+  names under "Not probed" with the other inputs that have no observation.

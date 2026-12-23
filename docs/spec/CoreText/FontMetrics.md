@@ -171,17 +171,17 @@ The target takes the choice that assumes least, or reaches `nashiUnimplemented`,
 - A copy with a non-nil descriptor: no descriptor can be made yet.
 - NaN and infinite sizes trap, as does a negative count. Buffers shorter than the count are outside the memory
   contract.
-- A negative size by name: the target gives 12, as for 0. -12 cannot tell that from the absolute value; -20 would.
-- Glyph lookup of a control character the font does not map, other than U+0009 and U+000A (for example U+0000,
-  U+000B, U+000C, U+000D, U+007F, U+0085): `nashiUnimplemented`.
-- Glyph lookup of a surrogate pair the font maps (U+2000B in BIZ UDGothic): `nashiUnimplemented`.
-- Vertical advance of an empty glyph other than the space (U+00A0, glyph 98 in Liberation Sans): the target takes
-  an empty outline to keep the horizontal advance. Vertical rectangle of an empty glyph: zero. Vertical measures of
-  a glyph beyond the font: zero.
+- Glyph lookup of the controls U+0001 to U+0008, U+000E to U+001E, U+0080 to U+0084 and U+0086 to U+009F: the
+  target gives what [glyphs] says of any character, the `cmap` glyph or 0.
+- Vertical rectangle of a glyph without an outline: `nashiUnimplemented`. The one recording, U+00A0 (glyph 98) of
+  Liberation Sans at 16, is (0.796875, -2.21875, 0, 0) (`vertical_rects_liberation`): y is minus half the advance,
+  as for other glyphs, but x, 102 font units, follows from no rule here. Settled by the vertical rectangles, at
+  size 2048, of further empty glyphs: space and U+00A0 of each test face, U+2002 and U+2003 of Liberation Sans,
+  U+3000 of BIZ UDGothic.
 - A face with vertical metrics whose `vmtx` advance or vertical origin differs from its typographic height and
   ascender (BIZ UDGothic has them equal for the recorded glyphs): the target takes `vmtx` for the advance and the
   typographic ascender for the rectangle.
-- An orientation raw value above 2 given to the advances or rectangles functions: `nashiUnimplemented`.
+- Orientation raw values other than 0 to 3 and `UInt32.max`: the target measures them horizontally.
 - Full name, display name and `CTFontCopyName` of a font that stands in for a system font: `nashiUnimplemented`.
 
 ## Oracle answers
@@ -193,25 +193,29 @@ Public probes of `CoreText/FontMetrics`; `s` as above.
   (`slant_angle_test_faces`).
 - U4: proportional from 0.001 to 1000000, size read back unchanged (`metrics_small_sizes`,
   `metrics_large_sizes`, `glyph_measures_extreme_sizes`, `copy_with_extreme_sizes`). Size -12 by name gives a font
-  of size 12; -12 to the copy keeps the original's 16 (`negative_size_by_name`, `negative_size_copy`).
+  of size 12, as does -20; -12 to the copy keeps the original's 16 (`negative_size_by_name`,
+  `negative_size_copy`).
 - U5: the strings are `CTFont…Name` after the key, except that the style key is `CTFontSubFamilyName` and the
   license key `CTFontLicenseNameName` (`name_key_strings`).
 - U6: the keys read name IDs 0 to 14, 19 and 20 in the order of the specifiers, family 1, subfamily and style 2; an
   absent entry, an unknown key and the empty string give nil (`names_by_key_regular`, `names_by_key_bold`,
   `names_by_key_japanese`, `name_for_unknown_key`). U7: full and display names are the English name ID 4
   (`full_and_display_names`).
-- U8, U9, U11: each UTF-16 unit maps through `cmap`; a missing one gives 0 and false while the others are written,
-  with no fallback; surrogates of U+1F600 give 0, 0; a decomposed accent gives two glyphs
-  (`lookup_latin_letters`, `lookup_missing_between_present`, `lookup_surrogate_pair`, `lookup_lone_surrogates`,
-  `lookup_decomposed_accent`).
-- U10: U+0009 and U+000A, unmapped in both files, give the space glyph and true; U+200B and U+00AD give the `cmap`
-  glyph, or 0 and false where there is none (`lookup_controls_and_invisibles`). U12: count 0 is true and writes
-  nothing (`lookup_zero_count`).
+- U8, U9, U11: characters map through `cmap`; a missing one gives 0 and false while the others are written, with
+  no fallback. A surrogate pair is one character: U+2000B in BIZ gives its glyph, then 0, and true; U+1F600 gives
+  0, 0 and false. A decomposed accent gives two glyphs (`lookup_latin_letters`, `lookup_missing_between_present`,
+  `lookup_surrogate_pair`, `lookup_lone_surrogates`, `lookup_decomposed_accent`).
+- U10: U+0009, U+000A and U+000D, unmapped in both files, give the space glyph and true; the unmapped U+0000,
+  U+000B, U+000C, U+001F, U+007F and U+0085 give 0 and false; U+200B and U+00AD give the `cmap` glyph, or 0 and
+  false where there is none (`lookup_controls_and_invisibles`). U12: count 0 is true and writes nothing
+  (`lookup_zero_count`).
 - U13, E3: `hmtx` times `s`, no kerning or rounding, the sum with or without the array
   (`advances_liberation_regular`, `advances_japanese`, `advances_without_array`, `advances_zero_count`).
 - U14: `default` equals `horizontal` (`default_against_horizontal`). With `vertical` the advance is in the width:
-  the `vmtx` advance in BIZ, the typographic ascender minus descender in Liberation, and for the space the
-  horizontal advance in both (`vertical_advances_japanese`, `vertical_advances_liberation`).
+  the `vmtx` advance in BIZ, the typographic ascender minus descender in Liberation, and for an empty glyph the
+  horizontal advance: the space in both and U+00A0 in Liberation (`vertical_advances_japanese`,
+  `vertical_advances_liberation`). Raw values 3 and `UInt32.max` measure as horizontal
+  (`measures_with_unnamed_orientation`).
 - U15, U16, U17, E4: the glyph box times `s`; an empty glyph gives the zero rectangle and takes no part in the
   overall rectangle, which is the union of the rectangles each at the origin; count 0 gives the null rectangle
   (`rects_liberation_glyphs`, `rects_japanese_glyphs`, `rects_empty_glyph`, `rects_overall_of_several`,
@@ -221,7 +225,7 @@ Public probes of `CoreText/FontMetrics`; `s` as above.
   (`vertical_rects_liberation`, `vertical_rects_japanese`).
 - U19: a glyph number at or beyond the glyph count has zero advance and the zero rectangle, not the null one
   (`advance_of_glyph_at_count`, `advance_of_glyph_largest_number`, `rect_of_glyph_at_count`,
-  `rect_of_glyph_largest_number`).
+  `rect_of_glyph_largest_number`), with `vertical` too (`vertical_glyph_numbers_beyond_count`).
 - U20: size 0 keeps the size; other sizes scale every metric; copies are equal to, and hash as, fonts of the same
   face and size (`copy_with_new_sizes`, `copy_with_zero_size`, `copy_equality`).
 - U21: `default` 0, `horizontal` 1, `vertical` 2, the deprecated constants the same, and `init(rawValue:)` gives a
