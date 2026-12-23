@@ -52,6 +52,10 @@
 `CFDictionary` has no `Equatable` or `Hashable` conformance: each needs `api-docs` entries with compile
 probes.
 
+Open, not verified against the oracle (review finding): `CFMutableDictionary` and the two conformances
+have no `api-docs` entry and no compile probe, so none of the three is declared. The item's probe set is
+closed.
+
 ### Traps
 
 `CGImageDestinationAddImageFromSource` traps for a source other than a still PNG or a JPEG, and for
@@ -85,3 +89,7 @@ Each needs a changed or new probe and an oracle answer. The item's goal admits n
 - Review finding open, not verified against the oracle: `Sources/ImageIO/InheritedMetadata.swift`:54: CGImageDestinationAddImageFromSource with a source that has no TIFF resolution and a properties argument giving XResolution and YResolution in the TIFF dictionary, to PNG and to JPEG: whether the written file states that resolution.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/InheritedMetadata.swift`:195: CGImageDestinationAddImageFromSource from a JPEG with non-ICC APP2 segments (a multi-picture MPF index) to JPEG: which of them, and which further images, the written file holds.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/ImageDestination.swift`:111: CGImageDestinationSetProperties with kCGImageDestinationBackgroundColor, kCGImageDestinationImageMaxPixelSize, kCGImageDestinationOptimizeColorForSharing or a GPS dictionary, then CGImageDestinationAddImage without them: whether the written file reflects the value.
+- Review finding open, not verified against the oracle: `CGImageDestinationSetProperties` with
+  `kCGImagePropertyAPNGLoopCount` given as 2.5, NaN and 1e30: the finalize result and the container's
+  `LoopCount`. The target ignores a value that is not a whole number in `Int`'s range. A whole
+  floating-point value is established by `png_animation_destination_delay`.
