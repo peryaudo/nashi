@@ -21,9 +21,171 @@
       "value": [
         [20, 68]
       ]
+    },
+    {
+      "key": "plain.small",
+      "kind": "value",
+      "value": [
+        [72, 75]
+      ]
+    },
+    {
+      "key": "plain.large",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plain.row",
+      "kind": "value",
+      "value": [
+        [20, 33]
+      ]
+    },
+    {
+      "key": "raised.small",
+      "kind": "value",
+      "value": [
+        [78, 81]
+      ]
+    },
+    {
+      "key": "raised.large",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "raised.row",
+      "kind": "value",
+      "value": [
+        [20, 33]
+      ]
+    },
+    {
+      "key": "lowered.small",
+      "kind": "value",
+      "value": [
+        [60, 63]
+      ]
+    },
+    {
+      "key": "lowered.large",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lowered.row",
+      "kind": "value",
+      "value": [
+        [20, 33]
+      ]
+    },
+    {
+      "key": "otherStyle.small",
+      "kind": "value",
+      "value": [
+        [72, 75]
+      ]
+    },
+    {
+      "key": "otherStyle.large",
+      "kind": "value",
+      "value": [
+        [51, 69]
+      ]
+    },
+    {
+      "key": "otherStyle.row",
+      "kind": "value",
+      "value": [
+        [20, 33]
+      ]
+    },
+    {
+      "key": "otherOffset.small",
+      "kind": "value",
+      "value": [
+        [69, 78]
+      ]
+    },
+    {
+      "key": "otherOffset.large",
+      "kind": "value",
+      "value": [
+        [69, 78]
+      ]
+    },
+    {
+      "key": "otherOffset.row",
+      "kind": "value",
+      "value": [
+        [20, 68]
+      ]
+    },
+    {
+      "key": "raisedBoth.small",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "raisedBoth.large",
+      "kind": "value",
+      "value": [
+        [60, 69]
+      ]
+    },
+    {
+      "key": "raisedBoth.row",
+      "kind": "value",
+      "value": [
+        [20, 68]
+      ]
+    },
+    {
+      "key": "largeFirst.small",
+      "kind": "value",
+      "value": [
+        [72, 75]
+      ]
+    },
+    {
+      "key": "largeFirst.row",
+      "kind": "value",
+      "value": [
+        [56, 69]
+      ]
+    },
+    {
+      "key": "largeFirstRaised.small",
+      "kind": "value",
+      "value": [
+        [78, 81]
+      ]
+    },
+    {
+      "key": "largeFirstRaised.row",
+      "kind": "value",
+      "value": [
+        [56, 69]
+      ]
+    },
+    {
+      "key": "alone",
+      "kind": "value",
+      "value": [
+        [72, 75]
+      ]
+    },
+    {
+      "key": "aloneRaised",
+      "kind": "value",
+      "value": [
+        [78, 81]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3e959b8afd7fcb9927305d4b7cd80eda84818c3bab7eb0cb6d3d01d8f323fba0"
+  "source_sha256": "0505ec9d2742989cd868e6b72633fc7b1382b5df6b5e1c8fbf57755ba6656f6c"
 }

@@ -260,9 +260,139 @@
       "key": "surrogates.offsets",
       "kind": "geometry",
       "value": [0.0, 25.0, 75.0, 75.0, 100.0]
+    },
+    {
+      "key": "macron.untracked.ink",
+      "kind": "value",
+      "value": [
+        [79, 148, 22, 136],
+        [155, 161, 37, 62]
+      ]
+    },
+    {
+      "key": "macron.untracked.path",
+      "kind": "geometry",
+      "value": [2.246094, -0.976563, 114.453125, 82.666016]
+    },
+    {
+      "key": "macron.tracking.ink",
+      "kind": "value",
+      "value": [
+        [79, 148, 22, 166],
+        [155, 161, 37, 62]
+      ]
+    },
+    {
+      "key": "macron.tracking.path",
+      "kind": "geometry",
+      "value": [2.246094, -0.976563, 144.453125, 82.666016]
+    },
+    {
+      "key": "macron.kern.ink",
+      "kind": "value",
+      "value": [
+        [79, 148, 22, 166],
+        [155, 161, 37, 62]
+      ]
+    },
+    {
+      "key": "macron.kern.path",
+      "kind": "geometry",
+      "value": [2.246094, -0.976563, 144.453125, 82.666016]
+    },
+    {
+      "key": "macron.kernOnBase.ink",
+      "kind": "value",
+      "value": [
+        [79, 148, 22, 166],
+        [155, 161, 67, 92]
+      ]
+    },
+    {
+      "key": "macron.kernOnBase.path",
+      "kind": "geometry",
+      "value": [2.246094, -0.976563, 144.453125, 82.666016]
+    },
+    {
+      "key": "macron.kernOnMark.ink",
+      "kind": "value",
+      "value": [
+        [79, 148, 22, 166],
+        [155, 161, 37, 62]
+      ]
+    },
+    {
+      "key": "macron.kernOnMark.path",
+      "kind": "geometry",
+      "value": [2.246094, -0.976563, 144.453125, 82.666016]
+    },
+    {
+      "key": "circumflex.untracked.ink",
+      "kind": "value",
+      "value": [
+        [79, 133, 21, 125],
+        [139, 152, 28, 59]
+      ]
+    },
+    {
+      "key": "circumflex.untracked.path",
+      "kind": "geometry",
+      "value": [1.123047, -0.976563, 104.492188, 73.779297]
+    },
+    {
+      "key": "circumflex.tracking.ink",
+      "kind": "value",
+      "value": [
+        [79, 133, 21, 155],
+        [139, 152, 28, 59]
+      ]
+    },
+    {
+      "key": "circumflex.tracking.path",
+      "kind": "geometry",
+      "value": [1.123047, -0.976563, 134.492188, 73.779297]
+    },
+    {
+      "key": "circumflex.kern.ink",
+      "kind": "value",
+      "value": [
+        [79, 133, 21, 155],
+        [139, 152, 28, 59]
+      ]
+    },
+    {
+      "key": "circumflex.kern.path",
+      "kind": "geometry",
+      "value": [1.123047, -0.976563, 134.492188, 73.779297]
+    },
+    {
+      "key": "circumflex.kernOnBase.ink",
+      "kind": "value",
+      "value": [
+        [79, 133, 21, 155],
+        [139, 152, 58, 89]
+      ]
+    },
+    {
+      "key": "circumflex.kernOnBase.path",
+      "kind": "geometry",
+      "value": [1.123047, -0.976563, 134.492188, 73.779297]
+    },
+    {
+      "key": "circumflex.kernOnMark.ink",
+      "kind": "value",
+      "value": [
+        [79, 133, 21, 155],
+        [139, 152, 28, 59]
+      ]
+    },
+    {
+      "key": "circumflex.kernOnMark.path",
+      "kind": "geometry",
+      "value": [1.123047, -0.976563, 134.492188, 73.779297]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c0b117b0d053d1c575afebf1dd178dd3da74aa4b2de4ca033dafc9b3acdd3902"
+  "source_sha256": "e6aaacf45046f0ba0fe971b18dcebe6b0307ecda30a113fd0d00d4adf3f27863"
 }
