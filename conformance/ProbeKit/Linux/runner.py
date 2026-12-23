@@ -88,9 +88,9 @@ TEST_FONTS = [os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.pa
               for name in ("BIZUDGothic-Regular.ttf", "BIZUDGothic-Bold.ttf")]
 MAX_BUILD_LOG = 64 * 1024 * 1024
 # What one run may spend on finding the probes that do not compile: builds asked for, and seconds
-# from the first of them until another may be asked for (README.md, "What a run does": the
-# seconds of the parts that were built at the first asking are not counted). The full run takes one
-# build for each of its parts, 163 on 2026-12-22, before any that finds a probe.
+# from the first of them until another may be asked for. The first build of each part is no
+# build of the search, and its seconds do not count while no build has failed (README.md,
+# "What a run does" and "Parts").
 MAX_BUILDS = 400
 MAX_BUILD_SECONDS = 3600.0
 FIRST_FROM = 25
@@ -472,6 +472,8 @@ class Budget:
     def __init__(self):
         self.lock = threading.Lock()
         self.builds = 0
+        # Of those, the first build of each part, which the bound on builds leaves out.
+        self.first_builds = 0
         self.build_started = None
         self.first_failure = None
         self.parts_probes = None
@@ -1416,16 +1418,17 @@ class Runner:
 
     def spent(self, now):
         """Whether the builds or the seconds of the budget are used up."""
-        return self.builds >= self.max_builds or self.seconds(now) > self.max_build_seconds
+        return self.builds - self.budget.first_builds >= self.max_builds or self.seconds(now) > self.max_build_seconds
 
     def request_build(self, counted=True):
         """Asks tools/build for a build. Returns None when it succeeded, otherwise the
-        diagnostics of the failed build. A run asks for no more builds than its budget allows:
+        diagnostics of the failed build. A run asks for no more builds than its budget allows, the
+        first build of each part apart:
         a failed build names few of the probes that do not compile, so a cause shared by many
         probes would otherwise be found one build at a time, with the lock held. The seconds
         run on whether the builds since failed or succeeded: the builds of a search by halving
-        that succeed end no run. The first build of a part is not stopped for the seconds: no
-        build of the part has failed, and when it succeeds nothing is asked for after it.
+        that succeed end no run. The first build of a part is not stopped by the budget: it
+        searches for nothing, and when it succeeds nothing is asked for after it.
 
         A build that a signal or the memory limit of its scope ended is no failed build: what
         it says is of no probe. It is asked for again with fewer CPUs for its compile jobs, at
@@ -1444,16 +1447,18 @@ class Runner:
             if counted:
                 if first and self.build_started is None:
                     self.part_started = now
-                if self.builds >= self.max_builds or (not first and self.seconds(now) > self.max_build_seconds):
-                    raise Stop(FAILED, "%s after %d builds in %d seconds, with %d of the %d probes left out so far because they do not "
-                                       "compile; one run asks for at most %d builds and for none after %d seconds. The probes found are kept, so the "
-                                       "next run goes on from them; when that many probes do not compile, look for a cause they share"
-                               % ("a part of the run is yet to be built" if first and self.builds else "the build still fails",
-                                  self.builds, self.seconds(now), self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds) +
+                if not first and self.spent(now):
+                    raise Stop(FAILED, "the build still fails after %d builds of parts and %d of the search in %d seconds, with %d of the %d "
+                                       "probes left out so far because they do not compile; one run asks for at most %d builds of the search, "
+                                       "beside the first of each part, and for none after %d seconds. The probes found are kept, so the next run "
+                                       "goes on from them; when that many probes do not compile, look for a cause they share"
+                               % (self.budget.first_builds, self.builds - self.budget.first_builds, self.seconds(now), self.left_out[0],
+                                  self.left_out[1], self.max_builds, self.max_build_seconds) +
                                ("\nFirst failing build:\n" + self.budget.first_failure if self.budget.first_failure else ""))
                 # Taken here, under the lock, so that parts at once never ask for more than the budget.
                 self.builds += 1
                 self.part_builds += 1
+                self.budget.first_builds += first
         answer, ended = self.one_build(counted, reserved=counted)
         again = 0
         while ended is not None:
@@ -2455,9 +2460,6 @@ class Runner:
         parts = []
         for module, probes in by(1, built):
             parts += [(module, probes)] if len(probes) <= most and scope is None else by(2, probes)
-        if len(parts) > self.max_builds:
-            raise Stop(FAILED, "the %d probes to build are %d parts, each a build, and one run asks for at most %d builds"
-                       % (len(built), len(parts), self.max_builds))
         # Counts only: a line of standard error names no probe (R56).
         sys.stderr.write("conform: %d probes are more than one build holds (%d); they are built in %d parts\n" % (len(built), most, len(parts)))
         sys.stderr.flush()

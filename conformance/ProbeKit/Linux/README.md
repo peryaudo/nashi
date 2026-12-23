@@ -233,35 +233,35 @@ tries each again. A list of the format before that, `{"cache": 1, "signature", "
 without `earlier`, says of no probe what it was found on: its ids are read as `earlier`, so the
 first run tries each again as well, and does not start from nothing.
 
-One run asks for at most 400 builds, counting those of the search by halving, and for none once
+One run asks for at most 400 builds of its search for the probes that do not compile, beside the
+first build of each part ("Parts"; a run of one build has one part), and for none of them once
 3600 seconds have passed since it asked for the first; a build already asked for is waited for.
-Every build counts toward the seconds, the ones of a search by halving that succeed too, since
-none of them ends the run; the build that does is the last one asked for, so the time it takes
-on a large tree stops no run. The probes to try again cost about one failed build for every
-batch of the compiler they fill, so the seconds bound a run that does not get on.
-A run that needs more ends with status 3 and a message that gives the builds asked for, the
-seconds, the number of probes left out so far, and both limits. The next run goes on from the
-probes the stopped one kept, as said above. The budget bounds what a cause
-shared by many probes costs (a ProbeKit name every probe calls, say, would otherwise take one
-build for every few probes, with `runner.lock` and the merge queue held); it is not a limit on
+Every build after the first of its part counts toward the 400, the ones of a search by halving
+among them; the first build of a part counts toward neither bound, since it searches for nothing,
+and is never stopped by one. Every build of the search counts toward the seconds, the ones that
+succeed too, since none of them ends the run; the build that does is the last one asked for, so
+the time it takes on a large tree stops no run. The probes to try again cost about one failed
+build for every batch of the compiler they fill, so the seconds bound a run that does not get on.
+A run that needs more ends with status 3 and a message that gives the builds of parts and the
+builds of the search apart, the seconds, the number of probes left out so far, and both limits.
+The next run goes on from the probes the stopped one kept, as said above. The budget bounds what
+a cause shared by many probes costs (a ProbeKit name every probe calls, say, would otherwise take
+one build for every few probes, with `runner.lock` and the merge queue held); it is not a limit on
 how many probes may fail to compile. A run that used it up has judged nothing and is never taken
 as passed, and neither limit is raised to let one through: the number of such probes grows with
 every baseline area, so a higher limit is reached again. What such a run needs is fewer builds, as
 many as its parts ask for and not as its probes that do not compile ("The type-check after a
 failed build").
 
-A run in parts ("Parts") has the same budget, for all of its parts together. Its 400 builds
-count every build of every part, and a run of more parts than that is refused before it builds
-anything. The bound was 200 until the full run had 163 parts, which left 37 builds to find the probes
-that do not compile, and the nightly of 2026-12-22 stopped on it. Its seconds are those of finding probes that do not compile: while no build of the run
-has failed they start again with the first build of each part, and from the first failed build
-on they run from the first build of the part that build was of to the end of the run, through
-the probes that are run meanwhile. The first build of a part is not stopped for the seconds,
-as the first build of a run never was: no build of the part has failed, and when it succeeds
-nothing is asked for after it. So a run whose builds all succeed is stopped by neither limit,
-and a run of one build is stopped exactly when it was before there were parts. When the builds
-are used up as a part is yet to be built, the message says that in place of "the build still
-fails". A build that was ended and is asked for again counts as any build.
+A run in parts has the one budget for all of its parts together. The number of its parts is not
+bounded and takes nothing from the builds of the search: the first build of each part counted
+toward the bound until the full run of 2026-12-22 had 163 parts, which left the search that much
+less and stopped the nightly of that day. Its seconds are likewise those of finding probes that do
+not compile: while no build of the run has failed they start again with the first build of each
+part, and from the first failed build on they run from the first build of the part that build was
+of to the end of the run, through the probes that are run meanwhile. So a run whose builds all
+succeed is stopped by neither limit. A build that was ended and is asked for again is a build of
+the search, also when it was the first of its part that was ended.
 
 ### The type-check after a failed build
 
@@ -720,7 +720,7 @@ case end the run with status 3, named. A stage directory that is not a real dire
 | Status | Meaning |
 |---|---|
 | 2 | the tree cannot be used: `oracle/ORACLE_ENV.json` or `api-docs/` is unusable, `tools/gen-registry` refuses the probe tree, a probe of the tree uses the module name `ProbeKitSelfTest`, `--timeout` is not a number in 0.001...600, a module of `--modules` is no name, `NASHI_CONFORM_SESSION` names no session |
-| 3 | the run failed, which is a verdict on no probe: tools/build did not answer or answered something else than it documents, the build fails without any probe of the tree, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file, `harness/limited --limits` gave no limits, `harness/limited` did not run the build, a run is of more parts than it may ask for builds, the run was ended by SIGTERM, a slot of a run at once is held by another run ("At once") |
+| 3 | the run failed, which is a verdict on no probe: tools/build did not answer or answered something else than it documents, the build fails without any probe of the tree, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file, `harness/limited --limits` gave no limits, `harness/limited` did not run the build, the run was ended by SIGTERM, a slot of a run at once is held by another run ("At once") |
 | 6 | a build was ended by a signal or by the memory limit of its scope, or failed without naming any error, and did so again each time it was asked for with fewer CPUs ("Builds that are ended"), which is a verdict on no probe |
 
 Nothing is judged after any of them, and when `tools/gen-registry` refuses the tree the comparator is

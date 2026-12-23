@@ -240,7 +240,7 @@ class Twins(unittest.TestCase):
                 except runner.Stop as stop:
                     # Parts at once that another part's stop ended had asked for builds of their own meanwhile.
                     outcomes.append(("stop", stop.status))
-                    made.builds = one.builds
+                    made.builds, made.first_builds = one.builds, one.budget.first_builds
             made.errors = errors.getvalue()
         self.assertEqual(outcomes[0], outcomes[1], self.at_once.errors)
         self.assertEqual(outcomes[1][0], "ok" if expect_stop is None else "stop", self.at_once.errors)
@@ -284,13 +284,13 @@ class SameAsSerialStops(Twins):
 
     def test_a_budget_used_up_stops_both_alike_and_the_run_at_once_asks_for_no_more_builds(self):
         # Twelve parts, which need 26 builds.
-        self.options = {"max_builds": 15}
+        self.options = {"max_builds": 3}
         self.both(self.probes)
         self.run_both(expect_stop=runner.FAILED, kinds=(runner.PUBLIC, runner.HOLDOUT))
-        self.assertEqual(self.serial.builds, 15)
+        self.assertEqual(self.serial.builds - self.serial.first_builds, 3)
         begun = sum(1 for line in lines(self.at_once, "slots.log") if line[0] == "begin")
         self.assertLessEqual(begun, self.at_once.builds)
-        self.assertLessEqual(self.at_once.builds, 15)
+        self.assertLessEqual(self.at_once.builds - self.at_once.first_builds, 3)
 
     def test_a_build_that_fails_outside_the_probes_stops_both_alike(self):
         self.both(self.probes)

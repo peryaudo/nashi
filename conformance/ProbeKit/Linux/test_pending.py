@@ -507,9 +507,9 @@ class First(PackageCase):
         broken, waits = self.many(6, mode="first-error")
         self.change("Sources/Alpha/File.swift")
         with self.assertRaises(runner.Stop) as caught:
-            self.run_printing(first_from=3, max_builds=4)
+            self.run_printing(first_from=3, max_builds=3)
         self.assertEqual(caught.exception.status, runner.FAILED)
-        self.assertIn("the build still fails after 4 builds in ", caught.exception.message)
+        self.assertIn("the build still fails after 1 builds of parts and 3 of the search in ", caught.exception.message)
         self.assertEqual(self.list(), (sorted(broken[:4] + self.KEPT), broken[4:]))
 
 
@@ -565,7 +565,7 @@ class Rediscovery(PackageCase):
 
     def test_a_change_of_one_file_of_a_part_ends_in_two_builds(self):
         self.change("Sources/Alpha/Api.swift")
-        calls, printed = self.run_printing(max_builds=2)
+        calls, printed = self.run_printing(max_builds=1)
         # The 43 probes of Alpha fill the first two batches of 23 of the build of all: one
         # failed build names the 40 that do not compile, and the next succeeds.
         self.assertIn("conform: 43 probes that an earlier run left out are staged first from the first build on\n", printed)
@@ -575,7 +575,7 @@ class Rediscovery(PackageCase):
 
     def test_a_change_of_probekit_ends_in_three_builds(self):
         self.change("conformance/ProbeKit/Sources/Recorder.swift")
-        calls, printed = self.run_printing(max_builds=3)
+        calls, printed = self.run_printing(max_builds=2)
         self.assertIn("conform: 53 probes that an earlier run left out are staged first from the first build on\n", printed)
         self.assertAsFromNothing("conformance/ProbeKit/Sources/Recorder.swift", calls, self.BROKEN + self.WAITS + self.OTHER, 3)
 
@@ -608,7 +608,7 @@ class Seconds(PackageCase):
         self.tree.mode("gateway", "first-error")
         times = iter((0.0, 100.0, 251.0))
         stop = self.stopped(max_build_seconds=250, clock=lambda: next(times))
-        self.assertIn("the build still fails after 2 builds in 251 seconds, with 2 of the 4 probes", stop.message)
+        self.assertIn("the build still fails after 1 builds of parts and 1 of the search in 251 seconds, with 2 of the 4 probes", stop.message)
         self.assertIn("for none after 250 seconds", stop.message)
         self.assertEqual(len(self.tree.gateway_calls()), 2)
 
@@ -632,7 +632,7 @@ class Seconds(PackageCase):
         self.assertEqual(len(self.tree.gateway_calls()) - before, 2)
         self.assertEqual([staged(call) for call in self.tree.gateway_calls()[before:]], needed[:2])
         self.assertEqual(needed[1], ([], []))
-        self.assertIn("the build still fails after 2 builds in 100010 seconds, with 0 of the 7 probes", stop.message)
+        self.assertIn("the build still fails after 1 builds of parts and 1 of the search in 100010 seconds, with 0 of the 7 probes", stop.message)
         self.assertEqual(list(times), [])
         # The failed builds alone (10 seconds each) come to less than the 250 seconds.
         self.assertLess(10 * len(needed), 250)

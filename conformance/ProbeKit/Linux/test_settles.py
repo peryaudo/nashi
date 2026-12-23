@@ -157,10 +157,10 @@ class Settles(unittest.TestCase):
         # The stand-in names five a failed build at most: without the type-check a budget of 40
         # builds finds at most 200 of the 1,000.
         alone = self.tree("waves %d" % NAMED_PER_BUILD)
-        _, stop, _ = self.run_tree(alone, builds=40)
+        _, stop, _ = self.run_tree(alone, builds=39)
         self.assertIsNotNone(stop)
         self.assertEqual(stop.status, runner.FAILED)
-        self.assertIn("after 40 builds", stop.message)
+        self.assertIn("after 1 builds of parts and 39 of the search", stop.message)
         found = re.search(r"with (\d+) of the (\d+) probes left out so far", stop.message)
         self.assertIsNotNone(found, stop.message)
         self.assertLessEqual(int(found.group(1)), NAMED_PER_BUILD * 40)

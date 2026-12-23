@@ -1071,10 +1071,10 @@ class Build(RunnerCase):
         for identifier in broken:
             self.tree.probe(identifier, extra="DOES_NOT_COMPILE")
         self.tree.mode("gateway", "first-error")
-        stop, printed = self.budgeted(builds=5, clock=lambda: 40.0)
+        stop, printed = self.budgeted(builds=4, clock=lambda: 40.0)
         self.assertEqual((stop.status, stop.message), (runner.FAILED, (
-            "the build still fails after 5 builds in 0 seconds, with 5 of the 12 probes left out so far because they do not "
-            "compile; one run asks for at most 5 builds and for none after 3600 seconds. The probes found are kept, so the "
+            "the build still fails after 1 builds of parts and 4 of the search in 0 seconds, with 5 of the 12 probes left out so far because they do not "
+            "compile; one run asks for at most 4 builds of the search, beside the first of each part, and for none after 3600 seconds. The probes found are kept, so the "
             "next run goes on from them; when that many probes do not compile, look for a cause they share\nFirst failing build:\n"
             "conformance/probes/Mod/Area/broken00.swift:2:5: error: cannot find 'missingAPI' in scope")))
         self.assertEqual(len(self.tree.gateway_calls()), 5)
@@ -1085,8 +1085,8 @@ class Build(RunnerCase):
         self.assertEqual([name for _, _, names in os.walk(self.tree.runner.stage) for name in names if name not in runner.STAGE_KEPT], [])
         self.assertFalse(os.path.exists(self.tree.path(".build", "conform", "results", "Mod", "Area", "broken00.json")))
         # The budget is one run's: the next goes on from what was kept, and one build fewer than it needs stops it again.
-        stop, _ = self.budgeted(builds=7)
-        self.assertIn("after 7 builds", stop.message)
+        stop, _ = self.budgeted(builds=6)
+        self.assertIn("after 1 builds of parts and 6 of the search", stop.message)
         self.assertIn("with 12 of the 12 probes left out", stop.message)
         self.assertEqual(len(self.tree.gateway_calls()), 12)
         stop, printed = self.budgeted(builds=1)
@@ -1097,9 +1097,9 @@ class Build(RunnerCase):
 
     def test_a_build_limit_reports_the_initial_shared_command_failure(self):
         self.tree.probe("Mod/Area/link", extra="LINKS_BADLY")
-        stop, _ = self.budgeted(builds=1, clock=lambda: 40.0)
+        stop, _ = self.budgeted(builds=0, clock=lambda: 40.0)
         self.assertEqual(stop.status, runner.FAILED)
-        self.assertIn("one run asks for at most 1 builds", stop.message)
+        self.assertIn("one run asks for at most 0 builds of the search", stop.message)
         self.assertTrue(stop.message.endswith("First failing build:\nerror: link command failed with exit code 1\n/usr/bin/ld: undefined reference"))
         self.assertEqual(len(self.tree.gateway_calls()), 1)
 
@@ -1110,8 +1110,8 @@ class Build(RunnerCase):
         stop, printed = self.budgeted(seconds=250, clock=lambda: float(next(times)))
         # Builds at 0, 100, and 200 seconds; at 300 none is asked for.
         self.assertEqual((stop.status, stop.message), (runner.FAILED, (
-            "the build still fails after 3 builds in 300 seconds, with 3 of the 8 probes left out so far because they do not "
-            "compile; one run asks for at most 400 builds and for none after 250 seconds. The probes found are kept, so the "
+            "the build still fails after 1 builds of parts and 2 of the search in 300 seconds, with 3 of the 8 probes left out so far because they do not "
+            "compile; one run asks for at most 400 builds of the search, beside the first of each part, and for none after 250 seconds. The probes found are kept, so the "
             "next run goes on from them; when that many probes do not compile, look for a cause they share\nFirst failing build:\n"
             "conformance/probes/Mod/Area/broken00.swift:2:5: error: cannot find 'missingAPI' in scope")))
         self.assertEqual(len(self.tree.gateway_calls()), 3)
@@ -1132,21 +1132,22 @@ class Build(RunnerCase):
         self.assertGreater(needed, 7)
         # The same search on changed sources with too few builds: it stops inside the second search.
         self.tree.probe("Mod/Area/p0", extra="// edited")
-        stop, printed = self.budgeted(builds=needed - 3)
+        stop, printed = self.budgeted(builds=needed - 4)
         self.assertEqual(stop.status, runner.FAILED)
-        self.assertIn("the build still fails after %d builds in " % (needed - 3), stop.message)
+        self.assertIn("the build still fails after 1 builds of parts and %d of the search in " % (needed - 4), stop.message)
         self.assertIn(", with 1 of the 7 probes left out so far", stop.message)
         self.assertEqual(len(self.tree.gateway_calls()), 2 * needed - 3)
         self.assertEqual(printed.count("\n"), 1)
         self.assertEqual(self.excluded(), ["Mod/Area/p2"])
-        stop, _ = self.budgeted(builds=needed)
+        stop, _ = self.budgeted(builds=needed - 1)
         self.assertIsNone(stop)
         self.assertEqual(self.excluded(), ["Mod/Area/p2", "Mod/Area/p5"])
 
     def test_the_budget_of_a_run_is_what_the_readme_states(self):
         self.assertEqual((runner.Runner.max_builds, runner.Runner.max_build_seconds), (400, 3600.0))
         with open(os.path.join(HERE, "README.md")) as f:
-            self.assertIn("One run asks for at most 400 builds, counting those of the search by halving, and for none once\n"
+            self.assertIn("One run asks for at most 400 builds of its search for the probes that do not compile, beside the\n"
+                          "first build of each part (\"Parts\"; a run of one build has one part), and for none of them once\n"
                           "3600 seconds have passed since it asked for the first; a build already asked for is waited for.", f.read())
 
     def test_the_tests_of_the_judges_cannot_build_through_the_real_gateway(self):
@@ -2025,13 +2026,13 @@ class Holdout(RunnerCase):
     def test_the_build_limit_withholds_the_first_holdout_diagnostic(self):
         self.tree.probe("Mod/Area/" + SECRET, held=True, extra="DOES_NOT_COMPILE")
         made = self.tree.new_runner()
-        made.max_builds = 1
+        made.max_builds = 0
         printed = io.StringIO()
         with contextlib.redirect_stderr(printed), self.assertRaises(runner.Stop) as caught:
             made.run(kinds=self.kinds)
         message = caught.exception.message
         self.assertEqual(caught.exception.status, runner.FAILED)
-        self.assertIn("one run asks for at most 1 builds", message)
+        self.assertIn("one run asks for at most 0 builds of the search", message)
         self.assertIn("First failing build:\nbuild diagnostic withheld for Mod/Area; report: ", message)
         path = message.split("report: ")[-1]
         with open(self.tree.path(path)) as f:

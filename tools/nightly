@@ -12,7 +12,7 @@ nightly or observes selected areas five times. harness/commit-main installs and 
 the record on main's current tip (tools/comparator/README.md, "Nightly record").
 Regressions add a fix item at the top of
 BACKLOG.md naming only areas and the commits since nightly-good. A clean full run moves
-nightly-good. Prints one JSON line.
+nightly-good. Prints one JSON line, also when tools/conform gave no record.
 """
 from datetime import date, datetime, timezone
 import hashlib
@@ -35,6 +35,8 @@ RECORD = ["conformance/STATUS.json"] + [
 ]
 API_REPORT = "docs/api-coverage.md"
 AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*")
+# The characters kept of the line that names the cause of a failed judge, and of what follows it.
+CAUSE = 4096
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(ROOT, "harness"))
 from dispatch_watch import NIGHTLY_PERIOD as DAY
@@ -73,13 +75,30 @@ def unique(pairs):
     return result
 
 
+class JudgeFailed(SystemExit):
+    """tools/conform gave no record; the message says why."""
+
+
+def cause(stderr):
+    """Of the standard error of tools/conform: its last message, which begins with the sentence
+    that names the cause, and after it the first failing build or the judge's other output
+    (tools/comparator/README.md, "Nightly record"). Each is cut at its end, never the sentence
+    for what follows it. Without a message of the judge, the end of what it printed."""
+    lines = stderr.rstrip("\n").split("\n")
+    for index in range(len(lines) - 1, -1, -1):
+        if lines[index].startswith("conform: "):
+            parts = lines[index], "\n".join(lines[index + 1:])
+            return "\n".join(part if len(part) <= CAUSE else part[:CAUSE] + " [...]" for part in parts if part)
+    return stderr[-CAUSE:]
+
+
 def conform(wt, selected=None):
     command = ["tools/conform", "--holdout", "--record", "--rebaseline", "--json"]
     if selected is not None:
         command.extend(["--confirm", selected])
     done = subprocess.run(command, cwd=wt, capture_output=True, text=True)
     if done.returncode not in (0, 1):
-        sys.exit("nightly: tools/conform ended with status %d: %s" % (done.returncode, done.stderr[-2000:]))
+        raise JudgeFailed("nightly: tools/conform ended with status %d: %s" % (done.returncode, cause(done.stderr)))
     try:
         report = json.loads(done.stdout, object_pairs_hook=unique)
         decision = report["nightly"]
@@ -97,7 +116,7 @@ def conform(wt, selected=None):
                 or "/".join(unit.split("/")[:2]) not in decision["varying"] for unit in taken_off)):
             raise ValueError
     except (ValueError, TypeError, KeyError):
-        sys.exit("nightly: invalid tools/conform nightly report (status %d): %s" % (done.returncode, done.stderr[-2000:]))
+        raise JudgeFailed("nightly: invalid tools/conform nightly report (status %d): %s" % (done.returncode, cause(done.stderr)))
     return decision["regressed"], decision["varying"], taken_off
 
 
@@ -156,6 +175,7 @@ def main():
     if selected is not None:
         item += "-" + uuid.uuid4().hex[:12]
     wt = subprocess.check_output([os.path.join(ROOT, "harness", "item"), "start", item], text=True).strip()
+    failed = None
     try:
         commit = git("rev-parse", "HEAD", where=wt)
         if commit != git("rev-parse", "refs/heads/main") or git("status", "--porcelain", where=wt):
@@ -193,8 +213,15 @@ def main():
         if not regressed and selected is None:
             subprocess.run(["git", "-C", ROOT, "tag", "-f", "-a", "-m", "nightly " + stamp, "nightly-good", commit], check=True, capture_output=True)
         subprocess.run([os.path.join(ROOT, "harness", "push-main")], cwd=ROOT, capture_output=True, check=True)
+    except JudgeFailed as error:
+        failed = str(error)
     finally:
         subprocess.run([os.path.join(ROOT, "harness", "item"), "abandon", item], cwd=ROOT, check=True)
+    if failed is not None:
+        # The flow keeps only the end of what a command printed, but a result whole.
+        print(failed, file=sys.stderr, flush=True)
+        print(json.dumps(dict(status="failed", item=item, reason=failed)))
+        return 1
     result = dict(status="regressed" if regressed else "clean", item=item, commit=commit[:8],
                   areas=regressed, varying=varying,
                   api_coverage="written" if report_written else "failed")

@@ -306,7 +306,7 @@ class Record(Case):
         self.assertEqual(self.tree.listed(), [])
         self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/" + SECRET])
 
-    def run_nightly(self, completed=None, selected=None, advance="", report_failure=""):
+    def run_nightly(self, completed=None, selected=None, advance="", report_failure="", judge_stderr=None):
         done = self.conform(*(["--confirm", selected] if selected else []))
         args = ["--confirm", selected] if selected else ["2026-12-12"]
         command = nightly()
@@ -316,6 +316,10 @@ class Record(Case):
             env = dict(git_env(root), MEASURED_FIXTURE=self.tree.root, ADVANCE=advance,
                        CONFORM_REPORT=done.stdout, CONFORM_STATUS=str(done.returncode),
                        CONFORM_ARGS=json.dumps(done.args[1:]), REPORT_FAILURE=report_failure)
+            if judge_stderr is not None:
+                env.update(CONFORM_REPORT="", CONFORM_STATUS="3", CONFORM_STDERR=judge_stderr)
+            # The fixture's commits are the nightly's own, in its own repository, whoever runs the test.
+            env.pop("NASHI_AGENT_SESSION", None)
 
             def run(*args, check=True):
                 result = subprocess.run(args, cwd=root, env=env, capture_output=True, text=True)
@@ -418,6 +422,7 @@ elif advance == "ordinary":
 for path in ''' + repr(command.RECORD) + ''':
     shutil.copyfile(Path(os.environ["MEASURED_FIXTURE"]) / path, path)
 print(os.environ["CONFORM_REPORT"], end="")
+sys.stderr.write(os.environ.get("CONFORM_STDERR", ""))
 sys.exit(int(os.environ["CONFORM_STATUS"]))
 ''', executable=True)
             git("init", "-q", "-b", "main")
@@ -433,6 +438,11 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
                 during = f.read()
             self.assertEqual(git("status", "--porcelain"), "")
             self.assertNotIn(SECRET, result.stdout + result.stderr)
+            if judge_stderr is not None:
+                self.assertEqual(git("rev-parse", "HEAD"), measured)
+                self.assertEqual(git("tag", "--list", "nightly-good"), "")
+                self.assertEqual(os.listdir(os.path.join(root, ".worktrees")), [])
+                return result
             refusal = {"unrelated": "commit-main: the measured commit is not an ancestor of main",
                        "record": "commit-main: conformance/VARYING.txt changed on main after the measured commit",
                        "broken-readme": "readme-status: README.md has no status block markers"}
@@ -480,6 +490,28 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
                                  "// SPDX-License-Identifier: Apache-2.0\nlet newSource = 1")
                 self.assertTrue(git("show", "HEAD:README.md").endswith("Main's new README text"))
             return report, lines
+
+    def test_a_failed_judge_reaches_the_flow_with_its_cause_however_long_its_output_is(self):
+        sentence = "conform: the build still fails after 3 builds of parts and 400 of the search; " + "look for a cause " * 30
+        build = "First failing build:\nconformance/probes/M/A/first.swift:2:5: error: cannot find 'missingAPI'"
+        noise = "conform: build 2 failed; 1 of 2 probes are left out so far because they do not compile\n" * 300
+        done = self.run_nightly(judge_stderr=noise + sentence + "\n" + build + "\n" + "a long diagnostic line\n" * 1000)
+        lines = (done.stdout + done.stderr).rstrip().split("\n")
+        # What harness/run-flow hands a flow: the status, the last JSON line and the last 20 lines.
+        ran = dict(exit=done.returncode, json=[line for line in lines if line.startswith("{")][-1], tail="\n".join(lines[-20:]))
+        sys.path.insert(0, os.path.join(os.path.dirname(NIGHTLY), "..", "harness"))
+        self.addCleanup(sys.path.pop, 0)
+        sys.path.insert(1, os.path.join(sys.path[0], "flows"))
+        self.addCleanup(sys.path.pop, 1)
+        import nightly as flows_nightly
+        steps = mock.Mock()
+        steps.shell.return_value = ran
+        said = flows_nightly.flow({"date": "2026-12-12"}, steps)
+        self.assertEqual((done.returncode, said["status"], said["item"]), (1, "failed", "nightly-2026-12-12"))
+        self.assertTrue(said["reason"].startswith("nightly: tools/conform ended with status 3: " + sentence + "\n" + build + "\n"),
+                        said["reason"][:1000])
+        self.assertTrue(said["reason"].endswith(" [...]"))
+        self.assertLess(len(said["reason"]), 2 * 4096 + 100)
 
     def test_installs_on_advanced_main_and_preserves_concurrent_commits(self):
         self.probe("N/C/broken", "FFF", True)
@@ -555,6 +587,19 @@ sys.exit(int(os.environ["CONFORM_STATUS"]))
 
 
 class Nightly(unittest.TestCase):
+    def test_the_cause_of_a_failed_judge_is_cut_only_at_the_end_of_a_part_and_without_a_message_is_the_end(self):
+        command = nightly()
+        long = "conform: " + "x" * command.CAUSE
+        self.assertEqual(command.cause(long + "\nnext\n"), long[:command.CAUSE] + " [...]\nnext")
+        self.assertEqual(command.cause("conform: earlier\nconform: cause\n"), "conform: cause")
+        self.assertEqual(command.cause("a" * command.CAUSE + "Traceback's last line"), "a" * (command.CAUSE - 21) + "Traceback's last line")
+        for status, body in ((3, ""), (1, "{}")):
+            stderr = "conform: the sentence\n" + "diagnostic\n" * 1000
+            with self.subTest(status=status), mock.patch.object(command.subprocess, "run",
+                    return_value=subprocess.CompletedProcess([], status, body, stderr)), \
+                    self.assertRaisesRegex(command.JudgeFailed, "conform: the sentence\ndiagnostic"):
+                command.conform("/tree")
+
     def test_api_report_command_failures_return_false(self):
         command = nightly()
         commands = ["tools/clone-apps", "tools/clone-apps", "git", "tools/api-usage/run", "tools/api-usage/report"]

@@ -451,6 +451,15 @@ the same regression prefix, through the ` -- ` separator, and inserts the suppli
 before the first item in main's backlog. The commit message identifies the measured
 commit, and a clean full run tags that commit with `nightly-good`.
 
+A judge that gives no record (`tools/conform` ends with another status than 0 or 1, or with no
+valid report) ends the nightly with status 1 and, in place of the line above, the JSON line
+`{"status": "failed", "item": <id>, "reason": <text>}`, which `harness/flows/nightly.py` returns
+whole. `reason` gives the status, then the last line of the judge's standard error that begins
+`conform: ` (the sentence that names the cause), then what follows it (the first failing build or
+the judge's other output), each of the two cut at its end after 4096 characters and marked
+` [...]`. Without such a line it gives the last 4096 characters of the standard error. Nothing
+is installed, and the nightly's worktree is removed.
+
 ## STATUS.json
 
 `STATUS.json` holds, per module and area, the counts of each set. `total` and the counts of a module

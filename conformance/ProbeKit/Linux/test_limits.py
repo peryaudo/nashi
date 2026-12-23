@@ -418,7 +418,7 @@ class Ended(LimitsCase):
 
     def test_a_build_that_was_ended_counts_toward_the_budget_and_a_budget_used_up_ends_the_run_as_limited(self):
         self.ended(kind="memory")
-        stop, _, calls, cpus = self.run_once({"max_builds": 2})
+        stop, _, calls, cpus = self.run_once({"max_builds": 1})
         self.assertEqual(stop.status, runner.LIMITED)
         self.assertIn("It was asked for 2 times", stop.message)
         self.assertEqual(cpus, [None, "3\n"])
@@ -620,42 +620,45 @@ class Parts(LimitsCase):
         self.assertEqual(self.cpus()[-3:], [None, "3\n", "3\n"])
         self.assertEqual(self.statuses(self.IDS), {identifier: "ok" for identifier in self.IDS})
 
-    STILL = ("%s after %d builds in %d seconds, with %d of the 7 probes left out so far because they do not "
-             "compile; one run asks for at most %d builds and for none after %d seconds. The probes found are kept, so the "
-             "next run goes on from them; when that many probes do not compile, look for a cause they share")
+    STILL = ("the build still fails after %d builds of parts and %d of the search in %d seconds, with %d of the 7 probes left out so far "
+             "because they do not compile; one run asks for at most %d builds of the search, beside the first of each part, and for none "
+             "after %d seconds. The probes found are kept, so the next run goes on from them; when that many probes do not compile, look "
+             "for a cause they share")
 
-    def test_the_builds_of_every_part_count_toward_the_one_budget_of_the_run(self):
-        """The bound is the one of a run of one build: no part adds a build to it."""
+    def test_a_run_of_more_parts_than_the_bound_builds_them_all_and_leaves_the_search_its_builds(self):
         self.may_hold(2)
-        stop, printed, calls = self.run_once({"max_builds": 3})
+        stop, printed, calls = self.run_once({"max_builds": 1})
         self.assertEqual((stop, len(calls)), (None, 3))
+        self.assertEqual(self.statuses(self.IDS), {identifier: "ok" for identifier in self.IDS})
+        self.tree.probe("Alpha/Two/c", extra="DOES_NOT_COMPILE")
+        stop, printed, calls = self.run_once({"max_builds": 1})
+        self.assertEqual((stop, calls), (None, [["Alpha_One_a", "Alpha_One_b"], ["Alpha_Two_c", "Alpha_Two_d"], ["Alpha_Two_d"],
+                                                ["Beta_One_e", "Beta_One_f", "Beta_One_g"]]))
+        self.assertEqual(self.tree.document("Alpha/Two/c")["status"], "build_error")
+
+    def test_a_search_that_reaches_the_bound_stops_the_run_whatever_the_number_of_parts(self):
+        self.may_hold(2)
         self.tree.probe("Beta/One/e", extra="DOES_NOT_COMPILE")
         self.tree.probe("Beta/One/f", extra="DOES_NOT_COMPILE")
         self.tree.mode("gateway", "first-error")
-        stop, printed, calls = self.run_once({"max_builds": 3, "clock": lambda: 7.0})
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("the build still fails", 3, 0, 1, 3, 3600) +
+        stop, printed, calls = self.run_once({"max_builds": 0, "clock": lambda: 7.0})
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % (3, 0, 0, 1, 0, 3600) +
                           "\nFirst failing build:\nconformance/probes/Beta/One/e.swift:2:5: error: cannot find 'missingAPI' in scope"))
         self.assertEqual(len(calls), 3)
         self.assertNothingLeft(self.IDS)
-        # The next run goes on from the probe found, and one build more is one probe more.
-        stop, printed, calls = self.run_once({"max_builds": 4})
+        # The next run goes on from the probe found, and one build of the search finds the other.
+        stop, printed, calls = self.run_once({"max_builds": 1})
         self.assertEqual((stop, len(calls)), (None, 4))
 
-    def test_builds_used_up_before_a_part_is_built_stop_the_run_and_say_so(self):
+    def test_a_search_used_up_stops_no_first_build_and_stops_the_next_build_after_one_that_fails(self):
         self.may_hold(2)
+        self.tree.probe("Alpha/One/a", extra="DOES_NOT_COMPILE")
         self.tree.probe("Alpha/Two/c", extra="DOES_NOT_COMPILE")
-        stop, printed, calls = self.run_once({"max_builds": 3, "clock": lambda: 7.0})
-        # The two builds of the second part succeed in the end: no build "still fails".
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("a part of the run is yet to be built", 3, 0, 1, 3, 3600) +
-                          "\nFirst failing build:\nconformance/probes/Alpha/Two/c.swift:2:5: error: cannot find 'missingAPI' in scope"))
-        self.assertEqual(calls, [["Alpha_One_a", "Alpha_One_b"], ["Alpha_Two_c", "Alpha_Two_d"], ["Alpha_Two_d"]])
+        stop, printed, calls = self.run_once({"max_builds": 1, "clock": lambda: 7.0})
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % (2, 1, 0, 2, 1, 3600) +
+                          "\nFirst failing build:\nconformance/probes/Alpha/One/a.swift:2:5: error: cannot find 'missingAPI' in scope"))
+        self.assertEqual(calls, [["Alpha_One_a", "Alpha_One_b"], ["Alpha_One_b"], ["Alpha_Two_c", "Alpha_Two_d"]])
         self.assertNothingLeft(self.IDS)
-
-    def test_a_run_of_more_parts_than_builds_is_refused_before_it_builds(self):
-        self.may_hold(2)
-        stop, printed, calls = self.run_once({"max_builds": 2})
-        self.assertEqual((stop.status, stop.message, calls, printed), (
-            runner.FAILED, "the 7 probes to build are 3 parts, each a build, and one run asks for at most 2 builds", [], ""))
 
     def test_a_run_whose_builds_all_succeed_is_not_stopped_however_long_its_parts_take(self):
         """Three parts, each built at the first asking, 5000 seconds apart: no build failed,
@@ -681,7 +684,7 @@ class Parts(LimitsCase):
         os.unlink(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json"))
         times = iter((0.0, 100000.0, 100100.0, 100251.0))
         stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
-        self.assertEqual((stop.status, stop.message, len(calls)), (runner.FAILED, self.STILL % ("the build still fails", 3, 251, 2, 400, 250) +
+        self.assertEqual((stop.status, stop.message, len(calls)), (runner.FAILED, self.STILL % (2, 1, 251, 2, 400, 250) +
                           "\nFirst failing build:\nconformance/probes/Beta/One/e.swift:2:5: error: cannot find 'missingAPI' in scope", 3))
 
     def test_once_a_build_has_failed_the_seconds_run_on_through_the_parts_after_it(self):
@@ -694,7 +697,7 @@ class Parts(LimitsCase):
         self.tree.mode("gateway", "first-error")
         times = iter((0.0, 10.0, 20.0, 100000.0, 100010.0))
         stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("the build still fails", 4, 100010, 2, 400, 250) +
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % (3, 1, 100010, 2, 400, 250) +
                           "\nFirst failing build:\nconformance/probes/Alpha/One/a.swift:2:5: error: cannot find 'missingAPI' in scope"))
         self.assertEqual((len(calls), list(times)), (4, []))
         # The first build of a part is asked for whatever the seconds, and when it succeeds the run goes on.

@@ -100,14 +100,14 @@ class FreshWorktree(SharedCase):
         # and whose tree has the API and the two edits. Without the record it finds about five of
         # the probes to a failed build and uses up a budget of 40 builds.
         alone = self.tree("waves 25", fixed=True, api=True)
-        _, stop, printed = self.run_tree(alone, shared=False, builds=40)
+        _, stop, printed = self.run_tree(alone, shared=False, builds=39)
         self.assertIsNotNone(stop)
         self.assertEqual(stop.status, runner.FAILED)
-        self.assertIn("40 builds", stop.message)
+        self.assertIn("after 1 builds of parts and 39 of the search", stop.message)
         self.assertEqual(len(alone.gateway_calls()), 40)
 
         fresh = self.tree("waves 25", fixed=True, api=True)
-        made, stop, printed = self.run_tree(fresh, builds=40)
+        made, stop, printed = self.run_tree(fresh, builds=39)
         self.assertIsNone(stop, stop and stop.message)
         hinted = [name for name in BROKEN if name not in (FIXED, STILL)]
         self.assertIn("conform: %d probes that a run of this or another worktree found not to compile with the source they have now "
