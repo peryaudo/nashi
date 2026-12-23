@@ -1,0 +1,112 @@
+{
+  "probe": "UIKit/StringMeasurement/wrap_between_kerned_pairs",
+  "records": [
+    {
+      "key": "reference0",
+      "kind": "value",
+      "value": [10.671875, 17.875]
+    },
+    {
+      "key": "reference1",
+      "kind": "value",
+      "value": [10.671875, 17.875]
+    },
+    {
+      "key": "reference2",
+      "kind": "value",
+      "value": [20.15625, 17.875]
+    },
+    {
+      "key": "reference3",
+      "kind": "value",
+      "value": [29.640625, 17.875]
+    },
+    {
+      "key": "reference4",
+      "kind": "value",
+      "value": [9.773438, 17.875]
+    },
+    {
+      "key": "reference5",
+      "kind": "value",
+      "value": [8.898438, 17.875]
+    },
+    {
+      "key": "reference6",
+      "kind": "value",
+      "value": [16.898438, 17.875]
+    },
+    {
+      "key": "reference7",
+      "kind": "value",
+      "value": [21.34375, 17.875]
+    },
+    {
+      "key": "size0",
+      "kind": "value",
+      "value": [
+        [77.0625, 17.875],
+        [77.0625, 17.875]
+      ]
+    },
+    {
+      "key": "0.w25",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 20.15625, 71.5],
+        [0.0, 0.0, 20.15625, 71.5]
+      ]
+    },
+    {
+      "key": "0.w41",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 39.125, 35.75],
+        [0.0, 0.0, 39.125, 35.75]
+      ]
+    },
+    {
+      "key": "0.w62",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 56.90625, 35.75],
+        [0.0, 0.0, 56.90625, 35.75]
+      ]
+    },
+    {
+      "key": "size1",
+      "kind": "value",
+      "value": [
+        [59.007813, 17.875],
+        [59.007813, 17.875]
+      ]
+    },
+    {
+      "key": "1.w25",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 21.054688, 53.625],
+        [0.0, 0.0, 21.054688, 53.625]
+      ]
+    },
+    {
+      "key": "1.w41",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 41.0, 35.75],
+        [0.0, 0.0, 41.0, 35.75]
+      ]
+    },
+    {
+      "key": "1.w62",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 59.007813, 17.875],
+        [0.0, 0.0, 59.007813, 17.875]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca8e944ce2c1e741aed7259907d5dfc17bd5a69908ef6b79e5df54b3336ac488"
+}

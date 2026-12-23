@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/StringMeasurement/context_shrink_two_fonts",
+  "records": [
+    {
+      "key": "m0.5.plain.h40",
+      "kind": "value",
+      "value": [
+        [0.0, -6.78125, 60.0, 35.75],
+        1.0,
+        [0.0, -6.78125, 60.0, 35.75]
+      ]
+    },
+    {
+      "key": "m0.5.fragment.h40",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 59.885498, 71.5],
+        0.648438,
+        [0.0, 0.0, 59.885498, 71.5]
+      ]
+    },
+    {
+      "key": "m0.9.plain.h40",
+      "kind": "value",
+      "value": [
+        [0.0, -6.78125, 60.0, 35.75],
+        1.0,
+        [0.0, -6.78125, 60.0, 35.75]
+      ]
+    },
+    {
+      "key": "m0.9.fragment.h40",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 27.0, 71.5],
+        0.9,
+        [0.0, 0.0, 27.0, 71.5]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90f15ee5f72fa653f2892cf89399dbf306341ad4a3bc2d7da015f3729447f9b2"
+}
