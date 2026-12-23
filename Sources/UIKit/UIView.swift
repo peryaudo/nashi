@@ -591,14 +591,14 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
                 for controller in controllers { controller.childViewDidAttach() }
             }
         }
-        setNeedsLayout()
+        markForSubviewChange()
         // A23: a child moved within one window keeps its appearance, while
         // both its old and new containers need a new layout pass.
         if moved, !windowChanged, newWindow != nil,
            let oldParent, let oldHost = oldParent.enclosingController,
            let newHost = enclosingController, oldHost !== newHost,
            !view.outermostViewControllers.isEmpty {
-            oldParent.setNeedsLayout()
+            oldParent.markForSubviewChange()
             newHost.scheduleContainerLayout()
             oldHost.scheduleContainerLayout()
         }
@@ -639,13 +639,13 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         guard view.superview === self else { return }
         layer.addSublayer(view.layer)
         cachedSubviews = nil
-        setNeedsLayout()
+        markForSubviewChange()
     }
     open func sendSubviewToBack(_ view: UIView) {
         guard view.superview === self else { return }
         layer.insertSublayer(view.layer, at: 0)
         cachedSubviews = nil
-        setNeedsLayout()
+        markForSubviewChange()
     }
     open func exchangeSubview(at index1: Int, withSubviewAt index2: Int) {
         var layers = layer.sublayers ?? []
@@ -654,7 +654,12 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         layers.swapAt(indices[index1], indices[index2])
         layer.sublayers = layers
         cachedSubviews = nil
-        setNeedsLayout()
+        markForSubviewChange()
+    }
+    // As for a sublayer change: a view's own layout is not asked for again by it
+    // (view_layout_adding_sublayer_repeat).
+    private func markForSubviewChange() {
+        if !backingLayer.nashiIsLayingOut { setNeedsLayout() }
     }
     private func relinquishFocusForRemoval() {
         if let responder = window?.focusedResponder,
@@ -682,7 +687,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         releasingSuperview = nil
         updateWindow(nil)
         parent.cachedSubviews = nil
-        parent.setNeedsLayout()
+        parent.markForSubviewChange()
         if hadWindow { didChangeWindow() }
         didMoveToSuperview()
         if effectiveUserInterfaceStyle != previousStyle { userInterfaceStyleDidChange() }
@@ -1446,6 +1451,9 @@ open class UIWindow: UIView {
     private struct Shown { weak var window: UIWindow? }
     // Back to front: the window shown last is last.
     private static var shownWindows: [Shown] = []
+    // Ends a commit whose layouts always leave a mark. No recording gives the
+    // number: the goldens need ten repeats (layout_marking_itself_ten_times).
+    private static let layoutRepeatLimit = 100
     private static func commitShownWindows() {
         layOutPendingAppearances()
         for window in shownWindows.compactMap(\.window) where !window.isHidden {
@@ -1453,7 +1461,12 @@ open class UIWindow: UIView {
             // A mark made while laying out is carried out before anything is drawn
             // (layout_marking_itself_repeat, view_layout_marking_view_repeat).
             layOutCommitted(window.layer)
-            while hasUncommittedLayout(window.layer) { layOutCommitted(window.layer, repeating: true) }
+            // A mark that outlasts the repeats waits for the next turn.
+            var repeats = 0
+            while repeats < layoutRepeatLimit && hasUncommittedLayout(window.layer) {
+                layOutCommitted(window.layer, repeating: true)
+                repeats += 1
+            }
             displayCommitted(window.layer)
         }
     }

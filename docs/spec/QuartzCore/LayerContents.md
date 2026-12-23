@@ -469,7 +469,8 @@ probe added now would fail there.
   bounds.
 - `display()` on a plain `CALayer`, on a subclass that does not override `draw(in:)`, on empty bounds
   and on bounds of a fraction of a pixel (the target traps on the plain layer, on a subclass that reaches the
-  base `draw(in:)` and draws nothing, and on both kinds of bounds); reading `contents` afterwards would settle each. For the two
+  base `draw(in:)` and draws nothing, but gives empty bounds no contents and draws a fraction of a
+  pixel as a whole one); reading `contents` afterwards would settle each. For the two
   layers without drawing of their own, do it with `isOpaque` both ways and record `render(in:)` too.
 - Neighbors sampled at the edge of a `contentsRect` (the target reads the whole image): a crop of a
   two-color ramp, cropped in its middle and magnified, with every pixel recorded.

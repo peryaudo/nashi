@@ -7237,6 +7237,103 @@ final class UIKitNavigationTests: XCTestCase {
         XCTAssertTrue(ended.output.contains("laid out"), ended.everything)
     }
 
+    // A commit returns although a layout always leaves a mark, and the mark waits;
+    // a layout's own subview changes ask for no other.
+    func testACommitEndsAndReorderingSubviewsInLayoutLaysOutOnce() throws {
+        let build = try ModuleBuild.made()
+        let source = #"""
+            import UIKit
+            import Foundation
+
+            final class Marking: UIView {
+                var layouts = 0
+                var marks = false
+                override func layoutSubviews() {
+                    layouts += 1
+                    precondition(layouts < 1000, "the commit does not end")
+                    if marks { setNeedsLayout() }
+                }
+            }
+            final class Reordering: UIView {
+                var layouts = 0
+                let first = UIView(), second = UIView()
+                override func layoutSubviews() {
+                    layouts += 1
+                    precondition(layouts < 1000, "the commit does not end")
+                    addSubview(first)
+                    insertSubview(second, at: 0)
+                    bringSubviewToFront(second)
+                    sendSubviewToBack(second)
+                    exchangeSubview(at: 0, withSubviewAt: 1)
+                    second.removeFromSuperview()
+                }
+            }
+            MainActor.assumeIsolated {
+                let marking = Marking(frame: CGRect(x: 0, y: 0, width: 20, height: 20))
+                let reordering = Reordering(frame: CGRect(x: 0, y: 0, width: 20, height: 20))
+                let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+                window.addSubview(marking)
+                window.addSubview(reordering)
+                window.isHidden = false
+                CATransaction.flush()
+                marking.layouts = 0
+                reordering.layouts = 0
+                reordering.setNeedsLayout()
+                CATransaction.flush()
+                precondition(reordering.layouts == 1, "\(reordering.layouts)")
+                marking.marks = true
+                marking.setNeedsLayout()
+                CATransaction.flush()
+                precondition(marking.layouts > 10 && marking.layer.needsLayout(), "\(marking.layouts)")
+                let ended = marking.layouts
+                marking.marks = false
+                CATransaction.flush()
+                precondition(marking.layouts == ended + 1 && !marking.layer.needsLayout(), "\(marking.layouts)")
+                print("returned")
+            }
+            """#
+        let (compiled, program) = try build.compile(source, name: "layout-mark-bound", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertFalse(ended.signalled, ended.everything)
+        XCTAssertEqual(ended.status, 0, ended.everything)
+        XCTAssertTrue(ended.output.contains("returned"), ended.everything)
+    }
+
+    // A commit gets past a marked layer that is empty or a fraction of a pixel wide.
+    func testACommitDisplaysEmptyAndFractionalLayers() throws {
+        let build = try ModuleBuild.made()
+        let source = #"""
+            import UIKit
+            import Foundation
+
+            MainActor.assumeIsolated {
+                let empty = CALayer(), fractional = CALayer()
+                fractional.frame = CGRect(x: 0, y: 0, width: 10.5, height: 0.25)
+                let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+                window.layer.addSublayer(empty)
+                window.layer.addSublayer(fractional)
+                window.isHidden = false
+                empty.setNeedsDisplay()
+                fractional.setNeedsDisplay()
+                CATransaction.flush()
+                precondition(!empty.needsDisplay() && empty.contents == nil)
+                let image = fractional.contents as! CGImage
+                precondition(!fractional.needsDisplay() && image.width == 11 && image.height == 1,
+                             "\(image.width) \(image.height)")
+                print("displayed")
+            }
+            """#
+        let (compiled, program) = try build.compile(source, name: "layer-display-sizes", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertFalse(ended.signalled, ended.everything)
+        XCTAssertEqual(ended.status, 0, ended.everything)
+        XCTAssertTrue(ended.output.contains("displayed"), ended.everything)
+    }
+
     // Only a plain view and an app's subclass of it draw nothing quietly; the
     // framework's own views keep their traps (docs/spec/UIKit/DrawRect.md, "Not probed").
     func testViewsWithContentOfTheirOwnKeepTheirDrawingTraps() throws {

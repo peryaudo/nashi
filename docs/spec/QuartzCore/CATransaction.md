@@ -210,8 +210,11 @@ Probe names are under `QuartzCore/CATransaction/`.
 ## Not probed
 
 - A layout that marks itself without end, or two layouts that keep marking each other: the target repeats the
-  layout of a shown window until nothing is marked, so it does not return; inputs would be a `layoutSubviews()`
-  that calls `setNeedsLayout()` on its first thousand calls, and the count after one flush.
+  layout of a shown window a hundred times in a commit and leaves what is still marked to the next turn; inputs
+  would be a `layoutSubviews()` that calls `setNeedsLayout()` on its first thousand calls, and the count after
+  one flush.
+- A view's own `layoutSubviews()` that adds, reorders or removes subviews: the target does not mark the view
+  again, as for sublayers; inputs would be each of those calls, one flush and the layout count.
 - A further `setNeedsLayout()` on a view of SwiftUI's own after its layout in a commit: the target lays it out
   on the next turn of the run loop; inputs would be a hosted view whose state is written from each layout
   callback, and the body log after one flush.

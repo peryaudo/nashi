@@ -367,10 +367,15 @@ open class CALayer: NSObject, NSSecureCoding {
     open func draw(in ctx: CGContext) {}
 
     // LayerContents U33: the drawn pixels become contents; an opaque layer has no alpha.
+    // A fraction of a pixel takes a whole one, as for a view's drawing; an empty
+    // layer has nothing to draw, and a commit must get past it.
     private func drawBackingStore() {
-        let width = bounds.width * contentsScale, height = bounds.height * contentsScale
-        guard contentsScale > 0, width >= 1, height >= 1, width <= 16_384, height <= 16_384,
-              width == width.rounded(), height == height.rounded(),
+        if bounds.width == 0 || bounds.height == 0 {
+            contents = nil
+            return
+        }
+        let width = (bounds.width * contentsScale).rounded(.up), height = (bounds.height * contentsScale).rounded(.up)
+        guard contentsScale > 0, width <= 16_384, height <= 16_384,
               bounds.minX.isFinite, bounds.minY.isFinite,
               let context = CGContext(data: nil, width: Int(width), height: Int(height), bitsPerComponent: 8,
                                       bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
