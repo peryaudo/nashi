@@ -181,6 +181,10 @@ Fonts
   found and an empty descriptor give a font that is no test font (`font_from_*`, `font_default_and_negative_size`).
   So does a family with a style it has no face of; a weight no face has gives the nearest one
   (`font_from_family_and_weight_trait`).
+  A family without the asked symbolic trait gives its face with most of them: italic the regular face, bold italic the
+  bold one (`font_from_family_and_symbolic_bold`). With no name or family, a symbolic bold trait gives
+  `LiberationSans-Bold`, not the monospaced `BIZUDGothic-Bold`; a weight trait or a style alone gives the default
+  font, whose symbolic traits are the sans serif class (`font_from_empty_descriptor`).
 - U16. The call's matrix replaces the descriptor's; translation has no effect; `a` scales advances and `d` the
   ascent, also with a slant `c` (`font_matrix_from_call_and_descriptor`, `font_descriptor_with_matrix_round_trip`).
   With `b` = 0.5 the same holds; with the quarter turn (0, -1, 1, 0) ascent, descent and advance are 0
@@ -218,9 +222,8 @@ Font data
 - Whether U+2010 without U+002D brings U+2011: Nashi adds nothing. Glyph lookup of the unmapped members, which
   Nashi leaves unmapped.
 - Other metrics, glyph rectangles and outlines, a matrix and text layout of a vertically oriented font: Nashi traps.
-- What a font is made of when the family lacks an asked symbolic trait. D15 gives a best match, so Nashi takes the
-  face lacking the fewest, then the nearest weight, then the family's order.
-- The face of a descriptor with a style or traits and no name or family: Nashi takes the default font (D10).
+- Which registered face symbolic traits alone choose among several that serve: Nashi takes the fewest other traits,
+  then the PostScript name. What they give when no registered face has them: Nashi takes the default font.
 - A name beside a family or style it does not belong to, when a font is made: Nashi lets the name decide, as it does
   over traits.
 - A font made with features, feature settings, variation, baseline adjust or languages, or with a URL or display name

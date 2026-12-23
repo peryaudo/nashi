@@ -150,6 +150,23 @@ private func best(_ family: [FontFace], _ descriptor: CTFontDescriptor, _ member
     return faces.min { distance($0) < distance($1) }
 }
 
+// With no name or family, symbolic traits still choose among the registered faces: one that has
+// them all and the fewest others besides its class. A weight or a style alone chooses nothing (U15).
+private func traitFace(_ descriptor: CTFontDescriptor, _ member: String) -> FontFace? {
+    guard let traits = descriptor[kCTFontTraitsAttribute] as? NSDictionary,
+          let value = traits[kCTFontSymbolicTrait] else { return nil }
+    guard let number = value as? NSNumber else { nashiUnimplemented(member) }
+    let asked = CTFontSymbolicTraits(rawValue: number.uint32Value)
+    if asked.contains(.traitVertical) { nashiUnimplemented(member) }
+    guard !asked.isEmpty else { return nil }
+    let matches = fontRegistry.registeredFaces().compactMap { face -> (others: Int, face: FontFace)? in
+        let own = face.symbolicTraits(member)
+        guard own.isSuperset(of: asked) else { return nil }
+        return (own.subtracting(asked.union(.traitClassMask)).rawValue.nonzeroBitCount, face)
+    }
+    return matches.min { ($0.others, $0.face.postScript) < ($1.others, $1.face.postScript) }?.face
+}
+
 // The face a font is made of, or nil for the default font. A name decides it (U8).
 private func creationFace(_ descriptor: CTFontDescriptor, _ member: String) -> FontFace? {
     for key in [kCTFontNameAttribute, kCTFontFamilyNameAttribute, kCTFontStyleNameAttribute]
@@ -164,7 +181,7 @@ private func creationFace(_ descriptor: CTFontDescriptor, _ member: String) -> F
     if descriptor[kCTFontURLAttribute] != nil || descriptor[kCTFontDisplayNameAttribute] != nil {
         nashiUnimplemented(member)
     }
-    return nil
+    return traitFace(descriptor, member)
 }
 
 private func options(_ descriptor: CTFontDescriptor, _ member: String) -> FontOptions {
@@ -232,7 +249,8 @@ public func CTFontCopyFontDescriptor(_ font: CTFont) -> CTFontDescriptor {
 
 public func CTFontGetSymbolicTraits(_ font: CTFont) -> CTFontSymbolicTraits {
     let member = "CTFontGetSymbolicTraits(_:)"
-    return own(font, member).symbolicTraits(member)
+    // The default font answers with its substitute's traits (U15).
+    return font.face.symbolicTraits(member)
 }
 
 public func CTFontCopyTraits(_ font: CTFont) -> CFDictionary {
