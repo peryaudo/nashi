@@ -505,8 +505,9 @@ observation records.
 `SwiftUI/SystemFont/return_mark_dark_standing` records the darkest point of the mark's box as (25, 25, 29), and `return_mark_ink_tinted`
 records (25, 25, 28) with a tint on the stack, under which the image view's `tintColor` is that tint. The target's mark is the icon that the
 table of `Sources/UIKit/SystemIcons` gives `chevron.backward`, from Material Symbols (PROMPT.md §2.2 item 10), as large as the image view
-allows. In the light style it paints it (25, 25, 29), whatever the tint. In the dark style `dark_back_button_points` records (244, 243, 244) as the brightest point of the mark, also under `tint(.red)`, and
-(25, 25, 25) inside the circle; the target paints both for a SwiftUI stack. Not probed: the mark of UIKit's own bar in the dark style, where the target paints
+allows. In the light style it paints it (25, 25, 29), whatever the tint. In the dark style `dark_back_button_points` records (244, 243, 244) as the brightest point of the mark and
+(25, 25, 25) inside the circle; the target paints both for a SwiftUI stack. Not verified against the oracle: the dark mark and circle
+under `tint(.red)` on the stack. Not probed: the mark of UIKit's own bar in the dark style, where the target paints
 the tint, and under `UINavigationBar.tintColor` in either style; the darkest or lightest point of the mark's box would settle it.
 
 ### Several items, and a label that is not a `Text`

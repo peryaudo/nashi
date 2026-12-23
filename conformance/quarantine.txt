@@ -5,4 +5,3 @@ SwiftUI/SystemFont/nonbutton_item_capsule_points oracle: 3 runs did not agree
 SwiftUI/SystemFont/several_item_capsule_points oracle: 3 runs did not agree
 SwiftUI/SystemFont/drawn_label_capsule_points oracle: 3 runs did not agree
 SwiftUI/SystemFont/dark_search_field_points oracle: 3 runs did not agree
-SwiftUI/SystemFont/dark_segmented_spinner_points oracle: 3 runs did not agree

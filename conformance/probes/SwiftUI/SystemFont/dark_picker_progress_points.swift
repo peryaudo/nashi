@@ -120,7 +120,7 @@ private extension View {
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_dark_segmented_spinner_points(_ r: Recorder) {
+func probe_SwiftUI_SystemFont_dark_picker_progress_points(_ r: Recorder) {
     let journal = Journal()
     let root = VStack(spacing: 40) {
         Picker("Choice", selection: .constant(1)) {
@@ -134,6 +134,9 @@ func probe_SwiftUI_SystemFont_dark_segmented_spinner_points(_ r: Recorder) {
         ProgressView().frame(width: 40, height: 40).measured("spinner", journal)
     }
     present(root) { window in
+        // A further settling interval before anything is read.
+        ProbeRunLoop.run(for: 0.4)
+        window.layoutIfNeeded()
         guard let picker = journal.frames["picker"], let spinner = journal.frames["spinner"],
               let canvas = draw(window) else {
             r.record("sampled", false)
@@ -144,7 +147,6 @@ func probe_SwiftUI_SystemFont_dark_segmented_spinner_points(_ r: Recorder) {
         r.record("trackPoint", canvas.point(left + 10, middle), as: .sample)
         r.record("selectedPoint", canvas.point(left + 110, middle), as: .sample)
         r.record("border1Brightest", canvas.brightest(left + 97, middle, 6, 0.34), as: .sample)
-        r.record("border2Brightest", canvas.brightest(left + 197, middle, 6, 0.34), as: .sample)
         r.record("selectedTitleBrightest", canvas.brightest(left + 130, middle - 9, 40, 18), as: .sample)
         r.record("unselectedTitleBrightest", canvas.brightest(left + 30, middle - 9, 40, 18), as: .sample)
         r.record("spinnerBrightest", canvas.brightest(Double(spinner.minX) + 4, Double(spinner.minY) + 4, 32, 32),

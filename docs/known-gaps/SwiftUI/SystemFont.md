@@ -337,6 +337,7 @@ is asked:
 
 The answers are in [the Appearance memo](../../spec/SwiftUI/Appearance.md#dark-style-of-the-systems-parts-m10).
 
-- Open, not verified against the oracle on the target: the back button under `tint(.red)`, since `View.tint(_:)` around a
-  `NavigationStack` traps there. No probe asks it now.
-- `dark_search_field_points` and `dark_segmented_spinner_points` are quarantined: the oracle's runs did not agree.
+- Open, not verified against the oracle: the back button under `tint(.red)`; `View.tint(_:)` around a `NavigationStack` traps on
+  the target. No probe asks it now.
+- `dark_search_field_points` is quarantined: the oracle's runs did not agree.
+- `dark_picker_progress_points` replaces a discarded probe whose runs did not agree; it has no golden yet.

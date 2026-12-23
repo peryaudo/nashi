@@ -244,11 +244,11 @@ observed by pixels of `drawHierarchy`. Values are in steps of 255, over the blac
 | Public probe | Answer |
 |---|---|
 | `SystemFont/dark_navigation_bar_points` | a text button's shape is (25, 25, 25) inside, its top rim (50, 50, 50), its text at most (243, 243, 243); the large title is white |
-| `SystemFont/dark_back_button_points` | the back button's circle is (25, 25, 25) and the brightest pixel of its mark (244, 243, 244); an earlier source of the probe (golden of commit c140b76f40) recorded the same with `tint(.red)` on the stack |
+| `SystemFont/dark_back_button_points` | the back button's circle is (25, 25, 25) and the brightest pixel of its mark (244, 243, 244); the tinted button is not verified |
 | `Appearance/dark_lines_grounds_points` | a list's separator is (56, 56, 59), its row (28, 28, 30), its ground and an empty list's black; a `Divider` is (50, 50, 53) |
 | `Appearance/dark_toggle_slider_points` | a switch's track is (48, 209, 88) on and (70, 70, 73) off, its thumb white; a slider's thumb is white, its filled track (0, 145, 255), the rest (25, 25, 25) |
 | `SystemFont/dark_search_field_points` | none: the oracle's runs did not agree (quarantined) |
-| `SystemFont/dark_segmented_spinner_points` | none: the oracle's runs did not agree (quarantined) |
+| `SystemFont/dark_picker_progress_points` | not yet recorded: track, selected segment, one segment border and titles of a segmented picker, brightest spoke of `ProgressView` |
 
 The holdout samples the segmented picker and `ProgressView`, and the switches and the slider, with other inputs.
 
