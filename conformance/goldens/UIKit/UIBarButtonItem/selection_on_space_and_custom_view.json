@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBarButtonItem/selection_on_space_and_custom_view",
+  "records": [
+    {
+      "key": "space",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0af99cef2f3d52f1800daefba0cad41db438c17c5304198b2ec85f9658ac8307"
+}

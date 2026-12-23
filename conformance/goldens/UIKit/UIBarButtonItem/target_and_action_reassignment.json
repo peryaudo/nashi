@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIBarButtonItem/target_and_action_reassignment",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "actionStillNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "actionKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "actionCleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52bb1dedfdd32d41e04e0b39cbe5ed08ef03c88a53349356178900f533ad8b18"
+}

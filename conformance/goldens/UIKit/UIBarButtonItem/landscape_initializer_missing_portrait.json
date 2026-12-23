@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/UIBarButtonItem/landscape_initializer_missing_portrait",
+  "records": [
+    {
+      "key": "item.title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "item.hasImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.hasLandscape",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "item.hasLarge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.enabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "item.tag",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "item.insets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "item.landscapeInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "item.largeInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "sameLandscape",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04f0ee59a43914454296f5764ac8ba40069748b0a5526141e05e53d6a53a839d"
+}

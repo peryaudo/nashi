@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIBarButtonItem/linen_marsh_trellis",
+  "records": [
+    {
+      "key": "itemBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "control",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "readback",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "Lid"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ef2bd78f41df3eac3063d5c0ebc2dc73f583fc5df21d36e59c76946af19f26e"
+}

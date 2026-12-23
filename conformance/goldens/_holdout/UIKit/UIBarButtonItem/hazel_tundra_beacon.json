@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIBarButtonItem/hazel_tundra_beacon",
+  "records": [
+    {
+      "key": "replaced.l",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replaced.ls",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replaced.r",
+      "kind": "value",
+      "value": "w"
+    },
+    {
+      "key": "replaced.rs",
+      "kind": "value",
+      "value": ["w", "y", "z"]
+    },
+    {
+      "key": "removed.l",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "removed.ls",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "removed.r",
+      "kind": "value",
+      "value": "y"
+    },
+    {
+      "key": "removed.rs",
+      "kind": "value",
+      "value": ["y", "z"]
+    },
+    {
+      "key": "left.l",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "left.ls",
+      "kind": "value",
+      "value": ["z"]
+    },
+    {
+      "key": "left.r",
+      "kind": "value",
+      "value": "y"
+    },
+    {
+      "key": "left.rs",
+      "kind": "value",
+      "value": ["y", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a04e4fe944af68710c210248513b30b93c8178780da47afc85dd32681ebc6cad"
+}

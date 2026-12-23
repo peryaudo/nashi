@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIBarButtonItem/navigation_single_with_existing_item",
+  "records": [
+    {
+      "key": "second.left",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "second.lefts",
+      "kind": "value",
+      "value": ["b", "a"]
+    },
+    {
+      "key": "second.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second.rights",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "last.left",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "last.lefts",
+      "kind": "value",
+      "value": ["b", "a"]
+    },
+    {
+      "key": "last.right",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "last.rights",
+      "kind": "value",
+      "value": ["c", "a", "b"]
+    },
+    {
+      "key": "again.left",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "again.lefts",
+      "kind": "value",
+      "value": ["b", "a"]
+    },
+    {
+      "key": "again.right",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "again.rights",
+      "kind": "value",
+      "value": ["c", "a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2e435a2e9dea4dc2b8772cdc39ab5260d7c13a56b03f75b8d57b3cd7b7a2998"
+}

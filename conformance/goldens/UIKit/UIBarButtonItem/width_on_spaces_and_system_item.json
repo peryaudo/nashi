@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/width_on_spaces_and_system_item",
+  "records": [
+    {
+      "key": "flexible",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "fixed",
+      "kind": "value",
+      "value": 25.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a278cd810399d9dcc11c21f9a02ac7f3d027cbdc654f5e1ed464d322a07b60e"
+}

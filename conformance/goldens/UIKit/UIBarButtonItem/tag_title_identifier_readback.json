@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIBarButtonItem/tag_title_identifier_readback",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "titleNil",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "compose"
+    },
+    {
+      "key": "emptyIdentifier",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "noIdentifier",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86eb45519ab5253d545926d43fe242375cefc903407d0fed08d7fbe7ef6a8e2f"
+}

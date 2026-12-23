@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBarButtonItem/navigation_item_retention",
+  "records": [
+    {
+      "key": "held",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e21631da3e6054d042aab2ec573abfc03a947d9c5c5e6687199e9af24d498edd"
+}

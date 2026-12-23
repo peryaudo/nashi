@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/equality_of_spaces",
+  "records": [
+    {
+      "key": "flexible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fixed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea9046264cd4ce67f9bf3ee146bc16ef7aac2a2da03aff862f68e765a20adcb5"
+}

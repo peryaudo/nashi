@@ -1,0 +1,113 @@
+{
+  "probe": "UIKit/UIBarButtonItem/crimson_delta_bellows",
+  "records": [
+    {
+      "key": "fresh.l",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fresh.ls",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fresh.r",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fresh.rs",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.l",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.ls",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.r",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.rs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "single.l",
+      "kind": "value",
+      "value": "y"
+    },
+    {
+      "key": "single.ls",
+      "kind": "value",
+      "value": ["y"]
+    },
+    {
+      "key": "single.r",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "single.rs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "set.l",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "set.ls",
+      "kind": "value",
+      "value": ["z", "x"]
+    },
+    {
+      "key": "set.r",
+      "kind": "value",
+      "value": "w"
+    },
+    {
+      "key": "set.rs",
+      "kind": "value",
+      "value": ["w"]
+    },
+    {
+      "key": "cleared.l",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.ls",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.r",
+      "kind": "value",
+      "value": "w"
+    },
+    {
+      "key": "cleared.rs",
+      "kind": "value",
+      "value": ["w"]
+    },
+    {
+      "key": "supplement",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f70b2baf56f4ed479ca17f9de7bb9c0a0bab63c139b1ef047a702e276e4f7242"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIBarButtonItem/assignment_to_space_item",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "action",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "hasImage",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb42e58bbc5a002ce45678e46e47a0920e4c2009b1eaaf518786df5872482a70"
+}

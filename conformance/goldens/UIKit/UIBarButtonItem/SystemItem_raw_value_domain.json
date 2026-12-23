@@ -1,0 +1,383 @@
+{
+  "probe": "UIKit/UIBarButtonItem/SystemItem_raw_value_domain",
+  "records": [
+    {
+      "key": "raw_-8",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-7",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-6",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-5",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-4",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-3",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-2",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-1",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_0",
+      "kind": "value",
+      "value": "done"
+    },
+    {
+      "key": "raw_1",
+      "kind": "value",
+      "value": "cancel"
+    },
+    {
+      "key": "raw_2",
+      "kind": "value",
+      "value": "edit"
+    },
+    {
+      "key": "raw_3",
+      "kind": "value",
+      "value": "save"
+    },
+    {
+      "key": "raw_4",
+      "kind": "value",
+      "value": "add"
+    },
+    {
+      "key": "raw_5",
+      "kind": "value",
+      "value": "flexibleSpace"
+    },
+    {
+      "key": "raw_6",
+      "kind": "value",
+      "value": "fixedSpace"
+    },
+    {
+      "key": "raw_7",
+      "kind": "value",
+      "value": "compose"
+    },
+    {
+      "key": "raw_8",
+      "kind": "value",
+      "value": "reply"
+    },
+    {
+      "key": "raw_9",
+      "kind": "value",
+      "value": "action"
+    },
+    {
+      "key": "raw_10",
+      "kind": "value",
+      "value": "organize"
+    },
+    {
+      "key": "raw_11",
+      "kind": "value",
+      "value": "bookmarks"
+    },
+    {
+      "key": "raw_12",
+      "kind": "value",
+      "value": "search"
+    },
+    {
+      "key": "raw_13",
+      "kind": "value",
+      "value": "refresh"
+    },
+    {
+      "key": "raw_14",
+      "kind": "value",
+      "value": "stop"
+    },
+    {
+      "key": "raw_15",
+      "kind": "value",
+      "value": "camera"
+    },
+    {
+      "key": "raw_16",
+      "kind": "value",
+      "value": "trash"
+    },
+    {
+      "key": "raw_17",
+      "kind": "value",
+      "value": "play"
+    },
+    {
+      "key": "raw_18",
+      "kind": "value",
+      "value": "pause"
+    },
+    {
+      "key": "raw_19",
+      "kind": "value",
+      "value": "rewind"
+    },
+    {
+      "key": "raw_20",
+      "kind": "value",
+      "value": "fastForward"
+    },
+    {
+      "key": "raw_21",
+      "kind": "value",
+      "value": "undo"
+    },
+    {
+      "key": "raw_22",
+      "kind": "value",
+      "value": "redo"
+    },
+    {
+      "key": "raw_23",
+      "kind": "value",
+      "value": "pageCurl"
+    },
+    {
+      "key": "raw_24",
+      "kind": "value",
+      "value": "close"
+    },
+    {
+      "key": "raw_25",
+      "kind": "value",
+      "value": "writingTools"
+    },
+    {
+      "key": "raw_26",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_27",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_28",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_29",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_30",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_31",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_32",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_33",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_34",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_35",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_36",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_37",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_38",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_39",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_40",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_41",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_42",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_43",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_44",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_45",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_46",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_47",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_48",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_49",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_50",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_51",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_52",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_53",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_54",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_55",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_56",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_57",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_58",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_59",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_60",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_61",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_62",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_63",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_64",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c53f1dcfd740a1ca8d0166adf2bf2afcecf45ae3d78bd37d3d297e52138f462"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIBarButtonItem/pearl_savanna_anchor",
+  "records": [
+    {
+      "key": "big",
+      "kind": "value",
+      "value": "123,456"
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "minus",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "word",
+      "kind": "value",
+      "value": "new"
+    },
+    {
+      "key": "blank",
+      "kind": "value",
+      "value": "  "
+    },
+    {
+      "key": "twoEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoWord",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "words",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tints",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "837079ab56ee51ae926832384cf6bf5a14cdf7e60e862ef355d84b682d092500"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIBarButtonItem/fixed_group_membership",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "joined",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62c6c6351a93860ff2b180bbfd9bb9cde8379985a67e63358859597742004b2b"
+}

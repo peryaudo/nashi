@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/tintColor_assignment_and_reset",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "assigned",
+      "kind": "color",
+      "value": [0.2, 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "342624c979218fd0626b0571acbbb931323dc66e7289b7989c862177a4081a71"
+}

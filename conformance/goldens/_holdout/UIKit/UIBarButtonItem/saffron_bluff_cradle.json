@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/saffron_bluff_cradle",
+  "records": [
+    {
+      "key": "earlierGone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "laterKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "laterGone",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29e10b9c9848b42e9b0c5450120024edfb9e9f6e6939e9b973fcd98eedb5665b"
+}

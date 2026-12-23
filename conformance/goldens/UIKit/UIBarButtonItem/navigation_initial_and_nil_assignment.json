@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIBarButtonItem/navigation_initial_and_nil_assignment",
+  "records": [
+    {
+      "key": "initial.left",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.lefts",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.rights",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "singleNil.left",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "singleNil.lefts",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "singleNil.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "singleNil.rights",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "arrayNil.left",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "arrayNil.lefts",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "arrayNil.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "arrayNil.rights",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89e946565dd881e33d81bd9cba01cbacce4a9aa94b6ce7e5ac958d499d61e429"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/UIBarButtonItem/navigation_duplicate_items",
+  "records": [
+    {
+      "key": "duplicate.left",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "duplicate.lefts",
+      "kind": "value",
+      "value": ["a", "a", "b"]
+    },
+    {
+      "key": "duplicate.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duplicate.rights",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bothSides.left",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "bothSides.lefts",
+      "kind": "value",
+      "value": ["a", "a", "b"]
+    },
+    {
+      "key": "bothSides.right",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "bothSides.rights",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "other.left",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "other.lefts",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "other.right",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "other.rights",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "original.left",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "original.lefts",
+      "kind": "value",
+      "value": ["a", "a", "b"]
+    },
+    {
+      "key": "original.right",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "original.rights",
+      "kind": "value",
+      "value": ["a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac7cbb09f9d623a77ae2991c93574350e9f6dab4cde649ef2fcd38ae9d42e9b8"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/UIBarButtonItem/amber_thicket_whistle",
+  "records": [
+    {
+      "key": "narrow.width",
+      "kind": "value",
+      "value": 3.75
+    },
+    {
+      "key": "narrow.state",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "narrow.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "wide.width",
+      "kind": "value",
+      "value": 512.0
+    },
+    {
+      "key": "wide.state",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "wide.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "below.width",
+      "kind": "value",
+      "value": -0.5
+    },
+    {
+      "key": "below.state",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "below.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "endless.width",
+      "kind": "value",
+      "value": "-Infinity"
+    },
+    {
+      "key": "endless.state",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "endless.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "stretch.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "stretch.state",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "stretch.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "separate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52bd8f3fb22f377a388146c0028a92317fcd2c17f42248c04d3da17f0b2d1f40"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/custom_view_added_to_disabled_item",
+  "records": [
+    {
+      "key": "item",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlEnabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "interaction",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7178306831e361c89a7ebc4886829c72400db58bf5cf1c3daf6f0f43ecb2627"
+}

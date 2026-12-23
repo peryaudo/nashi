@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_symbol_effects",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d710d745e1f7bbd9a081514ecbd8604eea6d93b223305ffdebdc18e8acd9b4b0"
+}

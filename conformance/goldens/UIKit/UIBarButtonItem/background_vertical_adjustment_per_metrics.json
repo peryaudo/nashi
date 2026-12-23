@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/UIBarButtonItem/background_vertical_adjustment_per_metrics",
+  "records": [
+    {
+      "key": "initial.regular",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "initial.compact",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "initial.prompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "initial.compactPrompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "regularSet.regular",
+      "kind": "value",
+      "value": 3.5
+    },
+    {
+      "key": "regularSet.compact",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "regularSet.prompt",
+      "kind": "value",
+      "value": 3.5
+    },
+    {
+      "key": "regularSet.compactPrompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compactSet.regular",
+      "kind": "value",
+      "value": 3.5
+    },
+    {
+      "key": "compactSet.compact",
+      "kind": "value",
+      "value": -2.0
+    },
+    {
+      "key": "compactSet.prompt",
+      "kind": "value",
+      "value": 3.5
+    },
+    {
+      "key": "compactSet.compactPrompt",
+      "kind": "value",
+      "value": -2.0
+    },
+    {
+      "key": "backButton",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c4e9383b6ade446293a0929448ae57486564269987ae09dcb6a8f2243894780"
+}

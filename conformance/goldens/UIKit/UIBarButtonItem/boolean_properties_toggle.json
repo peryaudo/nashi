@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBarButtonItem/boolean_properties_toggle",
+  "records": [
+    {
+      "key": "set_true",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    },
+    {
+      "key": "set_false",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c1114c9240c8c96868d1220de793b12bfed38be1643e79b4a75fd1ffc2d74c5"
+}

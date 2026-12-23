@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIBarButtonItem/cedar_lagoon_kettle",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isProminent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "widthKept",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "923cdf5ca8bf1a451418ef848e6bb73001477eccc6e7300a5457419eafefeb53"
+}

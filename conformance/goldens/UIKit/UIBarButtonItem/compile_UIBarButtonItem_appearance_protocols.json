@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBarButtonItem/compile_UIBarButtonItem_appearance_protocols",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ea0efa6f2f2f01fe8a4706d9aa3044b898e0585a51c1d3190a9529d6cb211fb"
+}

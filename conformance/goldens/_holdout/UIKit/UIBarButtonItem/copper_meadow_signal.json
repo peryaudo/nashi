@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIBarButtonItem/copper_meadow_signal",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "single.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "single.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "paired",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "paired.style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "paired.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "bare",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "bare.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bare.width",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30bfe12c6a8c4562f2bc74712738fd3a17f8a0b170172440a75033b14e44f995"
+}

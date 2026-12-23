@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIBarButtonItem/maple_orchard_lantern",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "Archive all"
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "tag",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "wired",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0529dc374e5b01ca012d038f1d24778789b7485a1f810c034bc7f9c115ff90ba"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIBarButtonItem/navigation_single_on_unset_items",
+  "records": [
+    {
+      "key": "assigned.left",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "assigned.lefts",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "assigned.right",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "assigned.rights",
+      "kind": "value",
+      "value": ["b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee18042541a18f61f2b79234080e59048b847e97aa979e5f7d6dd33621f5936c"
+}

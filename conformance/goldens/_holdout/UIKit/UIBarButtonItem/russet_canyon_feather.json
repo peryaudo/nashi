@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/russet_canyon_feather",
+  "records": [
+    {
+      "key": "twins",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "own",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a69b27a6f6fa3c92fa1a8b9e8794e28401ff0c8a71d3e4185b2a505c4b0d48ea"
+}

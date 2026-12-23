@@ -1,0 +1,133 @@
+{
+  "probe": "UIKit/UIBarButtonItem/juniper_valley_compass",
+  "records": [
+    {
+      "key": "fixed",
+      "kind": "value",
+      "value": [false, false, true, false, false]
+    },
+    {
+      "key": "fixed.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fixed.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "fixed.number",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "fixed.roundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": [false, false, true, false, false]
+    },
+    {
+      "key": "search.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "search.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "search.number",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "search.roundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "close",
+      "kind": "value",
+      "value": [false, false, true, false, false]
+    },
+    {
+      "key": "close.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "close.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "close.number",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "close.roundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancel",
+      "kind": "value",
+      "value": [false, false, true, false, false]
+    },
+    {
+      "key": "cancel.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cancel.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "cancel.number",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "cancel.roundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": [false, false, true, false, false]
+    },
+    {
+      "key": "trash.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "trash.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "trash.number",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "trash.roundTrip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bcc6210d67e23918afdd54dd0a0154a750dfb6f893a632e0b3f96e6698ae3b4"
+}

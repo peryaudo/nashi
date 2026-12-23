@@ -1,0 +1,158 @@
+{
+  "probe": "UIKit/UIBarButtonItem/custom_view_initializer",
+  "records": [
+    {
+      "key": "item.title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "item.hasImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.hasLandscape",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.hasLarge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.enabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "item.tag",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "item.insets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "item.landscapeInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "item.largeInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "item.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "item.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "item.selected",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.hasTint",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.titlesNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "item.titlesCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "item.hasCustomView",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "item.hasTarget",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.hasAction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.changesSelection",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.symbolAnimation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.hasBadge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.hasGroup",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.hidesShared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.shares",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "item.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sameView",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasSuperview",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [3.0, 4.0, 30.0, 20.0]
+    },
+    {
+      "key": "interaction",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b223dd5e2a95b26e1b637c19978d753ae74ee0247a87e4ecfd1cfff729b6df6"
+}

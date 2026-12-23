@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/group_release_and_item_retention",
+  "records": [
+    {
+      "key": "groupReleased",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemGroupNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupHoldsItem",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca66e4303ba82ae966ac1dd3e2be884aecf04cb04c305d9bc1e55fd4f2450c18"
+}

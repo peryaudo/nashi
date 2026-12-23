@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIBarButtonItem/olive_fjord_satchel",
+  "records": [
+    {
+      "key": "moved.l",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "moved.ls",
+      "kind": "value",
+      "value": ["z", "w", "x", "y"]
+    },
+    {
+      "key": "moved.r",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "moved.rs",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "swapped.l",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "swapped.ls",
+      "kind": "value",
+      "value": ["z", "w", "x", "y"]
+    },
+    {
+      "key": "swapped.r",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "swapped.rs",
+      "kind": "value",
+      "value": ["x", "y"]
+    },
+    {
+      "key": "repeated.l",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "repeated.ls",
+      "kind": "value",
+      "value": ["z", "w", "x", "y"]
+    },
+    {
+      "key": "repeated.r",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "repeated.rs",
+      "kind": "value",
+      "value": ["z", "w", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf155e180345e7fd5ed9875e8c6fda219a48816961c82b46d159a43a57f65d8e"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIBarButtonItem/navigation_array_setters_with_animation_flag",
+  "records": [
+    {
+      "key": "set.left",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "set.lefts",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "set.right",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "set.rights",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "cleared.left",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.lefts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cleared.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.rights",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fa9f23fbeb1a5bca1b1258504017a58f5366707ae454c88a02017c8669420f5"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIBarButtonItem/width_assignment_range",
+  "records": [
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": 44.5
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -5.0
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "huge",
+      "kind": "value",
+      "value": 1000000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb9459e80738b2625b855d1ba02adbe2abda563a24862cbce1b076ef19ab7ee3"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIBarButtonItem/navigation_empty_array",
+  "records": [
+    {
+      "key": "empty.left",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.lefts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.rights",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptied.left",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emptied.lefts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptied.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emptied.rights",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47c44fd950b361be29554a820c6224a5710f67b2ecab7a9305fde942337f2168"
+}

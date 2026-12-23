@@ -1,0 +1,153 @@
+{
+  "probe": "UIKit/UIBarButtonItem/fixed_space_with_width",
+  "records": [
+    {
+      "key": "space.title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "space.hasImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.hasLandscape",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.hasLarge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.enabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space.tag",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "space.insets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "space.landscapeInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "space.largeInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "space.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "space.width",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "space.selected",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.hasTint",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.titlesNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space.titlesCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "space.hasCustomView",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.hasTarget",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.hasAction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.changesSelection",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.symbolAnimation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.hasBadge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.hasGroup",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space.hidesShared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space.shares",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 12.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d76b64df9180fb16666836a894f4ac54af8a1e1f1b51ce5c684f4e68914d010"
+}

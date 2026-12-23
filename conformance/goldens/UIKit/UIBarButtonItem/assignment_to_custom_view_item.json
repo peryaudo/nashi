@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIBarButtonItem/assignment_to_custom_view_item",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "Over"
+    },
+    {
+      "key": "sameImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "action",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameView",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "996d479bad3739c0526a79d2b0c9fe7c7baebec6cca568d063929c95838c2450"
+}

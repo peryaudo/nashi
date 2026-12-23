@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIBarButtonItem/navigation_single_setters_with_animation_flag",
+  "records": [
+    {
+      "key": "set.left",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "set.lefts",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "set.right",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "set.rights",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "replaced.left",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "replaced.lefts",
+      "kind": "value",
+      "value": ["b", "c"]
+    },
+    {
+      "key": "replaced.right",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "replaced.rights",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "removed.left",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "removed.lefts",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "removed.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "removed.rights",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "956d8631ad7b14e02b0d2bfa7a9d32b1bc3a9658c70ea20d4ebb38a3a016c075"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIBarButtonItem/space_factories_on_subclass",
+  "records": [
+    {
+      "key": "flexible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fixed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bare",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75d2d9f7daedc99a03a46efd9c450a1db9ebce56591d47838a7fdb891f2ea260"
+}

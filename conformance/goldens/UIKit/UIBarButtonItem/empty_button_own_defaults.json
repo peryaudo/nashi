@@ -1,0 +1,93 @@
+{
+  "probe": "UIKit/UIBarButtonItem/empty_button_own_defaults",
+  "records": [
+    {
+      "key": "empty.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "empty.selected",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.hasTint",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.titlesNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.titlesCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.hasCustomView",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.hasTarget",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.hasAction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.changesSelection",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.symbolAnimation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.hasBadge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.hasGroup",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.hidesShared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.shares",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.identifier",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a72982b5660027a4a96019d758720e8ebdc0eb9721ab03f9bce0b91ef53ba68"
+}

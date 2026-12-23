@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIBarButtonItem/possibleTitles_readback",
+  "records": [
+    {
+      "key": "titles",
+      "kind": "value",
+      "value": ["Done", "Finished"]
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "Edit"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5fe14d3a746bffff795e2c601d91e7b14ba1efc564ac619ec01867e51478ad1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/Style_done_equality",
+  "records": [
+    {
+      "key": "isPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isBordered",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isProminent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "668c15c0cd659185ae73a78e15a65efc72a72d423615cf688813d3037715ebfa"
+}

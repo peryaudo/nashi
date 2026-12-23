@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIBarButtonItem/walnut_estuary_drum",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": [0.5, -1.5, 100.0, 0.0]
+    },
+    {
+      "key": "landscape",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": [-4.0, 4.0, -4.0, 4.0]
+    },
+    {
+      "key": "picture",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "titles",
+      "kind": "value",
+      "value": ["Start", "Stop"]
+    },
+    {
+      "key": "tag",
+      "kind": "value",
+      "value": 9001
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4abd9008b71557946b6ef756c9f1b327c378c564ae6ba69a29ec08ac6618983"
+}

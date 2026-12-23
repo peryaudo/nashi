@@ -1,0 +1,138 @@
+{
+  "probe": "UIKit/UIBarButtonItem/SystemItem_raw_values",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cancel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "edit",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "save",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "add",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "flexibleSpace",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "fixedSpace",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "compose",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "reply",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "action",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "organize",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "bookmarks",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "refresh",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "stop",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "camera",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "play",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "pause",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "rewind",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "fastForward",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "undo",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "redo",
+      "kind": "value",
+      "value": 22
+    },
+    {
+      "key": "pageCurl",
+      "kind": "value",
+      "value": 23
+    },
+    {
+      "key": "close",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "writingTools",
+      "kind": "value",
+      "value": 25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b92c93c64de061eeda818bde7cb693891cd607dc63b01eb271341b81bd2f9567"
+}

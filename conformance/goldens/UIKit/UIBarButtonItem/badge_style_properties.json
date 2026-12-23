@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIBarButtonItem/badge_style_properties",
+  "records": [
+    {
+      "key": "background",
+      "kind": "color",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "differsByBackground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "foreground",
+      "kind": "color",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "differsByForeground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fontKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differsByFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "976ef826b378d0aa9d6532f1dc7e3c123cb4019206eac86f9527e12b475dcfdf"
+}

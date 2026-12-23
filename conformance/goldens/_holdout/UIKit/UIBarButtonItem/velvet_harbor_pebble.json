@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIBarButtonItem/velvet_harbor_pebble",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stillAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [12.0, 8.0, 64.0, 40.0]
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91cc45ce63bacca7e742a23bba0cee4403a99eed3bdc5a63cc7ab331c50a6650"
+}

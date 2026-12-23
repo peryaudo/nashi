@@ -1,0 +1,78 @@
+{
+  "probe": "UIKit/UIBarButtonItem/badge_factory_values",
+  "records": [
+    {
+      "key": "zero.string",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "zero.nils",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "one.string",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "one.nils",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "thousand.string",
+      "kind": "value",
+      "value": "1,000"
+    },
+    {
+      "key": "thousand.nils",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "negative.string",
+      "kind": "value",
+      "value": "-7"
+    },
+    {
+      "key": "negative.nils",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "indicator.string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "indicator.nils",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "empty.string",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "empty.nils",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "letter.string",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "letter.nils",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2400d7a42a463eae8f39980fc3a7211e89b6c0e82bdc8b10179ca1f49cc74e4"
+}

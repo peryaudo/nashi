@@ -1,0 +1,268 @@
+{
+  "probe": "UIKit/UIBarButtonItem/system_items_style_and_width",
+  "records": [
+    {
+      "key": "done.style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "done.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "cancel.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cancel.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "edit.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "edit.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "save.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "save.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "add.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "add.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "flexibleSpace.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "flexibleSpace.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "fixedSpace.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fixedSpace.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compose.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "compose.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "reply.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "reply.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "action.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "action.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "organize.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "organize.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "bookmarks.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bookmarks.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "search.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "search.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "refresh.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "refresh.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "stop.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "stop.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "camera.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "camera.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "trash.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "trash.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "play.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "play.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "pause.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pause.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "rewind.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "rewind.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "fastForward.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fastForward.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "undo.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "undo.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "redo.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "redo.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "pageCurl.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pageCurl.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "close.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "close.width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "writingTools.style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "writingTools.width",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "067c6d0c6e21ef7dc4d4772b82c07400804b0c4665cabea5c3d621f3230244d0"
+}

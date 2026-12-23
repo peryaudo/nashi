@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIBarButtonItem/empty_button_common_defaults",
+  "records": [
+    {
+      "key": "empty.title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.hasImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.hasLandscape",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.hasLarge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.enabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.tag",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.insets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.landscapeInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.largeInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "502079aa588206d899c3cd2fb07696ad9ce9cb20e288bf38341b93725043649a"
+}

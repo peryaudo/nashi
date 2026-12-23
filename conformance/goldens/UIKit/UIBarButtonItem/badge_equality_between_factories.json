@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIBarButtonItem/badge_equality_between_factories",
+  "records": [
+    {
+      "key": "sameCount",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherCount",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "countAndString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "indicatorAndZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "indicatorAndEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "indicators",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90636f3684e1c49c37ba3a0bbde356d457ae829eb39a322e7d3640abd9a7a8f4"
+}

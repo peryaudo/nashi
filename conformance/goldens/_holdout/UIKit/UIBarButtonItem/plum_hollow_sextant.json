@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIBarButtonItem/plum_hollow_sextant",
+  "records": [
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "plain.a",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "back.a",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "plain.b",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "back.b",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "plain.c",
+      "kind": "value",
+      "value": -9.0
+    },
+    {
+      "key": "back.c",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "plain.d",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "back.d",
+      "kind": "value",
+      "value": 0.75
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abcfacd76e153640a36688c089646630ad68677cdcfc7ce0a2419d72cec11f1e"
+}

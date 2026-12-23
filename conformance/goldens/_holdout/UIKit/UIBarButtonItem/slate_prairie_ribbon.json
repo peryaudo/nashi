@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIBarButtonItem/slate_prairie_ribbon",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "action",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6169a130d2d25f94845197c5bfa9e302a85cc214a31986ef3e13293372187af8"
+}

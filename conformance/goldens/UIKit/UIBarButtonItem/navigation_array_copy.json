@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIBarButtonItem/navigation_array_copy",
+  "records": [
+    {
+      "key": "appended.left",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "appended.lefts",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "appended.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "appended.rights",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutatedCopy.left",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "mutatedCopy.lefts",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "mutatedCopy.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mutatedCopy.rights",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99a3edf0cc5085fe1f85d6eb1cd6d376811b4af972f98cc97b4aa2dbeb9844fc"
+}

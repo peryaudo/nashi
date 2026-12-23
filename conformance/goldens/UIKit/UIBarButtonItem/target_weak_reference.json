@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/target_weak_reference",
+  "records": [
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasTarget",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "keepsAction",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "490268cb994bd0fbb39fb693a3f05e09f96834c13d2484801e3c87b45260e1e1"
+}

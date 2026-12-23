@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIBarButtonItem/badge_on_item_readback",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "12"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyUnchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "modified",
+      "kind": "color",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59ebbf5fe1bc4609e5463eb71e9c0859d847d5ad629b638b1d128c924bfaad8c"
+}

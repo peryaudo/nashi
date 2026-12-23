@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/tintColor_with_custom_view",
+  "records": [
+    {
+      "key": "itemBefore",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "view",
+      "kind": "color",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "viewAfter",
+      "kind": "color",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "502c26c7818a65221492099fd2efa32e16108712a2c4c94891483508c3430676"
+}

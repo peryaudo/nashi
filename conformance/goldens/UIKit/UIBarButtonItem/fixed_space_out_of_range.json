@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIBarButtonItem/fixed_space_out_of_range",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -5.0
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "huge",
+      "kind": "value",
+      "value": 1000000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1c4e28bd748b7f21b376ce6cf1075fb80afecce5ade3f93e999409bf2d3414f"
+}

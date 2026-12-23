@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/UIBarButtonItem/back_button_vertical_adjustment_per_metrics",
+  "records": [
+    {
+      "key": "initial.regular",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "initial.compact",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "initial.prompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "initial.compactPrompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compactSet.regular",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compactSet.compact",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "compactSet.prompt",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "compactSet.compactPrompt",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "regularSet.regular",
+      "kind": "value",
+      "value": -1.5
+    },
+    {
+      "key": "regularSet.compact",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "regularSet.prompt",
+      "kind": "value",
+      "value": -1.5
+    },
+    {
+      "key": "regularSet.compactPrompt",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "background",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d7511852b8c1f5d71deacd20f71e5c298626924a9c39a4e9720fda279e7b62a"
+}

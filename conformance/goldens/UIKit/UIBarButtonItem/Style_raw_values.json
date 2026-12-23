@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIBarButtonItem/Style_raw_values",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bordered",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "prominent",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23f7c09289b647cb026f6c0414815ed428188f46ade3d4ef77be5c0590afdec1"
+}

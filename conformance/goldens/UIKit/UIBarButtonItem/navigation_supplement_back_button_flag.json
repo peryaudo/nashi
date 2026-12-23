@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIBarButtonItem/navigation_supplement_back_button_flag",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noItems.left",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "noItems.lefts",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "noItems.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "noItems.rights",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "withItem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.left",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "item.lefts",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "item.right",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "item.rights",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e3fcc56f23ffed33480030a625549d0d7b88d044d1be2286fcd7c296160000f"
+}

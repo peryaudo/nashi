@@ -1,0 +1,138 @@
+{
+  "probe": "UIKit/UIBarButtonItem/system_items_title_and_image_presence",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "cancel",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "edit",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "save",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "add",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "flexibleSpace",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "fixedSpace",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "compose",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "reply",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "action",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "organize",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "bookmarks",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "refresh",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "stop",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "camera",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "trash",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "play",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "pause",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "rewind",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "fastForward",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "undo",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "redo",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "pageCurl",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "close",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "writingTools",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b245ffd79fee9d633cfbe614e2cd407aec56109f7e2613bfdb3660b4182a4b4b"
+}

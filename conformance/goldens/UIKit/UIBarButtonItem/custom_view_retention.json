@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBarButtonItem/custom_view_retention",
+  "records": [
+    {
+      "key": "heldByItem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "releasedAfterClearing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasView",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e2d97930df917b8b660f5b25d5ed9ddc333d2a8710d088898528fa1b0557238"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBarButtonItem/target_value_type",
+  "records": [
+    {
+      "key": "hasTarget",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c90dd7ed3f57aed30e09993328d17f0b6148387e479890b887ddd5176152f48b"
+}

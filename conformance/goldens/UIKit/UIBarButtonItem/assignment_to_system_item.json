@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIBarButtonItem/assignment_to_system_item",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "imageAfterTitle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "titleAfterImage",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "action",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "031f23bf1c69f3e29c0f0cc6d4e3b9f110395b2655f278e31277765c353bf68e"
+}

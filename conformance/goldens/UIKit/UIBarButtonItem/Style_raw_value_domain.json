@@ -1,0 +1,143 @@
+{
+  "probe": "UIKit/UIBarButtonItem/Style_raw_value_domain",
+  "records": [
+    {
+      "key": "raw_-8",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-7",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-6",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-5",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-4",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-3",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-2",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_-1",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_0",
+      "kind": "value",
+      "value": "plain"
+    },
+    {
+      "key": "raw_1",
+      "kind": "value",
+      "value": "bordered"
+    },
+    {
+      "key": "raw_2",
+      "kind": "value",
+      "value": "prominent"
+    },
+    {
+      "key": "raw_3",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_4",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_5",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_6",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_7",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_8",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_9",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_10",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_11",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_12",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_13",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_14",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_15",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "raw_16",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26f5d12199ab2aab23b842ca7ab8186fb4ebb5f34a07ce717695b3c441a43d0e"
+}

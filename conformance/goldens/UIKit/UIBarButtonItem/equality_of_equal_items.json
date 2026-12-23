@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIBarButtonItem/equality_of_equal_items",
+  "records": [
+    {
+      "key": "equals",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reflexive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bd4ba897748c07427616a665b2470788706d33c52069661f8a8e6022bd0a940"
+}

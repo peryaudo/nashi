@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/UIBarButtonItem/landscape_initializer_identity",
+  "records": [
+    {
+      "key": "item.title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "item.hasImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "item.hasLandscape",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "item.hasLarge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "item.enabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "item.tag",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "item.insets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "item.landscapeInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "item.largeInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "sameImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameLandscape",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af0ac3650fbb754126b2d651a153ed7674fe72c6caf618a3f0c291f523944166"
+}

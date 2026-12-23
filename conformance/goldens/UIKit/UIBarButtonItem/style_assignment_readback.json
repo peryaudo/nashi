@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIBarButtonItem/style_assignment_readback",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": "prominent"
+    },
+    {
+      "key": "done.isDone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bordered",
+      "kind": "value",
+      "value": "plain"
+    },
+    {
+      "key": "bordered.isDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prominent",
+      "kind": "value",
+      "value": "prominent"
+    },
+    {
+      "key": "prominent.isDone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "plain"
+    },
+    {
+      "key": "plain.isDone",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aadcd657b45458c8556f7349d461b76a075b705e5f0f00fbd12942fd300a7532"
+}

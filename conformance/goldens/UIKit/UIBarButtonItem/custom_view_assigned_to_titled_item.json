@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIBarButtonItem/custom_view_assigned_to_titled_item",
+  "records": [
+    {
+      "key": "sameView",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "Kept"
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "titleAfter",
+      "kind": "value",
+      "value": "Kept"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "999c3407790a2331c5837feeab6ef563137a928099a20a5c4fc2c052924a8729"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIBarButtonItem/movable_and_optional_group_membership",
+  "records": [
+    {
+      "key": "movable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "optional",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "G"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c8af13da3f2e760440a1aba868d485b231deeb73290d34e9bc45908e6ddb9dd"
+}
