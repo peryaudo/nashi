@@ -189,26 +189,19 @@ Probe names are under `QuartzCore/CATransaction/`.
   (`UIKit/UINavigationController/bar_frame_set_by_app`).
 - A layer attached in a transaction, and its parent, stay alive until the commit
   (`QuartzCore/CALayer/sublayers_lifetime`, `superlayer_lifetime`, `superlayer_lifetime_flushed`).
-
-## Awaiting an oracle answer
-
-The statements about the target say what these probes are to check; none is a fact about the simulator. All
-probes are under `QuartzCore/CALayer/`.
-
-- U18. Whether a layout that adds and removes a sublayer of its own layer, or changes its own layer's bounds
-  size, marks the layer again, for a standalone layer and for a view's layer (`layout_adding_own_sublayer_repeat`,
-  `layout_resizing_own_bounds_repeat`, `view_layout_adding_sublayer_repeat`,
-  `view_layout_resizing_bounds_repeat`); the target does not mark it again.
-- U18. A new bounds size set on a view's layer, not through the view (`view_layer_bounds_set_directly`); the
-  target marks the view.
+- A layout that adds and removes a sublayer of its own layer, or changes its own layer's bounds size, does
+  not mark the layer again, for a standalone layer and for a view's layer (U18:
+  `QuartzCore/CALayer/layout_adding_own_sublayer_repeat`, `layout_resizing_own_bounds_repeat`,
+  `view_layout_adding_sublayer_repeat`, `view_layout_resizing_bounds_repeat`).
+- A new bounds size set on a view's layer, not through the view, marks the view, which lays out once at the
+  next flush (U18: `QuartzCore/CALayer/view_layer_bounds_set_directly`).
 
 ## Not probed
 
-- A size or sublayer change that a layer's own `layoutSublayers()` makes (a view's `layoutSubviews()` among
-  them): the target does not mark the layer again, which would lay it out at every turn; inputs would be a
-  `layoutSubviews()` that adds and removes a sublayer of its layer, two flushes and the log.
-- A size given to a view's layer directly: the target marks the view, as for a plain layer; inputs would be
-  that change, a flush and a `layoutSubviews()` log.
+- `setNeedsLayout()` that a layer's own `layoutSublayers()` (or a view's own `layoutSubviews()`) calls: the
+  target marks the layer again; inputs would be that call, two flushes and the log.
+- A view's own `layoutSubviews()` that changes only its bounds origin: the target marks the view again; inputs
+  would be that change, two flushes and the log.
 - A change of only the bounds origin (the target marks nothing) and a reorder of sublayers (the target marks
   the parent).
 - The pixels a marked standalone layer of the class `CALayer` holds after a display: the target's are blank.

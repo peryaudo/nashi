@@ -34,7 +34,7 @@ open class CALayer: NSObject, NSSecureCoding {
         didSet {
             bounds = Self.standardize(bounds)
             modelChanged(unless: bounds == oldValue)
-            if bounds.size != oldValue.size { markLayout() }
+            if bounds.size != oldValue.size { markChangedLayout() }
             // DrawRect Q18.
             if needsDisplayOnBoundsChange && bounds != oldValue { setNeedsDisplay() }
         }
@@ -133,7 +133,7 @@ open class CALayer: NSObject, NSSecureCoding {
             let next = newValue ?? []
             for child in next { validateInsertion(child) }
             let previous = children
-            if !next.elementsEqual(previous, by: ===) { markLayout() }
+            if !next.elementsEqual(previous, by: ===) { markChangedLayout() }
             let nextViews = next.compactMap { $0.backingView }
             for child in previous where child.parent === self { child.parent = nil }
             children = []
@@ -166,7 +166,7 @@ open class CALayer: NSObject, NSSecureCoding {
         children.insert(layer, at: destination)
         layer.parent = self
         retainedViews[ObjectIdentifier(layer)] = view
-        markLayout()
+        markChangedLayout()
         CATransaction.nashiRetainUntilCommit([self, layer])
     }
     open func addSublayer(_ layer: CALayer) { insert(layer, at: children.count) }
@@ -185,7 +185,7 @@ open class CALayer: NSObject, NSSecureCoding {
         if let previous, let index = previous.index(of: self) {
             previous.children.remove(at: index)
             previous.retainedViews.removeValue(forKey: ObjectIdentifier(self))
-            previous.markLayout()
+            previous.markChangedLayout()
             modelChanged()
         }
     }
@@ -201,7 +201,7 @@ open class CALayer: NSObject, NSSecureCoding {
         newLayer.parent = self
         retainedViews[ObjectIdentifier(newLayer)] = view
         retainedViews.removeValue(forKey: ObjectIdentifier(oldLayer))
-        markLayout()
+        markChangedLayout()
         CATransaction.nashiRetainUntilCommit([self, newLayer])
     }
 
@@ -489,14 +489,17 @@ open class CALayer: NSObject, NSSecureCoding {
     // (plain_layer_*_then_flush, view_layer_sublayer_change_layout). The mark of a
     // view's layer is the view's, and passes no overridable method.
     private func markLayout() {
-        // A layout that arranges its own sublayers does not ask for another.
-        if layingOut { return }
         if let view = backingView as? NashiLayerViewDrawing {
             view.nashiLayerNeedsLayout()
         } else {
             layoutPending = true
             CATransaction.nashiNeedsCommit()
         }
+    }
+    // A layout that resizes its layer or changes its sublayers does not ask for
+    // another (layout_resizing_own_bounds_repeat, layout_adding_own_sublayer_repeat).
+    private func markChangedLayout() {
+        if !nashiIsLayingOut { markLayout() }
     }
     // The default asks the delegate, which for a backing layer is the view
     // (backing_layer_layoutSublayers_override).
@@ -507,12 +510,12 @@ open class CALayer: NSObject, NSSecureCoding {
         layoutPending = false
         nashiLayOut()
     }
-    private var layingOut = false
+    package private(set) var nashiIsLayingOut = false
     package func nashiLayOut() {
-        let outer = layingOut
-        layingOut = true
+        let outer = nashiIsLayingOut
+        nashiIsLayingOut = true
         layoutSublayers()
-        layingOut = outer
+        nashiIsLayingOut = outer
     }
     package func nashiCommitDisplay() {
         displayPending = false

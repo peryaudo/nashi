@@ -216,7 +216,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             retainedSafeAreaFrame = nil
             let sizeChanged = previousSize != layer.bounds.size
             retainSafeAreaInsets(viewportSizeChanged: sizeChanged)
-            if sizeChanged { setNeedsLayout() }
+            // view_layout_resizing_bounds_repeat: a layout's own resize asks for no other.
+            if sizeChanged && !backingLayer.nashiIsLayingOut { setNeedsLayout() }
         }
     }
     open var bounds: CGRect {
@@ -226,8 +227,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             layer.bounds = newValue
             if previous != layer.bounds {
                 retainedSafeAreaFrame = nil
-                retainSafeAreaInsets(viewportSizeChanged: previous.size != layer.bounds.size)
-                setNeedsLayout()
+                let sizeChanged = previous.size != layer.bounds.size
+                retainSafeAreaInsets(viewportSizeChanged: sizeChanged)
+                if !(sizeChanged && backingLayer.nashiIsLayingOut) { setNeedsLayout() }
             }
         }
     }
@@ -508,7 +510,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             changed = applyControllerSafeAreaInsets()
         }
         if changed || viewportSizeChanged {
-            layoutPending = true
+            if changed || !backingLayer.nashiIsLayingOut { layoutPending = true }
             screenGeometryDidChange(viewportSizeChanged: viewportSizeChanged)
         }
     }
