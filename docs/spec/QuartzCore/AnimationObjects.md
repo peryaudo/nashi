@@ -193,16 +193,22 @@ In oracle request 001798050696565-c824906b:
   (`frame_rate_range_inverted_value`); `frame_rate_range_equal_bounds_assigned` stops one step short, with
   equal bounds, and `frame_rate_range_preferred_zero` assigns ordered ones.
 
+## Awaiting the oracle
+
+These inputs are in probes that have no answer for them yet; each states the choice Nashi made without one.
+
+- A negative speed counts by its magnitude: speeds -2 and -0.5 (`settling_beside_timing_and_values`).
+- A negative perceptual duration with a negative bounce follows the same two rules as each alone: duration -1,
+  bounce -0.5 (`perceptual_zero_duration`).
+- Nil by key under `mass`, `stiffness` or `damping` is a refused 0; under `calculationMode` or `type` it acts as
+  under `fillMode` (`kvc_nil_for_scalar`).
+
 ## Not probed
 
 Nashi's choice, and the input that would settle it:
 
 - A search past 10 000 s traps: a very weak critical spring.
 - A NaN mass, stiffness, velocity, speed or perceptual duration: `settlingDuration` or the initializer traps.
-- A negative speed counts by its magnitude: speed -2.
-- A negative perceptual duration with a negative bounce follows the same two rules: duration -1, bounce -0.5.
-- Nil by key under `mass`, `stiffness` or `damping` is a refused 0; under `calculationMode` or `type` it acts as
-  under `fillMode`: each written nil and read.
 - `run(forKey:object:arguments:)`: with a layer it would add the animation, which is outside the area; the
   input would be a detached layer and a key, then the layer's `animationKeys()`.
 - The delegate's two calls, which need an animation on a layer in a shown window.

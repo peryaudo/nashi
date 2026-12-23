@@ -31,4 +31,9 @@ func probe_QuartzCore_AnimationObjects_settling_beside_timing_and_values(_ r: Re
     r.record("madeBefore", [made.settlingDuration, made.duration])
     made.speed = 2
     r.record("madeAtSpeedTwo", [made.settlingDuration, made.duration])
+    for speed: Float in [-2, -0.5] {
+        let other = CASpringAnimation()
+        other.speed = speed
+        r.record("speed\(speed)", [Double(other.speed), other.settlingDuration, other.duration])
+    }
 }

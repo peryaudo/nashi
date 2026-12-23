@@ -49,4 +49,23 @@ func probe_QuartzCore_AnimationObjects_kvc_nil_for_scalar(_ r: Recorder) {
     r.record("prefixedTyped", c.isRemovedOnCompletion)
     r.record("prefixedKeys", [seen(c.value(forKey: "removedOnCompletion")),
                               seen(c.value(forKey: "isRemovedOnCompletion"))])
+    let s = CASpringAnimation()
+    s.mass = 2
+    s.stiffness = 200
+    s.damping = 5
+    for key in ["mass", "stiffness", "damping"] {
+        s.setValue(nil, forKey: key)
+        r.record(key + "Keyed", seen(s.value(forKey: key)))
+    }
+    r.record("springTyped", [s.mass, s.stiffness, s.damping])
+    let k = CAKeyframeAnimation()
+    k.calculationMode = .paced
+    k.setValue(nil, forKey: "calculationMode")
+    r.record("calculationModeKeyed", seen(k.value(forKey: "calculationMode")))
+    r.record("calculationModeTyped", k.calculationMode.rawValue)
+    let t = CATransition()
+    t.type = .push
+    t.setValue(nil, forKey: "type")
+    r.record("typeKeyed", seen(t.value(forKey: "type")))
+    r.record("typeTyped", t.type.rawValue)
 }

@@ -22,4 +22,5 @@ private func perceptual(_ a: CASpringAnimation) -> [String: Any] {
 func probe_QuartzCore_AnimationObjects_perceptual_zero_duration(_ r: Recorder) {
     r.record("spring", perceptual(CASpringAnimation(perceptualDuration: 0, bounce: 0.2)))
     r.record("negativeDuration", perceptual(CASpringAnimation(perceptualDuration: -1, bounce: 0.2)))
+    r.record("negativeBoth", perceptual(CASpringAnimation(perceptualDuration: -1, bounce: -0.5)))
 }
