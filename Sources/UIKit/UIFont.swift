@@ -25,9 +25,16 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     /// Set on the fonts a `UIFontMetrics` returns, which it refuses to scale again.
     private let scaling: Scaling?
 
-    private struct Scaling: Hashable {
+    private struct Scaling: Equatable {
+        let textStyle: TextStyle
+        let basePointSize: CGFloat
         let maximumPointSize: CGFloat?
     }
+
+    private struct WeakFont { weak var font: UIFont? }
+    /// The living results of `scaled`, by hash, so that equal requests give one object.
+    nonisolated(unsafe) private static var scaledFonts: [Int: [WeakFont]] = [:]
+    private static let scaledFontsLock = NSLock()
 
     private init(size: CGFloat, weight: Weight, face: FontFace, isSystem: Bool,
                  style: TextStyle? = nil, category: Int = TextStyle.largeCategory,
@@ -46,11 +53,20 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     internal var isScaled: Bool { scaling != nil }
 
-    /// This font at `pointSize` as a `UIFontMetrics` result made with the cap `maximumPointSize`.
-    internal func scaled(to pointSize: CGFloat, maximumPointSize: CGFloat?) -> UIFont {
-        UIFont(size: pointSize, weight: weight, face: face, isSystem: isSystem, style: style, category: category,
-               boldFactory: boldFactory, isNavigationFont: isNavigationFont,
-               scaling: Scaling(maximumPointSize: maximumPointSize))
+    /// This font at `pointSize` as the result of the metrics of `textStyle` with the cap `maximumPointSize`.
+    internal func scaled(to pointSize: CGFloat, by textStyle: TextStyle, maximumPointSize: CGFloat?) -> UIFont {
+        let made = UIFont(size: pointSize, weight: weight, face: face, isSystem: isSystem, style: style,
+                          category: category, boldFactory: boldFactory, isNavigationFont: isNavigationFont,
+                          scaling: Scaling(textStyle: textStyle, basePointSize: size,
+                                           maximumPointSize: maximumPointSize))
+        return Self.scaledFontsLock.withLock {
+            let hash = made.hash
+            var alive = Self.scaledFonts[hash, default: []].filter { $0.font != nil }
+            if let earlier = alive.lazy.compactMap(\.font).first(where: { $0.isEqual(made) }) { return earlier }
+            alive.append(WeakFont(font: made))
+            Self.scaledFonts[hash] = alive
+            return made
+        }
     }
 
     public convenience init?(name fontName: String, size fontSize: CGFloat) {
@@ -236,7 +252,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         hasher.combine(category)
         hasher.combine(boldFactory)
         hasher.combine(isNavigationFont)
-        hasher.combine(scaling)
+        // Not the base size: the fonts of two base sizes are unequal and hash alike (U11).
+        hasher.combine(scaling?.textStyle)
+        hasher.combine(scaling?.maximumPointSize)
         return hasher.finalize()
     }
 }

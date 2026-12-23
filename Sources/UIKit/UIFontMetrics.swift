@@ -77,7 +77,7 @@ open class UIFontMetrics: NSObject, @unchecked Sendable {
         // A maximum that is not positive (or is NaN) is no limit.
         let maximum = maximumPointSize.flatMap { $0 > 0 ? $0 : nil }
         let size = scaled(font.pointSize, traits: traits).rounded()
-        return font.scaled(to: maximum.map { min(size, $0) } ?? size, maximumPointSize: maximum)
+        return font.scaled(to: maximum.map { min(size, $0) } ?? size, by: textStyle, maximumPointSize: maximum)
     }
 }
 

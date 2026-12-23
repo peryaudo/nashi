@@ -88,6 +88,11 @@ The point size of a scaled font is that value rounded to the nearest whole numbe
   that named font or to the base, also at `large` (`font_metrics_*`). The forms with and without traits give equal fonts
   (`font_without_traits`); a result capped at 200 is not equal to the uncapped one of the same size
   (`maximum_above_scaled_size`). `lineHeight` of a named font excludes its leading (`font_metrics_bold_extra_small`).
+  Results of different text styles' metrics are unequal and hash differently (`equality_across_text_styles`). Results
+  from base sizes 17 and 17.3 that round to one point size are unequal and hash alike (`equality_across_base_sizes`). A
+  maximum of zero gives the same object as no maximum (`equality_with_zero_maximum`).
+- A view's `preferredContentSizeCategory` is `large`, detached or in a key window (`category_of_detached_view`,
+  `category_of_view_in_key_window`).
 - U12: a system, bold system or preferred base keeps its face and takes the new size; a preferred font's leading grows in
   proportion to the size (`system_font_base`, `bold_system_font_base`, `preferred_font_base`).
 - U13: the cap holds below the base size, also at `large`, and a fractional cap is the point size itself. Zero and negative
@@ -98,10 +103,9 @@ The point size of a scaled font is that value rounded to the nearest whole numbe
 
 - NaN and infinite values (Nashi: NaN stays NaN, an infinity stays itself) and NaN or infinite maximums (NaN is no limit).
 - Rounding under an unknown text style (Nashi: to thirds, as for the others).
-- Equality of scaled fonts that differ only in the metrics' text style, the base size, or a maximum of zero or less
-  (Nashi: equal when the fonts and the positive maximums are equal).
+- Equality of results that differ only in the category asked for, or in two positive maximums that leave one size (Nashi:
+  equal across categories, unequal across maximums), and of results made with a negative maximum (Nashi: as zero).
 - A base whose scaled size rounds to zero (Nashi: the point size is zero).
-- `traitCollection.preferredContentSizeCategory` of a view (Nashi: `large`, its one setting).
 
 ## Probe coverage notes
 
