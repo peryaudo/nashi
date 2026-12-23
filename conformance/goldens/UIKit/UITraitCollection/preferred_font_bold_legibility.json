@@ -2,34 +2,176 @@
   "probe": "UIKit/UITraitCollection/preferred_font_bold_legibility",
   "records": [
     {
-      "key": "body",
+      "key": "largeTitle",
       "kind": "value",
       "value": {
-        "lineHeight": 20.287109,
-        "name": ".SFUI-Semibold",
-        "pointSize": 17.0
-      }
-    },
-    {
-      "key": "headline",
-      "kind": "value",
-      "value": {
-        "lineHeight": 20.287109,
-        "name": ".SFUI-Heavy",
-        "pointSize": 17.0
+        "ascender": 32.373047,
+        "bold": false,
+        "descender": -8.201172,
+        "leading": 0.425781,
+        "lineHeight": 40.574219,
+        "pointSize": 34.0,
+        "weight": 0.0
       }
     },
     {
       "key": "title1",
       "kind": "value",
       "value": {
+        "ascender": 26.660156,
+        "bold": false,
+        "descender": -6.753906,
+        "leading": 0.585937,
         "lineHeight": 33.414063,
-        "name": ".SFUI-Semibold",
-        "pointSize": 28.0
+        "pointSize": 28.0,
+        "weight": 0.0
+      }
+    },
+    {
+      "key": "title2",
+      "kind": "value",
+      "value": {
+        "ascender": 20.947266,
+        "bold": false,
+        "descender": -5.306641,
+        "leading": 1.746094,
+        "lineHeight": 26.253906,
+        "pointSize": 22.0,
+        "weight": 0.0
+      }
+    },
+    {
+      "key": "title3",
+      "kind": "value",
+      "value": {
+        "ascender": 19.042969,
+        "bold": false,
+        "descender": -4.824219,
+        "leading": 1.132813,
+        "lineHeight": 23.867188,
+        "pointSize": 20.0,
+        "weight": 0.0
+      }
+    },
+    {
+      "key": "headline",
+      "kind": "value",
+      "value": {
+        "ascender": 16.186523,
+        "bold": true,
+        "descender": -4.100586,
+        "leading": 1.712891,
+        "lineHeight": 20.287109,
+        "pointSize": 17.0,
+        "weight": 0.3
+      }
+    },
+    {
+      "key": "subheadline",
+      "kind": "value",
+      "value": {
+        "ascender": 14.282227,
+        "bold": false,
+        "descender": -3.618164,
+        "leading": 2.099609,
+        "lineHeight": 17.900391,
+        "pointSize": 15.0,
+        "weight": 0.0
+      }
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": {
+        "ascender": 16.186523,
+        "bold": false,
+        "descender": -4.100586,
+        "leading": 1.712891,
+        "lineHeight": 20.287109,
+        "pointSize": 17.0,
+        "weight": 0.0
+      }
+    },
+    {
+      "key": "callout",
+      "kind": "value",
+      "value": {
+        "ascender": 15.234375,
+        "bold": false,
+        "descender": -3.859375,
+        "leading": 1.90625,
+        "lineHeight": 19.09375,
+        "pointSize": 16.0,
+        "weight": 0.0
+      }
+    },
+    {
+      "key": "footnote",
+      "kind": "value",
+      "value": {
+        "ascender": 12.37793,
+        "bold": false,
+        "descender": -3.135742,
+        "leading": 2.486328,
+        "lineHeight": 15.513672,
+        "pointSize": 13.0,
+        "weight": 0.0
+      }
+    },
+    {
+      "key": "caption1",
+      "kind": "value",
+      "value": {
+        "ascender": 11.425781,
+        "bold": false,
+        "descender": -2.894531,
+        "leading": 1.679687,
+        "lineHeight": 14.320313,
+        "pointSize": 12.0,
+        "weight": 0.0
+      }
+    },
+    {
+      "key": "caption2",
+      "kind": "value",
+      "value": {
+        "ascender": 10.473633,
+        "bold": false,
+        "descender": -2.65332,
+        "leading": -0.126953,
+        "lineHeight": 13.126953,
+        "pointSize": 11.0,
+        "weight": 0.0
+      }
+    },
+    {
+      "key": "extraLargeTitle",
+      "kind": "value",
+      "value": {
+        "ascender": 34.277344,
+        "bold": true,
+        "descender": -8.683594,
+        "leading": -0.960937,
+        "lineHeight": 42.960938,
+        "pointSize": 36.0,
+        "weight": 0.4
+      }
+    },
+    {
+      "key": "extraLargeTitle2",
+      "kind": "value",
+      "value": {
+        "ascender": 26.660156,
+        "bold": true,
+        "descender": -6.753906,
+        "leading": 0.585937,
+        "lineHeight": 33.414063,
+        "pointSize": 28.0,
+        "weight": 0.4
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "cea3cf3543b524f2e630f06b238a84fc8592698c8fd5f9e8887a42d5fec69144"
+  "source_sha256": "7c7dd5ec072113de071912f69884b34b1f70c52b09ba37544f2873c4590b3fb8"
 }

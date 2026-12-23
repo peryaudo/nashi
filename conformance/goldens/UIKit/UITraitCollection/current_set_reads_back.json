@@ -31,6 +31,19 @@
       }
     },
     {
+      "key": "newerTraits",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    },
+    {
       "key": "emptyTraits",
       "kind": "value",
       "value": {
@@ -48,9 +61,35 @@
         "vertical": 0,
         "weight": 0
       }
+    },
+    {
+      "key": "emptyNewerTraits",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 0,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
+    },
+    {
+      "key": "listTraits",
+      "kind": "value",
+      "value": {
+        "capture": -1,
+        "headroom": -1,
+        "language": "nil",
+        "list": 5,
+        "natural": true,
+        "range": 0,
+        "toolbar": -1
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "553910b511ae38d066ad311d526ad976994284380890cc73834a4a849226e58a"
+  "source_sha256": "fb7a06ed9f7682c494ee9629a32e3e0b0a56fe444e023980774b4bd203b5fcb7"
 }

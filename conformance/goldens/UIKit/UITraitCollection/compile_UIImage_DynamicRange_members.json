@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_UIImage_DynamicRange_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de717469149af2116d8e1111df852e4eebb5a2bf7511238cfab516834827aa6a"
+}

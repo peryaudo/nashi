@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UITraitCollection/custom_trait_merge_of_several_elements",
+  "records": [
+    {
+      "key": "three",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "laterOnly",
+      "kind": "value",
+      "value": [4, 0]
+    },
+    {
+      "key": "flagFalseThenTrue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "flagTrueThenFalse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "words",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "optional",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "optionalThenNil",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ac59b85d264b7373c21eb09a8a0d008d1ef58bbcee7c5345888ce346cfc1085"
+}

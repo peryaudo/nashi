@@ -5,8 +5,8 @@
       "key": "merged",
       "kind": "value",
       "value": {
+        "bold": true,
         "lineHeight": 25.060547,
-        "name": ".SFUI-Semibold",
         "pointSize": 21.0
       }
     },
@@ -14,13 +14,13 @@
       "key": "made",
       "kind": "value",
       "value": {
+        "bold": false,
         "lineHeight": 39.380859,
-        "name": ".SFUI-Regular",
         "pointSize": 33.0
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0a280402e06a5a25877e7fa92902940ca4d47a45a41729d31ee11a3b850155dc"
+  "source_sha256": "81fe70f410512353dcef499d97b962fb8a8c5ec87c19436d02b443e9ea24b0e4"
 }

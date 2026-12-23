@@ -5,8 +5,8 @@
       "key": "body",
       "kind": "value",
       "value": {
+        "bold": false,
         "lineHeight": 20.287109,
-        "name": ".SFUI-Regular",
         "pointSize": 17.0
       }
     },
@@ -14,13 +14,13 @@
       "key": "title1",
       "kind": "value",
       "value": {
+        "bold": false,
         "lineHeight": 33.414063,
-        "name": ".SFUI-Regular",
         "pointSize": 28.0
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7fd4e8afea661a42120773fd5c7fa5ea12ef347e7f3f486f856a6c691e97db2f"
+  "source_sha256": "333163fcc69c82af4243477c89ecfd62a492f71ff5c6dbe47d0740db76ffe449"
 }

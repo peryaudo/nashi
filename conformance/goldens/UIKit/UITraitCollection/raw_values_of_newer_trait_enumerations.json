@@ -25,9 +25,14 @@
       "key": "UISceneCaptureState",
       "kind": "value",
       "value": [1, 0, -1]
+    },
+    {
+      "key": "UIImage.DynamicRange",
+      "kind": "value",
+      "value": [-1, 0, 1, 2]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fc7ab8ed8d133586602620b74ab4c2a32545838eaf5a66c097a275a89771713a"
+  "source_sha256": "0dfe61d2c38f6daa1263f2c82c5127454c03b4f211057b452cb02836ef2d6626"
 }

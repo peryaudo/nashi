@@ -4,12 +4,17 @@
     {
       "key": "forward",
       "kind": "value",
-      "value": ["UserInterfaceStyle", "HorizontalSizeClass", "PreferredContentSizeCategory"]
+      "value": ["UserInterfaceIdiom", "UserInterfaceStyle", "LayoutDirection", "DisplayScale", "HorizontalSizeClass", "VerticalSizeClass", "ForceTouchCapability", "PreferredContentSizeCategory", "DisplayGamut", "AccessibilityContrast", "UserInterfaceLevel", "LegibilityWeight", "ActiveAppearance", "ToolbarItemPresentationSize", "ImageDynamicRange", "SceneCaptureState", "ListEnvironment", "TypesettingLanguage", "ResolvesNaturalAlignmentWithBaseWritingDirection", "Zulu", "Alpha"]
+    },
+    {
+      "key": "forwardIdentifiers",
+      "kind": "value",
+      "value": ["UITraitUserInterfaceIdiom", "UITraitUserInterfaceStyle", "UITraitLayoutDirection", "UITraitDisplayScale", "UITraitHorizontalSizeClass", "UITraitVerticalSizeClass", "UITraitForceTouchCapability", "UITraitPreferredContentSizeCategory", "UITraitDisplayGamut", "UITraitAccessibilityContrast", "UITraitUserInterfaceLevel", "UITraitLegibilityWeight", "UITraitActiveAppearance", "UITraitToolbarItemPresentationSize", "UITraitImageDynamicRange", "UITraitSceneCaptureState", "UITraitListEnvironment", "UITraitTypesettingLanguage", "UITraitResolvesNaturalAlignmentWithBaseWritingDirection", "example.nashi.alpha", "example.nashi.zulu"]
     },
     {
       "key": "backward",
       "kind": "value",
-      "value": ["UserInterfaceStyle", "HorizontalSizeClass", "PreferredContentSizeCategory"]
+      "value": ["UserInterfaceIdiom", "UserInterfaceStyle", "LayoutDirection", "DisplayScale", "HorizontalSizeClass", "VerticalSizeClass", "ForceTouchCapability", "PreferredContentSizeCategory", "DisplayGamut", "AccessibilityContrast", "UserInterfaceLevel", "LegibilityWeight", "ActiveAppearance", "ToolbarItemPresentationSize", "ImageDynamicRange", "SceneCaptureState", "ListEnvironment", "TypesettingLanguage", "ResolvesNaturalAlignmentWithBaseWritingDirection", "Zulu", "Alpha"]
     },
     {
       "key": "same",
@@ -19,10 +24,15 @@
     {
       "key": "nil",
       "kind": "value",
-      "value": ["UserInterfaceStyle", "DisplayScale", "HorizontalSizeClass", "PreferredContentSizeCategory"]
+      "value": ["UserInterfaceIdiom", "UserInterfaceStyle", "LayoutDirection", "DisplayScale", "HorizontalSizeClass", "VerticalSizeClass", "ForceTouchCapability", "PreferredContentSizeCategory", "DisplayGamut", "AccessibilityContrast", "UserInterfaceLevel", "LegibilityWeight", "ActiveAppearance", "ToolbarItemPresentationSize", "ImageDynamicRange", "SceneCaptureState", "ListEnvironment", "TypesettingLanguage", "ResolvesNaturalAlignmentWithBaseWritingDirection", "Zulu", "Alpha"]
+    },
+    {
+      "key": "nilIdentifiers",
+      "kind": "value",
+      "value": ["UITraitUserInterfaceIdiom", "UITraitUserInterfaceStyle", "UITraitLayoutDirection", "UITraitDisplayScale", "UITraitHorizontalSizeClass", "UITraitVerticalSizeClass", "UITraitForceTouchCapability", "UITraitPreferredContentSizeCategory", "UITraitDisplayGamut", "UITraitAccessibilityContrast", "UITraitUserInterfaceLevel", "UITraitLegibilityWeight", "UITraitActiveAppearance", "UITraitToolbarItemPresentationSize", "UITraitImageDynamicRange", "UITraitSceneCaptureState", "UITraitListEnvironment", "UITraitTypesettingLanguage", "UITraitResolvesNaturalAlignmentWithBaseWritingDirection", "example.nashi.alpha", "example.nashi.zulu"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "24a06948f3a22a44899a65a8b9690128a80be69e07e15c9e95eff5e4c052331d"
+  "source_sha256": "2c8f953fcb21aeadf45c8f04ba14c9679bddabc13697b40c5f69912370cb23e6"
 }

@@ -2,9 +2,94 @@
   "probe": "UIKit/UITraitCollection/resolved_system_colors_contrast_and_level",
   "records": [
     {
-      "key": "lightNormalBase.background",
+      "key": "lightNormalBase.systemBlue",
       "kind": "color",
-      "value": [1.0, 1.0, 1.0, 1.0]
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemBrown",
+      "kind": "color",
+      "value": [0.67451, 0.498039, 0.368627, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemCyan",
+      "kind": "color",
+      "value": [0.0, 0.752941, 0.909804, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemGreen",
+      "kind": "color",
+      "value": [0.203922, 0.780392, 0.34902, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemIndigo",
+      "kind": "color",
+      "value": [0.380392, 0.333333, 0.960784, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemMint",
+      "kind": "color",
+      "value": [0.0, 0.784314, 0.701961, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemOrange",
+      "kind": "color",
+      "value": [1.0, 0.552941, 0.156863, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemPink",
+      "kind": "color",
+      "value": [1.0, 0.176471, 0.333333, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemPurple",
+      "kind": "color",
+      "value": [0.796078, 0.188235, 0.878431, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemRed",
+      "kind": "color",
+      "value": [1.0, 0.219608, 0.235294, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemTeal",
+      "kind": "color",
+      "value": [0.0, 0.764706, 0.815686, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemYellow",
+      "kind": "color",
+      "value": [1.0, 0.8, 0.0, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemGray",
+      "kind": "color",
+      "value": [0.556863, 0.556863, 0.576471, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemGray2",
+      "kind": "color",
+      "value": [0.682353, 0.682353, 0.698039, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemGray3",
+      "kind": "color",
+      "value": [0.780392, 0.780392, 0.8, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemGray4",
+      "kind": "color",
+      "value": [0.819608, 0.819608, 0.839216, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemGray5",
+      "kind": "color",
+      "value": [0.898039, 0.898039, 0.917647, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemGray6",
+      "kind": "color",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
     },
     {
       "key": "lightNormalBase.label",
@@ -12,19 +97,399 @@
       "value": [0.0, 0.0, 0.0, 1.0]
     },
     {
-      "key": "lightNormalBase.secondary",
+      "key": "lightNormalBase.secondaryLabel",
       "kind": "color",
       "value": [0.235294, 0.235294, 0.262745, 0.6]
     },
     {
-      "key": "lightNormalBase.blue",
+      "key": "lightNormalBase.tertiaryLabel",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.298039]
+    },
+    {
+      "key": "lightNormalBase.quaternaryLabel",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.176471]
+    },
+    {
+      "key": "lightNormalBase.systemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.2]
+    },
+    {
+      "key": "lightNormalBase.secondarySystemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.16]
+    },
+    {
+      "key": "lightNormalBase.tertiarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.12]
+    },
+    {
+      "key": "lightNormalBase.quaternarySystemFill",
+      "kind": "color",
+      "value": [0.454902, 0.454902, 0.501961, 0.08]
+    },
+    {
+      "key": "lightNormalBase.placeholderText",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.298039]
+    },
+    {
+      "key": "lightNormalBase.tintColor",
       "kind": "color",
       "value": [0.0, 0.533333, 1.0, 1.0]
     },
     {
-      "key": "lightHighBase.background",
+      "key": "lightNormalBase.systemBackground",
       "kind": "color",
       "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalBase.secondarySystemBackground",
+      "kind": "color",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lightNormalBase.tertiarySystemBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalBase.systemGroupedBackground",
+      "kind": "color",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lightNormalBase.secondarySystemGroupedBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalBase.tertiarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lightNormalBase.separator",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.12]
+    },
+    {
+      "key": "lightNormalBase.opaqueSeparator",
+      "kind": "color",
+      "value": [0.776471, 0.776471, 0.784314, 1.0]
+    },
+    {
+      "key": "lightNormalBase.link",
+      "kind": "color",
+      "value": [0.0, 0.478431, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalBase.darkText",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "lightNormalBase.lightText",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 0.6]
+    },
+    {
+      "key": "lightNormalBase.groupTableViewBackground",
+      "kind": "color",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemBlue",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemBrown",
+      "kind": "color",
+      "value": [0.67451, 0.498039, 0.368627, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemCyan",
+      "kind": "color",
+      "value": [0.0, 0.752941, 0.909804, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemGreen",
+      "kind": "color",
+      "value": [0.203922, 0.780392, 0.34902, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemIndigo",
+      "kind": "color",
+      "value": [0.380392, 0.333333, 0.960784, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemMint",
+      "kind": "color",
+      "value": [0.0, 0.784314, 0.701961, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemOrange",
+      "kind": "color",
+      "value": [1.0, 0.552941, 0.156863, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemPink",
+      "kind": "color",
+      "value": [1.0, 0.176471, 0.333333, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemPurple",
+      "kind": "color",
+      "value": [0.796078, 0.188235, 0.878431, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemRed",
+      "kind": "color",
+      "value": [1.0, 0.219608, 0.235294, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemTeal",
+      "kind": "color",
+      "value": [0.0, 0.764706, 0.815686, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemYellow",
+      "kind": "color",
+      "value": [1.0, 0.8, 0.0, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemGray",
+      "kind": "color",
+      "value": [0.556863, 0.556863, 0.576471, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemGray2",
+      "kind": "color",
+      "value": [0.682353, 0.682353, 0.698039, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemGray3",
+      "kind": "color",
+      "value": [0.780392, 0.780392, 0.8, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemGray4",
+      "kind": "color",
+      "value": [0.819608, 0.819608, 0.839216, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemGray5",
+      "kind": "color",
+      "value": [0.898039, 0.898039, 0.917647, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemGray6",
+      "kind": "color",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.label",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.secondaryLabel",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "lightNormalElevated.tertiaryLabel",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.298039]
+    },
+    {
+      "key": "lightNormalElevated.quaternaryLabel",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.176471]
+    },
+    {
+      "key": "lightNormalElevated.systemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.2]
+    },
+    {
+      "key": "lightNormalElevated.secondarySystemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.16]
+    },
+    {
+      "key": "lightNormalElevated.tertiarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.12]
+    },
+    {
+      "key": "lightNormalElevated.quaternarySystemFill",
+      "kind": "color",
+      "value": [0.454902, 0.454902, 0.501961, 0.08]
+    },
+    {
+      "key": "lightNormalElevated.placeholderText",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.298039]
+    },
+    {
+      "key": "lightNormalElevated.tintColor",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.secondarySystemBackground",
+      "kind": "color",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.tertiarySystemBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.systemGroupedBackground",
+      "kind": "color",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.secondarySystemGroupedBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.tertiarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.separator",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.12]
+    },
+    {
+      "key": "lightNormalElevated.opaqueSeparator",
+      "kind": "color",
+      "value": [0.776471, 0.776471, 0.784314, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.link",
+      "kind": "color",
+      "value": [0.0, 0.478431, 1.0, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.darkText",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "lightNormalElevated.lightText",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 0.6]
+    },
+    {
+      "key": "lightNormalElevated.groupTableViewBackground",
+      "kind": "color",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemBlue",
+      "kind": "color",
+      "value": [0.117647, 0.431373, 0.956863, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemBrown",
+      "kind": "color",
+      "value": [0.584314, 0.427451, 0.317647, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemCyan",
+      "kind": "color",
+      "value": [0.0, 0.494118, 0.682353, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemGreen",
+      "kind": "color",
+      "value": [0.0, 0.537255, 0.196078, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemIndigo",
+      "kind": "color",
+      "value": [0.337255, 0.290196, 0.870588, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemMint",
+      "kind": "color",
+      "value": [0.0, 0.521569, 0.458824, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemOrange",
+      "kind": "color",
+      "value": [0.772549, 0.32549, 0.0, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemPink",
+      "kind": "color",
+      "value": [0.905882, 0.070588, 0.301961, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemPurple",
+      "kind": "color",
+      "value": [0.690196, 0.184314, 0.760784, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemRed",
+      "kind": "color",
+      "value": [0.913725, 0.082353, 0.176471, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemTeal",
+      "kind": "color",
+      "value": [0.0, 0.505882, 0.596078, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemYellow",
+      "kind": "color",
+      "value": [0.631373, 0.415686, 0.0, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemGray",
+      "kind": "color",
+      "value": [0.423529, 0.423529, 0.439216, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemGray2",
+      "kind": "color",
+      "value": [0.556863, 0.556863, 0.576471, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemGray3",
+      "kind": "color",
+      "value": [0.682353, 0.682353, 0.698039, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemGray4",
+      "kind": "color",
+      "value": [0.737255, 0.737255, 0.752941, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemGray5",
+      "kind": "color",
+      "value": [0.847059, 0.847059, 0.862745, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemGray6",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
     },
     {
       "key": "lightHighBase.label",
@@ -32,19 +497,399 @@
       "value": [0.0, 0.0, 0.0, 1.0]
     },
     {
-      "key": "lightHighBase.secondary",
+      "key": "lightHighBase.secondaryLabel",
       "kind": "color",
       "value": [0.235294, 0.235294, 0.262745, 0.8]
     },
     {
-      "key": "lightHighBase.blue",
+      "key": "lightHighBase.tertiaryLabel",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.698039]
+    },
+    {
+      "key": "lightHighBase.quaternaryLabel",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.54902]
+    },
+    {
+      "key": "lightHighBase.systemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.28]
+    },
+    {
+      "key": "lightHighBase.secondarySystemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.24]
+    },
+    {
+      "key": "lightHighBase.tertiarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.2]
+    },
+    {
+      "key": "lightHighBase.quaternarySystemFill",
+      "kind": "color",
+      "value": [0.454902, 0.454902, 0.501961, 0.16]
+    },
+    {
+      "key": "lightHighBase.placeholderText",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.698039]
+    },
+    {
+      "key": "lightHighBase.tintColor",
       "kind": "color",
       "value": [0.117647, 0.431373, 0.956863, 1.0]
     },
     {
-      "key": "darkNormalBase.background",
+      "key": "lightHighBase.systemBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightHighBase.secondarySystemBackground",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
+    },
+    {
+      "key": "lightHighBase.tertiarySystemBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightHighBase.systemGroupedBackground",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
+    },
+    {
+      "key": "lightHighBase.secondarySystemGroupedBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightHighBase.tertiarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
+    },
+    {
+      "key": "lightHighBase.separator",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.12]
+    },
+    {
+      "key": "lightHighBase.opaqueSeparator",
+      "kind": "color",
+      "value": [0.776471, 0.776471, 0.784314, 1.0]
+    },
+    {
+      "key": "lightHighBase.link",
+      "kind": "color",
+      "value": [0.0, 0.478431, 1.0, 1.0]
+    },
+    {
+      "key": "lightHighBase.darkText",
       "kind": "color",
       "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "lightHighBase.lightText",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 0.6]
+    },
+    {
+      "key": "lightHighBase.groupTableViewBackground",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemBlue",
+      "kind": "color",
+      "value": [0.117647, 0.431373, 0.956863, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemBrown",
+      "kind": "color",
+      "value": [0.584314, 0.427451, 0.317647, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemCyan",
+      "kind": "color",
+      "value": [0.0, 0.494118, 0.682353, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemGreen",
+      "kind": "color",
+      "value": [0.0, 0.537255, 0.196078, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemIndigo",
+      "kind": "color",
+      "value": [0.337255, 0.290196, 0.870588, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemMint",
+      "kind": "color",
+      "value": [0.0, 0.521569, 0.458824, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemOrange",
+      "kind": "color",
+      "value": [0.772549, 0.32549, 0.0, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemPink",
+      "kind": "color",
+      "value": [0.905882, 0.070588, 0.301961, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemPurple",
+      "kind": "color",
+      "value": [0.690196, 0.184314, 0.760784, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemRed",
+      "kind": "color",
+      "value": [0.913725, 0.082353, 0.176471, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemTeal",
+      "kind": "color",
+      "value": [0.0, 0.505882, 0.596078, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemYellow",
+      "kind": "color",
+      "value": [0.631373, 0.415686, 0.0, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemGray",
+      "kind": "color",
+      "value": [0.423529, 0.423529, 0.439216, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemGray2",
+      "kind": "color",
+      "value": [0.556863, 0.556863, 0.576471, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemGray3",
+      "kind": "color",
+      "value": [0.682353, 0.682353, 0.698039, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemGray4",
+      "kind": "color",
+      "value": [0.737255, 0.737255, 0.752941, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemGray5",
+      "kind": "color",
+      "value": [0.847059, 0.847059, 0.862745, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemGray6",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
+    },
+    {
+      "key": "lightHighElevated.label",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "lightHighElevated.secondaryLabel",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.8]
+    },
+    {
+      "key": "lightHighElevated.tertiaryLabel",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.698039]
+    },
+    {
+      "key": "lightHighElevated.quaternaryLabel",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.54902]
+    },
+    {
+      "key": "lightHighElevated.systemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.28]
+    },
+    {
+      "key": "lightHighElevated.secondarySystemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.24]
+    },
+    {
+      "key": "lightHighElevated.tertiarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.2]
+    },
+    {
+      "key": "lightHighElevated.quaternarySystemFill",
+      "kind": "color",
+      "value": [0.454902, 0.454902, 0.501961, 0.16]
+    },
+    {
+      "key": "lightHighElevated.placeholderText",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.698039]
+    },
+    {
+      "key": "lightHighElevated.tintColor",
+      "kind": "color",
+      "value": [0.117647, 0.431373, 0.956863, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightHighElevated.secondarySystemBackground",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
+    },
+    {
+      "key": "lightHighElevated.tertiarySystemBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightHighElevated.systemGroupedBackground",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
+    },
+    {
+      "key": "lightHighElevated.secondarySystemGroupedBackground",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightHighElevated.tertiarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
+    },
+    {
+      "key": "lightHighElevated.separator",
+      "kind": "color",
+      "value": [0.235294, 0.235294, 0.262745, 0.12]
+    },
+    {
+      "key": "lightHighElevated.opaqueSeparator",
+      "kind": "color",
+      "value": [0.776471, 0.776471, 0.784314, 1.0]
+    },
+    {
+      "key": "lightHighElevated.link",
+      "kind": "color",
+      "value": [0.0, 0.478431, 1.0, 1.0]
+    },
+    {
+      "key": "lightHighElevated.darkText",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "lightHighElevated.lightText",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 0.6]
+    },
+    {
+      "key": "lightHighElevated.groupTableViewBackground",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.941176, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemBlue",
+      "kind": "color",
+      "value": [0.0, 0.568627, 1.0, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemBrown",
+      "kind": "color",
+      "value": [0.717647, 0.541176, 0.4, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemCyan",
+      "kind": "color",
+      "value": [0.235294, 0.827451, 0.996078, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemGreen",
+      "kind": "color",
+      "value": [0.188235, 0.819608, 0.345098, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemIndigo",
+      "kind": "color",
+      "value": [0.427451, 0.486275, 1.0, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemMint",
+      "kind": "color",
+      "value": [0.0, 0.854902, 0.764706, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemOrange",
+      "kind": "color",
+      "value": [1.0, 0.572549, 0.188235, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemPink",
+      "kind": "color",
+      "value": [1.0, 0.215686, 0.372549, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemPurple",
+      "kind": "color",
+      "value": [0.858824, 0.203922, 0.94902, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemRed",
+      "kind": "color",
+      "value": [1.0, 0.258824, 0.270588, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemTeal",
+      "kind": "color",
+      "value": [0.0, 0.823529, 0.878431, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemYellow",
+      "kind": "color",
+      "value": [1.0, 0.839216, 0.0, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemGray",
+      "kind": "color",
+      "value": [0.556863, 0.556863, 0.576471, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemGray2",
+      "kind": "color",
+      "value": [0.388235, 0.388235, 0.4, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemGray3",
+      "kind": "color",
+      "value": [0.282353, 0.282353, 0.290196, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemGray4",
+      "kind": "color",
+      "value": [0.227451, 0.227451, 0.235294, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemGray5",
+      "kind": "color",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemGray6",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
     },
     {
       "key": "darkNormalBase.label",
@@ -52,17 +897,197 @@
       "value": [1.0, 1.0, 1.0, 1.0]
     },
     {
-      "key": "darkNormalBase.secondary",
+      "key": "darkNormalBase.secondaryLabel",
       "kind": "color",
       "value": [0.921569, 0.921569, 0.960784, 0.6]
     },
     {
-      "key": "darkNormalBase.blue",
+      "key": "darkNormalBase.tertiaryLabel",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.298039]
+    },
+    {
+      "key": "darkNormalBase.quaternaryLabel",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.156863]
+    },
+    {
+      "key": "darkNormalBase.systemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.36]
+    },
+    {
+      "key": "darkNormalBase.secondarySystemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.32]
+    },
+    {
+      "key": "darkNormalBase.tertiarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.24]
+    },
+    {
+      "key": "darkNormalBase.quaternarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.18]
+    },
+    {
+      "key": "darkNormalBase.placeholderText",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.298039]
+    },
+    {
+      "key": "darkNormalBase.tintColor",
       "kind": "color",
       "value": [0.0, 0.568627, 1.0, 1.0]
     },
     {
-      "key": "darkNormalElevated.background",
+      "key": "darkNormalBase.systemBackground",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkNormalBase.secondarySystemBackground",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "darkNormalBase.tertiarySystemBackground",
+      "kind": "color",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "darkNormalBase.systemGroupedBackground",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkNormalBase.secondarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "darkNormalBase.tertiarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "darkNormalBase.separator",
+      "kind": "color",
+      "value": [0.329412, 0.329412, 0.345098, 0.5]
+    },
+    {
+      "key": "darkNormalBase.opaqueSeparator",
+      "kind": "color",
+      "value": [0.219608, 0.219608, 0.227451, 1.0]
+    },
+    {
+      "key": "darkNormalBase.link",
+      "kind": "color",
+      "value": [0.035294, 0.517647, 1.0, 1.0]
+    },
+    {
+      "key": "darkNormalBase.darkText",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkNormalBase.lightText",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 0.6]
+    },
+    {
+      "key": "darkNormalBase.groupTableViewBackground",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemBlue",
+      "kind": "color",
+      "value": [0.0, 0.568627, 1.0, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemBrown",
+      "kind": "color",
+      "value": [0.717647, 0.541176, 0.4, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemCyan",
+      "kind": "color",
+      "value": [0.235294, 0.827451, 0.996078, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemGreen",
+      "kind": "color",
+      "value": [0.188235, 0.819608, 0.345098, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemIndigo",
+      "kind": "color",
+      "value": [0.427451, 0.486275, 1.0, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemMint",
+      "kind": "color",
+      "value": [0.0, 0.854902, 0.764706, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemOrange",
+      "kind": "color",
+      "value": [1.0, 0.572549, 0.188235, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemPink",
+      "kind": "color",
+      "value": [1.0, 0.215686, 0.372549, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemPurple",
+      "kind": "color",
+      "value": [0.858824, 0.203922, 0.94902, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemRed",
+      "kind": "color",
+      "value": [1.0, 0.258824, 0.270588, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemTeal",
+      "kind": "color",
+      "value": [0.0, 0.823529, 0.878431, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemYellow",
+      "kind": "color",
+      "value": [1.0, 0.839216, 0.0, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemGray",
+      "kind": "color",
+      "value": [0.556863, 0.556863, 0.576471, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemGray2",
+      "kind": "color",
+      "value": [0.388235, 0.388235, 0.4, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemGray3",
+      "kind": "color",
+      "value": [0.282353, 0.282353, 0.290196, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemGray4",
+      "kind": "color",
+      "value": [0.227451, 0.227451, 0.235294, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemGray5",
+      "kind": "color",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemGray6",
       "kind": "color",
       "value": [0.109804, 0.109804, 0.117647, 1.0]
     },
@@ -72,17 +1097,397 @@
       "value": [1.0, 1.0, 1.0, 1.0]
     },
     {
-      "key": "darkNormalElevated.secondary",
+      "key": "darkNormalElevated.secondaryLabel",
       "kind": "color",
       "value": [0.921569, 0.921569, 0.960784, 0.6]
     },
     {
-      "key": "darkNormalElevated.blue",
+      "key": "darkNormalElevated.tertiaryLabel",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.298039]
+    },
+    {
+      "key": "darkNormalElevated.quaternaryLabel",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.156863]
+    },
+    {
+      "key": "darkNormalElevated.systemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.36]
+    },
+    {
+      "key": "darkNormalElevated.secondarySystemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.32]
+    },
+    {
+      "key": "darkNormalElevated.tertiarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.24]
+    },
+    {
+      "key": "darkNormalElevated.quaternarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.18]
+    },
+    {
+      "key": "darkNormalElevated.placeholderText",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.298039]
+    },
+    {
+      "key": "darkNormalElevated.tintColor",
       "kind": "color",
       "value": [0.0, 0.568627, 1.0, 1.0]
     },
     {
-      "key": "darkHighElevated.background",
+      "key": "darkNormalElevated.systemBackground",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.secondarySystemBackground",
+      "kind": "color",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.tertiarySystemBackground",
+      "kind": "color",
+      "value": [0.227451, 0.227451, 0.235294, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.systemGroupedBackground",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.secondarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.tertiarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.227451, 0.227451, 0.235294, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.separator",
+      "kind": "color",
+      "value": [0.329412, 0.329412, 0.345098, 0.5]
+    },
+    {
+      "key": "darkNormalElevated.opaqueSeparator",
+      "kind": "color",
+      "value": [0.219608, 0.219608, 0.227451, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.link",
+      "kind": "color",
+      "value": [0.035294, 0.517647, 1.0, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.darkText",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkNormalElevated.lightText",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 0.6]
+    },
+    {
+      "key": "darkNormalElevated.groupTableViewBackground",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemBlue",
+      "kind": "color",
+      "value": [0.360784, 0.721569, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemBrown",
+      "kind": "color",
+      "value": [0.858824, 0.65098, 0.47451, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemCyan",
+      "kind": "color",
+      "value": [0.427451, 0.85098, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemGreen",
+      "kind": "color",
+      "value": [0.290196, 0.85098, 0.407843, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemIndigo",
+      "kind": "color",
+      "value": [0.654902, 0.666667, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemMint",
+      "kind": "color",
+      "value": [0.329412, 0.87451, 0.796078, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemOrange",
+      "kind": "color",
+      "value": [1.0, 0.627451, 0.337255, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemPink",
+      "kind": "color",
+      "value": [1.0, 0.541176, 0.768627, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemPurple",
+      "kind": "color",
+      "value": [0.917647, 0.552941, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemRed",
+      "kind": "color",
+      "value": [1.0, 0.380392, 0.396078, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemTeal",
+      "kind": "color",
+      "value": [0.231373, 0.866667, 0.92549, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemYellow",
+      "kind": "color",
+      "value": [0.996078, 0.87451, 0.262745, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemGray",
+      "kind": "color",
+      "value": [0.682353, 0.682353, 0.698039, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemGray2",
+      "kind": "color",
+      "value": [0.486275, 0.486275, 0.501961, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemGray3",
+      "kind": "color",
+      "value": [0.329412, 0.329412, 0.337255, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemGray4",
+      "kind": "color",
+      "value": [0.266667, 0.266667, 0.27451, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemGray5",
+      "kind": "color",
+      "value": [0.211765, 0.211765, 0.219608, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemGray6",
+      "kind": "color",
+      "value": [0.141176, 0.141176, 0.14902, 1.0]
+    },
+    {
+      "key": "darkHighBase.label",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighBase.secondaryLabel",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.698039]
+    },
+    {
+      "key": "darkHighBase.tertiaryLabel",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.54902]
+    },
+    {
+      "key": "darkHighBase.quaternaryLabel",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.4]
+    },
+    {
+      "key": "darkHighBase.systemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.44]
+    },
+    {
+      "key": "darkHighBase.secondarySystemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.4]
+    },
+    {
+      "key": "darkHighBase.tertiarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.32]
+    },
+    {
+      "key": "darkHighBase.quaternarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.26]
+    },
+    {
+      "key": "darkHighBase.placeholderText",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.54902]
+    },
+    {
+      "key": "darkHighBase.tintColor",
+      "kind": "color",
+      "value": [0.360784, 0.721569, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemBackground",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkHighBase.secondarySystemBackground",
+      "kind": "color",
+      "value": [0.141176, 0.141176, 0.14902, 1.0]
+    },
+    {
+      "key": "darkHighBase.tertiarySystemBackground",
+      "kind": "color",
+      "value": [0.211765, 0.211765, 0.219608, 1.0]
+    },
+    {
+      "key": "darkHighBase.systemGroupedBackground",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkHighBase.secondarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.141176, 0.141176, 0.14902, 1.0]
+    },
+    {
+      "key": "darkHighBase.tertiarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.211765, 0.211765, 0.219608, 1.0]
+    },
+    {
+      "key": "darkHighBase.separator",
+      "kind": "color",
+      "value": [0.329412, 0.329412, 0.345098, 0.5]
+    },
+    {
+      "key": "darkHighBase.opaqueSeparator",
+      "kind": "color",
+      "value": [0.219608, 0.219608, 0.227451, 1.0]
+    },
+    {
+      "key": "darkHighBase.link",
+      "kind": "color",
+      "value": [0.035294, 0.517647, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighBase.darkText",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkHighBase.lightText",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 0.6]
+    },
+    {
+      "key": "darkHighBase.groupTableViewBackground",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemBlue",
+      "kind": "color",
+      "value": [0.360784, 0.721569, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemBrown",
+      "kind": "color",
+      "value": [0.858824, 0.65098, 0.47451, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemCyan",
+      "kind": "color",
+      "value": [0.427451, 0.85098, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemGreen",
+      "kind": "color",
+      "value": [0.290196, 0.85098, 0.407843, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemIndigo",
+      "kind": "color",
+      "value": [0.654902, 0.666667, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemMint",
+      "kind": "color",
+      "value": [0.329412, 0.87451, 0.796078, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemOrange",
+      "kind": "color",
+      "value": [1.0, 0.627451, 0.337255, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemPink",
+      "kind": "color",
+      "value": [1.0, 0.541176, 0.768627, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemPurple",
+      "kind": "color",
+      "value": [0.917647, 0.552941, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemRed",
+      "kind": "color",
+      "value": [1.0, 0.380392, 0.396078, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemTeal",
+      "kind": "color",
+      "value": [0.231373, 0.866667, 0.92549, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemYellow",
+      "kind": "color",
+      "value": [0.996078, 0.87451, 0.262745, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemGray",
+      "kind": "color",
+      "value": [0.682353, 0.682353, 0.698039, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemGray2",
+      "kind": "color",
+      "value": [0.486275, 0.486275, 0.501961, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemGray3",
+      "kind": "color",
+      "value": [0.329412, 0.329412, 0.337255, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemGray4",
+      "kind": "color",
+      "value": [0.266667, 0.266667, 0.27451, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemGray5",
+      "kind": "color",
+      "value": [0.211765, 0.211765, 0.219608, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemGray6",
       "kind": "color",
       "value": [0.141176, 0.141176, 0.14902, 1.0]
     },
@@ -92,17 +1497,112 @@
       "value": [1.0, 1.0, 1.0, 1.0]
     },
     {
-      "key": "darkHighElevated.secondary",
+      "key": "darkHighElevated.secondaryLabel",
       "kind": "color",
       "value": [0.921569, 0.921569, 0.960784, 0.698039]
     },
     {
-      "key": "darkHighElevated.blue",
+      "key": "darkHighElevated.tertiaryLabel",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.54902]
+    },
+    {
+      "key": "darkHighElevated.quaternaryLabel",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.4]
+    },
+    {
+      "key": "darkHighElevated.systemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.44]
+    },
+    {
+      "key": "darkHighElevated.secondarySystemFill",
+      "kind": "color",
+      "value": [0.470588, 0.470588, 0.501961, 0.4]
+    },
+    {
+      "key": "darkHighElevated.tertiarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.32]
+    },
+    {
+      "key": "darkHighElevated.quaternarySystemFill",
+      "kind": "color",
+      "value": [0.462745, 0.462745, 0.501961, 0.26]
+    },
+    {
+      "key": "darkHighElevated.placeholderText",
+      "kind": "color",
+      "value": [0.921569, 0.921569, 0.960784, 0.54902]
+    },
+    {
+      "key": "darkHighElevated.tintColor",
       "kind": "color",
       "value": [0.360784, 0.721569, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemBackground",
+      "kind": "color",
+      "value": [0.141176, 0.141176, 0.14902, 1.0]
+    },
+    {
+      "key": "darkHighElevated.secondarySystemBackground",
+      "kind": "color",
+      "value": [0.211765, 0.211765, 0.219608, 1.0]
+    },
+    {
+      "key": "darkHighElevated.tertiarySystemBackground",
+      "kind": "color",
+      "value": [0.266667, 0.266667, 0.27451, 1.0]
+    },
+    {
+      "key": "darkHighElevated.systemGroupedBackground",
+      "kind": "color",
+      "value": [0.141176, 0.141176, 0.14902, 1.0]
+    },
+    {
+      "key": "darkHighElevated.secondarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.211765, 0.211765, 0.219608, 1.0]
+    },
+    {
+      "key": "darkHighElevated.tertiarySystemGroupedBackground",
+      "kind": "color",
+      "value": [0.266667, 0.266667, 0.27451, 1.0]
+    },
+    {
+      "key": "darkHighElevated.separator",
+      "kind": "color",
+      "value": [0.329412, 0.329412, 0.345098, 0.5]
+    },
+    {
+      "key": "darkHighElevated.opaqueSeparator",
+      "kind": "color",
+      "value": [0.219608, 0.219608, 0.227451, 1.0]
+    },
+    {
+      "key": "darkHighElevated.link",
+      "kind": "color",
+      "value": [0.035294, 0.517647, 1.0, 1.0]
+    },
+    {
+      "key": "darkHighElevated.darkText",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkHighElevated.lightText",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 0.6]
+    },
+    {
+      "key": "darkHighElevated.groupTableViewBackground",
+      "kind": "color",
+      "value": [0.141176, 0.141176, 0.14902, 1.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6c0d05f33e748dda8a6e4b385758a3d98ce6ea25ac522e4fd1d108b9757c917d"
+  "source_sha256": "699484c0dd540485f8aca69bc91d1b6795c5f9da4c8596c3fccc71efbef44fa1"
 }

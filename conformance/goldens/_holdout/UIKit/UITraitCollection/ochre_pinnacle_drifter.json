@@ -5,8 +5,8 @@
       "key": "subheadline",
       "kind": "value",
       "value": {
+        "bold": false,
         "lineHeight": 17.900391,
-        "name": ".SFUI-Regular",
         "pointSize": 15.0
       }
     },
@@ -14,13 +14,13 @@
       "key": "title3",
       "kind": "value",
       "value": {
+        "bold": false,
         "lineHeight": 23.867188,
-        "name": ".SFUI-Regular",
         "pointSize": 20.0
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a0ce1329c70078c2c69f64c6a438684dd298c397b692878607d3b59e4ec5bd43"
+  "source_sha256": "e2dff654350b831240959ddae9f23d383236c2d0179c913055cc77a352ccb33f"
 }

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITraitCollection/compile_UIImage_Configuration_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bac8196603eaa729a8a279368cda926a1bc60a8ddf84c90d47ba86211b226ab"
+}

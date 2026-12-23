@@ -60,9 +60,44 @@
       "key": "list",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "forceTouch",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "toolbar",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "capture",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "natural",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headroom",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3e14ed08ee89272e393283648a3230c4ad8f45f79ee32690917f5e479935cf4b"
+  "source_sha256": "dc74ebbbbed0a0eea8d7ba43c7669a0cd80ac2e40dca48a8cef39bcb880bf531"
 }

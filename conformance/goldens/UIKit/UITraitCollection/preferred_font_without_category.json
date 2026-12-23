@@ -5,8 +5,8 @@
       "key": "nil",
       "kind": "value",
       "value": {
+        "bold": false,
         "lineHeight": 20.287109,
-        "name": ".SFUI-Regular",
         "pointSize": 17.0
       }
     },
@@ -14,8 +14,8 @@
       "key": "empty",
       "kind": "value",
       "value": {
+        "bold": false,
         "lineHeight": 20.287109,
-        "name": ".SFUI-Regular",
         "pointSize": 17.0
       }
     },
@@ -23,8 +23,8 @@
       "key": "otherTrait",
       "kind": "value",
       "value": {
+        "bold": false,
         "lineHeight": 20.287109,
-        "name": ".SFUI-Regular",
         "pointSize": 17.0
       }
     },
@@ -32,13 +32,13 @@
       "key": "noArgument",
       "kind": "value",
       "value": {
+        "bold": false,
         "lineHeight": 20.287109,
-        "name": ".SFUI-Regular",
         "pointSize": 17.0
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ef17fd7bac90d44c5bd161003fd2e4561bf21bf74809fd29ea5c9f84b33c967e"
+  "source_sha256": "1280abbb31596f97e83dd787636a1a3fd7af88f32b763922bdead95aeab20aee"
 }
