@@ -52,3 +52,4 @@ The target intersects the shape with the gesture frame, uses local coordinates, 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3129: Redraw of Shape.fill(_:style:) and Shape.stroke(_:style:) when an @Observable property read only inside the shape's path(in:) changes, with no view body reading it.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:4372: The color of an unfilled shape in the label of a NavigationLink, inside and outside a List, with and without a tint.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2527: The color of an Image(uiImage:) with automatic rendering mode in a button's label, with and without View.tint(_:).
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:3437: The color of an unpainted shape with its own foregroundStyle in the label of an enabled Button.
