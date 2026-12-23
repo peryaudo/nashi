@@ -122,13 +122,16 @@ public func CTLineGetTypographicBounds(
         guard let runs = font.runs(String(line.text.filter { !$0.isLineSeparator })) else {
             nashiUnimplemented("CTLineGetTypographicBounds(_:_:_:_:)")
         }
-        let scale = { (face: FontFace) in font.size / CGFloat(face.units) * font.matrix.d }
+        // A font matrix can negate the vertical metrics (U45).
+        let sign: CGFloat = line.ascent < 0 ? -1 : 1
+        let scale = { (face: FontFace) in sign * font.size / CGFloat(face.units) * font.matrix.d }
         bounds = (runs.map { $0.face.ascender * scale($0.face) }.max() ?? bounds.ascent,
                   runs.map { -$0.face.descender * scale($0.face) }.max() ?? bounds.descent,
                   runs.map { $0.face.leading * scale($0.face) }.max() ?? bounds.leading)
     }
-    ascent?.pointee = bounds.ascent
-    descent?.pointee = bounds.descent
+    // A line reads no negative ascent or descent, though a font can (U45); the leading stays.
+    ascent?.pointee = max(0, bounds.ascent)
+    descent?.pointee = max(0, bounds.descent)
     leading?.pointee = bounds.leading
     return Double(line.width)
 }

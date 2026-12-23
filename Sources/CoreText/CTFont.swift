@@ -24,6 +24,15 @@ public class CTFont: Hashable {
     internal var horizontalScale: CGFloat { scale * matrix.a }
     internal var verticalScale: CGFloat { scale * matrix.d }
 
+    // Vertical metrics are negated where -b outweighs the diagonal (U45). Which of a and d it has
+    // to outweigh is not observed.
+    fileprivate func metricScale(_ member: String) -> CGFloat {
+        guard hasMeasurableMatrix else { nashiUnimplemented(member) }
+        if matrix.b > -min(matrix.a, matrix.d) { return verticalScale }
+        guard matrix.b < -max(matrix.a, matrix.d) else { nashiUnimplemented(member) }
+        return -verticalScale
+    }
+
     internal init(face: FontFace, size: CGFloat, matrix: CGAffineTransform, isSystem: Bool = false) {
         self.face = face
         self.isSystem = isSystem
@@ -79,21 +88,21 @@ public func CTFontCreateWithName(
 
 public func CTFontGetSize(_ font: CTFont) -> CGFloat { font.size }
 public func CTFontGetAscent(_ font: CTFont) -> CGFloat {
-    guard font.hasMeasurableMatrix else { nashiUnimplemented("CTFontGetAscent(_:)") }
-    return font.face.ascender * font.verticalScale
+    let scale = font.metricScale("CTFontGetAscent(_:)")
+    return font.face.ascender * scale
 }
 public func CTFontGetDescent(_ font: CTFont) -> CGFloat {
-    guard font.hasMeasurableMatrix else { nashiUnimplemented("CTFontGetDescent(_:)") }
-    return -font.face.descender * font.verticalScale
+    let scale = font.metricScale("CTFontGetDescent(_:)")
+    return -font.face.descender * scale
 }
 public func CTFontGetLeading(_ font: CTFont) -> CGFloat {
-    guard font.hasMeasurableMatrix else { nashiUnimplemented("CTFontGetLeading(_:)") }
-    return font.face.leading * font.verticalScale
+    let scale = font.metricScale("CTFontGetLeading(_:)")
+    return font.face.leading * scale
 }
 public func CTFontGetUnitsPerEm(_ font: CTFont) -> UInt32 { font.face.units }
 public func CTFontGetCapHeight(_ font: CTFont) -> CGFloat {
-    guard font.hasMeasurableMatrix else { nashiUnimplemented("CTFontGetCapHeight(_:)") }
-    return font.face.capHeight * font.verticalScale
+    let scale = font.metricScale("CTFontGetCapHeight(_:)")
+    return font.face.capHeight * scale
 }
 public func CTFontGetXHeight(_ font: CTFont) -> CGFloat {
     guard font.hasIdentityMatrix else { nashiUnimplemented("CTFontGetXHeight(_:)") }

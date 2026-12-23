@@ -152,7 +152,7 @@ Later questions
 - U33. A frame of a font with a matrix (2, 1.5) lays out its lines by the scaled ascent, descent and leading,
   rounded as for any font, and draws them there (`frame_two_lines`).
 - U34. The rotations and shears answered here, all with |b| below a, keep U31: width and line bounds go by a,
-  vertical metrics by d (`path_font_matrix_order`). No rule is established for |b| of a or more (U45).
+  vertical metrics by d (`path_font_matrix_order`). Larger |b| is U45.
 - U35. A negative a or d mirrors the outline and what `CTFontDrawGlyphs` draws, and d = 0 flattens it so that
   nothing shows. Fonts that differ only in the matrix translation are equal (`path_font_matrix_order`).
 - U36. After `CTFrameDraw` of a font with a matrix the text position is the last line's origin
@@ -176,14 +176,10 @@ Later questions
 - U44. The rounding of U42 is downward in the bitmap's y-up pixels also under a CTM flipped as an iOS view's,
   under a quarter turn, at negative device coordinates and through `CTFrameDraw`
   (`glyphs_fractional_position`).
-
-## Asked, not yet answered
-
-The probes named record these; the goldens on hand do not hold the new records yet.
-
-- U45. Vertical metrics and line bounds of rotations beyond 45 degrees in both senses, and of shears with |b| or
-  |c| of 2, alone and together (`path_font_matrix_order`). U31 is not to be taken for these. The implementation
-  applies U31 to them without an answer.
+- U45. Turns beyond 45 degrees and shears of 2 keep the width by a. Where b is below -a (= -d in every record)
+  the font's ascent, descent, leading and cap height are negated, and a line of it reads ascent and descent 0 and
+  the negative leading; with b of 0.8 or 2 above a, or a large c alone, they keep U31
+  (`path_font_matrix_order`).
 
 ## Not probed
 
@@ -194,6 +190,8 @@ Each names what the implementation does and the inputs that would settle it.
 - The x height of a font with a matrix is not implemented (read it with the matrix (0.8, 0.6, -0.6, 0.8)).
 - A frame of a rotated or sheared font, and the frame size suggested for a font with any matrix, are not
   implemented (lay out "I\nI" with (0.8, 0.6, -0.6, 0.8), and ask the size with (2, 1.5)).
+- The sign of the vertical metrics where -b equals a or d, or lies between them, is not observed: they are not
+  implemented there (the metrics of fonts (0.7, -0.7, 0.7, 0.7) and (1, -1.5, 0, 2)).
 - A CTM without an inverse rounds nothing. The text of UIKit and SwiftUI does not go through the rounding of U42.
 - A negative glyph or character count, a non-finite position, matrix or font size, a drawing mode beyond 7, and
   an attribute value of another type are not implemented.
