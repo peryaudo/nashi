@@ -57,6 +57,8 @@ private struct GeometryOperation: Decodable {
     }
     let op: Name
     let values: [String]
+    // Of a set operation: a segment right after a close starts a subpath of its operands.
+    let reopen: Bool?
 
     // Positions of angles, which bound the number of curves an arc is made of.
     private var angles: [Int] { op == .pathArc || op == .pathRelativeArc ? [3, 4] : [] }
@@ -206,8 +208,36 @@ private func region(_ paths: [CGPath], _ operandEdges: [(CGPoint, CGPoint)]) -> 
     return [contained, box(bounds), paths.allSatisfy { $0.isEmpty }]
 }
 
+// The path with a move before each segment that follows a close without one.
+private func reopened(_ path: CGPath) -> CGPath {
+    let result = CGMutablePath()
+    var start = CGPoint.zero
+    var closed = false
+    var changed = false
+    for (type, points) in elements(of: path) {
+        if closed && (1...3).contains(type) {
+            result.move(to: start)
+            changed = true
+        }
+        closed = type == 4
+        switch type {
+        case 0:
+            start = points[0]
+            result.move(to: start)
+        case 1: result.addLine(to: points[0])
+        case 2: result.addQuadCurve(to: points[1], control: points[0])
+        case 3: result.addCurve(to: points[2], control1: points[0], control2: points[1])
+        default: result.closeSubpath()
+        }
+    }
+    // A path without such a segment is handed over as it is.
+    return changed ? result : path
+}
+
 private func evaluateSet(_ operation: GeometryOperation, _ v: [CGFloat], _ kept: CGPath, _ path: CGPath) -> Any {
     let rule: CGPathFillRule = v[0] == 0 ? .winding : .evenOdd
+    let kept = operation.reopen == true ? reopened(kept) : kept
+    let path = operation.reopen == true ? reopened(path) : path
     // The edges of an answer lie on the edges of its operands, which both sides report alike.
     let unary = edges(elements(of: path))
     let binary = edges(elements(of: kept)) + unary

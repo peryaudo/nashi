@@ -666,13 +666,18 @@ Read from the goldens named above; where they stop, the choice is Nashi's and is
   control points. A NaN or infinite threshold gives n = 1, zero gives n = 2^17
   (`flatten_threshold_zero`). A recognized rectangle stays one, without the builder's equality.
 - Set operations (U29–U47, U63–U69): Clipper2 (ADR-0289) on each curve cut at equal parameter steps into
-  chords within a millionth of the operands' size. Vertices carry tags naming their chords, and a
-  run of edges on one curve becomes that part of the curve; where two curves cross, the point is
-  refined on both. Open subpaths are closed, contours with non-finite points left out (U42, U47).
+  chords: a power of two, at least 16, with n² · 1/4 ≥ d(d−1)/8 · M as in U58. Vertices carry tags
+  naming their chords, and a run of edges on one curve becomes that part of the curve. Where curves
+  cross, the point is where their chords cross; the part keeps the inner control points it has
+  between the two parameters read from the chords, and only its ends move to the crossing. Two lines
+  cross exactly. A segment right after a close starts a contour at the closed subpath's start that
+  goes on through its last point to the segment ("Observed by the fuzzer"). Open subpaths are closed,
+  contours with non-finite points left out (U42, U47).
   Quadratics come out as cubics (U34), collinear lines as one. The line back to a contour's start is
   left to the close. Start, order and contact of contours follow "Order of an answer". A rectangle in
   an answer satisfies `isRect`. `intersects` is true where the intersection is not empty (U61).
-- Line operations (U48–U54): the parts of each segment inside the normalized mask, by Clipper2,
+- Line operations (U48–U54): the parts of each segment inside the normalized mask, by Clipper2 on
+  chords within a millionth of the operands' size,
   in the receiver's order; `lineSubtracting` keeps the rest, and a part along a straight side of the
   mask is outside. A closed subpath left whole stays closed, a cut one goes on through its start.
   A mask without area gives an empty path for both. `contains` does not count the lines of the open
@@ -680,6 +685,28 @@ Read from the goldens named above; where they stop, the choice is Nashi's and is
   path with the same elements (`clip_lineIntersection_inside`).
 - Components (U55–U57): the contours of the normalized path, each outline with its holes; deeper
   outlines first, then in the order of the answer.
+
+## Observed by the fuzzer
+
+Oracle answers recorded as the fuzzer's regression cases by commit c7a50c93a0; the cases named here
+are not in the tree. They hold for the area operations; the line operations are not observed.
+
+- Where curves cross, the answer is that of the chords: `s1000`, `s1002`, `s1011` (16 chords on arcs
+  of radius 7 to 96) and `s1004` (32 chords on a cubic whose longest second difference is 225). Its
+  box agrees to 1e-5 only when the cut part keeps its inner control points. The golden of
+  `set_intersection_circles` agrees with 16 chords.
+- A segment right after a close: `s1006`, `s1013` and `s1015` agree with the contour that runs from
+  the closed subpath's start through its last point to the segment.
+
+Three cases do not agree, and no rule is taken from them:
+
+- `s1003` (a line after a rectangle, even-odd): the simulator's box is that of the rectangle; the
+  target's reaches the line's end. The containment answers agree.
+- `s1012` (a cubic after a rectangle, winding): the simulator's box reaches x = 69, the cubic's
+  first control point; the target's ends at the curve, 137.85 from x = -99.
+- `s1009` (a quadratic after a rectangle, intersected with a rectangle away from it): the simulator
+  answers a box from x = 3, the last point before the close, to where the line from there to the
+  control point meets the other rectangle; the target answers an empty path.
 
 ## Ended the process
 
@@ -712,6 +739,12 @@ stands for its input only.
 - Level contours from several input segments, holes of several outlines, and a top that is a crossing
   point: further arrangements of U67.
 - The cases listed as not covered under "Order of an answer".
+- The number of chords: inputs that separate a threshold of 1/4 path unit from one relative to the
+  size, such as two circles of radius 1, 1000 and 10000 intersected, with element bits; whether a
+  quadratic is cut as itself or as the cubic it becomes; and the most chords of one curve (the
+  target stops at 4096).
+- A segment right after a close: whole element lists of `normalized` of a rectangle followed by one
+  line, one quadratic and one cubic that cross it and that stay outside it, under both rules.
 - Set operations on curves that nearly touch or nearly coincide: boxes, counts and containment of a
   circle with itself turned by 1e-9 and 1e-3, and with a circle tangent to it.
 - Components: the order of several holes and of components beyond the arrangements of U55–U57, and

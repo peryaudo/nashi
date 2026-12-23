@@ -27,6 +27,30 @@ SET_OPERATIONS = {
     "pathNormalized": 268, "pathIntersects": 253, "pathComponents": 265,
 }
 UNARY = {"pathNormalized", "pathComponents"}
+# The operations that get no segment right after a close, and the number of the cases of
+# seeds 0...999 in which that changes an operand.
+REOPENING = {"pathUnion", "pathIntersection", "pathSubtracting", "pathSymmetricDifference", "pathNormalized"}
+REOPENED_CASES = 576
+SEGMENTS = {"pathLine", "pathQuad", "pathCubic", "pathArc", "pathRelativeArc", "pathTangentArc"}
+
+
+def reopens(ops):
+    """Whether an operand of an operation marked `reopen` has a segment right after a close."""
+    closed = current = kept = touched = False
+    for operation in ops:
+        name = operation["op"]
+        if name in SEGMENTS:
+            current = current or closed
+            closed = False
+        elif name == "pathMove":
+            closed = False
+        elif name in ("pathRect", "pathClose"):
+            closed = True
+        elif name == "pathKeep":
+            kept, current, closed = current, False, False
+        elif operation.get("reopen"):
+            touched = touched or current or (name not in UNARY and kept)
+    return touched
 SECOND_PATH = {
     "pathMove", "pathLine", "pathQuad", "pathCubic", "pathClose", "pathRect", "pathArc", "pathRelativeArc",
 }
@@ -108,6 +132,10 @@ def second(x, y):
     return 25 < x < 75 and 25 < y < 75
 
 
+def wedge(x, y):
+    return -90 < x < 0 and -25 * x / 90 < y < 50 + 25 * x / 90
+
+
 def region(inside, box):
     return [grid(inside), box, False]
 
@@ -132,6 +160,16 @@ SET_FIXED = [
     (op("pathNormalized", [0]), [["near" if (x, y) == (13, 13) else [False, False]
                                   for y in range(-87, 89, 25) for x in range(-87, 89, 25)],
                                  [0, 0, 13.5, 20], False]),
+    # A line right after a rectangle's close. The raw path fills a wedge beside the square, from
+    # its start through its last point to the line's end; a marked operation gets the line alone.
+    (op("pathKeep", []), [0, 0]),
+    (op("pathRect", [0, 0, 50, 50] + IDENTITY), [0, 0]),
+    (op("pathLine", [-90, 25] + IDENTITY), [-90, 25]),
+    ({**op("pathNormalized", [0]), "reopen": True}, region(first, [0, 0, 50, 50])),
+    (op("pathNormalized", [0]), region(lambda x, y: first(x, y) or wedge(x, y), [-90, 0, 140, 50])),
+    (op("pathKeep", []), [0, 0]),
+    ({**op("pathUnion", [0]), "reopen": True}, region(first, [0, 0, 50, 50])),
+    (op("pathUnion", [0]), region(lambda x, y: first(x, y) or wedge(x, y), [-90, 0, 140, 50])),
 ]
 TASKS = [
     {"seeds": (0, 1000)}, {"seeds": (31, 20)},
@@ -181,6 +219,7 @@ def verify(answers):
     set_cases = dict.fromkeys(SET_OPERATIONS, 0)
     set_points = {name: [] for name in SET_OPERATIONS if name != "pathIntersects"}
     meetings = set()
+    reopened = 0
     for case in generated["cases"]:
         names = [operation["op"] for operation in case["ops"]]
         geometry, rest = names[:len(OPERATIONS)], names[len(OPERATIONS):]
@@ -198,6 +237,9 @@ def verify(answers):
             continue
         for name in set(sets):
             set_cases[name] += 1
+        if any(operation.get("reopen", False) != (operation["op"] in REOPENING) for operation in case["ops"]):
+            yield f"{case['id']}: the marked operations differ from README"
+        reopened += reopens(case["ops"])
         if len(geometry) != len(OPERATIONS) or set(geometry) != set(OPERATIONS):
             yield f"{case['id']}: operation coverage differs from README"
             continue
@@ -247,6 +289,8 @@ def verify(answers):
         yield "more than a tenth of the points lay near an edge"
     if set_cases != SET_OPERATIONS:
         yield f"the shares of the set operations differ from README: {set_cases}"
+    if reopened != REOPENED_CASES:
+        yield f"the share of the reopened operands differs from README: {reopened}"
     if meetings != {True, False}:
         yield "intersects did not give both answers"
     for name, points in set_points.items():

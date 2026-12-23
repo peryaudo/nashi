@@ -8,7 +8,7 @@ import Glibc
 // vertex carries a tag naming the chords it lies on, so that a run of edges on
 // one curve is replaced by that part of the curve. An edge that names no curve
 // stays the straight edge Clipper2 made, so a failed match only loses the curve,
-// within the flattening tolerance.
+// within the error of the chords.
 //
 // Coordinates are scaled by one power of two to below 2, which is exact and
 // keeps products of huge and tiny operands finite.
@@ -132,7 +132,7 @@ struct PathSets {
 
     // The scaled segments of each subpath, without those that are a single point.
     private func contours(of core: PathCore, closingAll: Bool) -> [(curves: [Bezier], closed: Bool)] {
-        core.finiteContours.subpaths.compactMap { subpath in
+        core.finiteContours.subpaths(retracing: true).compactMap { subpath in
             var curves = subpath.curves
             if (closingAll || subpath.closed) && subpath.end != subpath.start {
                 curves.append(Bezier(points: [subpath.end, subpath.start]))
@@ -144,6 +144,29 @@ struct PathSets {
     }
 
     // MARK: - The polygons and their tags
+
+    // The longest second difference of a curve's control points, zero for a line.
+    private static func bend(_ curve: Bezier) -> CGFloat {
+        let p = curve.points
+        return (0..<max(0, p.count - 2)).reduce(0) { max($0, (p[$1] - p[$1 + 1] * 2 + p[$1 + 2]).magnitude) }
+    }
+
+    // The chords of a curve in the area operations: a power of two, at least 16,
+    // that keeps them within a quarter of a path unit of the curve (PathDerived,
+    // "Observed by the fuzzer").
+    private func areaChords(_ curve: Bezier) -> Int {
+        let degree = CGFloat(curve.points.count - 1)
+        if degree < 2 { return 1 }
+        let need = degree * (degree - 1) / 8 * Self.bend(curve) / CGFloat(scalbn(0.25, Int32(-exponent)))
+        var count = 16
+        while count < 4096 && CGFloat(count * count) < need { count *= 2 }
+        return count
+    }
+
+    // The line operations cut finer, within a millionth of the operands' size.
+    private func lineChords(_ curve: Bezier) -> Int {
+        min(4096, max(1, Int((0.75 * Self.bend(curve) / tolerance).squareRoot().rounded(.up))))
+    }
 
     private struct Chord {
         var curve: Int
@@ -176,16 +199,11 @@ struct PathSets {
         var places: [Key: [Int]] = [:]
 
         // Flattens a contour into a polygon, or into an open line.
-        func add(_ contour: [Bezier], closed: Bool, tolerance: CGFloat) -> [NashiClipPoint] {
+        func add(_ contour: [Bezier], closed: Bool, chords cut: (Bezier) -> Int) -> [NashiClipPoint] {
             var ends: [CGPoint] = []
             let first = chords.count
             for curve in contour {
-                let p = curve.points
-                var bend: CGFloat = 0
-                for i in 0..<max(0, p.count - 2) {
-                    bend = max(bend, (p[i] - p[i + 1] * 2 + p[i + 2]).magnitude)
-                }
-                let count = min(4096, max(1, Int((0.75 * bend / tolerance).squareRoot().rounded(.up))))
+                let p = curve.points, count = cut(curve)
                 var start = p[0]
                 for i in 0..<count {
                     let end = i + 1 == count ? p.last! : curve.value(at: CGFloat(i + 1) / CGFloat(count))
@@ -476,13 +494,17 @@ struct PathSets {
             var a = runs[previous], b = runs[i]
             if let first = a.curve { a.to = Self.snapped(a.to, on: mesh.curves[first]) }
             if let second = b.curve { b.from = Self.snapped(b.from, on: mesh.curves[second]) }
-            if let first = a.curve, let second = b.curve,
-               let (s, t) = meeting(mesh.curves[first], a.to, mesh.curves[second], b.from, near: b.start) {
-                a.to = Self.snapped(s, on: mesh.curves[first])
-                b.from = Self.snapped(t, on: mesh.curves[second])
-                joints[i] = mesh.curves[second].value(at: b.from)
+            if let first = a.curve, let second = b.curve {
+                let crossing = [mesh.curves[first], mesh.curves[second]]
+                // Two lines meet exactly; a curve meets where its chord does.
+                if crossing.allSatisfy({ $0.points.count == 2 }),
+                   let (s, t) = meeting(crossing[0], a.to, crossing[1], b.from, near: b.start) {
+                    a.to = Self.snapped(s, on: crossing[0])
+                    b.from = Self.snapped(t, on: crossing[1])
+                    joints[i] = crossing[1].value(at: b.from)
+                }
                 // A crossing with a line along an axis lies on that axis exactly.
-                for line in [mesh.curves[first], mesh.curves[second]] where line.points.count == 2 {
+                for line in crossing where line.points.count == 2 {
                     if line.points[0].x == line.points[1].x { joints[i].x = line.points[0].x }
                     if line.points[0].y == line.points[1].y { joints[i].y = line.points[0].y }
                 }
@@ -503,10 +525,8 @@ struct PathSets {
             var points = [start, end]
             if let number = run.curve, mesh.curves[number].points.count > 2 {
                 points = Self.part(mesh.curves[number], from: run.from, to: run.to)
-                let shift = (start - points[0], end - points[points.count - 1])
+                // The part keeps its inner control points; only its ends move to the joints.
                 points[0] = start
-                points[1] = points[1] + shift.0
-                points[points.count - 2] = points[points.count - 2] + shift.1
                 points[points.count - 1] = end
             }
             if points.allSatisfy({ ($0 - start).magnitude <= Self.slack }) { continue }
@@ -537,8 +557,8 @@ struct PathSets {
     private func loops(_ operation: Operation, _ first: [[Bezier]], _ second: [[Bezier]],
                        rule: CGPathFillRule) -> [Loop] {
         let mesh = Mesh()
-        let subjects = first.map { mesh.add($0, closed: true, tolerance: tolerance) }
-        let clips = second.map { mesh.add($0, closed: true, tolerance: tolerance) }
+        let subjects = first.map { mesh.add($0, closed: true, chords: areaChords) }
+        let clips = second.map { mesh.add($0, closed: true, chords: areaChords) }
         let rings = clip(operation.clipper, rule: rule, mesh: mesh,
                          subjects: subjects, lines: [], clips: clips).closed
         let loops = Self.joined(rings, joints: Self.joints(first + second)).compactMap { ring in
@@ -658,9 +678,9 @@ struct PathSets {
     // For each segment of the line, the parameter intervals inside the mask.
     private func inside(_ line: [[Bezier]], mask: [Loop]) -> [[Interval]] {
         let mesh = Mesh()
-        let lines = line.map { mesh.add($0, closed: false, tolerance: tolerance) }
+        let lines = line.map { mesh.add($0, closed: false, chords: lineChords) }
         let segments = mesh.curves.count, chords = mesh.chords.count
-        let clips = mask.map { mesh.add($0.curves, closed: true, tolerance: tolerance) }
+        let clips = mask.map { mesh.add($0.curves, closed: true, chords: lineChords) }
         let open = clip(NashiClipIntersection, rule: .winding, mesh: mesh,
                         subjects: [], lines: lines, clips: clips).open
 

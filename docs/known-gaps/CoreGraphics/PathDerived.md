@@ -4,12 +4,37 @@
 - 2026-12-19 (spec) The C functions that derive a path (`CGPathCreateCopyByStrokingPath`, `CGPathCreateCopyByDashingPath`, `CGPathCreateCopyByUnioningPath`, `CGPathIntersectsPath` and the others cited in `docs/spec/CoreGraphics/PathDerived.md`, "Sources") have no `api-docs` entry: their pages show an Objective-C declaration only, and the thirteen members of `CGPath` cover what they do.
 
 - 2026-12-22 (set operations) `make conform FILTER=CoreGraphics/PathDerived` judges the area on the
-  target: public 328/360 PASS. The 32 that do not pass are named below.
+  target: public 328/360 PASS.
+- 2026-12-23 (close then segment) public 329/360 PASS. The 31 that do not pass are named below.
+
+## Segment after a close
+
+What a set operation or `normalized` does with a line, quadratic or cubic that follows a close
+without a move between them is open; no rule is searched for. The target goes on from the closed
+subpath's start through its last point to the segment, which agrees with what the simulator
+recorded for the seeds 1006, 1013 and 1015 and not for the three below. The path fuzzer gives no
+such operand to these operations (`fuzz/CoreGraphics/README.md`, "Refusals and exclusions").
+
+The three cases are `s1003`, `s1009` and `s1012` of commit c7a50c93a0 and are not in the tree. The
+operands are those of the fuzzer's seed, cut to the operations named; the recorded answers are as
+`docs/spec/CoreGraphics/PathDerived.md`, "Observed by the fuzzer", gives them. A transform is
+written `[a b c d tx ty]`.
+
+- `s1003`: `addRect((-4, 69, -80, 20))` under `[2 0 0 0.5 0 0]`, `addLine(to: (79, 42))`,
+  `normalized(using: .evenOdd)`. Oracle: the box of the rectangle alone. Target: box
+  (-168, 34.5, 247, 10), which reaches the line's end.
+- `s1009`: `addRect((3, -84, 90, -80))`, `addQuadCurve(to: (-33, 71), control: (-79, -42))`,
+  `intersection(_:using: .evenOdd)` with `addRect((-76, -16, -35, -10))` under
+  `[0.866 0.5 -0.5 0.866 3 4]`. Oracle: a box from x = 3, the last point before the close, to where
+  the line from there to the control point meets the other rectangle. Target: an empty path.
+- `s1012`: `addRect((-99, -7, 45, 45))`, `addCurve(to: (-81, -16), control1: (1, -64), control2:
+  (12, -42))` under `[0 1 -1 0 5 9]`, winding rule. Oracle: the box reaches x = 69, the cubic's
+  first control point. Target: box (-99, -72, 137.852012, 110), which ends at the curve.
 
 ## Set operations
 
 The set operations, the line operations, `intersects` and `componentsSeparated` work by Clipper2 on
-curves flattened to a millionth of the operands' size. Every probe of theirs that differs is listed
+curves cut into chords (`docs/spec/CoreGraphics/PathDerived.md`, "Implemented rules"). Every probe of theirs that differs is listed
 here with what the oracle records and what the target gives. Paths are written as move, line, curve
 and close.
 
@@ -38,9 +63,6 @@ boxes agree. What no rule covers:
 
 Values.
 
-- `set_intersection_circles`: oracle box (0, -86.512562, 100, 173.025124), target
-  (0, -86.62178, 100, 173.243561), where the two circles of cubics cross. Apple's curves here are
-  coarser.
 - `set_subtracting_sliver_nano`: the oracle's sliver is 9.4991229e-8 wide (`widthBits`
   `3e797fbf60000000`), the target's 1e-9 (`3e112e0be826d695`), the displacement of the operands.
 - `normalize_equal_winding`: oracle `isRect` false for the union of two equal rectangles, target true.
@@ -52,7 +74,7 @@ Values.
   target does not.
 
 Nearly touching curves. Operands whose curves nearly run along one another, such as a circle and the
-same circle turned by 1e-9, give a region right within the flattening tolerance, but as thousands of
+same circle turned by 1e-9, give a region right within the error of the chords, but as many
 short elements. Slivers between curves thinner than that tolerance may be lost or kept. No probe
 records such inputs.
 

@@ -158,9 +158,20 @@ struct PathCore {
         var end: CGPoint { curves.last?.points.last ?? start }
     }
 
-    var subpaths: [Subpath] {
+    var subpaths: [Subpath] { subpaths(retracing: false) }
+
+    // A segment right after a close starts a new subpath at the closed one's
+    // start; the set operations first go on to its last point before the close.
+    func subpaths(retracing: Bool) -> [Subpath] {
         var result: [Subpath] = []
         var current: Subpath?
+        func resumed(_ subpath: Subpath) -> Subpath {
+            var next = Subpath(start: subpath.start)
+            if retracing && subpath.end != subpath.start {
+                next.curves.append(Bezier(points: [subpath.start, subpath.end]))
+            }
+            return next
+        }
         for element in elements {
             switch element {
             case .move(let p):
@@ -175,19 +186,19 @@ struct PathCore {
             case .line(let p):
                 if let subpath = current, subpath.closed {
                     result.append(subpath)
-                    current = Subpath(start: subpath.start)
+                    current = resumed(subpath)
                 }
                 if let start = current?.end { current?.curves.append(Bezier(points: [start, p])) }
             case .quad(let c, let p):
                 if let subpath = current, subpath.closed {
                     result.append(subpath)
-                    current = Subpath(start: subpath.start)
+                    current = resumed(subpath)
                 }
                 if let start = current?.end { current?.curves.append(Bezier(points: [start, c, p])) }
             case .cubic(let a, let b, let p):
                 if let subpath = current, subpath.closed {
                     result.append(subpath)
-                    current = Subpath(start: subpath.start)
+                    current = resumed(subpath)
                 }
                 if let start = current?.end { current?.curves.append(Bezier(points: [start, a, b, p])) }
             }

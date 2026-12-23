@@ -142,8 +142,11 @@ private func setCase(_ seed: Int) -> [[String: Any]] {
          "values": [random.pick(["0", "1"])]] as [String: Any]
     }
     var before: [[String: Any]] = [], after: [[String: Any]] = []
-    for operation in chosen {
-        let unary = ["pathNormalized", "pathComponents"].contains(operation["op"] as! String)
+    for var operation in chosen {
+        let name = operation["op"] as! String
+        // What these give for a segment right after a close is not known (README, "Refusals and exclusions").
+        if !["pathIntersects", "pathComponents"].contains(name) { operation["reopen"] = true }
+        let unary = ["pathNormalized", "pathComponents"].contains(name)
         if unary && random.pick([true, false]) { before.append(operation) } else { after.append(operation) }
     }
     var second = [shape(&random, ["pathMove", "pathMove", "pathRect", "pathArc"])]
