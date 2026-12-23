@@ -79,3 +79,4 @@ Their pages name no iOS, so `availability.iOS` is null and they have no compile 
   bounds and with bounds of 10.5 x 0.25. The target skips drawing on empty bounds and rounds the pixel size
   up. Inputs: those bounds, then whether `draw(in:)` is called, its clip bounding box and the size of
   `contents`.
+- Review finding open, not verified against the oracle: `Sources/QuartzCore/CALayer.swift`:372: display() and a commit of a marked standalone CALayer whose contents the app assigned: inputs are a plain layer in a shown window with contents set to a CGImage, then setNeedsDisplay() and CATransaction.flush(), recording whether contents is still that image. The target replaces it with a blank image.
