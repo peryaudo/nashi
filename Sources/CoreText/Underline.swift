@@ -16,63 +16,87 @@ internal struct PlacedGlyph {
     let end: CGFloat
 }
 
-/// The bands of an underline, as points below the baseline, and the dashes along it.
+/// A line of an underline: how far below the baseline it begins and ends.
+private struct UnderlineBand {
+    let top: CGFloat
+    let bottom: CGFloat
+    /// The points the line is counted as, which it keeps clear of glyphs on either side.
+    let margin: CGFloat
+}
+
 private struct UnderlineShape {
-    let bands: [(top: CGFloat, bottom: CGFloat)]
-    /// Lengths on and off in turn, and how far into them the underline starts.
-    let dashes: (lengths: [CGFloat], phase: CGFloat)?
+    let bands: [UnderlineBand]
+    /// Lengths on and off in turn, counted from x zero.
+    let dashes: [CGFloat]?
+    /// Whether the style is `single`, with or without a pattern.
+    let isSingle: Bool
 
     /// `thickness` is the font's, and `position` how far below the baseline it puts an underline.
-    /// Nil where the style draws nothing.
-    init?(style: Int32, thickness: CGFloat, position: CGFloat, member: String) {
-        let lines = style & 0xF
-        let pattern = style & ~0xF
-        guard lines != 0 else { return nil }
-        let unit = thickness.rounded(.up)
-        let width: CGFloat
-        let height: CGFloat
-        switch lines {
-        case 1, 2:
-            width = (CGFloat(lines) * thickness).rounded(.up)
-            height = width
-        case 9:
-            // A double line with dots draws nothing.
-            if pattern == 0x100 { return nil }
-            width = (0.75 * thickness).rounded()
-            height = 3 * width
-        default: nashiUnimplemented(member)
+    /// `offset` is the baseline offset of the text and `descent` what the line then has below its
+    /// baseline. Nil where the style draws nothing.
+    init?(style: Int32, thickness: CGFloat, position: CGFloat, offset: CGFloat, descent: CGFloat,
+          member: String) {
+        let lines = style & 7
+        let double = style & 8 != 0
+        let pattern = style & 0x700
+        // The one other bit observed, 0x20, changes nothing.
+        guard style & ~0x72F == 0 else { nashiUnimplemented(member) }
+        guard lines != 0 else {
+            guard !double else { nashiUnimplemented(member) }
+            return nil
         }
-        // It hangs one thickness below the baseline, or lower so as to reach the font's position.
-        let top = max(unit, position.rounded(.down) - height)
-        bands = lines == 9 ? [(top, top + width), (top + height - width, top + height)] : [(top, top + height)]
-        guard pattern != 0 else {
+        guard lines <= 5, !double || lines <= 2 else { nashiUnimplemented(member) }
+        isSingle = lines == 1 && !double
+        let whole = thickness.rounded(.up)
+        let unit: CGFloat
+        if isSingle {
+            // A stroke of the font's thickness, one and a half thicknesses below the baseline or
+            // as much lower as ends at the font's position. A raised text takes it up, but not
+            // above the descent left to the line, nor above the baseline.
+            let center = max(1.5 * whole, position.rounded(.down) - whole / 2)
+            let moved = max(center - offset, min(descent.rounded(.down) - whole / 2, center - 2), 0)
+            bands = [UnderlineBand(top: moved - thickness / 2, bottom: moved + thickness / 2, margin: whole)]
+            unit = whole
+        } else {
+            guard offset <= 0 else { nashiUnimplemented(member) }
+            let width = double ? (0.75 * CGFloat(lines) * thickness).rounded()
+                : lines == 2 ? 2 * thickness : (CGFloat(lines) * thickness).rounded(.down)
+            let margin = width.rounded(.up)
+            let height = double ? 3 * width : margin
+            let top = max(whole, position.rounded(.down) - height) - offset
+            let tops = double ? [top, top + 2 * width] : [top]
+            bands = tops.map { UnderlineBand(top: $0, bottom: $0 + width, margin: margin) }
+            unit = double ? width : margin / CGFloat(lines)
+        }
+        let measures: [CGFloat]
+        switch pattern {
+        case 0:
             dashes = nil
             return
-        }
-        guard lines == 1 else { nashiUnimplemented(member) }
-        let measures: ([CGFloat], CGFloat)
-        switch pattern {
-        case 0x100: measures = ([3, 3], 2)
-        case 0x200: measures = ([9, 5], 1)
-        case 0x300: measures = ([9, 3, 3, 3], 1)
-        case 0x400: measures = ([9, 3, 3, 3, 3, 3], 1)
+        case 0x100: measures = [3, 3]
+        case 0x200: measures = [10, 5]
+        case 0x300: measures = [10, 3, 3, 3]
+        case 0x400: measures = [10, 3, 3, 3, 3, 3]
         default: nashiUnimplemented(member)
         }
-        dashes = (measures.0.map { $0 * unit }, measures.1 * unit)
+        guard lines <= 2 else { nashiUnimplemented(member) }
+        dashes = measures.map { $0 * unit }
     }
 
     /// The stretches of `from..<to` that are painted.
     func painted(from: CGFloat, to: CGFloat, member: String) -> [(CGFloat, CGFloat)] {
         guard let dashes else { return [(from, to)] }
-        let period = dashes.lengths.reduce(0, +)
+        let period = dashes.reduce(0, +)
         // A bound on the work of a line of any width.
         guard period > 0, (to - from) / period < 100_000 else { nashiUnimplemented(member) }
         var found: [(CGFloat, CGFloat)] = []
-        var start = from - dashes.phase
+        var start = (from / period).rounded(.down) * period
         while start < to {
-            for (index, length) in dashes.lengths.enumerated() {
-                if index % 2 == 0, min(start + length, to) > max(start, from) {
-                    found.append((max(start, from), min(start + length, to)))
+            for (index, length) in dashes.enumerated() {
+                // A dash covers every point it enters.
+                let first = max(start.rounded(.down), from), last = min((start + length).rounded(.up), to)
+                if index % 2 == 0, last > first {
+                    found.append((first, last))
                 }
                 start += length
             }
@@ -145,6 +169,22 @@ private func trailingStart(_ text: String) -> Int {
     return index
 }
 
+/// What is left of `piece` between the gaps, which are in the order of their beginnings. A scrap
+/// beside a gap that is shorter than `margin` is not drawn.
+private func clear(_ piece: (CGFloat, CGFloat), of gaps: [(CGFloat, CGFloat)],
+                   margin: CGFloat) -> [(CGFloat, CGFloat)] {
+    var from = piece.0
+    var cut = false
+    var found: [(CGFloat, CGFloat)] = []
+    for gap in gaps where gap.1 > from && gap.0 < piece.1 {
+        if gap.0 - from >= margin { found.append((from, gap.0)) }
+        from = gap.1
+        cut = true
+    }
+    if from < piece.1, !cut || piece.1 - from >= margin { found.append((from, piece.1)) }
+    return found
+}
+
 internal func drawUnderlines(_ line: CTLine, _ placed: [PlacedGlyph], _ context: CGContext, member: String) {
     guard line.attributes.contains(where: { $0.underline != 0 }) else { return }
     let matrix = context.textMatrix
@@ -164,28 +204,19 @@ internal func drawUnderlines(_ line: CTLine, _ placed: [PlacedGlyph], _ context:
     for stretch in stretches {
         let asked = stretch.map { line.attributes[$0.glyph.cluster] }
         guard asked[0].underline != 0 else { continue }
-        // Neither a scaled or turned text matrix nor a raised underline is explained.
-        guard matrix.a == 1, matrix.b == 0, matrix.c == 0, matrix.d == 1, asked[0].baselineOffset <= 0 else {
-            nashiUnimplemented(member)
-        }
+        let offset = asked[0].baselineOffset
         let thickness = asked.map { CTFontGetUnderlineThickness($0.font) }.max()!
         let position = asked.map { -CTFontGetUnderlinePosition($0.font) }.max()!
+        let descent = asked.map { max(0, CTFontGetDescent($0.font) - offset) }.max()!
         guard let shape = UnderlineShape(style: asked[0].underline, thickness: thickness, position: position,
-                                         member: member) else { continue }
-        // The underline skips what the glyphs put in its way, by its own height on either side.
-        let low = -shape.bands.last!.bottom, high = -shape.bands[0].top
-        let margin = shape.bands.last!.bottom - shape.bands[0].top
-        var gaps: [(CGFloat, CGFloat)] = []
-        for item in stretch {
-            let glyph = item.glyph
-            let at = CGAffineTransform(translationX: item.start + glyph.offset.x * glyph.scale,
-                                       y: glyph.offset.y * glyph.scale)
-            let outline = line.attributes[glyph.cluster].font.outline(glyph.glyph, of: glyph.face, applying: at)
-            if let covered = ink(outline, low: low, high: high) {
-                gaps.append((covered.0 - margin, covered.1 + margin))
-            }
+                                         offset: offset, descent: descent, member: member) else { continue }
+        // A text matrix that scales both ways alike moves the underline and leaves its thickness;
+        // it is observed with a plain single underline only.
+        let scale = matrix.a
+        guard matrix.b == 0, matrix.c == 0, matrix.d == scale, scale > 0,
+              scale == 1 || shape.isSingle && shape.dashes == nil && offset == 0 else {
+            nashiUnimplemented(member)
         }
-        gaps.sort { $0.0 < $1.0 }
         // Neighbors of one color are one rectangle, so that no seam shows between them.
         var colored: [(color: CGColor?, from: CGFloat, to: CGFloat)] = []
         for (item, asked) in zip(stretch, asked) {
@@ -199,28 +230,37 @@ internal func drawUnderlines(_ line: CTLine, _ placed: [PlacedGlyph], _ context:
                 colored.append((color, item.start, item.end))
             }
         }
-        let whole = shape.painted(from: stretch[0].start, to: stretch.map(\.end).max()!, member: member)
-        let origin = CGPoint(x: matrix.tx, y: matrix.ty + asked[0].baselineOffset)
-        for (number, run) in colored.enumerated() {
-            // A run of another color begins on the whole point its first glyph is drawn from, over
-            // the one before it, so that no seam shows between them.
-            let start = number == 0 ? run.from : (origin.x + run.from).rounded(.down) - origin.x
-            for dash in whole {
-                var from = max(dash.0, start)
-                let to = min(dash.1, run.to)
-                var pieces: [(CGFloat, CGFloat)] = []
-                for gap in gaps where gap.1 > from && gap.0 < to {
-                    if gap.0 > from { pieces.append((from, gap.0)) }
-                    from = gap.1
+        for band in shape.bands {
+            // The underline skips what the glyphs put in its line's way.
+            let middle = -(band.top + band.bottom) / 2
+            var gaps: [(CGFloat, CGFloat)] = []
+            for item in stretch {
+                let glyph = item.glyph
+                let at = CGAffineTransform(translationX: item.start + glyph.offset.x * glyph.scale,
+                                           y: glyph.offset.y * glyph.scale + offset)
+                let outline = line.attributes[glyph.cluster].font.outline(glyph.glyph, of: glyph.face, applying: at)
+                if let covered = ink(outline, low: middle - band.margin / 2, high: middle + band.margin / 2) {
+                    gaps.append((matrix.tx + covered.0 - band.margin, matrix.tx + covered.1 + band.margin))
                 }
-                if from < to { pieces.append((from, to)) }
-                for piece in pieces {
-                    for band in shape.bands {
-                        let left = origin.x + piece.0, right = origin.x + piece.1
-                        let top = origin.y - band.top, bottom = origin.y - band.bottom
-                        rects.append((run.color, (origin, [
-                            (0, [CGPoint(x: left, y: bottom)]), (1, [CGPoint(x: right, y: bottom)]),
-                            (1, [CGPoint(x: right, y: top)]), (1, [CGPoint(x: left, y: top)]), (4, []),
+            }
+            // No gap is observed under a scaling text matrix.
+            guard scale == 1 || gaps.isEmpty else { nashiUnimplemented(member) }
+            gaps.sort { $0.0 < $1.0 }
+            // The stroke's middle moves with the text matrix and its thickness does not.
+            let half = (band.bottom - band.top) / 2
+            let center = matrix.ty - (band.top + half) * scale
+            for (number, run) in colored.enumerated() {
+                // A run of another color begins on the whole point its first glyph is drawn from,
+                // over the one before it. Each ends on a whole point.
+                var from = matrix.tx + run.from * scale
+                if number > 0 { from = from.rounded(.down) }
+                let to = (from + (run.to - run.from) * scale).rounded(.up)
+                for dash in shape.painted(from: from, to: to, member: member) {
+                    for piece in clear(dash, of: gaps, margin: band.margin) {
+                        rects.append((run.color, (CGPoint(x: matrix.tx, y: matrix.ty + offset), [
+                            (0, [CGPoint(x: piece.0, y: center - half)]), (1, [CGPoint(x: piece.1, y: center - half)]),
+                            (1, [CGPoint(x: piece.1, y: center + half)]), (1, [CGPoint(x: piece.0, y: center + half)]),
+                            (4, []),
                         ])))
                     }
                 }

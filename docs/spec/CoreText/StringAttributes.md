@@ -132,35 +132,44 @@ Stroke
   foreground color, else black, also with from-context; with width 0 it paints nothing (`stroke_*`).
 
 Underline
-- O15. `[]`, 0x20 and a pattern without a style draw nothing (`underline_none_and_unknown`,
-  `underline_modifier_alone_and_thick`); 4 draws a line of 37 rows at 128 points.
-- O16. With the font's thickness T and its distance P below the baseline, the underline of `single` is T
-  rounded up thick, of `thick` 2T rounded up, of `double` two lines and a gap of 0.75 T rounded each. Its top is
-  T rounded up below the baseline, or higher than that lower so that its bottom is P rounded down. This rule
-  is read from `underline_single_two_sizes`, `underline_thick_and_double`, `underline_other_faces`.
-- O17. It spans the advances, kern and tracking included, without the trailing white space
-  (`underline_extent_*`), takes each run's color, and the thickness and place of the largest of the line's
-  fonts (`underline_across_two_colors`, `underline_across_two_sizes`). Superscript leaves it, a lowered baseline
-  moves it down with the glyphs (`underline_with_superscript`, `underline_with_baseline_offset`).
+- O15. The bits of the value: 1 to 5 in the low three give that many thicknesses, 8 makes a double line, 0x100 to
+  0x400 the pattern; 0x20 changes nothing, and with no low bit nothing is drawn (`underline_none_and_unknown`,
+  `underline_modifier_alone_and_thick`).
+- O16. With the font's thickness T, C = T rounded up and P its position below the baseline: `single` is a stroke T
+  wide whose middle is 1.5 C below the baseline, or P rounded down less C/2 where that is lower. `thick` is 2T
+  wide and `double` two lines and a gap of 0.75 T rounded, both from C below the baseline, or higher than that
+  lower so that they end at P rounded down. 3, 4 and 5 gave 3T, 4T and 5T rounded down at 128 points of Liberation
+  Sans (`underline_single_two_sizes`, `underline_thick_and_double`, `underline_other_faces`).
+- O17. It spans the advances, kern and tracking included, without the trailing white space, ends on a whole point
+  (`underline_extent_*`, `underline_patterns`, `underline_under_scaling`), takes each run's color, and the
+  thickness and place of the largest of the line's fonts (`underline_across_two_colors`,
+  `underline_across_two_sizes`). Superscript leaves it.
 - O18. Its color is the underline color, else the foreground color, else black; with from-context it is the
   context's stroke color whatever the attributes say (`underline_color_*`).
-- O19. Under "gyp" nothing is painted 2 points from the start: the underline skips descenders
-  (`underline_beside_descenders`).
-- O20. At 128 points the patterns of `single`, in units of the thickness rounded up, are on and off lengths
-  3 3 (starting 2 units in), 9 5, 9 3 3 3 and 9 3 3 3 3 3 (each 1 unit in) (`underline_patterns`).
-  `double` with dots draws nothing (`underline_modifier_alone_and_thick`).
+- O19. Each line of it keeps its own width, counted as whole points, clear of the glyphs' ink within that line on
+  either side, and a scrap left between gaps is not drawn (`underline_beside_descenders`).
+- O20. Dashes are counted from x 0 of the context, not from the text, and cover every point they enter. In units
+  of C for `single`, of half the thick width in whole points, and of the double line's width: 3 3, 10 5,
+  10 3 3 3 and 10 3 3 3 3 3 (`underline_patterns`).
+- O21. A baseline offset b moves a `single` underline by b, down for a negative one; a raised one stops at the
+  descent left to the line (rounded down, less C/2, and at most 2 points above the unraised middle) and at the
+  baseline (`underline_with_baseline_offset`, `frame_draw_underline_and_offset`).
+- O22. Under a text matrix that scales both ways alike the middle of a `single` underline scales and its
+  thickness does not (`underline_under_scaling`).
 
 ## Not probed
 
 Nashi takes the following without an observation.
-- The gap the underline leaves around a descender is its own height on either side; only one column is recorded.
 - `clig`, `dlig` and `hlig` are turned off with `liga` for ligature 0 and tracking; 2 is taken as 1.
 - A superscript between -1 and 1 does nothing; a text that spells no number reads as 0.
 - A color of another kind under a stroke or underline name, a `UIFont` of the system or with descriptor
   settings, and the keys of paragraph style, writing direction, attachment, language and run delegate trap.
 - Where both Core Text's and UIKit's key give a color or offset, Core Text's is taken.
-- Underlines of values other than 0, 0x20, `single`, `thick`, `double` and the cases of O20, patterns of `thick`
-  and `double`, raised underlines and those under a text matrix that scales or turns trap.
+- A scrap between gaps counts as one when shorter than the line; only scraps of about 1 point and of 9 points and
+  more are recorded.
+- Underline values with other bits, 6 and 7, double with more than two, patterns of more than two thicknesses,
+  thick and double raised, a scaling text matrix with anything but a plain single underline clear of glyphs, and
+  a turning, shearing or unevenly scaling one trap. Values 3 to 5 are recorded at one size and face.
 - Separators take the kern or tracking of their character; the trailing width of a line with negative tracking
   and white space is the spaces' advances.
 
