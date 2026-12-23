@@ -171,6 +171,20 @@ Values and identity:
 - A file URL that names a FIFO or a socket gives nil on the target.
 - What a finalize that fails leaves in a consumer: the target writes nothing.
 
+## Asked after the first answers
+
+Probe names are under `CoreGraphics/LayersAndConsumers`; no answer is recorded here yet.
+
+- Layers of contexts made by `UIGraphicsImageRenderer`, `UIGraphicsBeginImageContextWithOptions`
+  and a view's `draw(_:)`, at scales 1 and 2: size, CTM, clip and the pixels at a fractional edge
+  (`ctm_scaled_source`).
+- A layer of an alpha-only context drawn with a fill color set (`context_format_gray_alpha`).
+- The count of every `putBytes` call after one that takes more than offered
+  (`callbacks_overreported_writes`).
+- The `rawValue` of each case's `id` (`tone_info_identifiers`).
+- `Finalize` for a web URL (`url_unwritable`) and without `putBytes`
+  (`callbacks_without_writer_finalized`, which never releases the consumer).
+
 ## Ended the process
 
 - A `CGDataConsumer` made by `init(info:cbks:)` with `putBytes` nil, a `releaseConsumer` and a

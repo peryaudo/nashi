@@ -15,6 +15,16 @@ func probe_CoreGraphics_LayersAndConsumers_callbacks_large_image(_ r: Recorder) 
     func bitmap(_ width: Int, _ height: Int) -> CGContext {
         CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     }
+    func contents(_ data: NSMutableData) -> [UInt8] {
+        data.length == 0 ? [] : [UInt8](UnsafeRawBufferPointer(start: data.bytes, count: data.length))
+    }
+    func reference(_ image: CGImage) -> [UInt8] {
+        let data = NSMutableData()
+        let destination = CGImageDestinationCreateWithData(data as CFMutableData, "public.png" as CFString, 1, nil)!
+        CGImageDestinationAddImage(destination, image, nil)
+        _ = CGImageDestinationFinalize(destination)
+        return contents(data)
+    }
     func write(_ image: CGImage, _ consumer: CGDataConsumer) -> Bool {
         let destination = CGImageDestinationCreateWithDataConsumer(consumer, "public.png" as CFString, 1, nil)!
         CGImageDestinationAddImage(destination, image, nil)
@@ -44,6 +54,7 @@ func probe_CoreGraphics_LayersAndConsumers_callbacks_large_image(_ r: Recorder) 
         r.record("finalized", write(image, consumer))
     }
     r.record("severalCalls", log.counts.count > 1)
-    r.record("largestCall", log.counts.max())
+    // The length of the file is the encoder's own, so only the equality is recorded.
+    r.record("largestCallIsWholeFile", log.counts.max() == reference(image).count)
     withExtendedLifetime((source, log)) {}
 }

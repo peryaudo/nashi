@@ -49,5 +49,11 @@ func probe_CoreGraphics_LayersAndConsumers_callbacks_overreported_writes(_ r: Re
         r.record("finalized", write(image, consumer))
     }
     r.record("askedExactlyAll", log.counts.reduce(0, +) == total)
+    r.record("calls", log.counts.count)
+    r.record("counts", log.counts.prefix(8).map { count -> String in
+        if count == total { return "whole" }
+        if count > 0 && count < total { return "whole-\(total - count)" }
+        return "\(count)"
+    })
     withExtendedLifetime(log) {}
 }

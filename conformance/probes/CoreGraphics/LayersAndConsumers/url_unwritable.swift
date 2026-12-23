@@ -20,7 +20,11 @@ func probe_CoreGraphics_LayersAndConsumers_url_unwritable(_ r: Recorder) {
         CGImageDestinationAddImage(destination, image, nil)
         return CGImageDestinationFinalize(destination)
     }
-    r.record("webURL", CGDataConsumer(url: URL(string: "https://example.invalid/a.png")! as CFURL) != nil)
+    let web = CGDataConsumer(url: URL(string: "https://example.invalid/a.png")! as CFURL)
+    r.record("webURL", web != nil)
+    if let web {
+        r.record("webFinalized", write(picture(), web))
+    }
     let folder = FileManager.default.temporaryDirectory.appendingPathComponent("nashi-consumer-missing-folder")
     try? FileManager.default.removeItem(at: folder)
     let file = folder.appendingPathComponent("a.png")
