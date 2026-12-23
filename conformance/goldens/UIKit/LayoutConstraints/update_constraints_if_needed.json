@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/update_constraints_if_needed",
+  "records": [
+    {
+      "key": "clean",
+      "kind": "value",
+      "value": ["update:child", "update:parent"]
+    },
+    {
+      "key": "requested",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": ["update:child", "update:parent"]
+    },
+    {
+      "key": "needs",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf929db42ea5639c1bcce970cf350fa789ea83769fd11a6c4f67b98ee22f3577"
+}

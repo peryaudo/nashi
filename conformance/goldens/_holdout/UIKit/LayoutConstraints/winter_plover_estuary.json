@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/winter_plover_estuary",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [0.333333, 28.0, 14.333333, 21.0]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [44.333333, -1.333333, 12.666667, 8.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f5efcc41a1ed5957025ef1fe71cef70cb62f1781ad1527dc9651f52f34e69ea"
+}

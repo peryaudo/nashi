@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/LayoutConstraints/margins_without_safe_area_or_system_minimum",
+  "records": [
+    {
+      "key": "defaultRoot",
+      "kind": "value",
+      "value": [62.0, 16.0, 34.0, 16.0]
+    },
+    {
+      "key": "defaultChild",
+      "kind": "value",
+      "value": [70.0, 8.0, 42.0, 8.0]
+    },
+    {
+      "key": "childWithoutSafeArea",
+      "kind": "value",
+      "value": [8.0, 8.0, 8.0, 8.0]
+    },
+    {
+      "key": "withoutMinimum",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "withoutBoth",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31f27c0f6ded49d3d1d86af0d501fc3cfceb6aa231f383a3ce88753ce88832cb"
+}

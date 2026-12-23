@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/update_and_layout_pass_order_in_window",
+  "records": [
+    {
+      "key": "needsBefore",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["update:grandchild", "update:child", "update:parent", "layout:parent"]
+    },
+    {
+      "key": "needsAfter",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "secondPass",
+      "kind": "value",
+      "value": ["layout:parent"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "897c4cf3fbb994b72001e5dccf4e4c814f8226f3553ece88bc1c943de629f1cc"
+}

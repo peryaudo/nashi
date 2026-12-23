@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/quiet_falcon_bluff",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [57.0, 71.0, 266.0, 160.0]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [-14.0, 51.0, 67.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0937ba5321c63e9d97001a80f5e270cea652c1d8e9fd9cab7ccaf923a4a7d8b"
+}

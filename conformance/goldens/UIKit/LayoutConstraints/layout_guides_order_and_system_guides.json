@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/LayoutConstraints/layout_guides_order_and_system_guides",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["two", "one"]
+    },
+    {
+      "key": "freshIdentifier",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "freshOwner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSafe",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "afterMargins",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "safeIdentifier",
+      "kind": "value",
+      "value": "UIViewSafeAreaLayoutGuide"
+    },
+    {
+      "key": "marginsIdentifier",
+      "kind": "value",
+      "value": "UIViewLayoutMarginsGuide"
+    },
+    {
+      "key": "owners",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "469260bb069d69f5bd97734dbdfc2b0ef26c7b7e016b82e1f82c439c35209f27"
+}

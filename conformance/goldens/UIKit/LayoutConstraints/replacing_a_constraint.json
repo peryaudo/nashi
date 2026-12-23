@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/replacing_a_constraint",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [0.0, 10.0, 30.0, 30.0]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [0.0, 10.0, 30.0, 30.0]
+    },
+    {
+      "key": "laidOut",
+      "kind": "value",
+      "value": [0.0, 10.0, 30.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ccc743c54e49a4a800272d74fac91b47e4e247370b51ddf94559cff74b4a98f"
+}

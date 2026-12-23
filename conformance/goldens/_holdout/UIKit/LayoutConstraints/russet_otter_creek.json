@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/LayoutConstraints/russet_otter_creek",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": -6.0,
+        "first": "a",
+        "firstAttribute": 4,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": -1,
+        "second": "b",
+        "secondAttribute": 3
+      }
+    },
+    {
+      "key": "single",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 18.0,
+        "first": "b",
+        "firstAttribute": 8,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "secondAnchors",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c1ceb442fee03401eadb6a78eaff66dd1c129a038970b68eb43e2a1872ab663"
+}

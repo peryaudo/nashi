@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/violet_siskin_clearing",
+  "records": [
+    {
+      "key": "insets",
+      "kind": "value",
+      "value": [0.0, 12.0, 50.0, 0.0]
+    },
+    {
+      "key": "pinned",
+      "kind": "value",
+      "value": [12.0, 0.0, 138.0, 100.0]
+    },
+    {
+      "key": "margins",
+      "kind": "value",
+      "value": [8.0, 20.0, 58.0, 8.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79cca0a2e2645468d0885df07a806958d38737937b0699f1e5e07131d5b48d70"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/LayoutConstraints/fitting_priorities_and_target_size",
+  "records": [
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [
+        [120.0, 70.0],
+        [120.0, 70.0],
+        [120.0, 70.0],
+        [120.0, 70.0]
+      ]
+    },
+    {
+      "key": "defaultPriorities",
+      "kind": "value",
+      "value": [120.0, 70.0]
+    },
+    {
+      "key": "compressed",
+      "kind": "value",
+      "value": [60.0, 40.0]
+    },
+    {
+      "key": "expanded",
+      "kind": "value",
+      "value": [210.0, 100.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c434ba94c31e4ff977f01eb3b430a3c3fc92a095a431cabf409e7264e34561a9"
+}

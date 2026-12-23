@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/fitting_size_without_constraints",
+  "records": [
+    {
+      "key": "compressed",
+      "kind": "value",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "expanded",
+      "kind": "value",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "target",
+      "kind": "value",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [0.0, 0.0, 80.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f3b0652651335d3854c1af08fd74ee47530fcbfbf361b02f183578b73f2668c"
+}

@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/LayoutConstraints/attribute_raw_values",
+  "records": [
+    {
+      "key": "left",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "trailing",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "centerX",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "centerY",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "lastBaseline",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "firstBaseline",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "leftMargin",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "rightMargin",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "topMargin",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "bottomMargin",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "leadingMargin",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "trailingMargin",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "centerXWithinMargins",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "centerYWithinMargins",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "notAnAttribute",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "below",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "above",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zeroIsNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0834c44503c93a8b9ae88a24a6219162511f84ec6d9aa35654866da1e6871b8"
+}

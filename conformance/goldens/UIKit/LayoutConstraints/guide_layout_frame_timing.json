@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/LayoutConstraints/guide_layout_frame_timing",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [
+        [15.0, 25.0, 70.0, 80.0]
+      ]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [15.0, 25.0, 70.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "136c81ce909d3a0df82cccf1a34349387042044aa03b478e4b8dee859626f49c"
+}

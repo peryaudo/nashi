@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/LayoutConstraints/removal_from_superview",
+  "records": [
+    {
+      "key": "active",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "parentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ownCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "activeAgain",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "parentCountAgain",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e127a7bd3378bb810f3fa456d45e0bc75e3815daf8ffe92501c0f8af6546b797"
+}

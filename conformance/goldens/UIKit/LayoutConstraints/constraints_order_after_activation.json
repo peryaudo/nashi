@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/constraints_order_after_activation",
+  "records": [
+    {
+      "key": "oneByOne",
+      "kind": "value",
+      "value": [3.0, 1.0, 2.0, 4.0]
+    },
+    {
+      "key": "afterDeactivate",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "batch",
+      "kind": "value",
+      "value": [4.0, 2.0, 1.0, 3.0]
+    },
+    {
+      "key": "allActive",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ee16513e3ba041f2d4ad2d17100f2f1e4cf0151257639ce8f80d13e29d0dd51"
+}

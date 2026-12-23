@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/alignment_rect_conversion",
+  "records": [
+    {
+      "key": "toAlignment",
+      "kind": "value",
+      "value": [32.0, 41.0, 64.0, 76.0]
+    },
+    {
+      "key": "toFrame",
+      "kind": "value",
+      "value": [28.0, 39.0, 76.0, 84.0]
+    },
+    {
+      "key": "plainAlignment",
+      "kind": "value",
+      "value": [30.0, 40.0, 70.0, 80.0]
+    },
+    {
+      "key": "plainInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15802b8ccbc566fc6c174686b17a5cdd22c2a680706a5c9ca12e4c61880cf931"
+}

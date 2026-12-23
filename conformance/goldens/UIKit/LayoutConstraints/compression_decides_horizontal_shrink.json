@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/LayoutConstraints/compression_decides_horizontal_shrink",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [
+          [0.0, 0.0, 10.0, 20.0],
+          [10.0, 0.0, 80.0, 20.0]
+        ],
+        [
+          [0.0, 0.0, 60.0, 20.0],
+          [60.0, 0.0, 30.0, 20.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25d357cf7bce9bab3764e22cba62535d2368143f9090c293c3cfc57293d00e45"
+}

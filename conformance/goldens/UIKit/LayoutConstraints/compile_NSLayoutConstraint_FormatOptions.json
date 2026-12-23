@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/LayoutConstraints/compile_NSLayoutConstraint_FormatOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d7d0ef87e5a8f4f397268211b9fc69aced752756ceae4fa902d32da775034f9"
+}

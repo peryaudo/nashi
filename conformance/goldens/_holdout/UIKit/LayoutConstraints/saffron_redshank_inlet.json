@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/saffron_redshank_inlet",
+  "records": [
+    {
+      "key": "compressed",
+      "kind": "value",
+      "value": [78.0, 37.0]
+    },
+    {
+      "key": "fixedWidth",
+      "kind": "value",
+      "value": [150.0, 37.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b81c5212478fcd1acf437047bd3d8c39df772bf575c48bf57cc6f19808ad688"
+}

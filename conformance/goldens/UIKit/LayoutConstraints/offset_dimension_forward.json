@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/LayoutConstraints/offset_dimension_forward",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [1.0, 2.0, 40.0, 50.0]
+    },
+    {
+      "key": "widthData",
+      "kind": "value",
+      "value": {
+        "active": true,
+        "constant": 0.0,
+        "first": "c",
+        "firstAttribute": 7,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "heightData",
+      "kind": "value",
+      "value": {
+        "active": true,
+        "constant": 0.0,
+        "first": "c",
+        "firstAttribute": 8,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41b9111f1f3a45f3003bb93eef6b92c70dce40bdd5fa7d89174e1913a7293540"
+}

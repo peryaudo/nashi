@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/autoresizing_entries_in_constraints",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "withExplicit",
+      "kind": "value",
+      "value": [2, 0, 2]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9a30e87e10f15fbcfbbf91a2617d27325b2a68639598eff17f3830613eb52c7"
+}

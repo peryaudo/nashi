@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/holder_cousins",
+  "records": [
+    {
+      "key": "cousins",
+      "kind": "value",
+      "value": ["top"]
+    },
+    {
+      "key": "uneven",
+      "kind": "value",
+      "value": ["top"]
+    },
+    {
+      "key": "grandparent",
+      "kind": "value",
+      "value": ["top"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c08759c9487862702a7a21f88b782525d5aaeec4c0ffc50733e641d276eef53"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/leading_and_trailing_margin_attributes",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [9.0, 0.0, 164.0, 20.0]
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": {
+        "active": true,
+        "constant": 0.0,
+        "first": "a",
+        "firstAttribute": 5,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "root",
+        "secondAttribute": 17
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60a5b0492036120185385fc892298b9730c21389eda8d79e89348b5046d35f5e"
+}

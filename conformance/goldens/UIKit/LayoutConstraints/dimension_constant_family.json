@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/LayoutConstraints/dimension_constant_family",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 33.0,
+        "first": "view",
+        "firstAttribute": 7,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": -2.0,
+        "first": "view",
+        "firstAttribute": 8,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 1,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "view",
+        "firstAttribute": 7,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": -1,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "secondAnchorNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shouldBeArchived",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7362294f0d6c75575c85cc5f789634903357d1931b1b85d8d640a93ecf407181"
+}

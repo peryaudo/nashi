@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/LayoutConstraints/equal_spacer_guides",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 50.0, 20.0],
+        [130.0, 0.0, 50.0, 20.0],
+        [260.0, 0.0, 50.0, 20.0]
+      ]
+    },
+    {
+      "key": "guides",
+      "kind": "value",
+      "value": [
+        [50.0, 0.0, 80.0, 5.0],
+        [180.0, 0.0, 80.0, 5.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3feb044a1d214b6993f65acfcbf809eebf0929e839e700caf5f1126fe9f91aa"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/removing_a_subtree",
+  "records": [
+    {
+      "key": "active",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0, 2, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72675afcd04f458d00fa4170a3c974f82436559078ead0c91c52c8a6979c1dc8"
+}

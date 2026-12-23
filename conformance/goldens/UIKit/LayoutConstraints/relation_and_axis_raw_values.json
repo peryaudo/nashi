@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/relation_and_axis_raw_values",
+  "records": [
+    {
+      "key": "relations",
+      "kind": "value",
+      "value": [-1, 0, 1]
+    },
+    {
+      "key": "axes",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "relationOutside",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "axisOutside",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e76d5f6545317299d5e8f0eefc231c31a2838dd0088a1e0dc40b02d07601d96b"
+}

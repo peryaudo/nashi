@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/LayoutConstraints/x_anchor_constraint_family",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "a",
+        "firstAttribute": 1,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "b",
+        "secondAttribute": 2
+      }
+    },
+    {
+      "key": "equalC",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 3.0,
+        "first": "a",
+        "firstAttribute": 5,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "b",
+        "secondAttribute": 6
+      }
+    },
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "a",
+        "firstAttribute": 9,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 1,
+        "second": "b",
+        "secondAttribute": 5
+      }
+    },
+    {
+      "key": "greaterC",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": -7.0,
+        "first": "a",
+        "firstAttribute": 2,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 1,
+        "second": "b",
+        "secondAttribute": 1
+      }
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "a",
+        "firstAttribute": 6,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": -1,
+        "second": "b",
+        "secondAttribute": 9
+      }
+    },
+    {
+      "key": "lessC",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 11.5,
+        "first": "a",
+        "firstAttribute": 1,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": -1,
+        "second": "b",
+        "secondAttribute": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3808be848e6816baccaeb75ee3ff9f8a49024e9ed897975b6e62bc330a11139"
+}

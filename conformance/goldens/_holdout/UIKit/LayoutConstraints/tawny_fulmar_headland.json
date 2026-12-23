@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/LayoutConstraints/tawny_fulmar_headland",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [0.0, 25.0, 15.0, 15.0],
+        [30.0, 66.0, 15.0, 15.0],
+        [60.0, 155.0, 15.0, 15.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a73f701db87265ff72b6e76d509af2a26c4aeb128b012234df5dc1bcc4d67ac"
+}

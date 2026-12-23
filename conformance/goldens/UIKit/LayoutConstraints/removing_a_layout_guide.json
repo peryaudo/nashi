@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/LayoutConstraints/removing_a_layout_guide",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "active",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "owner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "guides",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52afe1a120f4f05fa0c9fd0188db627c5bfcde05e8192ab4741b721fa5b98fe9"
+}

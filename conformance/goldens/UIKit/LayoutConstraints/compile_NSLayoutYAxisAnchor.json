@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/LayoutConstraints/compile_NSLayoutYAxisAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51cf336fc27fc8f9f4f89d243d51da67ef0690d03bcd219dca1701bbc0abf99a"
+}

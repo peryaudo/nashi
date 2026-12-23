@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/LayoutConstraints/size_multiplier_of_superview",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [0.0, 0.0, 83.0, 280.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28df57b5fb53e283f0b2cbd9f002ffd90c1d8e4d8bba5530e52bdb21c8fae860"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/LayoutConstraints/priority_constants",
+  "records": [
+    {
+      "key": "required",
+      "kind": "value",
+      "value": 1000.0
+    },
+    {
+      "key": "defaultHigh",
+      "kind": "value",
+      "value": 750.0
+    },
+    {
+      "key": "dragThatCanResizeScene",
+      "kind": "value",
+      "value": 510.0
+    },
+    {
+      "key": "sceneSizeStayPut",
+      "kind": "value",
+      "value": 500.0
+    },
+    {
+      "key": "dragThatCannotResizeScene",
+      "kind": "value",
+      "value": 490.0
+    },
+    {
+      "key": "defaultLow",
+      "kind": "value",
+      "value": 250.0
+    },
+    {
+      "key": "fittingSizeLevel",
+      "kind": "value",
+      "value": 50.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b27a37bdb56312e7f3ca0576789f849d423610c5c07cc4c5640022e8beb66ffe"
+}

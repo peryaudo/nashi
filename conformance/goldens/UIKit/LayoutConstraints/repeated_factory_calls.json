@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/repeated_factory_calls",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84eb914b8b7f108da37d78c2bd0f4f216bf1674f6e08509f25f1f11bef5c2d84"
+}

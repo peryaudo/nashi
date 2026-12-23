@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/multiplier_on_center_attribute",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [55.0, 0.0, 40.0, 40.0]
+    },
+    {
+      "key": "multiplier",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f86979d1340f53ad38136482646b8fa012ca34a390437712db1edbdbc0fdeec6"
+}

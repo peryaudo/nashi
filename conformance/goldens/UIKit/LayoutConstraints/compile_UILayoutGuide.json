@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/LayoutConstraints/compile_UILayoutGuide",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d272f46ad8d6f0ad25f6a2f7a1fd7828d8c41a27e41a89fe77fad2c1ebc7286e"
+}

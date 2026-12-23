@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/LayoutConstraints/silver_marten_thicket",
+  "records": [
+    {
+      "key": "across",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "up",
+      "kind": "value",
+      "value": ["outer"]
+    },
+    {
+      "key": "ratio",
+      "kind": "value",
+      "value": ["peer"]
+    },
+    {
+      "key": "rootCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": [0, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba59828f3c0cd70011d46ef63c7a9ee9eefbc1a2829511131e85ab56ba38db54"
+}

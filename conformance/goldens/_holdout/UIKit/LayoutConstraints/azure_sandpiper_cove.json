@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/azure_sandpiper_cove",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [29.0, 78.0, 60.0, 8.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [50.0, 86.0]
+    },
+    {
+      "key": "translates",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": [29.0, 78.0, 60.0, 8.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51f920bbcd1a233bf7f436f3d3c130e99f70050a3825ae5636238b81e639dd78"
+}

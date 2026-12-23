@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/LayoutConstraints/layout_subviews_counts_after_changes",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "idle",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "immediately",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterConstant",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sameConstant",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterSwap",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [10.0, 0.0, 30.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcfa1d5bbce1e2fcb62ba47ceaabbee74855ca342a7e3b449a7ed6691dd965cf"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/moving_to_another_parent",
+  "records": [
+    {
+      "key": "active",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [1, 0, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7da0a0401e9408c6fa0a5965b8393baf40171fe58ba783553da958211efed8e8"
+}

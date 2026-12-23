@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/holder_siblings_and_parent",
+  "records": [
+    {
+      "key": "siblings",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "childParent",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "parentChild",
+      "kind": "value",
+      "value": ["parent"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "923202d7b0748db99f57e910490ce168b6a095c7dc1fd374d2fa6f8bc3c871b5"
+}

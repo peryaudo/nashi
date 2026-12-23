@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/initializer_constant_with_multiplier_zero",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 44.0,
+        "first": "a",
+        "firstAttribute": 8,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": -1,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "secondAnchorNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdb0bb4c40d8f0481ac3e7e9da0b33d9b9a6b1b615ebd910dfa4145d76137e77"
+}

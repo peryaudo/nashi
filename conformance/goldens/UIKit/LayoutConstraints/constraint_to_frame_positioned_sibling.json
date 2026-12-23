@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/constraint_to_frame_positioned_sibling",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [25.0, 35.0, 60.0, 45.0]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [90.0, 87.0, 60.0, 90.0]
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": [26.0, 19.0, 20.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "520a794158e2ec4d9bcdf98713e9ac3c824c8702f14070ade5869dcce05181be"
+}

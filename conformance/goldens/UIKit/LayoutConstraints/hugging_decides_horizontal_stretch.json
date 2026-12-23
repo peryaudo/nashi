@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/LayoutConstraints/hugging_decides_horizontal_stretch",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [
+          [0.0, 0.0, 120.0, 20.0],
+          [120.0, 0.0, 80.0, 20.0]
+        ],
+        [
+          [0.0, 0.0, 60.0, 20.0],
+          [60.0, 0.0, 140.0, 20.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c878183caacb4d3e3dbc318fea170911ea6870993810d7118f782c4df2565e2e"
+}

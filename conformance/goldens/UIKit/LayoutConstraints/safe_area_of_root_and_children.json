@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/LayoutConstraints/safe_area_of_root_and_children",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [402.0, 874.0]
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 778.0]
+    },
+    {
+      "key": "rootMargins",
+      "kind": "value",
+      "value": [62.0, 16.0, 34.0, 16.0]
+    },
+    {
+      "key": "full",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 778.0]
+    },
+    {
+      "key": "fullMargins",
+      "kind": "value",
+      "value": [70.0, 8.0, 42.0, 8.0]
+    },
+    {
+      "key": "partly",
+      "kind": "value",
+      "value": [0.0, 42.0, 100.0, 158.0]
+    },
+    {
+      "key": "partlyMargins",
+      "kind": "value",
+      "value": [50.0, 8.0, 8.0, 8.0]
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "insideMargins",
+      "kind": "value",
+      "value": [8.0, 8.0, 8.0, 8.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00a97596b09371d4552b292f057bff3dd392ca38c9f9baf3ebdfda92458bdd90"
+}

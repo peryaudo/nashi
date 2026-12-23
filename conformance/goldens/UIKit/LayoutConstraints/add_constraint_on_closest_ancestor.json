@@ -1,0 +1,36 @@
+{
+  "probe": "UIKit/LayoutConstraints/add_constraint_on_closest_ancestor",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "holders",
+      "kind": "value",
+      "value": [
+        ["root"],
+        ["a"]
+      ]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d0429373f5ede3a62906bdd778f19ab4eace61da13b9b2df3cbf86ada1833b7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/superview_resize",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [10.0, 100.0, 180.0, 95.0]
+    },
+    {
+      "key": "resized",
+      "kind": "value",
+      "value": [10.0, 100.0, 180.0, 95.0]
+    },
+    {
+      "key": "laidOut",
+      "kind": "value",
+      "value": [10.0, 130.0, 300.0, 125.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03a97b897d088931ab21c63ad438467712cc6c4ce69c947114efb3ca19e954b2"
+}

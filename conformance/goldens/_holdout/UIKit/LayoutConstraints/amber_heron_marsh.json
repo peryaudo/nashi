@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/amber_heron_marsh",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": [1.0, 1000.0, 250.25, 2000.0]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [50.0, 250.0, 500.0, 750.0, 1000.0]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 132096
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bce2f6b211877414f5424472d44e340db416d2844e2e1e61703c1e2d2131e67a"
+}

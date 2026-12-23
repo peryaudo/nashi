@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/LayoutConstraints/dusky_bittern_marshland",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [102.666667, 106.666667, 94.333333, 78.333333]
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [
+        {
+          "active": true,
+          "constant": -2.0,
+          "first": "a",
+          "firstAttribute": 6,
+          "multiplier": 1.0,
+          "priority": 1000.0,
+          "relation": 0,
+          "second": "root",
+          "secondAttribute": 18
+        },
+        {
+          "active": true,
+          "constant": -3.0,
+          "first": "a",
+          "firstAttribute": 4,
+          "multiplier": 1.0,
+          "priority": 1000.0,
+          "relation": 0,
+          "second": "root",
+          "secondAttribute": 16
+        },
+        {
+          "active": true,
+          "constant": 0.0,
+          "first": "a",
+          "firstAttribute": 5,
+          "multiplier": 1.0,
+          "priority": 1000.0,
+          "relation": 0,
+          "second": "root",
+          "secondAttribute": 19
+        },
+        {
+          "active": true,
+          "constant": 4.0,
+          "first": "a",
+          "firstAttribute": 3,
+          "multiplier": 1.0,
+          "priority": 1000.0,
+          "relation": 0,
+          "second": "root",
+          "secondAttribute": 20
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39920429735ae875087df1d47fd4b0cf6af6294b3540993f8b79d3691a8bab80"
+}

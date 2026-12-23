@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/LayoutConstraints/copper_wren_orchard",
+  "records": [
+    {
+      "key": "added",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "holder",
+      "kind": "value",
+      "value": ["outer"]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fac9e0e04b456e3d539afcbf61d1646c5738ee46ff2f5d77f19d50c8d9d486c7"
+}

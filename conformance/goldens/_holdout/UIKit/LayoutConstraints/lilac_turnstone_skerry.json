@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/lilac_turnstone_skerry",
+  "records": [
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "readded",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["solo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "778eb7f004530b6df5c2cbd136afa58663247f978af0019b48a28601509e8092"
+}

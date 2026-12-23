@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/LayoutConstraints/margins_set_and_negative",
+  "records": [
+    {
+      "key": "set",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "guide",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": [-5.0, -6.0, -7.0, -8.0]
+    },
+    {
+      "key": "negativeGuide",
+      "kind": "value",
+      "value": [-6.0, -5.0, 114.0, 92.0]
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "zeroGuide",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a253d666eced68504ec7ee503344e6cd8020682932272c92211a5511086cda3c"
+}

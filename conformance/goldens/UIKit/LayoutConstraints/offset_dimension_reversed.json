@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/offset_dimension_reversed",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 10.0]
+    },
+    {
+      "key": "constantForm",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": -40.0,
+        "first": "nil",
+        "firstAttribute": 0,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d60cc73371e3e8c0b773838e1a97655b5c15b415e9a9b23f4954167bcce791de"
+}

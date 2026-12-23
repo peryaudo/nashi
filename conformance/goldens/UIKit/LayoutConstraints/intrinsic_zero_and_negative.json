@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/intrinsic_zero_and_negative",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [5.0, 5.0, 0.0, 0.0]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": [100.0, 100.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60b39c74cb711557c7a9c15912cb5ffa6b48a693b3254416cf86e532389a5230"
+}

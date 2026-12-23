@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/alignment_insets_under_constraints",
+  "records": [
+    {
+      "key": "pinned",
+      "kind": "value",
+      "value": [40.0, 55.0, 130.0, 100.0]
+    },
+    {
+      "key": "intrinsic",
+      "kind": "value",
+      "value": [40.0, 195.0, 90.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7264df12e0be5ec979879f2aad02c1745f23b3f0186adc37e79845a10398820c"
+}

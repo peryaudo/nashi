@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/layout_in_a_window",
+  "records": [
+    {
+      "key": "activated",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "laidOut",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d066123e41034bddef3829ed2fe412bebe3601b23fa8b2272a8565d0ca9df957"
+}

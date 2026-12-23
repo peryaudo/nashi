@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/LayoutConstraints/ochre_ibis_wetland",
+  "records": [
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [104.0, 104.0, 15.0, 15.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25f7c46f23c7e0376d998e2ea97dd1d213eeefa7d010f21e7bdb21a35e34fc07"
+}

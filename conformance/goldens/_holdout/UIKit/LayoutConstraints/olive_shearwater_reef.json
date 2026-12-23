@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/LayoutConstraints/olive_shearwater_reef",
+  "records": [
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "guide",
+        "firstAttribute": 10,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "safe",
+        "secondAttribute": 4
+      }
+    },
+    {
+      "key": "margin",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "margins",
+        "firstAttribute": 6,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "guide",
+        "secondAttribute": 5
+      }
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "margins",
+        "firstAttribute": 3,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "view",
+        "secondAttribute": 3
+      }
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 1.0,
+        "first": "safe",
+        "firstAttribute": 8,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e211f7d16c6237111b8b3cd9a741d8c75aafac82fa884f18b04b3c887278bea0"
+}

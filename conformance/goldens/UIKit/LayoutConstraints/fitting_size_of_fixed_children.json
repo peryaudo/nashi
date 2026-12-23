@@ -1,0 +1,31 @@
+{
+  "probe": "UIKit/LayoutConstraints/fitting_size_of_fixed_children",
+  "records": [
+    {
+      "key": "compressed",
+      "kind": "value",
+      "value": [130.0, 50.0]
+    },
+    {
+      "key": "expanded",
+      "kind": "value",
+      "value": [130.0, 50.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [0.0, 0.0, 500.0, 500.0]
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76c8e1c1305b54659c3bd9edc219da24abe51fade9a07850ac2b91937be85a39"
+}

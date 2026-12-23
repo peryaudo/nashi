@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/LayoutConstraints/view_anchor_items_and_attributes",
+  "records": [
+    {
+      "key": "left",
+      "kind": "value",
+      "value": ["view", "1"]
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": ["view", "2"]
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": ["view", "5"]
+    },
+    {
+      "key": "trailing",
+      "kind": "value",
+      "value": ["view", "6"]
+    },
+    {
+      "key": "centerX",
+      "kind": "value",
+      "value": ["view", "9"]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": ["view", "3"]
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": ["view", "4"]
+    },
+    {
+      "key": "centerY",
+      "kind": "value",
+      "value": ["view", "10"]
+    },
+    {
+      "key": "firstBaseline",
+      "kind": "value",
+      "value": ["view", "12"]
+    },
+    {
+      "key": "lastBaseline",
+      "kind": "value",
+      "value": ["view", "11"]
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 1.0,
+        "first": "view",
+        "firstAttribute": 7,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 1.0,
+        "first": "view",
+        "firstAttribute": 8,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75ad0df566ce560d20be3a02d49a86774aae174501f69d77c6f225d22f174015"
+}

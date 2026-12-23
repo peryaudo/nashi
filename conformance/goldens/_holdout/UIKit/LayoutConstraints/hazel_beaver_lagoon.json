@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/hazel_beaver_lagoon",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [12.0, 13.0, 180.0, 65.0]
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": [12.0, 13.0, 180.0, 65.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f710107e8c9d9ead1f0ca9a69f84f23b6b6afa16efa998b5cbfd7fe823cbf839"
+}

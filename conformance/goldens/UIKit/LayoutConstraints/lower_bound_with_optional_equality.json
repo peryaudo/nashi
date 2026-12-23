@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/LayoutConstraints/lower_bound_with_optional_equality",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 80.0, 10.0],
+        [0.0, 20.0, 80.0, 10.0],
+        [0.0, 40.0, 150.0, 10.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d60c7e20311ab08961ba24651a0ce55f7e06d3efe62927c20d55400838f2d8c"
+}

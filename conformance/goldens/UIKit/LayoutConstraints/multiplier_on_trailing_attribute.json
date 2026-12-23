@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/LayoutConstraints/multiplier_on_trailing_attribute",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [180.0, 0.0, 40.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f497663ce859dac0b0c827d4abd850b53f2701e3040d56ec16eb93ca3e9efe4f"
+}

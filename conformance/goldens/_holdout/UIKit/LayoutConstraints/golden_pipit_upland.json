@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/LayoutConstraints/golden_pipit_upland",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [175.0, 165.0, 25.0, 35.0],
+        [150.0, 130.0, 25.0, 35.0]
+      ]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [
+        [175.0, 165.0, 25.0, 35.0],
+        [150.0, 130.0, 25.0, 35.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c03d884e6915488e0a31eedd67ebca14c34287c034c7e09d7f8fd45dce53f215"
+}

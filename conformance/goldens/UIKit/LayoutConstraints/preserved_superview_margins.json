@@ -1,0 +1,31 @@
+{
+  "probe": "UIKit/LayoutConstraints/preserved_superview_margins",
+  "records": [
+    {
+      "key": "margins",
+      "kind": "value",
+      "value": [
+        [20.0, 20.0, 20.0, 20.0],
+        [10.0, 10.0, 10.0, 10.0],
+        [8.0, 8.0, 8.0, 8.0]
+      ]
+    },
+    {
+      "key": "guides",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "preserves",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ae3bf797d221d5c49d57c92c00503478337ad11b937b2460352cf2e8bad01f5"
+}

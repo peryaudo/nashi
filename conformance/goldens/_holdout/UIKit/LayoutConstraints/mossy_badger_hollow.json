@@ -1,0 +1,93 @@
+{
+  "probe": "UIKit/LayoutConstraints/mossy_badger_hollow",
+  "records": [
+    {
+      "key": "guideY",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 2.0,
+        "first": "g",
+        "firstAttribute": 10,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": -1,
+        "second": "a",
+        "secondAttribute": 3
+      }
+    },
+    {
+      "key": "guideX",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 9.0,
+        "first": "a",
+        "firstAttribute": 6,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 1,
+        "second": "g",
+        "secondAttribute": 5
+      }
+    },
+    {
+      "key": "guideSize",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 2.0,
+        "first": "g",
+        "firstAttribute": 8,
+        "multiplier": 4.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "a",
+        "secondAttribute": 7
+      }
+    },
+    {
+      "key": "baseline",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "a",
+        "firstAttribute": 11,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "g",
+        "secondAttribute": 4
+      }
+    },
+    {
+      "key": "margin",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "other",
+        "firstAttribute": 7,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "a",
+        "secondAttribute": 7
+      }
+    },
+    {
+      "key": "sameAnchor",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07a5105c0eb35d46334fe855bc431884e76408af0941f6d4ebd04c078f6e5929"
+}

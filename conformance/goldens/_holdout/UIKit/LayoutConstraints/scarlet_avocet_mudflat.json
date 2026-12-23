@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/scarlet_avocet_mudflat",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [-3.0, 24.0, 197.0, 28.0]
+    },
+    {
+      "key": "aligned",
+      "kind": "value",
+      "value": [0.0, 20.0, 200.0, 30.0]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": [-3.0, 24.0, 197.0, 28.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5e09ce5f525694467da95dde12f8067c7b7630fc868cc4b7ec02cf3f568091f"
+}

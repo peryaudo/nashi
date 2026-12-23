@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/LayoutConstraints/invalidated_intrinsic_size",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    },
+    {
+      "key": "withoutInvalidation",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    },
+    {
+      "key": "invalidated",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    },
+    {
+      "key": "laidOut",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa0985c26348e5d42a526d022b6a484c1a658e5af4769542ad83ea616e84ddae"
+}

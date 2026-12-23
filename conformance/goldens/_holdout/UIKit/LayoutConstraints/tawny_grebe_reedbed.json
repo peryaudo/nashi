@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/tawny_grebe_reedbed",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [95.666667, 62.0, 81.333333, 56.0]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [95.666667, 62.0, 81.333333, 56.0]
+    },
+    {
+      "key": "guide",
+      "kind": "value",
+      "value": [14.0, 6.0, 163.0, 112.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aa6290af8c0ba29f0f92ac1c04349b9eb946bb36b2148fe0ffde881fb60da99"
+}

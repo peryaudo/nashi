@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/LayoutConstraints/holder_guides",
+  "records": [
+    {
+      "key": "guideOwner",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "twoGuides",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "guideAbove",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "guideSize",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "childGuide",
+      "kind": "value",
+      "value": ["parent"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e7f67465c25f68fd8c55c3312f3fa7548527318e0ef2dcd9c26d80638df9152"
+}

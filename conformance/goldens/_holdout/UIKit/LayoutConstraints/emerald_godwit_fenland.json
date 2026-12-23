@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/emerald_godwit_fenland",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["update:first", "update:second", "update:parent", "layout:parent"]
+    },
+    {
+      "key": "needs",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1052eb2bf1fa908951bffb06d38598dfe23dd2d6f70a7a41486e09d333f4b718"
+}

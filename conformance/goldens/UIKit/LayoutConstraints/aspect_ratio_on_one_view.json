@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/aspect_ratio_on_one_view",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [0.0, 0.0, 90.0, 45.0]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [0.0, 45.0, 103.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b91c05e96e65bfb4cebf45a041f75263514dd9f55c58032e13fd95987f137917"
+}

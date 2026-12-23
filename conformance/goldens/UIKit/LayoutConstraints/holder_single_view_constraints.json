@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/holder_single_view_constraints",
+  "records": [
+    {
+      "key": "width",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "ratio",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "rootHeight",
+      "kind": "value",
+      "value": ["root"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f2046131bd08c0bae1fbecb5c5a00227097f866e57ef53c94b20b9fab8f8251"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/margin_change_moves_pinned_view",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [8.0, 8.0, 184.0, 10.0]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [8.0, 8.0, 184.0, 10.0]
+    },
+    {
+      "key": "laidOut",
+      "kind": "value",
+      "value": [8.0, 8.0, 184.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ce3a3fc3524e40355b3223698c15ef856ef49a480d8ff502e823c145986baeb"
+}

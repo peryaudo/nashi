@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/LayoutConstraints/pale_curlew_shingle",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [
+        [60.0, 0.0, 45.0, 9.0],
+        [111.0, 0.0, 30.0, 9.0]
+      ]
+    },
+    {
+      "key": "guides",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 2.0],
+        [141.0, 0.0, 120.0, 2.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2aec729f376152ce28f8952bb7af58163725c1cf78a8f1d572a654e30c0dfca2"
+}

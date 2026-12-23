@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/LayoutConstraints/sable_whimbrel_sandbar",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 72.0,
+        "first": "a",
+        "firstAttribute": 8,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": -1,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 6.5,
+        "first": "b",
+        "firstAttribute": 7,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 1,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 7.0,
+        "first": "b",
+        "firstAttribute": 8,
+        "multiplier": 5.0,
+        "priority": 1000.0,
+        "relation": -1,
+        "second": "a",
+        "secondAttribute": 8
+      }
+    },
+    {
+      "key": "four",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "a",
+        "firstAttribute": 7,
+        "multiplier": 0.1,
+        "priority": 1000.0,
+        "relation": 1,
+        "second": "b",
+        "secondAttribute": 8
+      }
+    },
+    {
+      "key": "five",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": -13.0,
+        "first": "a",
+        "firstAttribute": 10,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "b",
+        "secondAttribute": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a113f496d779ef294314059ee08f39450a0862a3ef4430fb42486303e4943b98"
+}

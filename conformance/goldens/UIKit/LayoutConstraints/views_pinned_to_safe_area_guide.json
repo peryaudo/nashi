@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/views_pinned_to_safe_area_guide",
+  "records": [
+    {
+      "key": "safeInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "safePinned",
+      "kind": "value",
+      "value": [4.0, 68.0, 390.0, 762.0]
+    },
+    {
+      "key": "marginPinned",
+      "kind": "value",
+      "value": [16.0, 62.0, 10.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e5bf1e5512e9a80a2261e9f9d2e408c769965a022444e9d2d3186ba9212291f"
+}

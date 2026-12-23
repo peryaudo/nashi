@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/left_and_right_under_right_to_left",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [20.0, 0.0, 50.0, 10.0]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [75.0, 0.0, 210.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97d902e16a6ea69e7d55bb9e10b43e841bcedfdc89041106b61381227acacac7"
+}

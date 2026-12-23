@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/detached_safe_area_guide_with_bounds_origin",
+  "records": [
+    {
+      "key": "safe",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "margins",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "insets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17057dee72e71f2b3604e3f550827f53fecbb9215e1e88f3115b7d48d2c216f9"
+}

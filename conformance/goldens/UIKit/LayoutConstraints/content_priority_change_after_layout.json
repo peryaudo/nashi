@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/LayoutConstraints/content_priority_change_after_layout",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 20.0],
+        [60.0, 0.0, 140.0, 20.0]
+      ]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 20.0],
+        [60.0, 0.0, 140.0, 20.0]
+      ]
+    },
+    {
+      "key": "laidOut",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 20.0],
+        [60.0, 0.0, 140.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5b506678930ad3dabacb1e45498a2c24bf2b585f3de3a48a669cb41b7fc4835"
+}

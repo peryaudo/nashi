@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/intrinsic_size_with_corner_pins",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [10.0, 20.0, 70.0, 35.0]
+    },
+    {
+      "key": "constraints",
+      "kind": "value",
+      "value": [2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc0247ea3c87b33d360bd0bc05f675741a92414ab1a1277d947553d8307e638a"
+}

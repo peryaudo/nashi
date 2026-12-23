@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/baselines_of_a_plain_view",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [0.0, 100.0, 10.0, 30.0]
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": [50.0, 70.0, 10.0, 30.0]
+    },
+    {
+      "key": "below",
+      "kind": "value",
+      "value": [100.0, 131.0, 10.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1e6f052244601bc95e05115d86c8ecf0e481f4006a2707788819e0b66db9693"
+}

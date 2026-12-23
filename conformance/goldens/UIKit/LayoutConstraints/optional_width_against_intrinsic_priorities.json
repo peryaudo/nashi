@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/optional_width_against_intrinsic_priorities",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 10.0],
+        [0.0, 20.0, 150.0, 10.0],
+        [0.0, 40.0, 60.0, 10.0],
+        [0.0, 60.0, 20.0, 10.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8ccaab85af0e48b70e0030527060260fca237f9df4ccb1c59b2c0ec223810f9"
+}

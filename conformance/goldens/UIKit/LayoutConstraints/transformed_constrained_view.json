@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/LayoutConstraints/transformed_constrained_view",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [-10.0, 10.0, 200.0, 150.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 50.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [90.0, 85.0]
+    },
+    {
+      "key": "movedFrame",
+      "kind": "value",
+      "value": [-10.0, 10.0, 200.0, 150.0]
+    },
+    {
+      "key": "movedCenter",
+      "kind": "value",
+      "value": [90.0, 85.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47541a6fd171ea0522ac6699657e984194c383bd65aa4d81be7aa372e3e6f797"
+}

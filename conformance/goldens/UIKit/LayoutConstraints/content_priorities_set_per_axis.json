@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/content_priorities_set_per_axis",
+  "records": [
+    {
+      "key": "hugging",
+      "kind": "value",
+      "value": [123.0, 250.0]
+    },
+    {
+      "key": "compression",
+      "kind": "value",
+      "value": [750.0, 456.0]
+    },
+    {
+      "key": "required",
+      "kind": "value",
+      "value": 1000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c75260afdb29b264487bd6b52289b49b7806586c0539cc9eed0baa7cc4d01a6"
+}

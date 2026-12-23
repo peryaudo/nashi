@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/LayoutConstraints/compile_NSLayoutDimension",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9501f42e6a9a47822463ff24f7cbe2094d918c55c06e8b4d120602293743224"
+}

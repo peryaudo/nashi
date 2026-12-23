@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/centering_an_odd_size",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [33.666667, 42.333333, 33.0, 15.333333]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [50.166667, 50.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "731038fce42c225622f977939f9b7dc22e7945afe37416af852d93f52a155910"
+}

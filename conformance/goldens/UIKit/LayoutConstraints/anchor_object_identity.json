@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/LayoutConstraints/anchor_object_identity",
+  "records": [
+    {
+      "key": "top",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "differentAttribute",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentView",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa865fe3802835660392f72ab1db3d8a9cb563f719b8ea88477a83e4f5faaeab"
+}

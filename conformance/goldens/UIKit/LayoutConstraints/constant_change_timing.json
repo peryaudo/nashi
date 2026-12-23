@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/constant_change_timing",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [10.0, 0.0, 30.0, 30.0]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [10.0, 0.0, 30.0, 30.0]
+    },
+    {
+      "key": "laidOut",
+      "kind": "value",
+      "value": [10.0, 0.0, 30.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3d184c266251e0f466b4688398d35bfc5fcd433521d3474af69531c8ac67eb2"
+}

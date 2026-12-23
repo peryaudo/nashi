@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/layout_of_the_leaf_only",
+  "records": [
+    {
+      "key": "leaf",
+      "kind": "value",
+      "value": [-15.0, -20.0, 30.0, 40.0]
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "414147d55f2bf07aab3ff15940098b9bf498292e6578a9f40f9817c352718eb1"
+}

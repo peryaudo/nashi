@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/LayoutConstraints/activation_repeated",
+  "records": [
+    {
+      "key": "offWhenInactive",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "batchTwice",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterFalse",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5b476954f7ebf2bc423ae54748b556deee4cbab5f4e9579e28d66a563c54def"
+}

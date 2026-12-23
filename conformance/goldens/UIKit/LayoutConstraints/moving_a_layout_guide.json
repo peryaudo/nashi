@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/moving_a_layout_guide",
+  "records": [
+    {
+      "key": "initialOwner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "owner",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "lists",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "825f63c927ee621b3149efc1784be9faf37370b87ad2a0df94da555231c68817"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/LayoutConstraints/constraint_mutable_properties",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "probe-width"
+    },
+    {
+      "key": "shouldBeArchived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": -4.25
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": 321.0
+    },
+    {
+      "key": "active",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "backToRequired",
+      "kind": "value",
+      "value": 1000.0
+    },
+    {
+      "key": "identifierCleared",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c12657e26247665915fe126814e3441e517533734060f190f88f4b82cd406747"
+}

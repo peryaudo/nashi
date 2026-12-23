@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/frame_written_to_constrained_view",
+  "records": [
+    {
+      "key": "written",
+      "kind": "value",
+      "value": [100.0, 110.0, 50.0, 60.0]
+    },
+    {
+      "key": "clean",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "dirtied",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08d4bc2e388f9a05f0f8c9158c9dc6b625fde0dce723541624091682f3933715"
+}

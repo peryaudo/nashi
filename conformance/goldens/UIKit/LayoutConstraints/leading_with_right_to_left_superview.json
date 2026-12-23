@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/leading_with_right_to_left_superview",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [230.0, 0.0, 50.0, 10.0]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [30.0, 10.0, 40.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2309f189b289caac22d79bb4508d8e1c995ef110e5e63ee0094ae2e9293ee690"
+}

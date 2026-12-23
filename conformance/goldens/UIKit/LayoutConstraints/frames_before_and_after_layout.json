@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/LayoutConstraints/frames_before_and_after_layout",
+  "records": [
+    {
+      "key": "activated",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "laidOut",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "rootFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 200.0, 200.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 30.0, 40.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [25.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65847d3f12ba52f1017ac85bc9ce012da49b12abc3a82987f91587934e48da0d"
+}

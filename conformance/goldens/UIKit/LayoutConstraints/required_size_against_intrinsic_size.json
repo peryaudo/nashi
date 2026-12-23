@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/required_size_against_intrinsic_size",
+  "records": [
+    {
+      "key": "larger",
+      "kind": "value",
+      "value": [0.0, 0.0, 120.0, 110.0]
+    },
+    {
+      "key": "smaller",
+      "kind": "value",
+      "value": [150.0, 0.0, 20.0, 15.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20987a0afbbfaef53401fb4c4ce49be3187ed7020497bf5d8357494b567a00cc"
+}

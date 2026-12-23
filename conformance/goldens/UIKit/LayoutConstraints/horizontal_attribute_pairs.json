@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/LayoutConstraints/horizontal_attribute_pairs",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [12.0, 0.0, 40.0, 10.0],
+        [236.0, 20.0, 50.0, 10.0],
+        [16.0, 40.0, 266.0, 10.0],
+        [150.0, 60.0, 60.0, 10.0],
+        [20.0, 80.0, 160.0, 10.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75f7e3b9945ba7e5c8fedde36331967ccaf7d72f70d719bb7955fb0e69a40c72"
+}

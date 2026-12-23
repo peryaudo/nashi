@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/content_priorities_of_plain_and_sized_views",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [250.0, 250.0, 750.0, 750.0]
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": [250.0, 250.0, 750.0, 750.0]
+    },
+    {
+      "key": "plainIntrinsic",
+      "kind": "value",
+      "value": [-1.0, -1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "283760198ff01c48413a56e3313a5d99cc864a0de26034416df3db378dfa5cc5"
+}

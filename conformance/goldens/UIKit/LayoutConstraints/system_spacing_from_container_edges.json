@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/system_spacing_from_container_edges",
+  "records": [
+    {
+      "key": "edge",
+      "kind": "value",
+      "value": [8.0, 8.0, 20.0, 20.0]
+    },
+    {
+      "key": "margins",
+      "kind": "value",
+      "value": [24.0, 24.0, 20.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "342cca25800605ad68aa7ae506c48c741a1744953b4ed6f4176b9da55c43271d"
+}

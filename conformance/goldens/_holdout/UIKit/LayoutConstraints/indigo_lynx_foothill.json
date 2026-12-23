@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/indigo_lynx_foothill",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [182.0, 2.0, 90.0, 16.0]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [3.0, 2.0, 167.0, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4793529e824c1034c19a005579e1b96915787a3267f0413c1e3ecef91ab68b8"
+}

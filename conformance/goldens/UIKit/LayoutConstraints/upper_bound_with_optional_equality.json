@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/LayoutConstraints/upper_bound_with_optional_equality",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 10.0, 30.0],
+        [20.0, 0.0, 10.0, 90.0],
+        [40.0, 0.0, 10.0, 90.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0721b25770989a5ec504c790ae5c6424744d039431e927849ffe239ecd255efc"
+}

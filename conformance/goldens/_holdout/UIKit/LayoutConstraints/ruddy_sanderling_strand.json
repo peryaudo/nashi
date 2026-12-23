@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/ruddy_sanderling_strand",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [9.0, 7.0, 3.0]
+    },
+    {
+      "key": "reactivated",
+      "kind": "value",
+      "value": [9.0, 3.0, 7.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7efe7f99d95bbe47faf98b6282339e581f490dbe4706a3f90b679a580c8bfc37"
+}

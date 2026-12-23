@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/LayoutConstraints/compile_conformances",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02ec32fa5f2adbcaaaeb18609948f7710bac9e3bb65a18e4bae761a8cea70422"
+}

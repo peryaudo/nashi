@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/LayoutConstraints/guide_anchor_items",
+  "records": [
+    {
+      "key": "customX",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "guide",
+        "firstAttribute": 1,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "view",
+        "secondAttribute": 1
+      }
+    },
+    {
+      "key": "customD",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 5.0,
+        "first": "guide",
+        "firstAttribute": 7,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "nil",
+        "secondAttribute": 0
+      }
+    },
+    {
+      "key": "safeY",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "safe",
+        "firstAttribute": 3,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "view",
+        "secondAttribute": 3
+      }
+    },
+    {
+      "key": "marginsX",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "margins",
+        "firstAttribute": 1,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "view",
+        "secondAttribute": 1
+      }
+    },
+    {
+      "key": "marginsY",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "margins",
+        "firstAttribute": 4,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "view",
+        "secondAttribute": 4
+      }
+    },
+    {
+      "key": "marginsSecond",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "view",
+        "firstAttribute": 9,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "margins",
+        "secondAttribute": 9
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70820bffaea6b8e1921ddea6583b512fc742649c2f5e433c2b85de34d7f7248c"
+}

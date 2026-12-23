@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/optional_priority_change",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 30.0]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 30.0]
+    },
+    {
+      "key": "laidOut",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1aa655e700e70b2f0bb9f1c9789ed4b4392039a0f5e46467354be03bcf99f61"
+}

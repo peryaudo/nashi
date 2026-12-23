@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/optional_chain_remainder",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [0.0, 0.0, 70.0, 10.0]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [70.0, 0.0, 30.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "742919868230a187b90ed8d686b90d31bffb94b04bc10de9c66f4c50e15d0733"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/LayoutConstraints/add_constraint_on_higher_ancestor",
+  "records": [
+    {
+      "key": "active",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "holder",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "afterSetTrue",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "afterSetFalse",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inactive",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "772666dbf4c0e0218abce2d7a3327989425394fdda83e5a153d92459c5765ce0"
+}

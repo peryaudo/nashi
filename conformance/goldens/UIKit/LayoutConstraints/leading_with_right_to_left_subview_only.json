@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/leading_with_right_to_left_subview_only",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [20.0, 0.0, 50.0, 10.0]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [230.0, 10.0, 40.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51eaba7e787ad0b679455405f2f07ac8701950c85157bb63cee5a8bca2983d8e"
+}

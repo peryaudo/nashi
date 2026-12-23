@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/system_spacing_between_siblings",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [38.0, 0.0, 20.0, 20.0],
+        [10.0, 28.0, 20.0, 20.0],
+        [46.0, 100.0, 20.0, 20.0],
+        [10.0, 136.0, 20.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21d99e9991f0d3e30c441a787112a5e89419a444b599cd9a1af9b2e4ee182097"
+}

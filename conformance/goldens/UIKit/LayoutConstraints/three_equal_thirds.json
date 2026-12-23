@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/LayoutConstraints/three_equal_thirds",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 33.333333, 10.0],
+        [33.333333, 0.0, 33.333333, 10.0],
+        [66.666667, 0.0, 33.333333, 10.0]
+      ]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c51315530b203e71e364669322a20e9ba3c57aca5c9611370678b826a5095153"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/LayoutConstraints/drifting_lantern_meadow",
+  "records": [
+    {
+      "key": "early",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [194.0, 91.0, 44.0, 11.0],
+        [194.0, 33.0, 44.0, 55.0]
+      ]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [
+        [194.0, 91.0, 44.0, 11.0],
+        [194.0, 33.0, 44.0, 55.0]
+      ]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [
+        [194.0, 91.0, 44.0, 11.0],
+        [194.0, 33.0, 44.0, 55.0]
+      ]
+    },
+    {
+      "key": "resized",
+      "kind": "value",
+      "value": [
+        [256.0, 91.0, 44.0, 11.0],
+        [256.0, 33.0, 44.0, 55.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "661a9f64191edd4c447978b108c44836ac0cd3cd12e0c9bdab9340a0a7dd8766"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/translates_and_requires_defaults",
+  "records": [
+    {
+      "key": "translates",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "requires",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "725fabc29ab1c673332ca960d425f1c93f21fa933a6fa57da85ba7304c0fe6f6"
+}

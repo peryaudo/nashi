@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/LayoutConstraints/margins_of_detached_views",
+  "records": [
+    {
+      "key": "margins",
+      "kind": "value",
+      "value": [8.0, 8.0, 8.0, 8.0]
+    },
+    {
+      "key": "guide",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "childMargins",
+      "kind": "value",
+      "value": [8.0, 8.0, 8.0, 8.0]
+    },
+    {
+      "key": "childGuide",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "preserves",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "insetsFromSafeArea",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30fe6e2609bddd27bb1047eb6dc4cc5c3674496ad5a4bacbcfd91b81631e090a"
+}

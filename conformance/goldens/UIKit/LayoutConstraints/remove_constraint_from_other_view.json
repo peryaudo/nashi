@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/LayoutConstraints/remove_constraint_from_other_view",
+  "records": [
+    {
+      "key": "active",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "holder",
+      "kind": "value",
+      "value": ["root"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c09388bff8259c32678558a778169ac442aa4c5a999189aff433b12f2796998c"
+}

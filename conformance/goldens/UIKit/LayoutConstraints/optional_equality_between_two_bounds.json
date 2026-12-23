@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/LayoutConstraints/optional_equality_between_two_bounds",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": [
+        [50.0, 0.0, 10.0, 10.0],
+        [75.0, 20.0, 10.0, 10.0],
+        [120.0, 40.0, 10.0, 10.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cb69260d85e3d1fcefb60b8095f36102d14f5faf102a0bf91c41744db76332b"
+}

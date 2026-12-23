@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/LayoutConstraints/dimension_pair_family",
+  "records": [
+    {
+      "key": "equalM",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "a",
+        "firstAttribute": 7,
+        "multiplier": 2.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "b",
+        "secondAttribute": 8
+      }
+    },
+    {
+      "key": "equalMC",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 8.0,
+        "first": "a",
+        "firstAttribute": 8,
+        "multiplier": 0.5,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "b",
+        "secondAttribute": 8
+      }
+    },
+    {
+      "key": "greaterM",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "a",
+        "firstAttribute": 7,
+        "multiplier": 1.5,
+        "priority": 1000.0,
+        "relation": 1,
+        "second": "b",
+        "secondAttribute": 7
+      }
+    },
+    {
+      "key": "greaterMC",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": -1.0,
+        "first": "a",
+        "firstAttribute": 7,
+        "multiplier": 3.0,
+        "priority": 1000.0,
+        "relation": 1,
+        "second": "b",
+        "secondAttribute": 7
+      }
+    },
+    {
+      "key": "lessM",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "a",
+        "firstAttribute": 8,
+        "multiplier": 0.25,
+        "priority": 1000.0,
+        "relation": -1,
+        "second": "a",
+        "secondAttribute": 7
+      }
+    },
+    {
+      "key": "lessMC",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 4.0,
+        "first": "a",
+        "firstAttribute": 8,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": -1,
+        "second": "b",
+        "secondAttribute": 7
+      }
+    },
+    {
+      "key": "plainEqual",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 0.0,
+        "first": "a",
+        "firstAttribute": 7,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "b",
+        "secondAttribute": 7
+      }
+    },
+    {
+      "key": "plainEqualC",
+      "kind": "value",
+      "value": {
+        "active": false,
+        "constant": 5.0,
+        "first": "a",
+        "firstAttribute": 7,
+        "multiplier": 1.0,
+        "priority": 1000.0,
+        "relation": 0,
+        "second": "b",
+        "secondAttribute": 7
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c17d4e3a24b1646074d7f735275e6672366da47775ea136e15c492dc04bcc24"
+}

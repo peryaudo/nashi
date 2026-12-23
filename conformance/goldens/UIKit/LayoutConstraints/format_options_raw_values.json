@@ -1,0 +1,103 @@
+{
+  "probe": "UIKit/LayoutConstraints/format_options_raw_values",
+  "records": [
+    {
+      "key": "alignAllLeft",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "alignAllRight",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "alignAllTop",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "alignAllBottom",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "alignAllLeading",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "alignAllTrailing",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "alignAllCenterX",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "alignAllCenterY",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "alignAllLastBaseline",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "alignAllFirstBaseline",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "alignmentMask",
+      "kind": "value",
+      "value": 65535
+    },
+    {
+      "key": "directionLeadingToTrailing",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "directionLeftToRight",
+      "kind": "value",
+      "value": 65536
+    },
+    {
+      "key": "directionRightToLeft",
+      "kind": "value",
+      "value": 131072
+    },
+    {
+      "key": "directionMask",
+      "kind": "value",
+      "value": 196608
+    },
+    {
+      "key": "spacingBaselineToBaseline",
+      "kind": "value",
+      "value": 524288
+    },
+    {
+      "key": "spacingMask",
+      "kind": "value",
+      "value": 524288
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 24
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ae079a34a9a7d1912170f652c7525bfa3f13d87dafb30abcb1ab9029914c860"
+}

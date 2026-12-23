@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/LayoutConstraints/umber_kestrel_hedgerow",
+  "records": [
+    {
+      "key": "off",
+      "kind": "value",
+      "value": [9.0, 9.0, 9.0, 9.0]
+    },
+    {
+      "key": "on",
+      "kind": "value",
+      "value": [23.0, 9.0, 9.0, 9.0]
+    },
+    {
+      "key": "guide",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dade153d5e9a81a1b028b3b82c70c75ac23d6ac1bb47060da152aef9e3cd84e1"
+}
