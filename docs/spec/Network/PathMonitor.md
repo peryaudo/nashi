@@ -106,6 +106,8 @@ Public probes are under `conformance/probes/Network/PathMonitor/`.
 
 `status_values` and `compile_status_cases` observe the cases of `NWPath.Status`. `compile_monitor_members_beside`,
 `compile_path_members_beside` and `compile_path_wifi_aware` check the signatures of the members out of scope.
+`NWPath.wifiAware` needs `import WiFiAware`: with `Network` alone the oracle's compiler finds no such member
+(oracle observation), and its type is `WiFiAware.WAPath` (P/wifiaware).
 
 The probes drive the run loop and wait at most 0.8 s in real time. A count of calls is what arrived in that wait.
 

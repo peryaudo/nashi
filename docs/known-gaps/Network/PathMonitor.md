@@ -26,6 +26,7 @@ Each traps through `nashiUnimplemented`.
 reference the members above and are not expected to build on the target until those are declared.
 `compile_path_members_beside` and `compile_monitor_members_beside` wait for `NWInterface` (and `NWEndpoint`),
 types of no area yet.
+`compile_path_wifi_aware` waits for the module `WiFiAware`, which declares `WAPath` and which the target lacks.
 
 ## Behavior
 
