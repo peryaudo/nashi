@@ -4,6 +4,8 @@
 
 Rebase the item's branch onto main, run `make check` in its worktree, then, under the lock of
 harness/commit-main, rebase once more and fast-forward main; `make check` is not run again.
+When main gained a change the build reads and the item has one too, the landing first stands in
+line (.git/nashi-land.lock), rebases and builds the new tip with its test programs (ADR-0340).
 A dirty root gets up to 30 seconds to become clean, with the lock released between attempts. Then
 the worktree and the branch are removed and main is pushed. Prints one JSON line:
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
@@ -19,6 +21,7 @@ from pathlib import Path
 import re
 import runpy
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -30,6 +33,13 @@ from checkout_env import checkout_env
 ROOT_WAIT_S = 30
 JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
 PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/(?:quarantine|VARYING)\.txt|api-docs/)")
+BUILD = "tools/build --build-tests"
+# What BUILD reads: the sources and unit tests of the package, the pins, and the tools that build them.
+BUILD_READS = re.compile(
+    r"(?:Sources|Tests|ThirdParty|toolchain|conformance/ProbeKit|oracle/OracleHost"
+    r"|tools/(?:api-usage|swift-decls|jpeg-flow))/"
+    r"|(?:Package\.(?:swift|resolved)|Makefile|tools/(?:build|build-harfbuzz|gen-registry)"
+    r"|harness/(?:env\.sh|limited|checkout_env\.py|target_modules\.py))\Z")
 
 
 def git(where, *args, check=True, binary=False):
@@ -332,6 +342,49 @@ def main():
         paths = git(wt, "diff", "--no-renames", "--name-only", "-z", *args).stdout
         return [path for path in paths.split("\0") if path]
 
+    def build_reads(*revisions):
+        return any(BUILD_READS.match(path) for path in changed_paths(*revisions))
+
+    def main_of_tip():
+        return git(wt, "merge-base", "refs/heads/main", "HEAD").stdout.strip()
+
+    def left_behind(tip, what):
+        """Ends the landing if a command in the worktree moved HEAD or left it dirty."""
+        if git(wt, "rev-parse", "HEAD").stdout.strip() != tip:
+            return end("error", reason=what + " changed HEAD")
+        dirty = git(wt, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", binary=True).stdout
+        if dirty:
+            paths, protected = dirty_paths(root, item, dirty)
+            return end("dirty", paths=paths, protected=protected)
+        return None
+
+    def build(output):
+        """Builds the tip with its test programs; ends the landing and returns its status if that fails."""
+        tip = git(wt, "rev-parse", "HEAD").stdout.strip()
+        # Probes the check left staged are not part of the tip.
+        stage = os.path.join(wt, ".build", "nashi-target", "stage")
+        if os.path.isdir(stage):
+            shutil.rmtree(stage)
+        began = time.monotonic()
+        with tempfile.TemporaryFile() as log:
+            done = subprocess.run(["bash", "-c", ". harness/env.sh && exec " + BUILD], cwd=wt, env=checkout_env(wt),
+                                  stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+            log.seek(0)
+            said = log.read().decode("utf-8", errors="replace")
+        answer["built_s"] = round(answer["built_s"] + time.monotonic() - began, 1)
+        # tools/build answers 3 for a build that failed; anything else is the machinery's failure.
+        if done.returncode not in (0, 3):
+            return end("error", reason=f"{BUILD} exited {done.returncode}\n{diagnostic(said.encode())}")
+        if done.returncode:
+            from check_details import failed_output
+            from holdout_names import HoldoutNames
+            body = failed_output(BUILD, said, HoldoutNames(wt))
+            with open(output, "w", encoding="utf-8") as out:
+                out.write(f"$ {BUILD}\n{body}\nmake check: FAILED (status {done.returncode}): {BUILD}\n"
+                          f"make check: FAILED: {BUILD}\n")
+            return end("check-failed", output=output)
+        return left_behind(tip, "the build")
+
     def lock_main(lock, retry):
         if not retry:
             fcntl.flock(lock, fcntl.LOCK_EX)
@@ -355,6 +408,8 @@ def main():
     if stopped := rebase(root, wt, item):
         status, fields = stopped
         return end(status, **fields)
+    # The main under the tip that was judged or built last.
+    built = main_of_tip()
     changed = changed_paths("main...HEAD")
     backlog = git(root, "cat-file", "blob", "refs/heads/main:BACKLOG.md").stdout
     kinds = re.findall(r"^- \[.\] (\S+) %s( |$)" % re.escape(item), backlog, re.M)
@@ -379,9 +434,25 @@ def main():
             return end("waiting-for-oracle", output=output)
         return end("check-failed", output=output)
 
+    item_builds = any(BUILD_READS.match(path) for path in changed)
+    line = None
     deadline = None
     command_tip = None
     while True:
+        if item_builds and build_reads(built, "refs/heads/main"):
+            if line is None:
+                # Held until this process ends; the kernel frees the lock of a killed holder.
+                line = open(os.path.join(root, ".git", "nashi-land.lock"), "w")
+                began = time.monotonic()
+                fcntl.flock(line, fcntl.LOCK_EX)
+                answer.update(waited_s=round(time.monotonic() - began, 1), built_s=0.0)
+            if stopped := rebase(root, wt, item):
+                status, fields = stopped
+                return end(status, **fields)
+            built = main_of_tip()
+            failed = build(output)
+            if failed is not None:
+                return failed
         if command is not None:
             tip = git(wt, "rev-parse", "HEAD").stdout.strip()
             if tip != command_tip:
@@ -390,12 +461,9 @@ def main():
                                           stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
                     log.seek(max(0, log.tell() - 8192))
                     result = log.read().decode("utf-8", errors="replace").strip()[-1500:]
-                if git(wt, "rev-parse", "HEAD").stdout.strip() != tip:
-                    return end("error", reason="the item command changed HEAD")
-                dirty = git(wt, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", binary=True).stdout
-                if dirty:
-                    paths, protected = dirty_paths(root, item, dirty)
-                    return end("dirty", paths=paths, protected=protected)
+                failed = left_behind(tip, "the item command")
+                if failed is not None:
+                    return failed
                 answer["command"] = dict(exit=done.returncode, result=result)
                 command_tip = tip
         with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
@@ -403,6 +471,9 @@ def main():
                 if stopped := rebase(root, wt, item):
                     status, fields = stopped
                     return end(status, **fields)
+                if item_builds and build_reads(built, "refs/heads/main"):
+                    # Build again outside the main lock, in line.
+                    continue
                 if command is not None and git(wt, "rev-parse", "HEAD").stdout.strip() != command_tip:
                     # Run outside the main lock again on the newly rebased tip.
                     continue

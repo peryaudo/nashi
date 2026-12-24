@@ -17,6 +17,22 @@ item command does not prevent the merge. The flow ends that item stuck
 with the merged commit and command diagnostic instead of closing its
 backlog line.
 
+When main has gained commits since the tip that passed `make check`, and
+both these commits and the item change a file the build reads (the list is
+`BUILD_READS` in `harness/land`), the landing stands in line behind the
+lock `.git/nashi-land.lock`, rebases, and builds the new tip in the item
+worktree with `tools/build --build-tests` before the fast-forward (ADR-0340).
+The line lock is held from that rebase to the end of the command, the item
+command included; the lock of `harness/commit-main` is held only for the
+last rebase and the fast-forward. If that rebase brings another such file,
+the landing releases the main lock and builds again, still in line. The
+kernel frees the line lock of a killed landing. A landing that stood in
+line reports `waited_s`, the seconds it waited for the line, and `built_s`,
+the seconds of all its builds; other landings have neither field. A failed
+build is `check-failed`, with an `output` file of the form of `make check`
+for the one command `tools/build --build-tests`. An exit status of the
+build other than 0 and 3 is `error`.
+
 For `dirty`, `paths` is a nonempty array of distinct worktree-relative
 paths. It includes staged and unstaged changes, both sides of moves and
 individual untracked files that Git does not ignore. The boolean
