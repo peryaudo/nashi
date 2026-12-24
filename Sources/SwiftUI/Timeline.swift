@@ -81,7 +81,7 @@ public struct PeriodicTimelineSchedule: TimelineSchedule, Sendable {
         }
     }
     private let start: Date
-    private let interval: TimeInterval
+    fileprivate let interval: TimeInterval
     public init(from startDate: Date, by interval: TimeInterval) {
         start = startDate
         self.interval = interval
@@ -178,7 +178,10 @@ extension TimelineView: LayoutView where Content : View {
             }
             node.finishEvaluation()
         }
-        return engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
+        let child = engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
+        // Several views make one box, stacked as in a VStack; a modifier takes the box.
+        guard let members = child.members, members.count > 1 else { return child }
+        return stackLayout(members, axis: false, spacing: nil, alignment: .center, environment: environment)
     }
 }
 
@@ -194,6 +197,10 @@ extension TimelineView: LayoutView where Content : View {
 
     init<Schedule: TimelineSchedule>(_ schedule: Schedule, node: ViewNode) {
         let now = Date()
+        // On iOS a view of such a schedule never gets through its mount.
+        if let periodic = schedule as? PeriodicTimelineSchedule, !(periodic.interval > 0) {
+            preconditionFailure("TimelineView: a periodic schedule needs a positive interval")
+        }
         entries = if let animation = schedule as? AnimationTimelineSchedule {
             Self.iterator(animation.drawn, from: now)
         } else {

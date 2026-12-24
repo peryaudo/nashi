@@ -96,7 +96,8 @@ View:
 Which date is shown:
 
 - O7. The first entry is shown at once, even when it is still to come (`explicit_all_future`, `periodic_update_lateness`: an
-  update is early by the time to that entry).
+  update is early by the time to that entry). So is the only entry of a schedule of one date, past or to come
+  (`explicit_all_past`, `explicit_all_future`).
 - O8. After it, an entry that has arrived is shown only when another entry follows it, so the last entry of a finite schedule is
   never shown unless it is the first. All past: the second to last (`explicit_all_past`, `explicit_unordered_past`); all future:
   the first only (`explicit_all_future`); mixed: the latest past one, then each later one but the last
@@ -110,8 +111,8 @@ Which date is shown:
 
 Cadence:
 
-- O12 (U9). `context.cadence` of the current initializer is `minutes` for every schedule, so `cadence <= .seconds` is false
-  (`cadence_of_animation_schedules`, `cadence_of_periodic_schedules`, `cadence_of_minute_and_explicit`).
+- O12 (U9). `context.cadence` is `minutes` for every schedule, also with the deprecated initializer, so `cadence <= .seconds` is
+  false (`cadence_of_animation_schedules`, `cadence_of_periodic_schedules`, `cadence_of_minute_and_explicit`).
 
 Schedules:
 
@@ -128,18 +129,18 @@ Schedules:
   (`periodic_entries_degenerate_interval`).
 - O17 (U15). `everyMinute` begins at the whole minute at or before the date, also before 2001, and steps by 60 s
   (`every_minute_entries_rounding`, `every_minute_mounted_date`).
+- O18 (U10, U11). In a view, the dates of `animation` with no interval and of `periodic` by 0.001 s ascend, at least 10 of them in
+  about 0.3 s (`cadence_of_animation_schedules`, `periodic_mounted_millisecond_interval`).
 
 ## Not probed
 
 The target takes the choice that assumes the least.
 
-- The cadence of the deprecated initializer (the target: `minutes`, as O12).
-- U10, the spacing of a view's `animation` dates with no interval (`animation_frame_spacing` is quarantined): the target draws
-  the entries of 1/120 s, and raises a smaller interval of a view to it.
+- U10, the exact spacing of a view's `animation` dates with no interval: the target draws the entries of 1/120 s, and raises a
+  smaller interval of a view to it.
 - How updates closer than a frame are joined: the target updates 1/120 s after a date, which gives O9.
-- A view of a `periodic` schedule with a zero or negative interval, and dates that are not finite: the target ends the updates at
-  a date that is not finite, and works through endless past dates 65536 at a time.
-- A finite schedule of one date: the target shows it (O7).
+- Dates that are not finite, and endless past dates of an app's own schedule: the target ends the updates at a date that is not
+  finite, and works through past dates 65536 at a time.
 
 ## Target notes
 
@@ -155,3 +156,4 @@ visible window, first with interval 0 and then with -10, and drove the run loop 
 10 s limit and the host process was ended. The result does not say which of the two mounts hung. General precondition: none can
 be given beyond a mounted periodic schedule whose interval is not positive. The same schedules' `entries(from:mode:)` return
 (`periodic_entries_degenerate_interval`), and `periodic_mounted_millisecond_interval` mounts a small positive interval.
+The target traps when a view mounts a `periodic` schedule whose interval is not positive, NaN among them.
