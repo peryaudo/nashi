@@ -72,7 +72,7 @@ private struct Root: View {
         return TimelineView(.periodic(from: start, by: 0.1)) { context in
             journal.note("a", context.date, "\(context.cadence)")
         }
-        .sheet(isPresented: Binding(get: { value == 1 }, set: { value = $0 ? 1 : 0 })) { Color.blue }
+        .sheet(isPresented: Binding(get: { value == 1 }, set: { value = $0 ? 1 : 0 })) { Color(UIColor.blue) }
     }
 }
 

@@ -32,12 +32,12 @@ private func warmUp() {
 func probe_SwiftUI_TimelineView_oversized_box_content_placement(_ r: Recorder) {
     warmUp()
     let hosted = UIHostingController(rootView: TimelineView(.periodic(from: Date(), by: 60)) { _ in
-        Color.green.frame(width: 64, height: 36)
+        Color(UIColor.green).frame(width: 64, height: 36)
     })
     r.record("content size", hosted.sizeThatFits(in: CGSize(width: 250, height: 250)), as: .geometry)
     let stacked = UIHostingController(rootView: TimelineView(.periodic(from: Date(), by: 60)) { _ in
-        Color.green.frame(width: 64, height: 36)
-        Color.orange.frame(width: 22, height: 48)
+        Color(UIColor.green).frame(width: 64, height: 36)
+        Color(UIColor.orange).frame(width: 22, height: 48)
     })
     r.record("two children size", stacked.sizeThatFits(in: CGSize(width: 250, height: 250)), as: .geometry)
 }

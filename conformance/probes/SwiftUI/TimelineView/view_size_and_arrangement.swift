@@ -80,7 +80,7 @@ private struct Spot: View {
     let key: String
     var body: some View {
         GeometryReader { proxy in
-            journal.place(key, proxy.frame(in: .named("box")))
+            journal.place(key, proxy.frame(in: .global))
         }
     }
 }
@@ -97,14 +97,15 @@ func probe_SwiftUI_TimelineView_view_size_and_arrangement(_ r: Recorder) {
     r.record("flexible content size", flexible.sizeThatFits(in: CGSize(width: 300, height: 200)), as: .geometry)
     let (window, _) = mount(TimelineView(.everyMinute) { _ in
         Color.red.frame(width: 40, height: 20).background(Spot(journal: journal, key: "first"))
-        Color.blue.frame(width: 30, height: 10).background(Spot(journal: journal, key: "second"))
+        Color(UIColor.blue).frame(width: 30, height: 10).background(Spot(journal: journal, key: "second"))
     }
     .background(Spot(journal: journal, key: "timeline"))
     .frame(width: 200, height: 100)
-    .coordinateSpace(name: "box"))
+    .background(Spot(journal: journal, key: "box")))
     defer { unmount(window) }
     ProbeRunLoop.run(for: 0.1)
+    let origin = journal.frames["box"]?.origin ?? .zero
     for key in ["timeline", "first", "second"] {
-        r.record(key, journal.frames[key], as: .geometry)
+        r.record(key, journal.frames[key].map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }, as: .geometry)
     }
 }

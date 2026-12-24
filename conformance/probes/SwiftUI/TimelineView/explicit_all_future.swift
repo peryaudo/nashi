@@ -71,18 +71,29 @@ private func tag(_ date: Date, _ base: Date, _ known: [Double]) -> String {
     return abs(offset) < 0.3 ? "current" : "other"
 }
 
+/// Built outside the main actor: the content closure must not be isolated to it, since SwiftUI may
+/// call it from another thread.
+private func timeline<S: TimelineSchedule>(_ schedule: S, _ journal: Journal, _ key: String) -> TimelineView<S, Color> {
+    TimelineView(schedule) { (context: TimelineViewDefaultContext) in
+        journal.note(key, context.date, "\(context.cadence)")
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TimelineView_explicit_all_future(_ r: Recorder) {
     warmUp()
     let journal = Journal()
     let now = Date()
     let known: [Double] = [0.35, 0.55]
-    let (window, _) = mount(TimelineView(.explicit(known.map { now.addingTimeInterval($0) })) { context in
-        journal.note("a", context.date, "\(context.cadence)")
+    let (window, _) = mount(VStack {
+        timeline(.explicit(known.map { now.addingTimeInterval($0) }), journal, "a")
+        timeline(.explicit([now.addingTimeInterval(0.3)]), journal, "single")
     })
     defer { unmount(window) }
     ProbeRunLoop.run(for: 0.1)
     r.record("at mount", journal.dates().map { tag($0, now, known) })
+    r.record("single entry at mount", journal.dates("single").map { tag($0, now, [0.3]) })
     ProbeRunLoop.run(for: 0.7)
     r.record("dates", journal.dates().map { tag($0, now, known) })
+    r.record("single entry dates", journal.dates("single").map { tag($0, now, [0.3]) })
 }

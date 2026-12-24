@@ -63,6 +63,13 @@ private func warmUp() {
     unmount(window)
 }
 
+/// The deprecated initializer, whose context has the schedule's own type.
+private func typedTimeline<S: TimelineSchedule>(_ schedule: S, _ journal: Journal, _ key: String) -> TimelineView<S, Color> {
+    TimelineView(schedule) { (context: TimelineView<S, Color>.Context) in
+        journal.note(key, context.date, "\(context.cadence) \(context.cadence <= .seconds)")
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TimelineView_cadence_of_periodic_schedules(_ r: Recorder) {
     warmUp()
@@ -84,10 +91,11 @@ func probe_SwiftUI_TimelineView_cadence_of_periodic_schedules(_ r: Recorder) {
         TimelineView(.periodic(from: now, by: 3600)) { context in
             journal.note("hour", context.date, "\(context.cadence) \(context.cadence <= .seconds)")
         }
+        typedTimeline(.periodic(from: now, by: 0.5), journal, "typed context")
     })
     defer { unmount(window) }
     ProbeRunLoop.run(for: 0.35)
-    for key in ["half", "one", "thirty", "minute", "hour"] {
+    for key in ["half", "one", "thirty", "minute", "hour", "typed context"] {
         r.record(key, journal.cadences(key))
     }
 }

@@ -71,6 +71,13 @@ private func timeline<S: TimelineSchedule>(_ schedule: S, _ journal: Journal, _ 
     }
 }
 
+/// The deprecated initializer, whose context has the schedule's own type.
+private func typedTimeline<S: TimelineSchedule>(_ schedule: S, _ journal: Journal, _ key: String) -> TimelineView<S, Color> {
+    TimelineView(schedule) { (context: TimelineView<S, Color>.Context) in
+        journal.note(key, context.date, "\(context.cadence) \(context.cadence <= .seconds)")
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TimelineView_cadence_of_animation_schedules(_ r: Recorder) {
     warmUp()
@@ -82,10 +89,14 @@ func probe_SwiftUI_TimelineView_cadence_of_animation_schedules(_ r: Recorder) {
         timeline(.animation(minimumInterval: 1), journal, "one")
         timeline(.animation(minimumInterval: 60), journal, "sixty")
         timeline(.animation(paused: true), journal, "paused")
+        typedTimeline(.animation, journal, "typed context")
     })
     defer { unmount(window) }
     ProbeRunLoop.run(for: 0.35)
-    for key in ["default", "half", "one", "sixty", "paused"] {
+    for key in ["default", "half", "one", "sixty", "paused", "typed context"] {
         r.record(key, journal.cadences(key))
     }
+    let dates = journal.dates("default")
+    r.record("default advances often", dates.count >= 10)
+    r.record("default dates ascend", zip(dates, dates.dropFirst()).allSatisfy { $0 < $1 })
 }

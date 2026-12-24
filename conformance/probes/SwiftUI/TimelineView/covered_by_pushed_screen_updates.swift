@@ -74,7 +74,7 @@ private struct Root: View {
                 journal.note("a", context.date, "\(context.cadence)")
             }
             .navigationDestination(for: Int.self) { _ in
-                Color.blue.onAppear { journal.events.append("destination") }
+                Color(UIColor.blue).onAppear { journal.events.append("destination") }
             }
         }
     }
