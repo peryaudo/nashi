@@ -381,10 +381,12 @@ private nonisolated struct StrokedShape<Base: Shape>: SizedShape {
         guard path.isEmpty || finite && style.lineWidth >= 0 && style.miterLimit.isFinite else {
             nashiUnimplemented("Shape.stroke(style:)")
         }
-        let outline = path.dashed(style).cgPathElements.copy(strokingWithWidth: style.lineWidth, lineCap: style.lineCap,
-                                  lineJoin: style.lineJoin, miterLimit: style.miterLimit)
+        func outline(of path: Path) -> CGPath {
+            path.cgPathElements.copy(strokingWithWidth: style.lineWidth, lineCap: style.lineCap,
+                                     lineJoin: style.lineJoin, miterLimit: style.miterLimit)
+        }
         var result = Path()
-        outline.applyWithBlock { pointer in
+        outline(of: path.dashed(style)).applyWithBlock { pointer in
             let element = pointer.pointee
             let points = element.points
             switch element.type {
@@ -398,8 +400,10 @@ private nonisolated struct StrokedShape<Base: Shape>: SizedShape {
         }
         if !result.elements.isEmpty {
             result.representation = .stroked
-            // The bounds are the path's grown by half the width, dashed or not (stroked_style_dashed_path).
+            // The bounds hold the path's grown by half the width and the outline without dashes, miters
+            // included (stroked_style_dashed_path, stroked_style_rectangle_path).
             result.roundedBounds = path.boundingRect.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2)
+                .union(outline(of: path).boundingBoxOfPath)
         }
         return result
     }

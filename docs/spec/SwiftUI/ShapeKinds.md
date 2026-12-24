@@ -112,17 +112,14 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 
 ## Unspecified: the third round
 
-- U17. A shape measures each cubic as five chords between equal steps of the parameter, and a dash ends at the parameter linear within its chord; this gives both dash ends of the inset circle
-  (`stroked_style_dashed_path`) and the partly covered sample at a dash end that an earlier golden of `pixels_dash_start_circle` held. `CGPath.copy(dashingWithPhase:lengths:)` measures finer
-  ([PathDerived](../CoreGraphics/PathDerived.md) U27). Nashi drawing and `stroke(style:)` use the shape's measure. `boundingRect` of a stroked outline is that of the path grown by half the width,
-  dashed or not. The control points of the offset of a partial curve are not reproduced (see the gaps file).
+- U17, U19. A shape measures a curve as chords between equal steps of the parameter, and a dash ends at the parameter linear within its chord. With M the largest second difference of the control
+  points, a cubic takes `ceil(sqrt(2 M))` chords and a quadratic `ceil(sqrt(M / 2))`: 3, 5 and 14 for the circles of radius 5, 21 and 200, 10 for the quadratic, and both dash ends on the
+  continuous capsule (`stroked_style_dashed_path`). The rule is fitted to these records. `CGPath.copy(dashingWithPhase:lengths:)` measures otherwise ([PathDerived](../CoreGraphics/PathDerived.md)
+  U27). Nashi drawing and `stroke(style:)` use the shape's measure. The control points of the offset of a partial curve are not reproduced (see the gaps file).
+- U20. `boundingRect` of a stroked outline holds the path's bounds grown by half the width and the bounds of the outline without dashes, so that a miter past half the width counts
+  (`stroked_style_rectangle_path`, `stroked_style_dashed_path`).
 - U18. At the height of an element's end, `contains` counts an edge at both its ends, for a stroked rectangle and a closed polygon as for a stroked circle, and a point outside the bounds is
   outside (`ellipse_path_containment`). Nashi applies this to paths built from elements and to stroked outlines.
-
-## Unspecified: asked, awaiting the oracle
-
-- U19. The shape's measure of dashes on circles of radius 5 and 200, on a continuous capsule's corners and on a quadratic curve (`stroked_style_dashed_path`).
-- U20. Whether `boundingRect` of a stroked outline includes a miter join or square cap that reaches past half the width (`stroked_style_rectangle_path`).
 
 ## Not probed
 
@@ -133,3 +130,4 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - Containment at the height of a joint for `Path(rect)` and rounded paths, which answer as before. Would settle: `contains` at the bottom edge of a rectangle and level with a joint of a rounded rectangle.
 - `Path.closeSubpath()` (https://developer.apple.com/documentation/swiftui/path/closesubpath()), declared for U18's polygon, stops with a diagnostic on an empty or already closed path.
   Would settle: the elements after it on both.
+- The chord count of a quadratic rests on one curve, and no curve's count lies near a whole number. Would settle: dash ends on quadratics with M of 20 and 2000 under `stroke(style:)`.

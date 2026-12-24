@@ -1,11 +1,19 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The dashes of a SwiftUI shape: docs/spec/SwiftUI/ShapeKinds.md, U17.
+internal import NashiRuntime
 
 extension Bezier {
-    /// The lengths of the chords between equal steps of the parameter.
-    func chords(_ count: Int) -> [CGFloat] {
-        (0..<count).map { (value(at: CGFloat($0 + 1) / CGFloat(count)) - value(at: CGFloat($0) / CGFloat(count))).magnitude }
+    /// The lengths of the chords between equal steps of the parameter, as many as a shape takes: the
+    /// root of twice the largest second difference for a cubic, of half of it for a quadratic.
+    var shapeChords: [CGFloat] {
+        let bend = (2..<points.count).reduce(CGFloat(0)) { largest, i in
+            max(largest, (points[i] - points[i - 1] * 2 + points[i - 2]).magnitude)
+        }
+        let steps = (bend * (points.count == 4 ? 2 : 0.5)).squareRoot().rounded(.up)
+        guard steps <= 131_072 else { nashiUnimplemented("Shape.stroke(style:)") }
+        let count = max(1, Int(steps))
+        return (0..<count).map { (value(at: CGFloat($0 + 1) / CGFloat(count)) - value(at: CGFloat($0) / CGFloat(count))).magnitude }
     }
 }
 
@@ -20,12 +28,12 @@ func parameter(atLength target: CGFloat, chords: [CGFloat]) -> CGFloat {
 }
 
 // Nashi-owned Swift ABI bridge for SwiftUI's dashed shape strokes, as in PathCore.swift. A shape
-// measures each curve as five chords, where CGPath's own dashes do not (stroked_style_dashed_path).
+// measures each curve by chords, where CGPath's own dashes do not (stroked_style_dashed_path).
 @_silgen_name("_NashiSwiftUIPathDashes")
 @usableFromInline
 internal func nashiSwiftUIPathDashes(_ commands: [(UInt8, [CGPoint])], _ lengths: [CGFloat],
                                      _ phase: CGFloat) -> [(UInt8, [CGPoint])] {
-    pathCore(from: commands).dashedCurves(lengths: lengths, phase: phase, chords: 5).elements.map {
+    pathCore(from: commands).dashedCurves(lengths: lengths, phase: phase, byShapeChords: true).elements.map {
         switch $0 {
         case .move(let p): (0, [p])
         case .line(let p): (1, [p])

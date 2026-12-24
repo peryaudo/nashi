@@ -28,5 +28,6 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ShapeKinds.md)
 
 - `nan_input_stroked`, `infinite_input_stroked`: the outline of `stroke(style:)` for NaN points or a line width that is not finite. Core Graphics' stroker on the target gives other elements
   ([Stroke](../../spec/CoreGraphics/Stroke.md) does not cover non-finite input), so `stroke(style:)` traps with its name. The empty paths and the infinite radius of these probes are handled.
-- `stroked_style_dashed_path`: the record `circle` and `circleShifted`. Ends, lines and bounds agree; the control points of the offset of a partial curve differ by up to about 0.2 point. How the
-  oracle's stroker fits an offset curve is not established ([Stroke](../../spec/CoreGraphics/Stroke.md)).
+- `stroked_style_dashed_path`: the records of the dashed inset circle, the circles of radius 5 and 200, the capsule and the quadratic. Dash ends and bounds agree; the control points of the offset
+  of a curve differ, by up to 1.6 points on the circle of radius 200, and the oracle cuts the offset of a capsule's corner into more curves. How its stroker fits an offset curve is not established
+  ([Stroke](../../spec/CoreGraphics/Stroke.md)).

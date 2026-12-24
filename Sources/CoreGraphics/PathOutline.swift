@@ -200,7 +200,7 @@ extension PathCore {
     }
 
     // Cuts each subpath into open pieces of the pattern, curves staying curves.
-    func dashedCurves(lengths: [CGFloat], phase: CGFloat, chords: Int? = nil) -> PathCore {
+    func dashedCurves(lengths: [CGFloat], phase: CGFloat, byShapeChords: Bool = false) -> PathCore {
         guard !lengths.isEmpty, !phase.isNaN, !lengths.contains(where: \.isNaN) else { return self }
         let magnitudes = lengths.map { abs($0) }
         let pattern = magnitudes.count.isMultiple(of: 2) ? magnitudes : magnitudes + magnitudes
@@ -245,7 +245,7 @@ extension PathCore {
             }
             for (number, segment) in segments.enumerated() {
                 let curve = segment.curve
-                let spans = curve.points.count > 2 ? chords.map(curve.chords) : nil
+                let spans = byShapeChords && curve.points.count > 2 ? curve.shapeChords : nil
                 let length = spans?.reduce(0, +) ?? curve.length
                 // A length that overflows cannot be measured out, and more than
                 // a million pieces in one segment are not built.
