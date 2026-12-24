@@ -2159,6 +2159,46 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
             self.assertEqual(status, 0, output.getvalue())
             self.assertEqual(output.getvalue(), "".join(f"{step}: PASS\n" for step in steps))
 
+    def replay_permission_app(self, answer):
+        """Replays `Tests/XcodeGenRecordingApp`, its permission step answered with `answer`."""
+        from contextlib import redirect_stdout
+        import io
+
+        runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
+        with tempfile.TemporaryDirectory(prefix="nashi-permission-replay-") as scratch:
+            app = Path(scratch) / "XcodeGenRecordingApp"
+            shutil.copytree(REPOSITORY / "Tests/XcodeGenRecordingApp", app,
+                            ignore=shutil.ignore_patterns(".build"))
+            scenario, recorded = app / "scenario.json", app / "recorded-trees.json"
+            if answer == "deny":
+                # Only the grant was observed on the oracle. What a refusal shows and logs is
+                # this test's reading of the app's own source (src/Sources/main.swift).
+                manifest = json.loads(scenario.read_text())
+                step = manifest["steps"][1]
+                self.assertEqual((step["action"], step["answer"]), ("permission", "grant"))
+                step["answer"] = "deny"
+                step["wait"]["label"] = "Notifications refused"
+                scenario.write_text(json.dumps(manifest))
+                text = recorded.read_text()
+                for granted, refused in (("Notifications allowed", "Notifications refused"),
+                                         ("TurnDemo: granted true", "TurnDemo: granted false")):
+                    self.assertIn(granted, text)
+                    text = text.replace(granted, refused)
+                report = json.loads(text)
+                report["scenario_sha256"] = hashlib.sha256(scenario.read_bytes()).hexdigest()
+                recorded.write_text(json.dumps(report))
+            with redirect_stdout(io.StringIO()) as output:
+                status = runner["replay"](app, None)
+            self.assertEqual(status, 0, output.getvalue())
+            self.assertEqual(output.getvalue(),
+                             "launch: PASS\nallow: PASS\nturn: PASS\nturn-back: PASS\n")
+
+    def test_permission_and_rotation_replay_matches_recording(self):
+        self.replay_permission_app("grant")
+
+    def test_permission_replay_tells_the_app_of_a_refusal(self):
+        self.replay_permission_app("deny")
+
     def test_tap_reaches_every_window_after_the_key_window_changes(self):
         runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
         with tempfile.TemporaryDirectory(prefix="nashi-tap-windows-") as scratch:
