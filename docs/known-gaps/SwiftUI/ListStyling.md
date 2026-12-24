@@ -59,3 +59,5 @@ Open, not verified against the oracle: the default font of a `Text` footer with 
 `.listStyle(.inset)`. The target uses the footnote style for both. The recordings have footnote for the inset grouped list and body
 for the plain one, and none for these two. A recording of the footer's frame beside rows set to `.body` and `.footnote` in each style
 would settle it. It was raised after the probe set closed (PROMPT.md §7.6, "Bound of the review"), so no probe is added for it.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ListStyling.swift`:97: State of a row written as `if flag { row.listRowSeparator(.hidden) }` (or another listRow modifier) in a List after `flag` turns false and then true again: the target keeps the removed row's @State.
