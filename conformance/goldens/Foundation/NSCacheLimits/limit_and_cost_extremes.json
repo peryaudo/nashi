@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/NSCacheLimits/limit_and_cost_extremes",
+  "records": [
+    {
+      "key": "minus_two_read_back",
+      "kind": "value",
+      "value": 4294967294
+    },
+    {
+      "key": "minus_two_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "minus_two_held",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "two_to_32_read_back",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "two_to_32_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "two_to_32_held",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "two_to_32_plus_one_read_back",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "two_to_32_plus_one_evicted",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "two_to_32_plus_one_held",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "int_max_read_back",
+      "kind": "value",
+      "value": 4294967295
+    },
+    {
+      "key": "int_max_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "int_max_held",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "negative_cost_limited_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "negative_cost_limited_held",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "negative_cost_unlimited_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "negative_cost_unlimited_held",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "identical_again",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "identical_then_third_evicted",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "identical_then_third_held",
+      "kind": "value",
+      "value": ["a", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5f5da6a93bf3e1e0c5cbe65a6c974ebcfa040943c17c72e88e3fd93d95a3130"
+}
