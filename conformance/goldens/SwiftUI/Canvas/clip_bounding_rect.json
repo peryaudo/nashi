@@ -52,9 +52,61 @@
       "key": "shown_translated",
       "kind": "value",
       "value": [5.0, 10.0, 50.0, 40.0]
+    },
+    {
+      "key": "layerFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "layer_afterClip",
+      "kind": "value",
+      "value": [25.0, 20.0, 15.0, 15.0]
+    },
+    {
+      "key": "layer_afterClipInverse",
+      "kind": "value",
+      "value": [25.0, 5.0, 60.0, 30.0]
+    },
+    {
+      "key": "layer_empty",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "layer_emptyInverse",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "layer_faint",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "layer_inverse",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "layer_plain",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "layer_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "layer_translated",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d8a48b8871d72fa51508adea6db92b4b25c84d65ddd386e80dd18a89d7f9b8e3"
+  "source_sha256": "95951dfbbc1b358e47454768457b5a966e2fb21b14f139705e64fe510d1c33eb"
 }
