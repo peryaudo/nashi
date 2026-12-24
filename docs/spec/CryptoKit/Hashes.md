@@ -143,6 +143,7 @@ Foundation does not make `DispatchData` conform to `DataProtocol`.
 
 - The `description` of a `Digest` type an app declares: it traps. A digest of each of the five types, iterated or
   compared, would not settle it; a probe that declares its own conforming type and records its `description` would.
+  The same holds for a `MessageAuthenticationCode` type an app declares.
 - `HMAC` over a `HashFunction` an app declares whose digest is longer than its block: Nashi pads nothing and
   computes RFC 2104 with the digest as the key. A probe with such a type would settle it.
 - U14: the question is a compile diagnostic, and a probe that does not build would leave the area without an

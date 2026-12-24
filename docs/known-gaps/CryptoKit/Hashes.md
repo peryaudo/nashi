@@ -21,4 +21,5 @@ under the first two headings is declared, so an app that names one does not comp
 ## Declared, and traps
 
 - `Digest.description` for a digest type an app declares. The five digests of the framework answer.
+- `MessageAuthenticationCode.description` for a code type an app declares. `HashedAuthenticationCode` answers.
 - Review finding open, not verified against the oracle: `docs/spec/CryptoKit/Hashes.md`:146: Whether a source file that imports only CryptoKit, without Foundation, can name Data and pass it to HashFunction.hash(data:) is not verified against the oracle.
