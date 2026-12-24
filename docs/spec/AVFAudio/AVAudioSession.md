@@ -198,6 +198,34 @@ The oracle has not run for this area; nothing below is an oracle answer.
 - `requestRecordPermission(_:)` and `prepareRouteSelectionForPlayback` with a long-form video policy may show a system
   prompt that no run answers.
 
+## Probing a shared object
+
+The probes of a request run in one process and the session is a singleton. The values of an unconfigured session are
+recorded only by the `a_fresh_*` probes, which sort before every probe that configures it. Every other probe restores
+what it changes: it deactivates, returns to `soloAmbient` with the default mode and policy and no options, and writes
+back the preferences and flags it set. A fresh value therefore holds only for a process in which nothing has configured
+the session.
+
+## Oracle findings
+
+First run, iOS 26.2, with `import AVFAudio` alone:
+
+- `AVAudioSession.RouteSelection` and `prepareRouteSelectionForPlayback` were not found. Their probes now import `AVKit`
+  too, a module Nashi lacks.
+- `AVAudioSessionDeactivationOptions` was not found; it is not asked and needs no declaration.
+- `AVAudioSessionInterruptionFlags_ShouldResume` and `AVAudioSessionSetActiveFlags_NotifyOthersOnDeactivation` are
+  unavailable in Swift; they need no declaration.
+- Probes that recorded whole matrices of modes, or of options with input categories, did not agree between runs. The
+  cause is not known. Their replacements record only the outcome of each setting.
+
+## Ended the process
+
+`setCategory(_:mode:policy:options:)` on the shared session, starting from `soloAmbient`, raised an uncaught
+`RouteSharingPolicyException` (illegal route sharing policy) in a probe that set, in turn, `playback` with
+`longFormAudio` and `longFormVideo`, `ambient` with `longFormAudio`, `playback` with `longFormAudio` and an option or
+`measurement`, and `playback` with `independent`. Which call raised it is not known, so no precondition can be given yet.
+`long_form_policy` now makes all but the last call and `sharing_policy_independent` makes the last one.
+
 ## Decisions
 
 - K1. The target keeps the session's configuration in memory and opens no sound device; what a fresh session answers, what

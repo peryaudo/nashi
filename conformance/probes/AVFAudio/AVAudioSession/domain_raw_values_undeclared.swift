@@ -22,7 +22,6 @@ func probe_AVFAudio_AVAudioSession_domain_raw_values_undeclared(_ r: Recorder) {
     for n in [-1, 7, 1000] {
         out["errorCode_\(n)"] = (S.ErrorCode(rawValue: n).map { $0.rawValue }) as Any
         out["renderingMode_\(n)"] = (S.RenderingMode(rawValue: n).map { $0.rawValue }) as Any
-        out["routeSelection_\(n)"] = (S.RouteSelection(rawValue: n).map { $0.rawValue }) as Any
         out["stereoOrientation_\(n)"] = (S.StereoOrientation(rawValue: n).map { $0.rawValue }) as Any
         out["injectionMode_\(n)"] = (S.MicrophoneInjectionMode(rawValue: n).map { $0.rawValue }) as Any
     }

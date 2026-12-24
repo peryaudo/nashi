@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
+// D9, U9.
 import AVFAudio
 import Foundation
 import ProbeKit
 
 @MainActor
-func probe_AVFAudio_AVAudioSession_lookalike_names_given_as_strings(_ r: Recorder) {
+func probe_AVFAudio_AVAudioSession_sharing_policy_independent(_ r: Recorder) {
     let s = AVAudioSession.sharedInstance()
     defer {
         try? s.setActive(false)
@@ -23,10 +24,8 @@ func probe_AVFAudio_AVAudioSession_lookalike_names_given_as_strings(_ r: Recorde
         ["category": s.category.rawValue, "mode": s.mode.rawValue,
          "options": Int(s.categoryOptions.rawValue), "policy": Int(s.routeSharingPolicy.rawValue)]
     }
-    try? s.setCategory(.playAndRecord, mode: .default, options: [])
-    r.record("lowercase", attempt { try s.setCategory(AVAudioSession.Category(rawValue: "playback")) })
-    r.record("same_text", attempt { try s.setCategory(AVAudioSession.Category(rawValue: AVAudioSession.Category.ambient.rawValue)) })
-    r.record("mode_as_category", attempt { try s.setCategory(AVAudioSession.Category(rawValue: AVAudioSession.Mode.default.rawValue)) })
-    r.record("category_as_mode", attempt { try s.setMode(AVAudioSession.Mode(rawValue: AVAudioSession.Category.record.rawValue)) })
-    r.record("state", state())
+    try? s.setCategory(.soloAmbient, mode: .default, policy: .default, options: [])
+    var row = attempt { try s.setCategory(.playback, mode: .default, policy: .independent, options: []) }
+    row["state"] = state()
+    r.record("independent", row)
 }

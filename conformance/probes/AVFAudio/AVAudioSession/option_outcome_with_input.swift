@@ -5,11 +5,24 @@ import Foundation
 import ProbeKit
 
 @MainActor
-func probe_AVFAudio_AVAudioSession_options_accepted_input_categories(_ r: Recorder) {
+func probe_AVFAudio_AVAudioSession_option_outcome_with_input(_ r: Recorder) {
     let s = AVAudioSession.sharedInstance()
     defer {
         try? s.setActive(false)
         try? s.setCategory(.soloAmbient, mode: .default, policy: .default, options: [])
+    }
+    func attempt(_ body: () throws -> Void) -> [String: Any] {
+        do {
+            try body()
+            return ["ok": true]
+        } catch {
+            let e = error as NSError
+            return ["ok": false, "domain": e.domain, "code": e.code, "userInfoKeys": e.userInfo.keys.sorted()]
+        }
+    }
+    func state() -> [String: Any] {
+        ["category": s.category.rawValue, "mode": s.mode.rawValue,
+         "options": Int(s.categoryOptions.rawValue), "policy": Int(s.routeSharingPolicy.rawValue)]
     }
     typealias O = AVAudioSession.CategoryOptions
     let options: [(String, O)] = [
@@ -17,21 +30,17 @@ func probe_AVFAudio_AVAudioSession_options_accepted_input_categories(_ r: Record
         ("airPlay", .allowAirPlay), ("speaker", .defaultToSpeaker), ("spoken", .interruptSpokenAudioAndMixWithOthers),
         ("mutedMic", .overrideMutedMicrophoneInterruption), ("farField", .farFieldInput),
         ("farFieldHFP", [.farFieldInput, .allowBluetoothHFP]), ("highQuality", .bluetoothHighQualityRecording)]
-    func matrix(_ category: AVAudioSession.Category) {
+    for category in [.record, .playAndRecord, .multiRoute] as [AVAudioSession.Category] {
         var rows: [String: String] = [:]
         for (name, option) in options {
             try? s.setCategory(.soloAmbient, mode: .default, options: [])
             do {
                 try s.setCategory(category, options: option)
-                rows[name] = "ok \(s.category.rawValue) \(s.categoryOptions.rawValue)"
+                rows[name] = "ok"
             } catch {
-                let e = error as NSError
-                rows[name] = "error \(e.domain) \(e.code) kept \(s.category.rawValue) \(s.categoryOptions.rawValue)"
+                rows[name] = "error \((error as NSError).code)"
             }
         }
         r.record(category.rawValue, rows)
     }
-    matrix(.record)
-    matrix(.playAndRecord)
-    matrix(.multiRoute)
 }

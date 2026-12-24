@@ -53,11 +53,6 @@ func probe_AVFAudio_AVAudioSession_compile_events(_ r: Recorder) {
     let _: AVAudioSession.RouteChangeReason = AVAudioSession.RouteChangeReason.routeConfigurationChange
     let _: AVAudioSession.RouteChangeReason = AVAudioSession.RouteChangeReason.unknown
     let _: AVAudioSession.RouteChangeReason = AVAudioSession.RouteChangeReason.wakeFromSleep
-    let _: (Int) -> AVAudioSession.RouteSelection? = AVAudioSession.RouteSelection.init(rawValue:)
-    let _: KeyPath<AVAudioSession.RouteSelection, Int> = \AVAudioSession.RouteSelection.rawValue
-    let _: AVAudioSession.RouteSelection = AVAudioSession.RouteSelection.external
-    let _: AVAudioSession.RouteSelection = AVAudioSession.RouteSelection.local
-    let _: AVAudioSession.RouteSelection = AVAudioSession.RouteSelection.none
     let _: (UInt) -> AVAudioSession.SilenceSecondaryAudioHintType? = AVAudioSession.SilenceSecondaryAudioHintType.init(rawValue:)
     let _: KeyPath<AVAudioSession.SilenceSecondaryAudioHintType, UInt> = \AVAudioSession.SilenceSecondaryAudioHintType.rawValue
     let _: AVAudioSession.SilenceSecondaryAudioHintType = AVAudioSession.SilenceSecondaryAudioHintType.begin

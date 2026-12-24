@@ -17,5 +17,4 @@ func probe_AVFAudio_AVAudioSession_option_set_algebra(_ r: Recorder) {
     r.record("interruption_options", Int(AVAudioSession.InterruptionOptions(rawValue: 5).rawValue))
     r.record("active_options", AVAudioSession.SetActiveOptions([.notifyOthersOnDeactivation]).contains(.notifyOthersOnDeactivation))
     r.record("activation_options", Int(AVAudioSessionActivationOptions(rawValue: 6).rawValue))
-    r.record("deactivation_options", Int(AVAudioSessionDeactivationOptions(rawValue: 9).rawValue))
 }

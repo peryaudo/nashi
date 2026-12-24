@@ -34,6 +34,7 @@ func probe_AVFAudio_AVAudioSession_interruption_and_media_absent(_ r: Recorder) 
             return lines
         }
     }
+    let log = Log()
     let names = [("interruption", AVAudioSession.interruptionNotification),
                  ("lost", AVAudioSession.mediaServicesWereLostNotification),
                  ("reset", AVAudioSession.mediaServicesWereResetNotification),

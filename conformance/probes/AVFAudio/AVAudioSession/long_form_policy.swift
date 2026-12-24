@@ -31,7 +31,7 @@ func probe_AVFAudio_AVAudioSession_long_form_policy(_ r: Recorder) {
     let rows: [(String, C, M, P, O)] = [
         ("audio", .playback, .default, .longFormAudio, []), ("video", .playback, .moviePlayback, .longFormVideo, []),
         ("ambient", .ambient, .default, .longFormAudio, []), ("options", .playback, .default, .longFormAudio, [.mixWithOthers]),
-        ("measurement", .playback, .measurement, .longFormAudio, []), ("independent", .playback, .default, .independent, [])]
+        ("measurement", .playback, .measurement, .longFormAudio, [])]
     for (name, category, mode, policy, options) in rows {
         try? s.setCategory(.soloAmbient, mode: .default, policy: .default, options: [])
         var row = attempt { try s.setCategory(category, mode: mode, policy: policy, options: options) }

@@ -12,3 +12,5 @@
 - No hardware exists, so interruptions, hardware route changes, media services resets, silence hints and capability
   changes are never posted.
 - Microphone capture and its permission prompt are not provided.
+- `compile_route_selection` and `route_selection_default_policy` import `AVKit`, a module Nashi lacks, because the
+  oracle does not find `AVAudioSession.RouteSelection` or `prepareRouteSelectionForPlayback` through `AVFAudio` alone.

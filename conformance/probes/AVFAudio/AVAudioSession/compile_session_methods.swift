@@ -8,7 +8,6 @@ func probe_AVFAudio_AVAudioSession_compile_session_methods(_ r: Recorder) {
     func check(_ s: AVAudioSession, _ source: AVAudioSessionDataSourceDescription, _ port: AVAudioSessionPortDescription) throws {
         let _: AVAudioSession = AVAudioSession.sharedInstance()
         try s.overrideOutputAudioPort(AVAudioSession.PortOverride.speaker)
-        s.prepareRouteSelectionForPlayback(completionHandler: { (_: Bool, _: AVAudioSession.RouteSelection) in })
         try s.setActive(true)
         try s.setActive(false, options: AVAudioSession.SetActiveOptions.notifyOthersOnDeactivation)
         try s.setAggregatedIOPreference(AVAudioSession.IOType.aggregated)
@@ -38,9 +37,6 @@ func probe_AVFAudio_AVAudioSession_compile_session_methods(_ r: Recorder) {
         try s.setPrefersInterruptionOnRouteDisconnect(true)
         try s.setPrefersNoInterruptionsFromSystemAlerts(true)
         try s.setSupportsMultichannelContent(true)
-    }
-    func later(_ s: AVAudioSession) async {
-        let _: (Bool, AVAudioSession.RouteSelection) = await s.prepareRouteSelectionForPlayback()
     }
     r.record("compiles", true)
 }

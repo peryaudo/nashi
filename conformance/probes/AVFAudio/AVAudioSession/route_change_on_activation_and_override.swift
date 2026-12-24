@@ -34,6 +34,7 @@ func probe_AVFAudio_AVAudioSession_route_change_on_activation_and_override(_ r: 
             return lines
         }
     }
+    let log = Log()
     try? s.setCategory(.playAndRecord)
     ProbeRunLoop.run(for: 0.15)
     let identity = ObjectIdentifier(s)
@@ -45,7 +46,7 @@ func probe_AVFAudio_AVAudioSession_route_change_on_activation_and_override(_ r: 
         let outputs = previous?.outputs.map { $0.portType.rawValue } ?? []
         let keys = (note.userInfo?.keys.map { "\($0)" } ?? []).sorted()
         let sender = note.object.map { ObjectIdentifier($0 as AnyObject) == identity }
-        log.add("reason=\(reason.map(String.init) ?? "none") previousIn=\(inputs) previousOut=\(outputs) keys=\(keys) senderIsSession=\(sender.map(String.init) ?? "nil") main=\(Thread.isMainThread)")
+        log.add("reason=\(reason.map { "\($0)" } ?? "none") previousIn=\(inputs) previousOut=\(outputs) keys=\(keys) senderIsSession=\(sender.map { "\($0)" } ?? "nil") main=\(Thread.isMainThread)")
     }
     defer { NotificationCenter.default.removeObserver(token) }
     r.record("activate", attempt { try s.setActive(true) })

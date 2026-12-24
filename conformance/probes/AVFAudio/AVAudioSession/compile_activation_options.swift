@@ -8,9 +8,6 @@ func probe_AVFAudio_AVAudioSession_compile_activation_options(_ r: Recorder) {
     let _: AVAudioSessionActivationOptions.Type = AVAudioSessionActivationOptions.self
     let _: (UInt) -> AVAudioSessionActivationOptions = AVAudioSessionActivationOptions.init(rawValue:)
     let _: KeyPath<AVAudioSessionActivationOptions, UInt> = \AVAudioSessionActivationOptions.rawValue
-    let _: AVAudioSessionDeactivationOptions.Type = AVAudioSessionDeactivationOptions.self
-    let _: (UInt) -> AVAudioSessionDeactivationOptions = AVAudioSessionDeactivationOptions.init(rawValue:)
-    let _: KeyPath<AVAudioSessionDeactivationOptions, UInt> = \AVAudioSessionDeactivationOptions.rawValue
     func requireBitwiseCopyable<T: BitwiseCopyable>(_: T.Type) {}
     requireBitwiseCopyable(AVAudioSessionActivationOptions.self)
     func requireEquatable<T: Equatable>(_: T.Type) {}
@@ -27,13 +24,5 @@ func probe_AVFAudio_AVAudioSession_compile_activation_options(_ r: Recorder) {
     requireSendableMetatype(AVAudioSessionActivationOptions.self)
     func requireSetAlgebra<T: SetAlgebra>(_: T.Type) {}
     requireSetAlgebra(AVAudioSessionActivationOptions.self)
-    requireBitwiseCopyable(AVAudioSessionDeactivationOptions.self)
-    requireEquatable(AVAudioSessionDeactivationOptions.self)
-    requireExpressibleByArrayLiteral(AVAudioSessionDeactivationOptions.self)
-    requireOptionSet(AVAudioSessionDeactivationOptions.self)
-    requireRawRepresentable(AVAudioSessionDeactivationOptions.self)
-    requireSendable(AVAudioSessionDeactivationOptions.self)
-    requireSendableMetatype(AVAudioSessionDeactivationOptions.self)
-    requireSetAlgebra(AVAudioSessionDeactivationOptions.self)
     r.record("compiles", true)
 }

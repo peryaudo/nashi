@@ -16,5 +16,4 @@ func probe_AVFAudio_AVAudioSession_domain_option_bits(_ r: Recorder) {
     r.record("category_options", options.mapValues { Int($0.rawValue) })
     r.record("should_resume", Int(AVAudioSession.InterruptionOptions.shouldResume.rawValue))
     r.record("notify_others", Int(AVAudioSession.SetActiveOptions.notifyOthersOnDeactivation.rawValue))
-    r.record("deprecated_flags", [AVAudioSessionInterruptionFlags_ShouldResume, AVAudioSessionSetActiveFlags_NotifyOthersOnDeactivation])
 }
