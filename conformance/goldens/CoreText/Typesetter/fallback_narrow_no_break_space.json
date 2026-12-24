@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/Typesetter/fallback_narrow_no_break_space",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "narrowSpace20.inFace",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "narrowSpace20.runFonts",
+      "kind": "value",
+      "value": ["Menlo-Regular"]
+    },
+    {
+      "key": "narrowSpace20.advance",
+      "kind": "geometry",
+      "value": 12.041016
+    },
+    {
+      "key": "narrowSpace40.inFace",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "narrowSpace40.runFonts",
+      "kind": "value",
+      "value": ["Menlo-Regular"]
+    },
+    {
+      "key": "narrowSpace40.advance",
+      "kind": "geometry",
+      "value": 24.082031
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40988ba0d62ecdf6c41f91943d42091502c8025c40e003a4ce8355cab40e3b3f"
+}
