@@ -237,6 +237,7 @@ internal struct SafeArea {
     }
 
     var inheritedEnvironment: EnvironmentValues?
+    let environmentActions = EnvironmentActionState()
     var detachedSheetInsets: UIEdgeInsets?
     // Set until the turn after the host's content is installed.
     private var holdsAccessibilityWrites = true
@@ -268,6 +269,7 @@ internal struct SafeArea {
         if var environment = inheritedEnvironment {
             environment.servesAccessibilityClient = nashiAccessibilityClientArrived()
             environment.holdsAccessibilityWrites = nashiAccessibilityClientArrived() && holdsAccessibilityWrites
+            environmentActions.supply(&environment, engine: self)
             return environment
         }
         var environment = EnvironmentValues()
@@ -275,6 +277,7 @@ internal struct SafeArea {
         environment.holdsAccessibilityWrites = nashiAccessibilityClientArrived() && holdsAccessibilityWrites
         if let host, nashiHasDarkStyle(host) { environment.colorScheme = .dark }
         if mounted || host?.window != nil { environment.locale = .current }
+        environmentActions.supply(&environment, engine: self)
         return environment
     }
 
@@ -327,6 +330,7 @@ internal struct SafeArea {
             textEntry.endPass()
             systemParts = SystemPartsPreference { rendered[$0]?.value }
             if let host { accessibility.publish(to: host) }
+            environmentActions.apply(rendered, to: self)
             let actions = preferenceActions
             preferenceActions.removeAll()
             for action in actions { action() }
@@ -865,7 +869,7 @@ private final class UnresolvedBlurLayer: CALayer {
     }
     private var opaque = true
     override var isOpaque: Bool { get { opaque } set { opaque = newValue } }
-    override func didMoveToWindow() { super.didMoveToWindow(); setNeedsLayout() }
+    override func didMoveToWindow() { super.didMoveToWindow(); setNeedsLayout(); engine.environmentActions.moved(engine) }
     override func layoutSubviews() {
         guard let window else { return }
         let safe = safeAreaInsets

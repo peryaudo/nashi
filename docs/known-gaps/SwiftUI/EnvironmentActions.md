@@ -33,6 +33,17 @@ every other name has no declaration on the target. Pages are under https://devel
 
 The names below are not declared on the target, so these public probes do not build there.
 
-- `motion_matches_accessibility`: `UIAccessibility.isReduceMotionEnabled`.
-- `dismiss_pushed_destination_link`: `accessibilityActivate()`, the only public way a probe has to follow a destination link.
-- `scheme_controller_override`: `UIViewController.overrideUserInterfaceStyle`.
+- `motion_matches_accessibility`: the type `UIAccessibility`.
+- `dismiss_pushed_destination_link`: `accessibilityActivate()` and the accessibility members of `NSObject`, the only public way a probe has to
+  follow a destination link.
+
+## Probes that fail on `body` counts
+
+What `dismiss` does matches in these, the counts of `body` evaluations of its readers do not (memo, "Not probed"):
+`dismiss_reader_body_counts`, `dismiss_pushed_value_link`, `dismiss_stack_pushed_in_sheet`, `dismiss_stack_root_in_sheet`,
+`dismiss_controller_presented_by_uikit`.
+
+## Colors
+
+`Color.blue` and `Color.green` are semantic colors like `Color.red`: a view can be built with them, and resolving their pixels, comparing them or
+using them as a foreground style traps.

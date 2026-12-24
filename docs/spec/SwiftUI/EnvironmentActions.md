@@ -15,7 +15,7 @@ life cycle of the scene. `dismiss` works in a sheet, a full-screen cover and a p
 ## Sources
 
 Fetched 2026-12-23, one page a second, in the JSON form under `https://developer.apple.com/tutorials/data/documentation/...`.
-S stands for `https://developer.apple.com/documentation/swiftui`. No golden of this area exists yet.
+S stands for `https://developer.apple.com/documentation/swiftui`.
 
 | Tag | Page |
 |---|---|
@@ -85,53 +85,73 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2). Th
 
 ## Declarations
 
-In `Sources/SwiftUI/EnvironmentActions.swift`, every body trapping. The entries of the four `EnvironmentValues` members are under `SwiftUI/EnvironmentValues`,
-those of the two `View` methods under `SwiftUI/View`, the rest under this area. The cases of `ScenePhase` are declared in the order `background`, `inactive`,
-`active`; that order is a placeholder, and `<` traps until a golden fixes the order (Q1).
+In `Sources/SwiftUI/EnvironmentActions.swift`. The entries of the four `EnvironmentValues` members are under `SwiftUI/EnvironmentValues`,
+those of the two `View` methods under `SwiftUI/View`, the rest under this area.
 
-## Unspecified: confirm with a probe
+## Oracle answers
+
+The names are public probes of this area.
 
 Scene phase:
 
-- Q1. The order of `Comparable`: the result of sorting the three cases.
-- Q2. The value a view reads in a hosting controller mounted in a UIKit app's window: `active` as the scene's activation state is `foregroundActive`, or another
-  case because SwiftUI did not make the scene. The same in a view of a controller that is in no window.
-- Q3. The value in `EnvironmentValues()` of each of the four members (`openURL` by what a call of it does).
-- Q4. Which events change the value: whether posting the public notifications `UIScene.willDeactivateNotification`, `didEnterBackgroundNotification`,
-  `willEnterForegroundNotification` and `didActivateNotification` for the window's scene from app code changes what a view reads, and what it reads after each.
-- Q5. In an app that leaves the active state for real: at which of the callbacks of [SceneLifecycle](../UIKit/SceneLifecycle.md) the value becomes `inactive`,
-  `background` and `active` again, and the value at the first evaluation during launch. Needs a recording of a launched app.
-- Q6. A value set with `environment(\.scenePhase, ...)`: whether views beneath read it, and whether a later change of the real phase reaches them.
+- Q1. The order is `background` < `inactive` < `active` (`phase_order`).
+- Q2. A view in a hosting controller that UIKit code mounted reads `background` in an active scene, and so does one in no window
+  (`phase_hosted_window`, `phase_detached_controller`), also in a sheet it presents (`phase_read_in_sheet`).
+- Q3. `EnvironmentValues()` gives `background`, `accessibilityReduceMotion` false, a `dismiss` that returns, and an `openURL` that reports false
+  for a scheme nobody handles (`phase_default_value`, `motion_default_value`, `dismiss_default_environment`, `url_default_environment`).
+- Q4. Posting the four scene notifications from app code changes nothing there (`phase_posted_deactivation`, `phase_posted_background_cycle`).
+- Q6. A written value is read beneath it and stays over the posted notifications (`phase_environment_override`, `phase_override_after_posted_change`).
 
-Dismiss:
+`dismiss`:
 
-- Q7. In a sheet and in a cover: whether the binding is false already when the call returns, the order of the write, the content's `onDisappear` and
-  `onDismiss`, and the `body` counts of presenter and content.
-- Q8. In a pushed screen (pushed by a value link with a bound path, and by a destination link): the path when the call returns, `onDisappear` and the `body`
-  counts. In a navigation stack inside a sheet: from the root it dismisses the sheet or does nothing; from a pushed screen it pops or dismisses the sheet.
-- Q9. In a view that is not presented (the root of a hosting controller, the root of its navigation stack): that nothing changes, and in particular whether a
-  hosting controller presented or pushed by UIKit code is dismissed or popped.
-- Q10. A second call right after the first, and a call of a kept action after its presentation has ended: one or two dismissals, one or two `onDismiss`.
-- Q11. The `body` count of a view that only reads `dismiss` when something is presented or pushed above it.
+- Q7. In a sheet and in a cover the call writes false to the binding before it returns; at rest the binding was written again, then `onDismiss` ran,
+  then the content's `onDisappear` (`dismiss_sheet_order`, `dismiss_cover_order`). A cover's controller has the style `overFullScreen` and fills the
+  screen (`cover_closed_by_binding`).
+- Q8. A pushed screen leaves after the call returns: the path still holds its element then (`dismiss_pushed_value_link`). At the root of a stack in a
+  sheet the sheet is dismissed with one write of false; on a pushed screen of it the stack pops (`dismiss_stack_root_in_sheet`,
+  `dismiss_stack_pushed_in_sheet`). A destination link could not be followed by the probe (`dismiss_pushed_destination_link`).
+- Q9. At the root of a mounted hosting controller, and at the root of its stack, nothing happens. A hosting controller UIKit presented is dismissed,
+  one UIKit pushed is popped (`dismiss_outside_presentation`, `dismiss_controller_presented_by_uikit`, `dismiss_controller_pushed_by_uikit`).
+  A mounted view that leaves its window runs `onDisappear` in a later turn.
+- Q10. Two calls write false twice and dismiss once. A kept action writes false again, and dismisses a later presentation of the same modifier
+  (`dismiss_called_twice`, `dismiss_kept_action_later`). The presenter's action does not dismiss its sheet (`dismiss_action_of_presenter`).
+- Q11. A reader of `dismiss` in a stack is evaluated more often than one that reads nothing: 3 times at mount, 2 more at each presentation and
+  dismissal of a sheet above the stack (`dismiss_reader_body_counts`). The goldens do not say by what rule; see "Not probed".
 
-Open URL:
+`openURL`:
 
-- Q12. Whether the handler and the completion run before the call returns or in a later turn, for a custom handler and for the default action.
-- Q13. With the default action and a scheme nobody handles: the completion's value.
-- Q14. With nested custom actions, what `systemAction` and `systemAction(_:)` from the inner handler reach: the outer handler or the system directly. The same
-  for an action built with `OpenURLAction(handler:)` and called without being put into the environment.
-- Q15. For a call without completion with a `discarded` result: only that the handler ran, or anything more.
+- Q12. A handler and, for `handled` and `discarded`, the completion run before the call returns; the system's answer comes later
+  (`url_custom_handled`, `url_custom_discarded`, `url_default_action_unknown_scheme`).
+- Q13. With a scheme nobody handles the completion gets false.
+- Q14. `systemAction` and `systemAction(_:)` go to the system, not to an outer handler (`url_system_action_in_nested_actions`). An action made with
+  `init(handler:)` and called without being put into the environment runs its handler, and for `systemAction` the completion is never called
+  (`url_action_used_outside_environment`).
+- Q15. Without a completion a `discarded` result only runs the handler (`url_discarded_without_completion`).
 
 Reduce Motion:
 
-- Q16. The value on the oracle's simulator as configured (expected false), and whether it equals `UIAccessibility.isReduceMotionEnabled`. The setting
-  switched on cannot be probed.
+- Q16. False, equal to `UIAccessibility.isReduceMotionEnabled` (`motion_hosted_value`, `motion_matches_accessibility`).
 
 Preferred color scheme:
 
-- Q17. At the root of a hosting controller in a window with the light style: what `colorScheme` reads in the modified view, in a sibling outside it and in a parent
-  above it, and what shows it in public values: `overrideUserInterfaceStyle` of the window, the controller and its view, and their `traitCollection.userInterfaceStyle`.
-- Q18. When it takes effect: the first evaluation reads light or dark, and the `body` counts after mounting and after a change of the value.
-- Q19. In a sheet: whether the presenter's views and window stay light; after `nil` or removal of the modifier, whether the earlier style returns.
-- Q20. The results of D16 as observed, and the value read beneath an inner `environment(\.colorScheme, .light)` while the presentation prefers dark.
-- Q21. In a pushed screen: whether the bar and the root screen take the style, and whether it stays after the pop.
+- Q17. The hosting controller's `overrideUserInterfaceStyle` is set; its traits and its view's become dark while the view's own override and the
+  window stay unchanged. The modified view, its siblings and its parents read dark (`scheme_window_traits`, `scheme_controller_override`,
+  `scheme_root_readers`).
+- Q18. The first evaluation reads the old scheme, and a reader of `colorScheme` is evaluated once more (`scheme_change_of_value`).
+- Q19. In a sheet only the sheet turns dark; after `nil` or removal of the modifier the earlier style returns (`scheme_preferred_in_sheet`,
+  `scheme_return_to_nil`, `scheme_modifier_removed`).
+- Q20. The D16 results hold, and an inner `environment(\.colorScheme, .light)` still reads light (`scheme_outer_replaces_inner`,
+  `scheme_sibling_preferences`, `scheme_inner_environment_value`).
+- Q21. A pushed screen's preference turns the root screen and the bar dark, and the pop restores them (`scheme_preferred_in_pushed_screen`).
+
+## Not probed
+
+- Q5. A SwiftUI app that is launched and leaves the active state. `Tests/ScenePhaseApp` records it. Until its recording is compared, the target
+  gives a scene of an `App` `inactive` until the scene activates, then follows its activation state (D2). The same value is read in the `App`.
+- The rule by which readers of `dismiss` are evaluated again (Q11). The target evaluates such a reader only when its presentation changes. Steps that
+  record each reader's count at push, pop, presentation and dismissal, in stacks with and without a bound path, would settle it.
+- `dismiss` in a controller both presented and pushed, and on a screen that is covered in its stack: the target pops first, and pops the screen with
+  those above it.
+- A presenter's preferred scheme changing while its sheet is up.
+- Whether a scene app hears `UIScene.didEnterBackgroundNotification` before or after `UIApplication.didEnterBackgroundNotification`: the target posts
+  the scene's first.

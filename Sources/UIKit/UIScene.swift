@@ -22,6 +22,7 @@ open class UIScene: UIResponder {
 
     nonisolated public class var willConnectNotification: NSNotification.Name { .init("UISceneWillConnectNotification") }
     nonisolated public class var willEnterForegroundNotification: NSNotification.Name { .init("UISceneWillEnterForegroundNotification") }
+    nonisolated public class var didEnterBackgroundNotification: NSNotification.Name { .init("UISceneDidEnterBackgroundNotification") }
     nonisolated public class var didActivateNotification: NSNotification.Name { .init("UISceneDidActivateNotification") }
     nonisolated public class var willDeactivateNotification: NSNotification.Name { .init("UISceneWillDeactivateNotification") }
 

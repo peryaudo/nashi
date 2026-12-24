@@ -319,6 +319,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
         buttonShape = shape
     }
     var previousToolbars: [AnyHashable: [NavigationToolbarInput]] = [:]
+    var dismissals: [Int: DismissTarget] = [:]
     var lastRenderedPath = NavigationPath()
     let searchView = NavigationSearchRegion(frame: .zero)
     var presentedPathCount = 0
@@ -559,6 +560,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             } else if screen.isPushed {
                 screenEnvironment.holdsAccessibilityWrites = false
             }
+            mount.supplyDismissal(&screenEnvironment, screen: screens.count - 1)
             let layout = engine.build(view, node: childNode, environment: screenEnvironment, revision: node.screenRevision(key, else: revision))
             let bodyRevision = childNode.navigationBodyRevision
             if let previous = mount.screenRevisions[key], previous != bodyRevision { mount.preferences.removeValue(forKey: key) }

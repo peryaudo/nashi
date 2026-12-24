@@ -147,6 +147,7 @@ extension Group: LaunchScene where Content: Scene {
             }
             controller.rootView = content
         }
+        engine.environmentActions.followScene(engine: engine, scenes: node)
         return controller
     }
 

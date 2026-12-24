@@ -1112,7 +1112,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     internal var keepsDirectionUnderRightToLeft = false
     // The nearest override above, else the device's appearance.
     internal var effectiveUserInterfaceStyle: UIUserInterfaceStyle {
-        ownUserInterfaceStyle != .unspecified ? ownUserInterfaceStyle
+        if ownUserInterfaceStyle != .unspecified { return ownUserInterfaceStyle }
+        let controllerStyle = owningController?.overrideUserInterfaceStyle ?? .unspecified
+        return controllerStyle != .unspecified ? controllerStyle
             : superview?.effectiveUserInterfaceStyle ?? DeviceAppearance.style
     }
     // The style the app's methods last ran for, and the device's changes seen by then.

@@ -3,57 +3,243 @@
 // docs/spec/SwiftUI/EnvironmentActions.md.
 
 import Foundation
+import UIKit
 internal import NashiRuntime
-
-// Give an opaque declaration a concrete result type while retaining its trap.
-private func nashiUnimplemented<Result>(_ api: String, returning: Result.Type,
-                                        file: String = #fileID, line: UInt = #line) -> Result {
-    NashiRuntime.nashiUnimplemented(api, file: file, line: line)
-}
 
 public enum ScenePhase: Comparable, Hashable, Sendable {
     case background
     case inactive
     case active
+}
 
-    public static func < (lhs: ScenePhase, rhs: ScenePhase) -> Bool { nashiUnimplemented("ScenePhase.<") }
+// What one presentation or screen does when its action is called. The environment holds
+// the object, so a reader sees no new value while the presentation stays the same one.
+@MainActor internal final class DismissTarget: Equatable {
+    var perform: @MainActor () -> Void = {}
+    // The same presentation, closed as a whole: what the root screen of a stack in it calls.
+    var whole: DismissTarget?
+    nonisolated static func == (lhs: DismissTarget, rhs: DismissTarget) -> Bool { lhs === rhs }
+}
+
+private enum DismissKey: EnvironmentKey {
+    static let defaultValue: DismissTarget? = nil
+}
+
+private enum ScenePhaseKey: EnvironmentKey {
+    static let defaultValue = ScenePhase.background
+}
+
+private enum OpenURLKey: EnvironmentKey {
+    static let defaultValue: OpenURLAction? = nil
 }
 
 @MainActor @preconcurrency public struct DismissAction: Sendable {
-    @MainActor @preconcurrency public func callAsFunction() { nashiUnimplemented("DismissAction.callAsFunction()") }
+    fileprivate let target: DismissTarget?
+
+    @MainActor @preconcurrency public func callAsFunction() { target?.perform() }
 }
 
 @MainActor @preconcurrency public struct OpenURLAction: Sendable {
     public struct Result: Sendable {
-        public static let handled: OpenURLAction.Result = { () -> OpenURLAction.Result in nashiUnimplemented("OpenURLAction.Result.handled") }()
-        public static let discarded: OpenURLAction.Result = { () -> OpenURLAction.Result in nashiUnimplemented("OpenURLAction.Result.discarded") }()
-        public static let systemAction: OpenURLAction.Result = { () -> OpenURLAction.Result in nashiUnimplemented("OpenURLAction.Result.systemAction") }()
-        public static func systemAction(_ url: URL) -> OpenURLAction.Result { nashiUnimplemented("OpenURLAction.Result.systemAction(_:)") }
+        fileprivate enum Kind: Sendable { case handled, discarded, system(URL?) }
+        fileprivate let kind: Kind
+        public static let handled = Result(kind: .handled)
+        public static let discarded = Result(kind: .discarded)
+        public static let systemAction = Result(kind: .system(nil))
+        public static func systemAction(_ url: URL) -> OpenURLAction.Result { Result(kind: .system(url)) }
     }
 
-    @MainActor @preconcurrency public init(handler: @escaping (URL) -> OpenURLAction.Result) { nashiUnimplemented("OpenURLAction.init(handler:)") }
-    @MainActor @preconcurrency public func callAsFunction(_ url: URL) { nashiUnimplemented("OpenURLAction.callAsFunction(_:)") }
-    @MainActor @preconcurrency public func callAsFunction(_ url: URL, completion: @escaping (Bool) -> Void) { nashiUnimplemented("OpenURLAction.callAsFunction(_:completion:)") }
+    private let handler: (@MainActor (URL) -> OpenURLAction.Result)?
+    // Only an action that came through the environment reaches the system.
+    fileprivate var reachesSystem: Bool
+
+    @MainActor @preconcurrency public init(handler: @escaping (URL) -> OpenURLAction.Result) {
+        // The action is a main actor's value, and only its calls run the closure.
+        nonisolated(unsafe) let handler = handler
+        self.handler = { handler($0) }
+        reachesSystem = false
+    }
+
+    fileprivate nonisolated init() {
+        handler = nil
+        reachesSystem = true
+    }
+
+    @MainActor @preconcurrency public func callAsFunction(_ url: URL) { open(url, completion: nil) }
+
+    @MainActor @preconcurrency public func callAsFunction(_ url: URL, completion: @escaping (Bool) -> Void) {
+        open(url, completion: completion)
+    }
+
+    private func open(_ url: URL, completion: ((Bool) -> Void)?) {
+        var destination = url
+        if let handler {
+            switch handler(url).kind {
+            case .handled: completion?(true); return
+            case .discarded: completion?(false); return
+            case .system(let other): destination = other ?? url
+            }
+        }
+        guard reachesSystem else { return }
+        nonisolated(unsafe) let completion = completion
+        UIApplication.shared.open(destination, options: [:]) { accepted in completion?(accepted) }
+    }
 }
 
 extension EnvironmentValues {
     public var scenePhase: ScenePhase {
-        get { nashiUnimplemented("EnvironmentValues.scenePhase") }
-        set { nashiUnimplemented("EnvironmentValues.scenePhase") }
+        get { self[ScenePhaseKey.self] }
+        set { self[ScenePhaseKey.self] = newValue }
     }
     @MainActor @preconcurrency public var openURL: OpenURLAction {
-        get { nashiUnimplemented("EnvironmentValues.openURL") }
-        set { nashiUnimplemented("EnvironmentValues.openURL") }
+        get { self[OpenURLKey.self] ?? OpenURLAction() }
+        set {
+            var action = newValue
+            action.reachesSystem = true
+            self[OpenURLKey.self] = action
+        }
     }
-    public var dismiss: DismissAction { nashiUnimplemented("EnvironmentValues.dismiss") }
-    public var accessibilityReduceMotion: Bool { nashiUnimplemented("EnvironmentValues.accessibilityReduceMotion") }
+    public var dismiss: DismissAction { DismissAction(target: self[DismissKey.self]) }
+    // The target has no Reduce Motion setting, so the setting is off.
+    public var accessibilityReduceMotion: Bool { false }
+}
+
+private enum PreferredColorSchemeKey: PreferenceKey {
+    static var defaultValue: ColorScheme? { nil }
+    static func reduce(value: inout ColorScheme?, nextValue: () -> ColorScheme?) { value = value ?? nextValue() }
 }
 
 public extension View {
     nonisolated func preferredColorScheme(_ colorScheme: ColorScheme?) -> some View {
-        nashiUnimplemented("View.preferredColorScheme(_:)", returning: EmptyView.self)
+        PreferenceView<Self, PreferredColorSchemeKey>(content: self, value: colorScheme)
     }
     nonisolated func fullScreenCover<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View {
-        nashiUnimplemented("View.fullScreenCover(isPresented:onDismiss:content:)", returning: EmptyView.self)
+        SheetView(presenter: self, binding: isPresented, onDismiss: onDismiss, content: content, isCover: true)
+    }
+}
+
+// The part of one view engine that serves these environment values.
+@MainActor internal final class EnvironmentActionState {
+    private lazy var hostDismissal = DismissTarget()
+    private var preferredScheme: ColorScheme?
+    // Set for the window of a SwiftUI app only: SwiftUI reports no phase for a scene it did not make.
+    private var phase: ScenePhase?
+    private var observers: [any NSObjectProtocol] = []
+
+    func supply(_ environment: inout EnvironmentValues, engine: ViewEngine) {
+        if let phase { environment.scenePhase = phase }
+        if let preferredScheme { environment.colorScheme = preferredScheme }
+        guard engine.inheritedEnvironment == nil else { return }
+        hostDismissal.perform = { [weak engine] in engine?.controller?.leave() }
+        environment[DismissKey.self] = hostDismissal
+    }
+
+    func apply(_ preferences: Preferences, to engine: ViewEngine) {
+        let scheme = preferences[ObjectIdentifier(PreferredColorSchemeKey.self)].flatMap { $0.value as! ColorScheme? }
+        guard scheme != preferredScheme, let controller = engine.controller else { return }
+        preferredScheme = scheme
+        controller.overrideUserInterfaceStyle = scheme.map { $0 == .dark ? .dark : .light } ?? .unspecified
+        engine.changePending = true
+        engine.invalidate()
+    }
+
+    // Content whose view left its window and is still out of one a turn later disappears, and
+    // appears again with its next layout. A sheet's content is told by the sheet, after `onDismiss`.
+    func moved(_ engine: ViewEngine) {
+        guard engine.inheritedEnvironment == nil, engine.host?.window == nil else { return }
+        RunLoop.main.perform { [weak engine] in
+            MainActor.assumeIsolated {
+                guard let engine, engine.host?.window == nil else { return }
+                for action in engine.root.transferNavigationAppearance() { action() }
+            }
+        }
+    }
+
+    // `scenes` holds the app and its scenes, whose own readers of the phase are evaluated again.
+    func followScene(engine: ViewEngine, scenes: ViewNode) {
+        phase = .inactive
+        let changes: [(Notification.Name, ScenePhase)] = [
+            (UIScene.willEnterForegroundNotification, .inactive),
+            (UIScene.didActivateNotification, .active),
+            (UIScene.willDeactivateNotification, .inactive),
+            (UIScene.didEnterBackgroundNotification, .background),
+        ]
+        observers = changes.map { name, next in
+            NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil) { [weak self, weak engine, weak scenes] _ in
+                MainActor.assumeIsolated {
+                    guard let self, self.phase != next else { return }
+                    self.phase = next
+                    scenes?.invalidateScenePhaseReaders()
+                    engine?.changePending = true
+                    engine?.invalidate()
+                }
+            }
+        }
+    }
+}
+
+private extension ViewNode {
+    func invalidateScenePhaseReaders() {
+        if environments.values.contains(where: { $0 is EnvironmentStorage<ScenePhase> }) { dirty = true }
+        for child in children.values { child.invalidateScenePhaseReaders() }
+    }
+}
+
+private extension UIViewController {
+    // A view that SwiftUI did not present leaves as UIKit presented it, or not at all.
+    func leave() {
+        if let navigationController, let index = navigationController.viewControllers.firstIndex(of: self), index > 0 {
+            navigationController.popToViewController(navigationController.viewControllers[index - 1], animated: true)
+        } else if presentingViewController != nil {
+            dismiss(animated: true)
+        }
+    }
+}
+
+extension ViewNode {
+    // The dismissal of the presentation this node makes, one for all the times it presents.
+    func presentationDismissal(write: @escaping @MainActor () -> Void, close: @escaping @MainActor () -> Void) -> DismissTarget {
+        let target = updateValue as? DismissTarget ?? DismissTarget()
+        updateValue = target
+        let whole = target.whole ?? DismissTarget()
+        target.whole = whole
+        target.perform = write
+        whole.perform = close
+        return target
+    }
+}
+
+extension EnvironmentValues {
+    mutating func supplyDismissal(_ target: DismissTarget) { self[DismissKey.self] = target }
+}
+
+extension NavigationMount {
+    // The root screen closes what the stack is in; a pushed screen leaves the stack.
+    func supplyDismissal(_ environment: inout EnvironmentValues, screen index: Int) {
+        guard index > 0 else {
+            if let whole = environment[DismissKey.self]?.whole { environment[DismissKey.self] = whole }
+            return
+        }
+        let target = dismissals[index] ?? DismissTarget()
+        dismissals[index] = target
+        target.perform = { [weak self] in
+            // The path is as it was when the call returns.
+            RunLoop.main.perform { MainActor.assumeIsolated { self?.pop(screen: index) } }
+        }
+        environment[DismissKey.self] = target
+    }
+
+    // Removes the screen at `index`, counted from the root, and those above it.
+    private func pop(screen index: Int) {
+        guard index <= path.count + pushed.count else { return }
+        if index > path.count {
+            pushed.removeLast(path.count + pushed.count - index + 1)
+        } else {
+            pushed.removeAll()
+            path.removeLast(path.count - index + 1)
+            presentedPathCount = path.count
+            binding?.wrappedValue = path
+        }
+        node?.invalidate()
     }
 }

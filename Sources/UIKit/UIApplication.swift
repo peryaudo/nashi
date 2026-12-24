@@ -104,6 +104,8 @@ open class UIApplication: UIResponder {
     fileprivate static var instance: UIApplication = {
         let application = UIApplication()
         application.createImplicitScene()
+        // An app nobody launched, as a probe's host, stands as a running one does.
+        application.setState(.active, sceneState: .foregroundActive)
         return application
     }()
     private var retainedDelegate: (any UIApplicationDelegate)?

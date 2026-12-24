@@ -91,6 +91,14 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open var nibBundle: Bundle? { configuredNibBundle ?? .main }
     private var storedNavigationItem: UINavigationItem?
     open var title: String? { didSet { storedNavigationItem?.title = title } }
+    // docs/spec/SwiftUI/EnvironmentActions.md: the view takes the style without an override of its own.
+    open var overrideUserInterfaceStyle = UIUserInterfaceStyle.unspecified {
+        didSet { if oldValue != overrideUserInterfaceStyle { viewIfLoaded?.userInterfaceStyleDidChange() } }
+    }
+    open var traitCollection: UITraitCollection {
+        guard let view = viewIfLoaded else { nashiUnimplemented("UIViewController.traitCollection") }
+        return view.traitCollection
+    }
     open var preferredContentSize: CGSize {
         get { nashiUnimplemented("UIViewController.preferredContentSize") }
         set { nashiUnimplemented("UIViewController.preferredContentSize") }

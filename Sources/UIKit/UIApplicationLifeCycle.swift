@@ -70,7 +70,11 @@ extension UIApplication {
         guard hasLeft else { return }
         setState(.background, sceneState: .background)
         ApplicationPresence.isInBackground = true
-        if !usesScenes { delegate?.applicationDidEnterBackground?(self) }
+        if usesScenes, let scene = connectedScenes.first {
+            NotificationCenter.default.post(name: UIScene.didEnterBackgroundNotification, object: scene)
+        } else {
+            delegate?.applicationDidEnterBackground?(self)
+        }
         NotificationCenter.default.post(name: Self.didEnterBackgroundNotification, object: self)
         backgroundTasks.isRemainingTimeUnknown = hasLeft
     }
