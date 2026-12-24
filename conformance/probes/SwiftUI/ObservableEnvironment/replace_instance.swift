@@ -95,10 +95,12 @@ func probe_SwiftUI_ObservableEnvironment_replace_instance(_ r: Recorder) {
     let first = Model("first")
     let models = [Model("a"), Model("b"), Model("c")]
     let pair = [Model("d"), Model("e")]
+    let trio = [Model("f"), Model("g"), Model("h")]
     mount(VStack {
         Owner(journal: journal, model: first)
         Sequence3(journal: journal, models: models)
         Sequence3(journal: journal, label: "newFirst", models: pair)
+        Sequence3(journal: journal, label: "middleFirst", models: trio)
     }, journal, r, steps: [
         ("swapped", { journal.actions["swap"]?() }),
         ("oldChanged", { first.name = "stale" }),
@@ -109,6 +111,10 @@ func probe_SwiftUI_ObservableEnvironment_replace_instance(_ r: Recorder) {
         ("thirdOfThreeChanged", { models[2].name = "c2" }),
         ("pairSwapped", { journal.actions["newFirst"]?() }),
         ("newWrittenFirst", { pair[1].name = "e2" }),
-        ("oldWrittenAfter", { pair[0].name = "d2" })
+        ("oldWrittenAfter", { pair[0].name = "d2" }),
+        ("trioSecond", { journal.actions["middleFirst"]?() }),
+        ("trioThird", { journal.actions["middleFirst"]?() }),
+        ("middleWrittenFirst", { trio[1].name = "g2" }),
+        ("firstWrittenAfter", { trio[0].name = "f2" })
     ])
 }

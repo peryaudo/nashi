@@ -121,6 +121,12 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
 - U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
 
+## Awaiting a golden
+
+The earlier golden of this probe gives the answer above; what was added to it has no recorded value yet.
+
+- U9: `replace_instance` also puts three further instances in turn under one reader of `name`, then writes the middle one before the first.
+
 ## Not probed
 
 Each takes the behavior that assumes the least.
