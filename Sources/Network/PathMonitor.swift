@@ -9,6 +9,10 @@ public final class NWPathMonitor: Sendable {
 
     public init() {}
 
+    public final var queue: DispatchQueue? {
+        nashiUnimplemented("NWPathMonitor.queue")
+    }
+
     public final var currentPath: NWPath {
         get { state.lock.sync { state.path } }
         set { state.lock.sync { state.path = newValue } }
@@ -85,6 +89,18 @@ public final class NWPathMonitor: Sendable {
         var delivery: DispatchQueue?
         var observer: Int?
         var cancelled = false
+    }
+}
+
+extension NWPathMonitor: AsyncSequence {
+    public struct Iterator: AsyncIteratorProtocol {
+        public mutating func next() async -> NWPath? {
+            nashiUnimplemented("NWPathMonitor.Iterator.next")
+        }
+    }
+
+    public func makeAsyncIterator() -> Iterator {
+        nashiUnimplemented("NWPathMonitor.makeAsyncIterator")
     }
 }
 

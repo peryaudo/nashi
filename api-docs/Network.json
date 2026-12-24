@@ -325,12 +325,48 @@
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/iterator",
       "area": "Network/PathMonitor",
       "compileProbe": "Network/PathMonitor/compile_monitor_members_beside",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "NWPathMonitor.Iterator:AsyncIteratorProtocol",
       "kind": "conformance",
       "declaration": "extension NWPathMonitor.Iterator : AsyncIteratorProtocol",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/iterator",
+      "area": "Network/PathMonitor",
+      "compileProbe": "Network/PathMonitor/compile_monitor_members_beside"
+    },
+    {
+      "name": "NWPathMonitor.makeAsyncIterator()",
+      "kind": "method",
+      "declaration": "func makeAsyncIterator() -> NWPathMonitor.Iterator",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
+      "area": "Network/PathMonitor",
+      "compileProbe": "Network/PathMonitor/compile_monitor_members_beside"
+    },
+    {
+      "name": "NWPathMonitor.Iterator.next()",
+      "kind": "method",
+      "declaration": "mutating func next() async -> NWPath?",
       "availability": {
         "iOS": "17.0",
         "iPadOS": "17.0",

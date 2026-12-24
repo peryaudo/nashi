@@ -10,11 +10,13 @@ Each traps through `nashiUnimplemented`.
 
 - `NWPath.==`, and so the `Equatable` comparison of two paths.
 - `debugDescription` of `NWPathMonitor` and of `NWPath`, and so printing them.
+- `NWPathMonitor.queue`.
+- The `AsyncSequence` conformance of `NWPathMonitor` with `Iterator`, and so `for await path in monitor`.
 
 ## Not declared
 
-- Of `NWPathMonitor`: `init(requiredInterfaceType:)`, `init(prohibitedInterfaceTypes:)`, `queue`,
-  `ethernetChannel` (macOS only), `Iterator` and the `AsyncSequence` conformance (`for await path in monitor`).
+- Of `NWPathMonitor`: `init(requiredInterfaceType:)`, `init(prohibitedInterfaceTypes:)` and
+  `ethernetChannel` (macOS only).
 - Of `NWPath`: `usesInterfaceType(_:)`, `availableInterfaces`, `gateways`, `supportsIPv4`, `supportsIPv6`,
   `supportsDNS`, `isConstrained`, `isExpensive`, `localEndpoint`, `remoteEndpoint`, `isUltraConstrained`,
   `linkQuality` with `LinkQuality`, `unsatisfiedReason` with `UnsatisfiedReason`, `wifiAware`.
@@ -26,9 +28,6 @@ Each traps through `nashiUnimplemented`.
 initializers of `NWPathMonitor` that take interface types. It waits for `NWInterface` (and `NWEndpoint`), types of
 no area yet. `compile_path_wifi_aware` waits for the module `WiFiAware`, which declares `WAPath` and which the
 target lacks. Neither is expected to build on the target.
-
-`compile_monitor_members_beside` references `queue`, the `AsyncSequence` conformance and `Iterator`, which name
-only types of this area. It is owed by this area: those three are to be declared, each trapping with its name.
 
 ## Behavior
 

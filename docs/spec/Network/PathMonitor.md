@@ -118,6 +118,9 @@ Public probes are under `conformance/probes/Network/PathMonitor/`.
 of scope are checked by `compile_monitor_members_beside` (`queue`, `AsyncSequence`, `Iterator`),
 `compile_path_members_beside` (the other members of `NWPath` and the initializers that take interface types) and
 `compile_path_wifi_aware`.
+`queue`, the `AsyncSequence` conformance and `Iterator` are declared and trap. The pages of the monitor and of its
+iterator list no `makeAsyncIterator()` or `next()`; `api-docs/Network.json` holds both as what the two documented
+conformances require, under the URL of the page that names the conformance.
 `NWPath.wifiAware` needs `import WiFiAware`: with `Network` alone the oracle's compiler finds no such member
 (oracle observation), and its type is `WiFiAware.WAPath` (P/wifiaware).
 
