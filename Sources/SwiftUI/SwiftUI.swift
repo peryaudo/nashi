@@ -889,6 +889,11 @@ extension ShapeStyle where Self == Color {
         }
     }
 
+    var isColor: Bool {
+        if case .level = self { return false }
+        return true
+    }
+
     /// A level refers to the hierarchy of the style around it.
     func over(_ outer: ForegroundPaint?) -> ForegroundPaint {
         guard case let .level(level) = self else { return self }
@@ -1172,6 +1177,8 @@ public extension View {
     nonisolated func disabled(_ disabled: Bool) -> some View { AppearanceEffectView(content: self, effect: .disabled(disabled)) }
     nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentValueView(content: self, keyPath: keyPath, value: value) }
     nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { EquatableView(content: self) }
+    nonisolated func fixedSize() -> some View { fixedSize(horizontal: true, vertical: true) }
+    nonisolated func fixedSize(horizontal: Bool, vertical: Bool) -> some View { LayoutModifierView(content: self, operation: .fixedSize(horizontal: horizontal, vertical: vertical)) }
     nonisolated func flipsForRightToLeftLayoutDirection(_ enabled: Bool) -> some View { AppearanceEffectView(content: self, effect: .flips(enabled)) }
     nonisolated func font(_ font: Font?) -> some View { environment(\.font, font) }
     nonisolated func foregroundStyle<S>(_ style: S) -> some View where S : ShapeStyle {

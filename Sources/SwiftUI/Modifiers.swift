@@ -159,6 +159,7 @@ internal enum LayoutOperation {
     case aspect(CGFloat?, ContentMode)
     case hidden
     case safe(SafeAreaRegions, Edge.Set)
+    case fixedSize(horizontal: Bool, vertical: Bool)
 }
 
 internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView, InitialInputRefresh {
@@ -228,6 +229,19 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             }
             return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) },
                               draw: { child.render(in: $0, proposal: proposed($1)) }).withBaselines(of: child)
+        case let .fixedSize(horizontal, vertical):
+            // A fixed axis is offered no size, so the child answers its ideal one.
+            func proposed(_ offer: CGSize) -> CGSize {
+                CGSize(width: horizontal ? .greatestFiniteMagnitude : offer.width,
+                       height: vertical ? .greatestFiniteMagnitude : offer.height)
+            }
+            return applyToMembers { child in
+                ViewLayout(count: child.count, sizing: { child.size(proposed($0)) }, spacer: child.spacer,
+                           zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing,
+                           firstBaseline: child.firstBaseline, draw: { rect, proposal in
+                    child.render(in: rect, proposal: proposed(proposal))
+                }).withBaselines(of: child)
+            }
         case .hidden:
             return ViewLayout(barButton: child.barButton, isHidden: true, count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
                 HiddenLayout.$active.withValue(true) { child.render(in: rect, proposal: proposal) }

@@ -80,18 +80,24 @@ extension Image {
         let caps = caps, mode = mode
         // The frame leaves out the horizontal alignment insets, which the drawing overhangs.
         let insets = found?.alignmentRectInsets ?? .zero
-        let natural = found.map { CGSize(width: $0.size.width - insets.left - insets.right, height: $0.size.height) } ?? .zero
+        let plain = found.map { CGSize(width: $0.size.width - insets.left - insets.right, height: $0.size.height) } ?? .zero
         return ViewLayout(isImage: true, count: 1, sizing: { offer in
-            guard caps != nil else { return natural }
-            func dimension(_ value: CGFloat) -> CGFloat {
+            guard caps != nil else { return plain }
+            func dimension(_ value: CGFloat, _ axis: KeyPath<CGSize, CGFloat>) -> CGFloat {
                 guard value.isNaN || value == .greatestFiniteMagnitude else { return max(0, value) }
-                // A resizable symbol's natural size is not its plain size and is not recorded by name.
-                guard found == nil else { nashiUnimplemented("Image.resizable() natural size of \(symbol.name)") }
-                return 0
+                return natural()[keyPath: axis]
             }
-            return CGSize(width: dimension(offer.width), height: dimension(offer.height))
+            // A resizable symbol's natural size is not its plain size.
+            func natural() -> CGSize {
+                guard found != nil else { return .zero }
+                guard let size = SymbolNaturalSize.of(symbol.name, pointSize: pointSize, weight: weight, scale: scale) else {
+                    nashiUnimplemented("Image.resizable() natural size of \(symbol.name)")
+                }
+                return size
+            }
+            return CGSize(width: dimension(offer.width, \.width), height: dimension(offer.height, \.height))
         }, zeroSpacingEdges: [.top, .bottom],
-        firstBaseline: found.flatMap { image in image.baselineOffsetFromBottom.map { image.size.height - $0 } },
+        firstBaseline: (caps == nil ? found : nil).flatMap { image in image.baselineOffsetFromBottom.map { image.size.height - $0 } },
         draw: { rect, _ in
             guard var image = found, !rect.isEmpty else { return [:] }
             if let caps {
@@ -136,9 +142,10 @@ extension Label: LayoutView {
         let title = engine.build(self.title, node: node.child(1), environment: environment, revision: revision)
         let rtl = environment.layoutDirection == .rightToLeft
         @MainActor func parts(_ offer: CGSize) -> (icon: CGSize, lead: CGFloat, title: CGSize, ascent: CGFloat, size: CGSize) {
-            let iconSize = icon.size(CGSize(width: CGFloat.nan, height: .nan))
+            let iconSize = icon.size(CGSize(width: CGFloat.greatestFiniteMagnitude, height: .greatestFiniteMagnitude))
             let lead: CGFloat = inList ? 40 : iconSize.width + 8
-            let titleSize = title.size(CGSize(width: max(0, offer.width - lead), height: offer.height))
+            let titleWidth = offer.width.isNaN ? offer.width : max(0, offer.width - lead)
+            let titleSize = title.size(CGSize(width: titleWidth, height: offer.height))
             let titleAscent = title.firstBaseline ?? titleSize.height
             let iconAscent = icon.firstBaseline ?? iconSize.height
             let ascent = inList ? titleAscent : max(titleAscent, iconAscent)
@@ -147,7 +154,7 @@ extension Label: LayoutView {
             return (iconSize, lead, titleSize, ascent, CGSize(width: lead + titleSize.width, height: ascent + descent))
         }
         return ViewLayout(count: 1, sizing: { parts($0).size }, textSpacing: title.textSpacing,
-                          firstBaseline: parts(CGSize(width: CGFloat.nan, height: .nan)).ascent, draw: { rect, proposal in
+                          firstBaseline: parts(CGSize(width: CGFloat.greatestFiniteMagnitude, height: .greatestFiniteMagnitude)).ascent, draw: { rect, proposal in
             let (iconSize, lead, titleSize, ascent, _) = parts(rect.size)
             // In a list the icon is centered in the first 28 points of its column.
             let inset = inList ? (28 - iconSize.width) / 2 : 0

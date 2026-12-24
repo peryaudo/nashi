@@ -30,7 +30,8 @@ struct SymbolRecording: Hashable, Sendable {
     /// Seven values for each entry, the parts one after the other.
     private let values: [Int32]
 
-    init(_ text: String) {
+    /// An entry of the text holds the first `fields` of the seven values; the others are zero.
+    init(_ text: String, fields width: Int = 7) {
         let parts = text.utf8.split(separator: UInt8(ascii: "|"), omittingEmptySubsequences: false)
         var values: [Int32] = []
         values.reserveCapacity(Self.counts.reduce(0, +) * 7)
@@ -40,13 +41,14 @@ struct SymbolRecording: Hashable, Sendable {
             guard entries.count == count else { fatalError("SymbolRecording: not \(count) entries: \(entries.count)") }
             for entry in entries {
                 let fields = entry.split(separator: UInt8(ascii: " "), omittingEmptySubsequences: false)
-                guard fields.count == 7 else { fatalError("SymbolRecording: not seven values in \(text)") }
+                guard fields.count == width else { fatalError("SymbolRecording: not \(width) values in \(text)") }
                 for field in fields {
                     guard let value = Int32(String(decoding: field, as: UTF8.self)) else {
                         fatalError("SymbolRecording: not a number in \(text)")
                     }
                     values.append(value)
                 }
+                values.append(contentsOf: repeatElement(0, count: 7 - width))
             }
         }
         self.values = values

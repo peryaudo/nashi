@@ -76,10 +76,37 @@ package enum SystemIcon {
                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
         context.translateBy(x: 0, y: height)
         context.scaleBy(x: 1, y: -1)
-        context.addPath(outline)
+        context.addPath(chords(of: outline))
         context.setFillColor(color)
         context.fillPath()
         return context.makeImage().map { UIImage(cgImage: $0, scale: scale, orientation: .up) }
+    }
+
+    /// The outline (in pixels) with each curve as chords within a tenth of a pixel. CoreGraphics rasterizes
+    /// straight edges many times faster than curves, and nothing compares the icons' pixels (ADR-0299).
+    private static func chords(of outline: CGPath) -> CGPath {
+        let chords = CGMutablePath()
+        outline.applyWithBlock { element in
+            let points = element.pointee.points
+            switch element.pointee.type {
+            case .moveToPoint: chords.move(to: points[0])
+            case .addLineToPoint: chords.addLine(to: points[0])
+            case .addQuadCurveToPoint:
+                let start = chords.currentPoint, control = points[0], end = points[1]
+                // With n chords a curve strays at most |start - 2 control + end| / 4n² from them.
+                let bend = hypot(start.x - 2 * control.x + end.x, start.y - 2 * control.y + end.y)
+                let count = max(1, Int((bend / 0.4).squareRoot().rounded(.up)))
+                for index in 1...count {
+                    let t = CGFloat(index) / CGFloat(count), u = 1 - t
+                    chords.addLine(to: CGPoint(x: u * u * start.x + 2 * u * t * control.x + t * t * end.x,
+                                               y: u * u * start.y + 2 * u * t * control.y + t * t * end.y))
+                }
+            case .addCurveToPoint: fatalError("SystemIcon: an outline has no cubic curve")
+            case .closeSubpath: chords.closeSubpath()
+            @unknown default: fatalError("SystemIcon: an unknown path element")
+            }
+        }
+        return chords
     }
 
     /// The set's weight for Apple's: the nine named weights in order on its seven, the two heaviest

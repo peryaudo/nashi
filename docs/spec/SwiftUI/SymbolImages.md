@@ -95,7 +95,7 @@ Read 2026-12-23 on developer.apple.com, at most one page per second, in their JS
   too, and `font` or `imageScale` do not change that (`resizable_fixed_frame`,
   `resizable_cap_insets_and_tile`, `resizable_font_and_scale_in_frame`). Its natural size is
   smaller than the plain one by an amount that differs between names (`resizable_aspect_fit`,
-  `_fill`, `resizable_fixed_size`).
+  `_fill`, `resizable_fixed_size`, and the whole table in `natural_size_*`, below).
 - U9. A name UIKit answers nil for is a view of no size that a stack still spaces as a child; a
   resizable one takes the offer; a label keeps the 8 points before its title (`absent_name_*`).
 - U10. A label is the icon, 8 points and the title, with no reserved icon width; the title is
@@ -107,7 +107,8 @@ Read 2026-12-23 on developer.apple.com, at most one page per second, in their JS
   high as its title and the icon has the accent color (`label_in_list_row`). A navigation bar item
   shows the icon alone at the large scale (`label_in_toolbar_item`).
 - U12. The three title forms give the same frames; a literal is a key, whose Markdown is applied,
-  and a `String` is verbatim (`label_title_forms`, `label_title_key_against_string`).
+  and a `String` is verbatim (`label_title_forms`, `label_title_key_against_string`,
+  `label_title_markdown_key`).
 - U13. None of the views of `accessibility_symbol_images` gave an element.
 - U14. Symbol images are equal when name and variable value agree and both are resizable or not;
   one never equals `Image(uiImage:)` (`image_equality`).
@@ -118,11 +119,12 @@ Read 2026-12-23 on developer.apple.com, at most one page per second, in their JS
 - The icon stands on the title's first baseline: its own baseline is the UIKit one.
 - In a list the icon is centered in the first 28 of the column's 40 points.
 - The variable value changes nothing in the drawing.
+- The icon's curves are drawn as chords within a tenth of a pixel.
+- A resizable symbol's drawing is the plain symbol's stretched over the frame.
+- Outside the closed domain the natural size follows the size rule of `UIKit/SymbolLookup`.
 
 ## Not probed
 
-- The natural size of a resizable symbol, by name and configuration; Nashi traps where a layout
-  needs it (a dimension without an offer, or `aspectRatio` without a ratio).
 - Spacing beside a symbol in a `VStack` when the text comes first, and with a bitmap image.
 - The frame of a plain `Image` in a navigation bar item, and a label in a list section header.
 - `.secondary` of a `HierarchicalShapeStyle` below the second level, and the color of an icon in a

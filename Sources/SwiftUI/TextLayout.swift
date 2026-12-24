@@ -50,6 +50,10 @@ extension EnvironmentValues {
     /// The color of content drawn in its own style over the environment's, else in the level its place gives.
     internal func foregroundColor(own: ForegroundPaint? = nil) -> UIColor {
         let outer = foregroundPaint
+        // A text's own second level of a color around it is not observed.
+        if case let .level(level)? = own, level > 0, let outer, outer.isColor {
+            nashiUnimplemented("ShapeStyle.secondary of a color")
+        }
         switch own?.over(outer) ?? outer ?? .level(0) {
         case let .color(color): return resolved(color.uiColor)
         case .gradient: nashiUnimplemented("View.foregroundStyle(_:)")
