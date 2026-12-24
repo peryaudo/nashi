@@ -104,8 +104,21 @@ internal enum InterfaceGeometry {
         return deciding
     }
 
-    private static func supportedMask(of window: UIWindow) -> UIInterfaceOrientationMask {
-        applicationMask(for: window).intersection(decidingController(of: window)?.supportedInterfaceOrientations ?? .all)
+    // What delegate and controller last answered. A geometry request goes by it without asking again.
+    private static weak var askedWindow: UIWindow?
+    private static weak var askedController: UIViewController?
+    private static var askedMask: UIInterfaceOrientationMask = []
+
+    private static func askSupportedMask(of window: UIWindow) -> UIInterfaceOrientationMask {
+        let controller = decidingController(of: window)
+        let mask = applicationMask(for: window).intersection(controller?.supportedInterfaceOrientations ?? .all)
+        (askedWindow, askedController, askedMask) = (window, controller, mask)
+        return mask
+    }
+
+    private static func lastSupportedMask(of window: UIWindow) -> UIInterfaceOrientationMask {
+        askedWindow === window && askedController === decidingController(of: window) ? askedMask
+            : askSupportedMask(of: window)
     }
 
     private static func choose(from allowed: UIInterfaceOrientationMask,
@@ -119,19 +132,22 @@ internal enum InterfaceGeometry {
     /// Turns the interface where what the key window supports asks for it.
     static func update() {
         guard let window = UIWindow.keyWindow, window.rootViewController != nil else { return }
-        guard let target = choose(from: supportedMask(of: window), preferring: [wanted, orientation]) else {
+        guard let target = choose(from: askSupportedMask(of: window), preferring: [wanted, orientation]) else {
             nashiUnimplemented("UIApplication.invalidInterfaceOrientationException")
         }
         turn(to: target)
     }
 
     static func setNeedsUpdate() {
+        askedWindow = nil
         DispatchQueue.main.async { MainActor.assumeIsolated { update() } }
     }
 
     // A first root that has no view yet is loaded into an orientation it supports.
     static func window(_ window: UIWindow, willTake root: UIViewController?) {
         guard let root, UIWindow.keyWindow == nil || window.isKeyWindow else { return }
+        // A root that another replaces is asked before it leaves.
+        if window.isKeyWindow, window.rootViewController != nil { _ = askSupportedMask(of: window) }
         let allowed = applicationMask(for: window).intersection(root.supportedInterfaceOrientations)
         guard UIWindow.keyWindow == nil, !root.isViewLoaded,
               let target = choose(from: allowed, preferring: [wanted, orientation]), target != orientation else {
@@ -147,7 +163,7 @@ internal enum InterfaceGeometry {
     static func turnDevice(landscape: Bool) {
         wanted = landscape ? .landscapeRight : .portrait
         guard let window = UIWindow.keyWindow, window.rootViewController != nil,
-              supportedMask(of: window).contains(wanted.mask) else { return }
+              askSupportedMask(of: window).contains(wanted.mask) else { return }
         turn(to: wanted)
     }
 
@@ -156,12 +172,31 @@ internal enum InterfaceGeometry {
         guard let window = scene.keyWindow ?? scene.windows.first else {
             nashiUnimplemented("UIWindowScene.requestGeometryUpdate(_:errorHandler:)")
         }
-        guard let target = choose(from: requested.intersection(supportedMask(of: window)), preferring: [orientation]) else {
-            errorHandler?(NSError(domain: "UISceneErrorDomain", code: 101))
+        let supported = lastSupportedMask(of: window)
+        guard let target = choose(from: requested.intersection(supported), preferring: [orientation]) else {
+            if let errorHandler { errorHandler(refusal(of: requested, supported: supported)) }
             return
         }
         wanted = target
         DispatchQueue.main.async { MainActor.assumeIsolated { turn(to: target) } }
+    }
+
+    private static func refusal(of requested: UIInterfaceOrientationMask,
+                                supported: UIInterfaceOrientationMask) -> NSError {
+        let description = "None of the requested orientations are supported by the view controller. "
+            + "Requested: \(names(requested)); Supported: \(names(supported))"
+        return NSError(domain: "UISceneErrorDomain", code: 101, userInfo: [NSLocalizedDescriptionKey: description])
+    }
+
+    // How the description orders portrait among landscapes, and names upside down, is not recorded.
+    private static func names(_ mask: UIInterfaceOrientationMask) -> String {
+        if mask == .portrait { return "portrait" }
+        guard !mask.isEmpty, mask.isSubset(of: .landscape) else {
+            nashiUnimplemented("UIWindowScene.requestGeometryUpdate(_:errorHandler:)")
+        }
+        let landscapes: [(UIInterfaceOrientationMask, String)] = [(.landscapeLeft, "landscapeLeft"),
+                                                                  (.landscapeRight, "landscapeRight")]
+        return landscapes.filter { mask.contains($0.0) }.map(\.1).joined(separator: ", ")
     }
 
     private static func turn(to target: UIInterfaceOrientation) {
@@ -176,6 +211,7 @@ internal enum InterfaceGeometry {
             }
         }
         orientation = target
+        if let key = UIWindow.keyWindow, key.rootViewController != nil { _ = askSupportedMask(of: key) }
         for window in windows {
             if window.frame == old { window.frame = new }
             window.refreshSafeArea()

@@ -7,12 +7,14 @@ Open, not verified against the oracle:
   controller returns `prefersStatusBarHidden` true, with the bar shown and hidden, and a plain parent whose child
   returns true without the parent overriding `childForStatusBarHidden`. It needs new probes.
 - The order of a turn's calls, the coordinator's blocks and `viewSafeAreaInsetsDidChange`.
-- A delegate that overrides the supported orientations and a host `Info.plist` that lists them are observed only
-  by `Tests/OrientationApp`, whose launch log is not recorded yet; so is the text of the refused request's error.
+- A delegate that overrides the supported orientations is observed only by the launch log of
+  `Tests/OrientationApp`, not by a probe.
 - Navigation containers and SwiftUI readers are probed in one landscape side only.
 
 Not implemented (those declared trap with their name):
 
+- A refused geometry request whose requested or supported mask names portrait beside a landscape, portrait upside
+  down or nothing traps: the order and names in the error's description are not recorded.
 - The app's own list of supported orientations in its `Info.plist` is not read; that is
   `NashiHost/ListedOrientations`. A session turns by the masks of the delegate and the view controllers only, so an
   app that lists fewer orientations and has no delegate method can still turn to all of them, without a trap.

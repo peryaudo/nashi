@@ -61,6 +61,19 @@ No probe depends on the recording of `Tests/OrientationApp`.
 - Hiding the status bar in portrait leaves the safe area unchanged, and so does hiding the system overlays
   (`status_bar_hidden_portrait`, `swiftui_status_bar_hidden`, `swiftui_system_overlays_hidden`).
 
+## Recorded from `Tests/OrientationApp`
+
+Launch log `Tests/OrientationApp.recorded-launch.json`.
+
+- A geometry request asks neither delegate nor controller: it goes by what they last answered, even where the
+  delegate's answer has changed since. A turn, a new root and
+  `setNeedsUpdateOfSupportedInterfaceOrientations()` ask again.
+- A root that another replaces is asked for its mask once more.
+- The refused request's error has the localized description "None of the requested orientations are supported by
+  the view controller. Requested: …; Supported: …", the same when the delegate is what refuses. It was recorded
+  for a supported portrait and requests of landscape right and of both landscapes, listed as
+  `landscapeLeft, landscapeRight`.
+
 ## Documented
 
 - The delegate's answer, else `Info.plist`, is the application's mask; it and the mask of the root controller, or
@@ -84,6 +97,8 @@ No probe depends on the recording of `Tests/OrientationApp`.
 
 ## Not probed
 
+- The refusal's description where a mask names portrait beside a landscape, portrait upside down or nothing
+  (the target traps): requests of each against a controller that supports the other would settle it.
 - The order of the calls of a turn, and `viewSafeAreaInsetsDidChange` and the coordinator's blocks in it.
 - The size passed to a child that does not fill its parent: it is passed the parent's.
 - A sheet's dimming, corners and drawing in landscape, where it fills the window.
