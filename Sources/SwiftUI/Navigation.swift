@@ -434,7 +434,7 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
               !isEmptyToolbarContent(item.itemView) else { return child }
         let contentRemovals = engine.navigationScreen?.isVisible == false ? engine.takeRemovals(from: removalStart) : []
         let itemNode = node.child(1)
-        var itemEnvironment = environment
+        var itemEnvironment = environment.withoutBadges
         if engine.navigationScreen != nil && environment.colorScheme == .dark { itemEnvironment[DarkBarItemKey.self] = true }
         let itemLayout = engine.build(item.itemView, node: itemNode, environment: itemEnvironment, revision: revision)
         engine.appendRemovals(contentRemovals)

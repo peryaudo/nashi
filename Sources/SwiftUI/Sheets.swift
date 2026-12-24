@@ -24,7 +24,7 @@ private func nashiConfigureHostedSheet(_ controller: UIViewController)
     func inherit(_ environment: EnvironmentValues) {
         var environment = environment
         if fromScreen { environment.dropAccessibilityWrite() }
-        engine.inheritedEnvironment = environment
+        engine.inheritedEnvironment = environment.outsideTabContent
     }
 
     init(content: AnyView, environment: EnvironmentValues, revision: Int, screen: NavigationScreen?) {

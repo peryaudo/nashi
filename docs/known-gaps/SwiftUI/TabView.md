@@ -3,15 +3,11 @@
 
 Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What is listed here is not implemented. What has no declaration fails to compile on the target.
 
-## Public probes left failing
-
-- `elements_second_selected`: two items as wide as a long title needs. The place follows the title's width in the system font, which the target's substitute does not share (items at 128 and 274 for the oracle's 120.17 and 282.33).
-- `elements_content_labels`: five items with one long title stand unevenly (59.17, 152.3, 245.27, 293.57, 342.87). One recording gives no rule for how the others give up room; the target widens all alike within the screen.
-
 ## Not matched
 
 - The image view of a symbol without a recording is 29 by 29. A symbol the icon table lacks traps as `Tab.init(_:systemImage:content:)`, as does a name that may not exist at all, except the four recorded.
-- A `tabItem` inside the body of a view of a tab traps as `View.tabItem(_:)`; a `tag` or `badge` inside such a body is not seen.
+- A `tabItem` inside the body of a view of a tab traps as `View.tabItem(_:)`; in the older form a `tag` or `badge` there traps with its own name, unless it is a picker's own tag.
+- The places of items beside a long title follow the target's font, not the system's.
 - A label of a tab may hold `Text`, `Image` and containers of them; any other view traps as `View.tabItem(_:)`.
 - A `tint` on the tab view traps as `View.tint(_:)`.
 - The bar has no glass material, shadow or animation; content does not scroll under it.
@@ -33,6 +29,6 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 ## Out of scope for behavior
 
 - A `TabContent` type written by the app.
-- Badges on list rows, toolbar items and menus.
+- Badges on list rows and toolbar items trap as `View.badge(_:)`; menus are not declared.
 - More tabs than the bar of an iPhone can show (the overflow tab of six or more).
 - The iPad's floating top bar and sidebar, and the frames during animations of a change of tab.

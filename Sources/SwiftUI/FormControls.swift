@@ -91,6 +91,8 @@ internal nonisolated struct TagLayoutView<Content: View, Tag: Hashable>: View, L
     let includeOptional: Bool
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        var environment = environment
+        environment.passTabTag()
         var result = engine.build(content, node: node.child(0), environment: environment, revision: revision)
         for index in result.options.indices {
             result.options[index].tag = tag as Any
@@ -277,7 +279,7 @@ extension Picker: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         requireNoTint(environment)
         guard environment[SegmentedPickerStyleKey.self] else { nashiUnimplemented("Picker.body") }
-        let options = engine.build(content, node: node.child(0), environment: environment, revision: revision).options
+        let options = engine.build(content, node: node.child(0), environment: environment.outsideTabContent, revision: revision).options
         let selectedValue = EvaluationContext.evaluate(on: node) { selection.wrappedValue }
         let tags = options.map { option -> SelectionValue? in
             guard let tag = option.tag else { return nil }

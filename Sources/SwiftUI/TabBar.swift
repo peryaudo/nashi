@@ -101,6 +101,19 @@ private struct SymbolBox {
         }
     }
 
+    // All items alike while they fit; else one that needs more than `base` keeps its need and the
+    // others share the rest (memo, "The bar's geometry").
+    private static func widths(_ needs: [CGFloat], beyond base: CGFloat, within room: CGFloat) -> [CGFloat] {
+        let count = CGFloat(needs.count)
+        let widest = needs.max() ?? 0
+        if widest * count <= room { return needs.map { _ in widest } }
+        let wide = needs.filter { $0 > base }
+        let share = (room - wide.reduce(0, +)) / (count - CGFloat(wide.count))
+        // An item no wider than its margins holds nothing.
+        guard wide.count < needs.count, share > 32 else { return needs.map { _ in room / count } }
+        return needs.map { $0 > base ? $0 : share }
+    }
+
     func remove() {
         controller.willMove(toParent: nil)
         controller.viewIfLoaded?.removeFromSuperview()
@@ -119,15 +132,19 @@ private struct SymbolBox {
         case 5: 68.75
         default: 86
         }
-        // A wider picture or title widens every item alike; so does a bar with no recorded places.
-        let wanted = items.reduce(width) { max($0, $1.imageSize.width + 32, titleWidth($1.title) + 32) }
-        let room = count > 0 ? max(0, (rect.width - 58) / count) : 0
-        if centers.count != items.count || wanted > width || width > room {
-            width = min(wanted, room)
-            centers = items.indices.map { (CGFloat($0) - (count - 1) / 2) * width }
+        let needs = items.map { max(width, $0.imageSize.width + 32, titleWidth($0.title) + 32) }
+        let room = rect.width - 58
+        var widths = items.map { _ in width }
+        if centers.count != items.count || needs.contains(where: { $0 > width }) || width * count > room {
+            widths = Self.widths(needs, beyond: width, within: max(0, room))
+            var left = -widths.reduce(0, +) / 2
+            centers = widths.map { width in
+                defer { left += width }
+                return left + width / 2
+            }
         }
-        let barLeft = rect.midX + (centers.first ?? 0) - width / 2 - 8
-        let barRight = rect.midX + (centers.last ?? 0) + width / 2 + 8
+        let barLeft = rect.midX + (centers.first ?? 0) - (widths.first ?? 0) / 2 - 8
+        let barRight = rect.midX + (centers.last ?? 0) + (widths.last ?? 0) / 2 + 8
         let bar = CGRect(x: barLeft, y: top, width: barRight - barLeft, height: Self.height)
         let attaching = engine.controller != nil && controller.parent !== engine.controller
         if attaching { engine.controller?.addChild(controller) }
@@ -144,13 +161,13 @@ private struct SymbolBox {
         let dark = environment.colorScheme == .dark
         let ground = plate(CGRect(origin: .zero, size: bar.size), color: UIColor(white: dark ? 0.14 : 0.96, alpha: 0.96))
         view.addSubview(ground)
-        let frames = centers.map { CGRect(x: rect.midX + $0 - width / 2, y: top, width: width, height: Self.height) }
+        let frames = zip(centers, widths).map { CGRect(x: rect.midX + $0 - $1 / 2, y: top, width: $1, height: Self.height) }
         let scale = UIScreen.main.scale
         // The unselected layer, then the tinted copy seen through the selected item's plate.
         for (index, item) in items.enumerated() {
             let itemView = TabBarItemView(frame: frames[index].offsetBy(dx: -bar.minX, dy: -bar.minY))
             view.addSubview(itemView)
-            fill(itemView, with: item, center: width / 2, origin: frames[index].minX, color: .label,
+            fill(itemView, with: item, center: widths[index] / 2, origin: frames[index].minX, color: .label,
                  environment: environment, scale: scale)
             if environment.servesAccessibilityClient {
                 // The item is the element; what it shows is not listed again.
@@ -172,7 +189,7 @@ private struct SymbolBox {
             for (index, item) in items.enumerated() {
                 let copy = UIView(frame: frames[index].offsetBy(dx: -bar.minX, dy: -bar.minY))
                 lens.addSubview(copy)
-                fill(copy, with: item, center: width / 2, origin: frames[index].minX, color: .systemBlue,
+                fill(copy, with: item, center: widths[index] / 2, origin: frames[index].minX, color: .systemBlue,
                      environment: environment, scale: scale)
                 for label in copy.subviews { label.isAccessibilityElement = false }
             }

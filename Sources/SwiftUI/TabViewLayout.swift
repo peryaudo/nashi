@@ -22,8 +22,59 @@ internal struct TabEntry {
     var title: Text?
     var image: TabImage?
     var badge: Text?
-    // The `tabItem` modifiers that were read here, on the way to the content.
-    var readTabItems = 0
+    // The traits read on the way to the content, and whether such traits make the tab (the older form).
+    var read = TabReadTraits()
+}
+
+// What a tab view has read from the modifiers around a tab's content. A further one met while
+// that content is built would be lost.
+internal struct TabReadTraits: Equatable {
+    var tabItems = 0
+    var badges = 0
+    var tags = 0
+    var readsViewTraits = false
+}
+
+private enum TabReadTraitsKey: EnvironmentKey {
+    static var defaultValue: TabReadTraits? { nil }
+}
+
+private enum BadgelessPlaceKey: EnvironmentKey {
+    static var defaultValue: Bool { false }
+}
+
+extension EnvironmentValues {
+    /// For content that is no part of the tab around it: a picker's options, a sheet.
+    var outsideTabContent: EnvironmentValues {
+        var environment = self
+        environment[TabReadTraitsKey.self] = nil
+        return environment
+    }
+    /// For a place whose badge the target does not draw, such as a toolbar item.
+    var withoutBadges: EnvironmentValues {
+        var environment = self
+        environment[BadgelessPlaceKey.self] = true
+        return environment
+    }
+    mutating func passTabTag() {
+        guard var read = self[TabReadTraitsKey.self], read.readsViewTraits else { return }
+        guard read.tags > 0 else { nashiUnimplemented("View.tag(_:includeOptional:)") }
+        read.tags -= 1
+        self[TabReadTraitsKey.self] = read
+    }
+    fileprivate mutating func passTabItem() {
+        guard var read = self[TabReadTraitsKey.self] else { return }
+        guard read.tabItems > 0 else { nashiUnimplemented("View.tabItem(_:)") }
+        read.tabItems -= 1
+        self[TabReadTraitsKey.self] = read
+    }
+    fileprivate mutating func passBadge(shows: Bool) {
+        if shows && self[BadgelessPlaceKey.self] { nashiUnimplemented("View.badge(_:)") }
+        guard var read = self[TabReadTraitsKey.self], read.readsViewTraits else { return }
+        guard read.badges > 0 || !shows else { nashiUnimplemented("View.badge(_:)") }
+        read.badges = max(0, read.badges - 1)
+        self[TabReadTraitsKey.self] = read
+    }
 }
 
 @MainActor internal protocol TabEntrySource {
@@ -53,6 +104,11 @@ extension ChangeView: TabModifierView { @MainActor fileprivate var modifiedView:
 extension ContentShapeLayoutView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension EnvironmentValueView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension EnvironmentView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
+extension EquatableView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
+extension ListStyleView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
+extension NavigationViewStyleView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
+extension PickerStyleLayoutView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
+extension ProgressStyleLayoutView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension LayeredLayoutView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension LayoutModifierView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension NavigationDestinationView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
@@ -95,11 +151,8 @@ extension TagLayoutView: TabTraitView {
     @MainActor fileprivate func addTrait(to entry: inout TabEntry) {
         entry.tag = tag as Any
         entry.includeOptional = includeOptional
+        entry.read.tags += 1
     }
-}
-
-private enum ReadTabItemsKey: EnvironmentKey {
-    static var defaultValue: Int? { nil }
 }
 
 internal nonisolated struct TabItemView<Content: View, Label: View>: View, LayoutView, TabTraitView {
@@ -111,15 +164,11 @@ internal nonisolated struct TabItemView<Content: View, Label: View>: View, Layou
         entry.title = nil
         entry.image = nil
         readTabLabel(label, into: &entry)
-        entry.readTabItems += 1
+        entry.read.tabItems += 1
     }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var environment = environment
-        if let remaining = environment[ReadTabItemsKey.self] {
-            // A tab item inside the body of a view of a tab would be lost.
-            guard remaining > 0 else { nashiUnimplemented("View.tabItem(_:)") }
-            environment[ReadTabItemsKey.self] = remaining - 1
-        }
+        environment.passTabItem()
         return engine.build(content, node: node.child(0), environment: environment, revision: revision)
     }
 }
@@ -129,10 +178,15 @@ internal nonisolated struct BadgeView<Content: View>: View, LayoutView, TabTrait
     let badge: Text?
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate var traitContent: any View { content }
-    @MainActor fileprivate func addTrait(to entry: inout TabEntry) { entry.badge = badge }
+    @MainActor fileprivate func addTrait(to entry: inout TabEntry) {
+        entry.badge = badge
+        entry.read.badges += 1
+    }
     // Outside a tab view and a list the modifier shows nothing.
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         if engine.isBuildingList && badge != nil { nashiUnimplemented("View.badge(_:)") }
+        var environment = environment
+        environment.passBadge(shows: badge != nil)
         return engine.build(content, node: node.child(0), environment: environment, revision: revision)
     }
 }
@@ -141,6 +195,7 @@ internal nonisolated struct BadgeView<Content: View>: View, LayoutView, TabTrait
 @MainActor private func viewEntries(_ view: any View, path: [AnyHashable], inherited: TabEntry) -> [TabEntry] {
     var entry = inherited
     entry.content = view
+    entry.read = TabReadTraits(readsViewTraits: true)
     var current = view
     var onlyTraits = true
     while true {
@@ -184,12 +239,11 @@ extension TabEntry {
         return nil
     }
 
-    // Memo, "Mounting and selection": a tag answers the selection as an optional, so a value tagged
-    // without the optional form matches no selection that is not itself optional.
+    // A tag of the selection's own type always answers it; `includeOptional` asks only whether a
+    // value also answers its optional (memo D6).
     func matches<Selection: Hashable>(_ selection: Selection) -> Bool {
         guard let tag, value(as: Selection.self) == selection else { return false }
-        if Selection.self is any TabOptionalSelection.Type { return includeOptional || Swift.type(of: tag) == Selection.self }
-        return includeOptional || Swift.type(of: tag) == Selection?.self
+        return includeOptional || Swift.type(of: tag) == Selection.self
     }
 }
 
@@ -242,7 +296,7 @@ extension TabView: LayoutView {
         func build(_ index: Int) -> ViewLayout {
             let tab = tabs[index]
             var environment = environment
-            environment[ReadTabItemsKey.self] = tab.entry.readTabItems
+            environment[TabReadTraitsKey.self] = tab.entry.read
             mount.built[tab.key] = revision
             return engine.build(tab.entry.content, node: node.child(tab.key), environment: environment, revision: revision)
         }
@@ -297,18 +351,22 @@ extension TabView: LayoutView {
             let hostFrame = host.convert(host.bounds, to: host.window)
             let safeTop = hostFrame.minY + safe.top
             let safeBottom = hostFrame.maxY - safe.bottom
+            let keyboard = engine.keyboardOverlap(hostFrame)
+            // The offer ends above the keyboard, but the bar stays at the bottom, under it.
+            let reachesBottom = rect.maxY >= min(safeBottom, hostFrame.maxY - keyboard)
             let frameTop = rect.minY <= safeTop ? min(rect.minY, hostFrame.minY) : rect.minY
-            let frameBottom = rect.maxY >= safeBottom ? max(rect.maxY, hostFrame.maxY) : rect.maxY
+            let frameBottom = reachesBottom ? max(rect.maxY, hostFrame.maxY) : rect.maxY
             let contentTop = max(rect.minY, safeTop)
-            let barTop = max(contentTop, min(rect.maxY, safeBottom) - TabBarMount.contentInset)
-            let region = CGRect(x: rect.minX, y: contentTop, width: rect.width, height: barTop - contentTop)
+            let barTop = max(contentTop, (reachesBottom ? safeBottom : rect.maxY) - TabBarMount.contentInset)
+            let contentBottom = max(contentTop, min(barTop, hostFrame.maxY - keyboard))
+            let region = CGRect(x: rect.minX, y: contentTop, width: rect.width, height: contentBottom - contentTop)
             var preferences: Preferences = [:]
             if let layout {
                 let oldRegion = engine.navigationRegion
                 let oldInsets = engine.tabInsets
                 engine.navigationRegion = NavigationRegion(
                     frame: CGRect(x: rect.minX, y: frameTop, width: rect.width, height: frameBottom - frameTop),
-                    insets: UIEdgeInsets(top: contentTop - frameTop, left: 0, bottom: frameBottom - barTop, right: 0),
+                    insets: UIEdgeInsets(top: contentTop - frameTop, left: 0, bottom: frameBottom - contentBottom, right: 0),
                     hasLargeTitle: false, title: nil, replacesNonScrollingTitle: false, isPushed: false)
                 engine.tabInsets = UIEdgeInsets(top: contentTop - hostFrame.minY, left: 0, bottom: hostFrame.maxY - barTop, right: 0)
                 preferences = layout.render(in: placed(layout.size(region.size), in: region, alignment: .center, environment: environment))

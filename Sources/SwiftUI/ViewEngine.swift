@@ -198,7 +198,7 @@ internal struct SafeArea {
     }
 
     func safeArea(of host: UIView) -> SafeArea {
-        let device = detachedSheetInsets ?? host.safeAreaInsets
+        let device = detachedSheetInsets ?? tabInsets ?? host.safeAreaInsets
         let frame = navigationRegion?.frame ?? host.convert(host.bounds, to: host.window)
         var container = navigationRegion?.insets ?? device
         var keyboard = keyboardOverlap(frame)

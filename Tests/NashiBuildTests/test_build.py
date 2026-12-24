@@ -2925,6 +2925,37 @@ precondition(germanSize.width > englishSize.width)
             finally:
                 os.kill(pid, signal.SIGKILL)
 
+    def test_swiftui_tab_bar_look_keyboard_and_traps(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-tab-bar-") as scratch:
+            executable = Path(scratch) / "tab-bar"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITabBarLook.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def run(case):
+                return subprocess.run([executable, case], env=environment, capture_output=True, text=True,
+                                      timeout=HANG_LIMIT)
+
+            for case in ("look", "keyboard", "passes"):
+                with self.subTest(case):
+                    result = run(case)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+            for case, member in (("tag-in-body", "View.tag(_:includeOptional:)"),
+                                 ("badge-in-body", "View.badge(_:)"),
+                                 ("item-in-body", "View.tabItem(_:)"),
+                                 ("toolbar-badge", "View.badge(_:)")):
+                with self.subTest(case):
+                    trapped = run(case)
+                    self.assertLess(trapped.returncode, 0, trapped.stderr)
+                    self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr)
+
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:
             executable = Path(scratch) / "shape-drawing"

@@ -121,7 +121,7 @@ Named probes are public ones of `conformance/probes/SwiftUI/TabView/`.
 - M6, the mount: without a binding the first tab shows (`unbound_activate`, `old_form_unbound`).
 - M8: a hidden tab's own state change waits until it is shown (`hidden_tab_own_state`); new input from the owner reaches a tab shown before while it is hidden (`hidden_tab_input_change`).
 - M9: `tag` and `tabItem` select as `Tab` values do; a view without a tag is shown only as the first; a view without `tabItem` keeps an empty slot; `badge` may stand on either side of them (`old_form_*`).
-  A view tagged with `includeOptional: false` is not selected by an `Int?` selection (`old_form_tag_without_optional`). What an `Int` selection does with it is asked by the `plain*` records of the same probe, which have no golden yet.
+  With `includeOptional: false` a tag still answers an `Int` selection and does not answer an `Int?` one (`old_form_tag_without_optional`).
 - M10: a changed title or badge shows without the content being built again (`title_changes_shown`, `badge_changes_shown`).
 - T1: without a selection, `SelectionValue` is `Never` for `Tab` content and `Int` for views (`unbound_selection_type`; the compiler's diagnostic on `compile_tab_view_forms`).
 
@@ -141,7 +141,9 @@ Named probes are public ones of `conformance/probes/SwiftUI/TabView/`.
 From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the content's bottom.
 
 - Item middles, from the screen's middle, by their number: 0; ∓43; 0 and ∓85.67; ∓42.17 and ∓126.83; −137.83, −68.75, 0.17, 68.42 and 137.67. The fourth of four is not recorded by an image: it mirrors the first, a choice.
-- An item whose image or title needs more than its place widens all alike: an image's width and 32 (`item_large_image`). The 32 around a title is a choice (see the gaps file). The items take at most the screen's width less 58.
+- An image needs its width and 32, and so does a title (the 32 around a title is a choice). While the widest need fits every item, all are that wide (`item_large_image`, `elements_second_selected`).
+  Else an item that needs more than its place keeps its need and the others share the rest of the screen's width less 58 (`elements_content_labels` records that the gaps beside the long title are the wider ones).
+- A keyboard leaves the bar at the bottom, under it, and the content ends above the keyboard as content outside a tab view does. Not probed: the least change from the bar at rest.
 - A title's center is 45 below the bar's top. A picture's center is 24 below it over a title and 31 alone; its left edge rests on a whole point.
 - A symbol's image view has its own size by name (`bar_two_items`, `bar_five_items`, `bar_symbol_sizes`; the table is in `TabBar.swift`), its middle 24 below the bar's top (`star` 23.17, `gear` 23.83).
   `gear.fill`, `magnifyingglass.fill`, `calendar.fill` and `list.bullet.fill` show no image (`bar_symbol_sizes`). A name without a recording takes 29 by 29, a choice of the target's look.
@@ -159,6 +161,7 @@ From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the conten
 Each takes the behavior that assumes the least.
 
 - A tap on an item writes the tab's value, the selected item's too (D2); a tab without a value of the selection's type is not selected by a tap. Settled by a real touch with a binding that records its writes.
+- With a keyboard up the bar stays where it rests. Settled by a probe that focuses a field in a tab and records the titles' frames.
 - An item's rectangle is its share of the bar's width. Settled by touches beside and between items.
 - Under an accessibility client each item is an element with its title as label, its badge as value and the traits button and, if selected, selected. Settled by a recording under a client.
 - A count is formatted by the current locale; a locale written into the environment is not followed. Settled by a probe under another locale.
