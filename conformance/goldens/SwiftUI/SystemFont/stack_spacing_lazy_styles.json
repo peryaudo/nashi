@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SystemFont/stack_spacing_lazy_styles",
+  "records": [
+    {
+      "key": "body",
+      "kind": "geometry",
+      "value": {
+        "above": [195.0, 412.0, 12.0, 20.0],
+        "below": [195.0, 469.409668, 12.0, 20.0],
+        "stack": [0.0, 412.0, 402.0, 78.0],
+        "text": [190.666667, 438.433919, 20.666667, 20.333333]
+      }
+    },
+    {
+      "key": "title",
+      "kind": "geometry",
+      "value": {
+        "above": [195.0, 400.0, 12.0, 20.0],
+        "below": [195.0, 481.439453, 12.0, 20.0],
+        "stack": [0.0, 400.0, 402.0, 102.0],
+        "text": [184.166667, 430.420573, 33.666667, 33.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19966b091197834b1bb2fb460faa0e3b3287ec5dcae6c9e2fed3fab78e6f658c"
+}
