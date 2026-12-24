@@ -1,0 +1,17 @@
+{
+  "probe": "Network/PathMonitor/trio_sharing_serial_lane",
+  "records": [
+    {
+      "key": "reports",
+      "kind": "value",
+      "value": [
+        ["satisfied"],
+        ["satisfied"],
+        ["satisfied"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edfcf8720f4a1b6cbe544504f91c918ae31cfef3dc3d0e5e499e37df37d7d7fe"
+}

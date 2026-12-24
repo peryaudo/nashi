@@ -1,0 +1,13 @@
+{
+  "probe": "Network/PathMonitor/compile_status_cases",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8eeb6606bb200856cec8524bfc2c4cdc91726b1f8bb54b39d1210edf398caf4"
+}

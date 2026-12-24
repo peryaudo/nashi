@@ -1,0 +1,23 @@
+{
+  "probe": "Network/PathMonitor/immediately_stopped_then_inspected",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["satisfied"]
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "satisfied"
+    },
+    {
+      "key": "handlerPresent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "589847d11c64eef1b19e8d357a6bc2f2bed65c26c263aa9c1b88d76231b10062"
+}

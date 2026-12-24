@@ -1,0 +1,23 @@
+{
+  "probe": "Network/PathMonitor/status_values",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["satisfied", "unsatisfied", "requiresConnection", "satisfied"]
+    },
+    {
+      "key": "equalToFirst",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a0eaa04069c7453078a020fabf785e96549787c12f7694d0894ab05ded2b652"
+}

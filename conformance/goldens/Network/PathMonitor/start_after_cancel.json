@@ -1,0 +1,23 @@
+{
+  "probe": "Network/PathMonitor/start_after_cancel",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "callsAfterRestart",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "satisfied"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bfb02d3c1b02bdfedb25d1b06470dd3b7b79161490b280360a0292fe59095f8"
+}

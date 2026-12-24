@@ -1,0 +1,18 @@
+{
+  "probe": "Network/PathMonitor/two_monitors",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["satisfied"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["satisfied"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73655508f233c86164331c80349bb149325231b5e3555e815ca4d1f0d799c71e"
+}

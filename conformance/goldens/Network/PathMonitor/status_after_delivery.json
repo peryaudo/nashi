@@ -1,0 +1,23 @@
+{
+  "probe": "Network/PathMonitor/status_after_delivery",
+  "records": [
+    {
+      "key": "atReturn",
+      "kind": "value",
+      "value": "unsatisfied"
+    },
+    {
+      "key": "argumentAndCurrentInHandler",
+      "kind": "value",
+      "value": ["satisfied", "satisfied"]
+    },
+    {
+      "key": "afterDelivery",
+      "kind": "value",
+      "value": "satisfied"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18386a889ea2432516aadfd9de62ca427d5b7b3e0d8fe5d51aee56735b1b4860"
+}

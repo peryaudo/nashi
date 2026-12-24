@@ -1,0 +1,28 @@
+{
+  "probe": "Network/PathMonitor/cancel_without_start",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "unsatisfied"
+    },
+    {
+      "key": "handlerPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "125d6dfddbc89f57cc11ab8ed100795151fa1b609bf989ceaa9cef7ff4878f76"
+}

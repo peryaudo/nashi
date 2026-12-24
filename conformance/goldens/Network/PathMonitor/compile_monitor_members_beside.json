@@ -1,0 +1,13 @@
+{
+  "probe": "Network/PathMonitor/compile_monitor_members_beside",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5331aa6b642eb412b62d3aa0d7c4a9d793fba58a1ff099b1d8d5523b0bd8d09c"
+}

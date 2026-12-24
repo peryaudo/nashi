@@ -1,0 +1,18 @@
+{
+  "probe": "Network/PathMonitor/idle_pair_left_unlaunched",
+  "records": [
+    {
+      "key": "statuses",
+      "kind": "value",
+      "value": ["unsatisfied", "unsatisfied"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2783b8a54e4164485ffda9d317e1e713ddba458fb84890eb10e9071ee08c1ec4"
+}

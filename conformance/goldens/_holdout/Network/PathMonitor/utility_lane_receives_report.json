@@ -1,0 +1,18 @@
+{
+  "probe": "Network/PathMonitor/utility_lane_receives_report",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reports",
+      "kind": "value",
+      "value": ["satisfied/given"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "538b5b2ea80c59a6459563937116a552a83d09736d94ed0691f502b655d209d6"
+}

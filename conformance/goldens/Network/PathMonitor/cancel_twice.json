@@ -1,0 +1,18 @@
+{
+  "probe": "Network/PathMonitor/cancel_twice",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "satisfied"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10d227e0db6ff9dfa2d25a1557f90acf51520d0d931d003220e2b881149c32c7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Network/PathMonitor/compile_current_path_assignment",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4475adaa9947b03852d502d8ef4ff1cb681243bbd80d4056a4609f6b038f2dfc"
+}

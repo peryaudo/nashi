@@ -1,0 +1,18 @@
+{
+  "probe": "Network/PathMonitor/swapped_listener_stays_quiet",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": ["satisfied"]
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fdb003f3c597c53d762313daf6eebf399997778576001a8381359702a215787"
+}

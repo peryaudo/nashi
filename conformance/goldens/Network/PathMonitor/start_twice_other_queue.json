@@ -1,0 +1,23 @@
+{
+  "probe": "Network/PathMonitor/start_twice_other_queue",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "queuesBefore",
+      "kind": "value",
+      "value": ["first"]
+    },
+    {
+      "key": "queuesAfter",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84a010ed6fa0c70f01bf409bef28b092f6a6e240798d0d18a68458e7e31059b8"
+}

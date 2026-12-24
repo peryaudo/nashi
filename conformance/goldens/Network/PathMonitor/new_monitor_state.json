@@ -1,0 +1,28 @@
+{
+  "probe": "Network/PathMonitor/new_monitor_state",
+  "records": [
+    {
+      "key": "handlerPresentAtCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "unsatisfied"
+    },
+    {
+      "key": "callsWithoutStart",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "statusLater",
+      "kind": "value",
+      "value": "unsatisfied"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28120171651d4f7524d107f6eb45db68ac021921c7688235f4acb6d77451832e"
+}

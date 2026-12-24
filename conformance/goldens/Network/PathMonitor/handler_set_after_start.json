@@ -1,0 +1,18 @@
+{
+  "probe": "Network/PathMonitor/handler_set_after_start",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": "satisfied"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aae23a2cadf0f9b0be229d2f2e5b01dada25bd34afe913f18e0140b2b10a49b8"
+}

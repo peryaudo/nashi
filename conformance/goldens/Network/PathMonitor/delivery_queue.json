@@ -1,0 +1,18 @@
+{
+  "probe": "Network/PathMonitor/delivery_queue",
+  "records": [
+    {
+      "key": "callsBeforeStartReturned",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "queues",
+      "kind": "value",
+      "value": ["given"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74fb562305e3db0dd70a1d04a601f77c21174125e566d84c4e1e702d2e1776c8"
+}
