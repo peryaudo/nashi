@@ -68,8 +68,9 @@ The answers refer to the public goldens of the area.
   no entity (`container_types_damaged_store`).
 - An animated query gives the results and the `body` counts of a plain one after an insert, a delete and a save of another context
   (`animation_query_*`).
-- After a save that deletes, a query with surviving rows is evaluated twice more (`animation_query_delete`), and one left empty once more
-  (`SwiftData/Query/delete_visible`).
+- At the save after a local delete of a fetched row, a query with rows left is evaluated twice more (`animation_query_delete`), and one
+  left empty once more (`SwiftData/Query/delete_visible`). Other saves that delete have no recorded counts
+  ([gaps](../../known-gaps/SwiftData/ContainersAndQueries.md)).
 
 ## Not probed
 

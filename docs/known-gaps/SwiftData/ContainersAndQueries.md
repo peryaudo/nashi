@@ -10,3 +10,8 @@
 - The sixteen macros with `sectionBy` date from iOS 27.0 and are not declared.
 - Migration plans stay with [Store](Store.md).
 - Not verified against the oracle: what the memo lists under "Not probed".
+- Open, not verified against the oracle: the number of `body` evaluations after a save that deletes, with autosave off and the results
+  read in `body`, when (a) the deleted model is of another type and the query's result is empty, (b) the same with a nonempty result, and
+  (c) another context deletes one of several fetched rows, or the only fetched row. The recorded counts are those of a local delete of a
+  fetched row (`SwiftData/Query/delete_visible`, `animation_query_delete`); `SwiftData/Query/remote_delete_membership` records only the
+  results. Settling this needs new probes, and the probe set is closed.
