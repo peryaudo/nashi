@@ -58,3 +58,9 @@ The target declares none of these, so no probe uses them and the oracle records 
   recorded).
 
 A tap and the software keyboard's return key need a recorded app session.
+
+## Accessibility modifiers on a field
+
+`accessibilityAddTraits`, `accessibilityRemoveTraits` and `accessibilityElement(children: .combine)` around a
+`TextField` are unrecorded: a probe finds no element for a field without a client. An app recording under a session
+that reads the element's traits, label and value could settle them.

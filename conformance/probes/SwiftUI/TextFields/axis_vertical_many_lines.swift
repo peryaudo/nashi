@@ -134,6 +134,30 @@ private extension View {
     }
 }
 
+// What surrounds and fills each vertical field: views outside it that have a border, a corner radius or a
+// background, the field's own, its scroll offset and an empty one's placeholder label.
+@MainActor
+private func surroundings(_ r: Recorder, _ key: String, _ stage: Stage) {
+    var decorated: [[Double]] = []
+    var pending: [UIView] = stage.host?.view.subviews ?? []
+    while let view = pending.popLast() {
+        if view is UITextView { continue }
+        if view.layer.borderWidth > 0 || view.layer.cornerRadius > 0 || (view.backgroundColor?.cgColor.alpha ?? 0) > 0 {
+            decorated.append(coordinates(view.convert(view.bounds, to: stage.window))
+                + [Double(view.layer.borderWidth), Double(view.layer.cornerRadius)])
+        }
+        pending.append(contentsOf: view.subviews.reversed())
+    }
+    r.record(key + ".decorated", decorated, as: decorated.isEmpty ? .value : .geometry)
+    let areas = stage.fields.compactMap { $0 as? UITextView }
+    r.record(key + ".borders", areas.map { [Double($0.layer.borderWidth), Double($0.layer.cornerRadius)] }, as: .geometry)
+    r.record(key + ".contentOffsets", areas.map { [Double($0.contentOffset.x), Double($0.contentOffset.y)] }, as: .geometry)
+    let labels = areas.filter { ($0.text ?? "").isEmpty }.flatMap { area in
+        area.subviews.compactMap { $0 as? UILabel }.filter { !$0.isHidden }.map { coordinates($0.convert($0.bounds, to: area)) }
+    }
+    r.record(key + ".placeholderLabels", labels, as: labels.isEmpty ? .value : .geometry)
+}
+
 @MainActor
 func probe_SwiftUI_TextFields_axis_vertical_many_lines(_ r: Recorder) {
     let journal = Journal()
@@ -147,4 +171,21 @@ func probe_SwiftUI_TextFields_axis_vertical_many_lines(_ r: Recorder) {
     }.frame(width: 200))
     read(r, "fields", stage)
     r.record("frames", journal.frames, as: .geometry)
+    for (key, testFont) in [("face", true), ("system", false)] {
+        let rounded = Journal()
+        rounded.second = "One"
+        let three = Journal()
+        three.text = "a\nb\nc"
+        stage.mount(VStack(spacing: 8) {
+            TextField("Empty", text: rounded.binding, axis: .vertical).measured(rounded, "empty")
+            TextField("Single", text: rounded.other, axis: .vertical).measured(rounded, "single")
+            TextField("Several", text: three.binding, axis: .vertical).measured(rounded, "several")
+            TextField("Empty", text: rounded.binding, axis: .vertical).frame(height: 70).measured(rounded, "emptyFixed")
+            TextField("Single", text: rounded.other, axis: .vertical).frame(height: 70).measured(rounded, "singleFixed")
+            TextField("Several", text: three.binding, axis: .vertical).frame(height: 40).measured(rounded, "severalFixed")
+        }.textFieldStyle(.roundedBorder).frame(width: 220), testFont: testFont)
+        read(r, key, stage)
+        surroundings(r, key, stage)
+        r.record(key + ".layout", rounded.frames, as: .geometry)
+    }
 }

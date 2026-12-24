@@ -217,6 +217,16 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
 - The insertion point of a vertical field in another font, and where it stands when the field is not scrolled.
 - The traits written onto a field, and a field inside `accessibilityElement(children:)`.
 
+`axis_vertical_many_lines` also asks for a rounded vertical field, empty, with one line and with three, at its own and a
+fixed height, in both fonts: the layout frame, the text view's frame, bordered views around it, its scroll offset and
+an empty field's placeholder label. Where typed text sits inside the view is not recorded, since the target has no
+`textContainerInset` or `caretRect`. No golden holds these yet.
+
+`accessibilityAddTraits` and `accessibilityRemoveTraits` on a field, and a field inside
+`accessibilityElement(children: .combine)`, are not observed: without a client a probe finds no element for a field
+(see the accessibility answers), so only a recording of a test app under a session can give the traits, label and
+value. None was made, and nothing above states a rule for them.
+
 ## Declarations
 
 In `Sources/SwiftUI/TextFields.swift`, and the three trait properties in `Sources/UIKit/UITextField+Traits.swift`; implemented in the same file and in
