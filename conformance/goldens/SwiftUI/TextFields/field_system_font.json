@@ -185,9 +185,93 @@
       "value": {
         "lines": [91.0, 418.0, 220.0, 66.0]
       }
+    },
+    {
+      "key": "untyped.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "untyped.0.frame",
+      "kind": "geometry",
+      "value": [51.0, 430.666667, 300.0, 41.0]
+    },
+    {
+      "key": "untyped.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "untyped.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "untyped.0.placeholder",
+      "kind": "value",
+      "value": "Name"
+    },
+    {
+      "key": "untyped.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "untyped.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "untypedFrames",
+      "kind": "geometry",
+      "value": {
+        "plain": [51.0, 430.5, 300.0, 41.0]
+      }
+    },
+    {
+      "key": "prompted.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "prompted.0.frame",
+      "kind": "geometry",
+      "value": [51.0, 432.666667, 300.0, 37.0]
+    },
+    {
+      "key": "prompted.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "prompted.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "prompted.0.placeholder",
+      "kind": "value",
+      "value": "Prompt"
+    },
+    {
+      "key": "prompted.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prompted.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "promptedFrames",
+      "kind": "geometry",
+      "value": {
+        "rounded": [51.0, 432.5, 300.0, 37.0]
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "61b9d448344f975f1674050309559436d3bbca7b600e2cbff35b2bfe8dd5c677"
+  "source_sha256": "963bc57e84754dde7b56904a3c0fc1386907a2b5660260bfa607edb62f678b20"
 }
