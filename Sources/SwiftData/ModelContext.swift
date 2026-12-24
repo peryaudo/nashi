@@ -902,14 +902,6 @@ public class ModelContext: Equatable {
         QueryChange.post(self)
     }
 
-    public func delete<T>(
-        model: T.Type,
-        where predicate: Predicate<T>? = nil,
-        includeSubclasses: Bool = true
-    ) throws where T: PersistentModel {
-        nashiUnimplemented("ModelContext.delete(model:where:includeSubclasses:)")
-    }
-
     public func save() throws {
         let changed = hasChanges
         let repeats = deletedModelsArray.isEmpty ? 2 : 1

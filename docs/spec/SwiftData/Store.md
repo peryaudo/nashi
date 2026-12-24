@@ -179,6 +179,14 @@ listed nowhere yet (`DECISIONS.md`, 2026-12-14, the decision on which area owns 
 - The subscript gives the model of an identifier as the asked type, or nil.
 - `unownedExecutor` is a reference to the actor's model executor, so the executor runs the actor's jobs.
 
+### Batch delete
+
+`delete(model:where:includeSubclasses:)` removes every model of the type that satisfies the
+predicate, or every model of the type when there is none, from persistent storage at the next save
+(https://developer.apple.com/documentation/swiftdata/modelcontext/delete(model:where:includesubclasses:),
+read 2026-12-23). The target does what `delete(_:)` on each result of a default fetch with that
+predicate does. No probe confirms it.
+
 ## Unspecified: confirm with a probe
 
 Rules for all of these: one in-memory container per case with a configuration name of its own; autosave off
@@ -285,6 +293,14 @@ listed. Entries of one type may share a probe. The probes of members that the ta
 only type-check them, within closures that are never called.
 
 ## Not probed
+
+Batch delete: no golden records any of it. Each input below would settle one point, with two or three
+models of which the predicate selects some.
+
+- With and without a predicate: fetches in the calling context, `deletedModelsArray`, `hasChanges`
+  and `isDeleted` before a save, a second context's fetch before it, and both after it.
+- With a pending insert that matches, and a saved model changed so that it starts or stops matching.
+- Models with to-one and to-many relationships under `nullify` and the other delete rules.
 
 - Negative fetchLimit and fetchOffset with pending changes, and with fetchCount:
   observe each separately on a bounded data set, including the error domain and

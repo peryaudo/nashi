@@ -15,8 +15,7 @@ The area covers a store held in memory ([memo](../../spec/SwiftData/Store.md)). 
 - **History:** `ModelContext.fetchHistory(_:)`, `deleteHistory(_:)`, `author`, and attribute values kept
   after deletion. `HistoryDescriptor` and `HistoryTransaction` are declared without members.
 - **Batched and bulk work:** `fetch(_:batchSize:)`, `fetchIdentifiers(_:batchSize:)`,
-  `enumerate(_:batchSize:allowEscapingMutations:block:)`, `delete(model:where:includeSubclasses:)`,
-  prefetching and partial fetches. `FetchResultsCollection` is declared without its collection conformances,
+  `enumerate(_:batchSize:allowEscapingMutations:block:)`, prefetching and partial fetches. `FetchResultsCollection` is declared without its collection conformances,
   since its page names no member and no index type.
 - **Schema metadata:** `Schema.Attribute.defaultValue` for an attribute
   manually created without default metadata.
@@ -97,6 +96,13 @@ probe and an oracle request.
   `context_sequential_required_child_insert_delete` stores the name the saving context held,
   whereas `context_sequential_required_child_parent_name` stores the other context's name. The rule
   that separates the two beyond these inputs is not known.
+
+## Batch delete
+
+`delete(model:where:includeSubclasses:)` follows its documentation page only
+([memo](../../spec/SwiftData/Store.md#batch-delete)); no probe records it yet. The delete rules
+`cascade`, `deny` and `noAction` are not declared, and `includeSubclasses` has nothing to select
+without model inheritance.
 
 ## Probe status
 
