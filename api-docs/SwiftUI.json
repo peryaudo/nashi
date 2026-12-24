@@ -11811,7 +11811,7 @@
         "watchOS": "7.0"
       },
       "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/identifiable/id-8t2ws",
+      "url": "https://developer.apple.com/documentation/swift/identifiable/id-swift.property",
       "area": "SwiftUI/ToolbarItem",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ToolbarItem_id_witness",
       "where": "ID : Hashable",
