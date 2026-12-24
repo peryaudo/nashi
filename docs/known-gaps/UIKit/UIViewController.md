@@ -211,3 +211,5 @@ and protocol compile probes listed above, `present_then_dismiss_animated`, and `
   (https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollection) has no entry and no declaration,
   since the entry needs a compile probe. Unobserved: `userInterfaceStyle` of a controller whose view is in a window,
   under the device's style and under `view.overrideUserInterfaceStyle = .dark`.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIKit+EnvironmentActions.swift`:9: `UIViewController.traitCollection.userInterfaceStyle` when only the controller's view has `overrideUserInterfaceStyle = .dark` on a light device.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIKit+EnvironmentActions.swift`:11: `UIViewController.traitCollection` read before the controller's view is loaded: the target ends in `nashiUnimplemented`.
