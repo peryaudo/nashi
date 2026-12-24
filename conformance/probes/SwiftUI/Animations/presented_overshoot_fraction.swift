@@ -137,6 +137,37 @@ private struct Subject: View {
     }
 }
 
+/// An L shape and two frames that all head for a size of 0, each in its own band of 100 points.
+private struct Vanishing: View {
+    let driver: Driver
+    let hold: Animation
+    let measured: Cell<[Double]>
+    @State private var changed = false
+    var body: some View {
+        driver.steps = [{ withAnimation(hold) { changed = true } }]
+        return VStack(spacing: 20) {
+            VStack(alignment: .leading, spacing: 0) {
+                Color(UIColor.red).frame(width: 40, height: 20)
+                Color(UIColor.blue).frame(width: 20, height: 20)
+            }
+            .scaleEffect(changed ? 0 : 1)
+            .frame(width: 100, height: 80)
+            Color(UIColor.red)
+                .background {
+                    GeometryReader { proxy in
+                        let _ = measured.value = [Double(proxy.size.width), Double(proxy.size.height)]
+                        Color.clear
+                    }
+                }
+                .frame(width: changed ? 0 : 40, height: changed ? 0 : 40)
+                .frame(width: 100, height: 80)
+            Color(UIColor.blue).frame(width: 30, height: 10)
+                .frame(width: changed ? 0 : 60, height: changed ? 0 : 40, alignment: .topLeading)
+                .frame(width: 100, height: 80)
+        }.padding(20)
+    }
+}
+
 @MainActor
 func probe_SwiftUI_Animations_presented_overshoot_fraction(_ r: Recorder) {
     let dial = Cell<Double?>(0)
@@ -159,4 +190,29 @@ func probe_SwiftUI_Animations_presented_overshoot_fraction(_ r: Recorder) {
         look("ended")
     }
     r.record("asked", asked.value)
+    let vanishingDial = Cell<Double?>(0)
+    let vanishingAsked = Cell(false)
+    let vanishing = Driver()
+    let hold = Animation(Freeze(id: 2, dial: vanishingDial, asked: vanishingAsked))
+    mounted(Vanishing(driver: vanishing, hold: hold, measured: measured)) { window in
+        @MainActor func look(_ name: String) {
+            ProbeRunLoop.run(for: 0.07)
+            let canvas = Canvas(window)
+            ink(r, name + "Scaled", canvas, from: 20, to: 100)
+            dot(r, name + "UpperLeft", canvas, 65, 55)
+            dot(r, name + "UpperRight", canvas, 75, 55)
+            dot(r, name + "LowerLeft", canvas, 65, 65)
+            dot(r, name + "LowerRight", canvas, 75, 65)
+            ink(r, name + "Frame", canvas, from: 120, to: 200)
+            ink(r, name + "Child", canvas, from: 220, to: 300)
+            r.record(name + "Geometry", measured.value, as: .geometry)
+        }
+        look("shown")
+        vanishing.steps.first?()
+        for (name, fraction) in [("halfway", 0.5), ("oneAndHalf", 1.5), ("double", 2.0)] {
+            vanishingDial.value = fraction
+            look(name)
+        }
+    }
+    r.record("vanishingAsked", vanishingAsked.value)
 }

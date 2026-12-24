@@ -182,6 +182,13 @@ Both rules below are fitted to the recorded values and agree with all of them (`
 - A value that would not be finite on the way is shown as the new value. A size of a moving frame is not below 0, and the content is laid out in the size shown, so that
   it follows a frame that grows from or shrinks to 0. A negative scale, which a spring passes through on its way to 0, draws the content mirrored.
 
+## Asked, not yet observed
+
+No golden answers this yet, and what the target does is not an observation.
+
+- What a size or a scale presents below 0: an L shape scaled from 1 to 0 and two frames shrinking to 0, held at 1.5 and 2 times the change (the second mounting of
+  `presented_overshoot_fraction`). The target mirrors the scale and keeps a frame's size at 0.
+
 ## Not probed
 
 The inputs named would settle each.
@@ -200,7 +207,6 @@ The inputs named would settle each.
 - A spring of a `repeatForever` with autoreverses; a change made in a callback during a pass with another animation.
 - `scaleEffect` in a right-to-left layout (the target mirrors the anchor's x, as it does an offset), over UIKit content such as a control or a navigation stack
   (trapped) or a shaped tap area (trapped); the pixels of a shape or text scaled up (the target scales what it drew) and of a negative scale (the target mirrors).
-- What a spring shows while it is below 0 for a size or a scale: record a `scaleEffect` and a frame held by a `Freeze` at a negative fraction.
 - The frame of a modifier over several views, and views that move because a sibling's size changes: they move at once.
 
 ## How to observe
