@@ -30,9 +30,34 @@
       "key": "foreignCast",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "notedCode",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "notedKeys",
+      "kind": "value",
+      "value": ["note"]
+    },
+    {
+      "key": "notedValue",
+      "kind": "value",
+      "value": "kept"
+    },
+    {
+      "key": "notedEqualMade",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notedEqualPlain",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "626518c3020859ab1e86ccda698b33a56e2fa10fa4cbff09fa1ea140390fce18"
+  "source_sha256": "f8eebaa305a0ed7f6253330f9b336e06017bf5ede2461da944d29623c6fabda7"
 }
