@@ -54,7 +54,6 @@ query or second dictionary that names one of them traps.
 
 - `kSecReturnRef` and `kSecReturnPersistentRef` set together with `kSecReturnAttributes`, or in an add with
   `kSecReturnData`.
-- An add with a match limit and a return key.
 
 ## Probes left failing
 

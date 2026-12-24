@@ -44,11 +44,8 @@ public func SecItemAdd(_ attributes: CFDictionary, _ result: UnsafeMutablePointe
     let function = "SecItemAdd"
     let request: Request
     do { request = try Request(attributes, in: function) } catch { return error.status }
-    if request.limit != nil {
-        // An add with a match limit succeeds and stores nothing.
-        if !request.returns.isEmpty { nashiUnimplemented("\(function): kSecMatchLimit with a return key") }
-        return errSecSuccess
-    }
+    // An add with a match limit succeeds, stores nothing and leaves `result` alone.
+    if request.limit != nil { return errSecSuccess }
     request.requireRecordedShape(added: true, in: function)
     var item = request.attributes
     for name in [kSecAttrService, kSecAttrAccount] where item[name] == nil { item[name] = "" }

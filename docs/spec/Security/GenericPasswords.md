@@ -232,19 +232,12 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
   four bytes; a boolean gives -50; 1.5 gives -26275 in an add and a search; a number beyond `Int32` is stored and
   given back as it is.
 - Limits, `malformed_limit_or_return_value`: 1.5 and NaN give -26275, `true` -50. An add with a limit (1, one, all, 0)
-  gives 0 and stores nothing, which D4 does not say.
+  gives 0 and stores nothing, which D4 does not say: also over a stored item of the same key, and with each return key
+  alone, `result` being left as it was. `malformed_value_types`: 7 and 4294967303 are one key, the second add giving
+  -25299.
 - `update_second_dictionary`: for a missing item an empty second dictionary gives -25300 and one with the class
   -25303; a return key `false` in the query is accepted; of two faults, the query's class, then its keys, come before
   the second dictionary.
-
-## Inputs added after the recording of limits and numbers
-
-Not answered yet.
-
-- `malformed_limit_or_return_value`: an add with limit 1 where the service and account are taken; an add with a limit and
-  each return key alone, with a result that held a marker.
-- `malformed_value_types`: the accounts 7 and 4294967303 under one service, each added and searched. Until then they are
-  one key, as `SecDbItem.c` hashes the `SInt32` value.
 
 ## Not probed
 
@@ -254,9 +247,9 @@ Each choice below holds until the named inputs are recorded.
 - Locked devices and passcodes.
 - The statuses of other numbers: an infinite or fractional limit or account gives -26275 as 1.5 does; a whole number
   that 64 bits do not hold counts as fractional. A boolean account in an update gives -50.
-- A number account is known by the low 32 bits of its value, as `SecDbItem.c` reads it, so 4294967303 and 7 are one
-  key. Inputs: both added under one service.
-- An add with a match limit and a duplicate key gives 0. With a return key it traps.
+- A number account beyond `Int32` other than as recorded: it is known by the low 32 bits of its value, as
+  `SecDbItem.c` reads it.
+- An add with a match limit and several return keys: as with one.
 - An empty second dictionary changes no date.
 - A persistent reference with data and attributes in an add: the attributes, `v_Data` and `v_PersistentRef`.
 - Both references with attributes, in a search or an add, and with data in an add: they trap.
