@@ -103,9 +103,9 @@ The answers to what the documentation leaves open, each with the public probe th
   (`digest_equality_same_type`, `digest_equality_with_bytes`, `code_equality_with_code_and_bytes`).
 - U8. Equal digests and equal codes are one member of a `Set` (`equal_values_in_set`).
 - U9. `HMAC` takes keys of every length recorded so far, the empty one too, as RFC 2104 says
-  (`hmac_sha256_key_lengths`, `hmac_sha512_key_lengths`, `hmac_sha1_key_lengths`, `hmac_sha384_md5_codes`,
-  `hmac_empty_key`). `hmac_sha384_key_lengths` and `hmac_md5_key_lengths` ask the lengths around and over the
-  block for the other two functions.
+  (`hmac_sha256_key_lengths`, `hmac_sha384_key_lengths`, `hmac_sha512_key_lengths`, `hmac_sha1_key_lengths`,
+  `hmac_md5_key_lengths`, `hmac_sha384_md5_codes`, `hmac_empty_key`). Each function's lengths go around and over
+  its block.
 - U10. Bit counts 8 and 16 are accepted (`key_size_of_eight_bits`, `key_size_of_sixteen_bits`); see "Ended the
   process".
 - U11. A random key has the size's `bitCount`, and two differ (`random_key_of_size`, `key_size_constants`).
