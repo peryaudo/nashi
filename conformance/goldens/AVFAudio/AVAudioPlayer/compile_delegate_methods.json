@@ -1,0 +1,13 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/compile_delegate_methods",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4427736030b41c98eb1ad0439bd393cb2883a4d5148767a750386ed2e6dffd43"
+}
