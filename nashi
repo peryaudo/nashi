@@ -2173,6 +2173,10 @@ def launch(root, args, name):
         env = dict(os.environ, NASHI_DATA_CONTAINER=str(container),
                    NASHI_SESSION_DIRECTORY=str(directory))
         env.pop("NASHI_NETWORK_FIXTURES", None)
+        # Only this option lets the app open a sound device, whatever the caller's environment says.
+        env.pop("NASHI_AUDIO", None)
+        if args.audio == "device":
+            env["NASHI_AUDIO"] = "device"
         if fixtures is not None:
             snapshot = directory / "network-fixtures.json"
             snapshot.write_text(json.dumps(fixtures), encoding="utf-8")
@@ -2398,6 +2402,8 @@ def main():
     run.add_argument("path", nargs="?")
     run.add_argument("--arg", action="append", default=[])
     run.add_argument("--wait", action="store_true", help="wait for the app to exit")
+    run.add_argument("--audio", choices=("off", "device"), default="off",
+                     help="device: open a sound device and play what the app plays")
     run.add_argument("--fixtures", type=Path, help="answer URL loads exclusively from this fixture directory")
     tree = commands.add_parser("tree", help="print the session snapshot document")
     client = tree.add_mutually_exclusive_group()

@@ -10451,7 +10451,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
       "area": "AVFAudio/AVAudioPlayer",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_creation"
     },
     {
       "name": "AVAudioPlayer:CVarArg",
@@ -10468,7 +10469,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioPlayer:CustomDebugStringConvertible",
@@ -10485,7 +10487,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioPlayer:CustomStringConvertible",
@@ -10502,7 +10505,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioPlayer:Equatable",
@@ -10519,7 +10523,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioPlayer:Hashable",
@@ -10536,7 +10541,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioPlayer:NSObjectProtocol",
@@ -10553,7 +10559,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioPlayer:SendableMetatype",
@@ -10570,7 +10577,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioPlayer.init(contentsOf:)",
@@ -10587,7 +10595,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(contentsof:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_creation"
     },
     {
       "name": "AVAudioPlayer.init(contentsOf:fileTypeHint:)",
@@ -10604,7 +10613,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(contentsof:filetypehint:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_creation"
     },
     {
       "name": "AVAudioPlayer.init(data:)",
@@ -10621,7 +10631,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(data:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_creation"
     },
     {
       "name": "AVAudioPlayer.init(data:fileTypeHint:)",
@@ -10638,7 +10649,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(data:filetypehint:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_creation"
     },
     {
       "name": "AVAudioPlayer.prepareToPlay()",
@@ -10655,7 +10667,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/preparetoplay()",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_transport"
     },
     {
       "name": "AVAudioPlayer.play()",
@@ -10672,7 +10685,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/play()",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_transport"
     },
     {
       "name": "AVAudioPlayer.play(atTime:)",
@@ -10689,7 +10703,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/play(attime:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_transport"
     },
     {
       "name": "AVAudioPlayer.pause()",
@@ -10706,7 +10721,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/pause()",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_transport"
     },
     {
       "name": "AVAudioPlayer.stop()",
@@ -10723,7 +10739,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/stop()",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_transport"
     },
     {
       "name": "AVAudioPlayer.isPlaying",
@@ -10740,7 +10757,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/isplaying",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_transport"
     },
     {
       "name": "AVAudioPlayer.volume",
@@ -10757,7 +10775,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/volume",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.setVolume(_:fadeDuration:)",
@@ -10774,7 +10793,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/setvolume(_:fadeduration:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.pan",
@@ -10791,7 +10811,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/pan",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.enableRate",
@@ -10808,7 +10829,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/enablerate",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.rate",
@@ -10825,7 +10847,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/rate",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.numberOfLoops",
@@ -10842,7 +10865,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/numberofloops",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.currentTime",
@@ -10859,7 +10883,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/currenttime",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.duration",
@@ -10876,7 +10901,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/duration",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.deviceCurrentTime",
@@ -10893,7 +10919,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/devicecurrenttime",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.numberOfChannels",
@@ -10910,7 +10937,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/numberofchannels",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.channelAssignments",
@@ -10926,7 +10954,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/channelassignments",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/channel_assignments_fresh"
     },
     {
       "name": "AVAudioPlayer.isMeteringEnabled",
@@ -10943,7 +10972,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/ismeteringenabled",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.updateMeters()",
@@ -10960,7 +10990,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/updatemeters()",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.averagePower(forChannel:)",
@@ -10977,7 +11008,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/averagepower(forchannel:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.peakPower(forChannel:)",
@@ -10994,7 +11026,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/peakpower(forchannel:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_properties"
     },
     {
       "name": "AVAudioPlayer.delegate",
@@ -11011,7 +11044,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/delegate",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_sources"
     },
     {
       "name": "AVAudioPlayer.url",
@@ -11028,7 +11062,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/url",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_sources"
     },
     {
       "name": "AVAudioPlayer.data",
@@ -11045,7 +11080,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/data",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_sources"
     },
     {
       "name": "AVAudioPlayer.format",
@@ -11062,7 +11098,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/format",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_sources"
     },
     {
       "name": "AVAudioPlayer.settings",
@@ -11079,7 +11116,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/settings",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_player_sources"
     },
     {
       "name": "AVAudioPlayerDelegate",
@@ -11089,7 +11127,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate",
       "area": "AVFAudio/AVAudioPlayer",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_delegate_methods"
     },
     {
       "name": "AVAudioPlayerDelegate.audioPlayerDidFinishPlaying(_:successfully:)",
@@ -11106,7 +11145,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerdidfinishplaying(_:successfully:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_delegate_methods"
     },
     {
       "name": "AVAudioPlayerDelegate.audioPlayerDecodeErrorDidOccur(_:error:)",
@@ -11123,7 +11163,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerdecodeerrordidoccur(_:error:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_delegate_methods"
     },
     {
       "name": "AVAudioPlayerDelegate.audioPlayerBeginInterruption(_:)",
@@ -11146,7 +11187,8 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerbegininterruption(_:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_delegate_methods"
     },
     {
       "name": "AVAudioPlayerDelegate.audioPlayerEndInterruption(_:withOptions:)",
@@ -11169,7 +11211,8 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerendinterruption(_:withoptions:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_delegate_methods"
     },
     {
       "name": "AVAudioFormat",
@@ -11186,8 +11229,9 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer",
-      "membersTranscribed": false
+      "area": "AVFAudio/AVAudioFormat",
+      "membersTranscribed": false,
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioFormat:CVarArg",
@@ -11204,7 +11248,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioFormat:CustomDebugStringConvertible",
@@ -11221,7 +11266,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioFormat:CustomStringConvertible",
@@ -11238,7 +11284,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioFormat:Equatable",
@@ -11255,7 +11302,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioFormat:Hashable",
@@ -11272,7 +11320,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioFormat:NSObjectProtocol",
@@ -11289,7 +11338,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioFormat:Sendable",
@@ -11306,7 +11356,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioFormat:SendableMetatype",
@@ -11323,7 +11374,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioFormat:NSCoding",
@@ -11340,7 +11392,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioFormat:NSSecureCoding",
@@ -11357,7 +11410,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     },
     {
       "name": "AVAudioFormat.init(coder:)",
@@ -11374,7 +11428,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/init(coder:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioFormat.encode(with:)",
@@ -11392,7 +11447,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioFormat.supportsSecureCoding",
@@ -11410,7 +11466,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioFormat.sampleRate",
@@ -11427,7 +11484,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/samplerate",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioFormat.channelCount",
@@ -11444,7 +11502,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/channelcount",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioFormat.commonFormat",
@@ -11461,7 +11520,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/commonformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioFormat.isInterleaved",
@@ -11478,7 +11538,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/isinterleaved",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioFormat.isStandard",
@@ -11495,7 +11556,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/isstandard",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioFormat.settings",
@@ -11512,7 +11574,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/settings",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioChannelCount",
@@ -11522,7 +11585,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiochannelcount",
       "area": "AVFAudio/AVAudioPlayer",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_format_members"
     },
     {
       "name": "AVAudioCommonFormat",
@@ -11539,7 +11603,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
       "area": "AVFAudio/AVAudioPlayer",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat:BitwiseCopyable",
@@ -11555,7 +11620,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat:Equatable",
@@ -11571,7 +11637,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat:Hashable",
@@ -11587,7 +11654,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat:RawRepresentable",
@@ -11603,7 +11671,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat:Sendable",
@@ -11619,7 +11688,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat:SendableMetatype",
@@ -11635,7 +11705,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat.otherFormat",
@@ -11651,7 +11722,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/otherformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat.pcmFormatFloat32",
@@ -11667,7 +11739,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/pcmformatfloat32",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat.pcmFormatFloat64",
@@ -11683,7 +11756,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/pcmformatfloat64",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat.pcmFormatInt16",
@@ -11699,7 +11773,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/pcmformatint16",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat.pcmFormatInt32",
@@ -11715,7 +11790,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/pcmformatint32",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat.init(rawValue:)",
@@ -11731,7 +11807,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/init(rawvalue:)",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVAudioCommonFormat.rawValue",
@@ -11748,7 +11825,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_common_format"
     },
     {
       "name": "AVFormatIDKey",
@@ -11765,7 +11843,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avformatidkey",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/settings_key_strings"
     },
     {
       "name": "AVSampleRateKey",
@@ -11782,7 +11861,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avsampleratekey",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/settings_key_strings"
     },
     {
       "name": "AVNumberOfChannelsKey",
@@ -11799,7 +11879,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avnumberofchannelskey",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/settings_key_strings"
     },
     {
       "name": "AVLinearPCMBitDepthKey",
@@ -11816,7 +11897,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avlinearpcmbitdepthkey",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/settings_key_strings"
     },
     {
       "name": "AVLinearPCMIsBigEndianKey",
@@ -11833,7 +11915,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avlinearpcmisbigendiankey",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/settings_key_strings"
     },
     {
       "name": "AVLinearPCMIsFloatKey",
@@ -11850,7 +11933,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avlinearpcmisfloatkey",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/settings_key_strings"
     },
     {
       "name": "AVLinearPCMIsNonInterleaved",
@@ -11867,7 +11951,46 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avlinearpcmisnoninterleaved",
-      "area": "AVFAudio/AVAudioPlayer"
+      "area": "AVFAudio/AVAudioPlayer",
+      "compileProbe": "AVFAudio/AVAudioPlayer/settings_key_strings"
+    },
+    {
+      "name": "AVAudioFormat.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
+    },
+    {
+      "name": "AVAudioFormat.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "AVFAudio/AVAudioFormat",
+      "compileProbe": "AVFAudio/AVAudioPlayer/compile_object_conformances"
     }
   ]
 }

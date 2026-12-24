@@ -220,3 +220,4 @@ DeviceCheck/AppAttest
 AVFAudio/AVAudioSession
 CoreText/StringAttributes
 UIKit/SymbolLookup
+AVFAudio/AVAudioPlayer

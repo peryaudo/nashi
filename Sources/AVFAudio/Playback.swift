@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: Apache-2.0
+
+// Where a player is, as a function of the session's clock (docs/spec/AVFAudio/AVAudioPlayer.md,
+// "Playback"). Every change starts from `advance(to:)`.
+struct Playback {
+    let duration: Double
+    private(set) var isPlaying = false
+    /// The position in seconds at the clock reading `anchor`, which lies ahead while a start waits.
+    private var position = 0.0
+    private var anchor = 0.0
+    private var completedPasses = 0
+    /// Set by a seek to the end while playing: playback goes back to the start at the next turn.
+    private(set) var isWrapPending = false
+    /// Natural ends that no delegate has been told of.
+    var unreportedEnds = 0
+    /// `enableRate` as it was when the player was prepared; nil while it is not prepared.
+    private var preparedRate: Bool?
+    private(set) var rate: Float = 1
+    var enableRate = false
+    private(set) var numberOfLoops = 0
+
+    init(duration: Double) {
+        self.duration = duration
+    }
+
+    var currentTime: Double { position }
+
+    var speed: Double {
+        guard preparedRate == true, !rate.isNaN else { return 1 }
+        return Double(min(max(rate, 0.5), 2))
+    }
+
+    /// Seconds of silence before a delayed start.
+    func delay(at now: Double) -> Double { max(0, anchor - now) }
+
+    /// Passes left after the one being played, or -1 without end.
+    var passesLeft: Int {
+        numberOfLoops < 0 ? -1 : max(0, max(numberOfLoops, 1) - 1 - completedPasses)
+    }
+
+    /// The clock reading at which the timer has something to do.
+    var nextEvent: Double? {
+        if unreportedEnds > 0 || isWrapPending { return 0 }
+        guard isPlaying, numberOfLoops >= 0 else { return nil }
+        return anchor + max(0, duration - position) / speed
+    }
+
+    mutating func advance(to now: Double) {
+        guard isPlaying, !isWrapPending, now >= anchor else { return }
+        var next = position + (now - anchor) * speed
+        anchor = now
+        if next >= duration {
+            if numberOfLoops < 0 {
+                next = duration > 0 ? next.truncatingRemainder(dividingBy: duration) : 0
+            } else {
+                // Counted at once: a short sound may have looped very often since the last reading.
+                let ended = duration > 0 ? (next / duration).rounded(.down) : .infinity
+                guard ended <= Double(passesLeft) else {
+                    finish()
+                    return
+                }
+                completedPasses += Int(ended)
+                next -= ended * duration
+            }
+        }
+        position = next
+    }
+
+    private mutating func finish() {
+        isPlaying = false
+        position = 0
+        completedPasses = 0
+        preparedRate = nil
+        unreportedEnds += 1
+    }
+
+    mutating func wrap(at now: Double) {
+        guard isWrapPending else { return }
+        isWrapPending = false
+        position = 0
+        anchor = max(anchor, now)
+    }
+
+    mutating func prepare() {
+        if preparedRate == nil { preparedRate = enableRate }
+    }
+
+    mutating func play(at now: Double) {
+        prepare()
+        if !isPlaying || anchor > now { anchor = now }
+        isPlaying = true
+    }
+
+    /// Starts when the clock reads `time`; false if the player already plays.
+    mutating func play(atClock time: Double, now: Double) -> Bool {
+        prepare()
+        guard time > now else { return true }
+        guard !isPlaying else { return false }
+        isPlaying = true
+        anchor = time
+        return true
+    }
+
+    mutating func pause() {
+        isPlaying = false
+        isWrapPending = false
+    }
+
+    mutating func stop() {
+        pause()
+        preparedRate = nil
+        completedPasses = 0
+    }
+
+    mutating func seek(to time: Double) {
+        position = min(max(time, 0), duration)
+        isWrapPending = isPlaying && duration > 0 && position >= duration
+    }
+
+    mutating func setRate(_ value: Float) { rate = value }
+    mutating func setNumberOfLoops(_ value: Int) { numberOfLoops = value }
+}

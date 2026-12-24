@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # AVFAudio/AVAudioPlayer
 
-`AVAudioPlayer` with `AVAudioPlayerDelegate`, for MP3 and WAV (PROMPT.md §8; ADR-0313 (1), (3)). No golden exists yet:
-behavior not under "Documented behavior" is unknown.
+`AVAudioPlayer` with `AVAudioPlayerDelegate`, for MP3 and WAV (PROMPT.md §8; ADR-0313 (1), (3)). The goldens are the oracle
+run of 2026-12-23 (iOS 26.2 simulator) under `conformance/goldens/AVFAudio/AVAudioPlayer/`; a probe named below is one
+of them. Where they differ from "Documented behavior", they hold.
 
 ## Sources
 
@@ -18,7 +19,8 @@ pages, `A/avaudiocommonformat`, `A/avaudiochannelcount`, and
 
 Transcribed whole: `AVAudioPlayer` (except `currentDevice`, macOS only, and `intendedSpatialExperience`, visionOS
 only), `AVAudioPlayerDelegate`, `AVAudioCommonFormat`, `AVAudioChannelCount`. `AVAudioFormat` has only what a
-player's `format` is read with (`membersTranscribed` false). Of the audio setting keys, the seven that describe
+player's `format` is read with (`membersTranscribed` false). Its `api-docs` entries are filed under the area
+AVFAudio/AVAudioFormat, which is to transcribe the type whole. Of the audio setting keys, the seven that describe
 decoded audio are listed.
 
 `channelAssignments` is listed and **not declared**: its element type `AVAudioSessionChannelDescription` belongs to
@@ -72,62 +74,105 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 - C3. The delegate's `audioPlayerEndInterruption(_:)` and `audioPlayerEndInterruption(_:withFlags:)` are unavailable
   in Swift.
 
+## Observed behavior
+
+### Creation
+
+- O1. Errors are `NSOSStatusErrorDomain`: a missing file 2003334207 (`create_missing_file`); empty data -39, text
+  1954115647 (`create_invalid_data`); 20 bytes of an MP3 and 12 bytes of a WAV 1685348671 (`create_mp3_cut_frame`,
+  `create_wav_cut_header`).
+- O2. A WAV cut inside its format chunk is made, with 0 channels and duration 0 (`create_wav_cut_header`). One cut
+  inside its samples has the whole frames that are there (`create_wav_cut_samples`); an MP3 cut inside a frame has the
+  whole frames before it (`create_mp3_cut_frame`).
+- O3. The content decides over the hint: every hint tried, unknown ones too, leaves a WAV and an MP3 as they are
+  (`hint_wav`, `hint_mp3`). A file named `.mp3` holding WAV data fails with 1685348671; one named `.wav` holding MP3
+  data and one without an extension are made (`hint_misleading_extension`).
+- O4. `duration` is frames / sample rate (`duration_wave_layouts`). An MP3 with LAME's info tag leaves out the
+  encoder's delay and padding (0.5 s); one without counts every frame (0.648 s) (`duration_mp3_with_info_tag`,
+  `duration_mp3_without_info_tag`).
+- O5. Fresh values: volume 1, pan 0, rate 1, `enableRate` false, no loops, time 0, no delegate, metering off; `url` or
+  `data` as made (`fresh_from_url`, `fresh_from_data`). `channelAssignments` is nil (`channel_assignments_fresh`).
+
+### Format and settings
+
+- O6. `format` is interleaved and not standard for every input. `commonFormat` is int16 or int32 for those WAV
+  samples, float32 for 32- and 64-bit float, and `otherFormat` for 8- and 24-bit and for MP3 (`format_wave_integer`,
+  `format_wave_float`, `format_mp3`).
+- O7. `format.settings`: rate (Double), channels and format id (`lpcm` or `.mp3`); a WAV adds bit depth, big endian 0,
+  float 0 or 1, non-interleaved 0. The player's `settings` adds `AVAudioFileTypeKey` (`WAVE` or `MPG3`) and
+  `AVEncoderBitRateKey` 0 (`settings_wave_word`, `settings_wave_float`, `settings_mp3`).
+- O8. Each of the seven keys is its own name (`settings_key_strings`).
+- O9. Formats of one layout are equal and hash alike, of another are not (`format_equality`); the class supports secure
+  coding and a decoded copy is equal (`format_coding_round_trip`).
+- O10. The raw values of `AVAudioCommonFormat` are 0 to 4 in the order listed, and `init(rawValue:)` makes a value of
+  any other number (`common_format_raw_values`).
+
+### Playback
+
+- O11. `play()` answers true and `isPlaying` is true at once; playing again keeps the position (`play_progress`,
+  `play_while_playing`). `prepareToPlay()` answers true in every state tried (`prepare_fresh_twice`,
+  `prepare_while_playing_and_paused`, `prepare_after_stop_and_end`).
+- O12. `pause()` and `stop()` keep the position, and `play()` goes on from it (`pause_holds_position`,
+  `stop_keeps_position`); on a fresh player they change nothing (`pause_and_stop_without_play`).
+- O13. At the natural end `isPlaying` is false and `currentTime` 0, inside the callback too. The delegate set at that
+  time is called once, on the main thread, with true; not after `stop()` (`end_state`, `end_callback`,
+  `end_delegate_replaced`, `end_delegate_set_after_play`, `stop_without_delegate_call`). It is held weakly, and a
+  released player calls nothing (`end_delegate_released`, `end_player_released_while_playing`). While the main run
+  loop turns in a private mode the call waits, though `isPlaying` is already false (`end_while_default_mode_idle`).
+- O14. A seek clamps to 0...`duration` (`seek_while_stopped`, `seek_while_paused`, `seek_while_playing`). Seeking past
+  the end while playing reads `duration` at once; playback goes on, inside the sound, with no callback
+  (`seek_beyond_while_playing`).
+- O15. `numberOfLoops` 1 has ended and called the delegate after one pass, so it does not play twice as D10 says
+  (`loops_one`); 2 is in its second pass at that time (`loops_two`). -1 and -2 play without end; 0 set while looping
+  ends with the pass (`loops_negative`, `loops_cleared_while_playing`).
+- O16. `volume` and `pan` read back whatever was set, NaN included (`volume_and_pan_stored`,
+  `volume_and_pan_outside_range`). `setVolume(_:fadeDuration:)` makes `volume` read the target at once, playing or
+  not, for any duration and target (`fade_progress`, `fade_while_stopped`, `fade_zero_and_negative_duration`,
+  `fade_target_outside_range`, `fade_interrupted_by_pause`, `fade_interrupted_by_setting`).
+- O17. `rate` reads back as set. It changes how fast time runs only if `enableRate` was true when the player was
+  prepared (`rate_read_back`, `rate_enabled_advance`, `rate_disabled_advance`, `rate_enabled_late`).
+- O18. `play(atTime:)` answers true. Ahead of the device time, `isPlaying` is true at once and the position stays until
+  the time; at a past time, 0 or a negative one nothing plays (`play_at_future_time`, `play_at_past_times`); `pause()`
+  and `stop()` cancel the wait (`play_at_cancelled_before_start`).
+- O19. `deviceCurrentTime` is never 0: not on a fresh, stopped or ended player, unlike D12; it advances while paused
+  (`device_time_states`, `device_time_after_end`, `fresh_from_data`).
+- O20. Meters read -160 when metering is off, before `updateMeters()`, while stopped, and for a channel below 0 or past
+  the last. Playing silence reads -120; a sine of amplitude 0.5 reads -6 for average and peak
+  (`meter_disabled_and_not_updated`, `meter_silence_and_stopped`, `meter_negative_channel`,
+  `meter_channel_past_last`, `meter_sine_playing`).
+
+### Compiling
+
+- O21. A delegate conformance and nonisolated use of a player compile (`compile_delegate_methods`,
+  `compile_nonisolated_use`).
+
 ## What Nashi does (design; PROMPT.md §8, ADR-0313)
 
-- Playback time is the session's clock: virtual when the run has no window, so the end of playback and the delegate
-  call come when the clock reaches them, with no sleeping and no sound device.
-- A sound device is opened only under `nashi run --audio device`; then the decoded samples are mixed with volume,
-  pan, rate and loops applied. Without it nothing is opened and the public state is the same.
-- The mixer is testable on samples in memory, without a device.
-- Decoding is miniaudio's (`Sources/ObjCRuntime/AudioBackend/shim.h`): MP3 and WAV. Other formats (AAC among them)
-  trap by name.
+- Playback time is the session's clock, the one `Date` reads; the end and the delegate call come from a timer of the
+  main run loop in the default mode. `deviceCurrentTime` is that clock's reading.
+- A sound device is opened only under `nashi run --audio device` (`NASHI_AUDIO=device` in the app), PulseAudio or
+  ALSA; without either the player traps. The decoded samples are mixed with volume, pan, fades and loops. Without
+  the option nothing is opened and the public state is the same.
+- The mixer is `nashi_audio_mix` of `Sources/ObjCRuntime/AudioBackend/shim.h`, tested on samples in memory
+  (`Tests/MiniaudioTests`).
+- Decoding is miniaudio's: MP3 and WAV. Other formats (AAC among them) and compressed WAV trap by name.
+- On a device, pan lowers the other side linearly and volume and pan are held to their ranges; a NaN volume is
+  silence, a NaN pan the center. A rate other than 1 traps there, since resampling would change the pitch (D9).
+- `numberOfLoops` n > 0 plays n passes: the one reading that fits O15 for 1 and 2.
+- Traps, none of them a recorded end of a process: `currentTime` set to NaN; `play(atTime:)` for a later time while
+  playing or waiting; `prepareToPlay()`, `play()`, `play(atTime:)`, `format` and `settings` of a player without a
+  format (O2); `settings` of 64-bit float samples.
 
-## Unspecified: confirm with a probe
+## Not probed
 
-Probes use tones written by the probe or made by free tools, short (under 2 s), with known frame counts. A probe that
-waits spins the main run loop and records times in coarse steps.
-
-WAV bytes are written by each probe. The MP3 tones are sines encoded once with the LAME library (libmp3lame) of the
-development host and embedded as base64, some with and some without LAME's info tag. `deviceCurrentTime` depends on
-every connected player of the process (D12), so each probe stops or releases its players before it ends.
-
-- U1. Creation failures: missing file, empty data, text bytes, a WAV cut inside its header, a WAV cut inside its
-  samples, an MP3 cut mid-frame. For each: throws or not; `NSError` domain and code.
-- U2. Hint: nil; the right UTI; the other format's UTI; an unrelated or unknown string, for WAV and MP3, by URL and
-  by data: succeeds, or throws which error. Also a `.mp3` file name holding WAV data without a hint.
-- U3. Fresh values, for each creation way: `volume`, `pan`, `rate`, `enableRate`, `numberOfLoops`, `currentTime`,
-  `isPlaying`, `delegate`, `isMeteringEnabled`, `url`, `data` (equal bytes or nil), `deviceCurrentTime`.
-- U4. `duration` against frames / sample rate for mono and stereo WAV at two rates and 8-, 16-, 24-bit and float
-  samples; for MP3, whether encoder delay and padding count (`duration` against the source tone's length).
-- U5. `numberOfChannels` and `format` for the same inputs: `channelCount`, `sampleRate`, `commonFormat` (the file's
-  sample type or float32), `isInterleaved`, `isStandard`.
-- U6. `settings` and `format.settings` for the same inputs: which keys are present, their values and value types,
-  whether the two dictionaries are equal. The strings of the seven key constants (record all seven).
-- U7. `AVAudioCommonFormat`: the raw value of all five cases (record all), and `init(rawValue:)` outside them.
-- U8. Whether `isStandard` is false for float64 and for interleaved float32 (only where U5 yields a float format).
-- U9. `prepareToPlay()` answer: fresh, twice, while playing, paused, after `stop()`, after the end.
-- U10. `play()`: answer; `isPlaying` and `currentTime` at once, after 0.2 s and after 0.5 s; `play()` again while
-  playing (restarts or continues).
-- U11. `pause()`: `currentTime` at once and 0.3 s later; the resume position; `pause()` on a fresh or stopped player.
-- U12. `stop()`: `isPlaying`, `currentTime` at once and later; whether the delegate is called; `play()` afterwards.
-- U13. Setting `currentTime` while stopped, paused, playing: negative, 0, inside, equal to `duration`, beyond it: the
-  value read back, `isPlaying`, and whether the delegate is called.
-- U14. The natural end: `isPlaying` and `currentTime` (0 or `duration`) afterwards and inside the callback; number of
-  calls; the flag; thread; how long after `duration` it comes; delivery when the main run loop was not turning;
-  delegate set only after `play()`; a delegate released before the end; a player released while playing.
-- U15. `numberOfLoops` 1, 2, -1: `currentTime` in the second pass (restarts at 0 or accumulates), `duration`
-  unchanged, when the callback comes; changing it while playing; -2.
-- U16. `volume` set to -1, 2 and NaN, `pan` to -2 and 2: value read back (clamped or kept).
-- U17. `setVolume`: `volume` read at once, halfway, after the fade; while not playing; duration 0 and negative;
-  `pause()`, `stop()` or setting `volume` during a fade; a target outside 0...1.
-- U18. `rate`: read-back of 0.25, 0.5, 2, 4, with `enableRate` false and true; whether playback time advances at the
-  rate, and at 1 with `enableRate` false; `enableRate` set after `prepareToPlay()` or while playing; whether
-  `duration` stays.
-- U19. `play(atTime:)` with `deviceCurrentTime + 0.5`: answer, `isPlaying` and `currentTime` before the start time and
-  after; with a past time, 0, a negative time; `pause()` and `stop()` before the start.
-- U20. `deviceCurrentTime`: before any `play()`, while playing, paused, stopped, after the end; its rate of advance.
-- U21. Metering on a constant-amplitude sine and on silence, per channel: values with metering off, before
-  `updateMeters()`, while stopped and playing. A channel number that is negative or equal to `numberOfChannels` may
-  end the process: probe each alone.
-- U22. Whether `channelAssignments` of a fresh player on the simulator is nil (D14).
-- U24. Whether a delegate conformance and nonisolated use of a player compile as declared (C1, C3).
+- How many passes `numberOfLoops` 2, 3 and 5 play: a delegate call's time on a 1 s tone would settle it.
+- The meter's measure and window: a square wave, a constant level and a tone whose amplitude changes. Nashi takes the
+  last 0.1 s, the peak as the largest magnitude, the average as the RMS times the root of 2, within -120...0 dB. Also
+  the meters while paused, and whether volume or pan moves them.
+- Playback speed for a rate outside 0.5...2 (Nashi holds it to that range) and for NaN (taken as 1).
+- A `.mp3` name or `public.mp3` hint on other content; text in a `.wav` file; an MP3 that starts with neither ID3
+  nor a frame; a WAV with a whole format chunk and no data chunk (made, duration 0), cut inside the chunk's header,
+  or with 0 channels or rate (1685348671); a directory or unreadable file (2003334207).
+- `play()` while a delayed start waits (starts at once); a new `play()` before an end's callback has come (it still
+  comes); the loop count after `stop()` (starts over).
+- Equality of formats that differ only in sample type (unequal).

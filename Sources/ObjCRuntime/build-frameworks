@@ -809,7 +809,7 @@ def build_public_suffix_library(clang, triple, include, lib, timeout):
          "-o", os.path.join(lib, "libNashiPSL.so")], timeout)
 
 
-def build_interface_library(clang, triple, include, lib, directory, module, library, flags, timeout):
+def build_interface_library(clang, triple, include, lib, directory, module, library, flags, timeout, autolink=False):
     """One of Nashi's C interfaces to a library (ADR-0313) as a shared library lib<library>.so, which
     Swift imports as <module>."""
     source, header, module_map = (os.path.join(directory, name) for name in ("shim.c", "shim.h", "module.modulemap"))
@@ -820,6 +820,15 @@ def build_interface_library(clang, triple, include, lib, directory, module, libr
     os.makedirs(staged)
     for path in (header, module_map):
         shutil.copyfile(path, os.path.join(staged, os.path.basename(path)))
+    if autolink:
+        # For a module that tools/build compiles with no flag of this library's own. The link line is
+        # not in the source module map, which SwiftPM reads and where no lib<library>.so exists.
+        with open(os.path.join(staged, "module.modulemap"), encoding="utf-8") as f:
+            text = f.read()
+        if text.count("export *") != 1:
+            raise Failed("%s has not one `export *` line" % module_map)
+        with open(os.path.join(staged, "module.modulemap"), "w", encoding="utf-8") as f:
+            f.write(text.replace("export *", 'link "%s"\n    export *' % library))
     # The Nashi Clang configuration adds an Objective-C initializer when linking.
     run([clang, "--no-default-config", "-target", triple, "-fPIC", "-O2", "-ffp-contract=off", "-fvisibility=hidden",
          "-Wall", "-Werror", "-shared", "-Wl,-soname,lib%s.so" % library, "-Wl,--no-undefined", source, *flags,
@@ -1054,11 +1063,11 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
         clang, triple, include, lib, os.path.join(SOURCES, "Foundation", "Curl"), "CNashiCurl", "NashiCurl", curl_flags, timeout), 1))
     steps.append(Step(lambda: build_interface_library(
         clang, triple, include, lib, os.path.join(SOURCES, "CryptoKit", "Crypto"), "CNashiCrypto", "NashiCrypto", crypto_flags, timeout), 1))
-    # Only the two exported functions of each interface are visible. miniaudio's warnings are not
+    # Only the functions each interface's header exports are visible. miniaudio's warnings are not
     # Nashi's, and it opens a sound library only when a device is asked for, so none is linked.
     steps.append(Step(lambda: build_interface_library(
         clang, triple, include, lib, os.path.join(HERE, "AudioBackend"), "CNashiAudio", "NashiAudio",
-        ["-isystem", os.path.join(ROOT, "ThirdParty", "miniaudio"), "-lm", "-lpthread", "-ldl"], timeout), 1))
+        ["-isystem", os.path.join(ROOT, "ThirdParty", "miniaudio"), "-lm", "-lpthread", "-ldl"], timeout, autolink=True), 1))
     if os.path.join(foundation_sources, "LocaleData", "AppleICULocaleData.swift") in foundation_swift:
         apple_data_object = os.path.join(objects, "Foundation-AppleICUResources.o")
         foundation_objects.append(apple_data_object)
