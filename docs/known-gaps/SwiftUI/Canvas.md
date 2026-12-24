@@ -76,3 +76,5 @@ font has a narrower glyph, in a `Text` view as in a canvas. Its other records ag
   axis, so the probe stays failing; `size_proposed` records the answers to zero, finite and unbounded proposals.
 - `SwiftUI/Canvas/style_shading_lower_levels` (memo E7) waits for `HierarchicalShapeStyle.tertiary` and `.quaternary`, which belong to another area and which the target does
   not declare. The probe stays failing; `style_shading_hierarchical` records the first two levels.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/CanvasDrawing.swift`:704: `GraphicsContext.draw(_:at:anchor:)` and `draw(_:in:)` of a `Text` whose own `foregroundStyle` is a gradient: not verified against the oracle; the target traps with `View.foregroundStyle(_:)`.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/CanvasDrawing.swift`:620: `GraphicsContext.blendMode` set to `copy`, `clear`, `sourceIn`, `sourceOut`, `destinationIn` or `destinationAtop` while a filter is added: how far beyond the drawn shape the mode acts is not verified against the oracle.
