@@ -191,3 +191,12 @@ A class whose default is true would take a second finger on the simulator that t
 
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:614: UIView.tintColorDidChange(): the number of calls a view with the inherited default tint gets when it is added to a superview whose tintAdjustmentMode is .dimmed, or moved from such a superview to a normal one.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:357: UIView.tintColor under a dark user interface style with the default tint: the value of a view whose tintAdjustmentMode is .dimmed, and of a subview of such a view that sets its own mode to .normal.
+
+## `UILabel.backgroundColor` default
+
+Open, not verified against the oracle. The recording of `Tests/XcodeGenRecordingApp` (`recorded-trees.json`) shows
+only that two `UILabel(frame:)` labels, read in a window, answer a clear color (components 0, 0, 0, 0). The target
+sets a clear color in `init(frame:)`, so it also gives it before a window and for `UILabel()` and subclasses, which
+is not recorded. A probe would read `backgroundColor` (nil, or the components) and `layer.backgroundColor` for
+`UILabel(frame:)`, `UILabel()` and a `UILabel` subclass, at once and again after they are added to a window and laid
+out.
