@@ -78,9 +78,131 @@ def regular_file(path):
     return path
 
 
-def publish_bundle(staged, bundle):
+def file_signature(info):
+    return [info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_ino]
+
+
+def path_state(path, hidden, ancestors=()):
+    """What lies at a path: of a directory every entry below it, hidden ones only when asked for."""
+    try:
+        info = os.lstat(path)
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+    if stat.S_ISLNK(info.st_mode):
+        try:
+            os.stat(path)
+        except (FileNotFoundError, NotADirectoryError):
+            return ["link", os.readlink(path), None]
+        return ["link", os.readlink(path), path_state(os.path.realpath(path), hidden, ancestors)]
+    if not stat.S_ISDIR(info.st_mode):
+        return file_signature(info)
+    identity = (info.st_dev, info.st_ino)
+    if identity in ancestors:
+        return ["cycle"]
+    return {name: path_state(os.path.join(path, name), hidden, (*ancestors, identity))
+            for name in sorted(os.listdir(path)) if hidden or not name.startswith(".")}
+
+
+def program_state(name):
+    found = shutil.which(name)
+    if found is None:
+        return None
+    resolved = os.path.realpath(found)
+    return [resolved, file_signature(os.stat(resolved))]
+
+
+def description_names(directory):
+    """The files of an app's directory that decide which project description and manifest are read."""
+    return [name for name in sorted(os.listdir(directory))
+            if name.endswith(".xcodeproj") or name == PROJECT_DESCRIPTION
+            or name.startswith("Package") and name.endswith(".swift")]
+
+
+def environment_state(name):
+    # A value may be a secret, so the record holds its digest.
+    value = os.environ.get(name)
+    return None if value is None else hashlib.sha256(os.fsencode(value)).hexdigest()
+
+
+# docs/spec/nashi/RunUpToDate.md states the record these make.
+INPUT_STATES = {"path": lambda key: path_state(key, False), "all": lambda key: path_state(key, True),
+                "program": program_state, "descriptions": description_names, "environment": environment_state}
+
+
+class BuildInputs:
+    """What one build is made from. Each input's state is taken when it is added, before the build reads it."""
+
+    def __init__(self):
+        self.states = {}
+
+    def add(self, kind, key):
+        key = str(key)
+        if (kind, key) not in self.states:
+            self.states[kind, key] = INPUT_STATES[kind](key)
+
+    def record(self):
+        return {"version": 1, "inputs": [[kind, key, state] for (kind, key), state in self.states.items()]}
+
+
+def inputs_unchanged(path, data):
+    """Whether everything the record at `path`, read as `data`, names is as it was."""
+    try:
+        record = json.loads(data, object_pairs_hook=unique_resource_json_object, parse_constant=invalid_json_constant)
+        if not isinstance(record, dict) or type(record.get("version")) is not int:
+            raise ValueError("expected a versioned record")
+        if record["version"] != 1:
+            return False
+        inputs = record["inputs"]
+        if (not isinstance(inputs, list) or not inputs
+                or any(not isinstance(entry, list) or len(entry) != 3 or entry[0] not in INPUT_STATES
+                       or not isinstance(entry[1], str) for entry in inputs)
+                or len({(kind, key) for kind, key, _ in inputs}) != len(inputs)):
+            raise ValueError("expected distinct inputs")
+    except (ValueError, KeyError, TypeError, RecursionError) as error:
+        raise ValueError(f"{path}: malformed build input record: {error}") from error
+    return all(INPUT_STATES[kind](key) == state for kind, key, state in inputs)
+
+
+def nashi_inputs():
+    """The inputs every build has: the Nashi it is built against. Returns them with the target flags."""
+    repository = Path(__file__).resolve().parent
+    inputs = BuildInputs()
+    inputs.add("path", Path(__file__).resolve())
+    inputs.add("path", repository / ".build/nashi-target/flags.json")
+    flags = target_flags()
+    words = [*flags["swiftc_flags"], *flags["link_flags"]]
+    for option, value in zip(words, words[1:]):
+        if option in ("-I", "-L", "-resource-dir"):
+            inputs.add("path", value)
+        elif option == "-external-plugin-path":
+            for part in value.split("#"):
+                inputs.add("path", part)
+    for compiler in (flags["swiftc"], flags.get("clang"), "swift", "plutil"):
+        if isinstance(compiler, str):
+            inputs.add("program", compiler)
+    for fonts in ("liberation-fonts", "biz-udgothic"):
+        inputs.add("path", repository / "ThirdParty" / fonts)
+    return inputs, flags
+
+
+def add_resources(inputs, resources):
+    for path in resources:
+        # A folder is copied with its hidden files; a catalog and a language's directory without them.
+        folder = os.path.isdir(path) and Path(path).suffix not in (".xcassets", ".lproj")
+        inputs.add("all" if folder else "path", path)
+
+
+def input_record(executable):
+    bundle = executable.parent
+    return bundle.with_name(bundle.stem + ".inputs.json")
+
+
+def publish_bundle(staged, bundle, inputs):
     # Serialize publication across all configurations of this package.
     products = bundle.parent.parent
+    staged_record = staged.parent / "inputs.json"
+    staged_record.write_text(json.dumps(inputs.record()), encoding="utf-8")
+    record = input_record(bundle / bundle.stem)
     directory_fd = os.open(products, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(directory_fd, fcntl.LOCK_EX)
@@ -92,6 +214,8 @@ def publish_bundle(staged, bundle):
                 raise ValueError(f"{bundle} must be a directory")
             bundle.rename(previous)
         try:
+            # A bundle never stands beside the record of another build.
+            record.unlink(missing_ok=True)
             staged.rename(bundle)
             try:
                 latest.replace(products / "latest")
@@ -102,6 +226,7 @@ def publish_bundle(staged, bundle):
             if previous.exists():
                 previous.rename(bundle)
             raise
+        staged_record.replace(record)
     finally:
         os.close(directory_fd)
 
@@ -169,9 +294,11 @@ def reject_duplicate_project_keys(source):
 
 
 class XcodeProject:
-    def __init__(self, path):
+    def __init__(self, path, note=lambda kind, key: None):
+        self.note = note
         self.path = directory_entry(path)
         self.root = path.parent
+        note("path", path / "project.pbxproj")
         file = regular_file(path / "project.pbxproj")
         # Use the Swift toolchain's property-list converter for OpenStep syntax.
         converted = subprocess.run(["plutil", "-convert", "json", "-o", "-", "--", str(file)],
@@ -343,7 +470,9 @@ class XcodeProject:
             group = self.object(group_id, "PBXFileSystemSynchronizedRootGroup")
             if any(group.get(key) for key in ("exceptions", "explicitFileTypes", "explicitFolders")):
                 raise ValueError(f"unsupported synchronized group overrides in {group_id}")
-            self.synchronized_files(self.path_for(group_id), sources, resources, empty_catalogs)
+            directory = self.path_for(group_id)
+            self.note("path", directory)
+            self.synchronized_files(directory, sources, resources, empty_catalogs)
         dependencies = []
         for dep in distinct_references(target.get("dependencies", [])):
             dependency = self.object(dep, "PBXTargetDependency")
@@ -584,8 +713,9 @@ def path_matches(relative, patterns):
                for pattern in patterns for count in range(1, len(parts) + 1))
 
 
-def parse_xcconfig(path, ancestors=()):
+def parse_xcconfig(path, ancestors=(), note=lambda kind, key: None):
     """The assignments of a build configuration file and its includes, in order."""
+    note("path", path)
     path = path.resolve(strict=True)
     if path in ancestors:
         raise ValueError(f"{path}: cyclic #include")
@@ -597,8 +727,9 @@ def parse_xcconfig(path, ancestors=()):
         include = re.fullmatch(r'#include(\?)?\s*"([^"]+)"', line)
         if include:
             included = path.parent / include.group(2)
+            note("path", included)
             if os.path.lexists(included):
-                result += parse_xcconfig(included, (*ancestors, path))
+                result += parse_xcconfig(included, (*ancestors, path), note)
             elif not include.group(1):
                 description_warning(f"{path}:{number}: included file {include.group(2)} does not exist")
             continue
@@ -664,12 +795,13 @@ class XcodeGenProject:
                    "findCarthageFrameworks", "localPackagesGroup", "fileTypes", "useBaseInternationalization",
                    "schemePathPrefix", "defaultSourceDirectoryType")
 
-    def __init__(self, path, missing=None):
+    def __init__(self, path, missing=None, note=lambda kind, key: None):
         """With a list as `missing`, a source path or configuration file that the description names
         and the directory lacks is left out and added to it, and does not stop the reading."""
         self.path = path
         self.root = path.parent
         self.missing = missing
+        self.note = note
         spec = self.load(path, ())
         check_keys(spec, "the project", self.PROJECT_KEYS, ("aggregateTargets",))
         self.name = as_string(spec.get("name"), "name")
@@ -682,10 +814,13 @@ class XcodeGenProject:
         self.disabled = as_list(self.options.get("disabledValidations"), "disabledValidations")
 
     def load(self, path, ancestors):
+        self.note("path", path)
         identity = path.resolve(strict=True)
         if identity in ancestors:
             raise ValueError(f"{path}: cyclic include")
         document = yaml_document(path)
+        for name in re.findall(r"\$\{?([A-Za-z_]\w*)", path.read_text(encoding="utf-8")):
+            self.note("environment", name)
         includes = document.pop("include", None)
         if isinstance(includes, (str, dict)):
             includes = [includes]
@@ -776,13 +911,14 @@ class XcodeGenProject:
         if configuration not in files:
             return []
         path = self.root / as_string(files[configuration], f"{where} configFiles")
+        self.note("path", path)
         if not os.path.lexists(path):
             if self.leave_out(path):
                 return []
             if "missingConfigFiles" in self.disabled:
                 return []
             raise ValueError(f"missing configuration file {path}")
-        return parse_xcconfig(path)
+        return parse_xcconfig(path, note=self.note)
 
     def leave_out(self, path):
         if self.missing is None:
@@ -894,6 +1030,7 @@ class XcodeGenProject:
             if "iOS" not in as_list(entry.get("destinationFilters", ["iOS"]), where):
                 continue
             path = Path(os.path.normpath(self.root / relative))
+            self.note("path", path)
             if not os.path.lexists(path):
                 if self.leave_out(path) or entry.get("optional"):
                     continue
@@ -1285,12 +1422,12 @@ class XcodeGenProject:
         return result
 
 
-def project_reader(path, missing=None):
+def project_reader(path, missing=None, note=lambda kind, key: None):
     if path.suffix in (".yml", ".yaml"):
-        return XcodeGenProject(path, missing=missing)
+        return XcodeGenProject(path, missing=missing, note=note)
     if missing is not None:
         raise ValueError("--leave-out-missing requires a project description")
-    return XcodeProject(path)
+    return XcodeProject(path, note)
 
 
 def print_xcode_plan(args):
@@ -1681,6 +1818,8 @@ def target_flags():
 
 def build_app(args, *, quiet=False):
     package = args.path.resolve(strict=True)
+    inputs, flags = nashi_inputs()
+    inputs.add("descriptions", package)
     projects = sorted(package.glob("*.xcodeproj"))
     if not projects and os.path.lexists(package / PROJECT_DESCRIPTION):
         projects = [package / PROJECT_DESCRIPTION]
@@ -1688,7 +1827,7 @@ def build_app(args, *, quiet=False):
         if len(projects) != 1:
             raise ValueError("expected one Xcode project in the app directory")
         try:
-            return build_xcode_app(args, projects[0], quiet=quiet)
+            return build_xcode_app(args, projects[0], inputs, flags, quiet=quiet)
         except subprocess.CalledProcessError as error:
             print(f"nashi: build command failed with status {error.returncode}: {error.cmd[0]}", file=sys.stderr)
             if error.stderr:
@@ -1696,6 +1835,9 @@ def build_app(args, *, quiet=False):
             return 3
         except (KeyError, TypeError, AttributeError, RecursionError, IndexError) as error:
             raise ValueError(f"malformed Xcode project or package: {error}") from error
+    for manifest_name in description_names(package):
+        inputs.add("path", package / manifest_name)
+    inputs.add("path", package / "Info.plist")
     regular_file(package / "Package.swift")
     # SwiftPM evaluates the manifest and chooses the target's source files.
     manifest_cache = package / ".build" / "nashi" / "manifest"
@@ -1709,6 +1851,10 @@ def build_app(args, *, quiet=False):
     if manifest["dependencies"]:
         raise ValueError("the app package must have no package dependencies")
     language_mode = swift_language_mode(manifest)
+    for declared in manifest["targets"]:
+        if declared["type"] == "executable":
+            for directory in [declared["path"]] if declared.get("path") else ["Sources", "Source", "src", "srcs"]:
+                inputs.add("path", package / directory)
     described = subprocess.run([*swiftpm, "describe", "--type", "json"],
                                cwd=package, stdout=subprocess.PIPE)
     if described.returncode:
@@ -1756,7 +1902,9 @@ def build_app(args, *, quiet=False):
     if not isinstance(info, dict) or info.get("CFBundleExecutable", name) != name:
         raise ValueError(f"{plist} must describe the executable {name}")
 
-    flags = target_flags()
+    for source in sources:
+        inputs.add("path", source)
+    add_resources(inputs, resources)
     directory = package / ".build" / "nashi" / args.configuration
     directory.mkdir(parents=True, exist_ok=True)
     bundle = directory / (name + ".app")
@@ -1792,7 +1940,7 @@ def build_app(args, *, quiet=False):
             write_resource_plist(staged / "Info.plist", info)
         else:
             shutil.copyfile(plist, staged / "Info.plist")
-        publish_bundle(staged, bundle)
+        publish_bundle(staged, bundle, inputs)
 
     paths = {"executable": str(bundle / name), "bundle": str(bundle)}
     if quiet:
@@ -1817,8 +1965,9 @@ def holds_project(app, clone, source_root):
     return directory.is_relative_to(clone.resolve()) and source_root.resolve() == directory
 
 
-def pinned_package(source_root, dependency):
+def pinned_package(source_root, dependency, inputs):
     repository = Path(__file__).resolve().parent
+    inputs.add("path", repository / "apps/PINS.json")
     pins = resource_json(repository / "apps/PINS.json")
     matches = [app for app in pins["apps"]
                if holds_project(app, repository / "apps" / app["name"] / "src", source_root)]
@@ -1831,6 +1980,7 @@ def pinned_package(source_root, dependency):
         raise ValueError(f"expected one pinned package for {url}")
     pin = packages[0]
     checkout = directory_entry(repository / "apps" / app["name"] / "packages" / pin["name"])
+    inputs.add("path", checkout)
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=checkout,
                               capture_output=True, text=True, check=True).stdout.strip()
     changes = subprocess.run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=checkout,
@@ -1840,10 +1990,12 @@ def pinned_package(source_root, dependency):
     return checkout
 
 
-def compile_package(source_root, dependency, scratch, flags, configuration):
+def compile_package(source_root, dependency, scratch, flags, configuration, inputs):
     local = "path" in dependency
+    if local:
+        inputs.add("path", source_root / dependency["path"])
     checkout = (directory_entry(source_root / dependency["path"]) if local
-                else pinned_package(source_root, dependency))
+                else pinned_package(source_root, dependency, inputs))
     cache = scratch / "manifest"
     swiftpm = ["swift", "package", "--cache-path", str(cache / "cache"),
                "--config-path", str(cache / "config"), "--security-path", str(cache / "security")]
@@ -1924,7 +2076,7 @@ class UniquePlistDictionary(dict):
         super().__setitem__(key, value)
 
 
-def application_info(package, settings, name, properties=None):
+def application_info(package, settings, name, properties=None, note=lambda kind, key: None):
     generate = settings.get("GENERATE_INFOPLIST_FILE") == "YES"
     info = {}
     if properties is not None or settings.get("INFOPLIST_FILE"):
@@ -1932,7 +2084,9 @@ def application_info(package, settings, name, properties=None):
             # A project description's properties take the place of the file it would generate.
             path, info = "the Info.plist properties", properties
         else:
-            path = regular_file(package / expand_build_settings(settings["INFOPLIST_FILE"], settings))
+            path = package / expand_build_settings(settings["INFOPLIST_FILE"], settings)
+            note("path", path)
+            path = regular_file(path)
             info = plistlib.loads(path.read_bytes(), dict_type=UniquePlistDictionary)
         if not isinstance(info, dict):
             raise ValueError(f"{path}: expected an Info.plist dictionary")
@@ -1981,8 +2135,8 @@ def copy_files(package, entries, settings, bundle):
             shutil.copyfile(regular_file(source), destination / source.name)
 
 
-def build_xcode_app(args, project, *, quiet=False):
-    plan = project_reader(project).plan(args.configuration)
+def build_xcode_app(args, project, inputs, flags, *, quiet=False):
+    plan = project_reader(project, note=inputs.add).plan(args.configuration)
     package = Path(plan["source_root"])
     targets = [target for target in plan["targets"] if target["product_type"] == "com.apple.product-type.application"
                and target.get("platform", "iOS") in ("iOS", "auto")]
@@ -2003,10 +2157,13 @@ def build_xcode_app(args, project, *, quiet=False):
     if not sources or any(source.suffix != ".swift" for source in sources):
         raise ValueError("expected Swift application sources")
     resources = [package / resource for resource in target["resources"]]
+    for source in sources:
+        inputs.add("path", source)
+    add_resources(inputs, resources)
+    add_resources(inputs, [package / entry["path"] for entry in target.get("copy_files", [])])
     settings.update(PRODUCT_NAME=name, EXECUTABLE_NAME=name)
-    info = application_info(package, settings, name, target.get("info_properties"))
+    info = application_info(package, settings, name, target.get("info_properties"), inputs.add)
     conditions = compilation_conditions(plan, target, settings)
-    flags = target_flags()
     directory = package / ".build" / "nashi" / args.configuration
     directory.mkdir(parents=True, exist_ok=True)
     bundle = directory / (name + ".app")
@@ -2019,7 +2176,7 @@ def build_xcode_app(args, project, *, quiet=False):
         copy_files(package, target.get("copy_files", []), settings, staged)
         if name.casefold() in {entry.name.casefold() for entry in staged.iterdir()}:
             raise ValueError(f"a resource has the bundle path of the executable {name}")
-        objects = [compile_package(package, dep, scratch, flags, args.configuration)
+        objects = [compile_package(package, dep, scratch, flags, args.configuration, inputs)
                    for dep in target["package_dependencies"]]
         mode = {"5.0": "5", "6.0": "6"}.get(settings["SWIFT_VERSION"], settings["SWIFT_VERSION"])
         command = [flags["swiftc"], "-target", flags["triple"], *flags["swiftc_flags"],
@@ -2036,7 +2193,7 @@ def build_xcode_app(args, project, *, quiet=False):
         if not os.access(staged / name, os.X_OK):
             raise ValueError("the compiler did not produce an executable")
         write_resource_plist(staged / "Info.plist", info)
-        publish_bundle(staged, bundle)
+        publish_bundle(staged, bundle, inputs)
     if not quiet:
         paths = {"executable": str(bundle / name), "bundle": str(bundle)}
         if args.json or os.environ.get("NASHI_OUTPUT") == "json":
@@ -2071,14 +2228,18 @@ def executable_in_bundle(bundle):
     return executable
 
 
-def built_executable(package):
+def published_build(package):
+    """The executable published last and its build's input record, each None when there is none."""
     products = package / ".build" / "nashi"
     if not os.path.lexists(products):
-        return None
+        return None, None
     directory_fd = os.open(products, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         fcntl.flock(directory_fd, fcntl.LOCK_SH)
-        return published_executable(products)
+        executable = published_executable(products)
+        if executable is None or not os.path.lexists(input_record(executable)):
+            return executable, None
+        return executable, regular_file(input_record(executable)).read_bytes()
     finally:
         os.close(directory_fd)
 
@@ -2126,13 +2287,18 @@ def run_app(root, args):
     package = Path(args.path or ".").resolve(strict=True)
     if not any(package.glob("*.xcodeproj")) and not os.path.lexists(package / PROJECT_DESCRIPTION):
         regular_file(package / "Package.swift")
-    executable = built_executable(package)
-    if executable is None:
-        build = argparse.Namespace(path=package, configuration="debug", json=args.json)
-        status = build_app(build, quiet=True)
+    executable, record = published_build(package)
+    if record is None or not inputs_unchanged(input_record(executable), record):
+        configuration = "debug" if executable is None else executable.parent.parent.name
+        build = argparse.Namespace(path=package, configuration=configuration, json=args.json)
+        try:
+            status = build_app(build, quiet=True)
+        except (OSError, ValueError) as error:
+            # Whatever stops a build, the app it was to replace does not run.
+            return report_error(args, 3, error)
         if status:
             return status
-        executable = built_executable(package)
+        executable, _ = published_build(package)
         if executable is None:
             raise ValueError(f"no built executable in {package}")
     name = "build-" + hashlib.sha256(os.fsencode(executable)).hexdigest()
@@ -2444,6 +2610,14 @@ def input_session(root, args):
         print(json.dumps({"ok": True}))
 
 
+def report_error(args, code, error):
+    if args.json or os.environ.get("NASHI_OUTPUT") == "json":
+        print(json.dumps({"error": {"code": code, "message": str(error)}}), file=sys.stderr)
+    else:
+        print(f"nashi: {error}", file=sys.stderr)
+    return code
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build, install and launch Nashi apps.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -2549,11 +2723,7 @@ def main():
             code = 5
         else:
             code = 1
-        if args.json or os.environ.get("NASHI_OUTPUT") == "json":
-            print(json.dumps({"error": {"code": code, "message": str(error)}}), file=sys.stderr)
-        else:
-            print(f"nashi: {error}", file=sys.stderr)
-        return code
+        return report_error(args, code, error)
     return 0
 
 

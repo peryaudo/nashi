@@ -2657,8 +2657,16 @@ if CommandLine.arguments.contains("wait") {
             os.utime(debug["bundle"], ns=(newer, newer))
             verify_run("Release update")
 
+            published = latest.readlink()
+            earlier = Path(release["executable"]).read_bytes()
             source.write_text('import UIKit\n#error("failed update")\n')
             command("build", status=3)
+            sessions = set((package / ".nashi/sessions").iterdir())
+            command("run", status=3)
+            self.assertEqual(set((package / ".nashi/sessions").iterdir()), sessions)
+            self.assertEqual(latest.readlink(), published)
+            self.assertEqual(Path(release["executable"]).read_bytes(), earlier)
+            source.write_text('import UIKit\nprint("Release update")\n')
             verify_run("Release update")
 
             source.parent.rename(source.parent.with_name("RenamedApp"))
@@ -2699,6 +2707,10 @@ if CommandLine.arguments.contains("wait") {
                     else:
                         latest.unlink()
             latest.symlink_to(target)
+            # The build that could not be published left the earlier bundle in place.
+            self.assertEqual(subprocess.check_output([renamed["executable"]], text=True, timeout=HANG_LIMIT),
+                             "Renamed executable\n")
+            source.write_text('import UIKit\nprint("Renamed executable")\n')
             verify_run("Renamed executable")
 
     def test_build_and_compiler_diagnostics(self):
