@@ -40,14 +40,20 @@ golden (`b9_circle_opaque`) has 120 where the chord area is 119.94 256ths, so R2
 the second translucent fill over it ends 2 bytes low in alpha. No rule of chord construction or
 rounding tried gave every pixel of all five bitmaps.
 
+## Probes that separate the candidates
+
+These ask for what the rules above were not chosen from. Their goldens are not yet recorded.
+
+| Probe | Question |
+|---|---|
+| `c1_circle_radius_60`, `c2_long_thin_ellipse` | Which flatness test and which tolerance (alpha of the whole bitmap) |
+| `c3_circle_under_scale_four` | Whether the cut is made in device space or user space |
+| `c4_quad_curve_fill` | A quadratic, which the target cuts as the cubic of the same shape |
+| `c5_inflected_cubic_fill` | A cubic with an inflection |
+| `c6_rounded_rect_fractional_edges` | Whether straight edges of a curved shape round as R2 or by the straight-edge rules |
+
 ## Not probed
 
-- Which flatness test and which tolerance: would need a circle of radius 60 and one of radius 1,
-  and a long thin ellipse (120 by 6), as whole opaque bitmaps.
-- Whether the cut is made in device space or user space: would need B9's circle of radius 5.5
-  made as radius 1.375 under a scale of 4.
-- Quadratic curves. They are cut as the cubic of the same shape: would need one filled quadratic.
-- Cubics with an inflection, a cusp or a loop: would need one filled S-shaped cubic.
-- Straight edges at fractional coordinates of a shape that also has a curve take R2, not the
-  straight-edge rules: would need a rounded rectangle at quarter-pixel coordinates.
+- A cubic with a cusp or a loop: would need one filled cubic of each.
+- A circle of radius 1, the small end of the flatness test: would need one whole opaque bitmap.
 - Flatness (`setFlatness(_:)`): would need B9 at flatness 0.1 and 5. It does not change the cut.
