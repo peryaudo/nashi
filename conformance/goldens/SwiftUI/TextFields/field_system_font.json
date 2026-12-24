@@ -269,9 +269,144 @@
       "value": {
         "rounded": [51.0, 432.5, 300.0, 37.0]
       }
+    },
+    {
+      "key": "secure.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "secure.0.frame",
+      "kind": "geometry",
+      "value": [51.0, 378.333333, 300.0, 21.0]
+    },
+    {
+      "key": "secure.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "secure.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "secure.0.placeholder",
+      "kind": "value",
+      "value": "Password"
+    },
+    {
+      "key": "secure.0.secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secure.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secure.1.frame",
+      "kind": "geometry",
+      "value": [51.0, 411.333333, 300.0, 20.333333]
+    },
+    {
+      "key": "secure.1.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "secure.1.text",
+      "kind": "value",
+      "value": "pw"
+    },
+    {
+      "key": "secure.1.placeholder",
+      "kind": "value",
+      "value": "Password"
+    },
+    {
+      "key": "secure.1.secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secure.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secure.2.frame",
+      "kind": "geometry",
+      "value": [51.0, 443.666667, 300.0, 34.0]
+    },
+    {
+      "key": "secure.2.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "secure.2.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "secure.2.placeholder",
+      "kind": "value",
+      "value": "Password"
+    },
+    {
+      "key": "secure.2.secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secure.2.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secure.3.frame",
+      "kind": "geometry",
+      "value": [51.0, 489.666667, 300.0, 34.0]
+    },
+    {
+      "key": "secure.3.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "secure.3.text",
+      "kind": "value",
+      "value": "pw"
+    },
+    {
+      "key": "secure.3.placeholder",
+      "kind": "value",
+      "value": "Password"
+    },
+    {
+      "key": "secure.3.secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secure.3.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secureFrames",
+      "kind": "geometry",
+      "value": {
+        "plainEmpty": [51.0, 378.333333, 300.0, 21.0],
+        "plainFilled": [51.0, 411.333333, 300.0, 20.333333],
+        "roundedEmpty": [51.0, 443.666667, 300.0, 34.0],
+        "roundedFilled": [51.0, 489.666667, 300.0, 34.0]
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "963bc57e84754dde7b56904a3c0fc1386907a2b5660260bfa607edb62f678b20"
+  "source_sha256": "75db65f3c700861a64f41c92a9930700f0320b572fe136a99fc02e92e6e68164"
 }
