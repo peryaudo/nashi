@@ -24466,7 +24466,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "TimelineSchedule.Entries",
@@ -24484,7 +24484,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "TimelineSchedule.Mode",
@@ -24502,7 +24502,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/mode",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "TimelineSchedule.entries(from:mode:)",
@@ -24520,7 +24520,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/entries(from:mode:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "TimelineSchedule.animation",
@@ -24539,7 +24539,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/animation",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "TimelineSchedule.animation(minimumInterval:paused:)",
@@ -24558,7 +24558,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/animation(minimuminterval:paused:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "TimelineSchedule.everyMinute",
@@ -24577,7 +24577,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/everyminute",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "TimelineSchedule.periodic(from:by:)",
@@ -24596,7 +24596,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/periodic(from:by:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "TimelineSchedule.explicit(_:)",
@@ -24614,7 +24614,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/explicit(_:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "TimelineScheduleMode",
@@ -24632,7 +24632,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "TimelineScheduleMode:Equatable",
@@ -24650,7 +24650,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "TimelineScheduleMode:Hashable",
@@ -24668,7 +24668,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "TimelineScheduleMode:Sendable",
@@ -24686,7 +24686,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "TimelineScheduleMode:SendableMetatype",
@@ -24704,7 +24704,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "TimelineScheduleMode.normal",
@@ -24722,7 +24722,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode/normal",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "TimelineScheduleMode.lowFrequency",
@@ -24740,7 +24740,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode/lowfrequency",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_protocol_and_mode"
     },
     {
       "name": "AnimationTimelineSchedule",
@@ -24758,7 +24758,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "AnimationTimelineSchedule:TimelineSchedule",
@@ -24776,7 +24776,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "AnimationTimelineSchedule:Sendable",
@@ -24794,7 +24794,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "AnimationTimelineSchedule:SendableMetatype",
@@ -24812,7 +24812,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule",
@@ -24830,7 +24830,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule:TimelineSchedule",
@@ -24848,7 +24848,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule:Sendable",
@@ -24866,7 +24866,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule:SendableMetatype",
@@ -24884,7 +24884,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "PeriodicTimelineSchedule",
@@ -24902,7 +24902,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "PeriodicTimelineSchedule:TimelineSchedule",
@@ -24920,7 +24920,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "PeriodicTimelineSchedule:Sendable",
@@ -24938,7 +24938,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "PeriodicTimelineSchedule:SendableMetatype",
@@ -24956,7 +24956,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "AnimationTimelineSchedule.init(minimumInterval:paused:)",
@@ -24974,7 +24974,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule/init(minimuminterval:paused:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "AnimationTimelineSchedule.entries(from:mode:)",
@@ -24992,7 +24992,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule/entries(from:mode:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "AnimationTimelineSchedule.Entries",
@@ -25010,7 +25010,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule/entries(from:mode:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members",
       "note": "The type has no page; it is named by the declaration of entries(from:mode:) and is a sequence of dates by TimelineSchedule.Entries."
     },
     {
@@ -25029,7 +25029,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule/entries(from:mode:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members",
       "note": "The type has no page; it is named by the declaration of entries(from:mode:) and is a sequence of dates by TimelineSchedule.Entries."
     },
     {
@@ -25049,7 +25049,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/sequence/makeiterator()",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members",
       "note": "Witness that Swift needs on the target; the iterator type is Nashi's choice, for no page names one."
     },
     {
@@ -25068,7 +25068,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/init()",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule.entries(from:mode:)",
@@ -25086,7 +25086,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries(from:mode:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "PeriodicTimelineSchedule.init(from:by:)",
@@ -25104,7 +25104,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/init(from:by:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "PeriodicTimelineSchedule.entries(from:mode:)",
@@ -25122,7 +25122,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries(from:mode:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule.Entries",
@@ -25140,7 +25140,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule.Entries:Sequence",
@@ -25158,7 +25158,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule.Entries:IteratorProtocol",
@@ -25176,7 +25176,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule.Entries:Sendable",
@@ -25194,7 +25194,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule.Entries:SendableMetatype",
@@ -25212,7 +25212,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "EveryMinuteTimelineSchedule.Entries.next()",
@@ -25231,7 +25231,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/iteratorprotocol/next()",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "PeriodicTimelineSchedule.Entries",
@@ -25249,7 +25249,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "PeriodicTimelineSchedule.Entries:Sequence",
@@ -25267,7 +25267,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "PeriodicTimelineSchedule.Entries:IteratorProtocol",
@@ -25285,7 +25285,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "PeriodicTimelineSchedule.Entries:Sendable",
@@ -25303,7 +25303,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "PeriodicTimelineSchedule.Entries:SendableMetatype",
@@ -25321,7 +25321,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "PeriodicTimelineSchedule.Entries.next()",
@@ -25340,7 +25340,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/iteratorprotocol/next()",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "ExplicitTimelineSchedule",
@@ -25358,7 +25358,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/explicittimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "ExplicitTimelineSchedule:TimelineSchedule",
@@ -25377,7 +25377,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/explicittimelineschedule",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "ExplicitTimelineSchedule.init(_:)",
@@ -25396,7 +25396,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/explicittimelineschedule/init(_:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_schedule_members"
     },
     {
       "name": "ExplicitTimelineSchedule.entries(from:mode:)",
@@ -25415,7 +25415,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/explicittimelineschedule/entries(from:mode:)",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_entries_members"
     },
     {
       "name": "TimelineView",
@@ -25433,7 +25433,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView:View",
@@ -25452,7 +25452,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.init(_:content:)",
@@ -25471,7 +25471,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/init(_:content:)-1mlmj",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members",
       "note": "The page writes ContentBuilder; the target writes ViewBuilder."
     },
     {
@@ -25491,7 +25491,7 @@
       "deprecated": true,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/init(_:content:)-67h35",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members",
       "note": "Listed as deprecated; the page gives no version. The page writes ContentBuilder; the target writes ViewBuilder."
     },
     {
@@ -25512,7 +25512,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members",
       "note": "Witness of View.body, which Swift needs public on the target; Body is not documented and is to be recorded by the compile probe."
     },
     {
@@ -25531,7 +25531,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineviewdefaultcontext",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context",
@@ -25549,7 +25549,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.date",
@@ -25567,7 +25567,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/date",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.cadence",
@@ -25585,7 +25585,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.property",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.Cadence",
@@ -25603,7 +25603,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.Cadence:Comparable",
@@ -25621,7 +25621,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.Cadence:Equatable",
@@ -25639,7 +25639,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.Cadence:Hashable",
@@ -25657,7 +25657,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.Cadence:Sendable",
@@ -25675,7 +25675,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.Cadence:SendableMetatype",
@@ -25693,7 +25693,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.Cadence.live",
@@ -25711,7 +25711,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum/live",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.Cadence.seconds",
@@ -25729,7 +25729,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum/seconds",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     },
     {
       "name": "TimelineView.Context.Cadence.minutes",
@@ -25747,7 +25747,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum/minutes",
       "area": "SwiftUI/TimelineView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TimelineView/compile_view_members"
     }
   ]
 }
