@@ -118,10 +118,8 @@ Probe names are those of `SwiftUI/Canvas`.
 - O2 (E2, E3). The origin is the top-left corner, y grows downward and the transform starts as the identity (`origin_and_axis`). Drawing past the frame is cut off
   (`drawing_beyond_frame`).
 - O3 (E4). Where nothing is drawn the views behind show, with `opaque` true as with false (`background_where_empty`).
-- O4 (E5). The renderer runs once at first and again when the body passes a new closure or size. A change of an observed property that only the renderer read runs it
-  again without the body; a change of such a `@State` runs the body of its view too. A change of the foreground style, the font or the color scheme above a view whose
-  stored values stay the same runs the renderer and not that view's body (`renders_after_captured_change`, `renders_after_change_read_inside`). The latter probe also
-  records extra runs of the renderer that no change explains (see the gaps file).
+- O4 (E5). The renderer runs once at first and again when the body passes a new closure or size. A write that leaves the value as it was runs neither the body nor the
+  renderer (`renders_after_captured_change`). What else redraws is under "Not probed".
 - O5 (E6). `.color` shadings of sRGB and sRGBLinear components are those colors. The components of a Display P3 shading are taken as linear sRGB ones, with no change of
   gamut, while a Display P3 `Color` given to `.color(_:)` is converted (`color_shading_spaces`). `.foreground` is the environment's foreground style, not the tint,
   except in a button's label, where `.color(.primary)` stays the label color (`color_shading_semantic`, `foreground_shading`).
@@ -174,6 +172,9 @@ blurs, which approximate the Gaussian.
 Each of these takes what is named here, or traps with the member's name.
 
 - Accessibility of a canvas (D3): none is made. `rendersAsynchronously` draws at once.
+- A change of a `@State` or observed property that only the renderer reads, and a change of the environment alone (foreground style, font, color scheme): the canvas is
+  redrawn (R62; [C.init] has it call the renderer when it needs to redraw), for a `@State` with the body of its view. `renders_after_change_read_inside` asks for
+  these and is quarantined, since its three oracle runs disagreed, so no golden shows them; a probe recording the pictures and `body` counts would.
 - Gradient colors of unequal alpha: mixed premultiplied.
 - A second shadow takes the layers before it as one object.
 - `clipBoundingRect` after a mask of square caps or sharp miter joins: the half-width outset. After a mask of images or text: their rectangles. After a mask drawn
