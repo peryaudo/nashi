@@ -352,6 +352,110 @@ class DescribedAppTests(unittest.TestCase):
         self.assertEqual(built.call_args.args[0], work / "src/NashiGenerated.xcodeproj")
 
 
+def give_project_directory(root, relative):
+    pins = json.loads((root / "apps/PINS.json").read_text())
+    pins["apps"][0]["project_directory"] = relative
+    (root / "apps/PINS.json").write_text(json.dumps(pins))
+
+
+def nested_app(root, name="own"):
+    """A described app whose description is in src/ios and names a file beside that directory."""
+    app = described_app(root, name)
+    (app / "src").rename(app / "ios")
+    (app / "src/Shared").mkdir(parents=True)
+    (app / "ios").rename(app / "src/ios")
+    (app / "src/Shared/Beside.swift").write_text("let beside = 1\n")
+    text = (app / "src/ios/project.yml").read_text().replace("- Sources", "- Sources\n      - ../Shared")
+    (app / "src/ios/project.yml").write_text(text)
+    give_project_directory(root, "ios")
+    return app
+
+
+class ProjectDirectoryTests(unittest.TestCase):
+    """An app whose project is not at the top of its clone (tools/clone-apps, `project_directory`)."""
+
+    setUp = DescribedAppTests.setUp
+    read = DescribedAppTests.read
+    record = DescribedAppTests.record
+
+    def sources(self, out, relative):
+        objects = plistlib.loads((out / relative).read_bytes())["objects"]
+        return sorted(o["path"] for o in objects.values() if o.get("sourceTree") == "SOURCE_ROOT" and "path" in o)
+
+    def test_the_generator_reads_the_directory_and_files_beside_it_but_none_beyond_the_clone(self):
+        app = nested_app(self.root)
+        done, out = self.read(app / "src", "--directory", "ios")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        report = json.loads(done.stdout)
+        self.assertEqual((report["project"], report["target"], report["files"]),
+                         ("project.yml", "LaunchDemo",
+                          ["ios/Generated/Info.plist", "ios/NashiGenerated.xcodeproj/project.pbxproj"]))
+        self.assertEqual(self.sources(out, "ios/NashiGenerated.xcodeproj/project.pbxproj"),
+                         ["../Shared/Beside.swift", "Sources/main.swift"])
+        (app / "elsewhere").mkdir()
+        (app / "elsewhere/a.swift").write_text("")
+        text = (app / "src/ios/project.yml").read_text().replace("- ../Shared", "- ../../elsewhere")
+        (app / "src/ios/project.yml").write_text(text)
+        done, out = self.read(app / "src", "--directory", "ios")
+        self.assertEqual(done.returncode, 1, done.stdout)
+        self.assertIn("outside the source directory", done.stderr)
+        self.assertFalse(out.exists())
+        for directory in ("..", "../elsewhere", "absent"):
+            with self.subTest(directory):
+                done, out = self.read(app / "src", "--directory", directory)
+                self.assertEqual(done.returncode, 1, done.stdout)
+                self.assertFalse(out.exists())
+
+    def test_the_recording_of_an_app_in_a_subdirectory_sends_the_whole_clone(self):
+        daemon = load("nested_daemon", ROOT / "harness/oracle-daemon")
+        app = nested_app(self.root)
+        result, sent, _ = self.record(daemon, {"app": "own"})
+        self.assertTrue(result["ok"], result)
+        for name in ("Shared/Beside.swift", "ios/project.yml", "ios/Generated/Info.plist",
+                     "ios/NashiGenerated.xcodeproj/project.pbxproj"):
+            self.assertIn("apps/own/src/" + name, sent)
+        self.assertTrue(sent["command"].endswith("--app own --private --project-directory ios"), sent["command"])
+        self.assertTrue((app / "private/xcodegen/ios/NashiGenerated.xcodeproj/project.pbxproj").is_file())
+        self.assertEqual(json.loads((app / "private/scenario.json").read_text())["project"], "project.yml")
+
+    def test_a_project_directory_that_leaves_the_clone_records_nothing(self):
+        daemon = load("leaving_daemon", ROOT / "harness/oracle-daemon")
+        app = described_app(self.root)
+        shutil.copytree(app / "src", self.root / "beyond")
+        (app / "src/out").symlink_to(self.root / "beyond")
+        give_project_directory(self.root, "out")
+        result, sent, _ = self.record(daemon, {"app": "own"})
+        self.assertEqual((result["ok"], sent), (False, {}), result)
+        self.assertIn("leads out of the clone", (app / "private/oracle-error.txt").read_text())
+
+    def test_the_mac_builds_the_project_in_the_directory(self):
+        work = self.root / "work"
+        (self.root / "Tests/Demo").mkdir(parents=True)
+        shutil.copy(DEMO / "scenario.json", self.root / "Tests/Demo")
+        shutil.copytree(DEMO / "fixtures", self.root / "Tests/Demo/fixtures")
+        work.mkdir()
+        with patch.object(app_scenario.run, "empty_directory"), patch.object(app_scenario.shutil, "copytree"), \
+                patch.object(app_scenario.run, "swiftc", return_value=(0, "")), \
+                patch.object(app_scenario.run, "swift_sources", return_value=[]), \
+                patch.object(app_scenario.run, "public_class_names", return_value=[]), \
+                patch.object(app_scenario, "project_for", side_effect=OSError("stop")) as built:
+            with self.assertRaisesRegex(OSError, "stop"):
+                app_scenario.execute(self.root, work, None, {}, source_directory="Tests/Demo", project_directory="ios")
+            self.assertEqual(built.call_args.args[0], work / "src/ios/NashiGenerated.xcodeproj")
+            for leaving in ("..", "ios/..", "/ios", ".git"):
+                with self.subTest(leaving), self.assertRaisesRegex(ValueError, "invalid project directory"):
+                    app_scenario.execute(self.root, work, None, {}, source_directory="Tests/Demo",
+                                         project_directory=leaving)
+            self.assertEqual(built.call_count, 1)
+        with patch.object(app_scenario, "execute", side_effect=app_scenario.run.Stop(3, "stop")) as execute, \
+                patch.object(app_scenario.run, "load_pin", return_value=({}, "env")), \
+                patch.object(app_scenario.run, "environment_differences", return_value=[]), \
+                redirect_stdout(io.StringIO()):
+            app_scenario.main(["--root", str(self.root), "--work", str(work), "--app", "own",
+                               "--project-directory", "ios"])
+        self.assertEqual(execute.call_args.kwargs["project_directory"], "ios")
+
+
 class PrivateAppTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
@@ -383,6 +487,26 @@ fi
                 redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as error:
             status = runner["main"]()
         return status, out.getvalue(), error.getvalue()
+
+    def test_a_replay_builds_and_runs_the_project_directory(self):
+        app, report = private_app_of(self.root)
+        (app / "src/ios").mkdir()
+        built = self.root / "built"
+        record = f"echo $2 >> '{built}'"
+        tree = report["steps"][0]["tree"]
+        for relative, source in ((None, app / "src"), ("ios", app / "src/ios")):
+            with self.subTest(relative=relative):
+                if relative:
+                    give_project_directory(self.root, relative)
+                built.unlink(missing_ok=True)
+                self.replay(tree, build=record, ran=record)
+                self.assertEqual(built.read_text().split(), [str(source), str(source)])
+        (app / "src/out").symlink_to(self.root)
+        give_project_directory(self.root, "out")
+        built.unlink()
+        status, _, _ = self.replay(tree, build=record, ran=record)
+        self.assertEqual((status, built.exists()), (1, False))
+        self.assertIn("leads out of the clone", (app / "private/replay.log").read_text())
 
     def assert_no_text_of_the_app(self, *texts):
         for secret in SECRETS:

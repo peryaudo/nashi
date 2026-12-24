@@ -387,6 +387,11 @@ The daemon sends the app directory's scenario,
 fixtures and source tree (excluding hidden files), the pinned environment,
 ProbeKit and its public class lists, and the scenario runner. The source must
 already exist at `apps/<name>/src` (use `tools/clone-apps <name>`).
+Where `apps/PINS.json` gives the app a `project_directory` (tools/clone-apps),
+the project, and the description and generated project below, are in that
+directory of `src/`; the whole `src/` is still sent, the daemon passes the
+directory to the Mac runner as `--project-directory`, and `tools/app-scenario`
+builds and runs it.
 `--screenshots` adds the optional boolean `screenshots` field. When true, the
 Mac runner captures the simulator's screen with `xcrun simctl io` once each
 step's snapshot is accepted, and the daemon puts the PNG into the bucket and
@@ -448,7 +453,8 @@ package, a path outside `src/` or a description the reader refuses does.
 
 An app of `apps/` without a scenario records one step, its launch:
 `harness/oracle-request --kind app-scenario --app <name> [--screenshots]`.
-The project is the `project.yml` or single `.xcodeproj` at the root of `src/`
+The project is the `project.yml` or single `.xcodeproj` at the root of `src/`, or
+of the app's `project_directory`,
 and the target its one iOS application target. After a success the daemon
 writes the scenario it used to `scenario.json` (with an empty `fixtures/`) in
 the worktree that asked, where no file of that name was.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""xcodegen_project.py --source <directory> --out <directory> [--target <name>]
+"""xcodegen_project.py --source <directory> --out <directory> [--target <name>] [--directory <path>]
 
 Says which project an app's source directory holds and, for an XcodeGen description, writes the
 Xcode project that stands for it (oracle/README.md, "XcodeGen descriptions"). The description is
@@ -10,6 +10,10 @@ or on the oracle. Prints one JSON object: `project`, the scenario's name of the 
 placed at the same path in the source directory; and `missing`, what the description names and the
 directory lacks. The oracle daemon runs it with an empty environment, since a description may name
 environment variables. Warnings and errors, which quote the app, go to stderr.
+
+--directory names the directory of --source that holds the project, where that is not its top
+(tools/clone-apps, `project_directory`). The description may then name files beside its directory,
+anywhere in --source, and the paths of `files` stay relative to --source.
 """
 import argparse
 import json
@@ -67,11 +71,13 @@ def application(plan, wanted):
     return found[0]
 
 
-def inside(source, relative):
-    """`relative` as a path below the source directory, which is all that is sent to the oracle."""
+def inside(top, source, relative):
+    """`relative`, a path from the project's directory `source`, which must stay below the source
+    directory `top`, all that is sent to the oracle."""
     path = os.path.normpath(relative)
-    if os.path.isabs(path) or path == ".." or path.startswith(".." + os.sep):
-        raise ValueError(f"{relative} is outside the source directory {source}")
+    whole = os.path.normpath(os.path.join(source.relative_to(top), path))
+    if os.path.isabs(path) or whole == ".." or whole.startswith(".." + os.sep):
+        raise ValueError(f"{relative} is outside the source directory {top}")
     return path
 
 
@@ -82,7 +88,7 @@ class Objects(dict):
         return key
 
 
-def pbxproj(source, target):
+def pbxproj(top, source, target):
     """The project of one application target, with one configuration named Debug."""
     objects = Objects()
     children, variants = [], {}
@@ -104,12 +110,12 @@ def pbxproj(source, target):
 
     sources, resources = [], []
     for relative in target["sources"]:
-        relative = inside(source, relative)
+        relative = inside(top, source, relative)
         kind = SOURCE_TYPES.get(Path(relative).suffix, "file")
         sources.append(build_file(reference(relative, kind)))
     empty = set(target["empty_asset_catalogs"])
     for relative in sorted(set(target["resources"]) | empty):
-        relative = inside(source, relative)
+        relative = inside(top, source, relative)
         suffix = Path(relative).suffix
         if suffix == ".xcdatamodeld":
             raise ValueError(f"unsupported resource {relative}: a Core Data model")
@@ -131,14 +137,14 @@ def pbxproj(source, target):
 
     copies = {}
     for entry in target["copy_files"]:
-        relative = inside(source, entry["path"])
+        relative = inside(top, source, entry["path"])
         key = entry["destination"], entry["subpath"]
         copies.setdefault(key, []).append(build_file(reference(relative, resource_type(relative))))
 
     package_references, products, linked, known = [], [], [], {}
     for dependency in target["package_dependencies"]:
         if "path" in dependency:
-            path = inside(source, dependency["path"])
+            path = inside(top, source, dependency["path"])
             if not (source / path / "Package.swift").is_file():
                 raise ValueError(f"the local package {path} has no Package.swift")
             identity = ("XCLocalSwiftPackageReference", path)
@@ -203,18 +209,22 @@ def pbxproj(source, target):
                            "objects": dict(objects), "rootObject": project})
 
 
-def generate(source, wanted):
-    """(target name, {path below the source directory: bytes}, missing paths) of a description."""
+def generate(top, source, wanted):
+    """(target name, {path below `top`: bytes}, missing paths) of the description in `source`."""
     if os.path.lexists(source / GENERATED_PROJECT):
         raise ValueError(f"the source already holds {GENERATED_PROJECT}")
     plan = build_plan(source / DESCRIPTION, leave_out_missing=True)
     target = application(plan, wanted)
     if target["target_dependencies"] or target["file_build_settings"]:
         raise ValueError("unsupported application target dependencies or per-file settings")
+
+    def placed(path):
+        return os.path.normpath(os.path.join(source.relative_to(top), path))
+
     files = {}
     if "info_properties" in target:
-        files[inside(source, target["info_path"])] = plistlib.dumps(target["info_properties"])
-    files[f"{GENERATED_PROJECT}/project.pbxproj"] = pbxproj(source, target)
+        files[placed(inside(top, source, target["info_path"]))] = plistlib.dumps(target["info_properties"])
+    files[placed(f"{GENERATED_PROJECT}/project.pbxproj")] = pbxproj(top, source, target)
     return target["name"], files, plan["missing"]
 
 
@@ -223,13 +233,18 @@ def main(argv):
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--target")
+    parser.add_argument("--directory")
     args = parser.parse_args(argv)
     try:
-        source = args.source.resolve(strict=True)
+        top = source = args.source.resolve(strict=True)
+        if args.directory is not None:
+            source = (top / args.directory).resolve(strict=True)
+            if not source.is_relative_to(top) or not source.is_dir():
+                raise ValueError(f"{args.directory} is no directory of {top}")
         project = described(source)
         files, missing = {}, []
         if project == DESCRIPTION:
-            target, files, missing = generate(source, args.target)
+            target, files, missing = generate(top, source, args.target)
         else:
             target = application(build_plan(source / project), args.target)["name"]
         for relative, data in files.items():

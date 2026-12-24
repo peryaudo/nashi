@@ -3,6 +3,9 @@
 """Replay a recorded app scenario (oracle/README.md, PROMPT.md §7.3)."""
 import argparse
 import hashlib
+import importlib.machinery
+import importlib.util
+import io
 import json
 import math
 import os
@@ -29,6 +32,30 @@ def directory(path):
     if not stat.S_ISDIR(path.lstat().st_mode):
         raise ValueError(f"{path}: expected a directory")
     return path
+
+
+def app_project_directory(root, name):
+    """The directory of the project inside the clone of the app `name` below `root`, "" at the top,
+    as `tools/clone-apps --project-directory` gives it."""
+    # In this process: the tool has no .py name to import it by.
+    loader = importlib.machinery.SourceFileLoader("nashi_clone_apps", str(ROOT / "tools/clone-apps"))
+    tool = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    written, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+    try:
+        loader.exec_module(tool)
+    finally:
+        sys.dont_write_bytecode = written
+    out, err = io.StringIO(), io.StringIO()
+    try:
+        status = tool.main(["--root", str(root), "--project-directory", name], out, err)
+    except tool.ToolError as error:
+        raise ValueError(f"tools/clone-apps cannot give a project directory: {error}") from error
+    if status:
+        raise ValueError(f"tools/clone-apps gave no project directory (exit {status}): {err.getvalue().strip()}")
+    top, path = f"apps/{name}/src", out.getvalue().removesuffix("\n")
+    if path != top and not path.startswith(top + "/"):
+        raise ValueError("tools/clone-apps gave a project directory outside the clone")
+    return path[len(top) + 1:]
 
 
 def recording(path, manifest, data, pin_data, count):
@@ -342,8 +369,9 @@ def app_output(path, limit=4000, private=None):
     print("app-scenario: the app's output ends with:\n" + (text or "(nothing)"), file=sys.stderr)
 
 
-def replay(app, limit, *, nashi=ROOT / "nashi", private=None):
-    """Replays the app at `app`; a private one keeps its scenario, fixtures and recording in private/."""
+def replay(app, limit, *, nashi=ROOT / "nashi", private=None, project_directory=""):
+    """Replays the app at `app`, whose project is in `project_directory` of its src/; a private one
+    keeps its scenario, fixtures and recording in private/."""
     records = directory(app) / "private" if private else app
     manifest, data = app_scenario.manifest(directory(records))
     count = len(manifest["steps"]) if limit is None else limit + 1
@@ -352,6 +380,8 @@ def replay(app, limit, *, nashi=ROOT / "nashi", private=None):
     pin_data = (ROOT / "oracle/ORACLE_ENV.json").read_bytes()
     steps = recording(records / "recorded-trees.json", manifest, data, pin_data, count)
     source = directory(app / "src")
+    for part in Path(project_directory).parts:
+        source = directory(source / part)
     pin = compare.loads(pin_data.decode())
     locale = pin["locale"]
     language = next((part for part in re.split("[_-]", locale) if part), "en")
@@ -425,8 +455,12 @@ def main():
             for part in (APPS_ROOT / "apps", app, app / "private"):
                 directory(part)
             private = Private(app / "private", args.name)
-            return replay(app, args.steps, private=private)
-        return replay(app, args.steps)
+        options = {"private": private} if private else {}
+        if args.source_directory is None and not args.fixture:
+            below = app_project_directory(APPS_ROOT, args.name)
+            if below:
+                options["project_directory"] = below
+        return replay(app, args.steps, **options)
     except Exception as error:
         expected = (OSError, ValueError, KeyError, TypeError, compare.Malformed, compare.decimal.DecimalException,
                     subprocess.TimeoutExpired)

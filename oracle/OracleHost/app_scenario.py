@@ -373,8 +373,10 @@ def take_screenshots(exchange, udid, done):
 
 
 def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_directory=None, screenshots=False,
-            private=False):
+            private=False, project_directory=""):
     app = root / run.scenario_directory(app_name, fixture, source_directory)
+    if project_directory and any(not part or part.startswith(".") for part in project_directory.split("/")):
+        raise ValueError("invalid project directory")
     # A private app's scenario and fixtures are in its ignored directory, apart from its source.
     directory = app / "private" if private else app
     doc, data = manifest(directory)
@@ -398,7 +400,7 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
                                run.swift_sources(str(root / "conformance/ProbeKit/Sources"), "ProbeKit"))
     if status != 0:
         raise run.Stop(run.EXIT_FAILED, "ProbeKit did not build:\n" + run.shorten(output))
-    project = source / (GENERATED_PROJECT if doc["project"] == DESCRIPTION else doc["project"])
+    project = source / project_directory / (GENERATED_PROJECT if doc["project"] == DESCRIPTION else doc["project"])
     project_for(project, doc["target"], root / "oracle/OracleHost/Sources/AppScenario", kit, exchange, pin)
     udid = run.prepare_simulator(pin)
     # Data an earlier run left would keep the app from asking for its fixtures.
@@ -468,6 +470,7 @@ def main(argv):
     parser.add_argument("--steps", type=int, choices=range(1, 31))
     parser.add_argument("--screenshots", action="store_true")
     parser.add_argument("--private", action="store_true")
+    parser.add_argument("--project-directory", default="")
     args = parser.parse_args(argv)
     result = {"result": 1, "ok": False}
     try:
@@ -478,7 +481,8 @@ def main(argv):
         if differences:
             raise run.Stop(run.EXIT_ENVIRONMENT, "\n".join(differences))
         steps, scenario_digest, unmatched = execute(root, work, args.app, pin, args.steps, fixture=args.fixture, source_directory=args.source_directory,
-                                                    screenshots=args.screenshots, private=args.private)
+                                                    screenshots=args.screenshots, private=args.private,
+                                                    project_directory=args.project_directory)
         result.update(ok=True, exit=0, schema=run.RESULT_SCHEMA, oracle_env_sha256=digest,
                       scenario_sha256=scenario_digest, steps=steps, unmatched_requests=unmatched)
     except run.Stop as error:

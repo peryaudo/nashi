@@ -6,6 +6,7 @@
     tools/clone-apps --check                check apps/PINS.json and the clones that are there
     tools/clone-apps --verify               --check, and every pinned app is cloned and unmodified
     tools/clone-apps --remove <name> --reason <text>   take an app out of the targets
+    tools/clone-apps --project-directory <name>   print where the app's project is, from the root
     tools/clone-apps --root <dir>           use <dir> instead of this repository
     tools/clone-apps --self-test            run the unit tests
 
@@ -25,6 +26,14 @@ on github.com), and `status`, and by status the keys below. An optional `private
 where it is stated, marks an app whose repository is private; every app of PRIVATE_APPS states it.
 What is recorded from such an app stays out of git: its scenario, fixtures and recorded trees are in
 the ignored apps/<name>/private/ (oracle/README.md, "App scenario").
+
+An optional `project_directory` says where the app's project (its project.yml or .xcodeproj) lies
+when that is not the top of the repository: the path of a directory of the clone, relative to
+apps/<name>/src, of one line, its parts separated by `/`. No part is empty or begins with `.` (so
+the path is not absolute and has no `..`), and no symbolic link on the way leads out of the clone.
+The oracle's recording of the app, the generator of its Xcode project and tools/app-scenario take
+the project from that directory; the whole clone still goes to the recorder, since a project may
+name files beside its directory. tools/api-usage counts whole clones.
 
 - `pinned`: `commit`, the 40 lower-case hexadecimal digits of the commit the app was at when it
   was first cloned. The tool never changes it afterwards. Optional `packages` is a list of
@@ -94,8 +103,15 @@ a regular file, is over 1 MiB, is not the JSON described above (a repeated key, 
 extra key, a wrong order, a commit that is not 40 lower-case hexadecimal digits), holds an
 unpinned app, or holds a removed app that docs/known-gaps.md does not name; when git tracks a
 path at or below an apps/<name>/src, or does not ignore one; and when a clone that is there is
-not at its pin or lacks a submodule its tree records. Clones that are absent pass (a fresh
+not at its pin, lacks a submodule its tree records, or has no directory inside it at the app's
+`project_directory`. Clones that are absent pass (a fresh
 checkout has none); --verify fails on them too, and on tracked files changed in a clone.
+
+--project-directory
+-------------------
+Prints one line: apps/<name>/src, followed by the app's `project_directory` where it has one. It
+reads only the named app's entry, and fails for a name the file does not list, a value that is not
+as described above and, when the clone is there, a directory that --check would refuse.
 
 Exit status: 0; 1 for an app or a check that failed; 2 for a wrong command line; 3 when the tool
 itself could not do its work (git missing, an unreadable directory), reported as
@@ -308,6 +324,10 @@ def resolved(url, base):
     return base + "/" + url
 
 
+def valid_project_directory(value):
+    return valid_reason(value) and all(part and not part.startswith(".") for part in value.split("/"))
+
+
 class Failed(Exception):
     """One app, or one check, failed: a verdict."""
 
@@ -405,6 +425,11 @@ class Apps:
 
     def read_pins(self, missing_is_blank):
         """The entries of apps/PINS.json; Failed when the file is not what the docstring describes."""
+        document = self.read_document(missing_is_blank)
+        return self.blank() if document is None else self.validated(document)
+
+    def read_document(self, missing_is_blank):
+        """The JSON of apps/PINS.json; None for a missing file that counts as blank."""
         path = os.path.join(self.root, PINS)
         for directory in ("apps",):
             kind = kind_of(os.path.join(self.root, directory))
@@ -413,7 +438,7 @@ class Apps:
         kind = kind_of(path)
         if kind == "absent":
             if missing_is_blank:
-                return self.blank()
+                return None
             raise Failed("%s is missing; run tools/clone-apps" % PINS)
         if kind != "file":
             raise Failed("%s is not a regular file (%s)" % (PINS, kind))
@@ -427,10 +452,9 @@ class Apps:
             raise Failed("%s is over %d bytes" % (PINS, MAX_PINS_BYTES))
 
         try:
-            document = json.loads(data.decode("utf-8"), object_pairs_hook=no_repeats, parse_constant=no_constant)
+            return json.loads(data.decode("utf-8"), object_pairs_hook=no_repeats, parse_constant=no_constant)
         except (ValueError, RecursionError) as error:
             raise Failed("%s is not valid JSON (%s)" % (PINS, str(error)[:200]))
-        return self.validated(document)
 
     def validated(self, document):
         def bad(message):
@@ -459,7 +483,7 @@ class Apps:
             if repository in self.private_apps and "private" not in entry:
                 raise bad("%s (%s) has a private repository and must have private true" % (where, name))
             required = {"index", "name", "repository", "status"}
-            optional = {"private"}
+            optional = {"private", "project_directory"}
             if status == "pinned":
                 required.add("commit")
                 optional.update(("packages", "packageDefect"))
@@ -467,13 +491,16 @@ class Apps:
                 required.add("reason")
                 optional.update(("commit", "packages", "packageDefect"))
             keys = set(entry)
-            stated = optional - {"private"}
+            stated = optional - {"private", "project_directory"}
             if not required <= keys or not keys <= required | optional:
                 raise bad("%s (%s) must have the keys %s%s" % (
                     where, name, ", ".join(sorted(required)),
                     " and may have " + ", ".join(sorted(stated)) if stated else ""))
             if "commit" in entry and not (isinstance(entry["commit"], str) and COMMIT.match(entry["commit"])):
                 raise bad("%s (%s) has a commit that is not 40 lower-case hexadecimal digits" % (where, name))
+            if "project_directory" in entry and not valid_project_directory(entry["project_directory"]):
+                raise bad("%s (%s) has a project_directory that is not a relative path of directories in its clone, "
+                          "without `..` and hidden names" % (where, name))
             if status == "removed" and not valid_reason(entry["reason"]):
                 raise bad("%s (%s) needs a reason of one line, at most %d characters" % (where, name, MAX_REASON))
             if "packageDefect" in entry and not valid_defect(entry["packageDefect"]):
@@ -501,7 +528,7 @@ class Apps:
         self.validated({"schema": SCHEMA, "apps": entries})
         ordered = []
         for entry in entries:
-            ordered.append({k: entry[k] for k in ("index", "name", "repository", "status", "private", "commit", "reason", "packages", "packageDefect")
+            ordered.append({k: entry[k] for k in ("index", "name", "repository", "status", "private", "commit", "project_directory", "reason", "packages", "packageDefect")
                             if k in entry})
         data = (json.dumps({"schema": SCHEMA, "apps": ordered}, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
         directory = os.path.join(self.root, "apps")
@@ -652,6 +679,49 @@ class Apps:
             raise Failed("%s: git checkout of %s failed (%s)" % (shown, commit, last_line(err)))
         if self.state_at(source, shown) != ("at", commit):
             raise Failed("%s is not at %s after the checkout" % (shown, commit))
+
+    # --- the directory of the project
+
+    def has_entries(self, name):
+        """Whether apps/<name>/src, a directory, holds anything; an empty one is no clone."""
+        try:
+            return bool(os.listdir(self.source(name)))
+        except OSError as error:
+            raise ToolError("cannot list apps/%s/src (%s)" % (name, type(error).__name__))
+
+    def verify_project_directory(self, name, relative):
+        """Failed unless `relative` is a directory of the app's clone, reached by no link out of it."""
+        shown = "apps/%s/src/%s" % (name, relative)
+        try:
+            top = os.path.realpath(self.source(name), strict=True)
+            there = os.path.realpath(os.path.join(self.source(name), relative), strict=True)
+        except PermissionError as error:
+            raise ToolError("cannot examine %s (%s)" % (shown, type(error).__name__))
+        except OSError as error:
+            raise Failed("%s, the project_directory of %s, cannot be followed (%s)" % (shown, name, type(error).__name__))
+        if there != top and not there.startswith(top + os.sep):
+            raise Failed("%s, the project_directory of %s, leads out of the clone" % (shown, name))
+        if kind_of(there) != "directory":
+            raise Failed("%s, the project_directory of %s, is not a directory" % (shown, name))
+
+    def project_directory(self, name, out, err):
+        document = self.read_document(missing_is_blank=False)
+        entries = document.get("apps") if isinstance(document, dict) else None
+        if not isinstance(entries, list) or not all(isinstance(entry, dict) for entry in entries):
+            raise Failed("%s does not list the apps" % PINS)
+        found = [entry for entry in entries if entry.get("name") == name]
+        if len(found) != 1 or not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+            raise Failed("%s does not list one app named %s" % (PINS, name))
+        path = "apps/%s/src" % name
+        if "project_directory" in found[0]:
+            relative = found[0]["project_directory"]
+            if not valid_project_directory(relative):
+                raise Failed("%s gives %s a project_directory that is not a relative path of directories" % (PINS, name))
+            if self.place(name) == "directory" and self.has_entries(name):
+                self.verify_project_directory(name, relative)
+            path += "/" + relative
+        out.write(path + "\n")
+        return 0
 
     # --- the submodules of one clone
 
@@ -1080,6 +1150,8 @@ class Apps:
                 if head != entry["commit"]:
                     raise Failed("apps/%s/src is at %s, not at the pinned %s" % (name, head, entry["commit"]))
                 self.complete(entry, False)
+                if "project_directory" in entry:
+                    self.verify_project_directory(name, entry["project_directory"])
                 self.packages(entry, verify=need_clones)
                 if need_clones:
                     self.unmodified(name)
@@ -1137,6 +1209,7 @@ def main(argv, out=None, err=None):
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--remove")
     parser.add_argument("--reason")
+    parser.add_argument("--project-directory", metavar="NAME")
     parser.add_argument("--self-test", action="store_true")
     options = parser.parse_args(argv)
     if options.self_test:
@@ -1152,6 +1225,8 @@ def main(argv, out=None, err=None):
         parser.error("--check, --verify, and --remove do not go together")
     if (options.check or options.verify or options.remove is not None) and options.names:
         parser.error("--check, --verify, and --remove take no app names")
+    if options.project_directory is not None and (any(modes) or options.names):
+        parser.error("--project-directory takes the one app it names and no other mode")
     if (options.remove is None) != (options.reason is None):
         parser.error("--remove and --reason go together")
     if kind_of(options.root) != "directory":
@@ -1160,6 +1235,8 @@ def main(argv, out=None, err=None):
     try:
         if options.remove is not None:
             return apps.remove(options.remove, options.reason, out, err)
+        if options.project_directory is not None:
+            return apps.project_directory(options.project_directory, out, err)
         if options.check or options.verify:
             return apps.check(options.verify, out, err)
         return apps.clone(options.names, out, err)
@@ -1311,6 +1388,90 @@ class SelfTest(unittest.TestCase):
         status, out, err = self.call(method, argument)
         self.assertEqual((status, out), (1, []))
         self.assertEqual(err, ["clone-apps: " + line for line in expected])
+
+    # --- the directory of the project
+
+    def with_project_directory(self, relative):
+        document = self.pins()
+        document["apps"][0]["project_directory"] = relative
+        self.put_pins(document)
+
+    def ask(self, name):
+        """(exit status, standard output, standard error) of --project-directory."""
+        import io
+        out, err = io.StringIO(), io.StringIO()
+        status = main(["--root", self.root, "--project-directory", name], out, err)
+        return status, out.getvalue(), err.getvalue()
+
+    def test_the_project_directory_of_an_app_is_printed_from_the_root_and_checked(self):
+        os.makedirs(os.path.join(self.top, "remotes", "one/alpha", "ios"))
+        self.remote_commit("one/alpha", "ios/project.yml", "name: A\n")
+        self.clone_all()
+        self.assertEqual(self.ask("alpha"), (0, "apps/alpha/src\n", ""))
+        self.with_project_directory("ios")
+        self.assertEqual(self.ask("alpha"), (0, "apps/alpha/src/ios\n", ""))
+        self.assertEqual(self.ask("ios"), (0, "apps/ios/src\n", ""))
+        self.assertEqual(self.call("check", False)[0], 0)
+        # A rewrite of the file keeps the field.
+        self.apps.write_pins(self.apps.read_pins(False))
+        self.assertEqual(self.pins()["apps"][0]["project_directory"], "ios")
+
+    def test_a_project_directory_that_is_not_in_the_clone_fails_the_check(self):
+        self.clone_all()
+        source = os.path.join(self.root, "apps", "alpha", "src")
+        outside = os.path.join(self.top, "outside")
+        os.makedirs(os.path.join(outside, "below"))
+        os.makedirs(os.path.join(source, "real"))
+        for link, target in (("out", outside), ("round", "round"), ("in", "real")):
+            os.symlink(target, os.path.join(source, link))
+        for relative, said in (("absent", "cannot be followed"), ("App.swift", "is not a directory"),
+                               ("out", "leads out of the clone"), ("out/below", "leads out of the clone"),
+                               ("round", "cannot be followed")):
+            with self.subTest(relative):
+                self.with_project_directory(relative)
+                status, out, err = self.ask("alpha")
+                self.assertEqual((status, out), (1, ""))
+                self.assertIn(said, err)
+                status, _, errors = self.call("check", False)
+                self.assertEqual(status, 1)
+                self.assertIn(said, "\n".join(errors))
+        self.with_project_directory("in")
+        self.assertEqual(self.ask("alpha"), (0, "apps/alpha/src/in\n", ""))
+        self.assertEqual(self.call("check", False)[0], 0)
+
+    def test_a_project_directory_is_a_plain_relative_path(self):
+        self.clone_all()
+        for relative in ("", ".", "..", "a/..", "../a", "/a", "a/", "a//b", ".git", "a/.hidden", " a", "a\n", 1, None):
+            with self.subTest(relative=relative):
+                self.with_project_directory(relative)
+                self.assertEqual(self.ask("alpha")[:2], (1, ""))
+                status, _, err = self.call("check", False)
+                self.assertEqual(status, 1)
+                self.assertIn("project_directory", "\n".join(err))
+        source = os.path.join(self.root, "apps", "alpha", "src")
+        os.rename(source, source + "-away")
+        self.with_project_directory("nowhere")
+        # Without a clone there is nothing to verify the path against.
+        self.assertEqual(self.ask("alpha"), (0, "apps/alpha/src/nowhere\n", ""))
+
+    def test_the_project_directory_of_an_unlisted_app_or_a_broken_file_is_no_answer(self):
+        self.clone_all()
+        self.assertEqual(self.ask("delta")[:2], (1, ""))
+        for broken in ("{", "[]", '{"apps": 1}'):
+            self.put_pins(broken)
+            self.assertEqual(self.ask("alpha")[:2], (1, ""), broken)
+
+    def test_project_directory_goes_with_no_other_mode_or_name(self):
+        for extra in (["--check"], ["--verify"], ["alpha"]):
+            with self.subTest(extra=extra), self.assertRaises(SystemExit) as stopped, \
+                    unittest.mock.patch("sys.stderr"):
+                main(["--root", self.root, "--project-directory", "alpha", *extra])
+            self.assertEqual(stopped.exception.code, 2)
+
+    def test_the_project_directory_of_the_private_app_is_recorded(self):
+        with open(os.path.join(ROOT, PINS), encoding="utf-8") as f:
+            found = {e["name"]: e["project_directory"] for e in json.load(f)["apps"] if "project_directory" in e}
+        self.assertEqual(found, {"fizzlemo-ios": "app"})
 
     # --- the list
 
