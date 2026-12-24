@@ -25939,6 +25939,964 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/background(in:fillstyle:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/OverlaysAndBackgrounds/compile_View_background_default_insettable_shape"
+    },
+    {
+      "name": "Animation.easeIn",
+      "kind": "property",
+      "declaration": "static var easeIn: Animation { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/easein",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_curves"
+    },
+    {
+      "name": "Animation.easeIn(duration:)",
+      "kind": "method",
+      "declaration": "static func easeIn(duration: TimeInterval) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/easein(duration:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_curves"
+    },
+    {
+      "name": "Animation.easeOut",
+      "kind": "property",
+      "declaration": "static var easeOut: Animation { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/easeout",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_curves"
+    },
+    {
+      "name": "Animation.easeOut(duration:)",
+      "kind": "method",
+      "declaration": "static func easeOut(duration: TimeInterval) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/easeout(duration:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_curves"
+    },
+    {
+      "name": "Animation.easeInOut",
+      "kind": "property",
+      "declaration": "static var easeInOut: Animation { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/easeinout",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_curves"
+    },
+    {
+      "name": "Animation.timingCurve(_:_:_:_:duration:)",
+      "kind": "method",
+      "declaration": "static func timingCurve(_ p1x: Double, _ p1y: Double, _ p2x: Double, _ p2y: Double, duration: TimeInterval = 0.35) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/timingcurve(_:_:_:_:duration:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_curves"
+    },
+    {
+      "name": "Animation.spring",
+      "kind": "property",
+      "declaration": "static var spring: Animation { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/spring",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.spring(response:dampingFraction:blendDuration:)",
+      "kind": "method",
+      "declaration": "static func spring(response: Double = 0.5, dampingFraction: Double = 0.825, blendDuration: TimeInterval = 0) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/spring(response:dampingfraction:blendduration:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.spring(duration:bounce:blendDuration:)",
+      "kind": "method",
+      "declaration": "static func spring(duration: TimeInterval = 0.5, bounce: Double = 0.0, blendDuration: Double = 0) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.interactiveSpring",
+      "kind": "property",
+      "declaration": "static var interactiveSpring: Animation { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/interactivespring",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.interactiveSpring(response:dampingFraction:blendDuration:)",
+      "kind": "method",
+      "declaration": "static func interactiveSpring(response: Double = 0.15, dampingFraction: Double = 0.86, blendDuration: TimeInterval = 0.25) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/interactivespring(response:dampingfraction:blendduration:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.interactiveSpring(duration:extraBounce:blendDuration:)",
+      "kind": "method",
+      "declaration": "static func interactiveSpring(duration: TimeInterval = 0.15, extraBounce: Double = 0.0, blendDuration: TimeInterval = 0.25) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/interactivespring(duration:extrabounce:blendduration:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.interpolatingSpring",
+      "kind": "property",
+      "declaration": "static var interpolatingSpring: Animation { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/interpolatingspring",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.interpolatingSpring(duration:bounce:initialVelocity:)",
+      "kind": "method",
+      "declaration": "static func interpolatingSpring(duration: TimeInterval = 0.5, bounce: Double = 0.0, initialVelocity: Double = 0.0) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/interpolatingspring(duration:bounce:initialvelocity:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.interpolatingSpring(mass:stiffness:damping:initialVelocity:)",
+      "kind": "method",
+      "declaration": "static func interpolatingSpring(mass: Double = 1.0, stiffness: Double, damping: Double, initialVelocity: Double = 0.0) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/interpolatingspring(mass:stiffness:damping:initialvelocity:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.bouncy",
+      "kind": "property",
+      "declaration": "static var bouncy: Animation { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/bouncy",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.bouncy(duration:extraBounce:)",
+      "kind": "method",
+      "declaration": "static func bouncy(duration: TimeInterval = 0.5, extraBounce: Double = 0.0) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/bouncy(duration:extrabounce:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.smooth",
+      "kind": "property",
+      "declaration": "static var smooth: Animation { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/smooth",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.smooth(duration:extraBounce:)",
+      "kind": "method",
+      "declaration": "static func smooth(duration: TimeInterval = 0.5, extraBounce: Double = 0.0) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/smooth(duration:extrabounce:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.snappy",
+      "kind": "property",
+      "declaration": "static var snappy: Animation { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/snappy",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.snappy(duration:extraBounce:)",
+      "kind": "method",
+      "declaration": "static func snappy(duration: TimeInterval = 0.5, extraBounce: Double = 0.0) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/snappy(duration:extrabounce:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_springs"
+    },
+    {
+      "name": "Animation.speed(_:)",
+      "kind": "method",
+      "declaration": "func speed(_ speed: Double) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/speed(_:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_modifiers"
+    },
+    {
+      "name": "Animation.repeatCount(_:autoreverses:)",
+      "kind": "method",
+      "declaration": "func repeatCount(_ repeatCount: Int, autoreverses: Bool = true) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/repeatcount(_:autoreverses:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_modifiers"
+    },
+    {
+      "name": "Animation.repeatForever(autoreverses:)",
+      "kind": "method",
+      "declaration": "func repeatForever(autoreverses: Bool = true) -> Animation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/repeatforever(autoreverses:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_animation_modifiers"
+    },
+    {
+      "name": "View.animation(_:value:)",
+      "kind": "method",
+      "declaration": "nonisolated func animation<V>(_ animation: Animation?, value: V) -> some View where V : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/animation(_:value:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Animations/compile_animation_modifiers"
+    },
+    {
+      "name": "Transaction.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/transaction/init()",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_transaction"
+    },
+    {
+      "name": "Transaction.init(animation:)",
+      "kind": "init",
+      "declaration": "init(animation: Animation?)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/transaction/init(animation:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_transaction"
+    },
+    {
+      "name": "Transaction.animation",
+      "kind": "property",
+      "declaration": "var animation: Animation? { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/transaction/animation",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_transaction"
+    },
+    {
+      "name": "Transaction.disablesAnimations",
+      "kind": "property",
+      "declaration": "var disablesAnimations: Bool { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/transaction/disablesanimations",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_transaction"
+    },
+    {
+      "name": "withTransaction(_:_:)",
+      "kind": "function",
+      "declaration": "func withTransaction<Result>(_ transaction: Transaction, _ body: () throws -> Result) rethrows -> Result",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/withtransaction(_:_:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_transaction"
+    },
+    {
+      "name": "withTransaction(_:_:_:)",
+      "kind": "function",
+      "declaration": "func withTransaction<R, V>(_ keyPath: WritableKeyPath<Transaction, V>, _ value: V, _ body: () throws -> R) rethrows -> R",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/withtransaction(_:_:_:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_transaction"
+    },
+    {
+      "name": "Animation.init(_:)",
+      "kind": "init",
+      "declaration": "init<A>(_ base: A) where A : CustomAnimation",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/init(_:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "Animation.animate(value:time:context:)",
+      "kind": "method",
+      "declaration": "func animate<V>(value: V, time: TimeInterval, context: inout AnimationContext<V>) -> V? where V : VectorArithmetic",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animation/animate(value:time:context:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "CustomAnimation",
+      "kind": "protocol",
+      "declaration": "@preconcurrency protocol CustomAnimation : Hashable, Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/customanimation",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CustomAnimation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CustomAnimation : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/customanimation",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "CustomAnimation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CustomAnimation : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/customanimation",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "CustomAnimation.animate(value:time:context:)",
+      "kind": "method",
+      "declaration": "nonisolated func animate<V>(value: V, time: TimeInterval, context: inout AnimationContext<V>) -> V? where V : VectorArithmetic",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/customanimation/animate(value:time:context:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "CustomAnimation.velocity(value:time:context:)",
+      "kind": "method",
+      "declaration": "nonisolated func velocity<V>(value: V, time: TimeInterval, context: AnimationContext<V>) -> V? where V : VectorArithmetic",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/customanimation/velocity(value:time:context:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "CustomAnimation.shouldMerge(previous:value:time:context:)",
+      "kind": "method",
+      "declaration": "nonisolated func shouldMerge<V>(previous: Animation, value: V, time: TimeInterval, context: inout AnimationContext<V>) -> Bool where V : VectorArithmetic",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/customanimation/shouldmerge(previous:value:time:context:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "AnimationContext",
+      "kind": "struct",
+      "declaration": "struct AnimationContext<Value> where Value : VectorArithmetic",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationcontext",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AnimationContext.withState(_:)",
+      "kind": "method",
+      "declaration": "func withState<T>(_ state: AnimationState<T>) -> AnimationContext<T> where T : VectorArithmetic",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationcontext/withstate(_:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "AnimationState",
+      "kind": "struct",
+      "declaration": "struct AnimationState<Value> where Value : VectorArithmetic",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationstate",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AnimationState.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationstate/init()",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "VectorArithmetic",
+      "kind": "protocol",
+      "declaration": "protocol VectorArithmetic : AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation",
+      "membersTranscribed": false
+    },
+    {
+      "name": "VectorArithmetic:AdditiveArithmetic",
+      "kind": "conformance",
+      "declaration": "extension VectorArithmetic : AdditiveArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "VectorArithmetic:Equatable",
+      "kind": "conformance",
+      "declaration": "extension VectorArithmetic : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "VectorArithmetic.magnitudeSquared",
+      "kind": "property",
+      "declaration": "var magnitudeSquared: Double { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic/magnitudesquared",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "VectorArithmetic.scale(by:)",
+      "kind": "method",
+      "declaration": "mutating func scale(by rhs: Double)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic/scale(by:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "Double:VectorArithmetic",
+      "kind": "conformance",
+      "declaration": "extension Double : VectorArithmetic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/double",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "Double.magnitudeSquared",
+      "kind": "property",
+      "declaration": "var magnitudeSquared: Double { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic/magnitudesquared",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "Double.scale(by:)",
+      "kind": "method",
+      "declaration": "mutating func scale(by rhs: Double)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic/scale(by:)",
+      "area": "SwiftUI/Animations",
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
+    },
+    {
+      "name": "View.scaleEffect(_:anchor:)",
+      "kind": "method",
+      "declaration": "nonisolated func scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scaleeffect(_:anchor:)-pmi7",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Animations/compile_scale_effect"
+    },
+    {
+      "name": "View.scaleEffect(x:y:anchor:)",
+      "kind": "method",
+      "declaration": "nonisolated func scaleEffect(x: CGFloat = 1.0, y: CGFloat = 1.0, anchor: UnitPoint = .center) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scaleeffect(x:y:anchor:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Animations/compile_scale_effect"
     }
   ]
 }

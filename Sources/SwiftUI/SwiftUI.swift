@@ -43,23 +43,6 @@ public enum PreviewLayout: Sendable {
 
 public protocol Animatable {}
 
-@frozen public struct Animation: CustomDebugStringConvertible, CustomReflectable, CustomStringConvertible, Equatable, Hashable, Sendable {
-    @usableFromInline internal indirect enum Curve: Hashable, Sendable {
-        case standard, linear(TimeInterval), easeInOut(TimeInterval), delayed(Curve, TimeInterval)
-    }
-    @usableFromInline internal let curve: Curve
-    public static var `default`: Animation { Animation(curve: .standard) }
-    public static var linear: Animation { linear(duration: 0.35) }
-    public static func linear(duration: TimeInterval) -> Animation { Animation(curve: .linear(duration)) }
-    public static func easeInOut(duration: TimeInterval) -> Animation { Animation(curve: .easeInOut(duration)) }
-    public func delay(_ delay: TimeInterval) -> Animation { Animation(curve: .delayed(curve, delay)) }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { lhs.curve == rhs.curve }
-    public nonisolated func hash(into hasher: inout Hasher) { hasher.combine(curve) }
-    public nonisolated var description: String { nashiUnimplemented("Animation.description") }
-    public nonisolated var debugDescription: String { nashiUnimplemented("Animation.debugDescription") }
-    public nonisolated var customMirror: Mirror { nashiUnimplemented("Animation.customMirror") }
-}
-
 @frozen public nonisolated struct AnyView {
     @usableFromInline internal let value: any View
     @usableFromInline internal let branch: Int?
@@ -202,8 +185,6 @@ public struct DefaultNavigationViewStyle: NavigationViewStyle {
 public nonisolated struct Divider {
     public nonisolated init() {}
 }
-
-@frozen public struct Transaction {}
 
 public protocol DynamicProperty {
     mutating func update()
@@ -1337,10 +1318,6 @@ extension Binding: RandomAccessCollection where Value: MutableCollection & Rando
 }
 
 extension Environment: @unchecked Sendable where Value: Sendable {}
-
-
-
-public func withAnimation<Result>(_ animation: Animation? = .default, _ body: () throws -> Result) rethrows -> Result { try body() }
 
 @freestanding(declaration) public macro Preview(_ name: String? = nil, @ViewBuilder body: @escaping @MainActor () -> any View) = #externalMacro(module: "NashiSwiftUIMacros", type: "PreviewMacro")
 
