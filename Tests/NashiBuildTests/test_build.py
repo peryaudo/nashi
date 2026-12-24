@@ -3455,6 +3455,52 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
             self.assertEqual([line.removeprefix(prefix) for line in log.decode().splitlines()
                               if line.startswith(prefix)], recorded)
 
+    def test_resource_kinds_match_the_recorded_launch(self):
+        app = REPOSITORY / "Tests/ResourceKindsApp"
+        recorded = json.loads((app / "recorded-launch.json").read_bytes())["lines"]
+        with tempfile.TemporaryDirectory(prefix="nashi-resource-kinds-") as scratch:
+            source = Path(scratch) / "src"
+            shutil.copytree(app / "src", source, ignore=shutil.ignore_patterns(".build"))
+            started = subprocess.run([REPOSITORY / "nashi", "run", source, "--json"], cwd=scratch,
+                                     capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(started.returncode, 0, started.stdout + started.stderr)
+            session = Path(scratch) / ".nashi/sessions" / json.loads(started.stdout)["session"]
+            pid = int((session / "pid").read_text())
+            try:
+                deadline = time.monotonic() + HANG_LIMIT
+                while b"NASHI_LAUNCH_ACTIVE\n" not in (log := (session / "output.log").read_bytes()):
+                    self.assertLess(time.monotonic(), deadline, log)
+                    time.sleep(0.05)
+            finally:
+                os.kill(pid, signal.SIGKILL)
+            prefix = "NASHI_LAUNCH: "
+            self.assertEqual([line.removeprefix(prefix) for line in log.decode().splitlines()
+                              if line.startswith(prefix)], recorded)
+
+    def test_resource_compiler_writes_property_lists_in_binary_form(self):
+        compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
+        with tempfile.TemporaryDirectory(prefix="nashi-property-lists-") as scratch:
+            root = Path(scratch)
+            value = {"b": [1.5, True, b"\0"], "a": "text"}
+            (root / "en.lproj").mkdir()
+            names = ("xml.plist", "en.lproj/binary.plist")
+            (root / names[0]).write_bytes(plistlib.dumps(value))
+            (root / names[1]).write_bytes(plistlib.dumps(value, fmt=plistlib.FMT_BINARY))
+            bundle = root / "App.app"
+            bundle.mkdir()
+            compile_resources([root / name for name in names], bundle, {})
+            for name in names:
+                data = (bundle / name).read_bytes()
+                self.assertEqual(data[:8], b"bplist00")
+                self.assertEqual(plistlib.loads(data), value)
+            for index, data in enumerate((b"not a list", b"<?xml version='1.0'?><plist><dict>",
+                                          b"<plist><integer>99999999999999999999999</integer></plist>")):
+                broken = root / f"broken{index}.plist"
+                broken.write_bytes(data)
+                with self.subTest(data=data), self.assertRaisesRegex(ValueError, broken.name):
+                    compile_resources([broken], bundle, {})
+                self.assertFalse((bundle / broken.name).exists())
+
     def test_resource_compiler_compiles_image_sets_and_loose_images(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
         png = b"\x89PNG\r\n\x1a\n" + b"payload"

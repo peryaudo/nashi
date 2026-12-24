@@ -8,7 +8,7 @@ function accepts the paths produced by the Xcode project plan (see
 `docs/spec/nashi/XcodeProjReader.md`), as an Xcode target's build does.
 Resources are written to the staged app bundle before publishing it.
 
-A plain file among an Xcode target's resources is copied unchanged to the
+A plain file among an Xcode target's resources is copied to the
 bundle's root, wherever it lies in the project; one that lies directly in an
 `.lproj` directory goes into a directory of that name. A folder reference is
 copied with its name and everything in it, hidden files too. Plain files are
@@ -18,12 +18,19 @@ converts (storyboards, `.strings`, Core Data models, ...) and a suffix that is
 not listed fail, as do a loose `Info.plist` and a `.bundle`. Entries that are
 not regular files or directories, two names that differ only in case, and a
 name already taken at its place (by another resource, `Info.plist`, Nashi's own
-directories or the executable) fail. A `project.yml` source marked `optional`
+directories or the executable) fail. A `.plist` file is written in binary
+form, with its keys in the file's order; one that cannot be read fails. Every
+other plain file, and what a folder reference holds, is copied unchanged. A `project.yml` source marked `optional`
 whose path does not exist is skipped (`docs/spec/nashi/XcodeGenProject.md`).
 
-The places are checked against Xcode's by the test app `Tests/ResourceKindsApp`,
-which logs at launch where `Bundle` finds each file, what the bundle holds and
-what `UIImage(named:)` gives.
+The oracle's recording of the test app `Tests/ResourceKindsApp`
+(`Tests/ResourceKindsApp/recorded-launch.json`), whose lines the target's launch
+log equals, shows: the files are at the bundle's root and not under their
+project directories; a localized file is in its `.lproj` directory; a folder
+reference keeps its name and inner paths; no catalog is in the bundle; a
+`.plist` file begins `bplist` (54 bytes for the app's one-key list) while the
+JSON, text, CSV and JPEG files and a PNG inside the folder reference keep their
+length and first bytes.
 
 This is Nashi's bundle representation. The producer is `compile_resources` in
 `nashi`. The resource lookup test in `Tests/NashiBuildTests/test_build.py`
@@ -67,8 +74,9 @@ lookup.
   the app does not specify one. Foundation's `Bundle` already reads this table
   format (see `docs/spec/Foundation/LocalizedStrings.md`).
 
-Not probed, for plain files and images: a binary or converted form of a `.plist`
-or `.png` that Xcode may write (an app comparing the bytes of each), two files of
+Not probed, for plain files and images: a converted form of a loose `.png`, a
+`.plist` inside a folder reference or an `.xcprivacy` file (an app comparing
+their bytes), the key order of a binary property list, two files of
 one name in different directories of the project, a suffix in upper case, a
 localized folder reference, and an image set holding an unscaled variant beside
 a scaled one of the same appearance (diagnosed here).

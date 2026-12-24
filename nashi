@@ -19,6 +19,7 @@ import sys
 import tempfile
 import time
 import uuid
+from xml.parsers.expat import ExpatError
 
 
 class SessionNotFound(ValueError):
@@ -1576,6 +1577,14 @@ def copy_resource(path, bundle):
         raise ValueError(f"{path}: another resource has the bundle path {path.name}")
     if folder:
         copy_folder(path, destination / path.name)
+    elif path.suffix == ".plist":
+        # Xcode puts a property list into the bundle in binary form.
+        try:
+            value = plistlib.loads(regular_file(path).read_bytes())
+            data = plistlib.dumps(value, fmt=plistlib.FMT_BINARY, sort_keys=False)
+        except (ValueError, ExpatError) as error:
+            raise ValueError(f"{path}: malformed property list: {error}") from error
+        (destination / path.name).write_bytes(data)
     else:
         shutil.copyfile(regular_file(path), destination / path.name)
 

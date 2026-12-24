@@ -624,6 +624,12 @@ here by their labels):
 - Of a set without the screen's scale, the largest is taken (`named OneTwo`, `named One`).
 - The image's scale is the file's. Its rendering mode is `alwaysTemplate` or `alwaysOriginal`
   for that rendering intent, otherwise `automatic` (`named Template`, `named Original`).
+- A variant of a set that names no scale gives an image of scale 1, also a PNG, JPEG or template
+  one and a set with a dark variant (`Tests/ResourceKindsApp/recorded-launch.json`: `named Single`,
+  `named SingleJpeg`, `named SingleTemplate`, `light SingleDark`, `dark SingleDark`).
+- A loose `.jpg` file is not found without its suffix (`named photo`, `named scaled`); with it, it
+  is, and `name.jpg` also finds `name@2x.jpg`, at scale 2 (same recording: `named photo.jpg`,
+  `named scaled.jpg`, `named scaled@2x.jpg`).
 - Under a dark trait collection the dark variant is taken, even at a smaller scale than the
   set's other files (`dark Adaptive`, `dark SparseDark`); a set without one gives the any
   variant (`dark Full`). Under light the light variant is taken before the any one
@@ -637,9 +643,7 @@ Rules of the target that the recording does not decide:
 - A name part that is empty, `.` or `..`, or a name holding U+0000, finds nothing. Names are
   matched with their case.
 - A file without a suffix has scale 1; `name@1x.png` is tried after `name.png`.
-- A `.jpg` or `.jpeg` file is found only when the name states that suffix, with the same scale
-  suffixes. `Tests/ResourceKindsApp` asks with and without it, and for image sets that name no
-  scale.
+- A `.jpeg` file is found like a `.jpg` one, only when the name states its suffix.
 - `name` and `name.png` are cached apart, so they give two objects. The target never purges.
 - `init(named:in:with:)` with a configuration, and these initializers on a subclass of
   `UIImage`, stop with `nashiUnimplemented`.
