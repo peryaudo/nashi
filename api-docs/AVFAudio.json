@@ -8003,7 +8003,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_configuration",
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options",
       "membersTranscribed": true
     },
     {
@@ -8014,7 +8014,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionActivationOptions:Equatable",
@@ -8024,7 +8024,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionActivationOptions:ExpressibleByArrayLiteral",
@@ -8034,7 +8034,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionActivationOptions:OptionSet",
@@ -8044,7 +8044,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionActivationOptions:RawRepresentable",
@@ -8054,7 +8054,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionActivationOptions:Sendable",
@@ -8064,7 +8064,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionActivationOptions:SendableMetatype",
@@ -8074,7 +8074,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionActivationOptions:SetAlgebra",
@@ -8084,7 +8084,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionActivationOptions.init(rawValue:)",
@@ -8094,7 +8094,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions/init(rawvalue:)",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_configuration"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionCapability",
@@ -8811,7 +8811,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_configuration",
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options",
       "membersTranscribed": true
     },
     {
@@ -8822,7 +8822,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionDeactivationOptions:Equatable",
@@ -8832,7 +8832,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionDeactivationOptions:ExpressibleByArrayLiteral",
@@ -8842,7 +8842,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionDeactivationOptions:OptionSet",
@@ -8852,7 +8852,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionDeactivationOptions:RawRepresentable",
@@ -8862,7 +8862,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionDeactivationOptions:Sendable",
@@ -8872,7 +8872,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionDeactivationOptions:SendableMetatype",
@@ -8882,7 +8882,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionDeactivationOptions:SetAlgebra",
@@ -8892,7 +8892,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionDeactivationOptions.init(rawValue:)",
@@ -8902,7 +8902,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions/init(rawvalue:)",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_configuration"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionDeactivationOptions.notifyOthersOnDeactivation",
@@ -10329,7 +10329,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_configuration"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     },
     {
       "name": "AVAudioSessionDeactivationOptions.rawValue",
@@ -10339,7 +10339,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
-      "compileProbe": "AVFAudio/AVAudioSession/compile_configuration"
+      "compileProbe": "AVFAudio/AVAudioSession/compile_activation_options"
     }
   ]
 }
