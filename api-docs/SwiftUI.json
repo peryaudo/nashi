@@ -31701,6 +31701,3287 @@
       "url": "https://developer.apple.com/documentation/swift/rangereplaceablecollection/remove(atoffsets:)",
       "area": "SwiftUI/ListStyling",
       "compileProbe": "SwiftUI/ListStyling/compile_offset_methods"
+    },
+    {
+      "name": "Canvas",
+      "kind": "struct",
+      "declaration": "nonisolated struct Canvas<Symbols> where Symbols : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/canvas",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Canvas:View",
+      "kind": "conformance",
+      "declaration": "extension Canvas : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/canvas",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas"
+    },
+    {
+      "name": "Canvas.init(opaque:colorMode:rendersAsynchronously:renderer:)",
+      "kind": "init",
+      "declaration": "nonisolated init(opaque: Bool = false, colorMode: ColorRenderingMode = .nonLinear, rendersAsynchronously: Bool = false, renderer: @escaping (inout GraphicsContext, CGSize) -> Void) where Symbols == EmptyView",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/canvas/init(opaque:colormode:rendersasynchronously:renderer:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas"
+    },
+    {
+      "name": "Canvas.body",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var body: Canvas<Symbols>.Body { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas",
+      "requirementOf": "View",
+      "note": "The member has no page under Canvas; the page is that of the View requirement. Availability is that of the entry Canvas:View."
+    },
+    {
+      "name": "ColorRenderingMode",
+      "kind": "enum",
+      "declaration": "enum ColorRenderingMode",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/colorrenderingmode",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ColorRenderingMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ColorRenderingMode : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/colorrenderingmode",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas"
+    },
+    {
+      "name": "ColorRenderingMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ColorRenderingMode : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/colorrenderingmode",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas"
+    },
+    {
+      "name": "ColorRenderingMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ColorRenderingMode : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/colorrenderingmode",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas"
+    },
+    {
+      "name": "ColorRenderingMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ColorRenderingMode : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/colorrenderingmode",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas"
+    },
+    {
+      "name": "ColorRenderingMode.nonLinear",
+      "kind": "case",
+      "declaration": "case nonLinear",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/colorrenderingmode/nonlinear",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas"
+    },
+    {
+      "name": "ColorRenderingMode.linear",
+      "kind": "case",
+      "declaration": "case linear",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/colorrenderingmode/linear",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas"
+    },
+    {
+      "name": "ColorRenderingMode.extendedLinear",
+      "kind": "case",
+      "declaration": "case extendedLinear",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/colorrenderingmode/extendedlinear",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_canvas"
+    },
+    {
+      "name": "GraphicsContext",
+      "kind": "struct",
+      "declaration": "@frozen struct GraphicsContext",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context",
+      "membersTranscribed": false
+    },
+    {
+      "name": "GraphicsContext.opacity",
+      "kind": "property",
+      "declaration": "var opacity: Double { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/opacity",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.blendMode",
+      "kind": "property",
+      "declaration": "var blendMode: GraphicsContext.BlendMode { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.property",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.transform",
+      "kind": "property",
+      "declaration": "var transform: CGAffineTransform { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/transform",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.clipBoundingRect",
+      "kind": "property",
+      "declaration": "var clipBoundingRect: CGRect { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipboundingrect",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.scaleBy(x:y:)",
+      "kind": "method",
+      "declaration": "mutating func scaleBy(x: CGFloat, y: CGFloat)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/scaleby(x:y:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.translateBy(x:y:)",
+      "kind": "method",
+      "declaration": "mutating func translateBy(x: CGFloat, y: CGFloat)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/translateby(x:y:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.rotate(by:)",
+      "kind": "method",
+      "declaration": "mutating func rotate(by angle: Angle)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/rotate(by:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.concatenate(_:)",
+      "kind": "method",
+      "declaration": "mutating func concatenate(_ matrix: CGAffineTransform)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/concatenate(_:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.clip(to:style:options:)",
+      "kind": "method",
+      "declaration": "mutating func clip(to path: Path, style: FillStyle = FillStyle(), options: GraphicsContext.ClipOptions = ClipOptions())",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clip(to:style:options:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.clipToLayer(opacity:options:content:)",
+      "kind": "method",
+      "declaration": "mutating func clipToLayer(opacity: Double = 1, options: GraphicsContext.ClipOptions = ClipOptions(), content: (inout GraphicsContext) throws -> Void) rethrows",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/cliptolayer(opacity:options:content:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.addFilter(_:options:)",
+      "kind": "method",
+      "declaration": "mutating func addFilter(_ filter: GraphicsContext.Filter, options: GraphicsContext.FilterOptions = FilterOptions())",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/addfilter(_:options:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_filters"
+    },
+    {
+      "name": "GraphicsContext.drawLayer(content:)",
+      "kind": "method",
+      "declaration": "func drawLayer(content: (inout GraphicsContext) throws -> Void) rethrows",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/drawlayer(content:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.fill(_:with:style:)",
+      "kind": "method",
+      "declaration": "func fill(_ path: Path, with shading: GraphicsContext.Shading, style: FillStyle = FillStyle())",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/fill(_:with:style:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.stroke(_:with:lineWidth:)",
+      "kind": "method",
+      "declaration": "func stroke(_ path: Path, with shading: GraphicsContext.Shading, lineWidth: CGFloat = 1)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/stroke(_:with:linewidth:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.stroke(_:with:style:)",
+      "kind": "method",
+      "declaration": "func stroke(_ path: Path, with shading: GraphicsContext.Shading, style: StrokeStyle)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/stroke(_:with:style:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_graphics_context"
+    },
+    {
+      "name": "GraphicsContext.resolve(_:)",
+      "kind": "method",
+      "declaration": "func resolve(_ image: Image) -> GraphicsContext.ResolvedImage",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolve(_:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.resolve(_:)",
+      "kind": "method",
+      "declaration": "func resolve(_ text: Text) -> GraphicsContext.ResolvedText",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolve(_:)-4dx65",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.draw(_:in:style:)",
+      "kind": "method",
+      "declaration": "func draw(_ image: GraphicsContext.ResolvedImage, in rect: CGRect, style: FillStyle = FillStyle())",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:in:style:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.draw(_:in:style:)",
+      "kind": "method",
+      "declaration": "func draw(_ image: Image, in rect: CGRect, style: FillStyle = FillStyle())",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:in:style:)-blhz",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.draw(_:at:anchor:)",
+      "kind": "method",
+      "declaration": "func draw(_ image: GraphicsContext.ResolvedImage, at point: CGPoint, anchor: UnitPoint = .center)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:at:anchor:)-1z5wt",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.draw(_:at:anchor:)",
+      "kind": "method",
+      "declaration": "func draw(_ image: Image, at point: CGPoint, anchor: UnitPoint = .center)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:at:anchor:)-7l217",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.draw(_:at:anchor:)",
+      "kind": "method",
+      "declaration": "func draw(_ text: GraphicsContext.ResolvedText, at point: CGPoint, anchor: UnitPoint = .center)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:at:anchor:)-6xr87",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.draw(_:at:anchor:)",
+      "kind": "method",
+      "declaration": "func draw(_ text: Text, at point: CGPoint, anchor: UnitPoint = .center)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:at:anchor:)-5dgmd",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.draw(_:in:)",
+      "kind": "method",
+      "declaration": "func draw(_ text: GraphicsContext.ResolvedText, in rect: CGRect)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:in:)-69ad8",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.draw(_:in:)",
+      "kind": "method",
+      "declaration": "func draw(_ text: Text, in rect: CGRect)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:in:)-5opqf",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.ResolvedImage",
+      "kind": "struct",
+      "declaration": "struct ResolvedImage",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedimage",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved",
+      "membersTranscribed": true
+    },
+    {
+      "name": "GraphicsContext.ResolvedImage.size",
+      "kind": "property",
+      "declaration": "var size: CGSize { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedimage/size",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.ResolvedImage.baseline",
+      "kind": "property",
+      "declaration": "let baseline: CGFloat",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedimage/baseline",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.ResolvedImage.shading",
+      "kind": "property",
+      "declaration": "var shading: GraphicsContext.Shading?",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedimage/shading",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.ResolvedText",
+      "kind": "struct",
+      "declaration": "struct ResolvedText",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedtext",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved",
+      "membersTranscribed": true
+    },
+    {
+      "name": "GraphicsContext.ResolvedText.shading",
+      "kind": "property",
+      "declaration": "var shading: GraphicsContext.Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedtext/shading",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.ResolvedText.measure(in:)",
+      "kind": "method",
+      "declaration": "func measure(in size: CGSize) -> CGSize",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedtext/measure(in:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.ResolvedText.firstBaseline(in:)",
+      "kind": "method",
+      "declaration": "func firstBaseline(in size: CGSize) -> CGFloat",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedtext/firstbaseline(in:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.ResolvedText.lastBaseline(in:)",
+      "kind": "method",
+      "declaration": "func lastBaseline(in size: CGSize) -> CGFloat",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedtext/lastbaseline(in:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_resolved"
+    },
+    {
+      "name": "GraphicsContext.Shading",
+      "kind": "struct",
+      "declaration": "struct Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading",
+      "membersTranscribed": false
+    },
+    {
+      "name": "GraphicsContext.Shading:Sendable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.Shading : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading"
+    },
+    {
+      "name": "GraphicsContext.Shading:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.Shading : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading"
+    },
+    {
+      "name": "GraphicsContext.Shading.color(_:)",
+      "kind": "method",
+      "declaration": "static func color(_ color: Color) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/color(_:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading"
+    },
+    {
+      "name": "GraphicsContext.Shading.color(_:red:green:blue:opacity:)",
+      "kind": "method",
+      "declaration": "static func color(_ colorSpace: Color.RGBColorSpace = .sRGB, red: Double, green: Double, blue: Double, opacity: Double = 1) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/color(_:red:green:blue:opacity:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading"
+    },
+    {
+      "name": "GraphicsContext.Shading.color(_:white:opacity:)",
+      "kind": "method",
+      "declaration": "static func color(_ colorSpace: Color.RGBColorSpace = .sRGB, white: Double, opacity: Double = 1) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/color(_:white:opacity:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading"
+    },
+    {
+      "name": "GraphicsContext.Shading.linearGradient(_:startPoint:endPoint:options:)",
+      "kind": "method",
+      "declaration": "static func linearGradient(_ gradient: Gradient, startPoint: CGPoint, endPoint: CGPoint, options: GraphicsContext.GradientOptions = GradientOptions()) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/lineargradient(_:startpoint:endpoint:options:)-21wfp",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading"
+    },
+    {
+      "name": "GraphicsContext.Shading.radialGradient(_:center:startRadius:endRadius:options:)",
+      "kind": "method",
+      "declaration": "static func radialGradient(_ gradient: Gradient, center: CGPoint, startRadius: CGFloat, endRadius: CGFloat, options: GraphicsContext.GradientOptions = GradientOptions()) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/radialgradient(_:center:startradius:endradius:options:)-95j2v",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading"
+    },
+    {
+      "name": "GraphicsContext.Shading.conicGradient(_:center:angle:options:)",
+      "kind": "method",
+      "declaration": "static func conicGradient(_ gradient: Gradient, center: CGPoint, angle: Angle = Angle(), options: GraphicsContext.GradientOptions = GradientOptions()) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/conicgradient(_:center:angle:options:)-2t9ds",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading"
+    },
+    {
+      "name": "GraphicsContext.Shading.style(_:)",
+      "kind": "method",
+      "declaration": "static func style<S>(_ style: S) -> GraphicsContext.Shading where S : ShapeStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/style(_:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading"
+    },
+    {
+      "name": "GraphicsContext.Shading.foreground",
+      "kind": "property",
+      "declaration": "static var foreground: GraphicsContext.Shading { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/foreground",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_shading"
+    },
+    {
+      "name": "GraphicsContext.Filter",
+      "kind": "struct",
+      "declaration": "struct Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_filters",
+      "membersTranscribed": false
+    },
+    {
+      "name": "GraphicsContext.Filter:Sendable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.Filter : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_filters"
+    },
+    {
+      "name": "GraphicsContext.Filter:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.Filter : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_filters"
+    },
+    {
+      "name": "GraphicsContext.Filter.blur(radius:options:)",
+      "kind": "method",
+      "declaration": "static func blur(radius: CGFloat, options: GraphicsContext.BlurOptions = BlurOptions()) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/blur(radius:options:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_filters"
+    },
+    {
+      "name": "GraphicsContext.Filter.shadow(color:radius:x:y:blendMode:options:)",
+      "kind": "method",
+      "declaration": "static func shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0, blendMode: GraphicsContext.BlendMode = .normal, options: GraphicsContext.ShadowOptions = ShadowOptions()) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/shadow(color:radius:x:y:blendmode:options:)",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_filters"
+    },
+    {
+      "name": "GraphicsContext.BlendMode",
+      "kind": "struct",
+      "declaration": "@frozen struct BlendMode",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes",
+      "membersTranscribed": true
+    },
+    {
+      "name": "GraphicsContext.BlendMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlendMode : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlendMode : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlendMode : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlendMode : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlendMode : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.normal",
+      "kind": "property",
+      "declaration": "static var normal: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/normal",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.darken",
+      "kind": "property",
+      "declaration": "static var darken: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/darken",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.multiply",
+      "kind": "property",
+      "declaration": "static var multiply: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/multiply",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.colorBurn",
+      "kind": "property",
+      "declaration": "static var colorBurn: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/colorburn",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.plusDarker",
+      "kind": "property",
+      "declaration": "static var plusDarker: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/plusdarker",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.lighten",
+      "kind": "property",
+      "declaration": "static var lighten: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/lighten",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.screen",
+      "kind": "property",
+      "declaration": "static var screen: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/screen",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.colorDodge",
+      "kind": "property",
+      "declaration": "static var colorDodge: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/colordodge",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.plusLighter",
+      "kind": "property",
+      "declaration": "static var plusLighter: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/pluslighter",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.overlay",
+      "kind": "property",
+      "declaration": "static var overlay: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/overlay",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.softLight",
+      "kind": "property",
+      "declaration": "static var softLight: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/softlight",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.hardLight",
+      "kind": "property",
+      "declaration": "static var hardLight: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/hardlight",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.difference",
+      "kind": "property",
+      "declaration": "static var difference: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/difference",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.exclusion",
+      "kind": "property",
+      "declaration": "static var exclusion: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/exclusion",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.hue",
+      "kind": "property",
+      "declaration": "static var hue: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/hue",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.saturation",
+      "kind": "property",
+      "declaration": "static var saturation: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/saturation",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.color",
+      "kind": "property",
+      "declaration": "static var color: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/color",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.luminosity",
+      "kind": "property",
+      "declaration": "static var luminosity: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/luminosity",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.clear",
+      "kind": "property",
+      "declaration": "static var clear: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/clear",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.copy",
+      "kind": "property",
+      "declaration": "static var copy: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/copy",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.sourceIn",
+      "kind": "property",
+      "declaration": "static var sourceIn: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/sourcein",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.sourceOut",
+      "kind": "property",
+      "declaration": "static var sourceOut: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/sourceout",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.sourceAtop",
+      "kind": "property",
+      "declaration": "static var sourceAtop: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/sourceatop",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.destinationOver",
+      "kind": "property",
+      "declaration": "static var destinationOver: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/destinationover",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.destinationIn",
+      "kind": "property",
+      "declaration": "static var destinationIn: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/destinationin",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.destinationOut",
+      "kind": "property",
+      "declaration": "static var destinationOut: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/destinationout",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.destinationAtop",
+      "kind": "property",
+      "declaration": "static var destinationAtop: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/destinationatop",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.xor",
+      "kind": "property",
+      "declaration": "static var xor: GraphicsContext.BlendMode { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct/xor",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: Int",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.BlendMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.ClipOptions",
+      "kind": "struct",
+      "declaration": "@frozen struct ClipOptions",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "membersTranscribed": true
+    },
+    {
+      "name": "GraphicsContext.ClipOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ClipOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ClipOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ClipOptions : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ClipOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ClipOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ClipOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ClipOptions : OptionSet",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ClipOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ClipOptions : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ClipOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ClipOptions : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ClipOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ClipOptions : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ClipOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ClipOptions : SetAlgebra",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ClipOptions.inverse",
+      "kind": "property",
+      "declaration": "static var inverse: GraphicsContext.ClipOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions/inverse",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ClipOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: Int",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.ClipOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "OptionSet",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.GradientOptions",
+      "kind": "struct",
+      "declaration": "@frozen struct GradientOptions",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "membersTranscribed": true
+    },
+    {
+      "name": "GraphicsContext.GradientOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.GradientOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.GradientOptions : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.GradientOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.GradientOptions : OptionSet",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.GradientOptions : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.GradientOptions : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.GradientOptions : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.GradientOptions : SetAlgebra",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions.repeat",
+      "kind": "property",
+      "declaration": "static var repeat: GraphicsContext.GradientOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions/repeat",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions.mirror",
+      "kind": "property",
+      "declaration": "static var mirror: GraphicsContext.GradientOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions/mirror",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions.linearColor",
+      "kind": "property",
+      "declaration": "static var linearColor: GraphicsContext.GradientOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions/linearcolor",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.GradientOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: Int",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.GradientOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "OptionSet",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.FilterOptions",
+      "kind": "struct",
+      "declaration": "@frozen struct FilterOptions",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "membersTranscribed": true
+    },
+    {
+      "name": "GraphicsContext.FilterOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.FilterOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.FilterOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.FilterOptions : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.FilterOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.FilterOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.FilterOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.FilterOptions : OptionSet",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.FilterOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.FilterOptions : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.FilterOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.FilterOptions : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.FilterOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.FilterOptions : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.FilterOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.FilterOptions : SetAlgebra",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.FilterOptions.linearColor",
+      "kind": "property",
+      "declaration": "static var linearColor: GraphicsContext.FilterOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions/linearcolor",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.FilterOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: Int",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.FilterOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "OptionSet",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.BlurOptions",
+      "kind": "struct",
+      "declaration": "@frozen struct BlurOptions",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "membersTranscribed": true
+    },
+    {
+      "name": "GraphicsContext.BlurOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlurOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.BlurOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlurOptions : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.BlurOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlurOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.BlurOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlurOptions : OptionSet",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.BlurOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlurOptions : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.BlurOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlurOptions : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.BlurOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlurOptions : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.BlurOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.BlurOptions : SetAlgebra",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.BlurOptions.opaque",
+      "kind": "property",
+      "declaration": "static var opaque: GraphicsContext.BlurOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions/opaque",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.BlurOptions.dithersResult",
+      "kind": "property",
+      "declaration": "static var dithersResult: GraphicsContext.BlurOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions/dithersresult",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.BlurOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: Int",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.BlurOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "OptionSet",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions",
+      "kind": "struct",
+      "declaration": "@frozen struct ShadowOptions",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "membersTranscribed": true
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ShadowOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ShadowOptions : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ShadowOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ShadowOptions : OptionSet",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ShadowOptions : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ShadowOptions : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ShadowOptions : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension GraphicsContext.ShadowOptions : SetAlgebra",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions.shadowAbove",
+      "kind": "property",
+      "declaration": "static var shadowAbove: GraphicsContext.ShadowOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions/shadowabove",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions.shadowOnly",
+      "kind": "property",
+      "declaration": "static var shadowOnly: GraphicsContext.ShadowOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions/shadowonly",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions.invertsAlpha",
+      "kind": "property",
+      "declaration": "static var invertsAlpha: GraphicsContext.ShadowOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions/invertsalpha",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions.disablesGroup",
+      "kind": "property",
+      "declaration": "static var disablesGroup: GraphicsContext.ShadowOptions { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions/disablesgroup",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options"
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: Int",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "OptionSet",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "Angle",
+      "kind": "struct",
+      "declaration": "@frozen struct Angle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Angle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension Angle : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle:Comparable",
+      "kind": "conformance",
+      "declaration": "extension Angle : Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Angle : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Angle : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Angle : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle.zero",
+      "kind": "property",
+      "declaration": "static var zero: Angle { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle/zero",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle.degrees(_:)",
+      "kind": "method",
+      "declaration": "static func degrees(_ degrees: Double) -> Angle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle/degrees(_:)",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle.radians(_:)",
+      "kind": "method",
+      "declaration": "static func radians(_ radians: Double) -> Angle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle/radians(_:)",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle/init()",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle.init(degrees:)",
+      "kind": "init",
+      "declaration": "init(degrees: Double)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle/init(degrees:)",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle.init(radians:)",
+      "kind": "init",
+      "declaration": "init(radians: Double)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle/init(radians:)",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle.degrees",
+      "kind": "property",
+      "declaration": "var degrees: Double { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle/degrees",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle.radians",
+      "kind": "property",
+      "declaration": "var radians: Double",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/angle/radians",
+      "area": "SwiftUI/Angle",
+      "compileProbe": "SwiftUI/Canvas/compile_angle"
+    },
+    {
+      "name": "Angle.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: Angle, rhs: Angle) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/<(_:_:)",
+      "area": "SwiftUI/Angle",
+      "compileProbe": null
     }
   ]
 }
