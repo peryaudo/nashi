@@ -98,7 +98,8 @@ private func nashiApply(_ matrix: [CGFloat], to pixels: UnsafeMutablePointer<UIn
         let r = Float(pixel[0]) / alpha, g = Float(pixel[1]) / alpha, b = Float(pixel[2]) / alpha
         for row in 0..<3 {
             let value = m[row * 4] * r + m[row * 4 + 1] * g + m[row * 4 + 2] * b + m[row * 4 + 3]
-            pixel[row] = UInt8(min(1, max(0, value)) * alpha + 0.5)
+            // A color may pass 1, and so its alpha here: compositing clamps what results.
+            pixel[row] = UInt8(min(255, max(0, value) * alpha + 0.5))
         }
     }
 }

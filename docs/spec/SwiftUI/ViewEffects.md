@@ -108,9 +108,8 @@ Drawing. Sample points; use distinct non-primary colors.
 Containers and chains.
 
 - U24. Whether `brightness` and `saturation` on a container filter each drawn part or the composite: two overlapping translucent views in a `ZStack`, with amounts large
-  enough to clamp, at the overlap and outside it (`brightness_translucent_and_group`, `saturation_half_and_double`). Not yet recorded.
-- U25. Whether a color effect written after `shadow` changes the shadow, against the reverse order: the shadow and body pixels of an opaque box under `brightness`
-  (`order_brightness_and_saturation`). Not yet recorded.
+  enough to clamp, at the overlap and outside it.
+- U25. Whether a color effect written after `shadow` changes the shadow, against the reverse order.
 
 Order.
 
@@ -149,7 +148,7 @@ Probe names are under `SwiftUI/ViewEffects/`.
 - U8. The blur is a Gaussian of standard deviation `radius`, composed on encoded components (`shadow_radius_four`, `shadow_radius_twelve`, `shadow_radius_zero`).
 - U9. Each drawn part casts its own shadow, onto the parts behind it too (`shadow_of_composed_stack`). A color's alpha weakens the shadow; `opacity` fades the view
   and its shadow as one (`shadow_translucent_view`). A stroke's hole shows in its shadow (`shadow_shows_stroke_holes`).
-- U10. `brightness` adds the amount to each encoded component and clamps; alpha stays (`brightness_positive_mid_color`, `brightness_extremes`,
+- U10. `brightness` adds the amount to each encoded component; alpha stays (`brightness_positive_mid_color`, `brightness_extremes`,
   `brightness_translucent_and_group`).
 - U11. `saturation` mixes each color with its luma by the Rec. 709 weights on encoded components, past 1 too; a negative amount is 0 (`saturation_zero_primaries`,
   `saturation_half_and_double`, `saturation_negative`).
@@ -165,6 +164,9 @@ Probe names are under `SwiftUI/ViewEffects/`.
   leave the region as it was; the front one by `zIndex` is reached (`hit_disabled_container`, `hit_disabled_front_sibling`, `hit_under_scale`,
   `hit_under_rotation`, `hit_under_position_and_offset`, `hit_clipped_overflow`, `hit_clip_shape_corner`, `hit_shadow_region`, `hit_follows_zindex`). The same
   probes tell nothing about the gestures of SwiftUI: the hosting view's `hitTest` does not show them.
+- U24. Both filter each drawn part by itself. The filtered color is cut off below at 0 but not above 1: it is composited as it is and the result is clamped
+  (`brightness_translucent_and_group`, `saturation_half_and_double`).
+- U25. A color effect written after `shadow` changes the shadow's color too; one written before leaves it (`order_brightness_and_saturation`).
 
 The target takes the recorded rules of `hitTest` for gestures too: a transform moves a region, a clip and a shadow leave it, the front sibling is met first.
 
@@ -180,5 +182,4 @@ The target takes the recorded rules of `hitTest` for gestures too: a transform m
 
 Animations of any of these values; a feedback of a measured frame into `position` or a scale. Non-finite arguments and a negative shadow radius trap on the target
 with the modifier's name. Also open: whether a clip bounds the region of a gesture (a tap outside a circle on a clipped view with `onTapGesture`, delivered to the
-app), whether `brightness` and `saturation` on a container filter each part or the composite (two overlapping translucent views under a strong amount), and the
-order of a shadow and a later color effect.
+app).
