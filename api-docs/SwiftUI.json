@@ -40492,6 +40492,1620 @@
       "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds",
       "area": "SwiftUI/ViewEffects",
       "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ButtonRole",
+      "kind": "struct",
+      "declaration": "struct ButtonRole",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonrole",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ButtonRole:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ButtonRole : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonrole",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ButtonRole:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ButtonRole : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonrole",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ButtonRole:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ButtonRole : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonrole",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ButtonRole.cancel",
+      "kind": "property",
+      "declaration": "static let cancel: ButtonRole",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonrole/cancel",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ButtonRole.destructive",
+      "kind": "property",
+      "declaration": "static let destructive: ButtonRole",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonrole/destructive",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ButtonRole.close",
+      "kind": "property",
+      "declaration": "static let close: ButtonRole",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonrole/close",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ButtonRole.confirm",
+      "kind": "property",
+      "declaration": "static let confirm: ButtonRole",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonrole/confirm",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ButtonBorderShape",
+      "kind": "struct",
+      "declaration": "struct ButtonBorderShape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": false
+    },
+    {
+      "name": "ButtonBorderShape:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ButtonBorderShape : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ButtonBorderShape:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ButtonBorderShape : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ButtonBorderShape:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ButtonBorderShape : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ButtonBorderShape.automatic",
+      "kind": "property",
+      "declaration": "static let automatic: ButtonBorderShape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape/automatic",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ButtonBorderShape.capsule",
+      "kind": "property",
+      "declaration": "static let capsule: ButtonBorderShape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape/capsule",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ButtonBorderShape.circle",
+      "kind": "property",
+      "declaration": "static let circle: ButtonBorderShape",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "16.4",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape/circle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ButtonBorderShape.roundedRectangle",
+      "kind": "property",
+      "declaration": "static let roundedRectangle: ButtonBorderShape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape/roundedrectangle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ButtonBorderShape.roundedRectangle(radius:)",
+      "kind": "method",
+      "declaration": "static func roundedRectangle(radius: CGFloat) -> ButtonBorderShape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonbordershape/roundedrectangle(radius:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ControlSize",
+      "kind": "enum",
+      "declaration": "enum ControlSize",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": false
+    },
+    {
+      "name": "ControlSize:CaseIterable",
+      "kind": "conformance",
+      "declaration": "extension ControlSize : CaseIterable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ControlSize:Comparable",
+      "kind": "conformance",
+      "declaration": "extension ControlSize : Comparable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ControlSize:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ControlSize : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ControlSize:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ControlSize : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ControlSize:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ControlSize : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ControlSize:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ControlSize : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ControlSize.mini",
+      "kind": "case",
+      "declaration": "case mini",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize/mini",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ControlSize.small",
+      "kind": "case",
+      "declaration": "case small",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize/small",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ControlSize.regular",
+      "kind": "case",
+      "declaration": "case regular",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize/regular",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ControlSize.large",
+      "kind": "case",
+      "declaration": "case large",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize/large",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ControlSize.extraLarge",
+      "kind": "case",
+      "declaration": "case extraLarge",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/controlsize/extralarge",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ControlSize.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: [ControlSize] { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "requirementOf": "CaseIterable",
+      "note": "The order of the cases is not established; the declaration traps."
+    },
+    {
+      "name": "EnvironmentValues.controlSize",
+      "kind": "property",
+      "declaration": "var controlSize: ControlSize { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/controlsize",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "ButtonStyle",
+      "kind": "protocol",
+      "declaration": "@MainActor @preconcurrency protocol ButtonStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ButtonStyle.makeBody(configuration:)",
+      "kind": "method",
+      "declaration": "@ViewBuilder @MainActor @preconcurrency func makeBody(configuration: Self.Configuration) -> Self.Body",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonstyle/makebody(configuration:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "ButtonStyle.Body",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Body : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonstyle/body",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "ButtonStyle.Configuration",
+      "kind": "typealias",
+      "declaration": "typealias Configuration = ButtonStyleConfiguration",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonstyle/configuration",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "ButtonStyleConfiguration",
+      "kind": "struct",
+      "declaration": "struct ButtonStyleConfiguration",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonstyleconfiguration",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ButtonStyleConfiguration.Label",
+      "kind": "struct",
+      "declaration": "@MainActor @preconcurrency struct Label",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonstyleconfiguration/label-swift.struct",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "ButtonStyleConfiguration.Label:View",
+      "kind": "conformance",
+      "declaration": "extension ButtonStyleConfiguration.Label : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonstyleconfiguration/label-swift.struct",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "ButtonStyleConfiguration.Label.body",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var body: ButtonStyleConfiguration.Label.Body { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles",
+      "requirementOf": "View",
+      "note": "The member has no page under Label; the page is that of the View requirement."
+    },
+    {
+      "name": "ButtonStyleConfiguration.label",
+      "kind": "property",
+      "declaration": "let label: ButtonStyleConfiguration.Label",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonstyleconfiguration/label-swift.property",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "ButtonStyleConfiguration.isPressed",
+      "kind": "property",
+      "declaration": "let isPressed: Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonstyleconfiguration/ispressed",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "ButtonStyleConfiguration.role",
+      "kind": "property",
+      "declaration": "let role: ButtonRole?",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/buttonstyleconfiguration/role",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "PrimitiveButtonStyle",
+      "kind": "protocol",
+      "declaration": "@MainActor @preconcurrency protocol PrimitiveButtonStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "PrimitiveButtonStyle.makeBody(configuration:)",
+      "kind": "method",
+      "declaration": "@ViewBuilder @MainActor @preconcurrency func makeBody(configuration: Self.Configuration) -> Self.Body",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyle/makebody(configuration:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "PrimitiveButtonStyle.Body",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Body : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyle/body",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "PrimitiveButtonStyle.Configuration",
+      "kind": "typealias",
+      "declaration": "typealias Configuration = PrimitiveButtonStyleConfiguration",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyle/configuration",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "PrimitiveButtonStyleConfiguration",
+      "kind": "struct",
+      "declaration": "struct PrimitiveButtonStyleConfiguration",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyleconfiguration",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "PrimitiveButtonStyleConfiguration.Label",
+      "kind": "struct",
+      "declaration": "@MainActor @preconcurrency struct Label",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyleconfiguration/label-swift.struct",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "PrimitiveButtonStyleConfiguration.Label:View",
+      "kind": "conformance",
+      "declaration": "extension PrimitiveButtonStyleConfiguration.Label : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyleconfiguration/label-swift.struct",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "PrimitiveButtonStyleConfiguration.Label.body",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var body: PrimitiveButtonStyleConfiguration.Label.Body { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles",
+      "requirementOf": "View",
+      "note": "The member has no page under Label; the page is that of the View requirement."
+    },
+    {
+      "name": "PrimitiveButtonStyleConfiguration.label",
+      "kind": "property",
+      "declaration": "let label: PrimitiveButtonStyleConfiguration.Label",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyleconfiguration/label-swift.property",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "PrimitiveButtonStyleConfiguration.trigger()",
+      "kind": "method",
+      "declaration": "func trigger()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyleconfiguration/trigger()",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "PrimitiveButtonStyleConfiguration.role",
+      "kind": "property",
+      "declaration": "let role: ButtonRole?",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyleconfiguration/role",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_custom_styles"
+    },
+    {
+      "name": "DefaultButtonStyle",
+      "kind": "struct",
+      "declaration": "nonisolated struct DefaultButtonStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/defaultbuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DefaultButtonStyle:PrimitiveButtonStyle",
+      "kind": "conformance",
+      "declaration": "extension DefaultButtonStyle : PrimitiveButtonStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/defaultbuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "DefaultButtonStyle.init()",
+      "kind": "init",
+      "declaration": "nonisolated init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/defaultbuttonstyle/init()",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "DefaultButtonStyle.makeBody(configuration:)",
+      "kind": "method",
+      "declaration": "nonisolated func makeBody(configuration: DefaultButtonStyle.Configuration) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/defaultbuttonstyle/makebody(configuration:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "PrimitiveButtonStyle.automatic",
+      "kind": "property",
+      "declaration": "@export(implementation) nonisolated static var automatic: DefaultButtonStyle { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyle/automatic",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "where": "Self == DefaultButtonStyle"
+    },
+    {
+      "name": "PlainButtonStyle",
+      "kind": "struct",
+      "declaration": "nonisolated struct PlainButtonStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/plainbuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "PlainButtonStyle:PrimitiveButtonStyle",
+      "kind": "conformance",
+      "declaration": "extension PlainButtonStyle : PrimitiveButtonStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/plainbuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "PlainButtonStyle.init()",
+      "kind": "init",
+      "declaration": "nonisolated init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/plainbuttonstyle/init()",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "PlainButtonStyle.makeBody(configuration:)",
+      "kind": "method",
+      "declaration": "nonisolated func makeBody(configuration: PlainButtonStyle.Configuration) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/plainbuttonstyle/makebody(configuration:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "PrimitiveButtonStyle.plain",
+      "kind": "property",
+      "declaration": "@MainActor @export(implementation) @preconcurrency static var plain: PlainButtonStyle { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyle/plain",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "where": "Self == PlainButtonStyle"
+    },
+    {
+      "name": "BorderlessButtonStyle",
+      "kind": "struct",
+      "declaration": "nonisolated struct BorderlessButtonStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderlessbuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "BorderlessButtonStyle:PrimitiveButtonStyle",
+      "kind": "conformance",
+      "declaration": "extension BorderlessButtonStyle : PrimitiveButtonStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderlessbuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "BorderlessButtonStyle.init()",
+      "kind": "init",
+      "declaration": "nonisolated init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderlessbuttonstyle/init()",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "BorderlessButtonStyle.makeBody(configuration:)",
+      "kind": "method",
+      "declaration": "nonisolated func makeBody(configuration: BorderlessButtonStyle.Configuration) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderlessbuttonstyle/makebody(configuration:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "PrimitiveButtonStyle.borderless",
+      "kind": "property",
+      "declaration": "@export(implementation) nonisolated static var borderless: BorderlessButtonStyle { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyle/borderless",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "where": "Self == BorderlessButtonStyle"
+    },
+    {
+      "name": "BorderedButtonStyle",
+      "kind": "struct",
+      "declaration": "nonisolated struct BorderedButtonStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderedbuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": false
+    },
+    {
+      "name": "BorderedButtonStyle:PrimitiveButtonStyle",
+      "kind": "conformance",
+      "declaration": "extension BorderedButtonStyle : PrimitiveButtonStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderedbuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "BorderedButtonStyle.init()",
+      "kind": "init",
+      "declaration": "nonisolated init()",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderedbuttonstyle/init()",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "BorderedButtonStyle.makeBody(configuration:)",
+      "kind": "method",
+      "declaration": "nonisolated func makeBody(configuration: BorderedButtonStyle.Configuration) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderedbuttonstyle/makebody(configuration:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "PrimitiveButtonStyle.bordered",
+      "kind": "property",
+      "declaration": "@export(implementation) nonisolated static var bordered: BorderedButtonStyle { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyle/bordered",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "where": "Self == BorderedButtonStyle"
+    },
+    {
+      "name": "BorderedProminentButtonStyle",
+      "kind": "struct",
+      "declaration": "nonisolated struct BorderedProminentButtonStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderedprominentbuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_types",
+      "membersTranscribed": true
+    },
+    {
+      "name": "BorderedProminentButtonStyle:PrimitiveButtonStyle",
+      "kind": "conformance",
+      "declaration": "extension BorderedProminentButtonStyle : PrimitiveButtonStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderedprominentbuttonstyle",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_conformances"
+    },
+    {
+      "name": "BorderedProminentButtonStyle.init()",
+      "kind": "init",
+      "declaration": "nonisolated init()",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/borderedprominentbuttonstyle/init()",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "BorderedProminentButtonStyle.makeBody(configuration:)",
+      "kind": "method",
+      "declaration": "nonisolated func makeBody(configuration: BorderedProminentButtonStyle.Configuration) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyle/makebody(configuration:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "requirementOf": "PrimitiveButtonStyle",
+      "note": "The type page lists no page for the member; the page is that of the requirement."
+    },
+    {
+      "name": "PrimitiveButtonStyle.borderedProminent",
+      "kind": "property",
+      "declaration": "@export(implementation) nonisolated static var borderedProminent: BorderedProminentButtonStyle { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/primitivebuttonstyle/borderedprominent",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "where": "Self == BorderedProminentButtonStyle"
+    },
+    {
+      "name": "Button.init(role:action:label:)",
+      "kind": "init",
+      "declaration": "@preconcurrency nonisolated init(role: ButtonRole?, action: @escaping @MainActor () -> Void, @ViewBuilder label: () -> Label)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(role:action:label:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "Button.init(_:action:)",
+      "kind": "init",
+      "declaration": "@preconcurrency nonisolated init(_ titleKey: LocalizedStringKey, action: @escaping @MainActor () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:action:)-1asy",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "where": "Label == Text"
+    },
+    {
+      "name": "Button.init(_:action:)",
+      "kind": "init",
+      "declaration": "@preconcurrency nonisolated init<S>(_ title: S, action: @escaping @MainActor () -> Void) where S : StringProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:action:)-lpm7",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "where": "Label == Text"
+    },
+    {
+      "name": "Button.init(_:role:action:)",
+      "kind": "init",
+      "declaration": "@preconcurrency nonisolated init(_ titleKey: LocalizedStringKey, role: ButtonRole?, action: @escaping @MainActor () -> Void)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:role:action:)-93ek6",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "where": "Label == Text"
+    },
+    {
+      "name": "Button.init(_:role:action:)",
+      "kind": "init",
+      "declaration": "@preconcurrency nonisolated init<S>(_ title: S, role: ButtonRole?, action: @escaping @MainActor () -> Void) where S : StringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:role:action:)-8y5yk",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "where": "Label == Text"
+    },
+    {
+      "name": "Button.init(_:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ configuration: PrimitiveButtonStyleConfiguration)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/button/init(_:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members",
+      "where": "Label == PrimitiveButtonStyleConfiguration.Label"
+    },
+    {
+      "name": "View.buttonStyle(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func buttonStyle<S>(_ style: S) -> some View where S : ButtonStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/buttonstyle(_:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "View.buttonStyle(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func buttonStyle<S>(_ style: S) -> some View where S : PrimitiveButtonStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/buttonstyle(_:)-66fbx",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "View.buttonBorderShape(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func buttonBorderShape(_ shape: ButtonBorderShape) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/buttonbordershape(_:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
+    },
+    {
+      "name": "View.controlSize(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func controlSize(_ controlSize: ControlSize) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "10.15",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/controlsize(_:)",
+      "area": "SwiftUI/Buttons",
+      "compileProbe": "SwiftUI/Buttons/compile_members"
     }
   ]
 }
