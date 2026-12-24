@@ -153,8 +153,7 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
   below 0 or past the last. Playing silence reads -120. A sine, a square wave and a constant level read their largest
   magnitude for average and peak, whatever the volume and pan. 60 ms after a step from 0.8 down to 0.1 both still
   read above -15; 360 ms after it the average is near -20 and the peak still above -3
-  (`meter_disabled_and_not_updated`, `meter_silence_and_stopped`, `meter_negative_channel`,
-  `meter_channel_past_last`, `meter_sine_playing`).
+  (`meter_silence_and_stopped`, `meter_negative_channel`, `meter_channel_past_last`, `meter_sine_playing`).
 
 ### Compiling
 
@@ -192,10 +191,9 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 
 ## Not probed
 
-- The meter's windows and decay are not yet followed: `meter_disabled_and_not_updated` records falling, rising and
-  looped tones read at intervals, the loop read just after a restart, and one falling tone read only at the end (to
-  tell whether a reading depends on earlier `updateMeters()` calls). Until its golden exists the windows under "What
-  Nashi does" are unconfirmed.
+- The meter's windows and decay: open, not verified against the oracle. Timed reads of falling, rising and looped
+  tones did not agree across three oracle runs, so no golden holds them. The windows under "What Nashi does" are
+  Nashi's own; only the two reads after a step in O20 bound them.
 - Playback speed for a rate above 4 or not finite.
 - `.mp3` name or `public.mp3` hint on content of another kind than text; a WAV of rate 0 with a player's other
   members, or without samples; a format chunk cut at lengths other than 20, 24, 27 and 30 bytes, or with other channels and rate.

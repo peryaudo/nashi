@@ -43,7 +43,17 @@ func probe_AVFAudio_AVAudioPlayer_meter_silence_and_stopped(_ r: Recorder) {
     let held = try! AVAudioPlayer(data: wav(seconds: 0.9))
     held.isMeteringEnabled = true
     held.play()
+    let unmetered = try! AVAudioPlayer(data: wav(seconds: 0.9))
+    unmetered.play()
     ProbeRunLoop.run(for: 0.3)
+    unmetered.updateMeters()
+    r.record("offAverage", unmetered.averagePower(forChannel: 0))
+    r.record("offPeak", unmetered.peakPower(forChannel: 0))
+    unmetered.isMeteringEnabled = true
+    r.record("enabled", unmetered.isMeteringEnabled)
+    r.record("beforeUpdateAverage", unmetered.averagePower(forChannel: 0))
+    r.record("beforeUpdatePeak", unmetered.peakPower(forChannel: 0))
+    unmetered.stop()
     player.updateMeters()
     r.record("leftAverage", player.averagePower(forChannel: 0))
     r.record("rightPeak", player.peakPower(forChannel: 1))
