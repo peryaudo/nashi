@@ -74,6 +74,38 @@ def build(source, work, pin):
     return apps[0]
 
 
+class Refused(Exception):
+    """The launch console ended with a failure."""
+    def __init__(self, status, name, console):
+        super().__init__("launch console failed (status %d), %s:\n%s" % (status, name, run.shorten(console) or "(no log)"))
+        self.status, self.console = status, console
+
+
+def launch(udid, log, pin):
+    """One launch; the lines logged up to the active marker."""
+    language = re.split(r"[_-]", pin["locale"])[0]
+    with log.open("xb") as output:
+        process = subprocess.Popen(["xcrun", "simctl", "launch", "--console",
+            "--terminate-running-process", udid, BUNDLE_ID, "-AppleLocale", pin["locale"],
+            "-AppleLanguages", "(%s)" % language], stdin=subprocess.DEVNULL,
+            stdout=output, stderr=subprocess.STDOUT,
+            env=dict(os.environ, SIMCTL_CHILD_TZ=pin["timezone"]))
+        try:
+            return wait_log(log, process)
+        finally:
+            status = process.poll()
+            if status is None:
+                try:
+                    run.simctl(["terminate", udid, BUNDLE_ID], "terminating launch app")
+                    process.wait(timeout=10)
+                finally:
+                    if process.poll() is None:
+                        process.kill()
+                        process.wait()
+            elif status != 0:
+                raise Refused(status, log.name, run.read_regular(log, "launch console").decode("utf-8", "replace"))
+
+
 def capture(app, work, pin):
     udid = run.prepare_simulator(pin)
     log = work / "console.log"
@@ -85,29 +117,16 @@ def capture(app, work, pin):
         uninstall_if_present(udid, BUNDLE_ID)
         raise
     try:
-        language = re.split(r"[_-]", pin["locale"])[0]
-        with log.open("xb") as output:
-            process = subprocess.Popen(["xcrun", "simctl", "launch", "--console",
-                "--terminate-running-process", udid, BUNDLE_ID, "-AppleLocale", pin["locale"],
-                "-AppleLanguages", "(%s)" % language], stdin=subprocess.DEVNULL,
-                stdout=output, stderr=subprocess.STDOUT,
-                env=dict(os.environ, SIMCTL_CHILD_TZ=pin["timezone"]))
+        removed = 0
+        while True:
+            log.unlink(missing_ok=True)
             try:
-                return wait_log(log, process)
-            finally:
-                status = process.poll()
-                if status is None:
-                    try:
-                        run.simctl(["terminate", udid, BUNDLE_ID], "terminating launch app")
-                        process.wait(timeout=10)
-                    finally:
-                        if process.poll() is None:
-                            process.kill()
-                            process.wait()
-                elif status != 0:
-                    tail = run.shorten(run.read_regular(log, "launch console").decode("utf-8", "replace"))
-                    raise ValueError("launch console failed (status %d), %s:\n%s" %
-                                         (status, log.name, tail or "(no log)"))
+                return launch(udid, log, pin)
+            except Refused as error:
+                # A launch console that ended badly leaves its FIFO, which a later launch can meet.
+                if removed >= run.STALE_CONSOLES or not run.remove_stale_console(udid, pin, error.status, error.console):
+                    raise ValueError(str(error)) from None  # the report names the type
+                removed += 1
     finally:
         run.simctl(["uninstall", udid, BUNDLE_ID], "uninstalling launch app")
 

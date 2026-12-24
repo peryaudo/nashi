@@ -1127,6 +1127,38 @@ def check_document(data, probe):
     return keys
 
 
+def remove_stale_console(udid, pin, status, console):
+    """Removes the one console FIFO a refusal names; whether it did."""
+    if status != 17:
+        return False
+    paths = re.findall(r"(?m)^Unable to establish FIFO at (/[^\r\n]+): Error 17\r?$", console)
+    if len(paths) != 1:
+        return False
+    path = paths[0]
+    tmp, name = os.path.split(path)
+    data = os.path.dirname(tmp)
+    if (not re.fullmatch(r"launch_console-[0-9]+-[0-9]+", name)
+            or not data.endswith("/" + udid + "/data")
+            or path != os.path.join(data, "tmp", name)):
+        return False
+    differences = []
+    devices = simctl_list("devices", differences)
+    if devices is None:
+        raise Stop(EXIT_FAILED, differences[0])
+    found = named_devices(devices, pin["device"]["simulator_name"])
+    if len(found) != 1 or found[0][1].get("udid") != udid or found[0][1].get("dataPath") != data:
+        return False
+    if os.path.islink(data) or os.path.islink(tmp) or not os.path.isdir(tmp):
+        return False
+    try:
+        if stat.S_ISFIFO(os.lstat(path).st_mode):
+            os.unlink(path)
+            return True
+    except FileNotFoundError:
+        pass  # the FIFO has already gone
+    return False
+
+
 class Runner:
     def __init__(self, pin, work, udid, container, timeout, log, keychain=False):
         self.pin = pin
@@ -1163,44 +1195,13 @@ class Runner:
                 self.log(title, console)
                 raise Stop(EXIT_FAILED, "the host did not start the plan it was given:\n%s" % shorten(console))
             self.log("%s: simctl refused with status %d, attempt %d of %d" % (title, status, attempt, LAUNCH_ATTEMPTS), console)
-            if removed < STALE_CONSOLES and attempt < LAUNCH_ATTEMPTS and self.remove_stale_console(status, console):
+            if removed < STALE_CONSOLES and attempt < LAUNCH_ATTEMPTS and remove_stale_console(self.udid, self.pin, status, console):
                 removed += 1
             elif attempt < LAUNCH_ATTEMPTS:
                 attempt += 1
             else:
                 raise Stop(EXIT_FAILED, "the host did not start the plan it was given: simctl refused each of %d launches, the last with status %d:\n%s"
                                         % (LAUNCH_ATTEMPTS, status, shorten(console)))
-
-    def remove_stale_console(self, status, console):
-        """Removes the one console FIFO a refusal names; whether it did."""
-        if status != 17:
-            return False
-        paths = re.findall(r"(?m)^Unable to establish FIFO at (/[^\r\n]+): Error 17\r?$", console)
-        if len(paths) != 1:
-            return False
-        path = paths[0]
-        tmp, name = os.path.split(path)
-        data = os.path.dirname(tmp)
-        if (not re.fullmatch(r"launch_console-[0-9]+-[0-9]+", name)
-                or not data.endswith("/" + self.udid + "/data")
-                or path != os.path.join(data, "tmp", name)):
-            return False
-        differences = []
-        devices = simctl_list("devices", differences)
-        if devices is None:
-            raise Stop(EXIT_FAILED, differences[0])
-        found = named_devices(devices, self.pin["device"]["simulator_name"])
-        if len(found) != 1 or found[0][1].get("udid") != self.udid or found[0][1].get("dataPath") != data:
-            return False
-        if os.path.islink(data) or os.path.islink(tmp) or not os.path.isdir(tmp):
-            return False
-        try:
-            if stat.S_ISFIFO(os.lstat(path).st_mode):
-                os.unlink(path)
-                return True
-        except FileNotFoundError:
-            pass  # the FIFO has already gone
-        return False
 
     def start(self, probes, token):
         """Writes the plan under the token and has simctl launch the host once. Returns simctl's

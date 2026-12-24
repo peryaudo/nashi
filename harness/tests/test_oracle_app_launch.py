@@ -79,6 +79,50 @@ class LaunchTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, r"(?s)launch console failed \(status 17\).*launch diagnostic\nlast line"):
                 app_launch.capture(Path("fixture.app"), Path(scratch), {"locale": "en_US", "timezone": "UTC"})
 
+    def test_a_stale_console_fifo_is_removed_and_the_launch_made_again(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            data = Path(scratch).resolve() / "Devices/device/data"
+            (data / "tmp").mkdir(parents=True)
+            work = Path(scratch, "work")
+            work.mkdir()
+            fifos = [data / "tmp" / ("launch_console-%d-1" % number) for number in (7, 8)]
+            other = data / "tmp/launch_console-9-1"
+            for fifo in fifos + [other]:
+                os.mkfifo(fifo)
+            refusals = list(fifos)
+
+            def started(*args, stdout, **kwargs):
+                if refusals:
+                    stdout.write(b"Unable to establish FIFO at %s: Error 17\nAn error was encountered\n" % bytes(refusals.pop(0)))
+                    status = 17
+                else:
+                    stdout.write(b"NASHI_LAUNCH: main\nNASHI_LAUNCH: active\nNASHI_LAUNCH_ACTIVE\n")
+                    status = None
+                stdout.flush()
+                return Mock(returncode=status, poll=Mock(return_value=status))
+
+            device = ("runtime", {"udid": "device", "dataPath": str(data)})
+            pin = {"locale": "en_US", "timezone": "UTC", "device": {"simulator_name": "name"}}
+            with patch.object(app_launch.run, "prepare_simulator", return_value="device"), \
+                    patch.object(app_launch, "uninstall_if_present"), \
+                    patch.object(app_launch.run, "reset_keychain"), \
+                    patch.object(app_launch.run, "simctl"), \
+                    patch.object(app_launch.run, "simctl_list", return_value={}), \
+                    patch.object(app_launch.run, "named_devices", return_value=[device]), \
+                    patch.object(app_launch.subprocess, "Popen", side_effect=started) as popen:
+                self.assertEqual(app_launch.capture(Path("fixture.app"), work, pin), ["main", "active"])
+                self.assertEqual(popen.call_count, 3)
+                self.assertEqual([fifo.exists() for fifo in fifos + [other]], [False, False, True])
+                # A refusal that names no FIFO of this simulator is not tried again, and the report keeps its type.
+                foreign = Path(scratch, "launch_console-10-1")
+                os.mkfifo(foreign)
+                refusals.append(foreign)
+                with self.assertRaisesRegex(ValueError, r"^launch console failed \(status 17\)") as refused:
+                    app_launch.capture(Path("fixture.app"), work, pin)
+                self.assertIs(type(refused.exception), ValueError)
+                self.assertEqual(popen.call_count, 4)
+                self.assertTrue(foreign.exists())
+
     def test_console_retry_retains_responses_and_stops(self):
         failure = subprocess.CompletedProcess([], 1, json.dumps({"error": "ValueError: launch console failed (status 17)"}), "")
         success = subprocess.CompletedProcess([], 0, json.dumps({"lines": ["main", "active"]}), "")
