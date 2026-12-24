@@ -5,6 +5,7 @@
       "key": "mounted",
       "kind": "value",
       "value": {
+        "newFirst": ["d"],
         "owner": [""],
         "reader": ["first"],
         "sequence": ["a"],
@@ -15,6 +16,7 @@
       "key": "swapped",
       "kind": "value",
       "value": {
+        "newFirst": ["d"],
         "owner": ["", ""],
         "reader": ["first", "second"],
         "sequence": ["a"],
@@ -25,6 +27,7 @@
       "key": "oldChanged",
       "kind": "value",
       "value": {
+        "newFirst": ["d"],
         "owner": ["", ""],
         "reader": ["first", "second", "second"],
         "sequence": ["a"],
@@ -35,6 +38,7 @@
       "key": "sequenceSecond",
       "kind": "value",
       "value": {
+        "newFirst": ["d"],
         "owner": ["", ""],
         "reader": ["first", "second", "second"],
         "sequence": ["a", "b"],
@@ -45,6 +49,7 @@
       "key": "sequenceThird",
       "kind": "value",
       "value": {
+        "newFirst": ["d"],
         "owner": ["", ""],
         "reader": ["first", "second", "second"],
         "sequence": ["a", "b", "c"],
@@ -55,6 +60,7 @@
       "key": "firstOfThreeChanged",
       "kind": "value",
       "value": {
+        "newFirst": ["d"],
         "owner": ["", ""],
         "reader": ["first", "second", "second"],
         "sequence": ["a", "b", "c", "c"],
@@ -65,6 +71,7 @@
       "key": "secondOfThreeChanged",
       "kind": "value",
       "value": {
+        "newFirst": ["d"],
         "owner": ["", ""],
         "reader": ["first", "second", "second"],
         "sequence": ["a", "b", "c", "c"],
@@ -75,6 +82,40 @@
       "key": "thirdOfThreeChanged",
       "kind": "value",
       "value": {
+        "newFirst": ["d"],
+        "owner": ["", ""],
+        "reader": ["first", "second", "second"],
+        "sequence": ["a", "b", "c", "c", "c2"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "pairSwapped",
+      "kind": "value",
+      "value": {
+        "newFirst": ["d", "e"],
+        "owner": ["", ""],
+        "reader": ["first", "second", "second"],
+        "sequence": ["a", "b", "c", "c", "c2"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "newWrittenFirst",
+      "kind": "value",
+      "value": {
+        "newFirst": ["d", "e", "e2"],
+        "owner": ["", ""],
+        "reader": ["first", "second", "second"],
+        "sequence": ["a", "b", "c", "c", "c2"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "oldWrittenAfter",
+      "kind": "value",
+      "value": {
+        "newFirst": ["d", "e", "e2"],
         "owner": ["", ""],
         "reader": ["first", "second", "second"],
         "sequence": ["a", "b", "c", "c", "c2"],
@@ -84,5 +125,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bb5dd46b95ed12212c32002cd0638ca554df7ca651291c439317eeb3d23bf96f"
+  "source_sha256": "f149783a6e8eb8f0930d83ed2f8943d775c0bdc822a93be9b87c1376a490fea1"
 }

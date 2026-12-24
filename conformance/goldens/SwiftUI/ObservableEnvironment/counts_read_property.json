@@ -5,6 +5,7 @@
       "key": "mounted",
       "kind": "value",
       "value": {
+        "flagged": ["a"],
         "holder": [""],
         "owner": [""],
         "passer": [""],
@@ -16,6 +17,7 @@
       "key": "changed",
       "kind": "value",
       "value": {
+        "flagged": ["a", "b"],
         "holder": [""],
         "owner": [""],
         "passer": [""],
@@ -27,6 +29,7 @@
       "key": "changedAgain",
       "kind": "value",
       "value": {
+        "flagged": ["a", "b", "c"],
         "holder": [""],
         "owner": [""],
         "passer": [""],
@@ -38,6 +41,7 @@
       "key": "switched",
       "kind": "value",
       "value": {
+        "flagged": ["a", "b", "c"],
         "holder": [""],
         "owner": [""],
         "passer": [""],
@@ -49,6 +53,7 @@
       "key": "droppedChanged",
       "kind": "value",
       "value": {
+        "flagged": ["a", "b", "c", "d"],
         "holder": [""],
         "owner": [""],
         "passer": [""],
@@ -60,6 +65,7 @@
       "key": "droppedChangedAgain",
       "kind": "value",
       "value": {
+        "flagged": ["a", "b", "c", "d", "e"],
         "holder": [""],
         "owner": [""],
         "passer": [""],
@@ -71,15 +77,52 @@
       "key": "takenChanged",
       "kind": "value",
       "value": {
+        "flagged": ["a", "b", "c", "d", "e"],
         "holder": [""],
         "owner": [""],
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
+    },
+    {
+      "key": "flagCleared",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "unflaggedChanged",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "unflaggedChangedAgain",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "65352839bd277bfdbc3ed7fb55490b95cf1733a9668a4601631ff514727002e8"
+  "source_sha256": "525db5ef813a3514b2a6f6f5400eb3ff9d4ed0c39230a7ddd3a21c85adbf5243"
 }
