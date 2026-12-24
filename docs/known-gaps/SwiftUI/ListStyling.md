@@ -30,3 +30,25 @@ https://developer.apple.com/documentation/swiftui.
 - `SwiftUI/ListStyling/delete_accessibility_action` and `SwiftUI/ListStyling/delete_static_and_nil` wait for `UIAccessibilityCustomAction`
   (with its `actionHandler`, `target` and `selector`) and for `accessibilityCustomActions`, and for the accessibility members they read on
   any `NSObject`, which the target declares on `UIView` alone. They record what the host offers in place of the swipe, and the calls.
+
+## Probes that differ in single pixels (PROMPT.md §7.6)
+
+Each differs only where the edge or corner of a section card is antialiased; frames, scroll values and the colors of areas match.
+Names are under `SwiftUI/ListStyling`. Differences are the largest met.
+
+| Probe | What differs | Largest difference |
+|---|---|---|
+| `background_color_card` | pixels of a colored card's corner and of its side edge | 0.09 of a color channel |
+| `background_hidden_default` | the side edge of a card over another color, one pixel with partial cover | the pixel is drawn fully covered (0.87 to 1) |
+| `background_placement_scope` | the same, in the case with the write on the list's parent | the same |
+| `footer_heights` | runs along a row of the top corner of a card one row of 52 high | 1.33 points |
+| `footer_multiple_and_empty` | the same | 1.33 points |
+| `footer_with_header` | the same | 1.33 points |
+| `separator_visible_outer_grouped` | the added line where it crosses the card's corners | 4.67 points along the line, in color steps of at most 0.03 |
+
+A rule for the card's corner in short rows, or a finer curve ([List](../../spec/SwiftUI/List.md), "The section card's corners"), would
+settle them.
+
+## Not declared or not built
+
+- The default font of a footer's text is not recorded; the body font is used ([memo](../../spec/SwiftUI/ListStyling.md), "Not probed").

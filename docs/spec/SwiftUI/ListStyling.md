@@ -3,7 +3,7 @@
 
 Spec memo for what a `List` takes beyond its rows and headers: section footers, row insets, row background and separators, list
 styles, the scroll background, content margins, and deleting and moving rows of a `ForEach`. The list itself is in [List](List.md);
-what is left out is in [the gaps file](../../known-gaps/SwiftUI/ListStyling.md). The oracle has not run for this memo.
+what is left out is in [the gaps file](../../known-gaps/SwiftUI/ListStyling.md). What the oracle recorded is under "Oracle answers".
 
 ## Scope
 
@@ -87,22 +87,11 @@ The pages describe a later SDK than the pinned oracle (iOS 26.2); they write `Co
 
 ## Declarations
 
-All are in `Sources/SwiftUI/ListStyling.swift` and trap with their names.
-
-- `DynamicViewContent` with `onDelete` and `onMove`, and its conformances on `ForEach` and `ModifiedContent`.
-- The four footer initializers of `Section`. `Section` does not yet store a footer; an implementation has to, and the layout of
-  `Section` in `Lists.swift` shows none now. As with the other initializers ([List](List.md), "Declarations"), `View` constraints on
-  `Content` and `Parent` are added to what the pages name.
-- The `View` modifiers of D1 to D6 and D11 to D13; `VerticalEdge`, `ContentMarginPlacement`.
-- `DefaultListStyle`, `InsetListStyle`, `SidebarListStyle` and `.automatic`, `.inset`, `.sidebar`. `ListStyleView` already traps on
-  a style it does not know.
-- `move(fromOffsets:toOffset:)` and `remove(atOffsets:)`, which the closures of D15 and D16 are written with. They are wholly described
-  by D18 and D19 and need no list.
-- The raw type of `VerticalEdge` and of its set is on no page read; `Int8` follows `Edge` and is for C2.
-
-In `api-docs/SwiftUI.json` the types transcribed whole and the two collection methods are under `SwiftUI/ListStyling`;
-`DynamicViewContent` under `SwiftUI/DynamicViewContent`, which is not transcribed whole; members of `View`, `Section`, `ForEach`,
-`ModifiedContent` and `ListStyle` under the areas of their types.
+All are in `Sources/SwiftUI/ListStyling.swift`. `Section` stores its footer; as with the other initializers ([List](List.md),
+"Declarations"), `View` constraints on `Content` and `Parent` are added to what the pages name. `move(fromOffsets:toOffset:)` and
+`remove(atOffsets:)` are wholly described by D18 and D19. In `api-docs/SwiftUI.json` the types transcribed whole and the two
+collection methods are under `SwiftUI/ListStyling`; `DynamicViewContent` under `SwiftUI/DynamicViewContent`, which is not
+transcribed whole; members of `View`, `Section`, `ForEach`, `ModifiedContent` and `ListStyle` under the areas of their types.
 
 ## How to observe
 
@@ -115,104 +104,107 @@ In `api-docs/SwiftUI.json` the types transcribed whole and the two collection me
   drag of a row are not recorded there, and `EditMode` is not declared on the target. The calls rest on D15 to D19; the target's own
   tests drive them through the session.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-### Compilation
+All probes are under `SwiftUI/ListStyling`. Numbers are points of the inset grouped style unless said.
 
-- C1. `listRowInsets(nil)`, `listRowInsets(.leading, 25)`, `listRowInsets(.init())`, `contentMargins(20)`,
-  `contentMargins(.horizontal, 20)`, `contentMargins(.all, EdgeInsets())`, `listRowBackground(nil as Color?)`,
-  `listRowSeparator(.hidden, edges: [.top, .bottom])`, `.listStyle(.inset)`, the four `Section` initializers with a footer, and
-  `onDelete` followed by `onMove` on a `ForEach` each compile without ambiguity.
-- C2. The metatype of `VerticalEdge.RawValue` and `VerticalEdge.Set.RawValue`; the raw values of `top` and `bottom` and of the three
-  sets; the order of `VerticalEdge.allCases`.
+### Compilation and edges
 
-### Row insets
+- The calls of C1 and the four `Section` initializers compile (`compile_*`).
+- `VerticalEdge.RawValue` is `Int8`, `top` 0 and `bottom` 1; the sets are 1, 2 and 3; `allCases` is top, bottom (`vertical_edge_values`,
+  `vertical_edge_sets`).
 
-- R1. Zero insets and insets of 40 on one side, for content 10, 60 wide and high and for flexible content: the content's frame and the
-  row height. Whether the least row height of 52 still holds with zero vertical insets, and whether vertical insets add to it.
-- R2. `nil` after a value, and two nested `listRowInsets`: which wins. A modifier on the `ForEach` or `Section` against one on the row:
-  every row takes it or none, and the inner one wins or the outer.
-- R3. The iOS 26 edge form: one edge set, the others at their default; `length: nil`; the form against `EdgeInsets` around it.
-- R4. Insets on a header and a footer: taken or ignored.
-- R5. Negative insets: the content reaches beyond the row, is clipped, or the value is held at zero.
-- R6. The left end of the separator with a leading inset of 0 and of 60: it follows the inset, the text, or stays at 32.
+### Rows
 
-### Row background
-
-- B1. A color as background: it fills the whole row (the card's width, insets included) or only the content's box; its corners in the
-  inset grouped style at the first and last row of a section.
-- B2. A view smaller or larger than the row: centered at its own size, stretched, or clipped. A background with a `GeometryReader`: the
-  size proposed to it. Its `body` and `onAppear`.
-- B3. `nil`, and `EmptyView`: the default white card, or no card at all. On the `Section` and the `ForEach`: every row. On the header
-  and the list itself: taken or ignored.
-- B4. Whether the background changes the row's height (a background taller than the content).
+- A row's box is the content plus its insets, at least 52 high; the content is centered between the insets. The default insets are 15
+  above and below, 16 at the sides; negative insets move the content outward (`insets_zero`, `insets_one_side`, `insets_negative`).
+- Of two writes of one edge the one nearer the row stands, a `nil` too; an edge the nearer one does not name takes the outer's. A
+  modifier on the `ForEach` or `Section` reaches each row (`insets_edge_form`, `insets_edge_nil`, `insets_nil_and_nested`,
+  `insets_on_containers`).
+- A header takes insets; its default is 10 above and below, and its box is at least 28 (`insets_header_footer`).
+- Separators do not follow the insets (`insets_separator_start`).
+- A background fills the whole row, at its own size and centered, cut at the row's bounds; it takes the card's place, so that an
+  `EmptyView` leaves no card. `nil` is the default card. It does not change the row's height, and headers and the list ignore it
+  (`background_color_card`, `background_sized_view`, `background_nil_and_empty`, `background_on_containers`, `background_geometry_reader`,
+  `background_row_height`).
 
 ### Separators
 
-- S1. Three rows with `.hidden` on the middle one, for `.all`, `.top` and `.bottom`: which of the two boundaries disappear. A boundary
-  where the two adjacent rows disagree: hidden wins, or the upper row, or the lower.
-- S2. `.visible` on the edges that the style draws none at: the first row's top and the last row's bottom, in the inset grouped, grouped
-  and plain styles.
-- S3. A tint on one row: which boundaries take it, and between two tints which wins. The color at the line for an opaque tint and one
-  with alpha; thickness, ends and position unchanged. `nil` after a color.
-- S4. The setting on the `ForEach`, `Section` and `List`: inherited by rows or not.
-- S5. Whether a hidden separator changes a row's frame by a pixel.
+- At a boundary the upper row's word for its bottom edge decides, without one the lower row's for its top; the tint follows the same
+  order (`separator_hidden_all`, `separator_hidden_one_edge`, `separator_tint_row`, `separator_tint_conflict`, `separator_on_containers`).
+- `.visible` adds a line across the card above a section's first row or below its last; in the grouped style they are drawn anyway.
+  A plain list draws the line below the last row by default and the one above on request (`separator_visible_outer_grouped`,
+  `separator_visible_outer_plain`).
 
 ### Footers
 
-- F1. A footer 10, 30 and 80 high after two rows, with and without a header: its frame, the space from the last row to it and from it to
-  the next header, its leading edge; last section against a middle one.
-- F2. A text footer: the font and the color it gets by default, in the light and the dark style, against a text set to those.
-- F3. A footer of two views; an `EmptyView` footer and `if false`: the same frames as no footer or not. A section without rows.
-- F4. Footers in the grouped and plain styles: space around them, the line above, and whether a plain footer stays at the bottom while
-  the list scrolls.
-- F5. `Section` with a footer outside a list, in a `VStack`: header, rows, footer in order.
-- F6. Order of `body` and `onAppear` of a header, rows and footer at mounting.
+- A footer's box has 8 above and 6 below its content and is at least 28 high. In the inset grouped and grouped styles a footer stands in
+  place of the 17.5 below its section, as a header stands in place of the 17.5 above. It counts in the content size, and the last
+  section then has no 20 below (`footer_heights`, `footer_with_header`, `footer_multiple_and_empty`, `footer_grouped_style`).
+- Of a footer of two views the first stands. An `EmptyView` or a false `if` is no footer; a section with a footer and no rows shows it
+  (`footer_multiple_and_empty`).
+- A footer's text has the header's color, and the environment's font stays nil (`footer_style_light`, `footer_style_dark`).
+- Outside a list the header, rows and footer are plain children (`footer_outside_list`).
+- A plain list lays a footer out as a row (box, estimate of 52 while unbuilt, separator before it), and its header stays at the top
+  while the section is under it (`footer_plain_scrolled`).
+
+### Order of building
+
+The bodies of a section's rows run before the header's, and the footer's after it (`footer_appear_order`). The target builds
+first the rows that are in view under a header of 28 to 52; a row at the lower edge of the viewport is built after its header.
 
 ### Styles
 
-- Y1. Frames of two sections with headers and footers in `.automatic`: equal to no style set, on this platform.
-- Y2. `.inset`: the leading edge of rows and headers, gaps, row height, card or full width, separators and background.
-- Y3. `.sidebar`: the same, and what the header shows and its frame; whether a section's rows are there at mounting.
-- Y4. `InsetListStyle()` and the two other constructors against the static members.
-- Y5. Each of these with footers, custom insets and a row background, as a combination a single default does not predict.
+- `.automatic`, `DefaultListStyle` and `.sidebar` give the frames of no style; no disclosure mark is drawn in the sidebar's header
+  (`style_automatic`, `style_sidebar`, `style_sidebar_combined`, `style_constructors`). The documented mark (D10) is not there.
+- `.inset` has no cards: rows 16 from the sides on `systemBackground`, a header with 22 before it, footers as in the grouped styles, no
+  line between a section's last row and its footer, and nothing below the content (`style_inset`, `style_inset_combined`).
+- A plain list has nothing below its content either (`separator_visible_outer_plain`).
 
-### Scroll background
+### Scroll background and margins
 
-- H1. `.hidden` on a default and a grouped list over a parent of a pure color: the colors beside, between and above the cards; the cards
-  themselves; the plain style's rows; the header's ground.
-- H2. `.visible` and `.automatic` against no modifier. An outer `.hidden` with an inner `.visible`: which wins.
-- H3. Set on the list's parent, on a row and on the list: where it takes effect. Whether `.background(Color)` behind a list is seen only
-  when hidden.
+- `.hidden` removes the list's own ground, not the rows'; it is read where the list is, so a write on a row does nothing, and the
+  nearer of two writes stands (`background_hidden_*`, `background_placement_scope`, `background_visibility_values`).
+- A margin replaces the card's side margin of 16, the 35 above the first section or the 20 below the last. A negative one moves the
+  content outward at the top and sides; the one below does not go under 0 (`margins_all_edges`, `margins_negative`,
+  `margins_named_edges`). With side margins of 0 the cards are square and the lines are the grouped style's (`margins_zero_and_nil`).
+- `scrollContent` and `scrollIndicators` each stand before `automatic` as a whole. Of two writes of one placement the nearer stands.
+  Indicator margins shorten the indicator's track and move it in from the side (`margins_placements`, `margins_two_modifiers`).
+  `leading` is at the right under a right-to-left layout (`margins_right_to_left`).
 
-### Content margins
+### Editing
 
-- M1. 30 on all edges, for a list: the first row's top and leading edge, its width, the container's frame, `contentInset`,
-  `adjustedContentInset` and `contentOffset`; whether the number replaces the list's default horizontal margin of 16 or adds to it, and
-  likewise the 35 above the first section.
-- M2. `0`, and `nil` in the optional form: nothing added, or the default margin removed. Edges named (`.top` alone, `.horizontal`):
-  the other edges keep their default.
-- M3. The three placements: the rows move for `automatic` and `scrollContent` only; the indicator moves for `automatic` and
-  `scrollIndicators` only. The indicator's frame after a small scroll.
-- M4. Two modifiers of one placement, and of two different ones: which wins for each edge. On a parent of the list against on the list.
-- M5. `EdgeInsets` under a right-to-left layout: leading is at the right.
-- M6. A negative length.
+- `onDelete` and `onMove` leave frames and pixels as they were, and `data` is the collection (`editing_looks_unchanged`,
+  `editing_data_collection`).
+- `move(fromOffsets:toOffset:)` and `remove(atOffsets:)`: `offsets_move`, `offsets_remove`.
 
-### Deleting and moving
+## The swipe and the drag
 
-- E1. A list with `onDelete` and one with `onMove`, against the same without: equal frames, snapshot and `body` counts, or not.
-- E2. `data` of a `ForEach`, and after `onDelete` and `onMove`: the same collection.
-- E3. `remove(atOffsets:)` with no offsets, several, and the ends; `move(fromOffsets:toOffset:)` with several offsets and a destination
-  inside them, at `0` and at `count`. An offset out of range ends the process or not.
-- E4. The delete button after a swipe: its title, width, color and frame, how far the row moves, whether a full swipe deletes at once,
-  and what closes it. No probe of the oracle can swipe; a probe can only tell whether the row's accessibility element offers a delete
-  action in the probe's host, and what calling it does.
-- E5. After a delete: the order of the closure, the data change, `onDisappear` of the row and the rows' `body` evaluations.
-- E6. Whether a row can be dragged to a new place by a long press outside edit mode, and the destination offset for a move downwards.
-- E7. `onDelete(perform: nil)`: no swipe at all. A static row beside a `ForEach` with `onDelete`: the static row does not swipe. Offsets
-  in a list of two `ForEach`: relative to each one's data.
+No probe can record them (E4 to E6). The target takes the least from D15 to D18:
+
+- A drag toward the leading edge on a row with `onDelete` moves the row and leaves a red button, "Delete", in the space. Released past
+  37 points the button stays, 74 wide; past half the row the action runs at once (D17). A tap on the button runs it; a tap elsewhere
+  closes it and does nothing else.
+- A row with `onMove` that has been held for half a second is carried up and down by the finger. Released over another row of the same
+  `ForEach`, the action gets the offset moved and the destination of D18; over its own place it is not called.
+- The offsets are those of the `ForEach` whose action it is (D15, D16).
+
+## Ended the process
+
+- A non-finite inset or margin.
+- `move(fromOffsets:toOffset:)` with an offset outside the collection or a destination outside `0...count`; `remove(atOffsets:)` with
+  an offset outside the collection.
+- `onDelete` or `onMove` on content that does not give one row for each element.
+- A list style other than the ones named above.
 
 ## Not probed
 
-The probes are under `conformance/probes/SwiftUI/ListStyling/` and the holdout set. Not probed: a swipe, the delete button and a drag
-(E4 to E6 beyond the accessibility action, which is asked for), an offset out of range in E3, and body counts in E1 and E5.
+The probes are under `conformance/probes/SwiftUI/ListStyling/` and the holdout set.
+
+- The swipe, the button and the drag, as above. A recording of a host that delivers touches would settle them.
+- The default font of a footer's `Text`: the target uses the body font. A recording of the frame and ink of an unset footer text would
+  settle it.
+- A traits modifier below another modifier that makes a new box: `padding`, `frame`, `background` and `overlay` keep the traits,
+  others may not. A row with `Color.red.listRowSeparator(.hidden).opacity(0.5)` would settle what iOS does.
+- A footer and a header of the grouped or plain styles that is not yet built: the estimate of 17.5 is the header's.
+- Headers of the `.inset` style while scrolled: the target lets them scroll away.

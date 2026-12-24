@@ -110,6 +110,44 @@ import Foundation
 }
 """
 
+# The margins put the cards at 30 and the content at 46. Fixed heights put the boxes where the test looks.
+STYLED_LIST_APP = """import SwiftUI
+import Foundation
+
+func log(_ line: String) { print(line); fflush(nil) }
+
+struct Root: View {
+    @State private var names = ["one", "two", "three"]
+    var body: some View {
+        List {
+            Section {
+                Color(red: 0, green: 0, blue: 1).frame(width: 60, height: 40)
+                    .listRowSeparatorTint(Color(red: 1, green: 0, blue: 0))
+                Color(red: 0, green: 0, blue: 1).frame(width: 60, height: 40)
+                    .listRowInsets(.leading, 40)
+                    .listRowBackground(Color(red: 1, green: 1, blue: 0))
+            } header: {
+                Text("HEADING").frame(height: 20)
+            } footer: {
+                Text("FOOTING").frame(height: 20)
+            }
+            ForEach(names, id: \\.self) { name in
+                Text(name).frame(height: 40)
+            }
+            .onDelete { log("delete \\(Array($0))"); names.remove(atOffsets: $0) }
+            .onMove { log("move \\(Array($0)) \\($1)"); names.move(fromOffsets: $0, toOffset: $1) }
+        }
+        .contentMargins(.horizontal, 30)
+        .scrollContentBackground(.hidden)
+        .background(Color(red: 0, green: 1, blue: 0))
+    }
+}
+
+@main struct StyledListApp: App {
+    var body: some Scene { WindowGroup { Root() } }
+}
+"""
+
 
 class Client:
     BEGAN, MOVED, ENDED, CANCELLED = 1, 2, 3, 4
@@ -483,6 +521,62 @@ class LiveSessionTests(unittest.TestCase):
             client.touch(Client.BEGAN, 0, 45, 139)
             client.touch(Client.ENDED, 0, 45, 139)
             self.assertEqual(self.logged(session, 2), ["pressed 0", "pressed 8"])
+
+    def test_a_styled_list_in_the_picture_of_a_session(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-styled-list-") as scratch:
+            command, session, _ = self.launch(scratch, STYLED_LIST_APP, name="StyledListApp.swift")
+            client = self.client(session)
+            client.receive()
+            client.settle()
+            green, white, blue = (0, 255, 0, 255), (255, 255, 255, 255), (0, 0, 255, 255)
+            yellow, red = (255, 255, 0, 255), (255, 0, 0, 255)
+
+            def inked(left, top, right, bottom, ground):
+                return sum(sum(abs(a - b) for a, b in zip(client.pixel(x, y), ground)) > 120
+                           for x in range(left, right) for y in range(top, bottom))
+
+            # Beside the cards and between the sections the list's own background is gone.
+            self.assertEqual(client.pixel(10, 137), green)
+            self.assertEqual(client.pixel(200, 285), green)
+            self.assertEqual((client.pixel(29, 137), client.pixel(31, 137)), (green, white))
+            self.assertEqual((client.pixel(371, 137), client.pixel(373, 137)), (white, green))
+            # The header, the first row, its tinted separator, the second row and the footer.
+            self.assertGreater(inked(46, 72, 140, 92, green), 20)
+            self.assertEqual((client.pixel(47, 137), client.pixel(108, 137)), (blue, white))
+            self.assertEqual(client.pixel(200, 171.5), red)
+            self.assertEqual(client.pixel(200, 207), yellow)
+            self.assertEqual((client.pixel(68, 207), client.pixel(72, 207)), (yellow, blue))
+            self.assertGreater(inked(46, 250, 140, 270, green), 20)
+            # The rows that can be deleted and moved show their names.
+            for top in (308, 378, 448):
+                self.assertGreater(inked(46, top, 100, top + 40, white), 10)
+
+            # A swipe toward the leading edge leaves the delete button and its title.
+            client.touch(Client.BEGAN, 0, 300, 328)
+            for x in (270, 240, 210):
+                client.touch(Client.MOVED, 0, x, 328)
+            client.touch(Client.ENDED, 0, 210, 328)
+            # Drawing may take long: the pictures are awaited by what they show, not by a pause.
+            client.until(lambda: client.pixel(302, 300)[1] < 100 and inked(312, 315, 360, 342, client.pixel(302, 300)) > 20)
+            button = client.pixel(302, 300)
+            self.assertGreater(button[0], 200)
+            self.assertLess(max(button[1], button[2]), 100)
+            self.assertGreater(inked(312, 315, 360, 342, button), 20)
+            self.assertEqual(self.logged(session, 0), [])
+            client.touch(Client.BEGAN, 0, 335, 328)
+            client.touch(Client.ENDED, 0, 335, 328)
+            self.assertEqual(self.logged(session, 1), ["delete [0]"])
+            client.until(lambda: client.pixel(302, 300) == white)
+
+            # A row that is held and carried down moves.
+            client.touch(Client.BEGAN, 0, 200, 328)
+            time.sleep(1)
+            for y in (350, 380, 400):
+                client.touch(Client.MOVED, 0, 200, y)
+            # The row under the finger is drawn where the finger took it, over the row that is there.
+            client.until(lambda: client.pixel(302, 300) == green and inked(46, 380, 100, 420, white) > 10)
+            client.touch(Client.ENDED, 0, 200, 400)
+            self.assertEqual(self.logged(session, 2), ["delete [0]", "move [0] 2"])
 
 if __name__ == "__main__":
     unittest.main()

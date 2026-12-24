@@ -3488,6 +3488,30 @@ precondition(germanSize.width > englishSize.width)
                 self.assertLess(trapped.returncode, 0, case)
                 self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)
 
+    def test_swiftui_list_styling_refusals(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-list-styling-") as scratch:
+            executable = Path(scratch) / "list-styling"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIListStyling.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable, "offsets"], capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            for case, message in (
+                    ("move-offset", "move(fromOffsets:toOffset:) with an offset out of range"),
+                    ("move-destination", "move(fromOffsets:toOffset:) with an offset out of range"),
+                    ("remove-offset", "remove(atOffsets:) with an offset out of range"),
+                    ("inset-nan", "View.listRowInsets(_:_:) with a non-finite length"),
+                    ("insets-infinite", "View.listRowInsets(_:) with a non-finite length"),
+                    ("margin-infinite", "View.contentMargins(_:_:for:) with a non-finite length")):
+                with self.subTest(case):
+                    trapped = subprocess.run([executable, case], capture_output=True, text=True, timeout=HANG_LIMIT)
+                    self.assertLess(trapped.returncode, 0, trapped.stderr)
+                    self.assertIn(message, trapped.stderr)
+
     def test_swiftui_observed_closures(self):
         with tempfile.TemporaryDirectory(prefix="nashi-observed-closures-") as scratch:
             executable = Path(scratch) / "observed-closures"

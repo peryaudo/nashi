@@ -66,6 +66,7 @@ public nonisolated struct AccessibilityAttachmentModifier: ViewModifier {
     @MainActor private func unapplied(_ entry: ListEntry, engine: ViewEngine) -> ListEntry {
         switch entry {
         case .row(let layout): .row(unapplied(layout, engine: engine))
+        case .footer(let layout): .footer(unapplied(layout, engine: engine))
         case .section(let header, let rows):
             .section(header: unapplied(header, engine: engine), rows: rows.map { unapplied($0, engine: engine) })
         }

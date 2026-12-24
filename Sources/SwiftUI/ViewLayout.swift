@@ -38,6 +38,7 @@ internal struct BarButton {
     var listEntries: [ListEntry]? = nil
     var rowIdentity: ObjectIdentifier? = nil
     var deferredRow: ListDeferredRow? = nil
+    var listTraits = ListRowTraits()
     var spacer = false
     var zeroSpacingEdges: Edge.Set = []
     var textSpacing: TextSpacing? = nil
