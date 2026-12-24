@@ -15,5 +15,5 @@ no declaration on the target:
 
 ## Not verified against the oracle
 
-- The cases under "Not probed" of the memo: `Scene.environment(_:)`, a full-screen cover, a write of the replaced object after one of the
-  new, and a view that stops reading its object because its own state changed.
+- The cases under "Not probed" of the memo: `Scene.environment(_:)`, a full-screen cover, and a view that its own state switches to another
+  property of its object.

@@ -94,7 +94,8 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   change of an unread property evaluates nothing (`counts_read_property`, `counts_unread_property`). Computed properties and arrays count as
   their reads do (`counts_computed_and_collection`, `counts_nested_object`), and a stored content closure or a `GeometryReader` closure
   depends for its own view (`counts_stored_closure`). A property that the latest evaluation did not read again is dropped: writing it
-  evaluates nothing (`counts_read_property`).
+  evaluates nothing (`counts_read_property`). A view that its own state leads to read nothing of the object is still evaluated once by the
+  next write (`counts_read_property`).
 - U6. Several writes in one step give one more evaluation, also when a property ends at its old value (`counts_multiple_writes`).
 - U7. Writing an equal `Equatable` value or the same instance evaluates nothing, also with a custom `==`; a type that is not `Equatable`
   notifies on every write (`counts_equal_write`, `counts_custom_equal_write`). This agrees with D20.
@@ -103,7 +104,8 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   is not evaluated again (`parent_reevaluation_bindable_property`).
 - U9. Another instance evaluates the readers again with the new one. A later change of the old one still evaluates an earlier reader once
   (`replace_instance`, `reference_property_change`), also when `environment(nil)` took its place (`optional_object_arrives`). After two
-  replacements in a row the first instance still does, and the second no longer (`replace_instance`). An instance that compares equal to the old one evaluates the reader once but the reader
+  replacements in a row the first instance still does, and the second no longer (`replace_instance`). After a write of the new instance, a
+  write of the replaced one evaluates nothing (`replace_instance`). An instance that compares equal to the old one evaluates the reader once but the reader
   keeps the old instance (`replace_equal_instance`).
 - U10. Making `$object.property` is a dependency of the view that makes it (`projection_dependency`). Passing the object on is not
   (`bindable_child_parameter`).
@@ -119,13 +121,6 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
 - U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
 
-## Awaiting a golden
-
-The earlier goldens of these probes give the answers above; what was added to them has no recorded value yet.
-
-- U9: `replace_instance` also replaces one instance by another under one reader of `name`, then writes the new one before the old one.
-- U5: `counts_read_property` also has a view that stops reading `name` because its own state changed, with `name` then written twice.
-
 ## Not probed
 
 Each takes the behavior that assumes the least.
@@ -134,10 +129,8 @@ Each takes the behavior that assumes the least.
   one does (U4). A probe cannot run a scene; an app recording that reads the object in the window, with and without an inner modifier, would
   settle it.
 - A full-screen cover: its modifier is not declared on the target.
-- A write of the new instance and then of the replaced one: the target drops the old dependency at the evaluation the first write brings
-  about. `replace_instance` with those two writes in that order would settle it.
-- A view that stops reading its object altogether because its own state changed: the target cannot tell this from a removed object and
-  evaluates it once more on a write. A view with `flag ? model.a : ""`, its `flag` in `@State`, would settle it.
+- A view that its own state switches from one property of the object to another: the target drops the first, and a write of it evaluates
+  nothing. A view with `flag ? model.name : String(model.other)`, its `flag` in `@State`, would settle it.
 
 ## Ended the process
 
