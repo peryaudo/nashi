@@ -1,0 +1,13 @@
+{
+  "probe": "AVFAudio/AVAudioSession/compile_events",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebe51a228b30222bc77199300590a977bd2a88b8dbf2294998c1d1009ff43728"
+}

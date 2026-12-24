@@ -1,0 +1,56 @@
+{
+  "probe": "AVFAudio/AVAudioSession/mode_outcome_without_input",
+  "records": [
+    {
+      "key": "AVAudioSessionCategoryAmbient",
+      "kind": "value",
+      "value": {
+        "AVAudioSessionModeDualRoute": "ok AVAudioSessionModeDualRoute",
+        "AVAudioSessionModeGameChat": "ok AVAudioSessionModeGameChat",
+        "AVAudioSessionModeMeasurement": "ok AVAudioSessionModeMeasurement",
+        "AVAudioSessionModeMoviePlayback": "ok AVAudioSessionModeMoviePlayback",
+        "AVAudioSessionModeShortFormVideo": "ok AVAudioSessionModeShortFormVideo",
+        "AVAudioSessionModeSpokenAudio": "ok AVAudioSessionModeSpokenAudio",
+        "AVAudioSessionModeVideoChat": "ok AVAudioSessionModeVideoChat",
+        "AVAudioSessionModeVideoRecording": "ok AVAudioSessionModeVideoRecording",
+        "AVAudioSessionModeVoiceChat": "ok AVAudioSessionModeVoiceChat",
+        "AVAudioSessionModeVoicePrompt": "ok AVAudioSessionModeVoicePrompt"
+      }
+    },
+    {
+      "key": "AVAudioSessionCategorySoloAmbient",
+      "kind": "value",
+      "value": {
+        "AVAudioSessionModeDualRoute": "ok AVAudioSessionModeDualRoute",
+        "AVAudioSessionModeGameChat": "ok AVAudioSessionModeGameChat",
+        "AVAudioSessionModeMeasurement": "ok AVAudioSessionModeMeasurement",
+        "AVAudioSessionModeMoviePlayback": "ok AVAudioSessionModeMoviePlayback",
+        "AVAudioSessionModeShortFormVideo": "ok AVAudioSessionModeShortFormVideo",
+        "AVAudioSessionModeSpokenAudio": "ok AVAudioSessionModeSpokenAudio",
+        "AVAudioSessionModeVideoChat": "ok AVAudioSessionModeVideoChat",
+        "AVAudioSessionModeVideoRecording": "ok AVAudioSessionModeVideoRecording",
+        "AVAudioSessionModeVoiceChat": "ok AVAudioSessionModeVoiceChat",
+        "AVAudioSessionModeVoicePrompt": "ok AVAudioSessionModeVoicePrompt"
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryPlayback",
+      "kind": "value",
+      "value": {
+        "AVAudioSessionModeDualRoute": "ok AVAudioSessionModeDualRoute",
+        "AVAudioSessionModeGameChat": "ok AVAudioSessionModeGameChat",
+        "AVAudioSessionModeMeasurement": "ok AVAudioSessionModeMeasurement",
+        "AVAudioSessionModeMoviePlayback": "ok AVAudioSessionModeMoviePlayback",
+        "AVAudioSessionModeShortFormVideo": "ok AVAudioSessionModeShortFormVideo",
+        "AVAudioSessionModeSpokenAudio": "ok AVAudioSessionModeSpokenAudio",
+        "AVAudioSessionModeVideoChat": "ok AVAudioSessionModeVideoChat",
+        "AVAudioSessionModeVideoRecording": "ok AVAudioSessionModeVideoRecording",
+        "AVAudioSessionModeVoiceChat": "ok AVAudioSessionModeVoiceChat",
+        "AVAudioSessionModeVoicePrompt": "ok AVAudioSessionModeVoicePrompt"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9371eb4af3986162e3a35be689cfae2c7d9006b0d22240a1232cae168a0f3d7"
+}

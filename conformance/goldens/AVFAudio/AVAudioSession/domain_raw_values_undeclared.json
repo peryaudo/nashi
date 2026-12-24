@@ -1,0 +1,53 @@
+{
+  "probe": "AVFAudio/AVAudioSession/domain_raw_values_undeclared",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "errorCode_-1": -1,
+        "errorCode_1000": 1000,
+        "errorCode_7": 7,
+        "injectionMode_-1": -1,
+        "injectionMode_1000": 1000,
+        "injectionMode_7": 7,
+        "interruptionReason_0": 0,
+        "interruptionReason_1000": 1000,
+        "interruptionReason_3": 3,
+        "interruptionType_0": 0,
+        "interruptionType_1000": 1000,
+        "interruptionType_3": 3,
+        "ioType_0": 0,
+        "ioType_1000": 1000,
+        "ioType_3": 3,
+        "portOverride_0": 0,
+        "portOverride_1000": 1000,
+        "portOverride_3": 3,
+        "promptStyle_0": 0,
+        "promptStyle_1000": 1000,
+        "promptStyle_3": 3,
+        "recordPermission_0": 0,
+        "recordPermission_1000": 1000,
+        "recordPermission_3": 3,
+        "renderingMode_-1": -1,
+        "renderingMode_1000": 1000,
+        "renderingMode_7": 7,
+        "routeChangeReason_0": 0,
+        "routeChangeReason_1000": 1000,
+        "routeChangeReason_3": 3,
+        "sharingPolicy_0": 0,
+        "sharingPolicy_1000": 1000,
+        "sharingPolicy_3": 3,
+        "silenceHint_0": 0,
+        "silenceHint_1000": 1000,
+        "silenceHint_3": 3,
+        "stereoOrientation_-1": -1,
+        "stereoOrientation_1000": 1000,
+        "stereoOrientation_7": 7
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0115b82d08f75f50c0acf12c67ec7248d07498aba4a9824d4bf020d7409cb73"
+}

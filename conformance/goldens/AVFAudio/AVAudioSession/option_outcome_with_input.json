@@ -1,0 +1,59 @@
+{
+  "probe": "AVFAudio/AVAudioSession/option_outcome_with_input",
+  "records": [
+    {
+      "key": "AVAudioSessionCategoryRecord",
+      "kind": "value",
+      "value": {
+        "a2dp": "ok",
+        "airPlay": "ok",
+        "duck": "ok",
+        "farField": "error -50",
+        "farFieldHFP": "error -50",
+        "hfp": "ok",
+        "highQuality": "ok",
+        "mix": "ok",
+        "mutedMic": "ok",
+        "speaker": "ok",
+        "spoken": "ok"
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryPlayAndRecord",
+      "kind": "value",
+      "value": {
+        "a2dp": "ok",
+        "airPlay": "ok",
+        "duck": "ok",
+        "farField": "error -50",
+        "farFieldHFP": "error -50",
+        "hfp": "ok",
+        "highQuality": "ok",
+        "mix": "ok",
+        "mutedMic": "ok",
+        "speaker": "ok",
+        "spoken": "ok"
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryMultiRoute",
+      "kind": "value",
+      "value": {
+        "a2dp": "ok",
+        "airPlay": "ok",
+        "duck": "ok",
+        "farField": "error -50",
+        "farFieldHFP": "error -50",
+        "hfp": "ok",
+        "highQuality": "ok",
+        "mix": "ok",
+        "mutedMic": "ok",
+        "speaker": "ok",
+        "spoken": "ok"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1827c1ecd1f49c4eee9599411fdee46ccd3d79918b92b4d862584f9000415435"
+}

@@ -1,0 +1,82 @@
+{
+  "probe": "AVFAudio/AVAudioSession/long_form_policy",
+  "records": [
+    {
+      "key": "audio",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 1
+        }
+      }
+    },
+    {
+      "key": "video",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeMoviePlayback",
+          "options": 0,
+          "policy": 3
+        }
+      }
+    },
+    {
+      "key": "ambient",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "state": {
+          "category": "AVAudioSessionCategorySoloAmbient",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        },
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "state": {
+          "category": "AVAudioSessionCategorySoloAmbient",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        },
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "measurement",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "state": {
+          "category": "AVAudioSessionCategorySoloAmbient",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        },
+        "userInfoKeys": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6084e65707b64b1a3485a35f8cf7e14b130b0dec866f54878077cec5cf9ed32"
+}

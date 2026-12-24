@@ -1,0 +1,48 @@
+{
+  "probe": "AVFAudio/AVAudioSession/option_set_algebra",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "unknown_bits_kept",
+      "kind": "value",
+      "value": 268435456
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "interruption_options",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "active_options",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "activation_options",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc608dc687a6dcde9221a8e9f2cf5aa947eea4e9a7468576307453079f2e13b5"
+}

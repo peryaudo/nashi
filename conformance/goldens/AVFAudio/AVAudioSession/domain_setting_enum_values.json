@@ -1,0 +1,53 @@
+{
+  "probe": "AVFAudio/AVAudioSession/domain_setting_enum_values",
+  "records": [
+    {
+      "key": "port_override",
+      "kind": "value",
+      "value": [0, 1936747378]
+    },
+    {
+      "key": "io_type",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "prompt_style",
+      "kind": "value",
+      "value": [1852796517, 1936224884, 1852992876]
+    },
+    {
+      "key": "record_permission",
+      "kind": "value",
+      "value": [1970168948, 1684369017, 1735552628]
+    },
+    {
+      "key": "rendering_mode",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "sharing_policy",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "long_form_alias",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stereo_orientation",
+      "kind": "value",
+      "value": [0, 1, 2, 4, 3]
+    },
+    {
+      "key": "injection_mode",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e30f89b228f9f2a725911276fc6071773c274915dda9b5de6f7d61a91bac03f7"
+}

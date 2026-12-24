@@ -1,0 +1,49 @@
+{
+  "probe": "AVFAudio/AVAudioSession/route_change_on_category",
+  "records": [
+    {
+      "key": "set",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "on_return",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "category",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_same",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "record",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12909485a3a8378e0b5bbae1fd0cd31e3e44d9aa5e1c394f2e808fb16b92e4fb"
+}

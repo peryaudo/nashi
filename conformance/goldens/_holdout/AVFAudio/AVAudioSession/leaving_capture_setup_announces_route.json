@@ -1,0 +1,37 @@
+{
+  "probe": "AVFAudio/AVAudioSession/leaving_capture_setup_announces_route",
+  "records": [
+    {
+      "key": "to_ambient",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "on_return",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "received",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ce3a8f1c2175a713f68e2093252295aea7364f865d563c3196b550e2bcddfa1"
+}

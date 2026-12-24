@@ -1,0 +1,35 @@
+{
+  "probe": "AVFAudio/AVAudioSession/domain_option_bits",
+  "records": [
+    {
+      "key": "category_options",
+      "kind": "value",
+      "value": {
+        "allowAirPlay": 64,
+        "allowBluetooth": 4,
+        "allowBluetoothA2DP": 32,
+        "allowBluetoothHFP": 4,
+        "bluetoothHighQualityRecording": 524288,
+        "defaultToSpeaker": 8,
+        "duckOthers": 2,
+        "farFieldInput": 262144,
+        "interruptSpokenAudioAndMixWithOthers": 17,
+        "mixWithOthers": 1,
+        "overrideMutedMicrophoneInterruption": 128
+      }
+    },
+    {
+      "key": "should_resume",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "notify_others",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c32e000486e83a82319ccdb5efd623af33d14d373f18eafeb9aebeef5fa037"
+}

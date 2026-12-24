@@ -1,0 +1,49 @@
+{
+  "probe": "AVFAudio/AVAudioSession/route_change_on_activation_and_override",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_activate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "override",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "on_return",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_override",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "deactivate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fc923aa34ca077cdd61f591da40c6644c5ab193987e2c03f044c7e058ed59cf"
+}
