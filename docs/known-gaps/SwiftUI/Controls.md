@@ -22,7 +22,7 @@ The memo's section "Not probed: actions under a tap" says what is documented of 
 - Button roles: `ButtonRole`, `Button.init(role:action:label:)`, `init(role:action:)` and the other forms with a role.
 - Determinate progress: `ProgressView.init(value:total:)` and its forms with labels, those for a `timerInterval`, and for a `Progress`.
 - Symbol images: `Image(systemName:)` and its form with a variable value, with symbol rendering, scale, and variants.
-- Asset images: `Image(_:bundle:)`, `Image(_:variableValue:bundle:)`, `Image(_:)` for an `ImageResource`, and the `label:` and `decorative:` forms.
+- Asset images: `Image(_:variableValue:bundle:)`, `Image(_:)` for an `ImageResource`, and the `label:` and `decorative:` forms. `Image(_:bundle:)` is in [AssetImages](AssetImages.md).
 
 ## Not named by the goal
 
@@ -30,7 +30,7 @@ The memo's section "Not probed: actions under a tap" says what is documented of 
 - `ProgressView` with a label; `LinearProgressViewStyle`, `DefaultProgressViewStyle`, `.linear` and `.automatic`.
 - Custom progress view styles: `ProgressViewStyle.makeBody(configuration:)`, `Body`, `Configuration`. A type of the app can conform to `ProgressViewStyle` on the target, since the protocol has no requirements there.
 - `CircularProgressViewStyle.init(tint:)` (declared) and `View.tint(_:)`.
-- `Image` from a `CGImage` or from drawing instructions; `renderingMode`, `interpolation`, `antialiased`, `allowedDynamicRange`, and the symbol and widget modifiers with their types; `Transferable`.
+- `Image` from a `CGImage` or from drawing instructions; `antialiased`, `allowedDynamicRange`, and the symbol and widget modifiers with their types; `Transferable`.
 - `TapGesture`, `gesture(_:including:)` and the other gestures; `onTapGesture(count:coordinateSpace:perform:)`. See [Shapes](Shapes.md) for the content shape hit-region gap.
 - See [Appearance](Appearance.md) for `disabled(_:)` and `isEnabled`.
 - `aspectRatio(_:contentMode:)` for a `CGSize`, `scaledToFit()`, `scaledToFill()`; see [Layout](Layout.md).

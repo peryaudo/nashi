@@ -428,10 +428,10 @@ public struct PlainListStyle: ListStyle {
         case stretch
         case tile
     }
-    @usableFromInline internal let image: UIImage
+    @usableFromInline internal var content: ImageContent
     @usableFromInline internal var caps: EdgeInsets?
     @usableFromInline internal var mode: ResizingMode = .stretch
-    public init(uiImage: UIImage) { image = uiImage }
+    public init(uiImage: UIImage) { content = ImageContent(source: .uiImage(uiImage)) }
     public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Image.ResizingMode = .stretch) -> Image {
         var copy = self
         copy.caps = capInsets
@@ -439,7 +439,7 @@ public struct PlainListStyle: ListStyle {
         return copy
     }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.image === rhs.image && lhs.caps == rhs.caps && lhs.mode == rhs.mode
+        lhs.content == rhs.content && lhs.caps == rhs.caps && lhs.mode == rhs.mode
     }
 }
 

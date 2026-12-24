@@ -40,6 +40,7 @@ extension Text: InitialInputRefresh {
 
 extension Image: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let image = resolvedImage(in: environment)
         let intrinsic = image.size
         let rendered = caps.map { image.resizableImage(withCapInsets: UIEdgeInsets(top: $0.top, left: $0.leading, bottom: $0.bottom, right: $0.trailing), resizingMode: mode == .stretch ? .stretch : .tile) } ?? image
         return ViewLayout(isImage: true, count: 1, sizing: { offer in
@@ -50,7 +51,7 @@ extension Image: LayoutView {
             return CGSize(width: dimension(offer.width, ideal: intrinsic.width), height: dimension(offer.height, ideal: intrinsic.height))
         }, draw: { rect, _ in
             engine.accessibility.image(in: rect)
-            engine.drawImage(rendered, in: rect, scheme: environment.colorScheme)
+            self.draw(rendered, in: rect, engine: engine, environment: environment)
             return [:]
         }).textless()
     }

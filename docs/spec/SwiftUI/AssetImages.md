@@ -104,7 +104,43 @@ For `Image(uiImage:)`, the goldens of `SwiftUI/Controls` record intrinsic size a
 resizable sizes, fit and fill frames, a given ratio, an unbounded offer and no UIKit child ([Controls](Controls.md),
 "Recorded answers"). Probes of this area need not ask these again. They do not speak of an image made by name.
 
+## Recorded answers for this area
+
+Public probes of `SwiftUI/AssetImages`. Each name in parentheses is one of them.
+
+- Loose files of another bundle are not found by `Image(_:bundle:)`: PNG files written into a directory bundle give a
+  frame of size zero, with and without `.png` (`name_loose_png`, `name_two_bundles`), while `UIImage(named:in:)` finds
+  them (`equality_named`). This contradicts D3 for such a bundle. Every probe that names a loose file therefore records
+  a name that found nothing, its sizes and scalings included.
+- A5: a name that finds nothing has size zero (`missing_name_size`), takes what it is offered once resizable
+  (`missing_name_resizable`), is a view of a stack with default spacing around it (`missing_name_stack_spacing`), and
+  has a ratio of 1 under `scaledToFit()` and `scaledToFill()` when resizable (`missing_name_scaled_to_fit`).
+- A6: two images of one name and bundle are equal; `nil` and `.main` differ, as do a name and `Image(uiImage:)`
+  (`equality_named`). Each modifier is part of the value, and `renderingMode(nil)` differs from no call
+  (`equality_modifiers`).
+- A9, A10: a fixed frame and a color keep or take the sizes `aspectRatio(contentMode:)` gives them
+  (`scaled_to_fit_fixed_child`, `scaled_to_fit_color`, `scaled_to_fill_color`); the `CGSize` form equals the number
+  form of the same ratio (`size_ratio_against_number`).
+- A12: a template takes the foreground style, else the label color of the color scheme; `tint` alone does not color
+  it (`template_default_color`, `template_style_and_tint`). In a button's label it takes the tint, else the accent
+  (`template_in_button`).
+- A13: the source alpha is kept and multiplied by the style's (`template_partial_alpha`).
+- A14: the last call wins, an explicit mode overrides the `UIImage`'s own, and `renderingMode(nil)` draws the pixels
+  as they are even for an `alwaysTemplate` image (`original_over_uiimage_modes`, `rendering_mode_repeated`).
+- A15: mode and level hold whether set before or after `resizable()` (`rendering_mode_around_resizable`,
+  `interpolation_around_resizable`).
+- A16, A17: without a level, and with `.low` or `.medium`, pixels are sampled bilinearly between source pixel centers,
+  enlarging and reducing; `.none` takes the nearest, a tie going right and up in the image. `.high` equals bilinear
+  enlarging and differs reducing, by a filter the six samples do not determine (`interpolation_default_upscale`,
+  `interpolation_downscale`).
+- A18: for an 8 by 8 image at its own size on the screen of scale 3 no level changes the sampled interiors
+  (`interpolation_without_resizable`); the target samples it bilinearly, as a resizable one.
+
 ## Unspecified: confirm with a probe
+
+The answers above settle what they name. What is left of A1 to A4 waits for the recording of `Tests/AssetImagesApp`;
+until then the target looks only for an image set of the exact name, takes the variant of the environment's color
+scheme, and of its scales the largest.
 
 ### Lookup by name
 
@@ -155,5 +191,9 @@ resizable sizes, fit and fill frames, a given ratio, an unbounded offer and no U
 
 ## Not probed
 
+- `interpolation(.none)` with cap insets or tiling, which traps on the target; `resizable(capInsets:)` with `.high`,
+  `.low` or `.medium` is drawn as an image view draws it. Samples of a capped image per level would settle both.
+- Reductions by more than the recorded factor of 20 to 7: whether a lower level of detail is taken. Samples of a
+  one-pixel pattern reduced tenfold would settle it.
 - The accessibility label of an image made by name, and its localization (D1). A label read through the snapshot's
   `accessibility` entry, for a name with and without a translation, would settle it.
