@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// The values the session takes and answers (docs/spec/AVFAudio/AVAudioSession.md). The goldens named
-// domain_* record every one. The enumerations are imported C enumerations: any raw value makes one.
+// The values the session takes and answers, each recorded (docs/spec/AVFAudio/AVAudioSession.md).
+// The enumerations are imported C enumerations: any raw value makes one.
 import Foundation
 
 extension AVAudioSession {
@@ -346,16 +346,17 @@ extension AVAudioSession {
     public class var silenceSecondaryAudioHintNotification: NSNotification.Name { .init("AVAudioSessionSilenceSecondaryAudioHintNotification") }
     public class var spatialPlaybackCapabilitiesChangedNotification: NSNotification.Name { .init("AVAudioSessionSpatialPlaybackCapabilitiesChangedNotification") }
     public class var userIntentToUnmuteOutputNotification: NSNotification.Name { .init("AVAudioSessionUserIntentToUnmuteOutputNotification") }
-    public class var muteStateKey: String { "AVAudioSessionMuteStateKey" }
+    public class var muteStateKey: String { "AVAudioSessionMuteStateKey" }  // D28
 }
 
-public var AVAudioSessionInterruptionOptionKey: String { "AVAudioSessionInterruptionOptionKey" }
+public var AVAudioSessionInterruptionOptionKey: String { "AVAudioSessionInterruptionOptionKey" }  // D28
+// D28
 public var AVAudioSessionInterruptionReasonKey: String { "AVAudioSessionInterruptionReasonKey" }
-public var AVAudioSessionInterruptionTypeKey: String { "AVAudioSessionInterruptionTypeKey" }
-public var AVAudioSessionInterruptionWasSuspendedKey: String { "AVAudioSessionInterruptionWasSuspendedKey" }
-public var AVAudioSessionMicrophoneInjectionIsAvailableKey: String { "AVAudioSessionMicrophoneInjectionIsAvailableKey" }
-public var AVAudioSessionRenderingModeNewRenderingModeKey: String { "AVAudioSessionRenderingModeNewRenderingModeKey" }
-public var AVAudioSessionRouteChangePreviousRouteKey: String { "AVAudioSessionRouteChangePreviousRouteKey" }
-public var AVAudioSessionRouteChangeReasonKey: String { "AVAudioSessionRouteChangeReasonKey" }
-public var AVAudioSessionSilenceSecondaryAudioHintTypeKey: String { "AVAudioSessionSilenceSecondaryAudioHintTypeKey" }
-public var AVAudioSessionSpatialAudioEnabledKey: String { "AVAudioSessionSpatializationEnabledKey" }
+public var AVAudioSessionInterruptionTypeKey: String { "AVAudioSessionInterruptionTypeKey" }  // D28
+public var AVAudioSessionInterruptionWasSuspendedKey: String { "AVAudioSessionInterruptionWasSuspendedKey" }  // D28
+public var AVAudioSessionMicrophoneInjectionIsAvailableKey: String { "AVAudioSessionMicrophoneInjectionIsAvailableKey" }  // D28
+public var AVAudioSessionRenderingModeNewRenderingModeKey: String { "AVAudioSessionRenderingModeNewRenderingModeKey" }  // D28
+public var AVAudioSessionRouteChangePreviousRouteKey: String { "AVAudioSessionRouteChangePreviousRouteKey" }  // D28
+public var AVAudioSessionRouteChangeReasonKey: String { "AVAudioSessionRouteChangeReasonKey" }  // D28
+public var AVAudioSessionSilenceSecondaryAudioHintTypeKey: String { "AVAudioSessionSilenceSecondaryAudioHintTypeKey" }  // D28
+public var AVAudioSessionSpatialAudioEnabledKey: String { "AVAudioSessionSpatializationEnabledKey" }  // D28

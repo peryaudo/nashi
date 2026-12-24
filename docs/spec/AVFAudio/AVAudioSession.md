@@ -135,6 +135,21 @@ CoreAudioTypes; Nashi has no such module and declares them in `AVFAudio`.
 The system deactivates the session of a suspended app and delivers an interruption on return [interrupt]. After a media
 services reset the app configures the session again; observers need not register again [media].
 
+## Recorded values
+
+What the oracle answers where no rule is involved; the probe that records each is named.
+
+- D26. Without a sound device: output volume 0.6, latencies 0.0001 s, one input and two output channels of a maximum of
+  two each, input available, gain not settable, no other audio and no hint to silence, no output channel layouts, and
+  neither echo-cancelled input nor microphone injection available or enabled (`a_fresh_hardware`,
+  `hardware_values_active_input`, `a_fresh_preferences`, `flag_setters_active_record`).
+- D27. No port has channels, data sources, a Bluetooth microphone extension, voice processing or spatial audio, and the
+  session's data source lists and selections are nil (`a_fresh_route`, `route_ports_play_and_record_active`,
+  `route_ports_playback_active`).
+- D28. The strings of `muteStateKey` and of the global `userInfo` keys are those of `domain_notification_names_keys`.
+- D29. Every activation and deactivation succeeds, whatever the options (`activation_playback`, `activation_input`,
+  `activation_options_passed`).
+
 ## Domains to record whole
 
 No rule generates these; the probes record every member (R68):

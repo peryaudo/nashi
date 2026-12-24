@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The session as a value (docs/spec/AVFAudio/AVAudioSession.md). No sound device is opened: the
-// route, the hardware values and what each setter accepts are those of the oracle's goldens.
+// route, the hardware values and what each setter accepts are those the memo records.
 @_exported import Foundation
 internal import NashiRuntime
 
@@ -140,7 +140,7 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
 
     // MARK: Activation
 
-    // Without another app or a sound device every activation and deactivation succeeds.
+    // Without another app or a sound device every activation and deactivation succeeds (D29).
     public func setActive(_ active: Bool, options: AVAudioSession.SetActiveOptions = []) throws {}
 
     // The speaker is already the only output, so the route stays.
@@ -160,7 +160,7 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     }
 
     public var availableInputs: [AVAudioSessionPortDescription]? { [.microphone()] }
-    public var isInputAvailable: Bool { true }
+    public var isInputAvailable: Bool { true }  // D26
 
     public var preferredInput: AVAudioSessionPortDescription? {
         read { $0.hasPreferredInput } ? .microphone() : nil
@@ -171,10 +171,10 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
         write { $0.hasPreferredInput = inPort != nil }
     }
 
-    public var inputDataSource: AVAudioSessionDataSourceDescription? { nil }
-    public var inputDataSources: [AVAudioSessionDataSourceDescription]? { nil }
-    public var outputDataSource: AVAudioSessionDataSourceDescription? { nil }
-    public var outputDataSources: [AVAudioSessionDataSourceDescription]? { nil }
+    public var inputDataSource: AVAudioSessionDataSourceDescription? { nil }  // D27
+    public var inputDataSources: [AVAudioSessionDataSourceDescription]? { nil }  // D27
+    public var outputDataSource: AVAudioSessionDataSourceDescription? { nil }  // D27
+    public var outputDataSources: [AVAudioSessionDataSourceDescription]? { nil }  // D27
 
     // No port has data sources to choose from.
     public func setInputDataSource(_ dataSource: AVAudioSessionDataSourceDescription?) throws {
@@ -187,24 +187,24 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
 
     // MARK: Hardware values
 
-    @objc public dynamic var outputVolume: Float { 0.6 }
+    @objc public dynamic var outputVolume: Float { 0.6 }  // D26
     public var sampleRate: Double { read { $0.sampleRate } }
-    public var inputLatency: TimeInterval { 0.0001 }
-    public var outputLatency: TimeInterval { 0.0001 }
-    public var inputNumberOfChannels: Int { 1 }
-    public var outputNumberOfChannels: Int { 2 }
-    public var maximumInputNumberOfChannels: Int { 2 }
-    public var maximumOutputNumberOfChannels: Int { 2 }
+    public var inputLatency: TimeInterval { 0.0001 }  // D26
+    public var outputLatency: TimeInterval { 0.0001 }  // D26
+    public var inputNumberOfChannels: Int { 1 }  // D26
+    public var outputNumberOfChannels: Int { 2 }  // D26
+    public var maximumInputNumberOfChannels: Int { 2 }  // D26
+    public var maximumOutputNumberOfChannels: Int { 2 }  // D26
     public var inputGain: Float { read { $0.inputGain } }
-    public var isInputGainSettable: Bool { false }
-    public var isOtherAudioPlaying: Bool { false }
-    public var secondaryAudioShouldBeSilencedHint: Bool { false }
+    public var isInputGainSettable: Bool { false }  // D26
+    public var isOtherAudioPlaying: Bool { false }  // D26
+    public var secondaryAudioShouldBeSilencedHint: Bool { false }  // D26
     public var renderingMode: AVAudioSession.RenderingMode { .notApplicable }
-    public var supportedOutputChannelLayouts: [AVAudioChannelLayout] { [] }
+    public var supportedOutputChannelLayouts: [AVAudioChannelLayout] { [] }  // D26
     public var inputOrientation: AVAudioSession.StereoOrientation { .none }
-    public var isEchoCancelledInputAvailable: Bool { false }
-    public var isEchoCancelledInputEnabled: Bool { false }
-    public var isMicrophoneInjectionAvailable: Bool { false }
+    public var isEchoCancelledInputAvailable: Bool { false }  // D26
+    public var isEchoCancelledInputEnabled: Bool { false }  // D26
+    public var isMicrophoneInjectionAvailable: Bool { false }  // D26
     public var promptStyle: AVAudioSession.PromptStyle { .normal }
 
     public var ioBufferDuration: TimeInterval { read { $0.bufferFrames / $0.sampleRate } }
@@ -415,13 +415,13 @@ public class AVAudioSessionPortDescription: NSObject, @unchecked Sendable {
 
     public var portName: String { portType.rawValue }
     public var uid: String { portType.rawValue }
-    public var channels: [AVAudioSessionChannelDescription]? { nil }
-    public var dataSources: [AVAudioSessionDataSourceDescription]? { nil }
-    public var preferredDataSource: AVAudioSessionDataSourceDescription? { nil }
-    public var selectedDataSource: AVAudioSessionDataSourceDescription? { nil }
-    public var hasHardwareVoiceCallProcessing: Bool { false }
-    public var isSpatialAudioEnabled: Bool { false }
-    public var bluetoothMicrophoneExtension: AVAudioSessionPortExtensionBluetoothMicrophone? { nil }
+    public var channels: [AVAudioSessionChannelDescription]? { nil }  // D27
+    public var dataSources: [AVAudioSessionDataSourceDescription]? { nil }  // D27
+    public var preferredDataSource: AVAudioSessionDataSourceDescription? { nil }  // D27
+    public var selectedDataSource: AVAudioSessionDataSourceDescription? { nil }  // D27
+    public var hasHardwareVoiceCallProcessing: Bool { false }  // D27
+    public var isSpatialAudioEnabled: Bool { false }  // D27
+    public var bluetoothMicrophoneExtension: AVAudioSessionPortExtensionBluetoothMicrophone? { nil }  // D27
 
     public func setPreferredDataSource(_ dataSource: AVAudioSessionDataSourceDescription?) throws {
         throw NSError(domain: NSOSStatusErrorDomain, code: AVAudioSession.ErrorCode.badParam.rawValue)

@@ -9391,6 +9391,42 @@
       "compileProbe": "AVFAudio/AVAudioSession/compile_route_types"
     },
     {
+      "name": "AVAudioSessionPortDescription.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "AVFAudio/AVAudioSession",
+      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+    },
+    {
+      "name": "AVAudioSessionPortDescription.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "AVFAudio/AVAudioSession",
+      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+    },
+    {
       "name": "AVAudioSessionPortDescription.portName",
       "kind": "property",
       "declaration": "var portName: String { get }",
@@ -9896,6 +9932,42 @@
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessionroutedescription/inputs",
       "area": "AVFAudio/AVAudioSession",
       "compileProbe": "AVFAudio/AVAudioSession/compile_route_types"
+    },
+    {
+      "name": "AVAudioSessionRouteDescription.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "AVFAudio/AVAudioSession",
+      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
+    },
+    {
+      "name": "AVAudioSessionRouteDescription.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "AVFAudio/AVAudioSession",
+      "compileProbe": "AVFAudio/AVAudioSession/compile_conformances"
     },
     {
       "name": "AVAudioSessionRouteDescription.outputs",
