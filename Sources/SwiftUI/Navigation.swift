@@ -436,6 +436,7 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
         let itemNode = node.child(1)
         var itemEnvironment = environment.withoutBadges
         if engine.navigationScreen != nil && environment.colorScheme == .dark { itemEnvironment[DarkBarItemKey.self] = true }
+        if engine.navigationScreen != nil { itemEnvironment[BarItemKey.self] = true }
         let itemLayout = engine.build(item.itemView, node: itemNode, environment: itemEnvironment, revision: revision)
         engine.appendRemovals(contentRemovals)
         if let screen = engine.navigationScreen {
@@ -466,7 +467,7 @@ internal nonisolated struct NavigationLinkView<Label: View>: View, LayoutView {
         engine.navigationScreen?.hasLink = true
         var labelEnvironment = environment
         labelEnvironment.isEnabled = environment.isEnabled && mount != nil && target != nil
-        labelEnvironment.takeLinkTint(inList: engine.isBuildingList)
+        labelEnvironment.takeLinkStyle(inList: engine.isBuildingList)
         let action = TapAction.button { if let target { mount?.activate(target) } }
         let child = TapLayoutView(content: label, count: 1, action: action, isButton: true)
             .layout(engine: engine, node: node, environment: labelEnvironment, revision: revision)

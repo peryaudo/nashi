@@ -9,9 +9,7 @@ What `View.tint(_:)` colors on the target, and what is not established.
   than macOS, bordered buttons color their labels with it.
 - [CircularProgressViewStyle.init(tint:)](https://developer.apple.com/documentation/swiftui/circularprogressviewstyle/init(tint:)):
   deprecated in favor of `tint(_:)` ([Controls](Controls.md)).
-- Oracle: `Shapes/pixels_tinted_foreground` (an unfilled shape in a button's label takes the tint, one outside of a button does
-  not) and `SystemFont/return_mark_ink_tinted` (a navigation stack's back mark stays neutral in the light style, and its image view
-  reports the tint).
+- Oracle: the probes named under "Recorded".
 
 ## Hierarchical levels
 
@@ -22,33 +20,47 @@ What `View.tint(_:)` colors on the target, and what is not established.
 [quinary](https://developer.apple.com/documentation/swiftui/shapestyle/quinary-swift.type.property), each a
 `HierarchicalShapeStyle`.
 
+## Recorded
+
+The documentation leaves these unspecified; each line is what the named probe records.
+
+- An unfilled shape in a button's label takes the tint; a shape outside of a button does not (`Shapes/pixels_tinted_foreground`).
+- A button's title is the accent blue (0, 136, 255) without a tint and the tint with one; a style of its own wins. Disabled, it is
+  (197, 197, 199) over white in a plain view and (191, 191, 191) in a list row, tinted or not (`SystemFont/button_label_ink`,
+  `button_list_label_ink`).
+- In a toolbar a title is black without a tint and the tint with one; disabled it is (177, 177, 177) over white
+  (`SystemFont/button_toolbar_label_ink`).
+- A navigation link outside a list paints text and shape as a button does; in a list both stay black and the mark gray, tinted or
+  not (`SystemFont/link_label_outside_list`, `link_label_in_list`).
+- A tinted stack's bar reports the tint, its toolbar items are painted in it and its large title is not, in both styles
+  (`SystemFont/navigation_title_tinted`, `pushed_screen_tinted`). The back mark stays neutral in the light style
+  (`return_mark_ink_tinted`).
+- A tint around a `NavigationStack` colors the search field and its insertion point. A tint on the searchable content, around the
+  modifier or inside it, does not. The magnifier stays black (`SystemFont/search_field_tint_outside`,
+  `search_field_tint_around_searchable`, `search_field_tint_on_content`).
+- A slider's filled part is the tint under a white thumb (`Tint/slider_parts_tinted`).
+- A circular progress view reports the tint. Its strongest spoke is (211, 81, 146) over white and (159, 40, 99) over black for a
+  tint of (204, 51, 128) (`Tint/progress_spokes_tinted`).
+- A tint changes no pixel of a segmented picker: white selected segment, (238, 238, 239) track and black titles over white
+  (`SystemFont/segmented_picker_tinted`).
+- Over a color foreground style the secondary level has half the color's opacity, the tertiary a quarter, and the quaternary and
+  quinary 0.18 of it, in both styles, for shapes and text (`Tint/secondary_over_color`, `levels_over_color`,
+  `SystemFont/secondary_text_over_color`).
+- Over the default style the levels are the label colors; the fifth is (60, 60, 67) at about 22/255 in the light style and
+  (235, 235, 245) at about 20/255 in the dark one (`Tint/levels_default_foreground`).
+
 ## Target
 
 A dynamic color is resolved by the color scheme of the environment, and `Color.red` is the system's red, as for a foreground
-style. With a tint set the target paints in it:
+style. The target follows the recorded answers; the spoke's opacity is 0.855 of the tint in the light style and 0.78 in the dark.
+The tint is also the `tintColor` of a hosted `Slider`, segmented control, progress view and navigation stack. The track of a
+`Toggle` that is on takes the tint.
 
-- the unfilled shapes and the text of an enabled button's label; a text with a foreground style of its own, or under one, keeps it;
-- the same parts of a navigation link's label outside a `List`; a linked row and its mark keep their colors;
-- the track of a `Toggle` that is on, the filled part of a `Slider`, the spokes of a circular `ProgressView`;
-- the insertion point of a focused `searchable` field.
+## Not probed
 
-The tint is also the `tintColor` of a hosted `Slider`, segmented control and navigation stack. A segmented `Picker` paints nothing
-differently: UIKit colors its selected segment by a property of its own,
-[selectedSegmentTintColor](https://developer.apple.com/documentation/uikit/uisegmentedcontrol/selectedsegmenttintcolor).
-
-## Probes without a golden yet
-
-The items below are Unspecified by the documentation. A probe records each, with colors made from components; until the oracle
-answers, the target's behavior above is its own choice. These probes have no holdout counterpart: the item's bound counts public
-probes only.
-
-| Question | Probe |
-|---|---|
-| Secondary style over a color, shape and text | `Tint/secondary_over_color`, `SystemFont/secondary_text_over_color` |
-| Further levels over a color and over the default style | `Tint/levels_over_color`, `Tint/levels_default_foreground`, `Tint/compile_hierarchical_levels` |
-| Toggle track, slider parts, progress spokes | `Tint/toggle_track_tinted`, `Tint/slider_parts_tinted`, `Tint/progress_spokes_tinted` |
-| Segmented picker | `SystemFont/segmented_picker_tinted` |
-| Button title: plain, disabled, own style, list row, toolbar | `SystemFont/button_label_ink`, `button_list_label_ink`, `button_toolbar_label_ink` |
-| Navigation link outside and inside a list | `SystemFont/link_label_outside_list`, `link_label_in_list` |
-| Navigation title, back mark, toolbar item | `SystemFont/navigation_title_tinted`, `pushed_screen_tinted` |
-| Insertion point and magnifier of a search field | `SystemFont/search_field_tint_outside`, `search_field_tint_around_searchable`, `search_field_tint_on_content` |
+- The track of a tinted `Toggle`: `Tint/toggle_track_tinted` has no golden, its oracle runs did not agree. Samples of the track
+  after the switch is at rest would settle it.
+- A disabled title in a list row or a toolbar in the dark style: the target takes white at the light style's opacity. A dark
+  sample of each would settle it.
+- A shape in a disabled button, a toolbar item or a disabled link, and a disabled link's title: samples of those points.
+- A level inside another level over a color, and the quinary level in a list header (the target stops with a diagnostic).

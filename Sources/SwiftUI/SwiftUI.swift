@@ -864,6 +864,9 @@ public protocol ShapeStyle : Sendable {}
 extension ShapeStyle where Self == HierarchicalShapeStyle {
     public static var primary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 0) }
     public static var secondary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 1) }
+    public static var tertiary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 2) }
+    public static var quaternary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 3) }
+    public static var quinary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 4) }
 }
 
 extension ShapeStyle where Self == Color {
@@ -890,6 +893,8 @@ extension ShapeStyle where Self == Color {
     case color(Color)
     case level(Int)
     case gradient(GradientPaint)
+    /// A further level of a color.
+    indirect case faded(ForegroundPaint, level: Int)
 
     init(_ style: some ShapeStyle) {
         if let painted = Self.wrappedOrGradient(style) {
@@ -903,14 +908,13 @@ extension ShapeStyle where Self == Color {
         }
     }
 
-    /// A level refers to the hierarchy of the style around it; only the first level of a color is known.
+    /// A level refers to the hierarchy of the style around it.
     func over(_ outer: ForegroundPaint?) -> ForegroundPaint {
         guard case let .level(level) = self else { return self }
         switch outer {
         case nil, .level: return self
-        case let .some(color):
-            guard level == 0 else { nashiUnimplemented("ShapeStyle.secondary of a color") }
-            return color
+        case let .faded(color, _): return level == 0 ? color : .faded(color, level: level)
+        case let .some(color): return level == 0 ? color : .faded(color, level: level)
         }
     }
 }
@@ -1011,9 +1015,14 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
         self.bundle = bundle
     }
     public nonisolated func foregroundStyle<S>(_ style: S) -> Text where S : ShapeStyle {
-        guard foreground == nil else { return self }
         var result = self
-        result.foreground = ForegroundPaint(style)
+        if let foreground {
+            // A style already set wins; only a level of it still takes this one's color.
+            guard case .level = foreground else { return self }
+            result.foreground = foreground.over(ForegroundPaint(style))
+        } else {
+            result.foreground = ForegroundPaint(style)
+        }
         return result
     }
     public nonisolated func font(_ font: Font?) -> Text {

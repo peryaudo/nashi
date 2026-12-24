@@ -172,6 +172,7 @@ SwiftUI/NavigationView
 SwiftUI/Searchable
 SwiftUI/SearchableField
 SwiftUI/Sheet
+SwiftUI/Tint
 UIKit/AccessibilityBasics
 CoreGraphics/CGPath
 CoreGraphics/PathDerived

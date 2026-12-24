@@ -451,7 +451,7 @@ internal struct SafeArea {
         if let text = view as? Text {
             let content = text.resolvedContent(in: environment)
             let resolved = text.resolvedFont(in: environment)
-            let color = environment.isButtonLabel && text.foreground == nil && environment.foregroundPaint == nil ? environment.textColor(own: nil) : environment.textMaskColor(own: text.foreground)
+            let color = environment.isButtonLabel && text.foreground == nil && environment.foregroundPaint == nil ? environment.textColor(own: nil, inList: isBuildingList) : environment.textMaskColor(own: text.foreground)
             var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
@@ -643,12 +643,13 @@ internal struct SafeArea {
         drawImage(mark, in: CGRect(origin: origin, size: size))
     }
 
-    func drawIndicator(in rect: CGRect, color: UIColor) {
+    func drawIndicator(in rect: CGRect, tint: UIColor?, color: UIColor) {
         guard !HiddenLayout.active, let host else { return }
         let destination = drawingView ?? host
         let container = IndicatorContainer(frame: destination.convert(rect, from: host.window))
         container.layer.anchorPoint = .zero
         container.frame = destination.convert(rect, from: host.window)
+        if let tint { container.tintColor = tint }
         let content = IndicatorContainer(frame: container.bounds)
         let image = UIImageView(frame: content.bounds)
         var spokes: [CALayer] = []

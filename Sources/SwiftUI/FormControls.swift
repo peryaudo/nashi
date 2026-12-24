@@ -36,7 +36,7 @@ internal nonisolated struct CircularIndicator: View, LayoutView {
         return ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
             engine.accessibility.progress(enabled: environment.isEnabled, in: rect)
             // The dark color is SwiftUI/SystemFont/dark_picker_progress_points.
-            engine.drawIndicator(in: rect, color: environment.tintColor ?? (environment.colorScheme == .dark
+            engine.drawIndicator(in: rect, tint: environment.tintColor, color: environment.spinnerTint ?? (environment.colorScheme == .dark
                 ? UIColor(red: 110.0 / 255, green: 110.0 / 255, blue: 114.0 / 255, alpha: 1) : .gray))
             return [:]
         })
@@ -115,9 +115,9 @@ private func nashiConfigureHostedSwitch(_ control: UISwitch)
 @MainActor
 private func nashiSetSegments(_ control: UISegmentedControl, _ titles: [String], _ frames: [CGRect])
 
-@_silgen_name("_NashiDrawDarkSegments")
+@_silgen_name("_NashiDrawSegments")
 @MainActor
-private func nashiDrawDarkSegments(_ control: UISegmentedControl)
+private func nashiDrawSegments(_ control: UISegmentedControl, dark: Bool)
 
 @MainActor private func formPart(in parent: UIView, frame: CGRect, color: UIColor? = nil, radius: CGFloat = 0) -> UIView {
     let part = UIView(frame: frame)
@@ -127,8 +127,8 @@ private func nashiDrawDarkSegments(_ control: UISegmentedControl)
     return part
 }
 
-/// `drawn` paints the white thumb in a layer, so that the views are those of either style; only the
-/// dark style's recordings have been followed so far (SwiftUI/Appearance/dark_toggle_slider_points).
+/// `drawn` paints the white thumb in a layer, so that the views are those of either style: in a slider
+/// (SwiftUI/Tint/slider_parts_tinted) and in the dark style (SwiftUI/Appearance/dark_toggle_slider_points).
 @MainActor private func formThumb(in parent: UIView, frame: CGRect, tint: UIColor? = nil, drawn: Bool = false) {
     let container = formPart(in: parent, frame: frame)
     container.tintColor = tint
@@ -265,7 +265,7 @@ extension Slider: LayoutView {
             _ = formPart(in: track, frame: CGRect(x: 0, y: 6 - filledHeight, width: filled, height: filledHeight), color: environment.tintColor
                 ?? (environment.colorScheme == .dark ? environment.resolved(.tintColor) : slider.tintColor), radius: radius)
             formThumb(in: slider, frame: CGRect(x: offset.rounded(), y: 4, width: 2 * inset, height: 24),
-                      drawn: environment.colorScheme == .dark)
+                      drawn: true)
             engine.dragRegions.append(FormDragRegion(thumb: thumb, editing: editing, move: { point in
                 guard travel > 0 else { return }
                 writeFraction(min(1, max(0, (point.x - rect.minX - inset) / travel)))
@@ -339,7 +339,7 @@ extension Picker: LayoutView {
             let overlay = formPart(in: control, frame: control.bounds)
             if let selectedFrame { formThumb(in: overlay, frame: selectedFrame) }
             _ = formPart(in: overlay, frame: overlay.bounds)
-            if environment.colorScheme == .dark { nashiDrawDarkSegments(control) }
+            nashiDrawSegments(control, dark: environment.colorScheme == .dark)
             return [:]
         })
     }

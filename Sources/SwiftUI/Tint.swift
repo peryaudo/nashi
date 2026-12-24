@@ -14,16 +14,50 @@ extension EnvironmentValues {
         tint.map { resolved($0.color ?? .systemRed) }
     }
 
-    /// The color of a text: in the label of an enabled button the tint, unless a style names another.
-    internal func textColor(own: ForegroundPaint?) -> UIColor {
-        if isButtonLabel, isEnabled, own == nil, foregroundPaint == nil, let tintColor { return tintColor }
-        return foregroundColor(own: own)
+    /// The color of a text. In a button's label a text that no style paints takes the tint or the
+    /// accent, and a disabled one a gray that depends on the button's place.
+    internal func textColor(own: ForegroundPaint?, inList: Bool) -> UIColor {
+        guard isButtonLabel, own == nil, foregroundPaint == nil else { return foregroundColor(own: own) }
+        if self[BarItemKey.self] {
+            guard isEnabled else { return disabledTitle(opacity: 78.0 / 255) }
+            return tintColor ?? foregroundColor()
+        }
+        guard isEnabled else { return inList ? disabledTitle(opacity: 0.25) : resolved(.tertiaryLabel) }
+        return tintColor ?? resolved(.systemBlue)
     }
 
-    /// Outside a list a tinted link's label is painted as a button's is.
-    internal mutating func takeLinkTint(inList: Bool) {
-        if tint != nil && !inList { isButtonLabel = true }
+    /// Black in the light style, as the oracle's grays over white are; white in the dark one.
+    private func disabledTitle(opacity: CGFloat) -> UIColor {
+        let level: CGFloat = colorScheme == .dark ? 1 : 0
+        return UIColor(red: level, green: level, blue: level, alpha: opacity)
     }
+
+    /// Outside a list a link's label is painted as a button's is.
+    internal mutating func takeLinkStyle(inList: Bool) {
+        if !inList { isButtonLabel = true }
+    }
+
+    /// A color at a further level of its hierarchy, 1 for the secondary one.
+    internal func faded(_ color: UIColor, level: Int) -> UIColor {
+        let opacity: [CGFloat] = [0.5, 0.25, 0.18, 0.18]
+        return color.withAlphaComponent(color.cgColor.alpha * opacity[level - 1])
+    }
+
+    /// The default color of the fifth level.
+    internal var quinaryLabel: UIColor {
+        colorScheme == .dark ? UIColor(red: 235.0 / 255, green: 235.0 / 255, blue: 245.0 / 255, alpha: 20.0 / 255)
+            : UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 22.0 / 255)
+    }
+
+    /// The strongest spoke of a tinted spinner is a little fainter than the tint.
+    internal var spinnerTint: UIColor? {
+        tintColor.map { $0.withAlphaComponent($0.cgColor.alpha * (colorScheme == .dark ? 0.78 : 0.855)) }
+    }
+}
+
+/// Whether the view is in an item of a navigation bar.
+internal enum BarItemKey: EnvironmentKey {
+    static let defaultValue = false
 }
 
 /// Gives a hosted control the tint, which its subviews inherit.

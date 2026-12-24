@@ -92,12 +92,12 @@ internal func nashiSetSegments(_ control: UISegmentedControl, _ titles: [String]
     control.segmentFrames = frames
 }
 
-// The dark style's track, selected segment and titles, in a layer so that no view is added. The
-// colors are those of SwiftUI/SystemFont/dark_picker_progress_points.
-@_silgen_name("_NashiDrawDarkSegments")
+// The track, selected segment and titles, in a layer so that no view is added. The colors are those of
+// SwiftUI/SystemFont/dark_picker_progress_points and segmented_picker_tinted.
+@_silgen_name("_NashiDrawSegments")
 @usableFromInline
 @MainActor
-internal func nashiDrawDarkSegments(_ control: UISegmentedControl) {
+internal func nashiDrawSegments(_ control: UISegmentedControl, dark: Bool) {
     let size = CGSize(width: control.bounds.width, height: control.segmentFrames.map(\.maxY).max() ?? 0)
     let scale = UIScreen.main.scale
     guard size.width > 0, size.height > 0, size.width.isFinite, size.height.isFinite,
@@ -108,7 +108,7 @@ internal func nashiDrawDarkSegments(_ control: UISegmentedControl) {
                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
     else { nashiUnimplemented("UISegmentedControl drawing") }
     context.scaleBy(x: scale, y: scale)
-    let traits = UITraitCollection(userInterfaceStyle: .dark)
+    let traits = UITraitCollection(userInterfaceStyle: dark ? .dark : .light)
     func fill(_ color: UIColor, capsule rect: CGRect) {
         guard rect.width > 0, rect.height > 0 else { return }
         context.setFillColor(color.resolvedColor(with: traits).cgColor)
@@ -121,7 +121,7 @@ internal func nashiDrawDarkSegments(_ control: UISegmentedControl) {
         let (title, frame) = segment
         let selected = index == control.selectedSegmentIndex
         if selected {
-            fill(UIColor(red: 90.0 / 255, green: 90.0 / 255, blue: 95.0 / 255, alpha: 1), capsule: frame.insetBy(dx: 2, dy: 2))
+            fill(dark ? UIColor(red: 90.0 / 255, green: 90.0 / 255, blue: 95.0 / 255, alpha: 1) : .white, capsule: frame.insetBy(dx: 2, dy: 2))
         }
         let font = UIFont.systemFont(ofSize: 13, weight: selected ? .semibold : .regular)
         let width = (font.runs(title) ?? [(font.face, title)]).reduce(0) {

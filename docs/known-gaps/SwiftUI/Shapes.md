@@ -28,7 +28,7 @@ The entries of `Path`, `Shape`, `InsettableShape`, `RoundedRectangle` and `Anima
 ## Drawing
 
 - Only `Color` paints. Another `ShapeStyle` stops with a diagnostic, as does `Color.red`.
-- What `View.tint(_:)` colors is in [Tint](Tint.md). Without one, text in a button's label is drawn in the foreground color.
+- What `View.tint(_:)` colors is in [Tint](Tint.md). It holds the colors of text in a button's label too.
 - A dynamic color sees the interface style of the environment's color scheme and no other trait of the hierarchy.
 - `UIView.overrideUserInterfaceStyle` takes `unspecified` and `light`; `dark` stops with a diagnostic.
 - A fill or stroke that is wider or taller than the window is drawn only where the window shows it at the time of layout.

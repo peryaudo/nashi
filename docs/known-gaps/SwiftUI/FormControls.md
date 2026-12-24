@@ -24,7 +24,8 @@ The memo's section "Not probed: changes by a touch" says what is documented of t
 - The steps of a slider: the rounding to a step, under a drag and for a value between two steps. The initializer with a step is the one the first app calls, so its frame and its value on a step are covered.
 - The labels of a slider: all initializers with `label:`, `minimumValueLabel:`, `maximumValueLabel:` or `currentValueLabel:`; ticks, `neutralValue:` and `enabledBounds:`.
 - The pixels of the controls: colors, shapes and shadows, the thickness of a track, the font of a segment; for `tint(_:)` see [Tint](Tint.md). In the light style the
-  target draws no thumb for a `Toggle` or a `Slider` and nothing for a segmented `Picker`; the dark drawing is in
+  target draws no thumb for a `Toggle`; a `Slider`'s thumb and a segmented `Picker` are drawn in both styles. The
+  dark drawing is in
   [Appearance](Appearance.md#the-dark-style).
 
 ## Not named by the goal
