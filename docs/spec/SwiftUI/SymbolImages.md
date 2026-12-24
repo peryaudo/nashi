@@ -136,6 +136,13 @@ Nashi's choices, not recorded: a font set in the bar replaces the medium weight;
 color alone; in the dark style the label's icon has the image's color; a sheet attached to a bar item
 has none of the bar's defaults.
 
+## A symbol in a navigation bar item under a tint and in the dark style: asked, not yet recorded
+
+A toolbar `Button` of an `Image` and one of a `Label`, each by the pixel that differs most from the
+bar (darkest in light, lightest in dark): with `.tint(.green)` on the button
+(`toolbar_button_image_color_tinted`, `toolbar_label_icon_color_tinted`), in the dark style
+(`_dark`) and with both (`_dark_tinted`).
+
 ## Not probed
 
 - Spacing beside a symbol in a `VStack` when the text comes first, and with a bitmap image.
