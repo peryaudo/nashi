@@ -87,24 +87,19 @@ Probes are named under `conformance/probes/DeviceCheck/AppAttest/`.
 - U7. `DCError(.featureUnsupported)` has `errorCode` 1 and no `userInfo` keys, equals another of its code and not one
   of another code, and casts to an `NSError` of the domain and code. A `userInfo` entry is kept through the cast and
   makes the value unequal to one without it (`error_made_from_code`). An `NSError` of the domain casts to `DCError`,
-  also with code 99; one of another domain does not (`error_cast_from_nserror`).
+  also with code 99, whose `code.rawValue` is 99; one of another domain does not (`error_cast_from_nserror`).
 - U8. A main-actor function may call the four `async` forms (`compile_main_actor_calls`).
+- `errorUserInfo` (documented at `E/erroruserinfo`) has the keys and values of `userInfo`
+  (`error_made_from_code`).
+- `catch DCError.featureUnsupported` matches the error of token generation and `catch DCError.invalidKey` does not
+  (`generate_token_async`). The operator behind it is `_ErrorCodeProtocol`'s of Apple's Foundation overlay
+  (https://github.com/swiftlang/swift, tag swift-5.4-RELEASE, `stdlib/public/Darwin/Foundation/NSError.swift`).
 
 ## Not probed
 
 - Whether a completion handler can run before its method returns: its thread, and whether it ran inside the call, are
   what is recorded. Nashi calls it from a global queue. A probe that holds the calling thread inside the call and then
   asks whether the handler ran would tell.
-
-## Added by review
-
-- `DCError.errorUserInfo` is documented as an instance property
-  (https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/erroruserinfo). What it holds is not said;
-  `error_made_from_code` records its keys and the `note` value, with and without a `userInfo`.
-- No documentation page was found for the `~=` behind `catch DCError.featureUnsupported`, so `api-docs` has no entry
-  for it. `generate_token_async` records whether that pattern and `catch DCError.invalidKey` match the error of token
-  generation; it builds only where the patterns compile.
-- `error_cast_from_nserror` records `code.rawValue` of the `DCError` cast from an `NSError` with code 99.
 
 ## Probes
 

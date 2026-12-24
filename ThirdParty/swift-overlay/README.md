@@ -45,7 +45,9 @@ It is in `Sources/Foundation/`, from `stdlib/public/Darwin/Foundation/` of upstr
 - `ErrorBridging.swift`, from `NSError.swift`: the two functions the compiler calls, the default user
   info of an error with the provider it sets, the recovery attempter, the conformances of `NSError`
   and `CFError` to `Error`, the protocols `CustomNSError` and `RecoverableError` with their default
-  members, and the localized description of an `Error`.
+  members, and the localized description of an `Error`;
+- `ErrorCodes.swift`, from `NSError.swift`: the protocols `_BridgedStoredNSError` and
+  `_ErrorCodeProtocol` with the operator that matches an error against a code.
 
 ## What is Nashi's own
 

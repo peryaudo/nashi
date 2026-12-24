@@ -72,7 +72,7 @@ open class DCDevice: NSObject {
 
 public let DCErrorDomain: String = "com.apple.devicecheck.error"
 
-public struct DCError: CustomNSError, Hashable, Sendable {
+public struct DCError: _BridgedStoredNSError, CustomNSError, Hashable, Sendable {
     public typealias Code = DCErrorCode
 
     public static var unknownSystemFailure: DCError.Code { .unknownSystemFailure }
@@ -96,10 +96,14 @@ public struct DCError: CustomNSError, Hashable, Sendable {
     public var code: DCError.Code { DCErrorCode(rawValue: _nsError.code)! }
     public var errorCode: Int { _nsError.code }
     public var userInfo: [String: Any] { _nsError.userInfo }
+    public var errorUserInfo: [String: Any] { userInfo }
 
     /// The value is its NSError, user info and all, where an error is made one.
     public func _getEmbeddedNSError() -> AnyObject? { _nsError }
 }
+
+// `catch DCError.featureUnsupported` matches by the code of a thrown error.
+extension DCErrorCode: @retroactive _ErrorCodeProtocol<DCError> {}
 
 // Swift's cast between an error and DCError goes through the Objective-C bridge.
 @_spi(Nashi) extension DCError: _ObjectiveCBridgeable {

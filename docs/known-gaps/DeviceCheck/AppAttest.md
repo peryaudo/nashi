@@ -12,10 +12,6 @@ What the area leaves out. The memo is `docs/spec/DeviceCheck/AppAttest.md`. The 
 
 ## Members beside the goal
 
-- `~=` between a `DCError.Code` and an error, so `catch DCError.featureUnsupported` does not compile: neither it nor
-  the protocol behind it is in `api-docs/DeviceCheck.json`.
-- `DCError.errorUserInfo` is not in `api-docs/DeviceCheck.json`, so it is the empty default of `CustomNSError`, also
-  for an error that has a `userInfo`.
 - `DCError.Code` is the C enumeration `DCErrorCode` under a type alias; its reflected name is not probed.
 - `init()`, which the two classes inherit from `NSObject`: no page says whether an app may make a second service or
   device object. One made so answers as the shared one does; that is not probed.

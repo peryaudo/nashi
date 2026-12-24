@@ -199,7 +199,9 @@ THIRD_PARTY_NOTICES.md:
   stdlib/public/Darwin/Foundation/NSError.swift, for the bridging between
   Error and NSError, the default user info of an error, the recovery
   attempter and the protocols CustomNSError and RecoverableError
-  (ErrorBridging.swift of the same directory).
+  (ErrorBridging.swift of the same directory), and for the matching of an
+  error against the code of a bridged error (ErrorCodes.swift of the same
+  directory).
 
   swift-foundation (https://github.com/swiftlang/swift-foundation), the
   vendored release named above, Apache-2.0 WITH Swift-exception; its text
