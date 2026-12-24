@@ -16,5 +16,10 @@ final class CacheTests: XCTestCase {
         XCTAssertFalse(ended.signalled)
         XCTAssertEqual(ended.errors, "")
         XCTAssertEqual(ended.output, "0 failures\n")
+        for use in ["read", "set", "remove", "remove-all", "count-limit", "cost-limit"] {
+            let ended = try executeProgram([executable.path, use])
+            XCTAssertTrue(ended.signalled, "\(use): \(ended.everything)")
+            XCTAssertTrue(ended.errors.contains("NSCache: its delegate used the objects of the cache"), "\(use): \(ended.everything)")
+        }
     }
 }

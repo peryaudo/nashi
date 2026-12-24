@@ -66,14 +66,14 @@ describes another platform's implementation.
   absent one), of each object at `removeAllObjects()`, of a value replaced by a different object
   (not by the same one) and of each object when the cache is released [G:delegate_removals,
   G:delegate_replacement, G:delegate_cache_released].
-- U6. The `cache` argument and its `name` during the call are what
-  `delegate_during_eviction` and `delegate_during_removal` record; they have no golden yet.
-  Reading the cache there ends the process (below).
+- U6. During the call, for an eviction by a limit and for `removeObject(forKey:)`, the `cache`
+  argument is the same cache and its `name` can be read [G:delegate_during_eviction,
+  G:delegate_during_removal].
+- U7. A mutable key is not copied: after it changes, neither the old text, the new text nor the
+  key itself finds the value. An equal but distinct key replaces the value of the first
+  [G:mutable_and_equal_keys].
 - A new cache has an empty name, limits of 0 and no delegate [G:defaults_and_name]. `NSCache`
   is not `Sendable` [G:compile_sendable].
-- A mutable key is not copied: after it changes, neither the old text, the new text nor the key
-  itself finds the value. An equal but distinct key replaces the value of the first
-  [G:mutable_and_equal_keys].
 
 ## Ended the process
 
@@ -82,12 +82,17 @@ The oracle run of 2026-12-23 ended the process in `delegate_during_eviction` (a 
 present key). In both, the delegate called `object(forKey:)` on the same `NSCache<NSString,
 Item>`, with the key of the object it was being told of, from inside
 `cache(_:willEvictObject:)`. The result gives no diagnostic, so that this read is the cause is an
-inference. Precondition as far as known: the delegate does not use the cache during the call.
-The two probes now stop one step short, without the read.
+inference. The two probes now stop one step short, without the read, and their goldens show
+that reading `name` there returns.
+
+Precondition: during `cache(_:willEvictObject:)` the calling thread neither reads an object of
+that cache nor changes what it holds (`object(forKey:)`, the two `setObject`,
+`removeObject(forKey:)`, `removeAllObjects()`, and the setters of the two limits). The read is
+the observation; the changes are what [D] says is not possible there. The target ends the
+process on any of these. Other members and other caches may be used.
 
 ## Probes
 
-`compile_members`, `delegate_during_eviction` and `delegate_during_removal` have no golden yet.
 The public probes of `conformance/probes/Foundation/NSCacheLimits/`:
 
 | Behavior | Probes |
@@ -101,10 +106,27 @@ The public probes of `conformance/probes/Foundation/NSCacheLimits/`:
 | Lowered limits (U3) | `limit_lowered` |
 | Delegate on removal, replacement and release (U5) | `delegate_removals`, `delegate_replacement`, `delegate_cache_released` |
 | The cache during the delegate call (U6) | `delegate_during_eviction`, `delegate_during_removal` |
-| Mutable and equal keys (item 1) | `mutable_and_equal_keys` |
+| Mutable and equal keys (U7) | `mutable_and_equal_keys` |
 
 Four holdout probes sample the count limit with a read, uneven costs, negative inputs and the
 delegate on removal and replacement. Memory pressure is not probed.
+
+## Not probed
+
+The target takes the following; the inputs named would settle them.
+
+- A negative `countLimit` other than -1 reads back as its low 32 bits, and a positive one as
+  written: `countLimit` set to -2, 4294967296, 4294967297 and `Int.max`, read back, then three
+  objects set.
+- An object of negative cost is evicted as one that alone passes the total limit, after every
+  other object, and stays where there is no total limit: a negative cost set into a cache
+  holding objects under a limit, and into one without a total limit.
+- Setting a key again with the same object makes it the most recently used and takes the new
+  cost: that call before a third key under `countLimit` 2.
+- The order of the calls at `removeAllObjects()` and at release is the least recently used
+  first.
+- Of the calls listed under "Ended the process", only `object(forKey:)` was run; each of the
+  others would end an oracle probe if the statement holds.
 
 ## Out of scope
 
