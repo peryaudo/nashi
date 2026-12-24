@@ -72,16 +72,16 @@ private func timeline<S: TimelineSchedule>(_ schedule: S, _ journal: Journal, _ 
 }
 
 @MainActor
-func probe_SwiftUI_TimelineView_periodic_mounted_degenerate_interval(_ r: Recorder) {
+func probe_SwiftUI_TimelineView_periodic_mounted_millisecond_interval(_ r: Recorder) {
     warmUp()
-    for (key, interval) in [("zero", 0.0), ("negative", -10.0)] {
-        let journal = Journal()
-        let now = Date()
-        let (window, _) = mount(timeline(.periodic(from: now, by: interval), journal, "a"))
-        ProbeRunLoop.run(for: 0.3)
-        let runs = journal.all()
-        unmount(window)
-        r.record(key + " runs", runs.count <= 4 ? "\(runs.count)" : "many")
-        r.record(key + " dates are numbers", runs.allSatisfy { !$0.date.timeIntervalSinceReferenceDate.isNaN })
-    }
+    let journal = Journal()
+    let now = Date()
+    let (window, _) = mount(timeline(.periodic(from: now, by: 0.001), journal, "a"))
+    ProbeRunLoop.run(for: 0.3)
+    let runs = journal.all()
+    let dates = journal.dates()
+    unmount(window)
+    r.record("advances often", dates.count >= 10)
+    r.record("dates are numbers", runs.allSatisfy { !$0.date.timeIntervalSinceReferenceDate.isNaN })
+    r.record("dates ascend", zip(dates, dates.dropFirst()).allSatisfy { $0 < $1 })
 }

@@ -147,3 +147,11 @@ The goal is that updates follow the virtual clock: an entry's time comes when th
 screen leaves no timer behind that would keep the app from settling. The target times updates with run-loop timers, which move to
 the virtual clock with `Date()`. An `animation` schedule that is not paused never comes to rest, so waiting for the app to settle
 must not wait for it. This is Nashi's own requirement, not an oracle answer.
+
+## Ended the process
+
+Observed on the oracle: a probe mounted `TimelineView(.periodic(from: Date(), by: interval))` in a `UIHostingController` in a
+visible window, first with interval 0 and then with -10, and drove the run loop for 0.3 s each. The probe ran past the oracle's
+10 s limit and the host process was ended. The result does not say which of the two mounts hung. General precondition: none can
+be given beyond a mounted periodic schedule whose interval is not positive. The same schedules' `entries(from:mode:)` return
+(`periodic_entries_degenerate_interval`), and `periodic_mounted_millisecond_interval` mounts a small positive interval.
