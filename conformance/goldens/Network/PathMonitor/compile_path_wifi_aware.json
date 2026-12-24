@@ -1,0 +1,13 @@
+{
+  "probe": "Network/PathMonitor/compile_path_wifi_aware",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21776f53e2127eb3ee2139667cb54b74d108686c9d5a34190259368144145d2a"
+}
