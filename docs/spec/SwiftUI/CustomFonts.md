@@ -173,6 +173,8 @@ System font
   as `system(size:)` does).
 - The baselines of controls, lists and hosted UIKit views: the text and field, toggle or picker of an `HStack`
   aligned by each baseline, frames recorded. Nashi traps rather than take them for views without text (D11).
+  A `Slider` and a `UIViewRepresentable` label are alike unprobed. Controls are beside the item's goal, which is
+  about text in the test fonts, and its 60 public probes are all in use, so a later item has to ask.
 - The leading of a text style whose font takes another weight (Nashi keeps the style's).
 - Baselines of the further lines of a text style (Nashi: O10 with the step of O16).
 
