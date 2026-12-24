@@ -212,8 +212,9 @@ The probes are under `conformance/probes/SwiftUI/ListStyling/` and the holdout s
 - The swipe, the button and the drag, as above. A recording of a host that delivers touches would settle them.
 - The default font of a footer's text in the grouped and `.inset` styles: the target uses the footnote style, as in the inset grouped
   one. A recording of the frame of an unset footer text in each would settle it.
-- A traits modifier below a modifier that makes a new box: `padding`, `frame`, `background`, `overlay` and `opacity` keep the traits,
-  others may not. A row with `Color.red.listRowSeparator(.hidden).blur(radius: 1)` would settle what iOS does.
+- A traits modifier below another modifier of the row: the target keeps the traits through every modifier of one view, custom ones,
+  `padding`, `frame`, `aspectRatio`, `hidden` and `ignoresSafeArea` among them. A row with
+  `Color.red.listRowSeparator(.hidden).hidden()` would settle what iOS does. A container around the view, as a `VStack`, keeps none.
 - A header of the grouped style, or a footer of a plain or `.inset` list, that is not yet built: see the estimates above; only the
   grouped styles' footer and the plain footer's row are recorded.
 

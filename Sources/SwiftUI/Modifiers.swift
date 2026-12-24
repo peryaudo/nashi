@@ -14,7 +14,7 @@ extension _ViewModifier_Content: LayoutView {
         let child = engine.build(modifier.modifierContent!, node: node.child(0), environment: environment,
                                  revision: modifier.modifierContentRevision)
         return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), isScrollingList: child.isScrollingList, sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight,
-                          draw: { child.render(in: $0, proposal: $1) }).withBaselines(of: child)
+                          draw: { child.render(in: $0, proposal: $1) }).withBaselines(of: child).keepingListTraits(of: child)
     }
 }
 
@@ -228,7 +228,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 return CGSize(width: height * aspect, height: height)
             }
             return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) },
-                              draw: { child.render(in: $0, proposal: proposed($1)) }).withBaselines(of: child)
+                              draw: { child.render(in: $0, proposal: proposed($1)) }).withBaselines(of: child).keepingListTraits(of: child)
         case let .fixedSize(horizontal, vertical):
             // A fixed axis is offered no size, so the child answers its ideal one.
             func proposed(_ offer: CGSize) -> CGSize {
@@ -244,7 +244,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
         case .hidden:
             return ViewLayout(barButton: child.barButton, isHidden: true, count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
                 HiddenLayout.$active.withValue(true) { child.render(in: rect, proposal: proposal) }
-            }).withBaselines(of: child)
+            }).withBaselines(of: child).keepingListTraits(of: child)
         case let .safe(regions, edges):
             return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
                 guard let host = engine.host, host.window != nil || engine.detachedSheetInsets != nil else { return child.render(in: rect, proposal: proposal) }
@@ -279,7 +279,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 let x = size.width == resting.width ? rect.midX : expanded.midX
                 let y = size.height == resting.height ? rect.midY : expanded.midY
                 return child.render(in: CGRect(x: x - size.width / 2, y: y - size.height / 2, width: size.width, height: size.height))
-            }).withBaselines(of: child)
+            }).withBaselines(of: child).keepingListTraits(of: child)
         }
     }
 }

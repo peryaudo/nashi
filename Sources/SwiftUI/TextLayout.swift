@@ -32,7 +32,7 @@ extension EnvironmentValues {
             // A list's header starts one label level below other content.
             // A dark bar's label is a little short of white (SwiftUI/SystemFont/dark_navigation_bar_points).
             let label = self[DarkBarItemKey.self] ? UIColor(white: 243.0 / 255, alpha: 1) : .label
-            return levelColor(level + (self[ListHeaderKey.self] || self[ListFooterKey.self] != nil ? 1 : 0), label: label)
+            return levelColor(level + listLabelLevel, label: label)
         }
     }
 }
@@ -53,9 +53,7 @@ extension Text {
     }
 
     internal func resolvedFont(in environment: EnvironmentValues) -> (font: UIFont, face: FontFace) {
-        let unset: Font = environment[ListHeaderKey.self] ? .headline
-            : environment[ListFooterKey.self].map { $0 == .plain ? .body : .footnote } ?? .body
-        let font = (selectedFont ?? environment.font) ?? unset
+        let font = (selectedFont ?? environment.font) ?? environment.listDefaultFont
         return styling.over(environment.textStyling).applied(to: font, weight: weight).resolved(environment.sizeCategory)
     }
 

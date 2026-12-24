@@ -111,11 +111,12 @@ internal nonisolated struct ListTraitView<Content: View>: View, LayoutView, List
             result.deleteOffset = offset
             result.moveOffset = offset
             if let view = traits.background ?? nil {
-                let prior = engine.isBuildingList
-                engine.isBuildingList = false
+                // The background is no row of the list, whose rows may still be under discovery.
+                let prior = (engine.isBuildingList, engine.isDiscoveringListRows)
+                (engine.isBuildingList, engine.isDiscoveringListRows) = (false, false)
                 result.backgroundLayout = ListBackground(engine.build(view, node: backgrounds.child(offset),
                     environment: environment, revision: revision))
-                engine.isBuildingList = prior
+                (engine.isBuildingList, engine.isDiscoveringListRows) = prior
             }
             offset += 1
             return result
@@ -509,16 +510,334 @@ internal struct ListSeparators {
     }
 }
 
-extension ListScrollContainer {
-    /// Draws a row's background in the place of its card.
-    @MainActor func drawBackground(_ traits: ListRowTraits, engine: ViewEngine, in parent: UIView, frame: CGRect) -> Preferences {
-        guard let layout = traits.backgroundLayout?.layout else { return [:] }
-        let size = layout.size(frame.size)
-        let previous = engine.drawingView
-        engine.drawingView = parent
-        defer { engine.drawingView = previous }
-        return layout.render(in: CGRect(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2,
-                                        width: size.width, height: size.height))
+// MARK: - Sections and their places
+
+internal struct ListSection {
+    let header: ViewLayout?
+    let rows: [ViewLayout]
+    let footer: ViewLayout?
+}
+
+/// The list's entries as sections: rows outside a `Section` make one without header or footer.
+@MainActor internal func listSections(_ entries: [ListEntry]) -> [ListSection] {
+    var sections: [ListSection] = []
+    var pending: [ViewLayout] = []
+    func flush() {
+        if !pending.isEmpty { sections.append(ListSection(header: nil, rows: pending, footer: nil)); pending = [] }
+    }
+    func collect(_ entries: [ListEntry]) {
+        for entry in entries {
+            switch entry {
+            case let .row(row): pending.append(row)
+            case let .section(header, rows):
+                flush()
+                var sectionRows: [ViewLayout] = []
+                var footer: ViewLayout?
+                func appendRows(_ entries: [ListEntry]) {
+                    for item in entries {
+                        switch item {
+                        case let .row(row): sectionRows.append(row)
+                        case let .section(header, children):
+                            if header.count > 0 { sectionRows.append(header) }
+                            appendRows(children)
+                        case let .footer(layout): footer = layout
+                        }
+                    }
+                }
+                appendRows(rows)
+                if header.count > 0 || !sectionRows.isEmpty || footer != nil {
+                    sections.append(ListSection(header: header.count > 0 ? header : nil, rows: sectionRows, footer: footer))
+                }
+            case let .footer(layout):
+                flush()
+                sections.append(ListSection(header: nil, rows: [], footer: layout))
+            }
+        }
+        flush()
+    }
+    collect(entries)
+    return sections
+}
+
+/// What a list's style, margins and scroll background make of one layout of it.
+@MainActor internal struct ListPaint {
+    let appearance: ListAppearance
+    let margins: ListMargins
+    let cardWidth: CGFloat
+    let rightToLeft: Bool
+    let hidesFill: Bool
+    /// Behind the sections, and behind each row without a background of its own.
+    let fill: UIColor
+    private let rowColor: UIColor
+    let separators: ListSeparators
+
+    /// A plain or inset list has no cards apart from its ground.
+    var flat: Bool { appearance == .plain || appearance == .inset }
+    var clipsCards: Bool { appearance == .insetGrouped && !separators.square }
+
+    init(_ environment: EnvironmentValues, appearance: ListAppearance, width: CGFloat) {
+        self.appearance = appearance
+        margins = ListMargins(environment, appearance: appearance)
+        cardWidth = max(0, width - margins.left - margins.right)
+        rightToLeft = environment.layoutDirection == .rightToLeft
+        hidesFill = environment.scrollContentBackgroundVisibility == .hidden
+        let flat = appearance == .plain || appearance == .inset
+        fill = environment.resolved(flat ? .systemBackground : .systemGroupedBackground)
+        rowColor = environment.resolved(flat ? .systemBackground : .secondarySystemGroupedBackground)
+        let leading = margins.left + 16
+        separators = ListSeparators(appearance: appearance,
+                                    square: appearance == .insetGrouped && margins.left == 0 && margins.right == 0,
+                                    inner: leading...leading + max(0, cardWidth - 32),
+                                    card: margins.left...margins.left + cardWidth, width: width)
+    }
+
+    /// The fill of each section, which reaches far past the first and last.
+    func sectionFills(_ starts: [CGFloat], height: CGFloat, viewport: CGSize) -> [CGRect] {
+        guard !hidesFill else { return [] }
+        return starts.indices.map { index in
+            let start = index == 0 ? -2 * viewport.height : starts[index]
+            let end = index + 1 < starts.count ? starts[index + 1] : height + 2 * viewport.height
+            return CGRect(x: -16, y: start, width: viewport.width + 32, height: end - start)
+        }
+    }
+
+    /// Fills a row's card, or cuts to it the background the app gives the row.
+    func fill(_ backing: UIView, behind traits: ListRowTraits) {
+        if (traits.background ?? nil) == nil {
+            let card = UIView(frame: backing.bounds)
+            card.backgroundColor = rowColor
+            backing.addSubview(card)
+        } else {
+            backing.clipsToBounds = true
+        }
+    }
+
+    /// The separators to draw. `textEdges` has the leading edge of the first text above each line, by the line's top.
+    func lines(_ lines: [ListLine], in visible: CGRect, textEdges: [CGFloat: CGFloat],
+               environment: EnvironmentValues) -> [(rect: CGRect, color: UIColor)] {
+        let color = environment.resolved(.separator)
+        return lines.filter { $0.rect.intersects(visible) }.map { separator in
+            // The inter-row separator follows the first text's leading edge;
+            // rows without text keep the default inset. Section boundaries span the list.
+            var line = separator.rect
+            if separator.followsText, let edge = textEdges[line.minY], edge.isFinite {
+                let aligned = min(line.maxX, max(line.minX, edge))
+                if rightToLeft {
+                    line.size.width = aligned - line.minX
+                } else {
+                    let end = line.maxX
+                    line.origin.x = aligned
+                    line.size.width = end - aligned
+                }
+            }
+            return (line, separator.tint.map { environment.resolved($0.uiColor) } ?? color)
+        }
+    }
+}
+
+/// Where one layout puts a list's rows, headers, footers and lines.
+@MainActor internal struct ListPlacement {
+    var rows: [ListCell] = []
+    var headers: [ListCell] = []
+    var footers: [ListCell] = []
+    var lines: [ListLine] = []
+    /// The top of each section.
+    var starts: [CGFloat] = []
+    var dataFrames: [ObjectIdentifier: CGRect] = [:]
+    var deferredUpdates: [[() -> Void]] = []
+    /// The height of the list's content.
+    var height: CGFloat = 0
+}
+
+extension ListEditingScrollContainer {
+    /// The places of the sections' boxes, building the deferred ones that come into sight.
+    func place(_ sections: [ListSection], style: ListPaint, engine: ViewEngine, viewport: CGSize, top: CGFloat) -> ListPlacement {
+        let scroll = self
+        let appearance = style.appearance, margins = style.margins, cardWidth = style.cardWidth
+        let flat = style.flat, rtl = style.rightToLeft, separators = style.separators
+        let plain = appearance == .plain
+        let scale = UIScreen.main.scale
+        func ceilPixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
+        func alignPixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
+        @MainActor func contentSize(_ layout: ViewLayout, proposal: CGSize) -> CGSize {
+            let offered = layout.size(proposal)
+            let intrinsic = layout.size(CGSize(width: proposal.width, height: CGFloat.nan))
+            return intrinsic.height > offered.height ? intrinsic : offered
+        }
+        var placed = ListPlacement()
+        var editable: [ListRowEditor.Row] = []
+        let offset = scroll.hasLaidOut ? scroll.contentOffset.y : -top
+        let viewportEnd = offset + viewport.height
+        var y: CGFloat = margins.top ?? 0
+        var headerGrowth: CGFloat = 0
+        var sectionHeaderGrowth: CGFloat = 0
+        // A header or a footer: its box from `y` on, unless it is out of sight and not yet built.
+        @MainActor func placeBox(_ entry: ViewLayout, _ kind: ListBoxKind, always: Bool) -> ListCell? {
+            var layout = entry
+            var size: CGSize
+            if let deferred = entry.deferredRow {
+                let boxNode = deferred.node
+                let estimate = boxNode.listMeasuredSize ?? .zero
+                let box = ListBox(kind, entry.listTraits.insets, appearance: appearance)
+                let unmeasured = kind == .footer && plain ? box.least : ceilPixel(17.5)
+                let estimatedHeight = boxNode.listMeasuredSize == nil ? unmeasured : ceilPixel(box.height(estimate.height))
+                if y < viewportEnd && (always || y + estimatedHeight > offset) {
+                    let position = engine.updatePosition
+                    let prior = engine.isBuildingList
+                    engine.isBuildingList = true
+                    layout = deferred.build()
+                    engine.isBuildingList = prior
+                    layout.rowIdentity = entry.rowIdentity
+                    layout.listTraits.fill(entry.listTraits)
+                    placed.deferredUpdates.append(engine.takeUpdates(from: position))
+                    let built = ListBox(kind, layout.listTraits.insets, appearance: appearance)
+                    size = contentSize(layout, proposal: built.proposal(in: cardWidth))
+                    if boxNode.listMeasuredSize == nil && kind == .header {
+                        sectionHeaderGrowth = max(0, ceilPixel(built.height(size.height)) - estimatedHeight)
+                        headerGrowth += sectionHeaderGrowth
+                    }
+                    boxNode.listMeasuredSize = size
+                } else {
+                    y += estimatedHeight
+                    return nil
+                }
+            } else {
+                let box = ListBox(kind, entry.listTraits.insets, appearance: appearance)
+                size = contentSize(entry, proposal: box.proposal(in: cardWidth))
+            }
+            let box = ListBox(kind, layout.listTraits.insets, appearance: appearance)
+            let height = ceilPixel(box.height(size.height))
+            let frame = CGRect(x: margins.left, y: alignPixel(y), width: cardWidth, height: height)
+            y += height
+            return ListCell(layout: layout, frame: frame, content: box.content(size, in: frame, rightToLeft: rtl))
+        }
+        @MainActor func realize(_ entry: ViewLayout, _ deferred: ListDeferredRow) -> ViewLayout {
+            let position = engine.updatePosition
+            let prior = engine.isBuildingList
+            engine.isBuildingList = true
+            var row = deferred.build()
+            engine.isBuildingList = prior
+            row.rowIdentity = entry.rowIdentity
+            row.listTraits.fill(entry.listTraits)
+            placed.deferredUpdates.append(engine.takeUpdates(from: position))
+            return row
+        }
+        for (index, section) in sections.enumerated() {
+            sectionHeaderGrowth = 0
+            // A header stands in place of the space above a section, a footer of the space below.
+            if flat {
+                if section.header != nil { y += 22 }
+            } else {
+                if index > 0 && sections[index - 1].footer == nil { y += 17.5 }
+                if section.header == nil {
+                    if index > 0 {
+                        y += 17.5
+                    } else if margins.top == nil && engine.navigationRegion?.hasLargeTitle != true {
+                        y += 35
+                    }
+                }
+            }
+            placed.starts.append(alignPixel(y))
+            // The rows surely in sight are built before their header (SwiftUI/ListStyling, "Order of building").
+            var early: [Int: ViewLayout] = [:]
+            if let header = section.header, header.deferredRow != nil {
+                // A row is surely in sight if it is under a header as low as 28 and as high as 52.
+                var next = y
+                for (rowIndex, entry) in section.rows.enumerated() {
+                    guard let deferred = entry.deferredRow else { break }
+                    var box = ListBox(.row, entry.listTraits.insets, appearance: appearance)
+                    var size = deferred.node.listMeasuredSize ?? box.proposal(in: cardWidth)
+                    if next + 52 >= viewportEnd { break }
+                    if next + 28 + box.height(size.height) > offset {
+                        let row = realize(entry, deferred)
+                        early[rowIndex] = row
+                        box = ListBox(.row, row.listTraits.insets, appearance: appearance)
+                        size = contentSize(row, proposal: box.proposal(in: cardWidth))
+                    }
+                    next += ceilPixel(box.height(size.height))
+                }
+            }
+            var headerCell: ListCell?
+            if let header = section.header { headerCell = placeBox(header, .header, always: flat) }
+            var last: ListRowTraits?
+            for (rowIndex, entry) in section.rows.enumerated() {
+                var row = entry
+                var box = ListBox(.row, entry.listTraits.insets, appearance: appearance)
+                var size: CGSize
+                if let deferred = entry.deferredRow {
+                    let rowNode = deferred.node
+                    let estimate = rowNode.listMeasuredSize ?? box.proposal(in: cardWidth)
+                    let estimatedHeight = ceilPixel(box.height(estimate.height))
+                    if early[rowIndex] != nil || y < viewportEnd && y + estimatedHeight > offset {
+                        row = early[rowIndex] ?? realize(entry, deferred)
+                        box = ListBox(.row, row.listTraits.insets, appearance: appearance)
+                        size = contentSize(row, proposal: box.proposal(in: cardWidth))
+                        rowNode.listMeasuredSize = size
+                        rowNode.listRowVisible = true
+                    } else {
+                        if rowNode.listRowVisible { rowNode.leaveListViewport() }
+                        rowNode.listRowVisible = false
+                        if rowNode.listMeasuredSize == nil && y >= viewportEnd && y - headerGrowth < viewportEnd {
+                            let prior = engine.isBuildingList
+                            engine.isBuildingList = true
+                            engine.isMeasuringListRow = true
+                            size = contentSize(deferred.build(), proposal: box.proposal(in: cardWidth))
+                            engine.isMeasuringListRow = false
+                            engine.isBuildingList = prior
+                            rowNode.listMeasuredSize = size
+                            // The prefetched backing keeps its estimated geometry
+                            // until it is laid out in the visible viewport.
+                            let growth = scroll.hasLaidOut ? headerGrowth : sectionHeaderGrowth
+                            rowNode.listMeasuredFrame = CGRect(x: margins.left, y: alignPixel(y - growth),
+                                width: cardWidth, height: estimatedHeight)
+                        } else {
+                            size = estimate
+                        }
+                    }
+                } else {
+                    size = contentSize(row, proposal: box.proposal(in: cardWidth))
+                }
+                let height = ceilPixel(box.height(size.height))
+                let frame = CGRect(x: margins.left, y: alignPixel(y), width: cardWidth, height: height)
+                var corners: UIRectCorner = []
+                if rowIndex == 0 { corners.formUnion([.topLeft, .topRight]) }
+                if rowIndex == section.rows.count - 1 { corners.formUnion([.bottomLeft, .bottomRight]) }
+                if let id = entry.rowIdentity { placed.dataFrames[id] = frame }
+                let traits = row.listTraits
+                if let id = entry.rowIdentity { editable.append(ListRowEditor.Row(id: id, frame: frame, traits: traits)) }
+                if row.deferredRow == nil {
+                    entry.deferredRow?.node.listMeasuredFrame = frame
+                    placed.rows.append(ListCell(layout: row, frame: frame, content: box.content(size, in: frame, rightToLeft: rtl), corners: corners))
+                } else if let cached = row.deferredRow?.node.listMeasuredFrame {
+                    placed.rows.append(ListCell(layout: row, frame: cached, content: .zero, corners: corners))
+                }
+                if let line = last.map({ separators.between($0, traits, endingAt: alignPixel(y)) })
+                    ?? separators.above(traits, at: alignPixel(y)) { placed.lines.append(line) }
+                last = traits
+                y += height
+            }
+            if let last, let line = separators.below(last, endingAt: alignPixel(y), footer: section.footer != nil) {
+                placed.lines.append(line)
+            }
+            if let footer = section.footer, let cell = placeBox(footer, .footer, always: false) {
+                if plain { placed.rows.append(cell) } else { placed.footers.append(cell) }
+            }
+            if var cell = headerCell {
+                if flat {
+                    // A plain or inset list's header stays at the top while its section is under it.
+                    let pinned = max(cell.frame.minY, min(offset + top, alignPixel(y) - cell.frame.height))
+                    let moved = pinned - cell.frame.minY
+                    cell = ListCell(layout: cell.layout, frame: cell.frame.offsetBy(dx: 0, dy: moved),
+                                    content: cell.content.offsetBy(dx: 0, dy: moved))
+                }
+                placed.headers.append(cell)
+            }
+        }
+        scroll.editor.rows = editable
+        scroll.editor.rightToLeft = rtl
+        let below = margins.bottom ?? (flat || sections.last?.footer != nil ? 0 : 20)
+        placed.height = sections.isEmpty ? 0 : y + below
+        return placed
     }
 }
 
@@ -698,7 +1017,50 @@ extension ListScrollContainer {
     }
 }
 
-extension ListScrollContainer {
+// MARK: - The list's scroll view
+
+/// A list's scroll view, which takes the finger on a row with an action.
+@MainActor internal final class ListEditingScrollContainer: ListScrollContainer {
+    let editor = ListRowEditor()
+
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        editor.keeping(super.hitTest(point, with: event), at: point, list: self)
+    }
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if let touch = touches.first, editor.began(at: touch.location(in: self), time: touch.timestamp) { return }
+        super.touchesBegan(touches, with: event)
+    }
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if !editorMoves(touches, with: event) { super.touchesMoved(touches, with: event) }
+    }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if !editorEnds(touches, with: event) { super.touchesEnded(touches, with: event) }
+    }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        editor.cancelled()
+        super.touchesCancelled(touches, with: event)
+    }
+    override func touchesShouldCancel(in view: UIView) -> Bool {
+        !editor.keepsTouch() && super.touchesShouldCancel(in: view)
+    }
+
+    /// Draws a row's background in the place of its card. `parent` is the row's backing; a header has none.
+    func drawBackground(_ traits: ListRowTraits, engine: ViewEngine, in parent: UIView?, frame: CGRect) -> Preferences {
+        guard let parent, let layout = traits.backgroundLayout?.layout else { return [:] }
+        let size = layout.size(frame.size)
+        let previous = engine.drawingView
+        engine.drawingView = parent
+        defer { engine.drawingView = previous }
+        return layout.render(in: CGRect(x: frame.midX - size.width / 2, y: frame.midY - size.height / 2,
+                                        width: size.width, height: size.height))
+    }
+
+    /// Moves a drawn row with the finger on it. Returns the row's view if the finger carries it.
+    func carry(_ row: ViewLayout, _ container: UIView, parts: [UIView?]) -> UIView? {
+        guard let id = row.rowIdentity, editor.move(id, container: container, parts: parts) else { return nil }
+        return container
+    }
+
     /// Whether the editor has taken the touch, so that the list's content gets no more of it.
     func editorMoves(_ touches: Set<UITouch>, with event: UIEvent?) -> Bool {
         guard let touch = touches.first else { return false }
@@ -716,5 +1078,18 @@ extension ListScrollContainer {
         engine?.invalidate()
         ended.action?()
         return true
+    }
+}
+
+// MARK: - The text of a header or footer
+
+extension EnvironmentValues {
+    /// A list's header and footer start one label level below other content.
+    var listLabelLevel: Int { self[ListHeaderKey.self] || self[ListFooterKey.self] != nil ? 1 : 0 }
+    /// The font of a text that no font is written for.
+    var listDefaultFont: Font {
+        if self[ListHeaderKey.self] { return .headline }
+        guard let footer = self[ListFooterKey.self] else { return .body }
+        return footer == .plain ? .body : .footnote
     }
 }

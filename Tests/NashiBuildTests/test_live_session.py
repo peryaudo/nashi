@@ -149,6 +149,34 @@ struct Root: View {
 """
 
 
+KEPT_ROW_APP = """import SwiftUI
+
+struct Unchanged: ViewModifier {
+    func body(content: Content) -> some View { content }
+}
+
+struct Root: View {
+    private var red: Color { Color(red: 1, green: 0, blue: 0) }
+    private var mark: some View { Color(red: 0, green: 0, blue: 1).frame(width: 40, height: 40) }
+    var body: some View {
+        List {
+            ForEach(["one", "two"], id: \\.self) { name in Text(name).frame(height: 40) }
+                .listRowBackground(Group { Color(red: 1, green: 1, blue: 0) })
+            mark.listRowBackground(red).modifier(Unchanged())
+            mark.listRowBackground(red).ignoresSafeArea()
+            mark.listRowBackground(red).aspectRatio(1, contentMode: .fit)
+            mark.listRowBackground(red).hidden()
+            mark
+        }
+    }
+}
+
+@main struct KeptRowApp: App {
+    var body: some Scene { WindowGroup { Root() } }
+}
+"""
+
+
 class Client:
     BEGAN, MOVED, ENDED, CANCELLED = 1, 2, 3, 4
 
@@ -521,6 +549,17 @@ class LiveSessionTests(unittest.TestCase):
             client.touch(Client.BEGAN, 0, 45, 139)
             client.touch(Client.ENDED, 0, 45, 139)
             self.assertEqual(self.logged(session, 2), ["pressed 0", "pressed 8"])
+
+    def test_a_rows_background_outlasts_the_modifiers_and_containers_around_it(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-kept-row-") as scratch:
+            command, session, _ = self.launch(scratch, KEPT_ROW_APP, name="KeptRowApp.swift")
+            client = self.client(session)
+            client.receive()
+            client.settle()
+            yellow, red, white = (255, 255, 0, 255), (255, 0, 0, 255), (255, 255, 255, 255)
+            # Rows of 70 points from 97 down, each sampled clear of its content and separators.
+            self.assertEqual([client.pixel(300, 107 + 70 * row) for row in range(7)],
+                             [yellow, yellow, red, red, red, red, white])
 
     def test_a_styled_list_in_the_picture_of_a_session(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-styled-list-") as scratch:
