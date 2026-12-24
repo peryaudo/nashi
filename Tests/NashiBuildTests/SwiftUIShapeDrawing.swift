@@ -287,9 +287,16 @@ private let clear: Pixel = [0, 0, 0, 0]
             Button(action: {}) { Text("MMMM") }.tint(Color(red)).tile("text")
             ProgressView().tint(Color(red)).tile("progress")
             Nested().tile("search").searchable(text: .constant("")).tint(Color(red))
+            Button(action: {}) { Nested().foregroundStyle(Color(red)) }.tint(Color(blue)).tile("styled")
+            Button(action: {}) { Nested().foregroundStyle(.secondary).foregroundStyle(Color(red)) }.tile("level")
         }
         mounted(tiles) { pixel, _ in
             expect(pixel("systemRed", 20, 30), [255, 56, 60, 255], "Color.red as a tint is the system's red")
+            expect(pixel("styled", 20, 30), ink, "a shape's own style wins in a button's label")
+            // Half the red, not premultiplied away: the tile has no ground of its own.
+            let level = pixel("level", 20, 30)
+            precondition(level[1] == 0 && level[2] == 0 && (126...129).contains(level[0]) && (126...129).contains(level[3]),
+                         "a level of a color in a button's label: \(level)")
             func reddened(_ name: String) -> Bool {
                 (0..<60).contains { y in
                     (0..<100).contains { x in

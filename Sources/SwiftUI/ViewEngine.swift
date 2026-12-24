@@ -649,7 +649,7 @@ internal struct SafeArea {
         let container = IndicatorContainer(frame: destination.convert(rect, from: host.window))
         container.layer.anchorPoint = .zero
         container.frame = destination.convert(rect, from: host.window)
-        if let tint { container.tintColor = tint }
+        applyTint(tint, to: container)
         let content = IndicatorContainer(frame: container.bounds)
         let image = UIImageView(frame: content.bounds)
         var spokes: [CALayer] = []

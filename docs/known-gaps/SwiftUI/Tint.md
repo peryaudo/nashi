@@ -14,3 +14,5 @@ The colors are in [the memo](../../spec/SwiftUI/Tint.md); what it lists under "N
   In the light style the target draws no thumb for a `Toggle`.
 - Not reached by a tint on the target: a `UIViewRepresentable`'s view, `TextField`, and the content of views the target does not
   have. `View.accentColor(_:)` is not declared.
+- `Tint/toggle_track_tinted` is quarantined without a golden (its oracle runs did not agree), so the tinted track of a `Toggle`
+  is not verified against the oracle.

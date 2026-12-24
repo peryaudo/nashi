@@ -98,7 +98,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     internal var nashiBacking: (image: CGImage, opaque: Bool, background: CGColor?)?
     private var ownOpaque = true
     private var assignedScale = false
-    private var ownTint: UIColor?
+    private(set) var ownTint: UIColor?
     private var ownTintAdjustment = UIView.TintAdjustmentMode.automatic
     private var layoutPending = true
     private var cachedSubviews: [UIView]?
@@ -344,8 +344,6 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         lastDimmedTint = (color, result)
         return result
     }
-    /// Whether this view or one around it was given a tint.
-    internal var hasSetTint: Bool { ownTint != nil || superview?.hasSetTint == true }
     open var tintColor: UIColor! {
         get {
             if reportsNilTint { return nil }

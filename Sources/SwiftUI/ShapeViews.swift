@@ -18,10 +18,6 @@ internal struct ShapePaint {
     var mapping = CGRect.zero
 }
 
-private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollection {
-    UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)
-}
-
 /// `paint` is nil for a style that has no drawing.
 @MainActor internal func shapeLayout(_ shape: any Shape, engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int, paint: ShapePaint?, api: String) -> ViewLayout {
     ViewLayout(count: 1, draw: { rect, _ in
@@ -44,15 +40,10 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
 }
 
 /// A shape without a fill or a stroke takes the foreground color (Shapes D13), which in the label of
-/// an enabled button is the tint (Shapes `pixels_button_foreground`).
+/// an enabled button is the tint (Shapes `pixels_button_foreground`), unless a style names another.
 @MainActor internal func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
     if let painted = gradientForegroundPaint(environment) { return painted }
-    var color = environment.foregroundColor()
-    if environment.isButtonLabel && environment.isEnabled {
-        color = environment.tintColor ?? UIColor.systemBlue.resolvedColor(with: interfaceStyle(environment))
-    }
-    color = disabledLabelColor(environment) ?? color
-    return ShapePaint(operation: .fill(FillStyle()), color: color)
+    return ShapePaint(operation: .fill(FillStyle()), color: disabledLabelColor(environment) ?? environment.shapeColor())
 }
 
 internal nonisolated struct DefaultShapeBody<S: Shape>: View, LayoutView {

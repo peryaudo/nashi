@@ -270,7 +270,7 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
 // and an empty anchor below the insertion point (docs/spec/SwiftUI/Searchable.md, "Presented search").
 // It is the second, private scroll view of a presented search (SwiftUI/List/searchable_second_scroll_class).
 @MainActor private final class NavigationSearchEditingView: UIScrollView {
-    private let caret = UIView(frame: .zero)
+    fileprivate let caret = UIView(frame: .zero)
     private let handles = [NavigationSearchSelectionHandle(frame: .zero), NavigationSearchSelectionHandle(frame: .zero)]
     private let anchor = UIView(frame: .zero)
 
@@ -279,7 +279,7 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
         isUserInteractionEnabled = false
         clipsToBounds = false
         contentInsetAdjustmentBehavior = .never
-        paintCaret(UIColor(red: 0, green: 136 / 255, blue: 1, alpha: 1))
+        caret.backgroundColor = UIColor(red: 0, green: 136 / 255, blue: 1, alpha: 1)
         addSubview(caret)
         for handle in handles { addSubview(handle) }
         let hidden = UIView(frame: .zero)
@@ -289,10 +289,6 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
     }
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchEditingView.init(coder:)") }
-
-    func paintCaret(_ color: UIColor) {
-        caret.backgroundColor = color
-    }
 
     func place(textStart: CGFloat, textWidth: CGFloat) {
         let end = textStart + textWidth
@@ -410,7 +406,7 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
         let width = min(max(0, trailing - 42), ceil(measured.width * scale) / scale)
         label.frame = CGRect(x: 42, y: 9, width: width, height: 61 / 3)
         configureEditing(presented: search.session.active, value: value)
-        editing?.paintCaret(tintColor)
+        editing?.caret.backgroundColor = tintColor
     }
 
     private func configureEditing(presented: Bool, value: String) {

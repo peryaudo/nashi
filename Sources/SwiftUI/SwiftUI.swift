@@ -864,9 +864,6 @@ public protocol ShapeStyle : Sendable {}
 extension ShapeStyle where Self == HierarchicalShapeStyle {
     public static var primary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 0) }
     public static var secondary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 1) }
-    public static var tertiary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 2) }
-    public static var quaternary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 3) }
-    public static var quinary: HierarchicalShapeStyle { HierarchicalShapeStyle(level: 4) }
 }
 
 extension ShapeStyle where Self == Color {
@@ -913,8 +910,7 @@ extension ShapeStyle where Self == Color {
         guard case let .level(level) = self else { return self }
         switch outer {
         case nil, .level: return self
-        case let .faded(color, _): return level == 0 ? color : .faded(color, level: level)
-        case let .some(color): return level == 0 ? color : .faded(color, level: level)
+        case let .some(color): return color.atLevel(level)
         }
     }
 }
@@ -1015,15 +1011,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
         self.bundle = bundle
     }
     public nonisolated func foregroundStyle<S>(_ style: S) -> Text where S : ShapeStyle {
-        var result = self
-        if let foreground {
-            // A style already set wins; only a level of it still takes this one's color.
-            guard case .level = foreground else { return self }
-            result.foreground = foreground.over(ForegroundPaint(style))
-        } else {
-            result.foreground = ForegroundPaint(style)
-        }
-        return result
+        return composingForeground(style)
     }
     public nonisolated func font(_ font: Font?) -> Text {
         guard selectedFont == nil else { return self }

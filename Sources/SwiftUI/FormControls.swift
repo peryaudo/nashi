@@ -36,7 +36,7 @@ internal nonisolated struct CircularIndicator: View, LayoutView {
         return ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
             engine.accessibility.progress(enabled: environment.isEnabled, in: rect)
             // The dark color is SwiftUI/SystemFont/dark_picker_progress_points.
-            engine.drawIndicator(in: rect, tint: environment.tintColor, color: environment.spinnerTint ?? (environment.colorScheme == .dark
+            engine.drawIndicator(in: rect, tint: environment.tintColor, color: environment.spinnerColor(untinted: environment.colorScheme == .dark
                 ? UIColor(red: 110.0 / 255, green: 110.0 / 255, blue: 114.0 / 255, alpha: 1) : .gray))
             return [:]
         })
@@ -200,14 +200,14 @@ extension Toggle: LayoutView {
             let dark = environment.colorScheme == .dark
             let gray = dark ? environment.resolved(.tertiaryLabel)
                 : UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 76.0 / 255)
-            let green = environment.tintColor ?? (dark ? environment.resolved(.systemGreen)
+            let green = environment.tinted(or: dark ? environment.resolved(.systemGreen)
                 : UIColor(red: 52.0 / 255, green: 199.0 / 255, blue: 89.0 / 255, alpha: 1))
             _ = formPart(in: control, frame: bounds, color: gray, radius: 14)
             let overlay = formPart(in: control, frame: bounds, color: value && !node.switchHasChanged ? green : nil, radius: 14)
             let fill = UIImageView(frame: CGRect(x: value ? 0 : -9 * bounds.width, y: 0, width: 10 * bounds.width, height: 31))
             fill.isHidden = !node.switchHasChanged
             overlay.addSubview(fill)
-            if value && node.switchHasChanged { drawTintedTrack(environment, in: overlay) }
+            drawTintedTrack(environment, in: overlay, turnedOn: value && node.switchHasChanged)
             let symbols = formPart(in: overlay, frame: bounds)
             let off = UIImageView(frame: CGRect(x: 48, y: 14, width: 0, height: 0))
             off.tintColor = UIColor(white: 0.7, alpha: 1)
@@ -245,7 +245,7 @@ extension Slider: LayoutView {
             slider.value = Float(fraction)
             // docs/spec/UIKit/AccessibilityBasics.md, D2: the hosted slider is no element.
             slider.isAccessibilityElement = false
-            applyTint(environment, to: slider)
+            applyTint(environment.tintColor, to: slider)
             engine.drawControl(slider, in: rect)
             engine.accessibility.slider(slider, enabled: environment.isEnabled, in: rect)
             // The 37-point thumb keeps its size in a narrower slider: its travel is then negative.
@@ -262,8 +262,8 @@ extension Slider: LayoutView {
             // In a slider without width it is as high as the value (FormControls slider_narrower_than_thumb).
             let filled = rect.width == 0 || fraction == 0 ? 0 : fraction == 1 ? rect.width : max(0, inset + offset)
             let filledHeight = rect.width > 0 ? 6 : 6 * fraction
-            _ = formPart(in: track, frame: CGRect(x: 0, y: 6 - filledHeight, width: filled, height: filledHeight), color: environment.tintColor
-                ?? (environment.colorScheme == .dark ? environment.resolved(.tintColor) : slider.tintColor), radius: radius)
+            _ = formPart(in: track, frame: CGRect(x: 0, y: 6 - filledHeight, width: filled, height: filledHeight), color: environment.tinted(or:
+                environment.colorScheme == .dark ? environment.resolved(.tintColor) : slider.tintColor), radius: radius)
             formThumb(in: slider, frame: CGRect(x: offset.rounded(), y: 4, width: 2 * inset, height: 24),
                       drawn: true)
             engine.dragRegions.append(FormDragRegion(thumb: thumb, editing: editing, move: { point in
@@ -310,7 +310,7 @@ extension Picker: LayoutView {
             nashiSetSegments(control, options.map(\.title), segments)
             control.selectedSegmentIndex = selected
             control.layer.cornerRadius = 16
-            applyTint(environment, to: control)
+            applyTint(environment.tintColor, to: control)
             // The native control is one point taller than the SwiftUI layout slot.
             engine.drawControl(control, in: rect, overhang: CGSize(width: 0, height: 1))
             _ = formPart(in: control, frame: control.bounds, radius: .nan)

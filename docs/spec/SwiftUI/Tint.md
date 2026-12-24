@@ -64,4 +64,6 @@ The tint is also the `tintColor` of a hosted `Slider`, segmented control, progre
 - A disabled title in a list row or a toolbar in the dark style: the target takes white at the light style's opacity. A dark
   sample of each would settle it.
 - A shape in a disabled button, a toolbar item or a disabled link, and a disabled link's title: samples of those points.
+- A shape with a foreground style of its own in a button's or link's label: the target paints the style, as a text does. A
+  sample of an unfilled shape there, under `.foregroundStyle(c)` and `.secondary` over it, would settle it.
 - A level inside another level over a color, and the quinary level in a list header (the target stops with a diagnostic).

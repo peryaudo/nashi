@@ -50,9 +50,7 @@ internal final class NavigationBackIndicator: UIView {
         if effectiveUserInterfaceStyle != .dark {
             color = UIColor(red: 25.0 / 255, green: 25.0 / 255, blue: 29.0 / 255, alpha: 1).cgColor
         } else if hasRecordedDarkColor {
-            // Under a tint the recorded mark is a neutral gray (SwiftUI/SystemFont/pushed_screen_tinted).
-            let edge: CGFloat = hasSetTint ? 243 : 244
-            color = UIColor(red: edge / 255, green: 243.0 / 255, blue: edge / 255, alpha: 1).cgColor
+            color = recordedDarkMarkColor.cgColor
         } else {
             color = tintColor.resolvedColor(with: styleTraits).cgColor
         }

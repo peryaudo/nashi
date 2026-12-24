@@ -32,10 +32,7 @@ extension EnvironmentValues {
             // A list's header starts one label level below other content.
             // A dark bar's label is a little short of white (SwiftUI/SystemFont/dark_navigation_bar_points).
             let label = self[DarkBarItemKey.self] ? UIColor(white: 243.0 / 255, alpha: 1) : .label
-            let levels: [UIColor] = [label, .secondaryLabel, .tertiaryLabel, .quaternaryLabel, quinaryLabel]
-            let index = level + (self[ListHeaderKey.self] ? 1 : 0)
-            guard index < levels.count else { nashiUnimplemented("ShapeStyle.quinary") }
-            return resolved(levels[index])
+            return levelColor(level + (self[ListHeaderKey.self] ? 1 : 0), label: label)
         }
     }
 }
