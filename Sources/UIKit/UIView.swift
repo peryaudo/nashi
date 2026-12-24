@@ -373,6 +373,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             if previous != tintColor { notifyTintChange() }
         }
     }
+    private var inheritsDefaultTint: Bool { ownTint == nil && superview?.inheritsDefaultTint != false }
     private func notifySubtreeTintChange() {
         tintColorDidChange()
         for child in subviews { child.notifySubtreeTintChange() }
@@ -554,6 +555,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let newWindow = self as? UIWindow ?? window
         let windowChanged = view.window !== newWindow
         let previousTint = view.tintColor
+        let previousDefaultTint = view.inheritsDefaultTint, previousDimmed = view.isTintDimmed
         let previousStyle = view.effectiveUserInterfaceStyle
         let controllers = moved && windowChanged ? view.outermostViewControllers : []
         if moved {
@@ -608,7 +610,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
         didAddSubview(view)
         if moved {
-            if previousTint != view.tintColor { view.notifyTintChange() }
+            // The default tint differs by style alone, and the style change has made that call.
+            let styleAlone = previousDefaultTint && view.inheritsDefaultTint && previousDimmed == view.isTintDimmed
+            if previousTint != view.tintColor && !styleAlone { view.notifyTintChange() }
             else if view.ownTint != nil {
                 for child in view.subviews where child.ownTint == nil { child.notifyTintChange() }
             }
