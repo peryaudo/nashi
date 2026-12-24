@@ -107,19 +107,70 @@ private struct Root: View {
     }
 }
 
+/// Built outside the main actor: the content closure must not be isolated to it, since SwiftUI may
+/// call it from another thread.
+private func row(_ journal: Journal, _ start: Date) -> TimelineView<PeriodicTimelineSchedule, Color> {
+    TimelineView(.periodic(from: start, by: 0.05)) { (context: TimelineViewDefaultContext) in
+        journal.note("a", context.date, "\(context.cadence)")
+    }
+}
+
+private struct ListRoot: View {
+    let journal: Journal
+    let start: Date
+    var body: some View {
+        List {
+            row(journal, start).frame(height: 60)
+            ForEach(0..<80, id: \.self) { index in
+                Text("row \(index)").frame(height: 60)
+            }
+        }
+    }
+}
+
+@MainActor
+private func firstScrollView(_ view: UIView) -> UIScrollView? {
+    if let scroll = view as? UIScrollView { return scroll }
+    for child in view.subviews {
+        if let found = firstScrollView(child) { return found }
+    }
+    return nil
+}
+
 @MainActor
 func probe_SwiftUI_TimelineView_reinserted_view_asks_again(_ r: Recorder) {
     warmUp()
     let journal = Journal()
     let (window, _) = mount(Root(journal: journal))
     defer { unmount(window) }
-    ProbeRunLoop.run(for: 0.2)
+    ProbeRunLoop.run(for: 0.15)
     journal.write?(1)
-    ProbeRunLoop.run(for: 0.2)
+    ProbeRunLoop.run(for: 0.15)
     let runs = journal.all().count
     let back = Date()
     journal.write?(2)
-    ProbeRunLoop.run(for: 0.15)
+    ProbeRunLoop.run(for: 0.1)
     r.record("calls", journal.events)
     r.record("first date is new", journal.all().dropFirst(runs).first.map { $0.date >= back.addingTimeInterval(-0.05) })
+    unmount(window)
+
+    // A view that leaves the screen by scrolling.
+    let listed = Journal()
+    let (list, host) = mount(ListRoot(journal: listed, start: Date()))
+    defer { unmount(list) }
+    ProbeRunLoop.run(for: 0.12)
+    r.record("row ticked while shown", listed.dates().count >= 2)
+    let scroll = firstScrollView(host.view)
+    r.record("list has a scroll view", scroll != nil)
+    guard let scroll else { return }
+    let top = scroll.contentOffset
+    scroll.setContentOffset(CGPoint(x: top.x, y: top.y + 2000), animated: false)
+    ProbeRunLoop.run(for: 0.1)
+    let away = listed.dates().count
+    ProbeRunLoop.run(for: 0.15)
+    r.record("row advanced while scrolled away", listed.dates().count > away)
+    let returned = Date()
+    scroll.setContentOffset(top, animated: false)
+    ProbeRunLoop.run(for: 0.1)
+    r.record("row date on return is current", listed.dates().last.map { $0 >= returned.addingTimeInterval(-0.06) })
 }

@@ -81,6 +81,7 @@ func probe_SwiftUI_TimelineView_animation_pause_and_resume(_ r: Recorder) {
     let (window, _) = mount(Root(journal: journal))
     defer { unmount(window) }
     ProbeRunLoop.run(for: 0.2)
+    let last = journal.dates().last
     let paused = Date()
     journal.write?(1)
     ProbeRunLoop.run(for: 0.2)
@@ -89,6 +90,8 @@ func probe_SwiftUI_TimelineView_animation_pause_and_resume(_ r: Recorder) {
     ProbeRunLoop.run(for: 0.2)
     r.record("advanced while paused", journal.dates().count > count)
     r.record("shown date after pause write", shown.map { $0.timeIntervalSince(paused) > 0.02 })
+    r.record("pause keeps the date shown before it", shown == last)
+    r.record("shown date is later than the pause write", shown.map { $0 > paused })
     let resumed = Date()
     journal.write?(0)
     ProbeRunLoop.run(for: 0.2)

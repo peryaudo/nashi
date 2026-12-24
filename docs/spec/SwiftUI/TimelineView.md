@@ -122,7 +122,10 @@ Schedules:
   interval of 0.15 s gives dates whose spacing rounds to 0.1 s: each is the one before plus the interval
   (`animation_interval_spacing`).
 - O14 (U12, U13). A paused schedule has no entries (`animation_entries_paused`) and a paused view runs once with the current date
-  (`animation_paused_mount`). Pausing does not advance the date; resuming shows a new one (`animation_pause_and_resume`).
+  (`animation_paused_mount`). After a pause the date
+  shown is no more than 0.02 s later than the write of `paused` and does not advance; resuming shows a new one
+  (`animation_pause_and_resume`). Whether it is the very date shown before the write is recorded by the same probe and not
+  yet answered.
 - O15 (U14). `periodic` begins at `start + n * interval`, with `n` the quotient rounded toward zero, so a date before the start
   gets the boundary after it (`periodic_entries_before_start`, `periodic_entries_between_boundaries`). Each later date is the one
   before plus the interval (`periodic_entries_exact_dates`).
@@ -132,6 +135,11 @@ Schedules:
   (`every_minute_entries_rounding`, `every_minute_mounted_date`).
 - O18 (U10, U11). In a view, the dates of `animation` with no interval and of `periodic` by 0.001 s ascend, at least 10 of them in
   about 0.3 s (`cadence_of_animation_schedules`, `periodic_mounted_millisecond_interval`).
+
+## Not yet answered
+
+- U19. Does a view in a `List` row that is scrolled out of view go on updating, and which date does it show when scrolled back?
+  Recorded by `reinserted_view_asks_again`.
 
 ## Not probed
 
