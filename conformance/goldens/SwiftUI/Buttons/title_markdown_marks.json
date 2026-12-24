@@ -10,13 +10,15 @@
       "key": "step0Frames",
       "kind": "geometry",
       "value": {
-        "valueButton": [1.0, 401.0, 400.0, 20.0],
-        "valueText": [1.0, 441.0, 400.0, 20.0],
-        "verbatimText": [136.0, 481.0, 130.0, 20.0]
+        "literalButton": [156.0, 441.0, 90.0, 20.0],
+        "literalText": [156.0, 481.0, 90.0, 20.0],
+        "valueButton": [1.0, 361.0, 400.0, 20.0],
+        "valueText": [1.0, 401.0, 400.0, 20.0],
+        "verbatimText": [136.0, 521.0, 130.0, 20.0]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f92169d52b054d5ba3447298ed28ba488fd8b4ad730b6ddc9cd9b8ce851c6aab"
+  "source_sha256": "723993a16c521cd05afd30622f9fdf29eb4b5b41d463589226af72f6c3cd05e1"
 }

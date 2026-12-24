@@ -17,9 +17,39 @@
         "onBody": "true",
         "onLabel": "true"
       }
+    },
+    {
+      "key": "styleOwn_step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "styleOwn_step0Values",
+      "kind": "value",
+      "value": {
+        "changing": "true regular",
+        "onButton": "false small",
+        "outside": "false large",
+        "untouched": "true regular"
+      }
+    },
+    {
+      "key": "styleOwn_step1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "styleOwn_step1Values",
+      "kind": "value",
+      "value": {
+        "changing": "false mini",
+        "onButton": "false small",
+        "outside": "false large",
+        "untouched": "true regular"
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2e3bbf1961d88ea4b8f76032243399ff5c5ce20b60adaff15d9a236a0741d736"
+  "source_sha256": "cadad4f092247e2f34899155d9962696e18a1185f896c4fdc5e3db26757cef4b"
 }

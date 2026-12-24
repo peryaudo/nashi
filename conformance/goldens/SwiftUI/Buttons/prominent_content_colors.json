@@ -51,9 +51,41 @@
       "value": [
         [1.0, 1.0, 1.0, 1.0]
       ]
+    },
+    {
+      "key": "barShapeSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 0.996078, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "barTitleSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 0.996078, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "barImageSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 0.996078, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "barDestructiveSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 0.996078, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5f9c828d90e26e499d84b2d49684299a6e1b96aaa638025b2c5fc89e2de4029a"
+  "source_sha256": "9e9235782e7dba9a2ed7c8efc4caeb5fd94facb4a845aa43e523fb5ec275d5e0"
 }

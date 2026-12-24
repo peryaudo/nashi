@@ -26,9 +26,39 @@
         "label": "true",
         "styleBody": "true"
       }
+    },
+    {
+      "key": "styleOwn_step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "styleOwn_step0Values",
+      "kind": "value",
+      "value": {
+        "changing": "true regular",
+        "onButton": "false small",
+        "outside": "false large",
+        "untouched": "true regular"
+      }
+    },
+    {
+      "key": "styleOwn_step1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "styleOwn_step1Values",
+      "kind": "value",
+      "value": {
+        "changing": "false mini",
+        "onButton": "false small",
+        "outside": "false large",
+        "untouched": "true regular"
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bd42a0c1b857ae5f583875aeb6ed823673307b55cfcfd9fe2c89482a4d7d5fb6"
+  "source_sha256": "ef937166cf0f85872053c48d2c6fe32403ff2153498ecfff87b01f1cfd208624"
 }

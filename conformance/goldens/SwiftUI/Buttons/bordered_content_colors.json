@@ -51,9 +51,57 @@
       "value": [
         [1.0, 0.219608, 0.235294, 1.0]
       ]
+    },
+    {
+      "key": "barShapeSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.529412, 1.0, 1.0],
+        [0.0, 0.529412, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "barTitleSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.529412, 1.0, 1.0],
+        [0.0, 0.529412, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "barImageSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.529412, 1.0, 1.0],
+        [0.0, 0.529412, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "barDestructiveSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.215686, 0.231373, 1.0],
+        [1.0, 0.215686, 0.231373, 1.0]
+      ]
+    },
+    {
+      "key": "barUnstyledSamples",
+      "kind": "sample",
+      "value": [
+        [0.792157, 0.792157, 0.792157, 1.0],
+        [0.792157, 0.792157, 0.792157, 1.0]
+      ]
+    },
+    {
+      "key": "barUnstyledDestructiveSamples",
+      "kind": "sample",
+      "value": [
+        [0.792157, 0.792157, 0.792157, 1.0],
+        [0.792157, 0.792157, 0.792157, 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "85b013a4a48efc8c57a7deeaaa24ac8c7730558d2a5cb9e9454324127815d67a"
+  "source_sha256": "a18ae286a62fc8679087f7a860442b1a871591721095014ab0bd93082da5772b"
 }
