@@ -71,15 +71,12 @@ internal enum InterfaceGeometry {
         orientation.isLandscape && safeTop == 0 ? 24 : max(safeTop, 10)
     }
 
-    // A sheet over a compact height is a card at the bottom's middle.
-    private static let compactSheetSize = CGSize(width: 414, height: 394)
+    // What a sheet over a compact height is told it turns to, though it fills the window.
+    private static let compactSheetTransitionSize = CGSize(width: 414, height: 394)
 
     static func sheetFrame(in window: UIWindow) -> CGRect {
         var frame = window.bounds
-        if orientation.isLandscape {
-            return CGRect(x: frame.midX - compactSheetSize.width / 2, y: frame.maxY - compactSheetSize.height,
-                          width: compactSheetSize.width, height: compactSheetSize.height)
-        }
+        if orientation.isLandscape { return frame }
         frame.origin.y += window.safeAreaInsets.top
         frame.size.height -= window.safeAreaInsets.top
         return frame
@@ -87,7 +84,7 @@ internal enum InterfaceGeometry {
 
     static func presentedSize(_ presented: UIViewController, for size: CGSize) -> CGSize {
         guard presented.modalPresentationStyle != .fullScreen else { return size }
-        return size.width > size.height ? compactSheetSize
+        return size.width > size.height ? compactSheetTransitionSize
             : CGSize(width: size.width, height: size.height - exclusion(for: .portrait).top)
     }
 

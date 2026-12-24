@@ -1,10 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # NashiHost/Orientation
 
-`child_portrait_only` asks for portrait and records it before the request, and
-`transition_size_per_controller` records the frame and safe area of a sheet presented before the turn and of one
-presented in landscape. The target centres that sheet on the bottom edge; no recording of it has been compared yet.
-
 Open, not verified against the oracle:
 
 - `statusBarManager.isStatusBarHidden` in portrait under a container: a `UINavigationController` whose top

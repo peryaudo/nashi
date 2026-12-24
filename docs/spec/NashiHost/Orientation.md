@@ -56,6 +56,8 @@ No probe depends on the recording of `Tests/OrientationApp`.
   (`landscape_navigation_bar`, `landscape_navigation_stack`, `landscape_reader_ignoring_edges`).
 - On a turn the root and a child that fills it are told 874 by 402, and a presented sheet 414 by 394
   (`transition_size_per_controller`).
+- In landscape a sheet, presented before the turn or after it, fills the window, 874 by 402, with the safe area
+  62 left and right and 20 below, whatever size the turn told it (`transition_size_per_controller`).
 - Hiding the status bar in portrait leaves the safe area unchanged, and so does hiding the system overlays
   (`status_bar_hidden_portrait`, `swiftui_status_bar_hidden`, `swiftui_system_overlays_hidden`).
 
@@ -84,7 +86,7 @@ No probe depends on the recording of `Tests/OrientationApp`.
 
 - The order of the calls of a turn, and `viewSafeAreaInsetsDidChange` and the coordinator's blocks in it.
 - The size passed to a child that does not fill its parent: it is passed the parent's.
-- A sheet's place in landscape (only its size is recorded): it stands centred on the bottom edge.
+- A sheet's dimming, corners and drawing in landscape, where it fills the window.
 - A navigation controller's or a container's part in the status bar: only `childForStatusBarHidden` is followed.
 - Which of two views decides `statusBarHidden` or `persistentSystemOverlays`: one that hides wins.
 - The preferred presentation orientation in landscape: it is the shown orientation.
