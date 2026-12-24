@@ -1,0 +1,208 @@
+{
+  "probe": "SwiftUI/SystemFont/ivory_falcon_canyon",
+  "records": [
+    {
+      "key": "default_13",
+      "kind": "text",
+      "value": {
+        "height": 15.666667,
+        "lines": [
+          {
+            "height": 15.666667,
+            "range": [0, 13],
+            "width": 89.666667
+          }
+        ],
+        "width": 89.666667
+      }
+    },
+    {
+      "key": "default_13_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default_13_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serif_13",
+      "kind": "text",
+      "value": {
+        "height": 15.666667,
+        "lines": [
+          {
+            "height": 15.666667,
+            "range": [0, 13],
+            "width": 90.0
+          }
+        ],
+        "width": 90.0
+      }
+    },
+    {
+      "key": "serif_13_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "serif_13_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rounded_13",
+      "kind": "text",
+      "value": {
+        "height": 15.666667,
+        "lines": [
+          {
+            "height": 15.666667,
+            "range": [0, 13],
+            "width": 89.0
+          }
+        ],
+        "width": 89.0
+      }
+    },
+    {
+      "key": "rounded_13_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rounded_13_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "monospaced_13",
+      "kind": "text",
+      "value": {
+        "height": 15.666667,
+        "lines": [
+          {
+            "height": 15.666667,
+            "range": [0, 13],
+            "width": 104.666667
+          }
+        ],
+        "width": 104.666667
+      }
+    },
+    {
+      "key": "monospaced_13_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "monospaced_13_narrowAsWide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default_28",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 13],
+            "width": 182.0
+          }
+        ],
+        "width": 182.0
+      }
+    },
+    {
+      "key": "default_28_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default_28_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serif_28",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 13],
+            "width": 184.666667
+          }
+        ],
+        "width": 184.666667
+      }
+    },
+    {
+      "key": "serif_28_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "serif_28_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rounded_28",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 13],
+            "width": 181.666667
+          }
+        ],
+        "width": 181.666667
+      }
+    },
+    {
+      "key": "rounded_28_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rounded_28_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "monospaced_28",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 13],
+            "width": 225.333333
+          }
+        ],
+        "width": 225.333333
+      }
+    },
+    {
+      "key": "monospaced_28_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "monospaced_28_narrowAsWide",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f25082594f86c7a78f6c5a6bf8e6b2dce43c4c3c46f5bee804452ee1bff35c7"
+}

@@ -1,0 +1,118 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_fixed_digits_sized",
+  "records": [
+    {
+      "key": "111111_plain",
+      "kind": "text",
+      "value": {
+        "height": 43.0,
+        "lines": [
+          {
+            "height": 43.0,
+            "range": [0, 6],
+            "width": 98.0
+          }
+        ],
+        "width": 98.0
+      }
+    },
+    {
+      "key": "111111_digits",
+      "kind": "text",
+      "value": {
+        "height": 43.0,
+        "lines": [
+          {
+            "height": 43.0,
+            "range": [0, 6],
+            "width": 133.0
+          }
+        ],
+        "width": 133.0
+      }
+    },
+    {
+      "key": "111111_unchanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "000000_plain",
+      "kind": "text",
+      "value": {
+        "height": 43.0,
+        "lines": [
+          {
+            "height": 43.0,
+            "range": [0, 6],
+            "width": 133.333333
+          }
+        ],
+        "width": 133.333333
+      }
+    },
+    {
+      "key": "000000_digits",
+      "kind": "text",
+      "value": {
+        "height": 43.0,
+        "lines": [
+          {
+            "height": 43.0,
+            "range": [0, 6],
+            "width": 133.0
+          }
+        ],
+        "width": 133.0
+      }
+    },
+    {
+      "key": "000000_unchanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Wide ilk_plain",
+      "kind": "text",
+      "value": {
+        "height": 43.0,
+        "lines": [
+          {
+            "height": 43.0,
+            "range": [0, 8],
+            "width": 121.666667
+          }
+        ],
+        "width": 121.666667
+      }
+    },
+    {
+      "key": "Wide ilk_digits",
+      "kind": "text",
+      "value": {
+        "height": 43.0,
+        "lines": [
+          {
+            "height": 43.0,
+            "range": [0, 8],
+            "width": 121.666667
+          }
+        ],
+        "width": 121.666667
+      }
+    },
+    {
+      "key": "Wide ilk_unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "onesAsZeros",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b788096cd87d9288a38e14b3ad9c2a882b47d1312167af820002bb70b069d77"
+}

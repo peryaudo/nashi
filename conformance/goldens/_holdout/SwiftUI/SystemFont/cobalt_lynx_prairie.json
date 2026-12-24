@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/SystemFont/cobalt_lynx_prairie",
+  "records": [
+    {
+      "key": "italicThenBold",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 18],
+            "width": 185.666667
+          }
+        ],
+        "width": 185.666667
+      }
+    },
+    {
+      "key": "boldThenItalic",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 18],
+            "width": 185.666667
+          }
+        ],
+        "width": 185.666667
+      }
+    },
+    {
+      "key": "textItalicBold",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 18],
+            "width": 185.666667
+          }
+        ],
+        "width": 185.666667
+      }
+    },
+    {
+      "key": "fontOrdersAgree",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boldAloneAgrees",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3331d7d5c9b67ea68e69ccebbcb1a5c8c0979704f066645f4a69f6dc5681fb30"
+}

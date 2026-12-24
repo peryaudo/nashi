@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_italic_with_bold",
+  "records": [
+    {
+      "key": "italicThenBold",
+      "kind": "text",
+      "value": {
+        "height": 37.0,
+        "lines": [
+          {
+            "height": 37.0,
+            "range": [0, 18],
+            "width": 285.333333
+          }
+        ],
+        "width": 285.333333
+      }
+    },
+    {
+      "key": "boldThenItalic",
+      "kind": "text",
+      "value": {
+        "height": 37.0,
+        "lines": [
+          {
+            "height": 37.0,
+            "range": [0, 18],
+            "width": 285.333333
+          }
+        ],
+        "width": 285.333333
+      }
+    },
+    {
+      "key": "textItalicBold",
+      "kind": "text",
+      "value": {
+        "height": 37.0,
+        "lines": [
+          {
+            "height": 37.0,
+            "range": [0, 18],
+            "width": 285.333333
+          }
+        ],
+        "width": 285.333333
+      }
+    },
+    {
+      "key": "fontOrdersAgree",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boldAloneAgrees",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "096a9015049b108d1fe703e510406105eccf5c47fae1c347d3a6b48eebbab692"
+}

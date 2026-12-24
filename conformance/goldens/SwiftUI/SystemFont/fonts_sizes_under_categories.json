@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_sizes_under_categories",
+  "records": [
+    {
+      "key": "extraSmall_size",
+      "kind": "text",
+      "value": {
+        "height": 25.333333,
+        "lines": [
+          {
+            "height": 25.333333,
+            "range": [0, 12],
+            "width": 135.666667
+          }
+        ],
+        "width": 135.666667
+      }
+    },
+    {
+      "key": "extraSmall_body",
+      "kind": "text",
+      "value": {
+        "height": 17.0,
+        "lines": [
+          {
+            "height": 17.0,
+            "range": [0, 12],
+            "width": 95.666667
+          }
+        ],
+        "width": 95.666667
+      }
+    },
+    {
+      "key": "large_size",
+      "kind": "text",
+      "value": {
+        "height": 25.333333,
+        "lines": [
+          {
+            "height": 25.333333,
+            "range": [0, 12],
+            "width": 135.666667
+          }
+        ],
+        "width": 135.666667
+      }
+    },
+    {
+      "key": "large_body",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 12],
+            "width": 113.0
+          }
+        ],
+        "width": 113.0
+      }
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge_size",
+      "kind": "text",
+      "value": {
+        "height": 25.333333,
+        "lines": [
+          {
+            "height": 25.333333,
+            "range": [0, 12],
+            "width": 135.666667
+          }
+        ],
+        "width": 135.666667
+      }
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge_body",
+      "kind": "text",
+      "value": {
+        "height": 63.333333,
+        "lines": [
+          {
+            "height": 63.333333,
+            "range": [0, 12],
+            "width": 332.0
+          }
+        ],
+        "width": 332.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39c1e01c221500720b091b18a6f7e1b43d7bfe0db81729762e381c8ecc9633fa"
+}

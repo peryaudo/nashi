@@ -1,0 +1,208 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_four_designs",
+  "records": [
+    {
+      "key": "default_17",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 13],
+            "width": 112.666667
+          }
+        ],
+        "width": 112.666667
+      }
+    },
+    {
+      "key": "default_17_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default_17_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serif_17",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 13],
+            "width": 115.333333
+          }
+        ],
+        "width": 115.333333
+      }
+    },
+    {
+      "key": "serif_17_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "serif_17_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rounded_17",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 13],
+            "width": 112.333333
+          }
+        ],
+        "width": 112.333333
+      }
+    },
+    {
+      "key": "rounded_17_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rounded_17_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "monospaced_17",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 13],
+            "width": 136.666667
+          }
+        ],
+        "width": 136.666667
+      }
+    },
+    {
+      "key": "monospaced_17_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "monospaced_17_narrowAsWide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default_34",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 13],
+            "width": 220.0
+          }
+        ],
+        "width": 220.0
+      }
+    },
+    {
+      "key": "default_34_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default_34_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serif_34",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 13],
+            "width": 222.333333
+          }
+        ],
+        "width": 222.333333
+      }
+    },
+    {
+      "key": "serif_34_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "serif_34_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rounded_34",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 13],
+            "width": 219.666667
+          }
+        ],
+        "width": 219.666667
+      }
+    },
+    {
+      "key": "rounded_34_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rounded_34_narrowAsWide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "monospaced_34",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 13],
+            "width": 273.333333
+          }
+        ],
+        "width": 273.333333
+      }
+    },
+    {
+      "key": "monospaced_34_heightAsOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "monospaced_34_narrowAsWide",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b503d89b79d49491ca6edf6b5aeb09ef8dcd3e1e7a31c954431a1b2ddc7bc49"
+}

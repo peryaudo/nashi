@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_italic_forms",
+  "records": [
+    {
+      "key": "sized_upright",
+      "kind": "text",
+      "value": {
+        "height": 34.666667,
+        "lines": [
+          {
+            "height": 34.666667,
+            "range": [0, 18],
+            "width": 247.0
+          }
+        ],
+        "width": 247.0
+      }
+    },
+    {
+      "key": "sized_italic",
+      "kind": "text",
+      "value": {
+        "height": 34.666667,
+        "lines": [
+          {
+            "height": 34.666667,
+            "range": [0, 18],
+            "width": 253.0
+          }
+        ],
+        "width": 253.0
+      }
+    },
+    {
+      "key": "sized_sameSize",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_textAsFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "body_upright",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 18],
+            "width": 152.333333
+          }
+        ],
+        "width": 152.333333
+      }
+    },
+    {
+      "key": "body_italic",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 18],
+            "width": 152.666667
+          }
+        ],
+        "width": 152.666667
+      }
+    },
+    {
+      "key": "body_sameSize",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "body_textAsFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headline_upright",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 18],
+            "width": 159.666667
+          }
+        ],
+        "width": 159.666667
+      }
+    },
+    {
+      "key": "headline_italic",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 18],
+            "width": 160.666667
+          }
+        ],
+        "width": 160.666667
+      }
+    },
+    {
+      "key": "headline_sameSize",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headline_textAsFont",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffe62adb0b62c652c6e3df0a0bd432b527d73eab205c13bf4a131dca5d9638c0"
+}

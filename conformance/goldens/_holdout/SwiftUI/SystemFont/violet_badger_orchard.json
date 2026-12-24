@@ -1,0 +1,188 @@
+{
+  "probe": "SwiftUI/SystemFont/violet_badger_orchard",
+  "records": [
+    {
+      "key": "ultraLight",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 18],
+            "width": 143.0
+          }
+        ],
+        "width": 143.0
+      }
+    },
+    {
+      "key": "ultraLight_matchesUIKit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thin",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 18],
+            "width": 144.333333
+          }
+        ],
+        "width": 144.333333
+      }
+    },
+    {
+      "key": "thin_matchesUIKit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 18],
+            "width": 146.666667
+          }
+        ],
+        "width": 146.666667
+      }
+    },
+    {
+      "key": "light_matchesUIKit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 18],
+            "width": 148.666667
+          }
+        ],
+        "width": 148.666667
+      }
+    },
+    {
+      "key": "regular_matchesUIKit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "medium",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 18],
+            "width": 152.666667
+          }
+        ],
+        "width": 152.666667
+      }
+    },
+    {
+      "key": "medium_matchesUIKit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "semibold",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 18],
+            "width": 155.333333
+          }
+        ],
+        "width": 155.333333
+      }
+    },
+    {
+      "key": "semibold_matchesUIKit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 18],
+            "width": 159.333333
+          }
+        ],
+        "width": 159.333333
+      }
+    },
+    {
+      "key": "bold_matchesUIKit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 18],
+            "width": 165.0
+          }
+        ],
+        "width": 165.0
+      }
+    },
+    {
+      "key": "heavy_matchesUIKit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "black",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 18],
+            "width": 169.666667
+          }
+        ],
+        "width": 169.666667
+      }
+    },
+    {
+      "key": "black_matchesUIKit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bba91a995d73a741fc509b0ab38e42f05e755fd662c5e89d05a383d38312b11c"
+}

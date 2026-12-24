@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_view_modifiers_against_text",
+  "records": [
+    {
+      "key": "textDigits",
+      "kind": "text",
+      "value": {
+        "height": 39.666667,
+        "lines": [
+          {
+            "height": 39.666667,
+            "range": [0, 12],
+            "width": 187.0
+          }
+        ],
+        "width": 187.0
+      }
+    },
+    {
+      "key": "viewDigits",
+      "kind": "text",
+      "value": {
+        "height": 39.666667,
+        "lines": [
+          {
+            "height": 39.666667,
+            "range": [0, 12],
+            "width": 187.0
+          }
+        ],
+        "width": 187.0
+      }
+    },
+    {
+      "key": "textItalic",
+      "kind": "text",
+      "value": {
+        "height": 39.666667,
+        "lines": [
+          {
+            "height": 39.666667,
+            "range": [0, 12],
+            "width": 172.0
+          }
+        ],
+        "width": 172.0
+      }
+    },
+    {
+      "key": "viewItalic",
+      "kind": "text",
+      "value": {
+        "height": 39.666667,
+        "lines": [
+          {
+            "height": 39.666667,
+            "range": [0, 12],
+            "width": 172.0
+          }
+        ],
+        "width": 172.0
+      }
+    },
+    {
+      "key": "viewBold",
+      "kind": "text",
+      "value": {
+        "height": 39.666667,
+        "lines": [
+          {
+            "height": 39.666667,
+            "range": [0, 12],
+            "width": 179.666667
+          }
+        ],
+        "width": 179.666667
+      }
+    },
+    {
+      "key": "textOffUnderItalicView",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "italicOnThenOff",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "viewDigitsAsFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "viewDigitsReachExplicitFont",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6f40889cbf2dbc48a434c930240b33b0cd1524caa1c97c28eda7cea6619081b"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_bold_off_on_emphasized_styles",
+  "records": [
+    {
+      "key": "headline_off",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 18],
+            "width": 173.0
+          }
+        ],
+        "width": 173.0
+      }
+    },
+    {
+      "key": "headline_offAsPlainFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headline_offAsBody",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headline_viewOffAsPlainFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boldBody_off",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 18],
+            "width": 173.0
+          }
+        ],
+        "width": 173.0
+      }
+    },
+    {
+      "key": "boldBody_offAsPlainFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boldBody_offAsBody",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "boldBody_viewOffAsPlainFont",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8de1329dc8d977eb22e71a937c512722767d13c56d2ea4500d117cb54a3d579"
+}

@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_monospaced_design_weights",
+  "records": [
+    {
+      "key": "light",
+      "kind": "text",
+      "value": {
+        "height": 26.333333,
+        "lines": [
+          {
+            "height": 26.333333,
+            "range": [0, 11],
+            "width": 149.666667
+          }
+        ],
+        "width": 149.666667
+      }
+    },
+    {
+      "key": "light_narrowAsWide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular",
+      "kind": "text",
+      "value": {
+        "height": 26.333333,
+        "lines": [
+          {
+            "height": 26.333333,
+            "range": [0, 11],
+            "width": 149.666667
+          }
+        ],
+        "width": 149.666667
+      }
+    },
+    {
+      "key": "regular_narrowAsWide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold",
+      "kind": "text",
+      "value": {
+        "height": 26.333333,
+        "lines": [
+          {
+            "height": 26.333333,
+            "range": [0, 11],
+            "width": 149.666667
+          }
+        ],
+        "width": 149.666667
+      }
+    },
+    {
+      "key": "bold_narrowAsWide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "omittedAsRegular",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e144e8e81ac0f557ecb9612082bdb10672f47415ac2c5836b578f1b8c4075cb"
+}

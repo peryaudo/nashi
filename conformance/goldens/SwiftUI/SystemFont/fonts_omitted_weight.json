@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_omitted_weight",
+  "records": [
+    {
+      "key": "seventeen",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 12],
+            "width": 113.0
+          }
+        ],
+        "width": 113.0
+      }
+    },
+    {
+      "key": "seventeen_nilAsRegular",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seventeen_nilAsSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "thirty",
+      "kind": "text",
+      "value": {
+        "height": 36.0,
+        "lines": [
+          {
+            "height": 36.0,
+            "range": [0, 12],
+            "width": 190.666667
+          }
+        ],
+        "width": 190.666667
+      }
+    },
+    {
+      "key": "thirty_nilAsRegular",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thirty_nilAsSemibold",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afcbb3b9a1704d656160618cf2b7cf2907f667013496edd897e515e407cbc485"
+}

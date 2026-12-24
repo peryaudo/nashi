@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/SystemFont/tawny_sparrow_delta",
+  "records": [
+    {
+      "key": "sized_upright",
+      "kind": "text",
+      "value": {
+        "height": 23.0,
+        "lines": [
+          {
+            "height": 23.0,
+            "range": [0, 18],
+            "width": 169.0
+          }
+        ],
+        "width": 169.0
+      }
+    },
+    {
+      "key": "sized_italic",
+      "kind": "text",
+      "value": {
+        "height": 23.0,
+        "lines": [
+          {
+            "height": 23.0,
+            "range": [0, 18],
+            "width": 169.666667
+          }
+        ],
+        "width": 169.666667
+      }
+    },
+    {
+      "key": "sized_sameSize",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sized_textAsFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "title_upright",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 18],
+            "width": 238.666667
+          }
+        ],
+        "width": 238.666667
+      }
+    },
+    {
+      "key": "title_italic",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 18],
+            "width": 244.333333
+          }
+        ],
+        "width": 244.333333
+      }
+    },
+    {
+      "key": "title_sameSize",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "title_textAsFont",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "caption_upright",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 18],
+            "width": 113.0
+          }
+        ],
+        "width": 113.0
+      }
+    },
+    {
+      "key": "caption_italic",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 18],
+            "width": 113.333333
+          }
+        ],
+        "width": 113.333333
+      }
+    },
+    {
+      "key": "caption_sameSize",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "caption_textAsFont",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2000f6c314c223f8dd52478158873412e3a82c72d197795acc613650bfac2cf5"
+}

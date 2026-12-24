@@ -1,0 +1,168 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_fixed_digits_styles_and_orders",
+  "records": [
+    {
+      "key": "body_digits",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 9],
+            "width": 87.0
+          }
+        ],
+        "width": 87.0
+      }
+    },
+    {
+      "key": "body_boldAfter",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 9],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
+      "key": "body_boldBefore",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 9],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
+      "key": "body_heavyAfter",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 9],
+            "width": 97.0
+          }
+        ],
+        "width": 97.0
+      }
+    },
+    {
+      "key": "body_heavyBefore",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 9],
+            "width": 97.0
+          }
+        ],
+        "width": 97.0
+      }
+    },
+    {
+      "key": "body_onesAsZeros",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headline_digits",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 9],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
+      "key": "headline_boldAfter",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 9],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
+      "key": "headline_boldBefore",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 9],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
+      "key": "headline_heavyAfter",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 9],
+            "width": 97.0
+          }
+        ],
+        "width": 97.0
+      }
+    },
+    {
+      "key": "headline_heavyBefore",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 9],
+            "width": 97.0
+          }
+        ],
+        "width": 97.0
+      }
+    },
+    {
+      "key": "headline_onesAsZeros",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c06c1a3985e55781dd3ad963dd9e8eea704e488638ec814731b5cee1c350fd0e"
+}
