@@ -21,4 +21,5 @@ func probe_SwiftUI_Animations_equality_springs(_ r: Recorder) {
     r.record("interpolatingPropertyIsTimed", Animation.interpolatingSpring == .interpolatingSpring(duration: 0.5, bounce: 0))
     r.record("interpolatingSame", Animation.interpolatingSpring(stiffness: 100, damping: 10) == .interpolatingSpring(mass: 1, stiffness: 100, damping: 10, initialVelocity: 0))
     r.record("blendDiffers", Animation.spring(response: 0.5, dampingFraction: 0.825, blendDuration: 1) == .spring(response: 0.5, dampingFraction: 0.825))
+    r.record("responseAsDuration", Animation.spring(response: 0.5, dampingFraction: 1) == .spring(duration: 0.5, bounce: 0))
 }

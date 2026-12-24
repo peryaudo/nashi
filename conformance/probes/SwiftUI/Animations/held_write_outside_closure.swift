@@ -140,6 +140,20 @@ private struct Subject: View {
     }
 }
 
+private struct Following: View {
+    let driver: Driver
+    let hold: Animation
+    @State private var upper = false
+    @State private var lower = false
+    var body: some View {
+        driver.steps = [{ withAnimation(hold) { upper = true }; lower = true }]
+        return VStack(spacing: 0) {
+            Color(UIColor.red).frame(width: 60, height: 60).opacity(upper ? 0.25 : 1)
+            Color(UIColor.red).frame(width: 60, height: 60).opacity(lower ? 0.25 : 1)
+        }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_Animations_held_write_outside_closure(_ r: Recorder) {
     let dial = Cell<Double?>(0)
@@ -153,4 +167,15 @@ func probe_SwiftUI_Animations_held_write_outside_closure(_ r: Recorder) {
         dot(r, "lower", canvas, 30, 90)
     }
     r.record("asked", asked.value)
+    let afterDial = Cell<Double?>(0)
+    let afterAsked = Cell(false)
+    let following = Driver()
+    mounted(Following(driver: following, hold: Animation(Freeze(id: 2, dial: afterDial, asked: afterAsked)))) { window in
+        following.steps.first?()
+        ProbeRunLoop.run(for: 0.2)
+        let canvas = Canvas(window)
+        dot(r, "followingInside", canvas, 30, 30)
+        dot(r, "followingAfter", canvas, 30, 90)
+    }
+    r.record("followingAsked", afterAsked.value)
 }

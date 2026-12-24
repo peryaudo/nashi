@@ -166,21 +166,29 @@ Both rules below are fitted to the recorded values and agree with all of them (`
 - Time is the number of frames since the animation began, at 60 a second, given by a `Timer` of the main run loop. The framework reads no clock. The target's run loop
   still waits in real time, so under load an animation takes longer, not fewer steps.
 
+## Asked, not yet observed
+
+No golden answers these yet. What the target does meanwhile is not an observation.
+
+- A write after a top-level `withAnimation` closure has returned, in the same turn: the second mounting of `held_write_outside_closure`. The target moves it with the closure's
+  animation, since it draws once for both, as `Appearance/with_animation_consecutive` needs of two closures.
+- When interpolating springs (critical, overdamped, lightly damped, mass 2, with a velocity, the `duration:bounce:` form) first answer nil, on a 0.01 s grid, and the same for
+  persistent springs on the way to 1000 and to 0.01: `ending_times_parameters`.
+- Whether a spring merges with a spring that is delayed or slowed and has not moved, whether a speeded or delayed one does, and one after a delayed curve:
+  `retarget_held_springs`. A merged change rests at the last target, an added one short of it.
+- Equality of `linear` and `timingCurve(0, 0, 1, 1)` (`equality_curves`), and of a response spring and the duration spring with the same numbers (`equality_springs`).
+  The target takes each pair as equal.
+
 ## Not probed
 
 The inputs named would settle each.
 
-- A write after a top-level `withAnimation` closure has returned, before the view is drawn: the target moves it with the closure's animation, since it draws once for
-  both, as `Appearance/with_animation_consecutive` needs of two closures. Probe: `withAnimation(a) { lower = true }; upper = true` with a held animation.
 - The deprecated `animation(_:)` with an animation: the target applies it to every change drawn below it. With `nil` it stops the animation
   (`Appearance/animation_nil_update`).
 
 - A negative or unbounded delay or duration, a speed of 0 or below, a repeat count below 1, a spring with response, mass or stiffness of 0 or below or a damping below 0,
   a timing curve with x outside 0...1, a negative scale: trapped.
-- The rest thresholds of a persistent spring for values far from size 1 (an offset of 1000, a color): record `animate(value: 1000.0, ...)` at the times around the end.
-- The end of an interpolating spring between the recorded times: record the first nil of several on a 0.01 s grid.
-- Equality of `linear` and `timingCurve(0, 0, 1, 1)`, of a response spring and the duration spring with the same numbers (the target takes them as equal).
-- Merging of a spring that is delayed or speeded, or after a curve; a custom animation under a repetition.
+- A spring that follows a curve that has begun to move; a custom animation under a repetition.
 - A spring of a `repeatForever` with autoreverses; a change made in a callback during a pass with another animation.
 - `scaleEffect` in a right-to-left layout (the target mirrors the anchor's x, as it does an offset), over a control (trapped) or a shaped tap area (trapped); the pixels of
   a shape or text scaled up (the target scales what it drew).
