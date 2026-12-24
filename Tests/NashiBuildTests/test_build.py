@@ -4204,11 +4204,14 @@ precondition(germanSize.width > englishSize.width)
                 self.assertEqual(at(170, 330), green, "zIndex")
                 # Left of the frame the text has without the scale.
                 self.assertTrue(inked(black, 232, 280, 26, 64), "scaled text")
-                for point in ("70,450", "165,405", "275,405", "60,550", "220,550", "330,550"):
+                self.assertTrue(inked((52, 199, 89), 300, 690, 70, 60), "control under an effect in a list row")
+                for point in ("70,450", "165,405", "275,405", "60,550", "220,550", "330,550",
+                              "50,620", "110,620", "170,620"):
                     command("tap", point)
                 events = [line for line in (latest / "output.log").read_text().splitlines() if line.startswith("effect ")]
                 self.assertEqual(events, ["effect behind", "effect scaled within", "effect scaled without",
-                                          "effect raised", "effect last"])
+                                          "effect raised", "effect last", "effect placed back",
+                                          "effect placed front"])
             finally:
                 os.kill(pid, signal.SIGKILL)
 

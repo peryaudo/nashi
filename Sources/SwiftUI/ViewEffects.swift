@@ -69,6 +69,8 @@ public extension View {
 internal struct EffectTraits {
     var zIndex: Double?
     var ignoresHits = false
+    /// The part of the view's layout rect that a gesture around it covers, once the view is drawn.
+    var area: (@MainActor (CGRect) -> CGRect)?
     /// Where a region of the view's layout rect is drawn, as a map of the window.
     var transform: (@MainActor (CGRect) -> CGAffineTransform)?
 
@@ -384,16 +386,30 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
             }
             return CGSize(width: take(offer.width, child.width), height: take(offer.height, child.height))
         }
+        let child = PlacedRect()
         var result = ViewLayout(count: layout.count, options: layout.options, sizing: answer, draw: { rect, proposal in
             let size = layout.size(proposal)
             let x = rightToLeft ? rect.maxX - point.x : rect.minX + point.x
-            return layout.render(in: CGRect(x: x - size.width / 2, y: rect.minY + point.y - size.height / 2,
-                                            width: size.width, height: size.height), proposal: proposal)
+            child.rect = CGRect(x: x - size.width / 2, y: rect.minY + point.y - size.height / 2,
+                                width: size.width, height: size.height)
+            return layout.render(in: child.rect, proposal: proposal)
         })
+        // A gesture written outside meets the child where it is drawn, not the area around it.
+        result.hitShape = layout.hitShape
+        result.hitEvenOdd = layout.hitEvenOdd
         result.traits.zIndex = layout.traits.zIndex
         result.traits.ignoresHits = layout.traits.ignoresHits
+        result.traits.area = { _ in layout.traits.area?(child.rect) ?? child.rect }
+        if let inner = layout.traits.transform {
+            let onChild: @MainActor (CGRect) -> CGAffineTransform = { _ in inner(child.rect) }
+            result.traits.transform = onChild
+        }
         return result
     }
+}
+
+@MainActor private final class PlacedRect {
+    var rect = CGRect.null
 }
 
 private extension Path {

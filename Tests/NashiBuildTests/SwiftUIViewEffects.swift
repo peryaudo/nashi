@@ -56,6 +56,14 @@ private struct Touched: View {
             }.at(20, 520)
             box(red, 80, 60).allowsHitTesting(false).onTapGesture { log("nothing to hit") }.at(180, 520)
             box(red, 80, 60).onTapGesture { log("last") }.at(290, 520)
+            ZStack {
+                box(red, 40, 40).position(x: 30, y: 30).onTapGesture { log("placed back") }
+                box(red, 40, 40).position(x: 150, y: 30).onTapGesture { log("placed front") }
+            }.frame(width: 200, height: 60).at(20, 590)
+            // A control under an effect in a row stays in its row.
+            List {
+                Toggle(isOn: .constant(true)) { Text("On") }.brightness(0)
+            }.frame(height: 200).at(0, 660)
         }
     }
 }

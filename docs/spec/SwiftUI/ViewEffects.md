@@ -168,7 +168,8 @@ Probe names are under `SwiftUI/ViewEffects/`.
   (`brightness_translucent_and_group`, `saturation_half_and_double`).
 - U25. A color effect written after `shadow` changes the shadow's color too; one written before leaves it (`order_brightness_and_saturation`).
 
-The target takes the recorded rules of `hitTest` for gestures too: a transform moves a region, a clip and a shadow leave it, the front sibling is met first.
+The target takes the recorded rules of `hitTest` for gestures too: a transform moves a region, a clip and a shadow leave it, the front sibling is met first, and a
+gesture written after `position` meets the child where it is drawn, not the rest of the frame (`hit_under_position_and_offset`).
 
 ## How to observe
 

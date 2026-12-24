@@ -40,7 +40,8 @@ point aside. The substitute's widths are judged as system-font text is; nothing 
 
 - A part that puts itself in the hosting view (a navigation stack or a tab view) traps under an effect.
 - A slider or a search field under a scale or a rotation traps; a `View.blur` around an effect traps when drawn.
-- A gesture written outside a scale or a rotation is mapped through it only when no padding, frame or background stands between them.
+- A gesture written outside a scale, a rotation or `position` follows the drawn child only when no padding, frame or background stands between them; else it
+  covers the layout rect.
 - `zIndex` on a child of a `Group` of several views is lost under a padding or a frame written around the group.
 - `contentShape` with kinds other than `interaction` shapes nothing: previews and pointer effects are not there, and the accessibility frame stays the view's.
 
