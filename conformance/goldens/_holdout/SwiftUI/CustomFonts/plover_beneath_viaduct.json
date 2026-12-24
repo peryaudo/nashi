@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/CustomFonts/plover_beneath_viaduct",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single97Names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "single97_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 97.0, 21.0]
+    },
+    {
+      "key": "single97_text",
+      "kind": "geometry",
+      "value": [3.833333, 2.0, 89.333333, 17.0]
+    },
+    {
+      "key": "double97Names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "double97_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 97.0, 40.0]
+    },
+    {
+      "key": "double97_text",
+      "kind": "geometry",
+      "value": [3.5, 3.166667, 90.0, 33.666667]
+    },
+    {
+      "key": "single184Names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "single184_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 184.0, 21.0]
+    },
+    {
+      "key": "single184_text",
+      "kind": "geometry",
+      "value": [0.166667, 2.0, 183.666667, 17.0]
+    },
+    {
+      "key": "double184Names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "double184_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 184.0, 40.0]
+    },
+    {
+      "key": "double184_text",
+      "kind": "geometry",
+      "value": [3.166667, 3.166667, 177.666667, 33.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31780c9bec3916200481c60080ee2b353e92387d8687814d7fcfa4abf945df29"
+}

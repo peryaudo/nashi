@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/CustomFonts/wrapped_text_cut_by_height",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneLine110Names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "oneLine110_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 110.0, 30.0]
+    },
+    {
+      "key": "oneLine110_text",
+      "kind": "geometry",
+      "value": [3.166667, 3.666667, 103.666667, 22.666667]
+    },
+    {
+      "key": "twoLines110Names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "twoLines110_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 110.0, 52.0]
+    },
+    {
+      "key": "twoLines110_text",
+      "kind": "geometry",
+      "value": [0.5, 3.5, 109.0, 45.0]
+    },
+    {
+      "key": "oneLine163Names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "oneLine163_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 163.0, 30.0]
+    },
+    {
+      "key": "oneLine163_text",
+      "kind": "geometry",
+      "value": [1.833333, 3.666667, 159.333333, 22.666667]
+    },
+    {
+      "key": "twoLines163Names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "twoLines163_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 163.0, 52.0]
+    },
+    {
+      "key": "twoLines163_text",
+      "kind": "geometry",
+      "value": [0.0, 3.5, 163.0, 45.0]
+    },
+    {
+      "key": "oneLine231Names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "oneLine231_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 231.0, 30.0]
+    },
+    {
+      "key": "oneLine231_text",
+      "kind": "geometry",
+      "value": [3.666667, 3.666667, 223.666667, 22.666667]
+    },
+    {
+      "key": "twoLines231Names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "twoLines231_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 231.0, 52.0]
+    },
+    {
+      "key": "twoLines231_text",
+      "kind": "geometry",
+      "value": [1.0, 3.5, 229.0, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee4ba9191f9a0df1bde761d32088fb605b757775bdbba8f6fa90046779396c37"
+}
