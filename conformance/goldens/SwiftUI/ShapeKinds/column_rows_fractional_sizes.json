@@ -1,0 +1,299 @@
+{
+  "probe": "SwiftUI/ShapeKinds/column_rows_fractional_sizes",
+  "records": [
+    {
+      "key": "insets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "viewHeight",
+      "kind": "value",
+      "value": 874.0
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "wholeFiller",
+      "kind": "value",
+      "value": 186.055556
+    },
+    {
+      "key": "wholeFrames",
+      "kind": "value",
+      "value": {
+        "circleHalf": [155.75, 102.0, 90.5, 90.5],
+        "circleLarge": [140.75, 312.722222, 120.5, 120.5],
+        "circleNinth": [160.888889, 513.722222, 80.222222, 80.222222],
+        "column": [140.75, 102.0, 120.5, 698.0],
+        "rectangleHalf": [155.75, 453.222222, 90.5, 40.5],
+        "rectangleNinth": [160.888889, 212.5, 80.222222, 80.222222]
+      }
+    },
+    {
+      "key": "wholeRows_circleHalf",
+      "kind": "value",
+      "value": [306, 577]
+    },
+    {
+      "key": "wholeColors_circleHalf",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "wholeRows_rectangleNinth",
+      "kind": "value",
+      "value": [638, 877]
+    },
+    {
+      "key": "wholeColors_rectangleNinth",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "wholeRows_circleLarge",
+      "kind": "value",
+      "value": [938, 1299]
+    },
+    {
+      "key": "wholeColors_circleLarge",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "wholeRows_rectangleHalf",
+      "kind": "value",
+      "value": [1360, 1480]
+    },
+    {
+      "key": "wholeColors_rectangleHalf",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "wholeRows_circleNinth",
+      "kind": "value",
+      "value": [1541, 1781]
+    },
+    {
+      "key": "wholeColors_circleNinth",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.501961, 0.501961, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.501961, 0.501961, 0.501961, 1.0]
+      ]
+    },
+    {
+      "key": "halfFiller",
+      "kind": "value",
+      "value": 185.722222
+    },
+    {
+      "key": "halfFrames",
+      "kind": "value",
+      "value": {
+        "circleHalf": [155.75, 102.166667, 90.5, 90.5],
+        "circleLarge": [140.75, 312.888889, 120.5, 120.5],
+        "circleNinth": [160.888889, 513.888889, 80.222222, 80.222222],
+        "column": [140.75, 102.166667, 120.5, 697.666667],
+        "rectangleHalf": [155.75, 453.388889, 90.5, 40.5],
+        "rectangleNinth": [160.888889, 212.666667, 80.222222, 80.222222]
+      }
+    },
+    {
+      "key": "halfRows_circleHalf",
+      "kind": "value",
+      "value": [307, 577]
+    },
+    {
+      "key": "halfColors_circleHalf",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "halfRows_rectangleNinth",
+      "kind": "value",
+      "value": [638, 878]
+    },
+    {
+      "key": "halfColors_rectangleNinth",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "halfRows_circleLarge",
+      "kind": "value",
+      "value": [939, 1299]
+    },
+    {
+      "key": "halfColors_circleLarge",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "halfRows_rectangleHalf",
+      "kind": "value",
+      "value": [1360, 1481]
+    },
+    {
+      "key": "halfColors_rectangleHalf",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "halfRows_circleNinth",
+      "kind": "value",
+      "value": [1542, 1781]
+    },
+    {
+      "key": "halfColors_circleNinth",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "thirdFiller",
+      "kind": "value",
+      "value": 185.833333
+    },
+    {
+      "key": "thirdFrames",
+      "kind": "value",
+      "value": {
+        "circleHalf": [155.75, 102.111111, 90.5, 90.5],
+        "circleLarge": [140.75, 312.833333, 120.5, 120.5],
+        "circleNinth": [160.888889, 513.833333, 80.222222, 80.222222],
+        "column": [140.75, 102.111111, 120.5, 697.777778],
+        "rectangleHalf": [155.75, 453.333333, 90.5, 40.5],
+        "rectangleNinth": [160.888889, 212.611111, 80.222222, 80.222222]
+      }
+    },
+    {
+      "key": "thirdRows_circleHalf",
+      "kind": "value",
+      "value": [306, 577]
+    },
+    {
+      "key": "thirdColors_circleHalf",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "thirdRows_rectangleNinth",
+      "kind": "value",
+      "value": [638, 878]
+    },
+    {
+      "key": "thirdColors_rectangleNinth",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "thirdRows_circleLarge",
+      "kind": "value",
+      "value": [939, 1299]
+    },
+    {
+      "key": "thirdColors_circleLarge",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "thirdRows_rectangleHalf",
+      "kind": "value",
+      "value": [1360, 1481]
+    },
+    {
+      "key": "thirdColors_rectangleHalf",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "thirdRows_circleNinth",
+      "kind": "value",
+      "value": [1541, 1781]
+    },
+    {
+      "key": "thirdColors_circleNinth",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.501961, 0.501961, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.501961, 0.501961, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d175f88db4cbcaf65cbd4683f0cc170ce104fa5efe76c2e9f0727b7bd4539dc3"
+}
