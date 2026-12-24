@@ -76,47 +76,57 @@ S stands for `https://developer.apple.com/documentation/swiftui`.
   differs (`!=`, or a different instance for a class that is not `Equatable`); a property of another type notifies on every write [macro].
   Which release's macro the simulator's build uses is not stated by the page; the oracle settles what is observable.
 
-## Unspecified: confirm with a probe
+## Answered by the oracle
 
-- U1. A non-optional `@Environment(T.self)` with no object: does the process end when the view is mounted, or only when `wrappedValue` is read?
-  Probes: the property declared and never read, against the same read; the bounding case is the optional form, which gives `nil`.
-- U2. `environment(nil)` as an inner modifier under an outer object of the same type: the reader gets `nil` (D1) or the outer object.
-- U3. Which type is the key when the static type differs from the dynamic one: put a subclass instance typed as its superclass, and the other
-  way round, and read both types optionally. The answers (superclass found, subclass found, both, neither) separate static from dynamic keys.
-- U4. Two objects of one type by two modifiers on one chain, and nested on different levels: the inner one (D2 and [ViewCore](ViewCore.md)) or not.
-  Two different types side by side both arrive.
-- U5. Counts after a change of a read property and of an unread one, for the reader, for the view that put the object in (which does not read), and
-  for an intermediate view that passes it through (D8–D10 say what changes, not how many evaluations).
-- U6. Several writes to read properties in one step: one more evaluation or several.
-- U7. A write of an equal value, and of a different one that compares equal (custom `==`), to a read property (D20).
-- U8. A parent evaluated again for an unrelated reason that puts the same instance in: is the reader evaluated again, on the first such change
-  and on the second? The same with a view storing a `Bindable` property given the same object, and with a child that declares the environment
-  property but reads nothing of the object.
-- U9. The parent replaces the object with another instance (also an instance that compares equal to the old one): which readers are evaluated
-  again, what they read, and whether a later change of the old instance still evaluates anything.
-- U10. Whether making `$object.property` (without reading it) creates a dependency: change the property afterwards and count the view that
-  only passes the binding, against the child that reads it.
-- U11. A write through a `Bindable` binding, from `body`-held locals and from a stored `@Bindable` property: the value on the object, and the counts of
-  the view that reads it and of those that do not. A nested path `$object.inner.value` through `Binding`'s own subscript.
-- U12. `@Environment` values of an observable type read outside `body` (in `onAppear` or an action): the current object; such a read creates
-  no dependency (count after a later change).
-- U13. Objects across presentation boundaries: what an optional read gets in the content of a sheet, a full-screen cover and a pushed
-  destination of a view under `environment(_:)`.
-- U14. `Scene.environment(_:)` under a `View.environment(_:)` of the same type, and alone (a probe mounts views; this may need an app recording).
-- U15. `Bindable.id` of an `Identifiable` object equals the object's `id`; whether `Bindable` of a non-`Identifiable` or non-`Sendable` object
-  conforms to the protocol (compile probes).
-- U16. Whether a parent can pass `$bindable` to a child's `@Bindable` parameter, and `Bindable(projectedValue:)` (compile probe).
+Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`. "Evaluated" counts evaluations of a `body`.
 
-## Probes and what they leave open
+- U1. A non-optional `@Environment(T.self)` with no object ends the process even when the property is never read (below). With an object it
+  reads it and follows its changes (`required_object_read`); a view value that is built but not mounted needs none
+  (`required_object_held_back`).
+- U2. An inner `environment(nil)` clears the outer object: the reader gets `nil` (`nil_clears_inner`).
+- U3. The key is the static type: a subclass instance passed as its superclass is found as the superclass only, and one passed as itself as
+  the subclass only (`key_superclass_static`, `key_subclass_static`). The key-path form does not put an object under its type
+  (`keypath_object`).
+- U4. The nearer modifier wins, on one chain and across levels; two types side by side both arrive (`chain_and_nested_same_type`,
+  `two_types_side_by_side`). An object reaches descendants and no sibling (`object_reaches_descendants`, `optional_missing_object`,
+  `optional_object_arrives`).
+- U5. A change of a read property evaluates the reader alone, once; neither the view that put the object in nor one between is evaluated. A
+  change of an unread property evaluates nothing (`counts_read_property`, `counts_unread_property`). Computed properties and arrays count as
+  their reads do (`counts_computed_and_collection`, `counts_nested_object`), and a stored content closure or a `GeometryReader` closure
+  depends for its own view (`counts_stored_closure`).
+- U6. Several writes in one step give one more evaluation, also when a property ends at its old value (`counts_multiple_writes`).
+- U7. Writing an equal `Equatable` value or the same instance evaluates nothing, also with a custom `==`; a type that is not `Equatable`
+  notifies on every write (`counts_equal_write`, `counts_custom_equal_write`). This agrees with D20.
+- U8. A parent evaluated again that puts the same instance in evaluates a view with an optional object property once more, on the first such
+  time only, whether it reads the object or not (`parent_reevaluation_same_instance`). A stored `@Bindable` property given the same object
+  is not evaluated again (`parent_reevaluation_bindable_property`).
+- U9. Another instance evaluates the readers again with the new one. A later change of the old one still evaluates an earlier reader once
+  (`replace_instance`, `reference_property_change`). An instance that compares equal to the old one evaluates the reader once but the reader
+  keeps the old instance (`replace_equal_instance`).
+- U10. Making `$object.property` is a dependency of the view that makes it (`projection_dependency`). Passing the object on is not
+  (`bindable_child_parameter`).
+- U11. A write through a binding changes the object and evaluates the views that read or projected the property, not the others
+  (`bindable_property_write`, `bindable_body_local_write`, `bindable_nested_path`, `bindable_inline_init`). A binding made before
+  `wrappedValue` is reassigned keeps writing to the first object (`bindable_reassign_wrapped`).
+- U12. A read in an action gives the current object, and a read in `onAppear` creates no dependency (`read_in_action`, `read_in_onAppear`).
+- U13. Sheet content under the modifier and a pushed destination get the object and follow it; content of a sheet attached outside the
+  modifier gets `nil` (`sheet_content`, `pushed_destination`, `sheet_outside_modifier`).
+- U15. `Bindable.id` is the object's `id`, also after the object changes it or `wrappedValue` is reassigned (`bindable_id`). `Bindable` is
+  `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
+- U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
 
-The probes are under `conformance/probes/SwiftUI/ObservableEnvironment/`, their goldens under
-`conformance/goldens/SwiftUI/ObservableEnvironment/`. `required_object_held_back` still needs a golden.
+## Not probed
 
-- U14 has a compile probe only: a probe mounts views and cannot run a scene, so which object wins under `Scene.environment(_:)`
-  needs an app recording.
-- U13 is probed with a sheet (inside and outside the modifier) and a pushed destination. A full-screen cover is not probed: its
-  modifier is not declared on the target and is not a member of this area.
-- U1: with no object, a declared and never read property already ends the process (below).
+Each takes the behavior that assumes the least.
+
+- A non-optional object property under a parent evaluated again with the same instance (U8): the target adds no evaluation. The counts of
+  `parent_reevaluation_same_instance` with `@Environment(T.self) var m: T` would settle it.
+- An optional object property with no object under such a parent: the target treats it as the present one (one more evaluation). The same
+  probe with no `environment(_:)` would settle it.
+- U14. `Scene.environment(_:)`: the target applies it to the scene and its window content, and a view's modifier inside wins, as the nearer
+  one does (U4). A probe cannot run a scene; an app recording that reads the object in the window, with and without an inner modifier, would
+  settle it.
+- A full-screen cover: its modifier is not declared on the target.
 
 ## Ended the process
 

@@ -8,3 +8,12 @@ no declaration on the target:
 - Focused objects: `FocusedObject`, `View.focusedObject(_:)`, `View.focusedValue(_:)` and `View.focusedSceneValue(_:)` with an object, and
   `@FocusedValue` with an observable type.
 - The members of `Observation` itself (`withObservationTracking`, the registrar, the macros) come from the Swift toolchain and are not specified here.
+
+## Probes left failing
+
+- `compile_Bindable` names `TextField`, a type of another area that the target does not declare yet.
+
+## Not verified against the oracle
+
+- The cases under "Not probed" of the memo: non-optional and missing objects under a re-evaluated parent, `Scene.environment(_:)` and a
+  full-screen cover.

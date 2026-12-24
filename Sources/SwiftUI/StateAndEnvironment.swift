@@ -48,7 +48,7 @@ internal enum EvaluationContext {
     static let overlaysContent = EvaluationLocal("OverlaysContent", initial: false)
 
     static func evaluate<T>(on node: ViewNode, _ body: () -> T) -> T {
-        active.withValue(Scope(node: node, deferredOwner: deferredOwner.value), body)
+        active.withValue(Scope(node: node, deferredOwner: deferredOwner.value)) { observingObjects(for: node, body) }
     }
 
     static func atRoot<T>(_ body: () -> T) -> T {
@@ -224,6 +224,7 @@ internal protocol MountProperty {
             environment[SearchSessionKey.self]?.observeDismissAction()
         }
         if (node.environments[slot] as? EnvironmentStorage<Value>) === self {
+            if inputChanged { refreshObjectReader(on: node, slot: slot) }
             let refreshDefault = inputChanged && wasRead && !refreshedDefault && Value.self is any OptionalEnvironmentValue.Type
             if !refreshDefault && self.environment.sameAssignments(as: environment, structural: !hasCompared) {
                 if inputChanged { hasCompared = true }
