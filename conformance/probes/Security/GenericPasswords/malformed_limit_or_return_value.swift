@@ -18,6 +18,7 @@ func probe_Security_GenericPasswords_malformed_limit_or_return_value(_ r: Record
         for (key, value) in extra { query[key] = value }
         return query
     }
+    func bytes(_ text: String) -> Data { Data(text.utf8) }
     func wipe(_ services: [String]) {
         for service in services {
             _ = SecItemDelete(item([kSecAttrService as String: service]) as CFDictionary)
