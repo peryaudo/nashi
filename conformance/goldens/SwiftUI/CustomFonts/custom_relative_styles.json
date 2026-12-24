@@ -1,0 +1,123 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_relative_styles",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "largeTitle_text",
+      "kind": "geometry",
+      "value": [308.333333, 52.666667]
+    },
+    {
+      "key": "largeTitle_scaledValue",
+      "kind": "geometry",
+      "value": 46.666667
+    },
+    {
+      "key": "title_text",
+      "kind": "geometry",
+      "value": [315.0, 53.666667]
+    },
+    {
+      "key": "title_scaledValue",
+      "kind": "geometry",
+      "value": 48.333333
+    },
+    {
+      "key": "title2_text",
+      "kind": "geometry",
+      "value": [321.666667, 55.0]
+    },
+    {
+      "key": "title2_scaledValue",
+      "kind": "geometry",
+      "value": 48.666667
+    },
+    {
+      "key": "title3_text",
+      "kind": "geometry",
+      "value": [334.666667, 57.0]
+    },
+    {
+      "key": "title3_scaledValue",
+      "kind": "geometry",
+      "value": 51.333333
+    },
+    {
+      "key": "headline_text",
+      "kind": "geometry",
+      "value": [347.666667, 59.333333]
+    },
+    {
+      "key": "headline_scaledValue",
+      "kind": "geometry",
+      "value": 52.666667
+    },
+    {
+      "key": "subheadline_text",
+      "kind": "geometry",
+      "value": [341.333333, 58.333333]
+    },
+    {
+      "key": "subheadline_scaledValue",
+      "kind": "geometry",
+      "value": 52.0
+    },
+    {
+      "key": "body_text",
+      "kind": "geometry",
+      "value": [347.666667, 59.333333]
+    },
+    {
+      "key": "body_scaledValue",
+      "kind": "geometry",
+      "value": 52.666667
+    },
+    {
+      "key": "callout_text",
+      "kind": "geometry",
+      "value": [347.666667, 59.333333]
+    },
+    {
+      "key": "callout_scaledValue",
+      "kind": "geometry",
+      "value": 53.333333
+    },
+    {
+      "key": "footnote_text",
+      "kind": "geometry",
+      "value": [347.666667, 59.333333]
+    },
+    {
+      "key": "footnote_scaledValue",
+      "kind": "geometry",
+      "value": 53.333333
+    },
+    {
+      "key": "caption_text",
+      "kind": "geometry",
+      "value": [380.666667, 65.0]
+    },
+    {
+      "key": "caption_scaledValue",
+      "kind": "geometry",
+      "value": 57.666667
+    },
+    {
+      "key": "caption2_text",
+      "kind": "geometry",
+      "value": [446.333333, 76.0]
+    },
+    {
+      "key": "caption2_scaledValue",
+      "kind": "geometry",
+      "value": 67.666667
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "054dc8a9ccc70112ce4caff0bcb416916a2a56fa3730e51d00745fed6bf0ebc6"
+}

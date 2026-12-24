@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_scaled_fonts_by_category",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extraSmallNames",
+      "kind": "value",
+      "value": ["fixed", "scaled", "stack"]
+    },
+    {
+      "key": "extraSmall_fixed",
+      "kind": "geometry",
+      "value": [34.333333, 0.0, 34.666667, 26.0]
+    },
+    {
+      "key": "extraSmall_scaled",
+      "kind": "geometry",
+      "value": [0.0, 2.666667, 30.333333, 22.666667]
+    },
+    {
+      "key": "extraSmall_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 69.0, 26.0]
+    },
+    {
+      "key": "accessibilityMediumNames",
+      "kind": "value",
+      "value": ["fixed", "scaled", "stack"]
+    },
+    {
+      "key": "accessibilityMedium_fixed",
+      "kind": "geometry",
+      "value": [58.333333, 12.0, 34.666667, 26.0]
+    },
+    {
+      "key": "accessibilityMedium_scaled",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 54.333333, 40.333333]
+    },
+    {
+      "key": "accessibilityMedium_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 93.0, 40.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2f6a59c6cd3e4d71c4d09eee58573d6c4b36a3c5634e36665d20ce5039d8539"
+}

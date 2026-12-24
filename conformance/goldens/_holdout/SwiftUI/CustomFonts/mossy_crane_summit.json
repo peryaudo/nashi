@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/CustomFonts/mossy_crane_summit",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstNames",
+      "kind": "value",
+      "value": ["a", "b", "color", "stack"]
+    },
+    {
+      "key": "first_a",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 51.0, 34.0]
+    },
+    {
+      "key": "first_b",
+      "kind": "geometry",
+      "value": [63.0, 16.333333, 36.0, 33.666667]
+    },
+    {
+      "key": "first_color",
+      "kind": "geometry",
+      "value": [54.0, 9.0, 6.0, 21.0]
+    },
+    {
+      "key": "first_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 99.0, 50.0]
+    },
+    {
+      "key": "lastNames",
+      "kind": "value",
+      "value": ["a", "b", "color", "stack"]
+    },
+    {
+      "key": "last_a",
+      "kind": "geometry",
+      "value": [0.0, 22.0, 51.0, 34.0]
+    },
+    {
+      "key": "last_b",
+      "kind": "geometry",
+      "value": [63.0, 21.333333, 36.0, 33.666667]
+    },
+    {
+      "key": "last_color",
+      "kind": "geometry",
+      "value": [54.0, 0.0, 6.0, 52.0]
+    },
+    {
+      "key": "last_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 99.0, 56.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0f074ae25a80df5fdb430acea970afd1249c4313c22e1a4c359bf3ddde5c986"
+}

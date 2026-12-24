@@ -1,0 +1,173 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_scaling_across_categories",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extraSmall_17_text",
+      "kind": "geometry",
+      "value": [144.333333, 17.0]
+    },
+    {
+      "key": "extraSmall_17_scaledValue",
+      "kind": "geometry",
+      "value": 14.666667
+    },
+    {
+      "key": "extraSmall_17_scaledPointSize",
+      "kind": "geometry",
+      "value": 15.0
+    },
+    {
+      "key": "extraSmall_17_widths",
+      "kind": "geometry",
+      "value": [144.265137, 141.059245]
+    },
+    {
+      "key": "extraSmall_100_text",
+      "kind": "geometry",
+      "value": [827.333333, 96.333333]
+    },
+    {
+      "key": "extraSmall_100_scaledValue",
+      "kind": "geometry",
+      "value": 86.333333
+    },
+    {
+      "key": "extraSmall_100_scaledPointSize",
+      "kind": "geometry",
+      "value": 86.0
+    },
+    {
+      "key": "extraSmall_100_widths",
+      "kind": "geometry",
+      "value": [827.120117, 830.326009]
+    },
+    {
+      "key": "large_17_text",
+      "kind": "geometry",
+      "value": [163.666667, 19.0]
+    },
+    {
+      "key": "large_17_scaledValue",
+      "kind": "geometry",
+      "value": 17.0
+    },
+    {
+      "key": "large_17_scaledPointSize",
+      "kind": "geometry",
+      "value": 17.0
+    },
+    {
+      "key": "large_17_widths",
+      "kind": "geometry",
+      "value": [163.500488, 163.500488]
+    },
+    {
+      "key": "large_100_text",
+      "kind": "geometry",
+      "value": [962.0, 112.0]
+    },
+    {
+      "key": "large_100_scaledValue",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "large_100_scaledPointSize",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "large_100_widths",
+      "kind": "geometry",
+      "value": [961.767578, 961.767578]
+    },
+    {
+      "key": "extraExtraExtraLarge_17_text",
+      "kind": "geometry",
+      "value": [211.666667, 24.666667]
+    },
+    {
+      "key": "extraExtraExtraLarge_17_scaledValue",
+      "kind": "geometry",
+      "value": 22.333333
+    },
+    {
+      "key": "extraExtraExtraLarge_17_scaledPointSize",
+      "kind": "geometry",
+      "value": 22.0
+    },
+    {
+      "key": "extraExtraExtraLarge_17_widths",
+      "kind": "geometry",
+      "value": [211.588867, 214.794759]
+    },
+    {
+      "key": "extraExtraExtraLarge_100_text",
+      "kind": "geometry",
+      "value": [1269.666667, 147.666667]
+    },
+    {
+      "key": "extraExtraExtraLarge_100_scaledValue",
+      "kind": "geometry",
+      "value": 131.666667
+    },
+    {
+      "key": "extraExtraExtraLarge_100_scaledPointSize",
+      "kind": "geometry",
+      "value": 132.0
+    },
+    {
+      "key": "extraExtraExtraLarge_100_widths",
+      "kind": "geometry",
+      "value": [1269.533203, 1266.327311]
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge_17_text",
+      "kind": "geometry",
+      "value": [461.666667, 53.666667]
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge_17_scaledValue",
+      "kind": "geometry",
+      "value": 48.0
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge_17_scaledPointSize",
+      "kind": "geometry",
+      "value": 48.0
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge_17_widths",
+      "kind": "geometry",
+      "value": [461.648438, 461.648438]
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge_100_text",
+      "kind": "geometry",
+      "value": [2712.333333, 315.333333]
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge_100_scaledValue",
+      "kind": "geometry",
+      "value": 281.666667
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge_100_scaledPointSize",
+      "kind": "geometry",
+      "value": 282.0
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge_100_widths",
+      "kind": "geometry",
+      "value": [2712.18457, 2708.978678]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "767158c2172871d6f06fa2f3f52335448cd4e58df1336a0760cc485eb656aff5"
+}

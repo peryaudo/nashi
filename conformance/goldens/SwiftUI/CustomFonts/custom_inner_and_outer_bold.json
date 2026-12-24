@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_inner_and_outer_bold",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "textOffUnderView",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "textOnUnderViewOff",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "viewInnerOff",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "textOnThenOff",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "textOffThenOn",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11b5eca370024707d4cda50851b09a1bab3ac4b2ec7f9c9b5d6ffd15fe597935"
+}

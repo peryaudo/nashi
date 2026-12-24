@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/CustomFonts/russet_otter_meadow",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain",
+      "kind": "geometry",
+      "value": [284.666667, 31.333333]
+    },
+    {
+      "key": "fontBold",
+      "kind": "geometry",
+      "value": [284.666667, 31.333333]
+    },
+    {
+      "key": "textBold",
+      "kind": "geometry",
+      "value": [284.666667, 31.333333]
+    },
+    {
+      "key": "textBoldTrue",
+      "kind": "geometry",
+      "value": [284.666667, 31.333333]
+    },
+    {
+      "key": "viewBold",
+      "kind": "geometry",
+      "value": [284.666667, 31.333333]
+    },
+    {
+      "key": "weightBold",
+      "kind": "geometry",
+      "value": [284.666667, 31.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69abbb1736cc29660745e18f8d76e1b8dd7823e9bafbba7e7eb3f8c7ca7de96c"
+}

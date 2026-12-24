@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftUI/CustomFonts/slate_plum_harbor",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "111111_plain",
+      "kind": "geometry",
+      "value": [82.666667, 30.333333]
+    },
+    {
+      "key": "111111_font",
+      "kind": "geometry",
+      "value": [82.666667, 30.333333]
+    },
+    {
+      "key": "111111_text",
+      "kind": "geometry",
+      "value": [82.666667, 30.333333]
+    },
+    {
+      "key": "111111_view",
+      "kind": "geometry",
+      "value": [82.666667, 30.333333]
+    },
+    {
+      "key": "000000_plain",
+      "kind": "geometry",
+      "value": [90.333333, 30.333333]
+    },
+    {
+      "key": "000000_font",
+      "kind": "geometry",
+      "value": [90.333333, 30.333333]
+    },
+    {
+      "key": "000000_text",
+      "kind": "geometry",
+      "value": [90.333333, 30.333333]
+    },
+    {
+      "key": "000000_view",
+      "kind": "geometry",
+      "value": [90.333333, 30.333333]
+    },
+    {
+      "key": "1.11-7_plain",
+      "kind": "geometry",
+      "value": [75.333333, 30.333333]
+    },
+    {
+      "key": "1.11-7_font",
+      "kind": "geometry",
+      "value": [75.333333, 30.333333]
+    },
+    {
+      "key": "1.11-7_text",
+      "kind": "geometry",
+      "value": [75.333333, 30.333333]
+    },
+    {
+      "key": "1.11-7_view",
+      "kind": "geometry",
+      "value": [75.333333, 30.333333]
+    },
+    {
+      "key": "Wide ilk_plain",
+      "kind": "geometry",
+      "value": [102.0, 30.333333]
+    },
+    {
+      "key": "Wide ilk_font",
+      "kind": "geometry",
+      "value": [102.0, 30.333333]
+    },
+    {
+      "key": "Wide ilk_text",
+      "kind": "geometry",
+      "value": [102.0, 30.333333]
+    },
+    {
+      "key": "Wide ilk_view",
+      "kind": "geometry",
+      "value": [102.0, 30.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e8654b3652ebb5eee610a8ffc732c8f7ea651dd59c2e2ca8413186f89477810"
+}

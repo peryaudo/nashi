@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_last_of_broken_lines",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowNames",
+      "kind": "value",
+      "value": ["single", "stack", "three", "two"]
+    },
+    {
+      "key": "row_single",
+      "kind": "geometry",
+      "value": [39.333333, 4.0, 20.666667, 46.0]
+    },
+    {
+      "key": "row_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 50.0]
+    },
+    {
+      "key": "row_three",
+      "kind": "geometry",
+      "value": [32.0, 0.0, 7.333333, 43.666667]
+    },
+    {
+      "key": "row_two",
+      "kind": "geometry",
+      "value": [0.0, 2.333333, 32.0, 42.666667]
+    },
+    {
+      "key": "m19",
+      "kind": "geometry",
+      "value": [17.200195, -4.026367, 21.226563]
+    },
+    {
+      "key": "m13",
+      "kind": "geometry",
+      "value": [11.768555, -2.754883, 14.523438]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c839f897f5b5c15c515a1db025a4402d04bff5ff3b47a1466cd46537f1714f1"
+}

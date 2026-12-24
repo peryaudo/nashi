@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_layers_with_shape",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leadingFirstTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "color", "stack"]
+    },
+    {
+      "key": "leadingFirstTextBaseline_a",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.666667, 28.0]
+    },
+    {
+      "key": "leadingFirstTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 13.666667, 70.0, 9.0]
+    },
+    {
+      "key": "leadingFirstTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 70.0, 28.0]
+    },
+    {
+      "key": "centerFirstTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "color", "stack"]
+    },
+    {
+      "key": "centerFirstTextBaseline_a",
+      "kind": "geometry",
+      "value": [16.166667, 0.0, 37.666667, 28.0]
+    },
+    {
+      "key": "centerFirstTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 13.666667, 70.0, 9.0]
+    },
+    {
+      "key": "centerFirstTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 70.0, 28.0]
+    },
+    {
+      "key": "trailingFirstTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "color", "stack"]
+    },
+    {
+      "key": "trailingFirstTextBaseline_a",
+      "kind": "geometry",
+      "value": [32.333333, 0.0, 37.666667, 28.0]
+    },
+    {
+      "key": "trailingFirstTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 13.666667, 70.0, 9.0]
+    },
+    {
+      "key": "trailingFirstTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 70.0, 28.0]
+    },
+    {
+      "key": "leadingLastTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "color", "stack"]
+    },
+    {
+      "key": "leadingLastTextBaseline_a",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 37.666667, 28.0]
+    },
+    {
+      "key": "leadingLastTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 13.666667, 70.0, 9.0]
+    },
+    {
+      "key": "leadingLastTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 70.0, 28.0]
+    },
+    {
+      "key": "centerLastTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "color", "stack"]
+    },
+    {
+      "key": "centerLastTextBaseline_a",
+      "kind": "geometry",
+      "value": [16.166667, 0.0, 37.666667, 28.0]
+    },
+    {
+      "key": "centerLastTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 13.666667, 70.0, 9.0]
+    },
+    {
+      "key": "centerLastTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 70.0, 28.0]
+    },
+    {
+      "key": "trailingLastTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "color", "stack"]
+    },
+    {
+      "key": "trailingLastTextBaseline_a",
+      "kind": "geometry",
+      "value": [32.333333, 0.0, 37.666667, 28.0]
+    },
+    {
+      "key": "trailingLastTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 13.666667, 70.0, 9.0]
+    },
+    {
+      "key": "trailingLastTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 70.0, 28.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df67ebb5f0aca9f840fe00d5ec27d5575b196e2242b393dd8362af9f5665b17f"
+}

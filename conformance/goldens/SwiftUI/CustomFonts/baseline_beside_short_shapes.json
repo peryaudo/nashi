@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_beside_short_shapes",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstNames",
+      "kind": "value",
+      "value": ["a", "color", "shape", "stack"]
+    },
+    {
+      "key": "first_a",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 49.666667, 37.0]
+    },
+    {
+      "key": "first_color",
+      "kind": "geometry",
+      "value": [49.666667, 22.0, 10.0, 8.0]
+    },
+    {
+      "key": "first_shape",
+      "kind": "geometry",
+      "value": [59.666667, 15.0, 10.0, 15.0]
+    },
+    {
+      "key": "first_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 69.666667, 37.0]
+    },
+    {
+      "key": "lastNames",
+      "kind": "value",
+      "value": ["a", "color", "shape", "stack"]
+    },
+    {
+      "key": "last_a",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 31.666667, 47.0]
+    },
+    {
+      "key": "last_color",
+      "kind": "geometry",
+      "value": [31.666667, 34.666667, 10.0, 8.0]
+    },
+    {
+      "key": "last_shape",
+      "kind": "geometry",
+      "value": [41.666667, 27.666667, 10.0, 15.0]
+    },
+    {
+      "key": "last_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 51.666667, 47.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "975ddf8980fe853219eb57995f68e4d03fc2a2a1a237d0b03ba76ee27d6ee21f"
+}

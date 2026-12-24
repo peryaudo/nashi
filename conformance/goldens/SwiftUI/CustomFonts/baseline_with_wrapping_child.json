@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_with_wrapping_child",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstNames",
+      "kind": "value",
+      "value": ["b", "holder", "stack", "wrapped"]
+    },
+    {
+      "key": "first_b",
+      "kind": "geometry",
+      "value": [55.0, 0.0, 49.666667, 37.0]
+    },
+    {
+      "key": "first_holder",
+      "kind": "geometry",
+      "value": [0.0, 14.666667, 55.0, 57.0]
+    },
+    {
+      "key": "first_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 104.666667, 71.666667]
+    },
+    {
+      "key": "first_wrapped",
+      "kind": "geometry",
+      "value": [3.833333, 14.666667, 47.333333, 57.0]
+    },
+    {
+      "key": "lastNames",
+      "kind": "value",
+      "value": ["b", "holder", "stack", "wrapped"]
+    },
+    {
+      "key": "last_b",
+      "kind": "geometry",
+      "value": [55.0, 23.333333, 49.666667, 37.0]
+    },
+    {
+      "key": "last_holder",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 55.0, 57.0]
+    },
+    {
+      "key": "last_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 104.666667, 60.333333]
+    },
+    {
+      "key": "last_wrapped",
+      "kind": "geometry",
+      "value": [3.833333, 0.0, 47.333333, 57.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe5d091f7362e8f8d014da5bf3c3e8c65668bbf516f0dda92b637cb03287b922"
+}

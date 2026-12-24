@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_font_equality",
+  "records": [
+    {
+      "key": "sameArguments",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherName",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherSize",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeToBody",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeToTitle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativePair",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fixedSize",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a23d569fe9acfd1e92062371e3ab57b10f9191f3cba931e381ba85b10e99095"
+}

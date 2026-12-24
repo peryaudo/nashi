@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/CustomFonts/compile_font_and_modifier_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c7ce1942e4c61514247b1199eb6a72670fbc4816f17e7d9d6763c5c12244c03"
+}

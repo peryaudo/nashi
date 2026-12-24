@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_positive_size_boundaries",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "half_fixed",
+      "kind": "geometry",
+      "value": [1.333333, 0.666667]
+    },
+    {
+      "key": "half_scaling",
+      "kind": "geometry",
+      "value": [2.333333, 1.333333]
+    },
+    {
+      "key": "one_fixed",
+      "kind": "geometry",
+      "value": [2.333333, 1.333333]
+    },
+    {
+      "key": "one_scaling",
+      "kind": "geometry",
+      "value": [2.333333, 1.333333]
+    },
+    {
+      "key": "sixteenHalf_fixed",
+      "kind": "geometry",
+      "value": [35.0, 18.666667]
+    },
+    {
+      "key": "sixteenHalf_scaling",
+      "kind": "geometry",
+      "value": [36.0, 19.0]
+    },
+    {
+      "key": "seventeenQuarter_fixed",
+      "kind": "geometry",
+      "value": [36.666667, 19.333333]
+    },
+    {
+      "key": "seventeenQuarter_scaling",
+      "kind": "geometry",
+      "value": [36.0, 19.0]
+    },
+    {
+      "key": "fourHundred_fixed",
+      "kind": "geometry",
+      "value": [844.666667, 447.0]
+    },
+    {
+      "key": "fourHundred_scaling",
+      "kind": "geometry",
+      "value": [844.666667, 447.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7db0523ad3b15bdf39eaef720ea5782afac453fbe0aed4fa04c28feb379ee576"
+}

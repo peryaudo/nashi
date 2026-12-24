@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/CustomFonts/system_font_value_equality",
+  "records": [
+    {
+      "key": "nilWeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regularWeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nilDesign",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultDesign",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicDiffers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "digitDiffers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicDigitOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "boldItalicOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicTwice",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "italicHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e200a16a28a110b132c0242868c0e99fc61ca59d0d369baa4a11d23c362ca89"
+}

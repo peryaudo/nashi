@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_names_of_faces",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "LiberationSans",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "Liberation Sans",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "LiberationSans-Bold",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "Liberation Sans Bold",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "LiberationSans_uikit",
+      "kind": "geometry",
+      "value": 386.738281
+    },
+    {
+      "key": "LiberationSans-Bold_uikit",
+      "kind": "geometry",
+      "value": 406.621094
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb51277a95e768c4859c28a803c33cecfab8e62e79f54aedf3ec5b96e1cadb70"
+}

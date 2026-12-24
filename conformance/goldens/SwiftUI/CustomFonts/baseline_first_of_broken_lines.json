@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_first_of_broken_lines",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowNames",
+      "kind": "value",
+      "value": ["single", "stack", "three", "two"]
+    },
+    {
+      "key": "row_single",
+      "kind": "geometry",
+      "value": [39.333333, 0.0, 20.666667, 46.0]
+    },
+    {
+      "key": "row_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 69.0]
+    },
+    {
+      "key": "row_three",
+      "kind": "geometry",
+      "value": [32.0, 25.333333, 7.333333, 43.666667]
+    },
+    {
+      "key": "row_two",
+      "kind": "geometry",
+      "value": [0.0, 19.666667, 32.0, 42.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3829e821f1a99ade0965f1c0fdacead8a777f648553c79983828db0891cac8ea"
+}

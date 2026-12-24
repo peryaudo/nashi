@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/CustomFonts/dusky_wren_terrace",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstNames",
+      "kind": "value",
+      "value": ["a", "bar", "column", "stack", "u"]
+    },
+    {
+      "key": "first_a",
+      "kind": "geometry",
+      "value": [0.0, 17.333333, 16.333333, 27.0]
+    },
+    {
+      "key": "first_bar",
+      "kind": "geometry",
+      "value": [44.333333, 5.0, 8.0, 13.0]
+    },
+    {
+      "key": "first_column",
+      "kind": "geometry",
+      "value": [16.333333, 0.0, 64.0, 46.666667]
+    },
+    {
+      "key": "first_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 80.333333, 46.666667]
+    },
+    {
+      "key": "first_u",
+      "kind": "geometry",
+      "value": [21.333333, 20.0, 54.0, 21.666667]
+    },
+    {
+      "key": "lastNames",
+      "kind": "value",
+      "value": ["a", "bar", "layers", "stack", "u"]
+    },
+    {
+      "key": "last_a",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 16.333333, 27.0]
+    },
+    {
+      "key": "last_bar",
+      "kind": "geometry",
+      "value": [16.333333, 2.666667, 60.0, 50.0]
+    },
+    {
+      "key": "last_layers",
+      "kind": "geometry",
+      "value": [16.333333, 2.666667, 60.0, 50.0]
+    },
+    {
+      "key": "last_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 76.333333, 52.666667]
+    },
+    {
+      "key": "last_u",
+      "kind": "geometry",
+      "value": [24.833333, 2.666667, 43.0, 21.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9efc313c5e761f7c5a1580bbb7667017bbe48143e6bae57f202082b77eb328e4"
+}

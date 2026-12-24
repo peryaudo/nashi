@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_weights_from_regular_face",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "ultraLight",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "thin",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "light",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "regular",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "medium",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "semibold",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "bold",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "heavy",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "black",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "237ad96529a60b27dd0f844fd2ae6d1f28dce602380b65f2d72195d364002a03"
+}

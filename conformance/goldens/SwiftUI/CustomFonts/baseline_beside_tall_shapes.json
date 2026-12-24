@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_beside_tall_shapes",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aboveNames",
+      "kind": "value",
+      "value": ["a", "color", "stack"]
+    },
+    {
+      "key": "above_a",
+      "kind": "geometry",
+      "value": [0.0, 54.666667, 25.666667, 19.0]
+    },
+    {
+      "key": "above_color",
+      "kind": "geometry",
+      "value": [25.666667, 0.0, 10.0, 70.0]
+    },
+    {
+      "key": "above_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 35.666667, 73.666667]
+    },
+    {
+      "key": "belowNames",
+      "kind": "value",
+      "value": ["a", "color", "stack"]
+    },
+    {
+      "key": "below_a",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 9.666667, 57.0]
+    },
+    {
+      "key": "below_color",
+      "kind": "geometry",
+      "value": [9.666667, 23.333333, 10.0, 30.0]
+    },
+    {
+      "key": "below_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 19.666667, 57.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97f15a7af99ffc42758953123200046bf71acae1377349767caf732000a4b68c"
+}

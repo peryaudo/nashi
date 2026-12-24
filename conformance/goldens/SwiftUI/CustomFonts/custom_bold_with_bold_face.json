@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_bold_with_bold_face",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "fontBold",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "textBold",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "textBoldTrue",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "viewBold",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "weightBold",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8350cb45f315ce65be84c5873329fe4187bb995ce0aa2d6bb6b5f28c603fa18a"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_fixed_size_categories",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extraSmall",
+      "kind": "geometry",
+      "value": [138.0, 23.666667]
+    },
+    {
+      "key": "large",
+      "kind": "geometry",
+      "value": [138.0, 23.666667]
+    },
+    {
+      "key": "extraExtraExtraLarge",
+      "kind": "geometry",
+      "value": [138.0, 23.666667]
+    },
+    {
+      "key": "accessibilityExtraExtraExtraLarge",
+      "kind": "geometry",
+      "value": [138.0, 23.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a82a5fcfe23dcf3ff5c9e79b8738a1483d34abc9e68b471ce1dd7cccdf77fed"
+}

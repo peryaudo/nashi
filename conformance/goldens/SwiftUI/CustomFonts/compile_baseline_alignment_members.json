@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/CustomFonts/compile_baseline_alignment_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dba5bad0e9922b6d7c242bff5551d1f2fbe39516fb3772de0f244818b273b1e"
+}

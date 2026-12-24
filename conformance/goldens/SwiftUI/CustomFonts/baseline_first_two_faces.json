@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_first_two_faces",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowNames",
+      "kind": "value",
+      "value": ["a", "b", "c", "stack"]
+    },
+    {
+      "key": "row_a",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 55.666667, 41.666667]
+    },
+    {
+      "key": "row_b",
+      "kind": "geometry",
+      "value": [55.666667, 21.666667, 16.666667, 14.666667]
+    },
+    {
+      "key": "row_c",
+      "kind": "geometry",
+      "value": [72.333333, 13.0, 34.666667, 23.0]
+    },
+    {
+      "key": "row_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 107.0, 41.666667]
+    },
+    {
+      "key": "large",
+      "kind": "geometry",
+      "value": [33.495117, -7.84082, 41.335938]
+    },
+    {
+      "key": "small",
+      "kind": "geometry",
+      "value": [11.768555, -2.754883, 14.523438]
+    },
+    {
+      "key": "other",
+      "kind": "geometry",
+      "value": [20.237305, -2.762695, 23.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a4120efd855f1759a351947183c40a3559fa089a022033433cd655999be2727"
+}

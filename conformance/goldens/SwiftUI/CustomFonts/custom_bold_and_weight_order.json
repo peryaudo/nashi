@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_bold_and_weight_order",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boldThenLight",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "lightThenBold",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "textBoldThenWeight",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "textWeightThenBold",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2375b65efcede3bd0d77eee6fe518a9796cd3c5c51408741924882a25c6e96d6"
+}

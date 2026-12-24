@@ -1,0 +1,123 @@
+{
+  "probe": "SwiftUI/CustomFonts/copper_marsh_lantern",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "largeTitle_text",
+      "kind": "geometry",
+      "value": [249.333333, 42.666667]
+    },
+    {
+      "key": "largeTitle_scaledValue",
+      "kind": "geometry",
+      "value": 37.666667
+    },
+    {
+      "key": "title_text",
+      "kind": "geometry",
+      "value": [269.0, 46.0]
+    },
+    {
+      "key": "title_scaledValue",
+      "kind": "geometry",
+      "value": 40.666667
+    },
+    {
+      "key": "title2_text",
+      "kind": "geometry",
+      "value": [295.333333, 50.333333]
+    },
+    {
+      "key": "title2_scaledValue",
+      "kind": "geometry",
+      "value": 45.333333
+    },
+    {
+      "key": "title3_text",
+      "kind": "geometry",
+      "value": [315.0, 53.666667]
+    },
+    {
+      "key": "title3_scaledValue",
+      "kind": "geometry",
+      "value": 47.666667
+    },
+    {
+      "key": "headline_text",
+      "kind": "geometry",
+      "value": [321.666667, 55.0]
+    },
+    {
+      "key": "headline_scaledValue",
+      "kind": "geometry",
+      "value": 49.0
+    },
+    {
+      "key": "subheadline_text",
+      "kind": "geometry",
+      "value": [321.666667, 55.0]
+    },
+    {
+      "key": "subheadline_scaledValue",
+      "kind": "geometry",
+      "value": 48.666667
+    },
+    {
+      "key": "body_text",
+      "kind": "geometry",
+      "value": [321.666667, 55.0]
+    },
+    {
+      "key": "body_scaledValue",
+      "kind": "geometry",
+      "value": 49.0
+    },
+    {
+      "key": "callout_text",
+      "kind": "geometry",
+      "value": [328.0, 56.0]
+    },
+    {
+      "key": "callout_scaledValue",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "footnote_text",
+      "kind": "geometry",
+      "value": [328.0, 56.0]
+    },
+    {
+      "key": "footnote_scaledValue",
+      "kind": "geometry",
+      "value": 49.666667
+    },
+    {
+      "key": "caption_text",
+      "kind": "geometry",
+      "value": [354.333333, 60.333333]
+    },
+    {
+      "key": "caption_scaledValue",
+      "kind": "geometry",
+      "value": 54.0
+    },
+    {
+      "key": "caption2_text",
+      "kind": "geometry",
+      "value": [393.666667, 67.333333]
+    },
+    {
+      "key": "caption2_scaledValue",
+      "kind": "geometry",
+      "value": 60.333333
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb8b0af3dd3832116f28138e9f3b0b94c07e86cab24dc403e694b4c17cd869e1"
+}

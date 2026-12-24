@@ -1,0 +1,163 @@
+{
+  "probe": "SwiftUI/CustomFonts/hazel_finch_quarry",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leadingFirstTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "b", "color", "stack"]
+    },
+    {
+      "key": "leadingFirstTextBaseline_a",
+      "kind": "geometry",
+      "value": [0.0, 7.0, 44.0, 22.0]
+    },
+    {
+      "key": "leadingFirstTextBaseline_b",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 65.0]
+    },
+    {
+      "key": "leadingFirstTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 9.333333, 44.0, 17.0]
+    },
+    {
+      "key": "leadingFirstTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 44.0, 65.0]
+    },
+    {
+      "key": "centerFirstTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "b", "color", "stack"]
+    },
+    {
+      "key": "centerFirstTextBaseline_a",
+      "kind": "geometry",
+      "value": [0.0, 7.0, 44.0, 22.0]
+    },
+    {
+      "key": "centerFirstTextBaseline_b",
+      "kind": "geometry",
+      "value": [11.5, 0.0, 21.0, 65.0]
+    },
+    {
+      "key": "centerFirstTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 9.333333, 44.0, 17.0]
+    },
+    {
+      "key": "centerFirstTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 44.0, 65.0]
+    },
+    {
+      "key": "trailingFirstTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "b", "color", "stack"]
+    },
+    {
+      "key": "trailingFirstTextBaseline_a",
+      "kind": "geometry",
+      "value": [0.0, 7.0, 44.0, 22.0]
+    },
+    {
+      "key": "trailingFirstTextBaseline_b",
+      "kind": "geometry",
+      "value": [23.0, 0.0, 21.0, 65.0]
+    },
+    {
+      "key": "trailingFirstTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 9.333333, 44.0, 17.0]
+    },
+    {
+      "key": "trailingFirstTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 44.0, 65.0]
+    },
+    {
+      "key": "leadingLastTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "b", "color", "stack"]
+    },
+    {
+      "key": "leadingLastTextBaseline_a",
+      "kind": "geometry",
+      "value": [0.0, 39.666667, 44.0, 22.0]
+    },
+    {
+      "key": "leadingLastTextBaseline_b",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 65.0]
+    },
+    {
+      "key": "leadingLastTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 42.0, 44.0, 17.0]
+    },
+    {
+      "key": "leadingLastTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 44.0, 65.0]
+    },
+    {
+      "key": "centerLastTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "b", "color", "stack"]
+    },
+    {
+      "key": "centerLastTextBaseline_a",
+      "kind": "geometry",
+      "value": [0.0, 39.666667, 44.0, 22.0]
+    },
+    {
+      "key": "centerLastTextBaseline_b",
+      "kind": "geometry",
+      "value": [11.5, 0.0, 21.0, 65.0]
+    },
+    {
+      "key": "centerLastTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 42.0, 44.0, 17.0]
+    },
+    {
+      "key": "centerLastTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 44.0, 65.0]
+    },
+    {
+      "key": "trailingLastTextBaselineNames",
+      "kind": "value",
+      "value": ["a", "b", "color", "stack"]
+    },
+    {
+      "key": "trailingLastTextBaseline_a",
+      "kind": "geometry",
+      "value": [0.0, 39.666667, 44.0, 22.0]
+    },
+    {
+      "key": "trailingLastTextBaseline_b",
+      "kind": "geometry",
+      "value": [23.0, 0.0, 21.0, 65.0]
+    },
+    {
+      "key": "trailingLastTextBaseline_color",
+      "kind": "geometry",
+      "value": [0.0, 42.0, 44.0, 17.0]
+    },
+    {
+      "key": "trailingLastTextBaseline_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 44.0, 65.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "add11d1709feab9aa06f03ebf253e55b145d2dd61b7dc298ca217c0ad52e3155"
+}

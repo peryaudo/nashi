@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_names_with_other_case",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "LiberationSans",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "liberationsans",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "LIBERATION SANS",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "liberationsans-bold",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2f4ee83139c2e7967a0bb7a8eaa93da0631050219de0b2acb957d9379e32e92"
+}

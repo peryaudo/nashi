@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_relative_body_against_plain",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "small_plain",
+      "kind": "geometry",
+      "value": [183.666667, 31.333333]
+    },
+    {
+      "key": "small_relative",
+      "kind": "geometry",
+      "value": [183.666667, 31.333333]
+    },
+    {
+      "key": "extraExtraLarge_plain",
+      "kind": "geometry",
+      "value": [243.0, 41.666667]
+    },
+    {
+      "key": "extraExtraLarge_relative",
+      "kind": "geometry",
+      "value": [243.0, 41.666667]
+    },
+    {
+      "key": "accessibilityLarge_plain",
+      "kind": "geometry",
+      "value": [367.333333, 62.666667]
+    },
+    {
+      "key": "accessibilityLarge_relative",
+      "kind": "geometry",
+      "value": [367.333333, 62.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ea21bf91ddd82b10ae2c79b4d7175947912b242c4a59588509dcc09a5bb598e"
+}

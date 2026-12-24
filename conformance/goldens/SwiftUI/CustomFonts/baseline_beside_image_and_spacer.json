@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_beside_image_and_spacer",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowNames",
+      "kind": "value",
+      "value": ["a", "b", "image", "spacer", "stack"]
+    },
+    {
+      "key": "row_a",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 46.666667, 34.666667]
+    },
+    {
+      "key": "row_b",
+      "kind": "geometry",
+      "value": [389.0, 17.0, 13.0, 13.666667]
+    },
+    {
+      "key": "row_image",
+      "kind": "geometry",
+      "value": [46.666667, 4.0, 12.0, 24.0]
+    },
+    {
+      "key": "row_spacer",
+      "kind": "geometry",
+      "value": [58.666667, 28.0, 330.333333, 0.0]
+    },
+    {
+      "key": "row_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 34.666667]
+    },
+    {
+      "key": "lastRowNames",
+      "kind": "value",
+      "value": ["a", "image", "stack"]
+    },
+    {
+      "key": "lastRow_a",
+      "kind": "geometry",
+      "value": [12.0, 0.0, 21.333333, 31.333333]
+    },
+    {
+      "key": "lastRow_image",
+      "kind": "geometry",
+      "value": [0.0, 4.333333, 12.0, 24.0]
+    },
+    {
+      "key": "lastRow_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 33.333333, 31.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "815de5c3fb90395a37992e2bc9ea29885fab55c638bebe24f4461ef2c0a80d0c"
+}

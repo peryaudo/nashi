@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_first_fractional_ascenders",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowNames",
+      "kind": "value",
+      "value": ["a", "b", "c", "d", "stack"]
+    },
+    {
+      "key": "row_a",
+      "kind": "geometry",
+      "value": [0.0, 14.666667, 7.666667, 12.333333]
+    },
+    {
+      "key": "row_b",
+      "kind": "geometry",
+      "value": [7.666667, 9.666667, 11.333333, 18.666667]
+    },
+    {
+      "key": "row_c",
+      "kind": "geometry",
+      "value": [19.0, 0.0, 20.0, 30.666667]
+    },
+    {
+      "key": "row_d",
+      "kind": "geometry",
+      "value": [39.0, 7.666667, 10.0, 19.666667]
+    },
+    {
+      "key": "row_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 49.0, 30.666667]
+    },
+    {
+      "key": "a",
+      "kind": "geometry",
+      "value": [9.958008, -2.331055, 12.289063]
+    },
+    {
+      "key": "b",
+      "kind": "geometry",
+      "value": [14.937012, -3.496582, 18.433594]
+    },
+    {
+      "key": "c",
+      "kind": "geometry",
+      "value": [24.668701, -5.774658, 30.443359]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aca126a11236984fe96673acd31548e4dd9ce92b98e084e8627a9994938a29d"
+}

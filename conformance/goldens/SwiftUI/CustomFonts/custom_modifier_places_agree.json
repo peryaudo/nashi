@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_modifier_places_agree",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "textModifier",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "containerModifier",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "modifierInsideFont",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "fontValue",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    },
+    {
+      "key": "containerWithoutFontOnText",
+      "kind": "geometry",
+      "value": [406.666667, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b1845f62b45a17d404e7f0a5e74fc20a8ec7e554b17cd7545abf21160541059"
+}

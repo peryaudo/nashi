@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/CustomFonts/quiet_heron_pebble",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "BIZUDGothic-Regular",
+      "kind": "geometry",
+      "value": [185.666667, 26.666667]
+    },
+    {
+      "key": "BIZ UDGothic",
+      "kind": "geometry",
+      "value": [185.666667, 26.666667]
+    },
+    {
+      "key": "BIZUDGothic-Bold",
+      "kind": "geometry",
+      "value": [185.666667, 26.666667]
+    },
+    {
+      "key": "heavy",
+      "kind": "geometry",
+      "value": [185.666667, 26.666667]
+    },
+    {
+      "key": "slanted",
+      "kind": "geometry",
+      "value": [185.666667, 26.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98bb6ddd80f108648e470de2b9b8bff1e4076e707139db6987738cc21c3de1f5"
+}

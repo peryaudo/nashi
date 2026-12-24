@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_digits_fixed_face",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "111111_plain",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "111111_font",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "111111_text",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "111111_view",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "000000_plain",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "000000_font",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "000000_text",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "000000_view",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "1.11-7_plain",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "1.11-7_font",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "1.11-7_text",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "1.11-7_view",
+      "kind": "geometry",
+      "value": [90.0, 30.0]
+    },
+    {
+      "key": "Wide ilk_plain",
+      "kind": "geometry",
+      "value": [120.0, 30.0]
+    },
+    {
+      "key": "Wide ilk_font",
+      "kind": "geometry",
+      "value": [120.0, 30.0]
+    },
+    {
+      "key": "Wide ilk_text",
+      "kind": "geometry",
+      "value": [120.0, 30.0]
+    },
+    {
+      "key": "Wide ilk_view",
+      "kind": "geometry",
+      "value": [120.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c3fa66931e04e1a0522f853f118077856fed6b08c8838ca8feb9f5e432b54eb"
+}

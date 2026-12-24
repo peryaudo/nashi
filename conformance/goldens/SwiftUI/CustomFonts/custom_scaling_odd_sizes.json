@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_scaling_odd_sizes",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "medium_10_text",
+      "kind": "geometry",
+      "value": [96.333333, 11.333333]
+    },
+    {
+      "key": "medium_10_scaledValue",
+      "kind": "geometry",
+      "value": 9.666667
+    },
+    {
+      "key": "medium_10_scaledPointSize",
+      "kind": "geometry",
+      "value": 10.0
+    },
+    {
+      "key": "medium_10_widths",
+      "kind": "geometry",
+      "value": [96.176758, 92.970866]
+    },
+    {
+      "key": "medium_23_text",
+      "kind": "geometry",
+      "value": [211.666667, 24.666667]
+    },
+    {
+      "key": "medium_23_scaledValue",
+      "kind": "geometry",
+      "value": 22.0
+    },
+    {
+      "key": "medium_23_scaledPointSize",
+      "kind": "geometry",
+      "value": 22.0
+    },
+    {
+      "key": "medium_23_widths",
+      "kind": "geometry",
+      "value": [211.588867, 211.588867]
+    },
+    {
+      "key": "extraLarge_10_text",
+      "kind": "geometry",
+      "value": [106.0, 12.333333]
+    },
+    {
+      "key": "extraLarge_10_scaledValue",
+      "kind": "geometry",
+      "value": 11.0
+    },
+    {
+      "key": "extraLarge_10_scaledPointSize",
+      "kind": "geometry",
+      "value": 11.0
+    },
+    {
+      "key": "extraLarge_10_widths",
+      "kind": "geometry",
+      "value": [105.794434, 105.794434]
+    },
+    {
+      "key": "extraLarge_23_text",
+      "kind": "geometry",
+      "value": [240.666667, 28.0]
+    },
+    {
+      "key": "extraLarge_23_scaledValue",
+      "kind": "geometry",
+      "value": 25.0
+    },
+    {
+      "key": "extraLarge_23_scaledPointSize",
+      "kind": "geometry",
+      "value": 25.0
+    },
+    {
+      "key": "extraLarge_23_widths",
+      "kind": "geometry",
+      "value": [240.441895, 240.441895]
+    },
+    {
+      "key": "accessibilityMedium_10_text",
+      "kind": "geometry",
+      "value": [144.333333, 17.0]
+    },
+    {
+      "key": "accessibilityMedium_10_scaledValue",
+      "kind": "geometry",
+      "value": 15.333333
+    },
+    {
+      "key": "accessibilityMedium_10_scaledPointSize",
+      "kind": "geometry",
+      "value": 15.0
+    },
+    {
+      "key": "accessibilityMedium_10_widths",
+      "kind": "geometry",
+      "value": [144.265137, 147.471029]
+    },
+    {
+      "key": "accessibilityMedium_23_text",
+      "kind": "geometry",
+      "value": [346.333333, 40.333333]
+    },
+    {
+      "key": "accessibilityMedium_23_scaledValue",
+      "kind": "geometry",
+      "value": 35.666667
+    },
+    {
+      "key": "accessibilityMedium_23_scaledPointSize",
+      "kind": "geometry",
+      "value": 36.0
+    },
+    {
+      "key": "accessibilityMedium_23_widths",
+      "kind": "geometry",
+      "value": [346.236328, 343.030436]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bce2d5ee5307c6167e0da310dc0cf98d588cf4b7acc54a8b91de050ba0a30d5b"
+}

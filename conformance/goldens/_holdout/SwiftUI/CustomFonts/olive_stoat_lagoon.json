@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/CustomFonts/olive_stoat_lagoon",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "viewOffTextOn",
+      "kind": "geometry",
+      "value": [100.666667, 21.333333]
+    },
+    {
+      "key": "viewOnTextPlain",
+      "kind": "geometry",
+      "value": [100.666667, 21.333333]
+    },
+    {
+      "key": "sameFontValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherStyleValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63745b7172a0b8ceae73e04c63b68c01c1ed8de9add7640b1d8d2414b97d6271"
+}

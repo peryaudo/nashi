@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/CustomFonts/custom_italic_without_italic_face",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "fontItalic",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "textItalic",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "textItalicFalse",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "viewItalic",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    },
+    {
+      "key": "boldItalic",
+      "kind": "geometry",
+      "value": [387.0, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f541275ee8cd696f922b4d2170312a7ea670d26ae110a5280b56ddb1f7f6c9a"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_with_line_gap_face",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowNames",
+      "kind": "value",
+      "value": ["biz", "liberation", "stack"]
+    },
+    {
+      "key": "row_biz",
+      "kind": "geometry",
+      "value": [52.666667, 1.0, 43.0, 86.0]
+    },
+    {
+      "key": "row_liberation",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 52.666667, 96.333333]
+    },
+    {
+      "key": "row_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 95.666667, 96.333333]
+    },
+    {
+      "key": "lastRowNames",
+      "kind": "value",
+      "value": ["biz", "liberation", "stack"]
+    },
+    {
+      "key": "lastRow_biz",
+      "kind": "geometry",
+      "value": [52.666667, 11.333333, 43.0, 129.0]
+    },
+    {
+      "key": "lastRow_liberation",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 52.666667, 144.333333]
+    },
+    {
+      "key": "lastRow_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 95.666667, 144.333333]
+    },
+    {
+      "key": "liberation",
+      "kind": "geometry",
+      "value": [38.926758, -9.112305, 48.039063]
+    },
+    {
+      "key": "biz",
+      "kind": "geometry",
+      "value": [37.834961, -5.165039, 43.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7da01d23220561ca738c450ba1d8e0a04cc961df425f6720fc294e6c56d009ff"
+}

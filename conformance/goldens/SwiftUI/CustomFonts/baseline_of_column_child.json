@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/CustomFonts/baseline_of_column_child",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstNames",
+      "kind": "value",
+      "value": ["a", "bottom", "column", "stack", "top"]
+    },
+    {
+      "key": "first_a",
+      "kind": "geometry",
+      "value": [0.0, 7.0, 28.666667, 21.333333]
+    },
+    {
+      "key": "first_bottom",
+      "kind": "geometry",
+      "value": [28.666667, 34.333333, 44.666667, 15.666667]
+    },
+    {
+      "key": "first_column",
+      "kind": "geometry",
+      "value": [28.666667, 0.0, 44.666667, 50.0]
+    },
+    {
+      "key": "first_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 73.333333, 50.0]
+    },
+    {
+      "key": "first_top",
+      "kind": "geometry",
+      "value": [28.666667, 0.0, 43.666667, 30.333333]
+    },
+    {
+      "key": "lastNames",
+      "kind": "value",
+      "value": ["a", "bottom", "column", "stack", "top"]
+    },
+    {
+      "key": "last_a",
+      "kind": "geometry",
+      "value": [0.0, 29.666667, 28.666667, 21.333333]
+    },
+    {
+      "key": "last_bottom",
+      "kind": "geometry",
+      "value": [28.666667, 34.333333, 44.666667, 15.666667]
+    },
+    {
+      "key": "last_column",
+      "kind": "geometry",
+      "value": [28.666667, 0.0, 44.666667, 50.0]
+    },
+    {
+      "key": "last_stack",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 73.333333, 51.0]
+    },
+    {
+      "key": "last_top",
+      "kind": "geometry",
+      "value": [28.666667, 0.0, 43.666667, 30.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c3bd8e686c2f063a6009e2d6152f573f4ebfcf5a6b368a86c4fbaaf7fcb8bab"
+}
