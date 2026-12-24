@@ -94,8 +94,8 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   change of an unread property evaluates nothing (`counts_read_property`, `counts_unread_property`). Computed properties and arrays count as
   their reads do (`counts_computed_and_collection`, `counts_nested_object`), and a stored content closure or a `GeometryReader` closure
   depends for its own view (`counts_stored_closure`). A property that an evaluation brought about by a change does not read again is
-  dropped: writing it evaluates nothing. After the view's own state led it to read something else, or nothing, the earlier property still
-  evaluates it once (`counts_read_property`).
+  dropped: writing it evaluates nothing. After the view's own state led it to read something else, or nothing, each property read since the
+  last change still evaluates it, and the first write of one ends the others (`counts_read_property`).
 - U6. Several writes in one step give one more evaluation, also when a property ends at its old value (`counts_multiple_writes`).
 - U7. Writing an equal `Equatable` value or the same instance evaluates nothing, also with a custom `==`; a type that is not `Equatable`
   notifies on every write (`counts_equal_write`, `counts_custom_equal_write`). This agrees with D20.
@@ -104,7 +104,7 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   is not evaluated again (`parent_reevaluation_bindable_property`).
 - U9. Another instance evaluates the readers again with the new one. A later change of the old one still evaluates an earlier reader once
   (`replace_instance`, `reference_property_change`), also when `environment(nil)` took its place (`optional_object_arrives`). After two
-  replacements in a row the first instance still does, and the second no longer (`replace_instance`). After a write of the new instance, a
+  replacements in a row a write of the first instance still does, and one of the second after it does not (`replace_instance`). After a write of the new instance, a
   write of the replaced one evaluates nothing (`replace_instance`). An instance that compares equal to the old one evaluates the reader once but the reader
   keeps the old instance (`replace_equal_instance`).
 - U10. Making `$object.property` is a dependency of the view that makes it (`projection_dependency`). Passing the object on is not
@@ -121,13 +121,6 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
 - U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
 
-## Awaiting a golden
-
-The earlier golden of this probe gives the answer above; what was added to it has no recorded value yet.
-
-- U5: `counts_read_property` also has a view that its own state moves from `a` to `b` to `c` of one object with no write in between;
-  then `b`, `a` and `c` are written in that order.
-
 ## Not probed
 
 Each takes the behavior that assumes the least.
@@ -136,8 +129,6 @@ Each takes the behavior that assumes the least.
   one does (U4). A probe cannot run a scene; an app recording that reads the object in the window, with and without an inner modifier, would
   settle it.
 - A full-screen cover: its modifier is not declared on the target.
-- Three or more evaluations with different reads and no change between them: the target keeps what the first and the latest read. A view
-  whose `@State` switches it through three properties, then a write of the second, would settle it.
 
 ## Ended the process
 

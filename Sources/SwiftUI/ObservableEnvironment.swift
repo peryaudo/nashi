@@ -65,18 +65,23 @@ private final class Sentinel: Observable, Sendable {
     func report() { registrar.willSet(self, keyPath: \.value) }
 }
 
+private struct PropertyRead: Hashable {
+    let object: ObjectIdentifier
+    let property: AnyKeyPath
+}
+
 // What one evaluation observes. A change of any of it, or the release of this object, ends it.
 private final class ObservationRegistration: @unchecked Sendable {
     private let lock = NSLock()
     private var tracking: ObservationTracking?
     private var changed = false
-    var readsObject = false
+    var reads: Set<PropertyRead> = []
     var fired: Bool { lock.withLock { changed } }
 
     func receive(_ tracking: ObservationTracking, onChange: () -> Void) {
         if tracking.changed == \Sentinel.value {
             self.tracking = tracking
-            readsObject = Self.readsObject(tracking)
+            reads = Self.reads(of: tracking)
         } else {
             tracking.cancel()
             lock.withLock { changed = true }
@@ -85,26 +90,29 @@ private final class ObservationRegistration: @unchecked Sendable {
     }
 
     // The toolchain's library tells what a registration observes through no interface.
-    private static func readsObject(_ tracking: ObservationTracking) -> Bool {
+    private static func reads(of tracking: ObservationTracking) -> Set<PropertyRead> {
         guard let entries = Mirror(reflecting: tracking).descendant("list", "entries") as? [ObjectIdentifier: Any] else {
             preconditionFailure("Observation's access list has another layout")
         }
-        return entries.values.contains { entry in
+        var reads: Set<PropertyRead> = []
+        for (object, entry) in entries {
             guard let properties = Mirror(reflecting: entry).descendant("properties") as? Set<AnyKeyPath> else {
                 preconditionFailure("Observation's access entry has another layout")
             }
-            return !properties.contains(\Sentinel.value)
+            for property in properties where property != \Sentinel.value {
+                reads.insert(PropertyRead(object: object, property: property))
+            }
         }
+        return reads
     }
 
     deinit { tracking?.cancel() }
 }
 
-// A node's registrations, at most two for each closure it evaluates: the latest one, and the
-// first since a change that read an object, whose properties and objects the later evaluations
-// may no longer read. A change of either ends both.
+// A node's registrations for each closure it evaluates: the latest one, and those since a change
+// that observe something the newer ones do not. A change of any of them ends all.
 internal final class ObservedReads: @unchecked Sendable {
-    private var sites: [AnyHashable: (latest: ObservationRegistration, earlier: ObservationRegistration?)] = [:]
+    private var sites: [AnyHashable: (latest: ObservationRegistration, earlier: [ObservationRegistration])] = [:]
 
     private var revisions: [AnyHashable: Int] = [:]
 
@@ -115,7 +123,7 @@ internal final class ObservedReads: @unchecked Sendable {
     // Whether a change has reached the closure at the site since its last evaluation.
     func changed(at site: AnyHashable) -> Bool {
         guard let reads = sites[site] else { return false }
-        return reads.latest.fired || reads.earlier?.fired == true
+        return reads.latest.fired || reads.earlier.contains { $0.fired }
     }
 
     func observe<T>(at site: AnyHashable, onChange: @escaping @Sendable () -> Void, _ body: () -> T) -> T {
@@ -126,9 +134,13 @@ internal final class ObservedReads: @unchecked Sendable {
             return body()
         }, willSet: { [weak next] tracking in next?.receive(tracking, onChange: onChange) })
         sentinel.report()
-        var earlier: ObservationRegistration?
-        if let reads = sites[site], !changed(at: site) {
-            earlier = reads.earlier ?? (reads.latest.readsObject ? reads.latest : nil)
+        var earlier: [ObservationRegistration] = []
+        if let last = sites[site], !changed(at: site) {
+            var covered = next.reads
+            for registration in [last.latest] + last.earlier where !registration.reads.isSubset(of: covered) {
+                covered.formUnion(registration.reads)
+                earlier.append(registration)
+            }
         }
         sites[site] = (next, earlier)
         return result

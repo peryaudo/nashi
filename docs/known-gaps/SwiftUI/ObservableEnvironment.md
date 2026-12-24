@@ -15,5 +15,9 @@ no declaration on the target:
 
 ## Not verified against the oracle
 
-- The cases under "Not probed" of the memo: `Scene.environment(_:)`, a full-screen cover, and more than two different sets of reads with no
-  change between them.
+- The cases under "Not probed" of the memo: `Scene.environment(_:)` and a full-screen cover.
+
+## Memory
+
+- A closure keeps an observation for every object property it has read since the last change, so one that is given a new instance on each
+  evaluation and never sees a write grows by one small record each time.
