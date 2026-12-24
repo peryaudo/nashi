@@ -9,12 +9,14 @@ internal import NashiRuntime
 @objc(UNUserNotificationCenter)
 public class UNUserNotificationCenter: NSObject {
     private nonisolated(unsafe) static let shared = UNUserNotificationCenter(fresh: ())
-    private static let responseQueue = DispatchQueue(label: "org.nashi.UNUserNotificationCenter.responses")
+    static let responseQueue = DispatchQueue(label: "org.nashi.UNUserNotificationCenter.responses")
     private let lock = NSLock()
     private weak var storedDelegate: (any UNUserNotificationCenterDelegate)?
-    private var pendingAuthorization: [@Sendable (Bool, (any Error)?) -> Void] = []
 
-    private init(fresh: Void) { super.init() }
+    private init(fresh: Void) {
+        super.init()
+        LocalNotificationService.shared.start(self)
+    }
 
     public class func current() -> UNUserNotificationCenter {
         shared
@@ -35,14 +37,14 @@ public class UNUserNotificationCenter: NSObject {
 
     public func getNotificationSettings(completionHandler: @escaping @Sendable (UNNotificationSettings) -> Void) {
         Self.responseQueue.async {
-            completionHandler(FreshNotificationSettings(fresh: ()))
+            completionHandler(LocalNotificationService.shared.settings() ?? FreshNotificationSettings(fresh: ()))
         }
     }
 
     public nonisolated(nonsending) func notificationSettings() async -> UNNotificationSettings {
         await withCheckedContinuation { continuation in
             Self.responseQueue.async {
-                continuation.resume(returning: FreshNotificationSettings(fresh: ()))
+                continuation.resume(returning: LocalNotificationService.shared.settings() ?? FreshNotificationSettings(fresh: ()))
             }
         }
     }
@@ -60,18 +62,7 @@ public class UNUserNotificationCenter: NSObject {
     }
 
     public func requestAuthorization(options: UNAuthorizationOptions = [], completionHandler: @escaping @Sendable (Bool, (any Error)?) -> Void) {
-        if options.isEmpty {
-            Self.responseQueue.async {
-                completionHandler(false, nil)
-            }
-            return
-        }
-        guard options == [.alert, .sound] else {
-            nashiUnimplemented("UNUserNotificationCenter.requestAuthorization(options:completionHandler:)")
-        }
-        lock.lock()
-        pendingAuthorization.append(completionHandler)
-        lock.unlock()
+        LocalNotificationService.shared.requestAuthorization(options, completionHandler)
     }
 
     public var supportsContentExtensions: Bool {
@@ -87,43 +78,43 @@ public class UNUserNotificationCenter: NSObject {
     }
 
     public func add(_ request: UNNotificationRequest, withCompletionHandler completionHandler: (@Sendable ((any Error)?) -> Void)? = nil) {
-        nashiUnimplemented("UNUserNotificationCenter.add(_:withCompletionHandler:)")
+        LocalNotificationService.shared.add(request, completionHandler)
     }
 
     public nonisolated(nonsending) func add(_ request: UNNotificationRequest) async throws {
-        nashiUnimplemented("UNUserNotificationCenter.add(_:)")
+        await LocalNotificationService.shared.add(request)
     }
 
     public func getPendingNotificationRequests(completionHandler: @escaping @Sendable ([UNNotificationRequest]) -> Void) {
-        nashiUnimplemented("UNUserNotificationCenter.getPendingNotificationRequests(completionHandler:)")
+        LocalNotificationService.shared.pending(completionHandler)
     }
 
     public nonisolated(nonsending) func pendingNotificationRequests() async -> [UNNotificationRequest] {
-        nashiUnimplemented("UNUserNotificationCenter.pendingNotificationRequests()")
+        await LocalNotificationService.shared.pending()
     }
 
     public func removePendingNotificationRequests(withIdentifiers identifiers: [String]) {
-        nashiUnimplemented("UNUserNotificationCenter.removePendingNotificationRequests(withIdentifiers:)")
+        LocalNotificationService.shared.removePending(identifiers)
     }
 
     public func removeAllPendingNotificationRequests() {
-        nashiUnimplemented("UNUserNotificationCenter.removeAllPendingNotificationRequests()")
+        LocalNotificationService.shared.removePending(nil)
     }
 
     public func getDeliveredNotifications(completionHandler: @escaping @Sendable ([UNNotification]) -> Void) {
-        nashiUnimplemented("UNUserNotificationCenter.getDeliveredNotifications(completionHandler:)")
+        LocalNotificationService.shared.delivered(completionHandler)
     }
 
     public nonisolated(nonsending) func deliveredNotifications() async -> [UNNotification] {
-        nashiUnimplemented("UNUserNotificationCenter.deliveredNotifications()")
+        await LocalNotificationService.shared.delivered()
     }
 
     public func removeDeliveredNotifications(withIdentifiers identifiers: [String]) {
-        nashiUnimplemented("UNUserNotificationCenter.removeDeliveredNotifications(withIdentifiers:)")
+        LocalNotificationService.shared.removeDelivered(identifiers)
     }
 
     public func removeAllDeliveredNotifications() {
-        nashiUnimplemented("UNUserNotificationCenter.removeAllDeliveredNotifications()")
+        LocalNotificationService.shared.removeDelivered(nil)
     }
 
     public func setNotificationCategories(_ categories: Set<UNNotificationCategory>) {
@@ -159,7 +150,7 @@ public protocol UNUserNotificationCenterDelegate: NSObjectProtocol {
 
 @objc(UNNotificationSettings)
 public class UNNotificationSettings: NSObject, NSCopying, NSSecureCoding {
-    fileprivate init(fresh: Void) { super.init() }
+    init(fresh: Void) { super.init() }
 
     public var authorizationStatus: UNAuthorizationStatus {
         .notDetermined
@@ -292,4 +283,9 @@ public typealias UNAuthorizationStatus = NashiUserNotificationsTypes.UNAuthoriza
     public static var announcement: UNAuthorizationOptions { Self(rawValue: 1 << 7) }
     @available(*, deprecated)
     public static var timeSensitive: UNAuthorizationOptions { Self(rawValue: 1 << 8) }
+}
+
+@objc(UNNotificationCategory)
+public class UNNotificationCategory: NSObject {
+    private init(unavailable: Void) { nashiUnimplemented("UNNotificationCategory.init") }
 }

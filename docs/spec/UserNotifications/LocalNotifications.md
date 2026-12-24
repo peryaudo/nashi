@@ -115,7 +115,8 @@ No Apple behavior is defined by these; they are the way PROMPT.md §8 injects a 
   would prompt receives it at once, and the status stays `notDetermined` until then. On an app that already has a decision
   it replaces the decision (L18). A recorded answer and a decision survive a relaunch with the same data container (L16).
   `reset` and other services are not supported and say so.
-- N2. `nashi clock advance <seconds>` moves the notification clock of the session by a finite positive amount and returns
+- N2. `nashi clock advance <seconds>` moves the notification clock of the session by a finite positive amount of at most
+  366 days and returns
   after every notification due by the new time has been delivered in order of due time, and its delegate calls made.
 - N3. The notification clock in a `nashi` session starts at the launch time and moves only by N2. In a process without a
   session it follows real time, so a probe or test sees a short interval fire. `Date()` is not changed by either. Triggers'
@@ -144,15 +145,74 @@ No Apple behavior is defined by these; they are the way PROMPT.md §8 injects a 
   asked for; `criticalAlertSetting` also when asked for, since the app has no entitlement. `notificationCenterSetting` is
   `enabled` after grant and after provisional (Center D8, L17). Every other property in a decided or provisional state,
   and every one of these cases not listed, traps with its name. The fresh state keeps Center Q4.
-- Delivery: a request that is due becomes a notification dated by the notification clock. A non-repeating one leaves the
-  pending list. In the foreground with a delegate that implements `willPresent` (either form, L23), the delegate is called
-  and the chosen options decide: `list` or `alert` puts it in the delivered list. With a delegate lacking the method, it is
-  not listed (L19). Without a delegate, or in the background, it is listed and no method is called. Nothing is drawn or
-  played, and no icon changes. A denied app receives nothing and its delegate is not called (L16); whether `add` then
-  fails follows the oracle's answer for an app without authorization (Q-A1), as does delivery before any decision.
-- A request with an interval of 0 or less, or a repeating one under 60, traps with the initializer's name until Q-T1 says
-  otherwise.
+- Delivery: a request that is due becomes a notification dated by its due time on the notification clock. A
+  non-repeating one leaves the pending list. In the foreground with a delegate that implements `willPresent` (either
+  form, L23; the completion-handler form is asked first), the delegate is called on the main thread and the chosen
+  options decide: `list`, `banner` or `alert` puts it in the delivered list. `badge` alone does not (not probed).
+  With a delegate lacking the method, or without a delegate, it is not listed. In the background it is listed and no
+  method is called. Calls are made one at a time, the next after the handler of the one before (Nashi's choice).
+  Nothing is drawn or played, and no icon changes. A denied app receives nothing and its delegate is not called (L16);
+  `add` still reports no error (not observed). Before any decision and with provisional authorization, delivery is as
+  when authorized.
+- A request whose identifier equals a pending one replaces it and goes to the end of the pending list. A delivered
+  one of the same identifier is replaced when the new one is listed. A request with an empty identifier is not kept.
+  A calendar trigger with no next date is not kept, and `add` reports no error.
+- Pending requests and delivered notifications do not outlast the app's process (Nashi's choice).
+- A request with an interval of 0 or less, or a repeating one under 60, traps with the initializer's name (Q-T1,
+  "Ended the process"). A NaN interval traps as well; an infinite one is accepted and never fires.
 - ADR-0268 must be settled for delivery: a conforming delegate written with either spelling is called.
+
+## Session files and socket (version 1)
+
+Nashi's own interface between the `nashi` command and the app (N1 to N4).
+
+- `<session>/notification-clock`: the sum of all advances in seconds, a decimal number and a newline. The clock is the
+  modification time of the link `<session>/app`, which is the launch, plus that sum. Without the file the sum is 0.
+- `<container>/Library/org.nashi.notification-answer`: `grant` or `deny` and a newline, the person's answer no
+  request has received. The command writes it; the app removes it when it applies it.
+- `<container>/Library/org.nashi.notification-authorization`: the status's raw value, a space, the raw value of the
+  options asked for, and a newline. The app writes it.
+- `<session>/notifications.sock`: a Unix stream socket, made when the app first asks for the current center. A
+  request is one byte, `s` (read the files, deliver what is due, answer when the delegate calls are over), `f` (is the
+  notification tappable) or `t` (tap it), then for `f` and `t` the identifier in UTF-8, ended by closing the sending
+  side. The reply is the byte 0, or the byte 1 and a diagnostic. Where the app has made no socket, `permission` and
+  `clock` only write their files.
+
+## Answered by the oracle
+
+Each cites its public probe; the recordings are of an authorized app (below).
+
+- Q-C1: the three texts are empty, `badge`, `sound` and `targetContentIdentifier` nil, `userInfo` empty
+  (`content_default_texts`, `content_default_optionals`); `launchImageName` is empty and `relevanceScore` 0
+  (`content_default_launch_and_relevance`).
+- Q-C2: texts read back as assigned, escapes included (`content_percent_escapes`, `content_text_readback`).
+- Q-C3: nested values and number keys read back (`content_userinfo_nested`, `content_userinfo_scalar_types`,
+  `pending_returned_objects`).
+- Q-C4, Q-C5: `copy()` gives the immutable class and `mutableCopy()` the mutable one, both equal; a request holds an
+  equal immutable copy (`content_copies`, `request_holds_content`, `request_after_content_mutation`). Equally built
+  values are equal with equal hashes; `default` is a new object each time and the content holds the one given
+  (`content_equality`, `request_equality`, `trigger_equality`, `sound_default_identity`, `sound_named_absent_file`).
+- Q-S1: `action_identifier_strings`, `presentation_option_raw_values` (badge 1, sound 2, alert 4, list 8, banner 16),
+  `sound_name_raw_values`.
+- Q-T2: the date is now plus the interval at each call, also for a pending request (`interval_next_date_unscheduled`,
+  `interval_next_date_pending`).
+- Q-T3: the date is later than the call (`calendar_current_second`); empty components and a past full date give nil
+  (`calendar_empty_components`, `calendar_full_date_past`); 30 February gives 1 March (`calendar_impossible_date`).
+  `calendar_next_leap_day` records 1 March at hour 1 for 29 February. Its golden was committed at 01:56 UTC, so Nashi
+  reads the hour as the time of the call and uses Foundation's `.nextTimePreservingSmallerComponents` (an inference).
+  Nanoseconds are kept, and a missing calendar or zone is the current one (`calendar_nanosecond_field`,
+  `calendar_without_calendar_or_zone`, `calendar_zone_without_calendar`).
+- Q-A1 to Q-A3: `add` reports no error; the pending list is in the order of adding (`add_future_request`,
+  `pending_order`, `pending_same_identifier`); an empty identifier and a past calendar date are not listed
+  (`pending_empty_identifier`, `add_past_calendar_date`). The pending handler runs off the main thread
+  (`pending_handler_thread_and_timing`).
+- Q-D1 to Q-D5: `willPresent` runs on the main thread after the request has left the pending list
+  (`present_after_interval`, `present_without_trigger`); `list`, `banner` and `alert` list the notification, no
+  options, `sound`, a delegate without the method and no delegate do not (`delivered_with_list`,
+  `delivered_with_banner`, `delivered_with_alert`, `delivered_with_no_options`, `delivered_with_sound`,
+  `delivered_delegate_without_method`, `delivered_without_delegate`). The last contradicts L19, by which the system
+  uses the notification's own options. The `async` form is called (`present_async_delegate`); a delivered identifier
+  added again replaces the entry (`delivered_replacement_by_identifier`).
 
 ## Unspecified: confirm with a probe
 

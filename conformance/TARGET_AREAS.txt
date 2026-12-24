@@ -148,6 +148,7 @@ SwiftData/FirstAppInventory
 UIKit/FirstAppInventory
 
 UserNotifications/Center
+UserNotifications/LocalNotifications
 
 UIKit/UIFontTextStyles
 UIKit/SystemFont

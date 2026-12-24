@@ -1904,3 +1904,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Situation (2026-12-24): ADR-0331 names one step of `test_run_uses_latest_successful_build_across_configurations_and_names` as contradicting it and says every other step stays. A second one does too: after `nashi build` fails to publish because `latest` is a directory, the source still holds `Unpublished update`, and the step at the end expected `nashi run` to print `Renamed executable`, which is the out-of-date app.
 - Decision: that step first runs the published executable itself and expects `Renamed executable`, then puts the source back and expects the same from `nashi run`. Both the claim about the earlier bundle and the step's own assertion are kept.
 - Rejected: recording the sources of a build that was not published, which would make the old app count as up to date; expecting `Unpublished update`, which drops what the step asserted.
+
+## ADR-0324 — Local notifications serve the session from their own socket and clock file
+
+- Purpose: `nashi permission notifications`, `nashi clock advance` and `nashi notification tap` (item `UserNotifications/LocalNotifications`; PROMPT.md §8, L6). Source: `docs/spec/UserNotifications/LocalNotifications.md`.
+- Decision (1): the module listens on `notifications.sock` in the session directory, on its own thread; the command writes the answer and the clock to files first and then asks the app to read them. Rejected: new bytes of `requests.sock`, which UIKit serves on the main thread, where a reply cannot wait for an `async` delegate method.
+- Decision (2): a process with a session takes its notification time from the launch and the command's advances; one without follows real time, so that a probe sees a short interval fire.
+- Decision (3), settling ADR-0268: the completion-handler method is called when the delegate has it, otherwise the `async` one through its inferred selector and completion handler. Rejected: the Swift call of the optional `async` requirement, which crashes the Nashi compiler (an assertion in `SILGenBridging.cpp`).
+- Decision (4): foreground deliveries are presented one at a time, the next after the handler was called, so calls and the delivered list keep the order of due times. A delegate that never calls its handler holds the later ones.

@@ -21,6 +21,8 @@ import time
 import uuid
 from xml.parsers.expat import ExpatError
 
+import nashi_notifications
+
 
 class SessionNotFound(ValueError):
     pass
@@ -2681,7 +2683,9 @@ def main():
     appearance.add_argument("value", choices=("light", "dark"))
     orientation = settings.add_parser("orientation", help="hold the device upright or on its side")
     orientation.add_argument("orientation", choices=("portrait", "landscape"))
-    for command in (tree, screenshot, tap, type_text, lifecycle, network, appearance, orientation):
+    notification_commands = nashi_notifications.add_commands(commands, positive_seconds)
+    for command in (tree, screenshot, tap, type_text, lifecycle, network, appearance, orientation,
+                    *notification_commands):
         command.add_argument("--session", type=session_id)
     fs = commands.add_parser("fs")
     paths = fs.add_subparsers(dest="operation", required=True)
@@ -2690,7 +2694,7 @@ def main():
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
     for command in (build, install, run, path, tree, screenshot, tap, type_text, lifecycle, network, appearance,
-                    orientation):
+                    orientation, *notification_commands):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -2718,6 +2722,8 @@ def main():
             network_session(root, args)
         elif args.command == "set":
             {"appearance": set_session, "orientation": orientation_session}[args.setting](root, args)
+        elif args.command in ("permission", "clock", "notification"):
+            nashi_notifications.run(sys.modules[__name__], root, args)
         elif args.command == "fs":
             name = args.app or app_for_session(root, args.session)
             _, container = installed_app(private_directory(root), name)
