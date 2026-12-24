@@ -85,6 +85,16 @@ class Session:
         except ProcessLookupError:
             pass
 
+    def ended(self):
+        """The log of the process, which the client's arrival ends."""
+        for _ in range(20):
+            result = subprocess.run([REPOSITORY / "nashi", "tree"], cwd=self.directory, env=self.environment,
+                                    capture_output=True, text=True, timeout=HANG_LIMIT)
+            if result.returncode != 0:
+                return result.stderr + self.log()
+            time.sleep(0.5)
+        self.case.fail("the process did not end" + self.log())
+
     def settled(self):
         """The tree once two readings half a second apart agree, twice over.
 
@@ -152,14 +162,7 @@ class AccessibilityModifierTests(unittest.TestCase):
 
     def test_a_switch_that_is_enabled_again_loses_the_trait(self):
         with tempfile.TemporaryDirectory(prefix="nashi-accessibility-toggle-") as scratch:
-            executable = Path(scratch) / "accessibility-toggle"
-            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
-            compiled = subprocess.run(
-                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6", "-parse-as-library",
-                 *flags["swiftc_flags"], str(HERE / "SwiftUIAccessibilityToggle.swift"),
-                 *flags["link_flags"], "-o", str(executable)],
-                capture_output=True, text=True, timeout=HANG_LIMIT)
-            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            executable = self.compile("SwiftUIAccessibilityToggle.swift", scratch)
             session = Session(self, scratch, "accessibility-toggle")
             session.command("install", "accessibility-toggle", executable)
             with session:
@@ -167,6 +170,33 @@ class AccessibilityModifierTests(unittest.TestCase):
                 self.assertEqual(disabled, [("UISwitch", None, "1", (1 << 53) + 1 + 256)])
                 session.command("tap", self.unlock(session))
                 self.assertEqual(controls(session.settled()), [("UISwitch", None, "1", (1 << 53) + 1)])
+
+    def compile(self, source, scratch):
+        executable = Path(scratch) / "app"
+        flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+        compiled = subprocess.run(
+            [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6", "-parse-as-library",
+             *flags["swiftc_flags"], str(HERE / source), *flags["link_flags"], "-o", str(executable)],
+            capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertEqual(compiled.returncode, 0, compiled.stderr)
+        return executable
+
+    def test_writes_that_miss_a_lists_rows_end_the_process(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-accessibility-rows-") as scratch:
+            executable = self.compile("SwiftUIAccessibilityListRows.swift", scratch)
+            for case, member in (("section", "View.accessibilityHidden(_:)"),
+                                 ("each", "View.accessibilityLabel(_:)"),
+                                 ("group", "View.accessibilityValue(_:)")):
+                with self.subTest(case=case):
+                    session = Session(self, scratch, "accessibility-rows", "--arg=" + case)
+                    session.command("install", "accessibility-rows", executable)
+                    with session:
+                        self.assertIn(member + " on the rows of a List", session.ended())
+            with self.subTest(case="identified"):
+                session = Session(self, scratch, "accessibility-rows", "--arg=identified")
+                with session:
+                    labels = [element["label"] for element in listed(session.settled())]
+                    self.assertEqual(sorted(labels, key=str), [None, "first", "inside", "second"])
 
     def unlock(self, session):
         # The button's label is drawn text without a view, so the tap goes above the switch.

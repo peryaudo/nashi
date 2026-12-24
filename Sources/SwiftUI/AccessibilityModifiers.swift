@@ -15,6 +15,19 @@ internal enum AccessibilityWrite {
     case addTraits(AccessibilityTraits), removeTraits(AccessibilityTraits)
     case hidden(Bool)
     case element(AccessibilityChildBehavior)
+
+    // The member whose write changes what a tree holds; neither a hint nor an identifier does.
+    var changingMember: String? {
+        switch self {
+        case .identifier, .hint, .hintResource: nil
+        case .label, .labelResource: "View.accessibilityLabel(_:)"
+        case .value, .valueResource: "View.accessibilityValue(_:)"
+        case .addTraits: "View.accessibilityAddTraits(_:)"
+        case .removeTraits: "View.accessibilityRemoveTraits(_:)"
+        case .hidden: "View.accessibilityHidden(_:)"
+        case .element: "View.accessibilityElement(children:)"
+        }
+    }
 }
 
 public nonisolated struct AccessibilityAttachmentModifier: ViewModifier {
@@ -32,7 +45,9 @@ public nonisolated struct AccessibilityAttachmentModifier: ViewModifier {
 
     // A stack around a group draws its members one by one, so each takes the writes.
     @MainActor private func applied(_ layout: ViewLayout, engine: ViewEngine, environment: EnvironmentValues) -> ViewLayout {
+        if layout.deferredRow != nil { return unapplied(layout, engine: engine) }
         var result = layout
+        result.listEntries = layout.listEntries?.map { unapplied($0, engine: engine) }
         if let members = layout.members {
             if writes.contains(where: { if case .element = $0 { true } else { false } }) {
                 nashiUnimplemented("View.accessibilityElement(children:) on a group of views")
@@ -42,6 +57,30 @@ public nonisolated struct AccessibilityAttachmentModifier: ViewModifier {
         let draw = layout.draw
         result.draw = { rect, proposal in
             engine.accessibility.apply(writes, environment: environment) { draw(rect, proposal) }
+        }
+        return result
+    }
+
+    // A list takes its rows from the entries and the deferred rows, past the writes around them.
+    // What the rows take then is not recorded.
+    @MainActor private func unapplied(_ entry: ListEntry, engine: ViewEngine) -> ListEntry {
+        switch entry {
+        case .row(let layout): .row(unapplied(layout, engine: engine))
+        case .section(let header, let rows):
+            .section(header: unapplied(header, engine: engine), rows: rows.map { unapplied($0, engine: engine) })
+        }
+    }
+
+    @MainActor private func unapplied(_ layout: ViewLayout, engine: ViewEngine) -> ViewLayout {
+        var result = layout
+        if let deferred = layout.deferredRow {
+            result.deferredRow = ListDeferredRow(node: deferred.node) { unapplied(deferred.build(), engine: engine) }
+        } else {
+            let draw = layout.draw
+            result.draw = { rect, proposal in
+                engine.accessibility.listRow(without: writes)
+                return draw(rect, proposal)
+            }
         }
         return result
     }

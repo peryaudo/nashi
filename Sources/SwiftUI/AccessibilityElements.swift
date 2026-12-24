@@ -136,6 +136,12 @@ internal struct HostedElement {
         return preferences
     }
 
+    /// A list row drawn without the writes around it.
+    func listRow(without writes: [AccessibilityWrite]) {
+        guard collecting, let member = writes.lazy.compactMap(\.changingMember).first else { return }
+        nashiUnimplemented("\(member) on the rows of a List")
+    }
+
     func slider(_ view: UIView, enabled: Bool, in rect: CGRect) {
         if collecting && !enabled { view.accessibilityTraits = [.adjustable, .notEnabled] }
         add(HostedElement(kind: .slider, frame: rect, traits: .adjustable, view: view))
@@ -222,12 +228,7 @@ internal struct HostedElement {
 
     // Cases no recording shows, where applying the writes would be a guess.
     private func check(_ writes: [AccessibilityWrite], reaching made: [HostedElement]) {
-        let changes = writes.contains { write in
-            switch write {
-            case .identifier, .hint, .hintResource: false
-            default: true
-            }
-        }
+        let changes = writes.contains { $0.changingMember != nil }
         if changes { changed = true }
         if made.count > 1 && !combines(writes) && made.contains(where: \.latent) {
             nashiUnimplemented("an accessibility modifier on an empty text beside other content")

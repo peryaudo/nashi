@@ -32,8 +32,9 @@ Public probes that wait for a type the target does not declare:
 Under an accessibility client (the memo, "Under an accessibility client" and "Not probed"):
 
 - The hosting view lists elements only when its content has one of the area's modifiers.
-- The cases under "Not probed" in the memo end the process: among them a disabled `Picker` in content with a modifier that changes the list and no modal element, and a modifier on a `List`,
-  `NavigationStack` or `NavigationView`.
+- The cases under "Not probed" in the memo end the process: among them a disabled `Picker` in content with a modifier
+  that changes the list and no modal element, and a modifier on a `List`, `NavigationStack` or `NavigationView`, or on a
+  `ForEach`, `Section` or `Group` of a list's rows.
 - A navigation container's content has no hosting view of its own, so its elements are listed by the outer view, and
   the navigation bar lists no title.
 - A list row holding a toggle is taller than on the oracle and a slider sits lower in its row, so the elements from

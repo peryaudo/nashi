@@ -210,6 +210,8 @@ Each case below ends the process under a client on the target, except as said.
 - `accessibilityElement(children:)` around a color or shape beside other content.
 - A modifier reaching a color or shape beside two or more other elements that it does not cover, or beside an image,
   toggle, slider, picker or indicator, or an empty text beside other content.
+- Any modifier other than those two on a `ForEach`, a `Section`, a `Group` or other content that gives a `List` several
+  rows: the trap names the modifier. Neither identifier nor hint changes such rows. A modifier inside a row is followed.
 - Any modifier other than those two that reaches a `List`, `NavigationStack` or `NavigationView`.
 - A list row of several elements other than texts, of an image, shape, indicator or picker, or a section header of
   other than texts.
