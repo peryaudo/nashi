@@ -138,6 +138,15 @@ Public goldens of `conformance/goldens/SwiftUI/Gradients/`, named in backticks.
 - U5. The ramp is perceptual. Along a stroke, the grays of black to white are those of Oklab (`stroke_mapping_rect`). Filled rectangles differ from it near
   dark values by up to about 13/255, and by up to about 17/255 near a zero channel of colored ramps (`ramp_interpolation_space`, `matches_core_graphics`,
   `irregular_stops_painting`). No rule for the difference is known. The samples are not those of `CGGradient` (`matches_core_graphics`, U10).
+- U28. The stroke of black to white is the Oklab mix at every pixel within 1; the fill leaves it by up to 14 levels below the middle (`ramp_dense_black_white`).
+- U29. White to black is the mirror image of black to white within 1, so the departure belongs to the lightness reached (`ramp_dense_white_black`).
+- U30. Black to red: green and blue rise to 10 and 9 levels in the dark part and return to 0; red is within 6 of black to white's gray at the same pixel, and
+  within 1 from x = 128 on (`ramp_dense_black_red`).
+- U31. Red to green and (0.2, 0.4, 0.6) to (0.8, 0.9, 0.3) are the Oklab mix within 2 except next to the ends (`ramp_dense_two_colors`).
+- U32. At width 200 black to white has, within about 1, the gray of width 320 at the same t (`ramp_dense_other_width`).
+- U33. Three stops are the Oklab mix of each segment within 2, except by up to 8 at x = 100, 102 and 122 and next to the ends (`ramp_dense_three_stops`).
+- U34. Rows of one ramp differ by at most 1 (the six `ramp_dense_*`).
+- The first and last pixels of a filled ramp are blends with the white around it, such as 69 for black at x = 0 of width 320 (the six `ramp_dense_*`).
 - U6. Alpha interpolates premultiplied (`alpha_interpolation`).
 - U7. The end colors continue past both ends (`linear_past_ends`, `radial_past_ends`).
 - U8. One stop paints its color, no stops paint nothing (`single_stop_painting`, `empty_stops_painting`).

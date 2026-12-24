@@ -188,6 +188,7 @@ CoreFoundation/Basics
 CoreGraphics/BlendModes
 CoreGraphics/ClipMasks
 CoreGraphics/Gradients
+SwiftUI/Gradients
 CoreGraphics/Patterns
 CoreGraphics/Shadows
 CoreGraphics/Shading

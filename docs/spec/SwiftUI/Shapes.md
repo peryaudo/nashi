@@ -233,6 +233,7 @@ The `pixels_*` probes record what the oracle draws:
 - A stroke is centered on the path and may reach beyond the frame (`pixels_stroke_outlines`), with the caps, joins, miter limit, dashes and dash phase of its style (`pixels_stroke_caps`, `pixels_stroke_joins`, `pixels_stroke_dashes`). The target strokes as Core Graphics does ([Stroke](../CoreGraphics/Stroke.md)).
 - Without a fill or a stroke a shape takes the foreground color (D13): black in the light scheme, white in the dark one. A dynamic `UIColor` is resolved by the color scheme of the shape's environment (`pixels_color_schemes`).
 - In the label of a button an unfilled shape takes the accent blue (0, 136, 255) in the light scheme; a fill keeps its color (`pixels_button_foreground`).
+- In the label of a disabled button it takes the tertiary label color, (197, 197, 199) over white (SwiftUI/Gradients `button_label_foreground`).
 - `tint(_:)` gives the unfilled shapes of a button's label that color in place of the accent, and leaves a shape outside of a button in the foreground color (`pixels_tinted_foreground`).
 - In a right-to-left environment a path is mirrored within the width of the frame (D16, `pixels_right_to_left`).
 - A change of the shape, color, fill rule, line width, dash phase or color scheme draws anew (`pixels_state_updates`), and the layers compose as other views do (`pixels_shape_layers`).
@@ -247,4 +248,4 @@ The target stops with a diagnostic where it has to draw: a path with a coordinat
 
 ## Not probed: drawing
 
-A fill without antialiasing, a negative line width, and a fill or stroke that reaches far outside of the window. In a button's label: the dark scheme (the target takes `UIColor.systemBlue`), a disabled button (the target takes the foreground color) the label of a button in a navigation bar, and `tint(nil)` within another tint (the target takes the accent). What else a tint colors is not probed.
+A fill without antialiasing, a negative line width, and a fill or stroke that reaches far outside of the window. In a button's label: the dark scheme (the target takes `UIColor.systemBlue`), a disabled button in the dark scheme or with a foreground style of its own, the label of a button in a navigation bar, and `tint(nil)` within another tint (the target takes the accent). What else a tint colors is not probed.

@@ -5,10 +5,53 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/Gradients.md).
 
 ## Differences from the simulator
 
-- The ramp of a filled rectangle is not the Oklab mix near dark values or near a zero channel ([U5](../../spec/SwiftUI/Gradients.md)). Public probes that sample
-  such places are expected to fail beyond the tolerance, among them `ramp_interpolation_space`, `matches_core_graphics`, `custom_path_bounds`,
-  `diagonal_axis_wide`, `radial_on_wide_frame`, `points_outside_bounds` and `irregular_stops_painting`. This was not measured: `make conform` refused to run
-  (the table of `tools/gen-registry` was over 16 MiB).
+The ramp of a filled rectangle is the Oklab mix at its ends and in its middle and leaves it near dark values and near a zero channel
+([the memo](../../spec/SwiftUI/Gradients.md), U28–U34). No rule for the difference was found from the dense recordings, so the target draws the Oklab mix
+(PROMPT.md §7.6). Stroked shapes agree. Recordings of the filled ramps of more pairs of colors, of single-channel ramps between two levels above zero, or an
+official source for the interpolation could settle it.
+
+These public probes differ only by the ramp's colors. The sample with the largest difference, in levels of 255:
+
+| Probe | Cell, sample, channel | Recorded | Target | Difference |
+|---|---|---|---|---|
+| `background_of_padded_view` | outer, 3, red | 26 | 44 | 18 |
+| `button_label_foreground` | enabledInside, 2, red | 3 | 20 | 17 |
+| `custom_path_bounds` | reaching, 2, red | 47 | 34 | 13 |
+| `degenerate_linear_axis` | ramp, 0, green | 3 | 0 | 3 |
+| `degenerate_radial_radii` | disc1, 2, red | 40 | 57 | 17 |
+| `diagonal_axis_wide` | ramp, 5, red | 50 | 38 | 12 |
+| `dynamic_stop_colors` | changing, 2, red | 1 | 16 | 15 |
+| `erased_primary_inherits` | fore, 2, red | 1 | 16 | 15 |
+| `erased_style_pixels` | directBack, 3, red | 6 | 26 | 20 |
+| `erased_style_updates` | step 2 fill, 0, red | 11 | 29 | 18 |
+| `gradient_state_updates` | linear, 2, red | 75 | 85 | 10 |
+| `gradient_view_sizes` | fixed, 0, red | 31 | 17 | 14 |
+| `inner_foreground_styles` | primary, 2, red | 1 | 16 | 15 |
+| `irregular_stops_painting` | cell1, 3, red | 1 | 18 | 17 |
+| `matches_core_graphics` | linear, 7, red | 19 | 7 | 12 |
+| `mirrored_layout_direction` | naturalFill, 4, red | 1 | 14 | 13 |
+| `points_outside_bounds` | linear, 0, blue | 66 | 56 | 10 |
+| `radial_on_wide_frame` | disc, 4, red | 45 | 32 | 13 |
+| `ramp_interpolation_space` | ramp0, 1, red | 47 | 34 | 13 |
+| `safe_area_painting` | root, 5, red | 1 | 17 | 16 |
+| `stack_foreground_mapping` | first_1, 0, red | 11 | 1 | 10 |
+| `text_foreground_mapping` | linesAcross, 2, red | 36 | 58 | 22 |
+
+The six dense probes record every pixel, the first and last included, where the recording is a blend with the white around the ramp that the target's capture
+does not make. Each fails by that and by the ramp:
+
+| Probe | Largest at the first or last column | Recorded, target | Largest elsewhere |
+|---|---|---|---|
+| `ramp_dense_black_white` | 70 | 70, 0 | 14 |
+| `ramp_dense_white_black` | 70 | 70, 0 | 14 |
+| `ramp_dense_black_red` | 70 | 70, 0 | 15 |
+| `ramp_dense_other_width` | 47 | 47, 0 | 16 |
+| `ramp_dense_three_stops` | 62 | 88, 26 | 8 |
+| `ramp_dense_two_colors` | 74 | 78, 4 | 7 (only at x = 1 and 318) |
+
+`fractional_frame_mapping` also fails at a hard edge inside a frame 81.5 wide: in cell `first`, sample 3, the recording has 52 and the target 85, and the next
+sample 251 and 255. Its `ramp` cell differs by the ramp's colors. A capture of the same edge in two plain colors could settle whether the recorded blend
+comes from the capture or from the gradient.
 
 ## Without a page
 

@@ -57,6 +57,7 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
         let tint = environment.tint?.uiColor ?? UIColor.systemBlue
         color = tint.resolvedColor(with: interfaceStyle(environment))
     }
+    if environment.isButtonLabel && !environment.isEnabled && environment.foregroundPaint == nil { color = environment.resolved(.tertiaryLabel) }
     return ShapePaint(operation: .fill(FillStyle()), color: color)
 }
 
