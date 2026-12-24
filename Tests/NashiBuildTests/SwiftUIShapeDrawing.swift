@@ -197,7 +197,8 @@ private let clear: Pixel = [0, 0, 0, 0]
         mounted(tiles) { pixel, _ in
             expect(pixel("label", 20, 30), [0, 136, 255, 255], "an unpainted shape takes the tint")
             expect(pixel("filled", 20, 30), ink, "a fill keeps its color")
-            expect(pixel("disabled", 20, 30), [0, 0, 0, 255], "a disabled button does not tint")
+            // The tertiary label color, premultiplied (SwiftUI/Gradients/button_label_foreground).
+            expect(pixel("disabled", 20, 30), [18, 18, 20, 76], "a disabled button does not tint")
             expect(pixel("tinted", 20, 30), ink, "the button's tint")
             expect(pixel("outer", 20, 30), ink, "the inner tint wins over nil outside it")
             expect(pixel("reset", 20, 30), [0, 136, 255, 255], "nil inside restores the accent")
