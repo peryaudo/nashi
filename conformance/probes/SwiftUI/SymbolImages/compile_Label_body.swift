@@ -7,11 +7,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_SymbolImages_compile_Label_body(_ r: Recorder) {
-    let reference = {
-        @MainActor func body(of label: Label<Text, Image>) {
-            let _: Label<Text, Image>.Body = label.body
-        }
-    }
+    let reference: @MainActor (Label<Text, Image>) -> Void = { value in _ = value.body }
     _ = reference
     r.record("compiles", true)
 }
