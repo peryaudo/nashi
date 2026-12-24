@@ -3136,6 +3136,26 @@ precondition(germanSize.width > englishSize.width)
                     self.assertNotEqual(run.returncode, 0)
                     self.assertIn(f'unimplemented API reached: {diagnostic} (', run.stderr)
 
+    def test_swiftui_symbol_template_traps_when_resampled(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-symbol-template-") as scratch:
+            executable = Path(scratch) / "symbol-template"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUISymbolTemplate.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable, "template"], capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            for case in ("automatic", "original", "nil", "always-template-original"):
+                with self.subTest(case):
+                    trapped = subprocess.run([executable, case], capture_output=True, text=True, timeout=HANG_LIMIT)
+                    self.assertLess(trapped.returncode, 0)
+                    self.assertIn("unimplemented API reached: Image(uiImage:) template rendering (declared at",
+                                  trapped.stderr)
+
     def test_swiftui_list_header_text(self):
         with tempfile.TemporaryDirectory(prefix="nashi-list-header-text-") as scratch:
             executable = Path(scratch) / "list-header-text"

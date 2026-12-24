@@ -29,6 +29,8 @@ image.
   appearances ([Resources](../../spec/nashi/Resources.md)).
 - `.high` reducing by more than 10, or two axes by different factors, is not recorded: the target applies the rule of
   the memo's A17.
+- A system symbol given as `Image(uiImage:)` that is a template traps without `renderingMode(.template)`, as does one
+  made `alwaysTemplate` and then given `.original` or `nil`.
 - `interpolation(.none)` with cap insets or tiling traps.
 - A resampled image of more than 67,108,864 device pixels is filtered as an image view filters it; `.none` traps there.
 - Finding an image set in a bundle other than the main one is not recorded on iOS: `nashi build` makes no second bundle

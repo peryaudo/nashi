@@ -92,6 +92,11 @@ extension Image {
         var shown = image
         var templateColor: UIColor?
         let template = content.renderingMode.map { $0 == .template } ?? (image.renderingMode == .alwaysTemplate)
+        // Only a template by mode or modifier takes the style here; a symbol that is one otherwise would be
+        // sampled in the bitmap's default fill.
+        guard template || !(image.isSymbolImage && image.nashiIsTemplate) else {
+            nashiUnimplemented("Image(uiImage:) template rendering")
+        }
         if template {
             templateColor = Self.halfPrecision(foregroundPaint(environment).color)
             shown = image.withTintColor(templateColor!, renderingMode: .alwaysOriginal)
