@@ -201,6 +201,11 @@ internal struct AnimatableVector: VectorArithmetic {
 
     init(_ model: [Double]) { self.model = AnimatableVector(components: model) }
 
+    /// Takes the components of `target` that are not `own` as they are, with no animation toward them.
+    func adopt(_ target: [Double], except own: [Bool]) {
+        for index in target.indices where !own[index] { model.components[index] = target[index] }
+    }
+
     func shows(_ target: [Double]) -> Bool { model == AnimatableVector(components: target) }
 
     /// What is shown at `frame` of a value that is now `target`.
@@ -256,7 +261,7 @@ internal struct AnimatableVector: VectorArithmetic {
     let journal = WriteJournal()
     private(set) var pass = 0
     private(set) var moving = false
-    private var frameRects: [(model: CGRect, shown: CGRect)] = []
+    private var frameRects: [(model: CGRect, shown: CGRect, alignment: Alignment)] = []
     /// How far the offsets around what is being drawn have moved it.
     private(set) var offset = CGPoint.zero
 
@@ -333,13 +338,25 @@ internal struct AnimatableVector: VectorArithmetic {
     }
 
     /// Draws with what is laid out in `model` shown in `shown`.
-    func drawing<T>(_ model: CGRect, as shown: CGRect, _ draw: () -> T) -> T {
-        frameRects.append((model, shown))
+    func drawing<T>(_ model: CGRect, as shown: CGRect, alignment: Alignment, _ draw: () -> T) -> T {
+        frameRects.append((model, shown, alignment))
         defer { frameRects.removeLast() }
         return draw()
     }
 
     var isInMovingFrame: Bool { frameRects.contains { $0.model != $0.shown } }
+
+    /// Where a frame laid out in `rect` of a moving one is at another size: aligned as that one aligns
+    /// its content, if it is the content, and from the same corner otherwise.
+    func replaced(_ rect: CGRect, size: CGSize, environment: EnvironmentValues) -> CGRect {
+        if let outer = frameRects.last {
+            let found = placed(rect.size, in: outer.shown, alignment: outer.alignment, environment: environment)
+            if abs(found.minX - rect.minX) < 0.001 && abs(found.minY - rect.minY) < 0.001 {
+                return placed(size, in: outer.shown, alignment: outer.alignment, environment: environment)
+            }
+        }
+        return CGRect(origin: rect.origin, size: size)
+    }
 
     /// The rect of the layout that is shown in `rect`: a geometry reader sees the model, not the frame.
     func modelRect(_ rect: CGRect) -> CGRect {
@@ -401,17 +418,23 @@ extension ViewEngine {
         // An offset moves the rect and animates that itself.
         let moved = animation.offset
         let model = [rect.minX - moved.x, rect.minY - moved.y, rect.width, rect.height].map(Double.init)
-        // Inside a moving frame the content is laid out anew in each shown rect: it follows, with no
-        // animation of its own.
+        // Inside a moving frame the content is laid out anew in each shown rect, which gives its place.
+        // Only a size this frame declares changes by an animation of its own.
         let carried = animation.isInMovingFrame
-        if carried && isRendering && !HiddenLayout.active { node.animated = nil }
-        let values = carried ? model : animation.shown(model, of: node, engine: self, once: true)
+        let own = [!carried, !carried, !carried || x.fixed != nil, !carried || y.fixed != nil]
+        if carried && isRendering && !HiddenLayout.active, let value = node.animated, value.pass != animation.pass {
+            value.adopt(model, except: own)
+        }
+        var values = animation.shown(model, of: node, engine: self, once: true)
+        for index in values.indices where !own[index] { values[index] = model[index] }
         // Below zero, where a spring may pass, the origin goes on and the size is the magnitude.
-        let shown = values == model ? rect : CGRect(x: values[0] + moved.x, y: values[1] + moved.y,
-                                                    width: abs(values[2]), height: abs(values[3]))
+        let size = CGSize(width: abs(values[2]), height: abs(values[3]))
+        let shown = values == model ? rect
+            : carried ? animation.replaced(rect, size: size, environment: environment)
+            : CGRect(origin: CGPoint(x: values[0] + moved.x, y: values[1] + moved.y), size: size)
         let across = shown.width == rect.width ? x : AxisConstraint(fixed: shown.width)
         let down = shown.height == rect.height ? y : AxisConstraint(fixed: shown.height)
-        return animation.drawing(rect, as: shown) {
+        return animation.drawing(rect, as: shown, alignment: alignment) {
             let size = child.size(CGSize(width: across.proposal(shown.width), height: down.proposal(shown.height)))
             return child.render(in: placed(size, in: shown, alignment: alignment, environment: environment),
                                 proposal: CGSize(width: across.proposal(proposal.width), height: down.proposal(proposal.height)))

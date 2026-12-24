@@ -191,13 +191,11 @@ at 1.5 and 2 times the change).
 - A frame's presented origin goes on past the target's, while its size is the magnitude of the presented one: the frame extends right and down from that origin. Content
   that fills the frame has that size, and content aligned at the top leading corner is at the origin. A `GeometryReader` reads the final size.
 
-## Asked, not yet observed
+## Frames inside frames
 
-No golden answers this yet, and what the target does is not an observation.
-
-- A frame modifier inside a moving one whose own size changes too: a flat fill in a frame of 20 to 40 inside one of 50 to 100, held at fractions of the change (the
-  `Nested` records of `presented_frame`). The target lays the content of a moving frame out anew in each presented rect, so the inner frame takes its final declared size
-  at once.
+A frame modifier inside a moving one whose own size changes too moves evenly from its old rect to its new one: a flat fill in a frame of 20 to 40 inside one of 50 to 100
+is, at each held quarter, the quarter of the way in place and size (`presented_frame`, the `Nested` records). The target animates the sizes the inner frame declares and
+takes its place from the outer frame's presented rect.
 
 ## Not probed
 
@@ -219,6 +217,8 @@ The inputs named would settle each.
   (trapped) or a shaped tap area (trapped); the pixels of a shape or text scaled up (the target scales what it drew) and of a negative scale.
 - Where content of its own size sits in a frame presented below 0 with any other alignment than top leading: the target aligns it in the rect of the magnitude. A frame of
   `alignment: .center` around a smaller fixed view, shrinking to 0 and held at 2 times the change, would settle it.
+- A frame modifier inside a moving one with a view between the two (a padding, a stack), or with a flexible dimension that also changes: the target keeps the corner
+  its layout gives it, and a flexible dimension follows the outer frame. Record the nested frames of `presented_frame` with a `padding` between them.
 - The frame of a modifier over several views, and views that move because a sibling's size changes: they move at once.
 
 ## How to observe
