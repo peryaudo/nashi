@@ -7,9 +7,7 @@ private final class Everything: NSObject, AVAudioPlayerDelegate {
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {}
     func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: (any Error)?) {}
     func audioPlayerBeginInterruption(_ player: AVAudioPlayer) {}
-    func audioPlayerEndInterruption(_ player: AVAudioPlayer) {}
     func audioPlayerEndInterruption(_ player: AVAudioPlayer, withOptions flags: Int) {}
-    func audioPlayerEndInterruption(_ player: AVAudioPlayer, withFlags flags: Int) {}
 }
 
 private final class Nothing: NSObject, AVAudioPlayerDelegate {}

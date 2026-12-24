@@ -4,9 +4,11 @@ import Foundation
 import ProbeKit
 
 func probe_AVFAudio_AVAudioPlayer_compile_object_conformances(_ r: Recorder) {
-    func require<T: CVarArg & CustomDebugStringConvertible & CustomStringConvertible & Equatable & Hashable & NSObjectProtocol & Sendable & SendableMetatype>(_: T.Type) {}
-    require(AVAudioPlayer.self)
-    require(AVAudioFormat.self)
+    func object<T: CVarArg & CustomDebugStringConvertible & CustomStringConvertible & Equatable & Hashable & NSObjectProtocol & SendableMetatype>(_: T.Type) {}
+    object(AVAudioPlayer.self)
+    object(AVAudioFormat.self)
+    func shared<T: Sendable>(_: T.Type) {}
+    shared(AVAudioFormat.self)
     func coding<T: NSCoding & NSSecureCoding>(_: T.Type) {}
     coding(AVAudioFormat.self)
     r.record("compiles", true)

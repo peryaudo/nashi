@@ -10556,23 +10556,6 @@
       "area": "AVFAudio/AVAudioPlayer"
     },
     {
-      "name": "AVAudioPlayer:Sendable",
-      "kind": "conformance",
-      "declaration": "extension AVAudioPlayer : Sendable",
-      "availability": {
-        "iOS": "2.2",
-        "iPadOS": "2.2",
-        "macCatalyst": "13.1",
-        "macOS": "10.7",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "3.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
-      "area": "AVFAudio/AVAudioPlayer"
-    },
-    {
       "name": "AVAudioPlayer:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension AVAudioPlayer : SendableMetatype",
@@ -10655,40 +10638,6 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(data:filetypehint:)",
-      "area": "AVFAudio/AVAudioPlayer"
-    },
-    {
-      "name": "AVAudioPlayer.init(contentsOfURL:)",
-      "kind": "init",
-      "declaration": "init(contentsOfURL url: URL) throws",
-      "availability": {
-        "iOS": "2.2",
-        "iPadOS": "2.2",
-        "macCatalyst": "13.1",
-        "macOS": "10.7",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "3.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(contentsofurl:)",
-      "area": "AVFAudio/AVAudioPlayer"
-    },
-    {
-      "name": "AVAudioPlayer.init(contentsOfURL:fileTypeHint:)",
-      "kind": "init",
-      "declaration": "init(contentsOfURL url: URL, fileTypeHint utiString: String?) throws",
-      "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.9",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(contentsofurl:filetypehint:)",
       "area": "AVFAudio/AVAudioPlayer"
     },
     {
@@ -11200,29 +11149,6 @@
       "area": "AVFAudio/AVAudioPlayer"
     },
     {
-      "name": "AVAudioPlayerDelegate.audioPlayerEndInterruption(_:)",
-      "kind": "method",
-      "declaration": "optional func audioPlayerEndInterruption(_ player: AVAudioPlayer)",
-      "availability": {
-        "iOS": "2.2",
-        "iPadOS": "2.2",
-        "macCatalyst": "2.2",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": true,
-      "deprecatedAt": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
-        "macCatalyst": "6.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerendinterruption(_:)",
-      "area": "AVFAudio/AVAudioPlayer"
-    },
-    {
       "name": "AVAudioPlayerDelegate.audioPlayerEndInterruption(_:withOptions:)",
       "kind": "method",
       "declaration": "optional func audioPlayerEndInterruption(_ player: AVAudioPlayer, withOptions flags: Int)",
@@ -11243,29 +11169,6 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerendinterruption(_:withoptions:)",
-      "area": "AVFAudio/AVAudioPlayer"
-    },
-    {
-      "name": "AVAudioPlayerDelegate.audioPlayerEndInterruption(_:withFlags:)",
-      "kind": "method",
-      "declaration": "optional func audioPlayerEndInterruption(_ player: AVAudioPlayer, withFlags flags: Int)",
-      "availability": {
-        "iOS": "4.0",
-        "iPadOS": "4.0",
-        "macCatalyst": "4.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": true,
-      "deprecatedAt": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
-        "macCatalyst": "6.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerendinterruption(_:withflags:)",
       "area": "AVFAudio/AVAudioPlayer"
     },
     {

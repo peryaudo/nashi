@@ -61,6 +61,17 @@ declaration of the class would not compile.
   and its discussion names float32; `isInterleaved` is only meaningful for PCM; `settings` is nil for formats it
   cannot express (`F/isstandard`, `F/isinterleaved`, `F/settings`). The declared type of `settings` is not optional.
 
+## Compiler observations
+
+Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile probes):
+
+- C1. `AVAudioPlayer` does not conform to `Sendable`, although its documentation page lists the conformance.
+  `AVAudioFormat` does.
+- C2. `init(contentsOfURL:)` and `init(contentsOfURL:fileTypeHint:)` were renamed to `init(contentsOf:)` and
+  `init(contentsOf:fileTypeHint:)` and do not compile from Swift.
+- C3. The delegate's `audioPlayerEndInterruption(_:)` and `audioPlayerEndInterruption(_:withFlags:)` are unavailable
+  in Swift.
+
 ## What Nashi does (design; PROMPT.md §8, ADR-0313)
 
 - Playback time is the session's clock: virtual when the run has no window, so the end of playback and the delegate
@@ -119,7 +130,4 @@ every connected player of the process (D12), so each probe stops or releases its
   `updateMeters()`, while stopped and playing. A channel number that is negative or equal to `numberOfChannels` may
   end the process: probe each alone.
 - U22. Whether `channelAssignments` of a fresh player on the simulator is nil (D14).
-- U23. Whether `init(contentsOfURL:)` and its hint form compile from Swift (the pages list them; a compile probe
-  settles it). If they do not, the declarations and entries go.
-- U24. Whether the player and a delegate conformance compile from `@MainActor` and nonisolated contexts as declared
-  (the class is `Sendable`, the protocol `@MainActor`).
+- U24. Whether a delegate conformance and nonisolated use of a player compile as declared (C1, C3).
