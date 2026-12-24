@@ -348,62 +348,6 @@ public struct EnvironmentValues: CustomStringConvertible {
     public var isAntialiased: Bool
 }
 
-@frozen public struct Font: Equatable, Hashable, Sendable {
-    @frozen public struct Weight: BitwiseCopyable, Equatable, Hashable, Sendable {
-        @usableFromInline internal let value: Int
-        public static var light: Weight { Weight(value: -1) }
-        public static var regular: Weight { Weight(value: 0) }
-        public static var semibold: Weight { Weight(value: 1) }
-        public static var bold: Weight { Weight(value: 2) }
-        public static var ultraLight: Weight { nashiUnimplemented("Font.Weight.ultraLight") }
-        public static var thin: Weight { nashiUnimplemented("Font.Weight.thin") }
-        public static var medium: Weight { nashiUnimplemented("Font.Weight.medium") }
-        public static var heavy: Weight { nashiUnimplemented("Font.Weight.heavy") }
-        public static var black: Weight { nashiUnimplemented("Font.Weight.black") }
-    }
-    public enum Design: Equatable, Hashable, Sendable {
-        case `default`
-        case serif
-        case rounded
-        case monospaced
-    }
-    @usableFromInline internal var name: String
-    @usableFromInline internal var fixedSize: CGFloat?
-    @usableFromInline internal var isSystem = false
-    @usableFromInline internal var emphasis = false
-    @usableFromInline internal var explicitWeight: Weight?
-    public static var largeTitle: Font { Font(name: "largeTitle") }
-    public static var title: Font { Font(name: "title") }
-    public static var title2: Font { Font(name: "title2") }
-    public static var title3: Font { Font(name: "title3") }
-    public static var headline: Font { Font(name: "headline") }
-    public static var body: Font { Font(name: "body") }
-    public static var subheadline: Font { Font(name: "subheadline") }
-    public static var callout: Font { Font(name: "callout") }
-    public static var footnote: Font { Font(name: "footnote") }
-    public static var caption: Font { Font(name: "caption") }
-    public static var caption2: Font { Font(name: "caption2") }
-    public static func custom(_ name: String, fixedSize: CGFloat) -> Font { Font(name: name, fixedSize: fixedSize) }
-    public static func system(size: CGFloat, weight: Font.Weight? = nil, design: Font.Design? = nil) -> Font {
-        guard size.isFinite, size > 0, design == nil || design == .default else {
-            nashiUnimplemented("Font.system(size:weight:design:)")
-        }
-        return Font(name: "", fixedSize: size, isSystem: true, explicitWeight: weight)
-    }
-    public func bold() -> Font {
-        var result = self
-        result.emphasis = true
-        result.explicitWeight = nil
-        return result
-    }
-    public func weight(_ weight: Weight) -> Font {
-        var result = self
-        result.explicitWeight = weight
-        result.emphasis = false
-        return result
-    }
-}
-
 public struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID : Hashable {
     internal let id: KeyPath<Data.Element, ID>
     internal let constantRange: Bool
@@ -1047,7 +991,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
     @usableFromInline internal let table: String?
     @usableFromInline internal let bundle: Bundle?
     @usableFromInline internal var selectedFont: Font?? = nil
-    @usableFromInline internal var emphasis = false
+    @usableFromInline internal var styling = TextStyling()
     @usableFromInline internal var weight: Font.Weight? = nil
     @usableFromInline internal var foreground: ForegroundPaint? = nil
     @_disfavoredOverload public init<S>(_ content: S) where S: StringProtocol { self.init(verbatim: String(content)) }
@@ -1063,12 +1007,6 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
         table = tableName
         self.bundle = bundle
     }
-    public nonisolated func bold() -> Text {
-        guard !emphasis, weight == nil else { return self }
-        var result = self
-        result.emphasis = true
-        return result
-    }
     public nonisolated func foregroundStyle<S>(_ style: S) -> Text where S : ShapeStyle {
         guard foreground == nil else { return self }
         var result = self
@@ -1082,7 +1020,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
         return result
     }
     public nonisolated func fontWeight(_ weight: Font.Weight?) -> Text {
-        guard !emphasis, self.weight == nil else { return self }
+        guard styling.bold != true, self.weight == nil else { return self }
         var result = self
         result.weight = weight
         return result
@@ -1174,6 +1112,8 @@ public struct ToolbarItemPlacement {
 
 @frozen public struct VerticalAlignment: BitwiseCopyable, Equatable, Sendable {
     @usableFromInline internal let fraction: CGFloat
+    // A plain byte keeps the type trivial to client modules.
+    @usableFromInline internal var baselineValue: UInt8 = 0
     public static let top = VerticalAlignment(fraction: 0.0)
     public static let center = VerticalAlignment(fraction: 0.5)
     public static let bottom = VerticalAlignment(fraction: 1.0)

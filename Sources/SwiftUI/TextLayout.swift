@@ -5,75 +5,10 @@ import UIKit
 import CoreGraphics
 internal import NashiFontBackend
 
-// The app's own fonts (docs/spec/UIKit/AppFonts.md), whose paths Foundation reads.
-@_silgen_name("_NashiAppFontPaths")
-private func nashiAppFontPaths() -> [String]
-private var fontRegistry: FontRegistry { .shared(appFonts: nashiAppFontPaths) }
 internal import NashiRuntime
 
 @_silgen_name("_NashiFillGlyphOutlines")
 private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
-
-@_silgen_name("_NashiPreferredFont")
-private func nashiPreferredFont(forTextStyle style: UIFont.TextStyle, category: Int) -> UIFont
-
-// Font and localization resolution are deferred until the view is placed in its environment.
-extension Font {
-    private func resolvedUIFont(_ sizeCategory: ContentSizeCategory) -> UIFont {
-        let styles: [String: UIFont.TextStyle] = [
-            "largeTitle": .largeTitle, "title": .title1, "title2": .title2, "title3": .title3,
-            "headline": .headline, "body": .body, "subheadline": .subheadline,
-            "callout": .callout, "footnote": .footnote, "caption": .caption1, "caption2": .caption2
-        ]
-        let weights: [Weight: UIFont.Weight] = [.light: .light, .regular: .regular, .semibold: .semibold, .bold: .bold]
-        if isSystem, let fixedSize {
-            return UIFont.systemFont(ofSize: fixedSize, weight: weights[explicitWeight ?? (emphasis ? .bold : .regular)]!)
-        }
-        let base: UIFont
-        if let fixedSize {
-            base = UIFont(name: name, size: fixedSize) ?? UIFont.systemFont(ofSize: fixedSize)
-        } else {
-            base = nashiPreferredFont(forTextStyle: styles[name]!,
-                                      category: ContentSizeCategory.allCases.firstIndex(of: sizeCategory)!)
-        }
-        if fixedSize != nil {
-            if emphasis || explicitWeight == .bold || explicitWeight == .semibold {
-                return bold(base)
-            }
-            return base
-        }
-        if let explicitWeight {
-            return UIFont.systemFont(ofSize: base.pointSize, weight: weights[explicitWeight]!)
-        }
-        if emphasis, let descriptor = base.fontDescriptor.withSymbolicTraits(.traitBold) {
-            return UIFont(descriptor: descriptor, size: base.pointSize)
-        }
-        return base
-    }
-
-    // A descriptor traps when a family has several bold faces, since which one iOS takes is not observed.
-    // Text renders all the same, in the first of them by PostScript name.
-    private func bold(_ base: UIFont) -> UIFont {
-        guard fontRegistry.lookup(name) != nil, let face = fontRegistry.lookup(base.fontName) else {
-            guard let descriptor = base.fontDescriptor.withSymbolicTraits(.traitBold) else { return base }
-            return UIFont(descriptor: descriptor, size: base.pointSize)
-        }
-        let subfamily = face.subfamily.lowercased()
-        if subfamily.contains("bold") && !subfamily.contains("italic") { return base }
-        guard let variant = fontRegistry.variants(of: face, bold: true, italic: false).first else { return base }
-        return UIFont(name: variant.postScript, size: base.pointSize) ?? base
-    }
-
-    internal func resolved(_ sizeCategory: ContentSizeCategory = .large) -> (font: UIFont, face: FontFace) {
-        let font = resolvedUIFont(sizeCategory)
-        if !isSystem, fixedSize != nil, fontRegistry.lookup(name) != nil,
-           let face = fontRegistry.lookup(font.fontName) {
-            return (font, face)
-        }
-        let bold = font.fontDescriptor.symbolicTraits.contains(.traitBold)
-        return (font, bold ? SystemFontFaces.bold : SystemFontFaces.regular)
-    }
-}
 
 /// Whether the view is in an item of a navigation bar under the dark style.
 internal enum DarkBarItemKey: EnvironmentKey {
@@ -113,15 +48,19 @@ extension Text {
     }
 
     internal func resolvedFont(in environment: EnvironmentValues) -> (font: UIFont, face: FontFace) {
-        var font = (selectedFont ?? environment.font) ?? (environment[ListHeaderKey.self] ? .headline : .body)
-        if emphasis { font = font.bold() }
-        if let weight { font = font.weight(weight) }
-        return font.resolved(environment.sizeCategory)
+        let font = (selectedFont ?? environment.font) ?? (environment[ListHeaderKey.self] ? .headline : .body)
+        return styling.over(environment.textStyling).applied(to: font, weight: weight).resolved(environment.sizeCategory)
     }
 
     @MainActor internal static func measure(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
                                             alignment: TextAlignment, direction: LayoutDirection) -> CGSize {
         layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction).size
+    }
+
+    @MainActor internal static func baselines(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
+                                              alignment: TextAlignment, direction: LayoutDirection) -> TextBaselines? {
+        let lines = layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction).lines
+        return TextBaselines(lines: lines.count, font: font, scale: UIScreen.main.scale)
     }
 
     // A named face falls back to the system font's Latin face, then both to its cascade.
@@ -199,7 +138,7 @@ extension Text {
             }
             for line in wrapped { append(String(line)) }
         }
-        let lineHeight = rounded(font.lineHeight)
+        let lineHeight = font.lineHeight
         guard lineHeight.isFinite, lineHeight > 0 else { return (.zero, []) }
         let count: Int
         if proposal.height.isFinite {
@@ -208,10 +147,15 @@ extension Text {
         } else {
             count = widths.count
         }
+        if count < widths.count, count > 0 {
+            lines[count - 1] = truncatedTail(lines[count - 1], limit: limit, width: width)
+            widths[count - 1] = (width(lines[count - 1]), width(lines[count - 1]))
+        }
         let frames = alignedLineFrames(Array(widths.prefix(count)), lineHeight: lineHeight,
                                        alignment: alignment, direction: direction)
+            .map { CGRect(x: $0.minX, y: rounded($0.minY), width: $0.width, height: rounded(lineHeight)) }
         let boundsWidth = frames.map(\.maxX).max() ?? 0
-        return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: CGFloat(count) * lineHeight), Array(zip(lines, frames)))
+        return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(CGFloat(count) * lineHeight)), Array(zip(lines, frames)))
     }
 
     @MainActor internal static func image(_ text: String, font: UIFont, face: FontFace, rect: CGRect,

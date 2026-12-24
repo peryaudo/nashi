@@ -14,7 +14,7 @@ extension _ViewModifier_Content: LayoutView {
         let child = engine.build(modifier.modifierContent!, node: node.child(0), environment: environment,
                                  revision: modifier.modifierContentRevision)
         return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), isScrollingList: child.isScrollingList, sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight,
-                          draw: { child.render(in: $0, proposal: $1) })
+                          draw: { child.render(in: $0, proposal: $1) }).withBaselines(of: child)
     }
 }
 
@@ -190,7 +190,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 }, zeroSpacingEdges: engine.isBuildingList && child.spacer ? child.zeroSpacingEdges : [], draw: { rect, proposal in
                     child.render(in: placed(childSize(rect.size), in: rect, alignment: alignment, environment: environment),
                                  proposal: CGSize(width: x.proposal(proposal.width), height: y.proposal(proposal.height)))
-                })
+                }).withBaselines(of: child) { placed(childSize($0), in: CGRect(origin: .zero, size: $0), alignment: alignment, environment: environment) }
             }
         case let .padding(insets):
             let left = environment.layoutDirection == .rightToLeft ? insets.trailing : insets.leading
@@ -204,7 +204,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                     child.render(in: CGRect(x: rect.minX + left, y: rect.minY + insets.top,
                                             width: max(0, rect.width - horizontal), height: max(0, rect.height - vertical)),
                                  proposal: CGSize(width: max(0, proposal.width - horizontal), height: max(0, proposal.height - vertical)))
-                })
+                }).withBaselines(of: child) { CGRect(x: left, y: insets.top, width: max(0, $0.width - horizontal), height: max(0, $0.height - vertical)) }
             }
         case let .aspect(ratio, mode):
             let ideal = child.size(CGSize(width: CGFloat.nan, height: CGFloat.nan))
@@ -222,11 +222,11 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 return CGSize(width: height * aspect, height: height)
             }
             return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) },
-                              draw: { child.render(in: $0, proposal: proposed($1)) })
+                              draw: { child.render(in: $0, proposal: proposed($1)) }).withBaselines(of: child)
         case .hidden:
             return ViewLayout(barButton: child.barButton, isHidden: true, count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
                 HiddenLayout.$active.withValue(true) { child.render(in: rect, proposal: proposal) }
-            })
+            }).withBaselines(of: child)
         case let .safe(regions, edges):
             return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
                 guard let host = engine.host, host.window != nil || engine.detachedSheetInsets != nil else { return child.render(in: rect, proposal: proposal) }
@@ -261,7 +261,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 let x = size.width == resting.width ? rect.midX : expanded.midX
                 let y = size.height == resting.height ? rect.midY : expanded.midY
                 return child.render(in: CGRect(x: x - size.width / 2, y: y - size.height / 2, width: size.width, height: size.height))
-            })
+            }).withBaselines(of: child)
         }
     }
 }
@@ -300,7 +300,7 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
                 }
                 merge(&preferences, contentPreferences)
                 return preferences
-            })
+            }).withBaselines(of: base)
         }
         if let members = child.members, inFront || members.count > 1 {
             let decorated = members.enumerated().map { layered($0.element, memberIndex: $0.offset) }

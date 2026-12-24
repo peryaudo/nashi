@@ -6,7 +6,7 @@ alignment of a stack by first and last text baseline. `Text`, the text styles an
 [Text](Text.md), the app's fonts in [AppFonts](../UIKit/AppFonts.md), the metrics of the system font and its
 variants in [UIFontTextStyles](../UIKit/UIFontTextStyles.md), content size categories in
 [UIFontMetrics](../UIKit/UIFontMetrics.md), and stacks in [Layout](Layout.md). What is left out is in
-[the gaps file](../../known-gaps/SwiftUI/CustomFonts.md). The oracle has not run for this area.
+[the gaps file](../../known-gaps/SwiftUI/CustomFonts.md).
 
 ## Sources
 
@@ -97,70 +97,76 @@ These are goldens of `SwiftUI/SystemFont` and `SwiftUI/Text` and are recorded in
   default design unless a golden shows a rule the setting can meet; their glyph shapes are not matched.
 - R4. A custom font never gets synthesized italic or bold (D4).
 
-## Unspecified: confirm with a probe
+## Observed
 
-Widths are recorded with test fonts by name (exact) or in `SystemFont/`-tolerance text records. `UIFont` and
-`NSString.size` in the same probe give the comparison where platforms differ.
+Probes are named without `SwiftUI/CustomFonts/`; those starting `fonts_` are under `SwiftUI/SystemFont/`.
 
 Scaling
 
-- Q1. `custom(_:size:)` under `\.sizeCategory` of `extraSmall`, `large`, `extraExtraExtraLarge` and
-  `accessibilityExtraExtraExtraLarge`: size 17 and a size such as 10 or 100. Candidates: the value of
-  `UIFontMetrics(forTextStyle: .body).scaledValue(for:)`, the point size of its `scaledFont(for:)` (a whole
-  number), or the unrounded ratio. Sizes whose scaled value is no whole number tell them apart.
-- Q2. `relativeTo:` for each of the eleven styles at one category away from `large`: which table each takes.
-  `relativeTo: .body` against `custom(_:size:)`. Records of all styles in one probe.
-- Q3. `fixedSize:` under those categories (expected unchanged, D2), and a text style and
-  `system(size:)` under them: whether `system(size:)` scales.
-- Q4. Size 0, negative, and fractional sizes such as 16.5 (positive ones; the others are outside the bound).
+- O1 (Q1, Q4). `custom(_:size:)` shows the face at the point size of `UIFontMetrics(forTextStyle:).scaledFont(for:)`,
+  the scaled value rounded to a whole number, also at `large`: 16.5 is shown at 17, 0.5 at 1
+  (`custom_scaling_across_categories`, `custom_scaling_odd_sizes`, `custom_positive_size_boundaries`).
+- O2 (Q2). `relativeTo:` scales as that style's metrics do, and `custom(_:size:)` as `.body`
+  (`custom_relative_styles`, `custom_relative_body_against_plain`).
+- O3 (Q3). `fixedSize:` and `system(size:)` do not scale (`custom_fixed_size_categories`,
+  `fonts_sizes_under_categories`).
 
-Names and custom faces
+Names and faces
 
-- Q5. `custom` by family name, by full name, and by the PostScript name of the bold face: which face.
-- Q6. `weight(_:)` of each of the nine values on a custom regular face with a registered bold face: the weight at
-  which the bold face is taken. Also on a custom bold face with `weight(.regular)`: back to regular or kept bold.
-- Q7. `bold()` on a custom regular face and on a custom face without a bold variant.
-- Q8. `italic()` on a custom face without an italic face (expected unchanged, D4).
-- Q9. `monospacedDigit()` on a custom face, whose digits here may already be of one width.
-
-System font
-
-- Q10. The widths of each of the nine weights at one size, by `system(size:weight:)`, against
-  `UIFont.systemFont(ofSize:weight:)`; heights too.
-- Q11. Each design at 17 and 34: width and height of a string with letters and digits, and height against the
-  default design. For `monospaced`, `iii` against `WWW`.
-- Q12. `design: .monospaced` with a weight; `weight: nil` against `.regular`, outside and inside a list header.
-- Q13. `italic()` on the system font and on `body` and `headline`: width and height against the upright form.
-  `italic()` with `bold()`, in both orders.
-- Q14. `monospacedDigit()` on `system(size:)`, on `body` and on `headline`: `111111` against `000000` and against
-  letters; with `bold()` and with `weight(_:)` in both orders.
+- O4 (Q5). A family name, a full name and a PostScript name find the face, in any case of letters
+  (`custom_names_of_faces`, `custom_names_with_other_case`).
+- O5 (Q6). On a custom face, weights `medium` to `black` take the registered bold face and `ultraLight` to `regular`
+  the regular one, from either face of the family (`custom_weights_from_regular_face`,
+  `custom_weights_from_bold_face`).
+- O6 (Q7 to Q9). `bold()` takes the bold face if one is registered and otherwise changes nothing; `italic()` without
+  an italic face and `monospacedDigit()` change nothing (`custom_bold_with_bold_face`,
+  `custom_bold_without_bold_face`, `custom_italic_without_italic_face`, `custom_digits_proportional_face`).
 
 Modifiers and values
 
-- Q15. `bold()`, `italic()` and `monospacedDigit()` on a `View` against the same on `Text` and inside `.font(_:)`;
-  whether a `Text`'s own setting or the outer view's wins; `bold(false)` and `italic(false)` on a `Text` under a
-  view that is bold or italic, and on `Text` after `bold()`.
-- Q16. `bold(false)` against a `Font` that is bold by itself (`headline`, `.body.bold()`).
-- Q17. Equality and hashing: `custom` with equal and different name, size and `relativeTo:`; `custom(_:size:)`
-  against `relativeTo: .body`; `system(size:)` with `weight: nil` against `.regular` and `design: nil` against
-  `.default`; `italic()` and `monospacedDigit()` applied in either order.
-- Q18. `Font.TextStyle.allCases` with its order, recorded whole.
+- O7 (Q15, Q16). On one `Text`, the first of `bold`/`fontWeight` wins, as does the first of `italic`. A `Text`'s own
+  setting wins over a view's, an inner view over an outer one, and `bold(false)` leaves a font that is bold by itself
+  (`custom_bold_and_weight_order`, `custom_inner_and_outer_bold`, `custom_bold_off_against_bold_font`,
+  `fonts_bold_off_on_emphasized_styles`, `fonts_view_modifiers_against_text`). Of a `Font`'s `bold()` and
+  `weight(_:)`, the last wins (`custom_bold_and_weight_order`).
+- O8 (Q17). A `Font` equals another made from the same arguments by the same modifiers in the same order:
+  `weight: nil` is not `.regular`, `design: nil` is not `.default`, and `italic()` twice is not once.
+  `custom(_:size:)` equals `relativeTo: .body` (`custom_font_equality`, `system_font_value_equality`).
+- O9 (Q18). `allCases` lists the styles in the order of D10's declaration (`text_style_all_cases`).
 
 Baselines
 
-- Q19. `HStack(alignment: .firstTextBaseline, spacing: 0)` of two texts of different fonts, one a test font:
-  frames and stack size. Candidates for the guide: the ascender below the top, or that value rounded to the pixel
-  or the point. Sizes whose ascender is no whole number of pixels tell them apart.
-- Q20. The same with texts of two and three lines and `lastTextBaseline`, and a text with `\n`: the guide of
-  line n at n-1 line heights plus the ascender, or another value.
-- Q21. A text beside a color or shape with `frame(height:)`, beside a `Spacer`, and beside an `Image`: bottom at
-  the baseline (D11), and the stack's height where the color then reaches above or below the texts.
-- Q22. A stack of only views without text: the same as `bottom`.
-- Q23. Containers as children: padding, `frame(height:)`, `background`, a `VStack` of two texts (first and last
-  baseline), a nested `HStack` with `center` alignment of two texts, a `ZStack` of two texts.
-- Q24. A custom face with a line gap (Liberation Sans) against BIZ UDGothic.
-- Q25. `ZStack` with `leadingFirstTextBaseline` and `trailingLastTextBaseline`.
-- Q26. A proposed height smaller than the aligned children need, and a child that wraps.
+- O10 (Q19, Q20). A text's first baseline is the face's ascender rounded to the nearest pixel. Line `n` starts at
+  `n-1` line heights rounded up to a pixel, and `n` lines are as high as `n` line heights rounded up
+  (`baseline_first_two_faces`, `baseline_first_fractional_ascenders`, `baseline_first_of_broken_lines`,
+  `baseline_last_of_broken_lines`, `baseline_with_line_gap_face`).
+- O11 (Q21, Q22). A view without text is aligned by its bottom, and the stack is as high as the views so placed
+  (`baseline_beside_short_shapes`, `baseline_beside_tall_shapes`, `baseline_beside_image_and_spacer`,
+  `baseline_stack_without_text`).
+- O12 (Q23, Q25). A container has the topmost first and the bottommost last baseline of its children that have one,
+  through padding, frames and backgrounds; a `ZStack` aligned by a baseline places its children the same way
+  (`baseline_of_column_child`, `baseline_of_centered_row_child`, `baseline_of_layered_child`,
+  `baseline_through_padding_frame_background`, `baseline_layers_of_two_texts`, `baseline_layers_of_broken_lines`,
+  `baseline_layers_with_shape`).
+- O13 (Q26). A text cut by a proposed height ends in an ellipsis, and the stack keeps its own height
+  (`baseline_under_small_proposal`, `baseline_with_wrapping_child`).
+
+System font
+
+- O14 (Q10 to Q14). The oracle's nine weights have nine widths, its digits are proportional and its italic is wider
+  than the upright (`fonts_nine_weights`, `fonts_fixed_digits_sized`, `fonts_italic_forms`). The setting's faces
+  cannot show these ([gaps](../../known-gaps/SwiftUI/SystemFont.md)). All four designs have the default's line
+  height, and only the monospaced one gives `i` and `W` one width (`fonts_four_designs`).
+
+## Not probed
+
+- Which of several bold faces of a family a weight takes (Nashi: the first by PostScript name).
+- Italic faces of a custom family; `fontWeight(_:)` after `bold(false)` on a `Text` (Nashi: the weight applies).
+- A scaled size that rounds to zero; zero, negative and non-finite sizes (`custom(_:size:)` and `relativeTo:` trap,
+  as `system(size:)` does).
+- Where an ellipsis falls in a wrapped last line: a probe with a long paragraph under a height of one and two lines.
+  Nashi ends the last shown line with it, dropping characters until it fits.
+- The multi-line height of system fonts (Nashi: O10).
 
 ## Compilation
 

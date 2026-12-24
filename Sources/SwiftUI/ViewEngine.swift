@@ -449,7 +449,7 @@ internal struct SafeArea {
             let content = text.resolvedContent(in: environment)
             let resolved = text.resolvedFont(in: environment)
             let color = environment.foregroundColor(own: text.foreground)
-            return ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
+            var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
             }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect, _ in
@@ -462,6 +462,8 @@ internal struct SafeArea {
                 }
                 return [:]
             })
+            layout.baselines = { Text.baselines(content, font: resolved.font, face: resolved.face, proposal: $0, alignment: environment.multilineTextAlignment, direction: environment.layoutDirection) }
+            return layout
         }
         if let shape = view as? any Shape {
             var layout = shapeLayout(shape, engine: self, node: node, environment: environment, revision: revision, paint: foregroundPaint(environment), api: "Shape.body")

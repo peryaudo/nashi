@@ -26,10 +26,18 @@ Unless marked "declared", the name has no declaration on the target. "Declared" 
 - Italic Japanese in the system font is drawn upright
   ([UIFontTextStyles](../UIKit/UIFontTextStyles.md) gaps).
 
+## Traps
+
+- A baseline alignment anywhere but in an `HStack` or `ZStack` (`frame(alignment:)`, `overlay`, `background`).
+
+## Added beside the item
+
+- `Color.blue` as a shape style, the system blue, which the baseline probes paint with.
+
 ## Not settled by any probe of this item
 
 - The face shown for a name no font has ([Text](Text.md)).
 - Italic and bold-italic faces of a custom family: `conformance/fonts` has none.
-- Baselines of controls (`Button`, `Toggle`, `TextField`, `Label`), of lists and of hosted UIKit views, and
-  baseline alignment in `frame(alignment:)`, `overlay` and `background`.
+- Baselines through modifiers other than padding, frames, backgrounds and those that only draw or act.
+- Baselines of controls (`Button`, `Toggle`, `TextField`, `Label`), of lists and of hosted UIKit views.
 - Sizes that are zero, negative or not finite.

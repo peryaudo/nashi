@@ -36,6 +36,7 @@ internal func idealDimension(_ value: CGFloat) -> CGFloat {
 }
 
 @MainActor internal func placed(_ size: CGSize, in rect: CGRect, alignment: Alignment, environment: EnvironmentValues) -> CGRect {
+    if alignment.vertical.baseline != .unaligned { nashiUnimplemented("VerticalAlignment.firstTextBaseline outside a stack") }
     let x = environment.layoutDirection == .rightToLeft ? 1 - alignment.horizontal.fraction : alignment.horizontal.fraction
     return CGRect(x: rect.minX + (rect.width - size.width) * x, y: rect.minY + (rect.height - size.height) * alignment.vertical.fraction, width: size.width, height: size.height)
 }
@@ -98,7 +99,12 @@ internal enum dividerAxis {
             let primary = children.filter { !$0.spacer }
             let measured = (primary.isEmpty ? children : primary).map { $0.size(offer) }
             let size = CGSize(width: measured.map(\.width).max() ?? 0, height: measured.map(\.height).max() ?? 0)
-            return (children.map { $0.size(size) }, children.map { _ in size }, size)
+            let answers = children.map { $0.size(size) }
+            var height = size.height
+            if alignment.vertical.baseline != .unaligned {
+                height = ViewLayout.alignedTops(children, sizes: answers, by: alignment.vertical.baseline).height
+            }
+            return (answers, children.map { _ in size }, CGSize(width: size.width, height: height))
         }
         func main(_ size: CGSize) -> CGFloat { axis ? size.width : size.height }
         func cross(_ size: CGSize) -> CGFloat { axis ? size.height : size.width }
@@ -139,33 +145,58 @@ internal enum dividerAxis {
             result[index] = children[index].size(offers[index])
             remaining -= main(result[index])
         }
-        return (result, offers, make(result.map(main).reduce(gapTotal, +), result.map(cross).max() ?? 0))
+        var breadth = result.map(cross).max() ?? 0
+        if axis, alignment.vertical.baseline != .unaligned {
+            breadth = ViewLayout.alignedTops(children, sizes: result, by: alignment.vertical.baseline).height
+        }
+        return (result, offers, make(result.map(main).reduce(gapTotal, +), breadth))
     }
     // A layered stack of one view asks what that view asks (FormControls memo, "Rows that contain text").
     let textSpacing = axis == true ? TextSpacing(row: children.compactMap(\.textSpacing),
                                                   onlyTexts: children.allSatisfy { $0.spacer || $0.textSpacing?.leading != nil })
         : axis == nil && children.count == 1 ? children[0].textSpacing : nil
-    return ViewLayout(count: 1, sizing: { sizes($0).2 }, zeroSpacingEdges: zeroSpacingEdges, textSpacing: textSpacing, draw: { rect, proposal in
+    func frames(in rect: CGRect, proposal: CGSize) -> ([CGRect], [CGSize]) {
         var offer = rect.size
         if axis == true, proposal.height < offer.height { offer.height = proposal.height }
         if axis == false, proposal.width < offer.width { offer.width = proposal.width }
         let (answers, offers, _) = sizes(offer)
-        var preferences: Preferences = [:]
+        let baseline = axis == false ? .unaligned : alignment.vertical.baseline
+        let tops = baseline == .unaligned ? nil : ViewLayout.alignedTops(children, sizes: answers, by: baseline).tops
+        // The baselines place the views; the rest of the alignment places them across.
+        let across = tops == nil ? alignment : Alignment(horizontal: alignment.horizontal, vertical: .top)
         let rtl = environment.layoutDirection == .rightToLeft
         var offset: CGFloat = 0
-        for index in children.indices {
+        let frames = children.indices.map { index in
             let size = answers[index]
-            var childRect = placed(size, in: rect, alignment: alignment, environment: environment)
+            var childRect = placed(size, in: rect, alignment: across, environment: environment)
             if let axis {
                 if axis { childRect.origin.x = rtl ? rect.maxX - offset - size.width : rect.minX + offset }
                 else { childRect.origin.y = rect.minY + offset }
                 offset += axis ? size.width : size.height
                 if index + 1 < children.count { offset += gap(after: index) }
             }
-            merge(&preferences, children[index].render(in: childRect, proposal: offers[index]))
+            if let tops { childRect.origin.y = rect.minY + tops[index] }
+            return childRect
+        }
+        return (frames, offers)
+    }
+    var layout = ViewLayout(count: 1, sizing: { sizes($0).2 }, zeroSpacingEdges: zeroSpacingEdges, textSpacing: textSpacing, draw: { rect, proposal in
+        let (frames, offers) = frames(in: rect, proposal: proposal)
+        var preferences: Preferences = [:]
+        for index in children.indices {
+            merge(&preferences, children[index].render(in: frames[index], proposal: offers[index]))
         }
         return preferences
     })
+    if children.contains(where: { $0.baselines != nil }) {
+        layout.baselines = { size in
+            let frames = frames(in: CGRect(origin: .zero, size: size), proposal: size).0
+            return TextBaselines.combined(zip(children, frames).compactMap { child, frame in
+                child.baselines?(frame.size)?.offset(by: frame.minY)
+            })
+        }
+    }
+    return layout
 }
 
 extension VStack: LayoutView {

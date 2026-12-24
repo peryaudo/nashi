@@ -340,3 +340,13 @@ The answers are in [the Appearance memo](../../spec/SwiftUI/Appearance.md#dark-s
 - Open, not verified against the oracle: the back button under `tint(.red)`; `View.tint(_:)` around a `NavigationStack` traps on
   the target. No probe asks it now.
 - `dark_search_field_points` is quarantined: the oracle's runs did not agree.
+
+## Font probes of SwiftUI/CustomFonts
+
+Five `fonts_` probes fail on glyphs the setting's faces (Liberation Sans, regular and bold, upright and italic) lack:
+
+- `fonts_nine_weights`: the weights share two faces, so `ultraLight`, `thin` and `black` are outside the tolerance.
+- `fonts_fixed_digits_sized`: the face's digits are all of one width, so plain `111111` is wider than the oracle's.
+- `fonts_fixed_digits_styles_and_orders`: `heavy` digits are as wide as regular ones.
+- `fonts_italic_forms` and `fonts_italic_with_bold`: italic advances equal upright ones, so the sizes do not differ.
+

@@ -57,6 +57,7 @@ internal struct BarButton {
     /// keeps across the axis when a rigid child makes it larger than that proposal.
     var draw: @MainActor (CGRect, CGSize) -> Preferences = { _, _ in [:] }
     var finish: @MainActor (Preferences) -> Preferences = { $0 }
+    var baselines: (@MainActor (CGSize) -> TextBaselines?)? = nil
 
     func render(in rect: CGRect, proposal: CGSize? = nil) -> Preferences {
         finish(draw(rect, proposal ?? rect.size))

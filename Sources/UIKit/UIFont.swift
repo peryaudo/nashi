@@ -529,3 +529,7 @@ extension NSString {
         return CGSize(width: width, height: CGFloat(lines.count) * font.lineHeight)
     }
 }
+
+@_silgen_name("_NashiFontFace")
+@usableFromInline
+internal func nashiFontFace(_ font: UIFont) -> AnyObject { font.face }
