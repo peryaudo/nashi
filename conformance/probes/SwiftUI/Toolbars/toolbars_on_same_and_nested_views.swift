@@ -351,4 +351,47 @@ func probe_SwiftUI_Toolbars_toolbars_on_same_and_nested_views(_ r: Recorder) {
     }) { window, _ in
         capture(r, "mounted", journal, window)
     }
+    do {
+        let journal = Journal()
+        mount(NavigationStack {
+            VStack(spacing: 0) {
+                Fill(journal: journal)
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "upper", width: 24) } }
+                Fill(journal: journal, name: "contentSecond")
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "lower", width: 34) } }
+            }
+        }) { window, _ in
+            capture(r, "siblings", journal, window)
+        }
+    }
+    do {
+        let journal = Journal()
+        mount(NavigationStack {
+            VStack(spacing: 0) {
+                Fill(journal: journal)
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "top", width: 20) } }
+                Fill(journal: journal, name: "contentSecond")
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "middle", width: 28) } }
+                Fill(journal: journal, name: "contentThird")
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "bottom", width: 36) } }
+            }
+        }) { window, _ in
+            capture(r, "threeSiblings", journal, window)
+        }
+    }
+    do {
+        let journal = Journal()
+        mount(NavigationStack {
+            VStack(spacing: 0) {
+                Fill(journal: journal)
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "upper", width: 20) } }
+                Fill(journal: journal, name: "contentSecond")
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "lowerInner", width: 26) } }
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "lowerOuter", width: 32) } }
+            }
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "parent", width: 38) } }
+        }) { window, _ in
+            capture(r, "siblingsUnderParent", journal, window)
+        }
+    }
 }

@@ -113,7 +113,8 @@ traps when it is read.
 ### Order and places
 
 - U1. Two items in one trailing placement: is the first declared left of the second? Record x of each, for two `ToolbarItem`s, for a group of
-  three, and for two `toolbar` modifiers on the same and on nested views.
+  three, and for `toolbar` modifiers on the same view, on nested views and on sibling views (two, three, and beside a second modifier and a
+  parent's).
 - U2. `primaryAction`, `confirmationAction`, `destructiveAction`, `automatic` and `topBarTrailing` together, declared in an order unlike that
   list: x of each tells order by declaration from order by placement, and whether they share one shape or several.
 - U3. Whether `confirmationAction` differs from `primaryAction` in shape, fill or size (a filled or tinted plate, a heavier title): frames and
@@ -203,6 +204,7 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 ## Not probed
 
 - The order of `status`, several leading placements and several `status` or `principal` items declared in other orders.
+- The order of items from `toolbar` modifiers on sibling views is asked by `toolbars_on_same_and_nested_views` and not yet recorded.
 - A button with a system-font text label at the bottom, a lone button there whose label is neither text nor image, and a system symbol as a
   label in a shared shape.
 - The mode of two modifiers that disagree (the outer one is used), `large` without a title, and a bottom bar in a tab view or a sheet.
