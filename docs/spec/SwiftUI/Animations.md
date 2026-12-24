@@ -252,7 +252,7 @@ The points between start and end on the target are checked by the unit test `tes
 
 The entries of this area name these, one per group: `compile_animation_curves`, `compile_animation_springs`, `compile_animation_modifiers` (also `animation(_:value:)`),
 `compile_transaction` (the four members and both `withTransaction`), `compile_custom_animation` (with the context, state and vector types),
-`compile_scale_effect` (`scaleEffect` and `UnitPoint`).
+`compile_scale_effect` (`scaleEffect`, with the `UnitPoint` of [Gradients](Gradients.md), whose entries name that area's compile probes).
 
 ## Declarations
 

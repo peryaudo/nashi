@@ -7,6 +7,15 @@ private struct Still: CustomAnimation {
     nonisolated func animate<V: VectorArithmetic>(value: V, time: TimeInterval, context: inout AnimationContext<V>) -> V? { nil }
 }
 
+private func hashed<T: Hashable>(_ value: T) {}
+private func sent<T: Sendable>(_ value: T) {}
+
+/// Compiles only while every custom animation is hashable and sendable by the protocol alone.
+private func inherited<A: CustomAnimation>(_ animation: A) {
+    hashed(animation)
+    sent(animation)
+}
+
 private func total<V: VectorArithmetic>(_ a: V, _ b: V) -> V {
     var sum: V = .zero
     sum = a + b - .zero
@@ -16,6 +25,7 @@ private func total<V: VectorArithmetic>(_ a: V, _ b: V) -> V {
 @MainActor
 func probe_SwiftUI_Animations_compile_custom_animation(_ r: Recorder) {
     let use = { (context: inout AnimationContext<Double>) in
+        inherited(Still())
         let animation = Animation(Still())
         let other: AnimationContext<Double> = context.withState(AnimationState<Double>())
         _ = other
