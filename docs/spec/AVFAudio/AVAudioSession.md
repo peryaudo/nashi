@@ -149,7 +149,8 @@ No rule generates these; the probes record every member (R68):
 
 ## Unspecified: confirm with a probe
 
-The oracle has not run for this area; nothing below is an oracle answer.
+The questions the probes were written for. "Oracle findings" below states the answers and the probes that show them;
+what it does not mention is still open.
 
 - U1. The domains above. Among them whether `allowBluetooth` equals `allowBluetoothHFP`, and whether `init?(rawValue:)` of
   an undeclared number gives nil or a value, per enum.
@@ -193,6 +194,15 @@ The oracle has not run for this area; nothing below is an oracle answer.
 
 ## Not probed
 
+- What sets the far-field bit. Nashi assumes: a successful setting under the default policy with a mode other than
+  `default` or with options, or a speaker override, sets it; a long-form setting clears it. Settled by reading
+  `categoryOptions` after each of these alone in a fresh process, and after each way of going back.
+- A granted sample rate between 8000 and 96000 is taken to be the asked one (recorded at 22050 and 44100), and the buffer
+  takes the largest power of two of frames at most 4096 and at least 32 that the duration holds. Settled by more rates and
+  durations, and by `ioBufferDuration` after a rate alone and after a rate that follows a duration.
+- `recordPermission` of a fresh app; the options read back under `record`, `playAndRecord` and `multiRoute` for each
+  option (Nashi reads them as under the output categories).
+
 - Interruptions, route changes by hardware, media services resets, and the `userInfo` values they carry: they need a
   hardware or system event, which no probe waits for. Their names, keys and raw values are covered by the domains above.
 - `requestRecordPermission(_:)` and `prepareRouteSelectionForPlayback` with a long-form video policy may show a system
@@ -218,6 +228,41 @@ First run, iOS 26.2, with `import AVFAudio` alone:
 - Probes that recorded whole matrices of modes, or of options with input categories, did not agree between runs. The
   cause is not known. Their replacements record only the outcome of each setting.
 
+Answers, iOS 26.2 (the probe that records each is named):
+
+- U1: `domain_error_codes`, `domain_event_enum_values`, `domain_setting_enum_values`, `domain_option_bits`,
+  `domain_port_strings`, `domain_category_mode_strings` and `domain_notification_names_keys` record the values;
+  `allowBluetooth` equals `allowBluetoothHFP`. Every enumeration's `init?(rawValue:)` keeps an undeclared number
+  (`domain_raw_values_undeclared`).
+- U2: `a_fresh_configuration`, `a_fresh_preferences`. U3, U11: one session; each read of the route makes equal, not
+  identical, objects (`shared_identity`).
+- U4, contradicting D8: `ambient` does not report `mixWithOthers`, and the chat modes add no option
+  (`category_each_readback`, `implied_options_chat_modes`). `duckOthers` reports `mixWithOthers` too
+  (`implied_options_ducking`).
+- The bit of `farFieldInput` (262144) reads in `categoryOptions` after some configurations although nothing asked for it
+  (`custom_category_mode_rejected`, `partial_setters_keep`, `set_mode_alone`), and not in others
+  (`category_each_readback`, `activation_playback`, `long_form_policy`).
+- U5, contradicting D7: every option but `farFieldInput` is accepted in every category, and
+  `bluetoothHighQualityRecording` is not read back in output categories. `farFieldInput` alone throws -50 in
+  `NSOSStatusErrorDomain` after the category is applied; with `allowBluetoothHFP` nothing changes
+  (`options_accepted_output_categories`, `option_outcome_with_input`).
+- U6, contradicting D6: every mode is accepted in every category and reads back (`mode_outcome_with_input`,
+  `mode_outcome_without_input`). `gameChat` is missing from `availableModes`.
+- U7: `setCategory(_:)` and `setCategory(_:options:)` keep the mode; `setMode(_:)` keeps the options
+  (`partial_setters_keep`, `set_mode_alone`).
+- U8: a name that is no category or mode throws -50 and changes nothing (`custom_category_mode_rejected`).
+- U9: long-form policies take `playback` with `default` or `moviePlayback` and no option (`long_form_policy`).
+- U10: every activation and deactivation succeeds (`activation_playback`, `activation_input`, `activation_options_passed`).
+- U11, U12, contradicting D16: the built-in microphone is an available input in every category
+  (`available_inputs_by_category`, `a_fresh_route`, `route_types_by_category`, `a_fresh_hardware`).
+- U13, contradicting D14 and D20: channel counts and input gains out of range are kept without an error, a negative output
+  count reading as unsigned 32-bit; the output override succeeds under `playback`. The granted sample rate is held to
+  8000 through 96000, and the buffer to a power of two of frames
+  (`preferred_channels_active`, `input_gain_range`, `output_override`, `preferred_rate_and_buffer`).
+- U15, U16: no notification follows a configuration or activation call (`route_change_on_category`,
+  `route_change_on_activation_and_override`, `interruption_and_media_absent`).
+- U18: `outputVolume` and `currentRoute` deliver an initial observation (`observation_initial_delivery`).
+
 ## Ended the process
 
 - `setCategory(_:mode:policy:options:)` on the shared `AVAudioSession`, in `soloAmbient` with the default mode and
@@ -235,3 +280,4 @@ First run, iOS 26.2, with `import AVFAudio` alone:
   each setter accepts and throws, and the route and hardware values are those the goldens record. Where a value comes from
   the oracle's host, the implementer takes the recorded one, and any member with no record stays a trap.
 - K2. The target posts a notification only where a golden shows the call that posts it.
+- K3. The imported C enumerations are structs, as `UITextField.BorderStyle` is, to keep undeclared raw values.
