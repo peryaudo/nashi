@@ -69,6 +69,16 @@ extension Image {
     }
 }
 
+extension Image {
+    /// The bitmap a tab item takes as it is; a name or a mode of the image's own is not drawn there.
+    var tabPicture: UIImage {
+        guard case let .uiImage(picture) = content.source, content.renderingMode == nil, content.interpolation == nil else {
+            nashiUnimplemented("View.tabItem(_:)")
+        }
+        return picture
+    }
+}
+
 // Name lookup and drawing, for `Image`'s layout.
 extension Image {
     /// An image set of the bundle under the environment's appearance, and nothing for another name: the

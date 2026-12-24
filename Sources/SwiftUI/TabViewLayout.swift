@@ -130,7 +130,7 @@ extension ModifiedContent: TabModifierView where Content: View, Modifier: ViewMo
     if let text = label as? Text {
         if entry.title == nil { entry.title = text }
     } else if let image = label as? Image {
-        if entry.image == nil { entry.image = .picture(image.image) }
+        if entry.image == nil { entry.image = .picture(image.tabPicture) }
     } else if let container = label as? any ContainerView {
         for child in container.children() { readTabLabel(child.view, into: &entry) }
     } else if let modifier = label as? any TabModifierView {

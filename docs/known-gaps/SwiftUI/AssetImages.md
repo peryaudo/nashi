@@ -31,6 +31,8 @@ image.
   the memo's A17.
 - A system symbol given as `Image(uiImage:)` that is a template traps without `renderingMode(.template)`, as does one
   made `alwaysTemplate` and then given `.original` or `nil`.
+- An image made by name, or one with `renderingMode(_:)` or `interpolation(_:)`, as the image of a `tabItem(_:)`
+  traps.
 - `interpolation(.none)` with cap insets or tiling traps.
 - A resampled image of more than 67,108,864 device pixels is filtered as an image view filters it; `.none` traps there.
 - Finding an image set in a bundle other than the main one is not recorded on iOS: `nashi build` makes no second bundle
