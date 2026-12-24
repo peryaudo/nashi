@@ -56,8 +56,15 @@ func headroom(_ value: Float) -> CGGradient? {
     CGGradient(headroom: value, colorSpace: extended, colorComponents: red, locations: [0, 1], count: 2)
 }
 check(headroom(.nan) == nil && headroom(.infinity) == nil, "a non-finite headroom")
+// Probe headroom_solid_channels: the mean byte of solid red at headroom 2 is 230.5.
+let mapped = context()
+mapped.drawLinearGradient(headroom(2)!, start: start, end: end, options: [])
+check((230...231).contains(pixel(mapped, 8, 8)[0]) && pixel(mapped, 8, 8)[1...] == [0, 0, 255], "a headroom of 2")
 if CommandLine.arguments.count > 1 {
-    context().drawLinearGradient(headroom(2)!, start: start, end: end, options: [])
+    // Above headroom 8, a color between SDR white and the headroom is not determined.
+    let bright: [CGFloat] = [2, 0, 0, 1, 2, 0, 0, 1]
+    let beyond = CGGradient(headroom: 16, colorSpace: extended, colorComponents: bright, locations: [0, 1], count: 2)!
+    context().drawLinearGradient(beyond, start: start, end: end, options: [])
     print("returned")
     fatalError()
 }
