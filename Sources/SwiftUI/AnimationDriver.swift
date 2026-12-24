@@ -339,6 +339,8 @@ internal struct AnimatableVector: VectorArithmetic {
         return draw()
     }
 
+    var isInMovingFrame: Bool { frameRects.contains { $0.model != $0.shown } }
+
     /// The rect of the layout that is shown in `rect`: a geometry reader sees the model, not the frame.
     func modelRect(_ rect: CGRect) -> CGRect {
         frameRects.reversed().reduce(rect) { rect, frame in Self.map(rect, from: frame.shown, to: frame.model) }
@@ -399,10 +401,14 @@ extension ViewEngine {
         // An offset moves the rect and animates that itself.
         let moved = animation.offset
         let model = [rect.minX - moved.x, rect.minY - moved.y, rect.width, rect.height].map(Double.init)
-        let values = animation.shown(model, of: node, engine: self, once: true)
-        // A spring may pass zero on the way there; a size does not.
+        // Inside a moving frame the content is laid out anew in each shown rect: it follows, with no
+        // animation of its own.
+        let carried = animation.isInMovingFrame
+        if carried && isRendering && !HiddenLayout.active { node.animated = nil }
+        let values = carried ? model : animation.shown(model, of: node, engine: self, once: true)
+        // Below zero, where a spring may pass, the origin goes on and the size is the magnitude.
         let shown = values == model ? rect : CGRect(x: values[0] + moved.x, y: values[1] + moved.y,
-                                                    width: max(0, values[2]), height: max(0, values[3]))
+                                                    width: abs(values[2]), height: abs(values[3]))
         let across = shown.width == rect.width ? x : AxisConstraint(fixed: shown.width)
         let down = shown.height == rect.height ? y : AxisConstraint(fixed: shown.height)
         return animation.drawing(rect, as: shown) {

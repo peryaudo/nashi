@@ -179,15 +179,17 @@ Both rules below are fitted to the recorded values and agree with all of them (`
   loop advances it while something moves, by as many frames as its schedule has passed, so a late timer does not slow an animation. A host or test can hold the count and
   advance it (`_NashiHoldAnimationClock`, `_NashiAdvanceAnimationClock`); then nothing moves by itself. The target has no virtual clock for the whole process yet: its
   run loop waits in real time, so a probe's wait is a real one.
-- A value that would not be finite on the way is shown as the new value. A size of a moving frame is not below 0, and the content is laid out in the size shown, so that
-  it follows a frame that grows from or shrinks to 0. A negative scale, which a spring passes through on its way to 0, draws the content mirrored.
+- A value that would not be finite on the way is shown as the new value. The content of a moving frame is laid out in the size shown, so that it follows a frame that grows
+  from or shrinks to 0 ("Below zero" for sizes and scales past 0).
 
-## Asked, not yet observed
+## Below zero
 
-No golden answers this yet, and what the target does is not an observation.
+An animation that passes its target may present a size or a scale below 0 (`presented_overshoot_fraction`, an L shape scaled from 1 to 0 and frames shrinking to 0, held
+at 1.5 and 2 times the change).
 
-- What a size or a scale presents below 0: an L shape scaled from 1 to 0 and two frames shrinking to 0, held at 1.5 and 2 times the change (the second mounting of
-  `presented_overshoot_fraction`). The target mirrors the scale and keeps a frame's size at 0.
+- A negative scale mirrors the content about the anchor.
+- A frame's presented origin goes on past the target's, while its size is the magnitude of the presented one: the frame extends right and down from that origin. Content
+  that fills the frame has that size, and content aligned at the top leading corner is at the origin. A `GeometryReader` reads the final size.
 
 ## Not probed
 
@@ -206,7 +208,11 @@ The inputs named would settle each.
 - A spring that follows a curve that has begun to move; a custom animation under a repetition.
 - A spring of a `repeatForever` with autoreverses; a change made in a callback during a pass with another animation.
 - `scaleEffect` in a right-to-left layout (the target mirrors the anchor's x, as it does an offset), over UIKit content such as a control or a navigation stack
-  (trapped) or a shaped tap area (trapped); the pixels of a shape or text scaled up (the target scales what it drew) and of a negative scale (the target mirrors).
+  (trapped) or a shaped tap area (trapped); the pixels of a shape or text scaled up (the target scales what it drew) and of a negative scale.
+- Where content of its own size sits in a frame presented below 0 with any other alignment than top leading: the target aligns it in the rect of the magnitude. A frame of
+  `alignment: .center` around a smaller fixed view, shrinking to 0 and held at 2 times the change, would settle it.
+- A frame modifier inside a moving one whose own size changes too: the target lays the content of a moving frame out anew in each presented rect, so the inner frame
+  takes its final declared size at once. A frame of 20 to 40 inside one of 50 to 100, held at half, would settle it.
 - The frame of a modifier over several views, and views that move because a sibling's size changes: they move at once.
 
 ## How to observe
