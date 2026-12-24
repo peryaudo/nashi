@@ -27,3 +27,8 @@ placeholder (memo E24).
 - A renderer whose writes of state keep the canvas redrawing.
 - Single pixels of antialiased edges, filtered images, gradients, blurs and shadows (PROMPT.md §7.6); probes that differ only there are named here with their largest
   difference once measured.
+
+## Probes waiting for another area
+
+- `SwiftUI/Canvas/size_unproposed_axis` (memo E1) waits for `ScrollView` and `View.fixedSize()`, which the target does not declare. No other setup proposes no size on an
+  axis, so the probe stays failing; `size_proposed` records the answers to zero, finite and unbounded proposals.
