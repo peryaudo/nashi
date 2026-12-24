@@ -120,3 +120,7 @@ three oracle runs disagreed. Its behavior awaits a stable oracle observation.
 after three oracle runs disagreed. The reference variant was repaired to
 record pending state before the fetch, and the spec memo records the stable
 bounding observations after rollback and with the surviving target.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftData/ModelContext.swift`:933: ModelContext.rollback() on a context holding a saved, unchanged model whose row another context removed with delete(_:) and save(): whether the model stays attached.
+- Review finding open, not verified against the oracle: `Sources/SwiftData/BatchDelete.swift`:22: ModelContext.delete(model:where:includeSubclasses:) while a pending insert holds a non-optional reference to a model that matches: what the call and the next save() do.
+- Review finding open, not verified against the oracle: `Sources/SwiftData/BatchDelete.swift`:111: ModelContext.delete(_:) under the cascade rule on a held parent after another context saved a new child for it: whether the child is deleted at save().
