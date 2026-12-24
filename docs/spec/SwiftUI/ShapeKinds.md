@@ -164,5 +164,5 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
   `stroke(_:style:)` and `strokeBorder` keep what `CGContext.setLineDash` does, which traps on them. Would settle: the outlines and pixels for `dash: [.nan]`, `[.infinity, 5]` and a NaN phase.
 - Finite dash patterns with a negative length or none above zero. Drawing strokes them solid, as `CGContext.setLineDash` does; `stroke(style:)` stops with a diagnostic. Would settle: the outlines and
   pixels for `dash: [0]` and `[-5, 5]`.
-- `fixedSize` of a spacer or of a list's rows stops with a diagnostic. Would settle: the frames of `Spacer().fixedSize()` and of a `ForEach` under `fixedSize()` in a `List`.
+- `fixedSize` of a spacer or of a list's rows offers each the unbounded proposal on the fixed axes, as for other views. Would settle: the frames of `Spacer().fixedSize()` and of a `ForEach` under `fixedSize()` in a `List`.
 
