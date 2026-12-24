@@ -3244,6 +3244,20 @@ precondition(germanSize.width > englishSize.width)
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_swiftui_timeline_views(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-timeline-views-") as scratch:
+            executable = Path(scratch) / "timeline-views"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUITimelineViews.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+
     def test_swiftui_overlay_control_frames(self):
         with tempfile.TemporaryDirectory(prefix="nashi-overlay-control-frames-") as scratch:
             executable = Path(scratch) / "overlay-control-frames"

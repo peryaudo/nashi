@@ -148,11 +148,13 @@ extension TimelineView: View where Content : View {
 extension TimelineView: LayoutView where Content : View {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var clock = node.updateValue as? TimelineClock
+        var shown: Date?
         if let old = clock, node.inputRevision != revision, !equal(old.schedule, schedule, structural: true) {
             old.stop()
+            shown = old.date
             clock = nil
         }
-        let timeline = clock ?? TimelineClock(schedule, node: node)
+        let timeline = clock ?? TimelineClock(schedule, node: node, replacing: shown)
         node.updateValue = timeline
         if engine.isRendering {
             // A screen under a pushed one and a host outside a window are off the screen.
@@ -185,8 +187,13 @@ extension TimelineView: LayoutView where Content : View {
     }
 }
 
+// Kept as a node's update value by what a list has to stop when its row is scrolled out.
+@MainActor internal protocol ListViewportObserver: AnyObject {
+    func leftListViewport()
+}
+
 // The dates of one mounted timeline: the one its content shows, and the timer for the next.
-@MainActor private final class TimelineClock {
+@MainActor private final class TimelineClock: ListViewportObserver {
     let schedule: Any
     private(set) var date: Date
     var changed = false
@@ -195,7 +202,8 @@ extension TimelineView: LayoutView where Content : View {
     private var timer: Timer?
     private let entries: AnyIterator<Date>
 
-    init<Schedule: TimelineSchedule>(_ schedule: Schedule, node: ViewNode) {
+    // A schedule without entries, as a paused one, leaves the date that was shown.
+    init<Schedule: TimelineSchedule>(_ schedule: Schedule, node: ViewNode, replacing shown: Date?) {
         let now = Date()
         // On iOS a view of such a schedule never gets through its mount.
         if let periodic = schedule as? PeriodicTimelineSchedule, !(periodic.interval > 0) {
@@ -209,7 +217,7 @@ extension TimelineView: LayoutView where Content : View {
         self.schedule = schedule
         self.node = node
         // The first entry is shown at once, even one still to come.
-        date = entries.next() ?? now
+        date = entries.next() ?? shown ?? now
         upcoming = entries.next()
         advance(to: now)
     }
@@ -238,6 +246,9 @@ extension TimelineView: LayoutView where Content : View {
         advance(to: Date())
         arm()
     }
+
+    // The row is built again, and the clock run again, when it comes back.
+    func leftListViewport() { stop() }
 
     func stop() {
         timer?.invalidate()

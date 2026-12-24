@@ -16,6 +16,12 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/TimelineView.m
 - Pre-rendering for Always On Display, and watchOS behavior.
 - Behavior when the scene is inactive or in the background.
 
+## Waiting for the target
+
+- A virtual clock: the target has none, so a timeline advances with the machine's clock and cannot be advanced by a command.
+- A list builds some kinds of rows whether or not they are in view (a custom view around a control, for one). A timeline in such
+  a row goes on while the row is scrolled out.
+
 ## No documentation page
 
 - `AnimationTimelineSchedule.Entries`: S/animationtimelineschedule/entries did not give a documentation page. The type is known only

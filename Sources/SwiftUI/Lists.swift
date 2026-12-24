@@ -26,6 +26,7 @@ extension HStack: SingleListRow {}
 extension VStack: SingleListRow {}
 extension ZStack: SingleListRow {}
 extension GeometryReader: SingleListRow {}
+extension TimelineView: SingleListRow {}
 
 @MainActor private protocol ListRowWrapper {
     associatedtype WrappedRow: View

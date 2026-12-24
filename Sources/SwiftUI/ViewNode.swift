@@ -170,6 +170,7 @@ internal import NashiRuntime
         mountedOrder = visitOrder
     }
     func leaveListViewport() {
+        (updateValue as? any ListViewportObserver)?.leftListViewport()
         for child in orderedChildren.reversed() { child.leaveListViewport() }
         if isAppearanceNode {
             if let removal { engine?.enqueueRemoval(removal) }

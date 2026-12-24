@@ -148,14 +148,19 @@ The target takes the choice that assumes the least.
 - U10, the exact spacing of a view's `animation` dates with no interval: the target draws the entries of 1/120 s, and raises a
   smaller interval of a view to it.
 - How updates closer than a frame are joined: the target updates 1/120 s after a date, which gives O9.
+- A `TimelineView` in a row of a `List` that is scrolled out of view: the target stops it and, when the row comes back, shows
+  the latest date that has arrived. The content of such a row is a single row, stacked as in O1.
+- A schedule without entries that replaces another one, other than a paused `animation`: the target keeps the shown date, as in
+  O14.
 - Dates that are not finite, and endless past dates of an app's own schedule: the target ends the updates at a date that is not
   finite, and works through past dates 65536 at a time.
 
 ## Target notes
 
 The goal is that updates follow the virtual clock: an entry's time comes when the clock reaches it, and a view that has left the
-screen leaves no timer behind that would keep the app from settling. The target times updates with run-loop timers, which move to
-the virtual clock with `Date()`. An `animation` schedule that is not paused never comes to rest, so waiting for the app to settle
+screen leaves no timer behind that would keep the app from settling. The target has no virtual clock yet, so the first half is
+not met: the dates come from `Date()` and the updates from run-loop timers, and both follow the machine's clock. They are one
+scale (`RunLoopClock`), which is what a virtual clock replaces. An `animation` schedule that is not paused never comes to rest, so waiting for the app to settle
 must not wait for it. This is Nashi's own requirement, not an oracle answer.
 
 ## Ended the process
