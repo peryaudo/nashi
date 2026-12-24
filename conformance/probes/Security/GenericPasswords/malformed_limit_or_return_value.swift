@@ -91,4 +91,39 @@ func probe_Security_GenericPasswords_malformed_limit_or_return_value(_ r: Record
         r.record("after_add_limit_" + name, Int(status))
         wipe([t])
     }
+    // An add with a match limit where the same service and account are taken.
+    let taken = s + ".taken"
+    wipe([taken])
+    r.record("add_taken", add(item([svc: taken, acct: "a", val: bytes("old")])))
+    r.record("add_limit_taken", add(item([svc: taken, acct: "a", val: bytes("new"), limit: 1])))
+    r.record("taken_after", copy(item([svc: taken, retData: true])))
+    wipe([taken])
+    // An add with a match limit and one return key: what a result that held a marker holds after it.
+    let marker = NSString(string: "marker")
+    let returns: [(String, CFString)] = [
+        ("data", kSecReturnData), ("attributes", kSecReturnAttributes),
+        ("ref", kSecReturnRef), ("persistent", kSecReturnPersistentRef),
+    ]
+    for (name, key) in returns {
+        let t = s + ".returning_" + name
+        wipe([t])
+        var result: CFTypeRef? = marker
+        let request = item([svc: t, acct: "a", val: bytes("v"), limit: 1, key as String: true])
+        let status = SecItemAdd(request as CFDictionary, &result)
+        // No bytes of a reference are recorded.
+        var held: Any = "nil"
+        if let value = result {
+            if let text = value as? String, text == "marker" {
+                held = "marker"
+            } else if let fields = value as? [String: Any] {
+                held = fields.mapValues { kind($0) }
+            } else {
+                held = kind(value)
+            }
+        }
+        r.record("returning_" + name, ["status": Int(status), "result": held])
+        var found: CFTypeRef?
+        r.record("after_returning_" + name, Int(SecItemCopyMatching(item([svc: t]) as CFDictionary, &found)))
+        wipe([t])
+    }
 }

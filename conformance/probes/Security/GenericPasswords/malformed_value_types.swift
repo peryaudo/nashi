@@ -98,4 +98,22 @@ func probe_Security_GenericPasswords_malformed_value_types(_ r: Recorder) {
                                     "number": (stored as? NSNumber)?.doubleValue ?? -1])
         wipe([t])
     }
+    // Two numbers with the same low 32 bits under one service.
+    let low = s + ".low_bits"
+    wipe([low])
+    r.record("add_low_seven", add(item([svc: low, acct: 7, val: bytes("small")])))
+    r.record("add_low_beyond", add(item([svc: low, acct: 4294967303, val: bytes("large")])))
+    for (name, account) in [("seven", 7), ("beyond", 4294967303)] {
+        var result: CFTypeRef?
+        let request = item([svc: low, acct: account, retAttrs: true, retData: true])
+        let status = SecItemCopyMatching(request as CFDictionary, &result)
+        let fields = result as? [String: Any]
+        r.record("search_low_" + name, ["status": Int(status),
+                                        "number": (fields?[acct] as? NSNumber)?.int64Value ?? -1,
+                                        "data": describe(fields?[val])])
+    }
+    var all: CFTypeRef?
+    let status = SecItemCopyMatching(item([svc: low, retAttrs: true, limit: kSecMatchLimitAll]) as CFDictionary, &all)
+    r.record("low_bits_all", ["status": Int(status), "count": (all as? [Any])?.count ?? -1])
+    wipe([low])
 }

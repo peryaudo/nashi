@@ -237,6 +237,15 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
   -25303; a return key `false` in the query is accepted; of two faults, the query's class, then its keys, come before
   the second dictionary.
 
+## Inputs added after the recording of limits and numbers
+
+Not answered yet.
+
+- `malformed_limit_or_return_value`: an add with limit 1 where the service and account are taken; an add with a limit and
+  each return key alone, with a result that held a marker.
+- `malformed_value_types`: the accounts 7 and 4294967303 under one service, each added and searched. Until then they are
+  one key, as `SecDbItem.c` hashes the `SInt32` value.
+
 ## Not probed
 
 Each choice below holds until the named inputs are recorded.
