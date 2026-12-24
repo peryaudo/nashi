@@ -45,7 +45,7 @@ an error. `nashi lifecycle memory-warning` sends nothing and reports the unimple
 ## Appearance
 
 `nashi run --appearance light|dark` (default light) gives the app the variable `NASHI_APPEARANCE`, which UIKit reads as
-the device's appearance; a value other than `light` and `dark` ends the app. Request bytes 14 (light) and 15 (dark),
+the device's appearance; a value other than `light` and `dark` ends the app. Request bytes 15 (light) and 16 (dark),
 sent by `nashi set appearance light|dark`, carry no payload and succeed with an empty one; an explicit host server has
 no appearance and answers with an error. Any other value of either command is a usage error, exit 2.
 

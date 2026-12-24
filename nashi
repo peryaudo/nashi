@@ -2365,7 +2365,7 @@ def network_session(root, args):
 
 
 def set_session(root, args):
-    request = {"light": 14, "dark": 15}[args.value]
+    request = {"light": 15, "dark": 16}[args.value]
     if session_request(session_directory(root, args.session), request, f"{args.setting} change"):
         raise ValueError(f"invalid {args.setting} response")
     if args.json or os.environ.get("NASHI_OUTPUT") == "json":
