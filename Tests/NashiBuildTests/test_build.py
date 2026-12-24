@@ -2295,10 +2295,11 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
         results = REPOSITORY / ".build/conform/results" / area
         for name in probes:
             (results / f"{name}.json").unlink(missing_ok=True)
-        run = subprocess.run([REPOSITORY / "tools/conform", "--filter", area, "--no-write"],
-                             capture_output=True, text=True, timeout=HANG_LIMIT)
-        # 1 is "not everything passes"; any other failure is one of the machinery.
-        self.assertIn(run.returncode, (0, 1), run.stdout + run.stderr)
+            # One run for each probe: a filter names one, and the area's others are not built.
+            run = subprocess.run([REPOSITORY / "tools/conform", "--filter", f"{area}/{name}", "--no-write"],
+                                 capture_output=True, text=True, timeout=HANG_LIMIT)
+            # 1 is "not everything passes"; any other failure is one of the machinery.
+            self.assertIn(run.returncode, (0, 1), run.stdout + run.stderr)
         comparator = runpy.run_path(str(REPOSITORY / "tools/comparator/compare.py"))
         for name, counts in probes.items():
             golden = comparator["loads"]((REPOSITORY / "conformance/goldens" / area / f"{name}.json").read_text())
