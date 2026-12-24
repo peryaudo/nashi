@@ -109,7 +109,7 @@ final class LocalNotificationService: @unchecked Sendable {
                      "UNUserNotificationCenter.add(_:withCompletionHandler:): userInfo holds an object that cannot be securely encoded")
         nonisolated(unsafe) let request = request
         queue.async { [self] in
-            // The oracle lists nothing after an empty identifier was added (pending_empty_identifier).
+            // The oracle lists nothing after an empty identifier was added (memo, Q-A2).
             if !request.identifier.isEmpty {
                 let now = now()
                 scheduled.removeAll { $0.request.identifier == request.identifier }
