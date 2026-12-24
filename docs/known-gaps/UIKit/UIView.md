@@ -174,3 +174,11 @@ Every remaining failure was already documented in [CALayer](../QuartzCore/CALaye
 
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:973: UIView.overrideUserInterfaceStyle: the getter on a subview of an overridden view, a dynamic backgroundColor after the view moves into or out of an overridden superview, and the value backgroundColor answers under a dark override.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:518: A layer.backgroundColor written after a dynamic UIView.backgroundColor, in a window whose overrideUserInterfaceStyle was set.
+
+## `isMultipleTouchEnabled`
+
+Open, not verified against the oracle. The target answers false on every new view (D22 of
+[TouchEvents](../../spec/UIKit/TouchEvents.md)) and stores what is set; only the compile probe observes the member. A
+recording would read the default on a new `UIView`, `UIScrollView`, `UIImageView`, `UIControl`, `UISwitch`, `UISlider`,
+`UITextField`, `UIWindow` and the view of a `UIHostingController`, and read it back after setting true and then false.
+A class whose default is true would take a second finger on the simulator that the target drops.

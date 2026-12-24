@@ -83,3 +83,10 @@ item's immediate-completion requirement.
 The default transparent indicator subtrees are modeled for structural snapshots. Showing
 and hiding indicators in response to gestures, flashing, changing their style and explicit
 indicator insets remain outside this area's scope.
+
+## `touchesShouldCancel(in:)`
+
+Open, not verified against the oracle. The target answers `!(view is UIControl)`, from the documentation page (D-drag2 of
+the [memo](../../spec/UIKit/UIScrollView.md#dragging)); only the compile probe observes the member. A recording would
+call it on a detached scroll view with a plain `UIView`, a `UILabel`, a `UIControl`, a `UISwitch`, a `UISlider`, a
+`UITextField` and the scroll view itself.
