@@ -30296,6 +30296,86 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/focused(_:equals:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "TextField.body",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var body: TextField<Label>.Body { get }",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_bodies",
+      "note": "The member has no page under TextField; the page is that of the View requirement. Availability is that of the entry TextField:View."
+    },
+    {
+      "name": "SecureField.body",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var body: SecureField<Label>.Body { get }",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_bodies",
+      "note": "The member has no page under SecureField; the page is that of the View requirement. Availability is that of the entry SecureField:View."
+    },
+    {
+      "name": "Axis.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/trigger_and_axis_values",
+      "note": "The member has no page under Axis; the page is that of the CustomStringConvertible requirement. Availability is that of the entry Axis:CustomStringConvertible."
+    },
+    {
+      "name": "SubmitTriggers.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: Int",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/trigger_and_axis_values",
+      "note": "The member has no page under SubmitTriggers; the page is that of the RawRepresentable requirement. The oracle records Int as the raw type."
     }
   ]
 }
