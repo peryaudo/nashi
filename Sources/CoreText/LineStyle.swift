@@ -84,7 +84,7 @@ private func readAttributes(_ attributes: [NSAttributedString.Key: Any], member:
     func color(_ given: Any?) -> TextColor? {
         guard let given else { return nil }
         if let color = given as? CGColor { return .color(color) }
-        if let object = given as? any TextColorProviding, let color = object._nashiTextColor as? CGColor {
+        if let color = HostTextObjects.color?(given) as? CGColor {
             return .color(color)
         }
         return .other
@@ -125,7 +125,7 @@ private func readAttributes(_ attributes: [NSAttributedString.Key: Any], member:
 private func font(_ value: Any?, member: String) -> CTFont {
     guard let value else { return CTFontCreateWithName("Helvetica", 12, nil) }
     if let font = value as? CTFont { return font }
-    guard let given = (value as? any TextFontProviding)?._nashiTextFont else { nashiUnimplemented(member) }
+    guard let given = HostTextObjects.font?(value) else { nashiUnimplemented(member) }
     return CTFont(face: given.face, size: given.size, matrix: .identity)
 }
 

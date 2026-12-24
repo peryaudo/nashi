@@ -3,7 +3,6 @@
 // UIColor from docs/spec/UIKit/UIColor.md. System color properties are in UIColor+Dynamic.swift.
 
 internal import NashiRuntime
-public import NashiFontBackend
 internal import Glibc
 
 @objc(UIColor)
@@ -17,6 +16,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         quartz = nil
         native = false
         componentAlpha = 0
+        _ = servesCoreText
         super.init()
     }
 
@@ -36,6 +36,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         quartz = Self.makeColor(CGColorSpace.extendedSRGB, [red, green, blue, alpha])
         native = true
         componentAlpha = Self.clampedAlpha(alpha)
+        _ = servesCoreText
         super.init()
     }
 
@@ -75,6 +76,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         quartz = Self.makeColor(CGColorSpace.extendedGray, [white, alpha])
         native = true
         componentAlpha = Self.clampedAlpha(alpha)
+        _ = servesCoreText
         super.init()
     }
 
@@ -107,6 +109,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         quartz = Self.makeColor(CGColorSpace.extendedSRGB, rgb + [alpha])
         native = true
         componentAlpha = Self.clampedAlpha(alpha)
+        _ = servesCoreText
         super.init()
     }
 
@@ -115,6 +118,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         native = name == CGColorSpace.extendedSRGB || name == CGColorSpace.extendedGray
         quartz = native ? Self.makeColor(name!, cgColor.components!) : cgColor
         componentAlpha = cgColor.alpha
+        _ = servesCoreText
         super.init()
     }
 
@@ -123,6 +127,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         native = false
         componentAlpha = 0
         self.dynamicProvider = dynamicProvider
+        _ = servesCoreText
         super.init()
     }
 
@@ -386,9 +391,4 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     open class var darkText: UIColor { fixeddarkText }
     private static let fixedlightText = UIColor(white: 1, alpha: 0.6)
     open class var lightText: UIColor { fixedlightText }
-}
-
-// Core Text takes a UIColor where it takes a CGColor (docs/spec/CoreText/StringAttributes.md).
-extension UIColor: TextColorProviding {
-    public var _nashiTextColor: AnyObject { cgColor }
 }

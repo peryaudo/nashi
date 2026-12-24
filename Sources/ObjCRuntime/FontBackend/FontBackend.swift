@@ -390,15 +390,13 @@ public struct ShapingFeature {
 }
 
 // What an attributed string may hold, besides Core Text's and Core Graphics' own objects, where
-// Core Text takes a font or a color: UIKit's classes, which Core Text cannot name.
-public protocol TextFontProviding {
-    /// Nil for a font Core Text cannot serve.
-    var _nashiTextFont: (face: FontFace, size: CGFloat)? { get }
-}
-
-public protocol TextColorProviding {
-    /// The `CGColor`, which this module does not name.
-    var _nashiTextColor: AnyObject { get }
+// Core Text takes a font or a color: UIKit's classes, which Core Text cannot name. UIKit sets these
+// before it makes the first of either.
+public enum HostTextObjects {
+    /// Nil for what is no font Core Text can serve.
+    public nonisolated(unsafe) static var font: (@Sendable (Any) -> (face: FontFace, size: CGFloat)?)?
+    /// The `CGColor`, which this module does not name; nil for what is no color.
+    public nonisolated(unsafe) static var color: (@Sendable (Any) -> AnyObject?)?
 }
 
 /// One glyph of a shaped string, in font units. `cluster` counts UTF-16 code units.
