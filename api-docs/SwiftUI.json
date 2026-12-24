@@ -25765,7 +25765,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/tertiary-swift.type.property",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": "SwiftUI/Tint/compile_hierarchical_levels"
     },
     {
@@ -25784,7 +25784,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/quaternary-swift.type.property",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": "SwiftUI/Tint/compile_hierarchical_levels"
     },
     {
@@ -25803,7 +25803,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/quinary-swift.type.property",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": "SwiftUI/Tint/compile_hierarchical_levels"
     }
   ]
