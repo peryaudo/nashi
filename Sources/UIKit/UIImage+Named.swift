@@ -40,15 +40,16 @@ enum NamedImages {
 
     static func image(_ name: String, in bundle: Bundle?, traits: UITraitCollection?) -> UIImage? {
         let parts = name.split(separator: "/", omittingEmptySubsequences: false)
+        let bundle = bundle ?? .main
         guard !name.contains("\0"), parts.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." }),
-              let root = (bundle ?? .main).resourceURL else { return nil }
+              let root = bundle.resourceURL else { return nil }
         let key = Key(root: root.path, name: name, dark: traits?.userInterfaceStyle == .dark)
         if let image = found.withLock({ $0[key] }) { return image }
         // An image set answers to its name with `.png` too, before a file of that name does.
         let stem = name.hasSuffix(".png") ? String(name.dropLast(4)) : name
         guard let loaded = catalogImage(name, root: root, dark: key.dark)
             ?? (stem == name ? nil : catalogImage(stem, root: root, dark: key.dark))
-            ?? looseImage(stem, root: root) else { return nil }
+            ?? looseImage(stem, in: bundle) else { return nil }
         return found.withLock {
             if let first = $0[key] { return first }
             $0[key] = loaded
@@ -78,13 +79,15 @@ enum NamedImages {
     }
 
     // Only a PNG file is found without its suffix.
-    private static func looseImage(_ name: String, root: URL) -> UIImage? {
+    private static func looseImage(_ name: String, in bundle: Bundle) -> UIImage? {
         let type = [".jpg", ".jpeg"].first { name.hasSuffix($0) }
         let stem = type.map { String(name.dropLast($0.count)) } ?? name
         let own: CGFloat = stem.hasSuffix("@3x") ? 3 : stem.hasSuffix("@2x") ? 2 : 1
         for (suffix, scale) in [("@3x", 3), ("@2x", 2), ("", own), ("@1x", 1)] {
             let file = stem + suffix + (type ?? ".png")
-            if let data = try? Data(contentsOf: root.appendingPathComponent(file)) {
+            // The bundle's lookup also searches the language directories.
+            if let path = bundle.path(forResource: file, ofType: nil),
+               let data = try? Data(contentsOf: URL(fileURLWithPath: path)) {
                 return UIImage.nashiNamedImage(data: data, scale: scale, mode: .automatic)
             }
         }

@@ -643,6 +643,9 @@ Rules of the target that the recording does not decide:
 - A name part that is empty, `.` or `..`, or a name holding U+0000, finds nothing. Names are
   matched with their case.
 - A file without a suffix has scale 1; `name@1x.png` is tried after `name.png`.
+- A loose file is looked up as `Bundle.path(forResource:ofType:)` looks
+  (`docs/spec/Foundation/Bundle.md`), so also in the language directories. The scale suffixes are
+  tried one after another, each in all of those directories. Not probed: localized image files.
 - A `.jpeg` file is found like a `.jpg` one, only when the name states its suffix.
 - `name` and `name.png` are cached apart, so they give two objects. The target never purges.
 - `init(named:in:with:)` with a configuration, and these initializers on a subclass of

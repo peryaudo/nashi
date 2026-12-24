@@ -3303,6 +3303,9 @@ final class Delegate: UIResponder, UIApplicationDelegate {
         let label = Bundle.main.url(forResource: "label", withExtension: "txt", subdirectory: "Jars/Top")
         let note = Bundle.main.url(forResource: "note", withExtension: "txt")
         let image = UIImage(named: "Apple")
+        for name in ["pear", "pear.png", "Jars/Top/quince", "plum"] {
+            print("loose \\(name) \\(UIImage(named: name).map { "\\($0.size.width) \\($0.scale)" } ?? "nil")")
+        }
         print("note \\(note.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "nil")")
         print("shelf \\(shelf.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "nil")")
         print("label \\(label.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "nil")")
@@ -3322,6 +3325,8 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 (source / name).parent.mkdir(parents=True, exist_ok=True)
                 (source / name).write_text(value)
             (source / "Assets.xcassets/Apple.imageset/a.png").write_bytes(png)
+            (source / "Sources/en.lproj/pear@2x.png").write_bytes(png)
+            (source / "Jars/Top/quince.png").write_bytes(png)
 
             def command(*arguments):
                 result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=scratch,
@@ -3341,8 +3346,9 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                     log = (running / "output.log").read_text()
             finally:
                 os.kill(pid, signal.SIGKILL)
-            self.assertEqual([line for line in log.splitlines() if line.startswith(("shelf ", "label ", "note ", "image "))],
-                             ["note fig", "shelf [1]", "label plum", "image 5.0 7.0 1.0"])
+            self.assertEqual([line for line in log.splitlines() if line.startswith(("loose ", "shelf ", "label ", "note ", "image "))],
+                             ["loose pear 2.5 2.0", "loose pear.png 2.5 2.0", "loose Jars/Top/quince 5.0 1.0",
+                              "loose plum nil", "note fig", "shelf [1]", "label plum", "image 5.0 7.0 1.0"])
 
     def test_resource_compiler_copies_fonts_and_folders(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
