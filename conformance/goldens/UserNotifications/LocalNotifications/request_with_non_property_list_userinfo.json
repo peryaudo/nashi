@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/LocalNotifications/request_with_non_property_list_userinfo",
+  "records": [
+    {
+      "key": "contentKeys",
+      "kind": "value",
+      "value": ["object", "plain"]
+    },
+    {
+      "key": "requestKeys",
+      "kind": "value",
+      "value": ["object", "plain"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0b0c15ec5e27ccb62299db3f5dcd9a5588460f532b7778978e27ce71485339b"
+}
