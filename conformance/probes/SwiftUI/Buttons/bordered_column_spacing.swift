@@ -158,7 +158,7 @@ func probe_SwiftUI_Buttons_bordered_column_spacing(_ r: Recorder) {
         observe(r, VStack {
             Button(action: {}) { Color.red.frame(width: 30, height: 20) }.buttonStyle(.bordered).measured("first")
             Button(action: {}) { Color.red.frame(width: 30, height: 20) }.buttonStyle(.borderedProminent).measured("second")
-            paint(0, 0.5, 0.3).frame(width: 60, height: 20).measured("marker")
+            Text(verbatim: "Sample").measured("text")
             Button("Below") {}.buttonStyle(.bordered).measured("third")
         }.font(face))
     }

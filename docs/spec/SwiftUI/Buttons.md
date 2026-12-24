@@ -93,8 +93,8 @@ Forms, roles and titles
   system red, cancel is the accent (`title_colors_by_role`, `title_colors_dark`, `role_label_shape_colors`). Disabled they are the tertiary
   label whatever the role (`title_colors_disabled`). A `foregroundStyle` around the button or on its label wins over the role's color
   (`role_against_foreground`).
-- A `String` value shows its Markdown marks, as a verbatim `Text` does (`title_markdown_marks`). A key's Markdown is `Text`'s behavior: an
-  earlier recording of this probe had the literal title as wide as the same literal in `Text`, marks removed (`SwiftUI/TextContents`).
+- A `LocalizedStringKey` title styles its Markdown, a `String` value shows its marks (`title_markdown_marks`; the target does not style a key's
+  Markdown, see the gaps file).
 
 Styles
 - A custom style's label is drawn as content outside a button: title and shape are the primary color, also when disabled, and nothing is dimmed
@@ -126,7 +126,7 @@ Bordered styles
   `bordered_dark_scheme`).
 - A template image takes the content color, an original or automatic one its own (`image_label_by_style`).
 - Between bordered buttons and views the default stack spacing is 8; a text's spacing to a neighbor is the text's own
-  (`bordered_row_spacing`; `bordered_column_spacing` records the column with no text in it).
+  (`bordered_row_spacing`, `bordered_column_spacing`).
 
 Shapes and control sizes
 - `automatic` and `capsule` are capsules at every size; `circle` leaves the frame and draws a circle of the smaller side in its middle; a
@@ -140,8 +140,13 @@ Shapes and control sizes
 
 ## Not probed
 
-- The radius of `roundedRectangle` without one: `shape_rounded_default` bounds it at regular size to between 5 and 12 points and at large size
-  to between 12 and 19. The target takes 8 up to regular and 14 from large. Samples at finer offsets would fix it.
+- To be recorded: the radius of `roundedRectangle` without one at each control size. `shape_rounded_default` records, at three pixels per
+  point, how far the platter's edge stands in from the frame on several rows, beside given radii of 8 and 14. The target takes 8 up to regular
+  and 14 from large.
+- To be recorded: `isEnabled` and `controlSize` declared on a `ButtonStyle` or `PrimitiveButtonStyle` itself (`custom_enabled_environment`,
+  `primitive_enabled_environment`); the colors of bar buttons under the bordered styles, a destructive role and a tint
+  (`bordered_content_colors`, `prominent_content_colors`, `bordered_tinted`); and `buttonStyle` on a `NavigationLink`, its frames, colors,
+  what a custom style is given and whether `trigger()` pushes (`style_on_button_itself`).
 - The corner curve of each shape (the target: continuous capsule, circular circle, continuous rounded rectangle).
 - A given radius that is negative (the target: zero) or NaN (the target traps with the member's name).
 

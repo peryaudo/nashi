@@ -25,17 +25,15 @@ https://developer.apple.com/documentation/swiftui. The names below have no decla
 
 ## Public probes left failing
 
+- `title_markdown_marks`: a `LocalizedStringKey` title with Markdown. iOS records the literal forms 90 wide (marks removed, styled), the
+  target 130. It waits for styled Markdown runs in `Text` ([Text gaps](Text.md)).
+- `bordered_column_spacing`: the space between a `Text` in the test face at 20 points and the views around it, which `Text` decides. iOS records
+  4.40 before the text and 6.70 after it, the target 14.15 and 16.44 (the rule of
+  [Text](../../spec/SwiftUI/Text.md) L9 is from the system font). A recording of text beside a color in a custom face at several sizes could
+  settle it.
 - Single pixels at a platter's antialiased corners and in its shading (PROMPT.md §7.6, "Single pixels in a line of an app"), largest
   difference of a sample: `shape_automatic_by_size` 0.255, `shape_nearest_wins` 0.125, `shape_given_radius` 0.039, `shape_without_platter`
   0.020, `shape_rounded_default` 0.016.
-
-## Seen beside buttons, not probed here
-
-- A `LocalizedStringKey` title with Markdown: an earlier recording had it 90 wide where the target gives 130. It waits for styled Markdown in
-  `Text` ([Text gaps](Text.md)).
-- The space between a `Text` in the test face at 20 points and the views around it, which `Text` decides: an earlier recording had 4.40 before
-  the text and 6.70 after it, the target 14.15 and 16.44 (the rule of [Text](../../spec/SwiftUI/Text.md) L9 is from the system font). A recording
-  of text beside a color in a custom face at several sizes could settle it.
 
 ## Behavior not recorded
 

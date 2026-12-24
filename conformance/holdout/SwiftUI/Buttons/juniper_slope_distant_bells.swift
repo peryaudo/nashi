@@ -161,7 +161,7 @@ func probe_SwiftUI_Buttons_juniper_slope_distant_bells(_ r: Recorder) {
                 Button("No", role: .cancel) {}.buttonStyle(.bordered).measured("second")
             }
             VStack {
-                paint(0.4, 0.2, 0.6).frame(width: 70, height: 18).measured("third")
+                Text(verbatim: "Heading").measured("third")
                 Button("Yes") {}.buttonStyle(.borderedProminent).measured("fourth")
                 Button("No", role: .cancel) {}.buttonStyle(.bordered).measured("fifth")
             }

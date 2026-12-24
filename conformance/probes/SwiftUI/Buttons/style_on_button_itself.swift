@@ -90,10 +90,11 @@ private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
 @MainActor
 private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journal(),
                               cells: [(String, [Spot])] = [], steps: Int = 0,
-                              dark: Bool = false) {
+                              dark: Bool = false, prefix: String = "",
+                              lastDrawnStep: Int = .max) {
     let host = UIHostingController(rootView: root
         .environment(\.locale, Locale(identifier: "en_US"))
-        .onPreferenceChange(Frames.self) { journal.frames = $0 })
+        .onPreferenceChange(Frames.self) { if !$0.isEmpty { journal.frames = $0 } })
     let window = UIWindow(frame: UIScreen.main.bounds)
     window.overrideUserInterfaceStyle = dark ? .dark : .light
     defer {
@@ -109,7 +110,12 @@ private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journ
         window.layoutIfNeeded()
         ProbeRunLoop.run(for: 0.05)
         window.layoutIfNeeded()
-        let label = "step" + String(step)
+        let label = prefix + "step" + String(step)
+        if step > lastDrawnStep {
+            // During a push only what was called is recorded.
+            r.record(label + "Log", journal.log)
+            continue
+        }
         if journal.frames.isEmpty { r.record(label + "Frames", journal.frames) }
         else { r.record(label + "Frames", journal.frames, as: .geometry) }
         if !journal.counts.isEmpty { r.record(label + "Counts", journal.counts) }
@@ -135,6 +141,47 @@ private struct PrimitiveNamed: PrimitiveButtonStyle {
     }
 }
 
+private struct LinkStyle: ButtonStyle {
+    let journal: Journal
+    func makeBody(configuration: Configuration) -> some View {
+        journal.values["custom"] = String(configuration.isPressed) + " " + String(configuration.role == nil)
+        return configuration.label.padding(.horizontal, 13)
+    }
+}
+
+private struct LinkTrigger: PrimitiveButtonStyle {
+    let journal: Journal
+    func makeBody(configuration: Configuration) -> some View {
+        journal.values["primitive"] = String(configuration.role == nil)
+        journal.fire = { configuration.trigger() }
+        return configuration.label.padding(.horizontal, 17)
+    }
+}
+
+private struct Links: View {
+    let journal: Journal
+    private var target: some View {
+        Color.white.onAppear { journal.log.append("pushed") }
+    }
+    private var chip: some View {
+        Rectangle().frame(width: 40, height: 20)
+    }
+    var body: some View {
+        journal.advance = { journal.fire?() }
+        return NavigationStack {
+            VStack(spacing: 20) {
+                NavigationLink { target } label: { chip }.measured("unstyledLink")
+                NavigationLink { target } label: { chip }.buttonStyle(.plain).measured("plainLink")
+                NavigationLink { target } label: { chip }.buttonStyle(.bordered).measured("borderedLink")
+                NavigationLink { target } label: { chip }.buttonStyle(.borderedProminent).measured("prominentLink")
+                NavigationLink { target } label: { chip }.buttonStyle(LinkStyle(journal: journal)).measured("customLink")
+                NavigationLink { target } label: { chip }.buttonStyle(LinkTrigger(journal: journal)).measured("primitiveLink")
+            }
+            .onPreferenceChange(Frames.self) { journal.frames = $0 }
+        }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_Buttons_style_on_button_itself(_ r: Recorder) {
     observe(r, VStack(spacing: 20) {
@@ -142,4 +189,9 @@ func probe_SwiftUI_Buttons_style_on_button_itself(_ r: Recorder) {
             .buttonStyle(Named(tag: "direct", width: 5)).measured("directButton")
         Button(action: {}) { Color.red.frame(width: 40, height: 20) }.measured("inheritedButton")
     }.buttonStyle(Named(tag: "container", width: 23)))
+    let links = Journal()
+    observe(r, Links(journal: links), journal: links,
+            cells: ["unstyledLink", "plainLink", "borderedLink", "prominentLink", "customLink", "primitiveLink"]
+                .map { ($0, [Spot.middle, .leadingInset]) },
+            steps: 1, prefix: "link_", lastDrawnStep: 0)
 }

@@ -123,10 +123,87 @@ private let corners: [Spot] = [1.0, 3.0, 5.0, 9.0].flatMap { d in
     [Spot(fx: 0, ox: d, fy: 0, oy: d), Spot(fx: 1, ox: -d - 1, fy: 1, oy: -d - 1)]
 } + [Spot(fx: 0, ox: 1, fy: 0.5, oy: 0), Spot(fx: 0.5, ox: 0, fy: 0, oy: 1)]
 
+// For pixel rows of a picture at three pixels per point, the distance from the frame's leading
+// edge to the platter, taken from how much of each pixel the fill covers. The fill has no red.
+@MainActor
+private func leadingEdges<V: View>(_ r: Recorder, _ root: V, names: [String]) {
+    let journal = Journal()
+    let host = UIHostingController(rootView: root
+        .environment(\.locale, Locale(identifier: "en_US"))
+        .onPreferenceChange(Frames.self) { journal.frames = $0 })
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    window.overrideUserInterfaceStyle = .light
+    defer {
+        window.isHidden = true
+        window.rootViewController = nil
+    }
+    window.rootViewController = host
+    window.makeKeyAndVisible()
+    window.layoutIfNeeded()
+    ProbeRunLoop.run(for: 0.05)
+    window.layoutIfNeeded()
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 3
+    format.opaque = false
+    format.preferredRange = .standard
+    let size = host.view.bounds.size
+    let output = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+        _ = host.view.drawHierarchy(in: host.view.bounds, afterScreenUpdates: true)
+    }
+    let width = Int(size.width) * 3
+    let height = Int(size.height) * 3
+    guard let cg = output.cgImage,
+          let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                  bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+          let data = context.data else {
+        r.record("edgePixelsAvailable", false)
+        return
+    }
+    context.setBlendMode(.copy)
+    context.draw(cg, in: CGRect(x: 0, y: 0, width: width, height: height))
+    let bytes = data.assumingMemoryBound(to: UInt8.self)
+    r.record("edgeFrames", journal.frames, as: .geometry)
+    for name in names {
+        guard let frame = journal.frames[name] else {
+            r.record("edgeMissing_" + name, true)
+            continue
+        }
+        let left = Int((frame[0] * 3).rounded())
+        let top = Int((frame[1] * 3).rounded())
+        let edges = [0, 1, 3, 6, 12].map { row -> Double in
+            var uncovered = 0.0
+            for x in left..<(left + 90) {
+                uncovered += Double(bytes[(top + row) * context.bytesPerRow + x * 4]) / 255
+            }
+            return uncovered / 3
+        }
+        r.record("edges_" + name, edges, as: .geometry)
+    }
+    withExtendedLifetime(context) {}
+}
+
 @MainActor
 func probe_SwiftUI_Buttons_shape_rounded_default(_ r: Recorder) {
     observe(r, VStack(spacing: 12) {
         Button(action: {}) { Color.clear.frame(width: 90, height: 30) }.buttonBorderShape(.roundedRectangle).measured("regularOne")
         Button(action: {}) { Color.clear.frame(width: 90, height: 60) }.buttonBorderShape(.roundedRectangle).controlSize(.large).measured("largeOne")
     }.buttonStyle(.borderedProminent), cells: ["regularOne", "largeOne"].map { ($0, corners) })
+    leadingEdges(r, VStack(spacing: 8) {
+        Button(action: {}) { Color.clear.frame(width: 90, height: 30) }
+            .buttonBorderShape(.roundedRectangle).controlSize(.mini).measured("mini")
+        Button(action: {}) { Color.clear.frame(width: 90, height: 30) }
+            .buttonBorderShape(.roundedRectangle).controlSize(.small).measured("small")
+        Button(action: {}) { Color.clear.frame(width: 90, height: 30) }
+            .buttonBorderShape(.roundedRectangle).controlSize(.regular).measured("regular")
+        Button(action: {}) { Color.clear.frame(width: 90, height: 30) }
+            .buttonBorderShape(.roundedRectangle).controlSize(.large).measured("large")
+        Button(action: {}) { Color.clear.frame(width: 90, height: 30) }
+            .buttonBorderShape(.roundedRectangle).controlSize(.extraLarge).measured("extraLarge")
+        Button(action: {}) { Color.clear.frame(width: 90, height: 30) }
+            .buttonBorderShape(.roundedRectangle(radius: 8)).measured("radius8")
+        Button(action: {}) { Color.clear.frame(width: 90, height: 30) }
+            .buttonBorderShape(.roundedRectangle(radius: 14)).measured("radius14")
+    }.buttonStyle(.borderedProminent),
+    names: ["mini", "small", "regular", "large", "extraLarge", "radius8", "radius14"])
 }

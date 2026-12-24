@@ -90,7 +90,7 @@ private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
 @MainActor
 private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journal(),
                               cells: [(String, [Spot])] = [], steps: Int = 0,
-                              dark: Bool = false) {
+                              dark: Bool = false, prefix: String = "") {
     let host = UIHostingController(rootView: root
         .environment(\.locale, Locale(identifier: "en_US"))
         .onPreferenceChange(Frames.self) { journal.frames = $0 })
@@ -109,7 +109,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journ
         window.layoutIfNeeded()
         ProbeRunLoop.run(for: 0.05)
         window.layoutIfNeeded()
-        let label = "step" + String(step)
+        let label = prefix + "step" + String(step)
         if journal.frames.isEmpty { r.record(label + "Frames", journal.frames) }
         else { r.record(label + "Frames", journal.frames, as: .geometry) }
         if !journal.counts.isEmpty { r.record(label + "Counts", journal.counts) }
@@ -151,8 +151,50 @@ private struct Panel: View {
     }
 }
 
+private func sizeName(_ size: ControlSize) -> String {
+    switch size {
+    case .mini: return "mini"
+    case .small: return "small"
+    case .regular: return "regular"
+    case .large: return "large"
+    case .extraLarge: return "extraLarge"
+    @unknown default: return "other"
+    }
+}
+
+private struct Aware: PrimitiveButtonStyle {
+    let journal: Journal
+    let key: String
+    @Environment(\.isEnabled) private var enabled
+    @Environment(\.controlSize) private var size
+    func makeBody(configuration: Configuration) -> some View {
+        journal.values[key] = String(enabled) + " " + sizeName(size)
+        return configuration.label.padding(0)
+    }
+}
+
+private struct AwarePanel: View {
+    let journal: Journal
+    @State private var changed = false
+    var body: some View {
+        journal.advance = { changed = true }
+        let chip = Color.blue.frame(width: 20, height: 20)
+        return VStack {
+            Button(action: {}) { chip }.buttonStyle(Aware(journal: journal, key: "untouched"))
+            Button(action: {}) { chip }.buttonStyle(Aware(journal: journal, key: "outside"))
+                .disabled(true).controlSize(.large)
+            Button(action: {}) { chip }.controlSize(.small).disabled(true)
+                .buttonStyle(Aware(journal: journal, key: "onButton"))
+            Button(action: {}) { chip }.buttonStyle(Aware(journal: journal, key: "changing"))
+                .disabled(changed).controlSize(changed ? .mini : .regular)
+        }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_Buttons_primitive_enabled_environment(_ r: Recorder) {
     let journal = Journal()
     observe(r, Panel(journal: journal), journal: journal, steps: 1)
+    let own = Journal()
+    observe(r, AwarePanel(journal: own), journal: own, steps: 1, prefix: "styleOwn_")
 }
