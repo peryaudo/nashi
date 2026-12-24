@@ -41,3 +41,4 @@ Under an accessibility client (the memo, "Under an accessibility client" and "No
 - A label from a `LocalizedStringKey` with markdown keeps the markup, as `Text` does on the target; the oracle reads it
   without.
 - Text frames follow the target's fonts.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/AccessibilityElements.swift`:152: Under an accessibility client, the frame of the element of a `Button` whose label holds a color or shape behind or over its text (`Button {} label: { Text(..).padding().background(..) }`), with and without an accessibility modifier on the button, is open, not verified against the oracle.
