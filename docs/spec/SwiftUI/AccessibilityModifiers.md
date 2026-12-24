@@ -114,3 +114,35 @@ app recorded by the scenario runner).
   element), and whether one written on a stack reaches the children.
 - **U12, frames.** The frame of an element that is not a view, under padding, offset and in a scroll view.
 - **U13, updates.** A label, value, trait or hidden flag that depends on `@State`: the tree after the state changes.
+
+## Probe coverage
+
+The public probes are under `conformance/probes/SwiftUI/AccessibilityModifiers/`. They all run in a host window without
+an accessibility client. The answers under a client need the standalone app recording named above; no probe gives them.
+
+Each behavior probe records, per variant, every view under the hosting view that has a tag, is an element or holds a
+label, value, trait or element list, with its frames; some also record the snapshot of the hosting view. The target
+declares no `UIViewRepresentable`, so written values are read from the views that SwiftUI hosts for `Toggle` and `Slider`.
+The four `representable_…` probes read a `UIView` of their own and wait for that type
+([known gaps](../../known-gaps/SwiftUI/AccessibilityModifiers.md)).
+
+| Question | Public probes |
+|---|---|
+| Declarations | the seven `compile_…` probes |
+| U1, U2 | `carrier_text`, `carrier_image`, `carrier_color`, `carrier_shape`, `carrier_stack`, `carrier_button`, `carrier_toggle`, `carrier_slider`, `representable_written_properties` |
+| U3 | `single_property_from_nothing`, `single_property_on_toggle` |
+| U4 | `repeated_writes_on_toggle`, `writes_over_builtin_strings`, `modified_content_chain`, `representable_written_properties` |
+| U5 | `label_string_overloads`, `value_string_overloads`, `hint_string_overloads_on_text`, `representable_string_values` |
+| U6 | `trait_bits_on_text`, `trait_bits_on_button`, `trait_bits_on_toggle`, `representable_trait_bits`, `trait_removal`, `trait_add_remove_order` |
+| U7 | `hidden_leaf_and_stack`, `hidden_false_overrides`, `representable_hidden_and_elements` |
+| U8 | `element_ignore` |
+| U9 | `element_combine_pairs`, `element_combine_counts` |
+| U10 | `element_contain` |
+| U11 | `identifier_and_hint_read_back` (waits for `UIAccessibilityIdentification`) |
+| U12 | `element_frames_under_layout` (its scrolling container is a `List`) |
+| U13 | `state_dependent_writes` |
+| Value types | `trait_constants_relations`, `trait_set_operations`, `trait_set_mutations`, `child_behavior_equality` |
+
+The holdout covers repeated and empty writes, hint strings, trait addition and removal, the trait bits of seven
+constants, hidden flags, the three child behaviors, a state change, the set operations and writes on a shape, a padded
+control and a `Text`.
