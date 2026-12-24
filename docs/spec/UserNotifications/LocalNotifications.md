@@ -232,10 +232,18 @@ Source: the oracle run of request 001798077275436-00790079. Public probes, now d
   Precondition: every object in `userInfo` can be securely encoded. `request_with_non_property_list_userinfo` stops
   before the call, and `pending_returned_objects` adds property-list values. This answers that part of Q-C3.
 
+## The state of the oracle's app
+
+The public goldens of this area that record the authorization status hold 2, `authorized` (oracle runs of 2026-12-23).
+The device kept an authorization that no probe of this area requested. So what they record for Q-A1 to Q-A3 and Q-D1
+to Q-D5 is the behavior of an authorized app, not of one without authorization. The behavior in the undetermined and
+denied states is not observed: the sentences above that take it from these answers have no source. A probe host in the
+fresh state records status 0, which differs from these goldens in that key.
+
 ## Probe coverage
 
 The area has 74 public probes, 13 of them compile probes. `delivered_replacement_by_identifier` asks the replacement
-half of Q-D3 and has no golden yet. The place of a replaced entry in a list of two is not asked: the three runs of the
+half of Q-D3. The place of a replaced entry in a list of two is not asked: the three runs of the
 probe that recorded it did not agree. The holdout covers content defaults, stored texts and `userInfo`,
 copies, equality, sound names and identifier constants, presentation option arithmetic, interval and calendar triggers,
 adding, listing and removing requests in both call forms, and delivery with and without a delegate method.
