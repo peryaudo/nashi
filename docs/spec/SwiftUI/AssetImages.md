@@ -9,8 +9,14 @@ name is in [UIImage](../UIKit/UIImage.md), "Images of the app's bundle", and the
 
 ## Scope
 
-What must match: sizes, frames and sample points (colors of the drawn result at chosen places). At most 50 public
-probes. The by-name lookup in the app's bundle is recorded by an app of this item's own.
+What must match: sizes, frames and sample points (colors of the drawn result at chosen places). Whether an image is
+found, its size, scale, orientation, layout and tint are as recorded. The by-name lookup in the app's bundle is recorded
+by an app of this item's own. The public probe set is closed.
+
+A reduced image is drawn by the nearest general filter that Nashi has. A probe that differs only by single pixels of a
+reduced or enlarged image stays failing with its golden, and the gaps file names it with its largest difference
+(PROMPT.md §7.6, "Single pixels in a line of an app"). No table of values taken from a golden goes under `Sources/`.
+The color of an area of one color is not a single pixel and matches.
 
 The code of the area is in `Sources/SwiftUI/AssetImages.swift`; a shared file holds no more than a line that calls it.
 Every public probe that passes on main must still pass.
@@ -148,8 +154,14 @@ Public probes of `SwiftUI/AssetImages`. Each name in parentheses is one of them.
   The one-axis records give the spread; the two-axis record gives how the x and y offsets pair.
 - A18: an image at its own size on the screen of scale 3 is sampled as a resizable one: bilinearly without a level
   and with `.high`, nearest with `.none` (`interpolation_without_resizable`).
+- A19: in the label of a `Button` under `tint` and of an untinted `NavigationLink`, an image with no explicit mode (an
+  automatic `UIImage`, also after `renderingMode(nil)`) and an `alwaysOriginal` `UIImage` draw their own pixels
+  (`named_template_and_original`, whose name is from an earlier form).
+- A7, with a name that finds nothing (a loose file of a directory bundle): when state replaces the name, the body of a
+  child that stores the `Image` runs again at each change (`name_replaced_by_state`). When the parent builds an equal
+  image anew, that body ran again at the first of two changes and not at the second (`name_same_value_reassigned`).
 
-## Unspecified: confirm with a probe
+### The app's lookup
 
 The launch of `Tests/AssetImagesApp` (`recorded-launch.json`) records the lookup in the app's bundle, on a screen of
 scale 3:
@@ -169,73 +181,26 @@ scale 3:
   `scaledToFit()` without `resizable()` keeps 12 by 8. An enlarged pair of pixels is mixed without a level and at
   `.low`, `.medium` and `.high` alike, and not at `.none`.
 
-### Controls
+## Unspecified: confirm with a probe
 
-- A19. An image with no explicit mode (an automatic `UIImage`, and after `renderingMode(nil)`) in the label of a
-  `Button` under `tint` or an untinted `NavigationLink`: its own pixels, or a template in the tint or accent; and the same for an `alwaysOriginal`
-  `UIImage` (`named_template_and_original`, whose name is from an earlier form). Recorded: all of them draw their own
-  pixels, in both controls, under a tint.
+None of the following is recorded. The probe set is closed, so each is settled, if ever needed, by the stated record in
+an app or a later item.
 
-### Lookup by name
-
-- A1. Whether `Image(name)` finds what `UIImage(named:)` finds ([UIImage](../UIKit/UIImage.md) records that side only):
-  a set by name and by `name.png`, a set in a folder with and without a namespace, a loose PNG file, a set and a file of
-  one name. Log the frame and a corner color for each.
-- A2. The size: pixels over the scale of the variant taken, for a set of one scale (1x only, 2x only) on a screen of
-  scale 3, or another size.
-- A3. Which appearance and scale follow the view's environment: a light and dark set under `colorScheme(.dark)` on a
-  subtree of a light app, against the system's appearance; a set under a changed `displayScale`. The candidates are the
-  environment's value and the screen's or application's.
-- A4. A bundle: `bundle: nil` against `Bundle.main`; a name that only another bundle has, asked with that bundle and
-  with `nil`; a name that only the main bundle has, asked with the other bundle (nothing, or the main one's).
-- A5. A name that finds nothing: zero size or another; with and without `resizable()` and a fixed frame; whether it
-  takes default spacing in a stack; with `scaledToFit()`. Candidates: an empty view of size zero, a view that keeps the
-  offered size, or no view at all.
-- A6. Equality: `Image("a") == Image("a")`; with `bundle: nil` against `.main`; against `Image(uiImage:)` of the same
-  set; two images that differ only in rendering mode or interpolation.
-- A7. Whether a change of the name by state changes frames, and the `body` count of a child that stores the `Image`.
-
-### Scaling
-
-- A8. A named image with `resizable()`, then `scaledToFit()`, `scaledToFill()` and `aspectRatio(2, …)` in frames wider
-  and taller than the image: the image's frame and the size the parent sees.
-- A9. `scaledToFit()` and `scaledToFill()` without `resizable()`, and on a view that is not an image (a color, a fixed
-  frame): the size kept, or a ratio imposed. Without an ideal size the ratio taken is the question.
-- A10. The `CGSize` form against the `CGFloat` form of the same ratio: equal frames or not. Zero and negative components
-  are degenerate input.
-- A11. Under `.fill`, the color sampled just outside the frame: the image (not clipped) or the background.
-
-### Rendering mode
-
-- A12. The color of a template: the foreground style of the environment, the tint, or the label color when neither is
-  set; and in a button's label, with and without `tint`.
-- A13. Partly transparent pixels of a template: the source alpha kept (and multiplied by the style's), or full color.
-- A14. Precedence: a set with the template intent with `.original`, a set with the original intent with `.template`, a
-  set with no intent (which is drawn as which), a `UIImage` of `alwaysTemplate` with `.original`, `renderingMode(nil)`
-  after `.template` (the asset's own mode, or unchanged), and two calls in a row (first or last wins).
-- A15. Whether the mode survives a later `resizable()` and an earlier one equally.
-
-### Interpolation
-
-- A16. The default: which of the four levels the pixels of a plain `resizable()` image equal, for a 2 by 2 image of four
-  colors scaled to a large frame; sample on and between the source pixel centers and at the edges.
-- A17. Whether `low`, `medium` and `high` differ from one another at those points, when scaling up and when scaling down.
-- A18. Whether the level applies to an image that is not resizable but still resampled (a 1x image on a screen of scale
-  3), and whether `interpolation` before and after `resizable()` give the same pixels.
-
-## Not probed
-
-- `.high` reducing by more than 10, and two axes reduced by different factors. Bar rows at 60 to 3 and a two-axis
-  pattern reduced 60 by 60 to 30 by 12 would settle them; the target keeps the spread of one source pixel and spreads
+- A3, scale: which scale of a set is taken under a changed `displayScale`, the environment's or the screen's. A catalog
+  set drawn in an app under a changed value tells them apart; `EnvironmentValues.displayScale` is not declared.
+- A4, another bundle with a catalog: whether its image set is found when asked with that bundle, and whether `nil` then
+  finds it or nothing. It takes a second bundle with a catalog Xcode compiled, which `nashi build` does not make; the
+  target looks in that bundle as it does in the main one.
+- A7, a found image: the body counts and frames when state changes the name of an image set that is found.
+- A10, degenerate ratios: a zero, negative or non-finite component. Logging the frame for each would tell an ignored
+  ratio from an empty or an unbounded one.
+- A17, `.high` reducing by more than 10, and two axes reduced by different factors. Bar rows at 60 to 3 and a two-axis
+  pattern reduced 60 by 60 to 30 by 12 would tell them apart; the target keeps the spread of one source pixel and spreads
   each axis by its own factor.
-- An image set found in a bundle other than the main one. It takes a second bundle with a catalog Xcode compiled, which
-  `nashi build` does not make; the target looks in that bundle as it does in the main one.
-- A catalog set with no intent or the original intent in the label of a control: the probes' host has no catalog, and
-  the app has no control. Lines of an app that draws `Tile` and `Kept` in a `Button` and a `NavigationLink` would
-  settle it. A19 asks the same of an automatic `UIImage`, which is not known to answer for a set.
-- A3's scale: no found image can be made by name in the probes' host, and `EnvironmentValues.displayScale` is not
-  declared. A catalog set drawn under a changed `displayScale` in an app would settle it.
-- `interpolation(.none)` with cap insets or tiling, which traps on the target; `resizable(capInsets:)` with `.high`,
-  `.low` or `.medium` is drawn as an image view draws it. Samples of a capped image per level would settle both.
-- The accessibility label of an image made by name, and its localization (D1). A label read through the snapshot's
-  `accessibility` entry, for a name with and without a translation, would settle it.
+- A19, a catalog set with no intent or the original intent in the label of a control: its own pixels, or a template in
+  the tint. Lines of an app that draws `Tile` and `Kept` in a `Button` and a `NavigationLink` would tell them apart; the
+  record of an automatic `UIImage` is not known to answer for a set.
+- `interpolation(.none)` with cap insets or tiling, which traps on the target, and `resizable(capInsets:)` with `.high`,
+  `.low` or `.medium`, which is drawn as an image view draws it. Samples of a capped image per level would settle both.
+- D1, the accessibility label of an image made by name, and its localization: a label read through the snapshot's
+  `accessibility` entry, for a name with and without a translation.
