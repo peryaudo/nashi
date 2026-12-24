@@ -1,0 +1,38 @@
+{
+  "probe": "CryptoKit/Hashes/hmac_md5_key_lengths",
+  "records": [
+    {
+      "key": "key1",
+      "kind": "value",
+      "value": "cf7c1001712b81bdadf7af607c10a23b"
+    },
+    {
+      "key": "key20",
+      "kind": "value",
+      "value": "edbf2a297a4e826487c76724e7126f95"
+    },
+    {
+      "key": "key63",
+      "kind": "value",
+      "value": "3d58bf6d6a56e54a2bcd55cf16e87b80"
+    },
+    {
+      "key": "key64",
+      "kind": "value",
+      "value": "01e421375b249b9dd00b779b63c142bb"
+    },
+    {
+      "key": "key65",
+      "kind": "value",
+      "value": "1e663c7a873674a02cadfd6ddfcd3361"
+    },
+    {
+      "key": "key200",
+      "kind": "value",
+      "value": "f1c70992bd4ad24a1df3eed7c08fe6cd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f15c1e6e7a361be9ad174dcf54277a9c616213897a0ae2f65a7c63d95bd91b7"
+}
