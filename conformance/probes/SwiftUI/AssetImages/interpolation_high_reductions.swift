@@ -154,11 +154,46 @@ private func observeReductions(_ r: Recorder, _ cells: [Cell], vertical: Set<Str
     ProbeRunLoop.run(for: 0.05)
     window.layoutIfNeeded()
     r.record("frames", journal.frames, as: .geometry)
-    for cell in cells {
-        let along = (0..<cell.pixels).map { (Double($0) + 0.5) / Double(cell.pixels) }
-        let points = along.map { vertical.contains(cell.name) ? (0.5, $0) : ($0, 0.5) }
-        capturePixels(r, "row", host.view, cells: [cell.name], frames: journal.frames, points: points)
+    // One drawing of the window at its three device pixels per point serves every cell.
+    let scale = 3
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = CGFloat(scale)
+    format.opaque = false
+    format.preferredRange = .standard
+    let size = host.view.bounds.size
+    let output = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+        host.view.drawHierarchy(in: host.view.bounds, afterScreenUpdates: true)
     }
+    let width = Int(size.width) * scale
+    let height = Int(size.height) * scale
+    guard let cg = output.cgImage,
+          let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                  bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+          let data = context.data else {
+        r.record("pixelsAvailable", false)
+        return
+    }
+    context.setBlendMode(.copy)
+    context.draw(cg, in: CGRect(x: 0, y: 0, width: width, height: height))
+    let bytes = data.assumingMemoryBound(to: UInt8.self)
+    for cell in cells {
+        guard let frame = journal.frames[cell.name] else {
+            r.record("missing_" + cell.name, true)
+            continue
+        }
+        let values = (0..<cell.pixels).map { step -> [Double] in
+            let along = (Double(step) + 0.5) / Double(cell.pixels)
+            let turned = vertical.contains(cell.name)
+            let x = Int(((frame[0] + (turned ? 0.5 : along) * frame[2]) * Double(scale)).rounded(.down))
+            let y = Int(((frame[1] + (turned ? along : 0.5) * frame[3]) * Double(scale)).rounded(.down))
+            guard x >= 0, x < width, y >= 0, y < height else { return [] }
+            let offset = y * context.bytesPerRow + x * 4
+            return (0..<4).map { Double(bytes[offset + $0]) / 255 }
+        }
+        r.record("rowSamples_" + cell.name, values, as: .sample)
+    }
+    withExtendedLifetime(context) {}
 }
 
 @MainActor
@@ -168,6 +203,16 @@ func probe_SwiftUI_AssetImages_interpolation_high_reductions(_ r: Recorder) {
         for position in positions {
             cells.append(Cell(name: "bar\(position)to\(pixels)",
                               image: gray(60) { x, _ in x == position ? 255 : 0 }.interpolation(.high), pixels: pixels))
+        }
+        cells.append(Cell(name: "stepTo\(pixels)",
+                          image: gray(60) { x, _ in x >= 30 ? 255 : 0 }.interpolation(.high), pixels: pixels))
+    }
+    // Further factors, with several bars far enough apart not to meet, so each row shows several phases.
+    for pixels in [54, 48, 40, 36, 24, 18, 15, 12, 10] {
+        for (tag, positions) in [("threeBars", [10, 31, 52]), ("twoBars", [17, 38])] {
+            cells.append(Cell(name: "\(tag)To\(pixels)",
+                              image: gray(60) { x, _ in positions.contains(x) ? 255 : 0 }.interpolation(.high),
+                              pixels: pixels))
         }
         cells.append(Cell(name: "stepTo\(pixels)",
                           image: gray(60) { x, _ in x >= 30 ? 255 : 0 }.interpolation(.high), pixels: pixels))

@@ -20,11 +20,8 @@ these names is declared on the target. The names are on https://developer.apple.
 ## Public probes that fail on the target
 
 - `interpolation_downscale`, `interpolation_high_reductions`: `.high` on a reduced image traps
-  (`Image.interpolation(_:) .high reducing`). The records give the filter at the factors 2, 20 to 7 and 10 only, not
-  how its width follows the factor ([the memo](../../spec/SwiftUI/AssetImages.md), A17).
-
-- `named_template_and_original`: `View.tint(_:)` above a `NavigationStack` and on a `NavigationLink` traps
-  ([Shapes](Shapes.md)).
+  (`Image.interpolation(_:) .high reducing`). The records read so far give the filter at the factors 2, 20 to 7 and 10
+  only, not how its width follows the factor ([the memo](../../spec/SwiftUI/AssetImages.md), A17).
 
 ## Not covered inside the goal
 

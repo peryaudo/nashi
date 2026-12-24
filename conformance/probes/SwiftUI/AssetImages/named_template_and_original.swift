@@ -130,22 +130,23 @@ private func bitmap(_ width: Int, _ height: Int, scale: CGFloat = 1,
 @MainActor
 func probe_SwiftUI_AssetImages_named_template_and_original(_ r: Recorder) {
     let tint = Color(UIColor(red: 0.9, green: 0.5, blue: 0.1, alpha: 1))
-    // No explicit mode: does a control's label draw the pixels, or a template of them?
+    // No explicit mode: does a control's label draw the pixels, or a template of them? A template shows
+    // the tint in the buttons and the accent color in the links.
     let automatic = Image(uiImage: bitmap(40, 40)).resizable()
     let original = Image(uiImage: bitmap(40, 40).withRenderingMode(.alwaysOriginal)).resizable()
     let journal = Journal()
     let root = NavigationStack {
         VStack(spacing: 10) {
             automatic.frame(width: 60, height: 60).measured("outside")
-            Button(action: {}) { automatic.frame(width: 60, height: 60) }.measured("button")
-            Button(action: {}) { automatic.renderingMode(nil).frame(width: 60, height: 60) }.measured("buttonNil")
-            Button(action: {}) { original.frame(width: 60, height: 60) }.measured("buttonAlwaysOriginal")
+            Button(action: {}) { automatic.frame(width: 60, height: 60) }.tint(tint).measured("button")
+            Button(action: {}) { automatic.renderingMode(nil).frame(width: 60, height: 60) }.tint(tint).measured("buttonNil")
+            Button(action: {}) { original.frame(width: 60, height: 60) }.tint(tint).measured("buttonAlwaysOriginal")
             NavigationLink(value: 1) { automatic.frame(width: 60, height: 60) }.measured("link")
             NavigationLink(value: 2) { original.frame(width: 60, height: 60) }.measured("linkAlwaysOriginal")
         }
         .navigationDestination(for: Int.self) { _ in EmptyView() }
         .onPreferenceChange(Frames.self) { journal.frames.merge($0, uniquingKeysWith: { _, new in new }) }
-    }.tint(tint)
+    }
     observe(r, root, journal: journal,
             cells: ["outside", "button", "buttonNil", "buttonAlwaysOriginal", "link", "linkAlwaysOriginal"],
             points: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)])

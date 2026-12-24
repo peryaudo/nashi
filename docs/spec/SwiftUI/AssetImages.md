@@ -145,7 +145,8 @@ Public probes of `SwiftUI/AssetImages`. Each name in parentheses is one of them.
   60 to 21 a bar halfway between reads 84, others 43 and 55; at 60 to 6 a bar reads 64 or nothing. Reading these as
   coverage of at most four source pixels per axis by a box, its width is about 2.45 source pixels at a factor of 2,
   3.02 at 20 to 7, and 4 or more at 10 (an inference from these records). How the width follows the factor is not
-  determined by them, so the target traps.
+  determined by them, so the target traps. The same probe now also asks for bar and step rows at 60 to 54, 48, 40,
+  36, 24, 18, 15, 12 and 10, which these readings do not include.
 - A18: an image at its own size on the screen of scale 3 is sampled as a resizable one: bilinearly without a level
   and with `.high`, nearest with `.none` (`interpolation_without_resizable`).
 
@@ -168,7 +169,7 @@ scale 3:
 ### Controls
 
 - A19. An image with no explicit mode (an automatic `UIImage`, and after `renderingMode(nil)`) in the label of a
-  `Button` or a `NavigationLink`: its own pixels, or a template in the tint; and the same for an `alwaysOriginal`
+  `Button` under `tint` or an untinted `NavigationLink`: its own pixels, or a template in the tint or accent; and the same for an `alwaysOriginal`
   `UIImage` (`named_template_and_original`, whose name is from an earlier form). Recorded: all of them draw their own
   pixels, in both controls, under a tint.
 
