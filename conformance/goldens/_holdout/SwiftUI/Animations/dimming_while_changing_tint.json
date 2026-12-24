@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Animations/dimming_while_changing_tint",
+  "records": [
+    {
+      "key": "before",
+      "kind": "sample",
+      "value": [0.4, 0.0, 0.8, 1.0]
+    },
+    {
+      "key": "at0",
+      "kind": "sample",
+      "value": [0.4, 0.0, 0.8, 1.0]
+    },
+    {
+      "key": "at25",
+      "kind": "sample",
+      "value": [0.415686, 0.372549, 0.717647, 1.0]
+    },
+    {
+      "key": "at50",
+      "kind": "sample",
+      "value": [0.435294, 0.541176, 0.65098, 1.0]
+    },
+    {
+      "key": "at75",
+      "kind": "sample",
+      "value": [0.443137, 0.662745, 0.592157, 1.0]
+    },
+    {
+      "key": "at100",
+      "kind": "sample",
+      "value": [0.4, 0.760784, 0.521569, 1.0]
+    },
+    {
+      "key": "ended",
+      "kind": "sample",
+      "value": [0.4, 0.760784, 0.521569, 1.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c809f99abbd8d505e774b41c17e78f34b6967e581205b8fc9aca72c4a10cfd38"
+}

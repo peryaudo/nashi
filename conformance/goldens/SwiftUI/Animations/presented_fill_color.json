@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Animations/presented_fill_color",
+  "records": [
+    {
+      "key": "before",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "at0",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "at25",
+      "kind": "sample",
+      "value": [0.776471, 0.286275, 0.427451, 1.0]
+    },
+    {
+      "key": "at50",
+      "kind": "sample",
+      "value": [0.54902, 0.32549, 0.635294, 1.0]
+    },
+    {
+      "key": "at75",
+      "kind": "sample",
+      "value": [0.317647, 0.278431, 0.823529, 1.0]
+    },
+    {
+      "key": "at100",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "ended",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "852ca2073493582155116104145b11a6fbf3a93286619c5688fffa1e8374020a"
+}

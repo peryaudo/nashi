@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Animations/presented_overshoot_fraction",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [60.0, 60.0, 40.0, 40.0]
+    },
+    {
+      "key": "at0",
+      "kind": "geometry",
+      "value": [60.0, 60.0, 40.0, 40.0]
+    },
+    {
+      "key": "below",
+      "kind": "geometry",
+      "value": [20.0, 60.0, 40.0, 40.0]
+    },
+    {
+      "key": "above",
+      "kind": "geometry",
+      "value": [180.0, 60.0, 20.0, 40.0]
+    },
+    {
+      "key": "ended",
+      "kind": "geometry",
+      "value": [140.0, 60.0, 40.0, 40.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a22fbc8e4b87483ad152faf76a8ed974ef8ce89db5eb4ae7952a9ffa51f242bf"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Animations/presented_scale_axes",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [60.0, 60.0, 40.0, 40.0]
+    },
+    {
+      "key": "at0",
+      "kind": "geometry",
+      "value": [60.0, 60.0, 40.0, 40.0]
+    },
+    {
+      "key": "at25",
+      "kind": "geometry",
+      "value": [50.0, 65.0, 50.0, 35.0]
+    },
+    {
+      "key": "at50",
+      "kind": "geometry",
+      "value": [40.0, 70.0, 60.0, 30.0]
+    },
+    {
+      "key": "at75",
+      "kind": "geometry",
+      "value": [30.0, 75.0, 70.0, 25.0]
+    },
+    {
+      "key": "at100",
+      "kind": "geometry",
+      "value": [20.0, 80.0, 80.0, 20.0]
+    },
+    {
+      "key": "ended",
+      "kind": "geometry",
+      "value": [20.0, 80.0, 80.0, 20.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1c0a30ba1d51fcdc1187da899fee8d747a63bd645e8218bb000ca0d4a5ddd10"
+}

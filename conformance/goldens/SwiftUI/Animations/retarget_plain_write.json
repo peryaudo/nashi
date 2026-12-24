@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Animations/retarget_plain_write",
+  "records": [
+    {
+      "key": "underWay",
+      "kind": "geometry",
+      "value": [60.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "secondAtStart",
+      "kind": "geometry",
+      "value": [120.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "secondAtHalf",
+      "kind": "geometry",
+      "value": [120.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "firstComplete",
+      "kind": "geometry",
+      "value": [160.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "ended",
+      "kind": "geometry",
+      "value": [160.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "secondAsked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a41bbf3ad9a37d46fe52fd24e5a9c0487f3ecd30b7e150e0d6b7f384066bf873"
+}

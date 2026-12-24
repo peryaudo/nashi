@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/Animations/presented_frame",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "beforeGeometry",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    },
+    {
+      "key": "at0",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "at0Geometry",
+      "kind": "geometry",
+      "value": [120.0, 80.0]
+    },
+    {
+      "key": "at25",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 60.0, 50.0]
+    },
+    {
+      "key": "at25Geometry",
+      "kind": "geometry",
+      "value": [120.0, 80.0]
+    },
+    {
+      "key": "at50",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 80.0, 60.0]
+    },
+    {
+      "key": "at50Geometry",
+      "kind": "geometry",
+      "value": [120.0, 80.0]
+    },
+    {
+      "key": "at75",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 100.0, 70.0]
+    },
+    {
+      "key": "at75Geometry",
+      "kind": "geometry",
+      "value": [120.0, 80.0]
+    },
+    {
+      "key": "at100",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 120.0, 80.0]
+    },
+    {
+      "key": "at100Geometry",
+      "kind": "geometry",
+      "value": [120.0, 80.0]
+    },
+    {
+      "key": "ended",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 120.0, 80.0]
+    },
+    {
+      "key": "endedGeometry",
+      "kind": "geometry",
+      "value": [120.0, 80.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "face575ec5a7e1cc81de1dd3370555e11575cb53ffebdbf0aaeee1856fe6f8c5"
+}

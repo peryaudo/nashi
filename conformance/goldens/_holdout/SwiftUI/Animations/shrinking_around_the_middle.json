@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Animations/shrinking_around_the_middle",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [40.0, 45.0, 120.0, 90.0]
+    },
+    {
+      "key": "at0",
+      "kind": "geometry",
+      "value": [40.0, 45.0, 120.0, 90.0]
+    },
+    {
+      "key": "at25",
+      "kind": "geometry",
+      "value": [50.0, 52.666667, 100.0, 74.666667]
+    },
+    {
+      "key": "at50",
+      "kind": "geometry",
+      "value": [60.0, 60.0, 80.0, 60.0]
+    },
+    {
+      "key": "at75",
+      "kind": "geometry",
+      "value": [70.0, 67.666667, 60.0, 44.666667]
+    },
+    {
+      "key": "at100",
+      "kind": "geometry",
+      "value": [80.0, 75.0, 40.0, 30.0]
+    },
+    {
+      "key": "ended",
+      "kind": "geometry",
+      "value": [80.0, 75.0, 40.0, 30.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2feb6cd45270814f47fe8d58f0a2c982a18837238b0d6f3a6792ea287af7fa7"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Animations/second_move_while_first_waits",
+  "records": [
+    {
+      "key": "underWay",
+      "kind": "geometry",
+      "value": [80.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "secondAtStart",
+      "kind": "geometry",
+      "value": [80.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "secondAtHalf",
+      "kind": "geometry",
+      "value": [70.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "firstComplete",
+      "kind": "geometry",
+      "value": [100.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "ended",
+      "kind": "geometry",
+      "value": [60.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "secondAsked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5fa2a94ae4655c2561cb30059e5553223dd58edbc43bb929f871c21b7511c8b"
+}

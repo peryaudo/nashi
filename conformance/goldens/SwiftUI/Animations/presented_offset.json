@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Animations/presented_offset",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "at0",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "at25",
+      "kind": "geometry",
+      "value": [40.0, 50.0, 40.0, 40.0]
+    },
+    {
+      "key": "at50",
+      "kind": "geometry",
+      "value": [60.0, 80.0, 40.0, 40.0]
+    },
+    {
+      "key": "at75",
+      "kind": "geometry",
+      "value": [80.0, 110.0, 40.0, 40.0]
+    },
+    {
+      "key": "at100",
+      "kind": "geometry",
+      "value": [100.0, 140.0, 40.0, 40.0]
+    },
+    {
+      "key": "ended",
+      "kind": "geometry",
+      "value": [100.0, 140.0, 40.0, 40.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33ccb74a5ec4cdbc360bb4c3af3d34f96193a244416f54d2b00a6ee2af87ecb0"
+}

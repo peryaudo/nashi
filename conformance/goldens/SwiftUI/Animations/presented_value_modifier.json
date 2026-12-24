@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Animations/presented_value_modifier",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "at0",
+      "kind": "geometry",
+      "value": [20.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "at25",
+      "kind": "geometry",
+      "value": [45.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "at50",
+      "kind": "geometry",
+      "value": [70.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "at75",
+      "kind": "geometry",
+      "value": [95.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "at100",
+      "kind": "geometry",
+      "value": [120.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "ended",
+      "kind": "geometry",
+      "value": [120.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "607fd1e7a2fe1ad182588a981fbf47237ac9865fb2e02aa6421b305580128046"
+}
