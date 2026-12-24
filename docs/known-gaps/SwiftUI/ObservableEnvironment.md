@@ -15,4 +15,5 @@ no declaration on the target:
 
 ## Not verified against the oracle
 
-- The cases under "Not probed" of the memo: `Scene.environment(_:)` and a full-screen cover.
+- The cases under "Not probed" of the memo: `Scene.environment(_:)`, a full-screen cover, and a dependency on an object replaced twice or
+  replaced by `nil`.

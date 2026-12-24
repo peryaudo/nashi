@@ -11,6 +11,7 @@ internal import NashiRuntime
 @MainActor internal final class ViewNode {
     var states: [[Int]: Any] = [:]
     var externalProperties: [[Int]: Any] = [:]
+    nonisolated let observedReads = ObservedReads()
     var environments: [[Int]: Any] = [:]
     var refreshedConstants: Set<[Int]> = []
     var constantRangeData: Any?

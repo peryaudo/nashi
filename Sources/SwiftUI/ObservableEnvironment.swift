@@ -3,6 +3,8 @@
 // Declarations of docs/spec/SwiftUI/ObservableEnvironment.md.
 
 @_exported import Observation
+@_spi(SwiftUI) import Observation
+import Foundation
 internal import NashiRuntime
 
 // The environment holds one object per static type.
@@ -54,11 +56,92 @@ extension EnvironmentStorage {
     }
 }
 
-extension EvaluationContext {
-    // A change of a property that the evaluation read evaluates the node again. A registration
-    // lasts until it fires, so an object that was replaced still reaches its earlier readers.
-    static func observingObjects<T>(for node: ViewNode, _ body: () -> T) -> T {
-        withObservationTracking(body) { [weak node] in node?.inputChanged() }
+// Read by every tracked evaluation. Reporting a change of it hands over the registration,
+// which the library otherwise keeps to itself until a property changes.
+private final class Sentinel: Observable, Sendable {
+    private let registrar = ObservationRegistrar()
+    var value: Void { () }
+    func read() { registrar.access(self, keyPath: \.value) }
+    func report() { registrar.willSet(self, keyPath: \.value) }
+}
+
+// What one evaluation observes. A change of any of it, or the release of this object, ends it.
+private final class ObservationRegistration: @unchecked Sendable {
+    private let lock = NSLock()
+    private var tracking: ObservationTracking?
+    private var changed = false
+    var objects: Set<ObjectIdentifier> = []
+    var fired: Bool { lock.withLock { changed } }
+
+    func receive(_ tracking: ObservationTracking, onChange: () -> Void) {
+        if tracking.changed == \Sentinel.value {
+            self.tracking = tracking
+            objects = Self.objects(of: tracking)
+        } else {
+            tracking.cancel()
+            lock.withLock { changed = true }
+            onChange()
+        }
+    }
+
+    // The toolchain's library names the observed objects in no interface.
+    private static func objects(of tracking: ObservationTracking) -> Set<ObjectIdentifier> {
+        guard let entries = Mirror(reflecting: tracking).descendant("list", "entries") as? [ObjectIdentifier: Any] else {
+            preconditionFailure("Observation's access list has another layout")
+        }
+        return Set(entries.filter { _, entry in
+            guard let properties = Mirror(reflecting: entry).descendant("properties") as? Set<AnyKeyPath> else {
+                preconditionFailure("Observation's access entry has another layout")
+            }
+            return !properties.contains(\Sentinel.value)
+        }.keys)
+    }
+
+    deinit { tracking?.cancel() }
+}
+
+// A node's registrations, at most two for each closure it evaluates: the latest one, and the
+// one before it that read an object which another has replaced, so that a change of the old
+// object still reaches the node once.
+internal final class ObservedReads: @unchecked Sendable {
+    private var sites: [AnyHashable: (latest: ObservationRegistration, replaced: ObservationRegistration?)] = [:]
+
+    private var revisions: [AnyHashable: Int] = [:]
+
+    // The content a closure makes again after a change is a new input to the views in it.
+    func revise(at site: AnyHashable, _ revision: Int) { revisions[site] = revision }
+    func revision(at site: AnyHashable, else current: Int) -> Int { max(current, revisions[site] ?? current) }
+
+    // Whether a change has reached the closure at the site since its last evaluation.
+    func changed(at site: AnyHashable) -> Bool {
+        guard let reads = sites[site] else { return false }
+        return reads.latest.fired || reads.replaced?.fired == true
+    }
+
+    func observe<T>(at site: AnyHashable, onChange: @escaping @Sendable () -> Void, _ body: () -> T) -> T {
+        let sentinel = Sentinel()
+        let next = ObservationRegistration()
+        let result = withObservationTracking({
+            sentinel.read()
+            return body()
+        }, willSet: { [weak next] tracking in next?.receive(tracking, onChange: onChange) })
+        sentinel.report()
+        var replaced = sites[site]?.replaced
+        if let last = sites[site]?.latest, !last.fired,
+           !last.objects.isSubset(of: next.objects), !next.objects.isSubset(of: last.objects) {
+            replaced = last
+        } else if let old = replaced, old.fired || old.objects.isSubset(of: next.objects) {
+            replaced = nil
+        }
+        sites[site] = (next, replaced)
+        return result
+    }
+}
+
+extension ViewNode {
+    // A change of a property that the closure read evaluates the node again.
+    nonisolated func observing<T>(_ site: AnyHashable, _ body: () -> T) -> T {
+        observedReads.observe(at: site, onChange: { [weak self] in self?.inputChanged() }, body)
     }
 }
 

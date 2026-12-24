@@ -93,7 +93,8 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
 - U5. A change of a read property evaluates the reader alone, once; neither the view that put the object in nor one between is evaluated. A
   change of an unread property evaluates nothing (`counts_read_property`, `counts_unread_property`). Computed properties and arrays count as
   their reads do (`counts_computed_and_collection`, `counts_nested_object`), and a stored content closure or a `GeometryReader` closure
-  depends for its own view (`counts_stored_closure`).
+  depends for its own view (`counts_stored_closure`). A property that the latest evaluation did not read again is dropped: writing it
+  evaluates nothing (`counts_read_property`).
 - U6. Several writes in one step give one more evaluation, also when a property ends at its old value (`counts_multiple_writes`).
 - U7. Writing an equal `Equatable` value or the same instance evaluates nothing, also with a custom `==`; a type that is not `Equatable`
   notifies on every write (`counts_equal_write`, `counts_custom_equal_write`). This agrees with D20.
@@ -110,19 +111,12 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   `wrappedValue` is reassigned keeps writing to the first object (`bindable_reassign_wrapped`).
 - U12. A read in an action gives the current object, and a read in `onAppear` creates no dependency (`read_in_action`, `read_in_onAppear`).
 - U13. Sheet content under the modifier and a pushed destination get the object and follow it; content of a sheet attached outside the
-  modifier gets `nil` (`sheet_content`, `pushed_destination`, `sheet_outside_modifier`).
+  modifier gets `nil` (`sheet_content`, `pushed_destination`, `sheet_outside_modifier`). A sheet or destination content closure depends
+  on what it reads itself: each write runs it again, not the view that wrote it, and the first run evaluates a child with an object property
+  once more (U8). Opening the sheet does not evaluate the view that passes `$shown` (`sheet_content`, `pushed_destination`).
 - U15. `Bindable.id` is the object's `id`, also after the object changes it or `wrappedValue` is reassigned (`bindable_id`). `Bindable` is
   `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
 - U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
-
-## Awaiting a golden
-
-The earlier goldens of these probes give the answers above; what was added to them has no recorded value yet.
-
-- U5: `counts_read_property` also has a view that reads one property and then, after a change of another, a second one instead; the
-  first is then written twice, to record whether a dependency a later evaluation does not repeat is dropped.
-- D11 and U13: in `sheet_content` and `pushed_destination` the content closure itself now reads a property that its child view does
-  not, which is then written twice, with the closure's and the outer view's evaluations counted.
 
 ## Not probed
 
@@ -132,6 +126,10 @@ Each takes the behavior that assumes the least.
   one does (U4). A probe cannot run a scene; an app recording that reads the object in the window, with and without an inner modifier, would
   settle it.
 - A full-screen cover: its modifier is not declared on the target.
+- An object replaced twice before the first one changes: the target still evaluates the reader for the second only. A reader given three
+  instances in turn, then a write of the first, would settle it.
+- An object replaced by `nil`: the target drops the dependency on the old one. The same probe with an optional property and a write after
+  `environment(nil)` would settle it.
 
 ## Ended the process
 
