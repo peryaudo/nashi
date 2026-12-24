@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/phase_detached_controller",
+  "records": [
+    {
+      "key": "detachedSeen",
+      "kind": "value",
+      "value": {
+        "detached": ["background"]
+      }
+    },
+    {
+      "key": "detachedChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "detachedCounts",
+      "kind": "value",
+      "value": {
+        "detached": 1
+      }
+    },
+    {
+      "key": "fit",
+      "kind": "geometry",
+      "value": [60.0, 24.0]
+    },
+    {
+      "key": "inWindow",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eae599468531bab82345419b199c4b661b8381a1406eccb227f0fa120d5abfef"
+}

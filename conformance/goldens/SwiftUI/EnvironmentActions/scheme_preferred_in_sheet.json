@@ -1,0 +1,100 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/scheme_preferred_in_sheet",
+  "records": [
+    {
+      "key": "presentedWindowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "presentedWindowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "presentedViewOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "presentedViewStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "presentedControllerStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "presentedSeen",
+      "kind": "value",
+      "value": {
+        "presenter": ["light"],
+        "sheet": ["light", "dark"]
+      }
+    },
+    {
+      "key": "presentedCounts",
+      "kind": "value",
+      "value": {
+        "presenter": 1,
+        "sheet": 2
+      }
+    },
+    {
+      "key": "sheetOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sheetStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "closedWindowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closedWindowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closedViewOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closedViewStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closedControllerStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closedSeen",
+      "kind": "value",
+      "value": {
+        "presenter": ["light"],
+        "sheet": ["light", "dark"]
+      }
+    },
+    {
+      "key": "closedCounts",
+      "kind": "value",
+      "value": {
+        "presenter": 1,
+        "sheet": 2
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46e3c0673f99748fc1a1e00337dfbbbd239f27a841fc941f4e90129dcb0c58d3"
+}

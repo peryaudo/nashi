@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/scheme_outer_replaces_inner",
+  "records": [
+    {
+      "key": "mountedWindowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mountedWindowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mountedViewOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mountedViewStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mountedControllerStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mountedSeen",
+      "kind": "value",
+      "value": {
+        "light": ["light"],
+        "nil": ["light"]
+      }
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "light": 1,
+        "nil": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "221c4652d36a34781b9caf17629bbd0cbad5a26a438b4bebc2cdc2e036aa3125"
+}

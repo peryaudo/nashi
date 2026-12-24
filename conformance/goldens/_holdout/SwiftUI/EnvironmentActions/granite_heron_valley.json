@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/granite_heron_valley",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["background", "inactive", "inactive", "active"]
+    },
+    {
+      "key": "descending",
+      "kind": "value",
+      "value": ["active", "inactive", "inactive", "background"]
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPairs",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16a3ac5aee21a3829bb13c066f8c2b4a1d2503247603aa0670a42863f09c20bf"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/motion_hosted_value",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": {
+        "first": ["false"],
+        "styled": ["false"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2d8aad165d9b003c6773e8aeeef66af8e254cf787b1be91e818479e8774fe91"
+}

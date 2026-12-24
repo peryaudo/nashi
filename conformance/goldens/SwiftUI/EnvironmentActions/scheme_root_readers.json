@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/scheme_root_readers",
+  "records": [
+    {
+      "key": "mountedSeen",
+      "kind": "value",
+      "value": {
+        "modified": ["light", "dark"],
+        "parent": ["light", "dark"],
+        "sibling": ["light", "dark"]
+      }
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "modified": 2,
+        "sibling": 2
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75829de2661bb1fd97a6b780dca08b07b9a884e92f682513aeee7af097463da9"
+}

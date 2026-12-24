@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_default_environment",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ac02fa5d801d5c1a34a6a8e27451d6055e1a07e991c8182fc9cc54f7c230401"
+}

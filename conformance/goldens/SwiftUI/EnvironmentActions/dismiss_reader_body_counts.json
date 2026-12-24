@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_reader_body_counts",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "reader": 3
+      }
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "reader": 5
+      }
+    },
+    {
+      "key": "close",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "reader": 7
+      }
+    },
+    {
+      "key": "push",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "reader": 7
+      }
+    },
+    {
+      "key": "pop",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "reader": 7
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42796e3863cbcce5a2259048bf9752bd81c50f7ff9d0deb1b8fbac8031cd1ed1"
+}

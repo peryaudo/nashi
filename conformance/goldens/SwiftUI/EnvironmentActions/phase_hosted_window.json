@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/phase_hosted_window",
+  "records": [
+    {
+      "key": "mountedSeen",
+      "kind": "value",
+      "value": {
+        "hosted": ["background"]
+      }
+    },
+    {
+      "key": "mountedChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "hosted": 1
+      }
+    },
+    {
+      "key": "activation",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf27677b7eda3c86cc78dc2d77397b17edf87e5a9a1d6b645b0d809b90fb92e7"
+}

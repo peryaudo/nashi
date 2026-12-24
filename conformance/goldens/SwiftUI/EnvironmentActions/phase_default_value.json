@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/phase_default_value",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": "background"
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": "inactive"
+    },
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": "background"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d90ce1081659d15334c309232cc7d334cd67f7aed88ad82e2dabd6bdf2692bb1"
+}

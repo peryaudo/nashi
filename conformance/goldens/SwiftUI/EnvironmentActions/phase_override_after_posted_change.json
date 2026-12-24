@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/phase_override_after_posted_change",
+  "records": [
+    {
+      "key": "backgroundSeen",
+      "kind": "value",
+      "value": {
+        "overridden": ["inactive"],
+        "sibling": ["background"]
+      }
+    },
+    {
+      "key": "backgroundChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "backgroundCounts",
+      "kind": "value",
+      "value": {
+        "overridden": 1,
+        "sibling": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7941afc34d3a4d04b9dad032eccb755d2318b333b354643f266d78f25f9f2b27"
+}

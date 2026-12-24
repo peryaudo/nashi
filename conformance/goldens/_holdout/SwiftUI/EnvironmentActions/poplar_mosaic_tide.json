@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/poplar_mosaic_tide",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": {
+        "one": ["light", "dark"],
+        "two": ["light", "dark"]
+      }
+    },
+    {
+      "key": "windowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "windowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "viewStyle",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75ecfcf210b5a9eb1e00f810b3e0ef45e1e6a25b6658bc473570b9c0248747b3"
+}

@@ -1,0 +1,42 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/url_system_action_in_nested_actions",
+  "records": [
+    {
+      "key": "sameImmediate",
+      "kind": "value",
+      "value": ["handler:innerSame"]
+    },
+    {
+      "key": "sameSettled",
+      "kind": "value",
+      "value": ["handler:innerSame", "completion:false"]
+    },
+    {
+      "key": "sameUrls",
+      "kind": "value",
+      "value": {
+        "innerSame": ["nashi-nobody-handles://item/8"]
+      }
+    },
+    {
+      "key": "otherImmediate",
+      "kind": "value",
+      "value": ["handler:innerOther"]
+    },
+    {
+      "key": "otherSettled",
+      "kind": "value",
+      "value": ["handler:innerOther", "completion:false"]
+    },
+    {
+      "key": "otherUrls",
+      "kind": "value",
+      "value": {
+        "innerOther": ["nashi-nobody-handles://item/9"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84b2212744552a493d8262dc2db06fb2ca0d236e4eb7ceb21c720b77251a0bcc"
+}

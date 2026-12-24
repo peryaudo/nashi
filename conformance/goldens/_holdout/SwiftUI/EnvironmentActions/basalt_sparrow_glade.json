@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/basalt_sparrow_glade",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": ["handler:nashi-elsewhere://path/c", "handler:nashi-elsewhere://path/c"]
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": ["handler:nashi-elsewhere://path/c", "handler:nashi-elsewhere://path/c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f16d089d35b08a83bad1aef98aa0bf7303a165d1e4a396635021cccf70b179df"
+}

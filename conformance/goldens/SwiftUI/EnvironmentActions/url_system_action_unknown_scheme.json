@@ -1,0 +1,42 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/url_system_action_unknown_scheme",
+  "records": [
+    {
+      "key": "sameImmediate",
+      "kind": "value",
+      "value": ["handler:same"]
+    },
+    {
+      "key": "sameSettled",
+      "kind": "value",
+      "value": ["handler:same", "completion:false"]
+    },
+    {
+      "key": "sameUrls",
+      "kind": "value",
+      "value": {
+        "same": ["nashi-nobody-handles://item/5"]
+      }
+    },
+    {
+      "key": "otherImmediate",
+      "kind": "value",
+      "value": ["handler:other"]
+    },
+    {
+      "key": "otherSettled",
+      "kind": "value",
+      "value": ["handler:other", "completion:false"]
+    },
+    {
+      "key": "otherUrls",
+      "kind": "value",
+      "value": {
+        "other": ["nashi-nobody-handles://item/6"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "542e47d2e8b34742f00fdc5a3a7cc87ffa884864c713f46e2aa83a8e965257ef"
+}

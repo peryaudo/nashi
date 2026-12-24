@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/scheme_change_of_value",
+  "records": [
+    {
+      "key": "step0WindowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step0WindowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0ViewOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step0ViewStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0ControllerStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0Seen",
+      "kind": "value",
+      "value": {
+        "view": ["light"]
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "view": 1
+      }
+    },
+    {
+      "key": "step1WindowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step1WindowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step1ViewOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step1ViewStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step1ControllerStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step1Seen",
+      "kind": "value",
+      "value": {
+        "view": ["light", "dark"]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "owner": 2,
+        "view": 2
+      }
+    },
+    {
+      "key": "step2WindowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step2WindowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step2ViewOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step2ViewStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step2ControllerStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step2Seen",
+      "kind": "value",
+      "value": {
+        "view": ["light", "dark", "light"]
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "owner": 3,
+        "view": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd9815d3868d310dea3137fc333ffb6bdeba9f2c709dabead64e0c7827f3f859"
+}

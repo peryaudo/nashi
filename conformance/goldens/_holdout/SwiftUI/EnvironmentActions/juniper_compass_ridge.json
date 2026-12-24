@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/juniper_compass_ridge",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["path:3,4", "appear:page3", "disappear:page4", "path:3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ceffcaa03c0b0b3c7891fab0e0c33bc2b86496600e232deae7b28678c315772"
+}

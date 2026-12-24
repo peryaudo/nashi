@@ -1,0 +1,64 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/cover_closed_by_binding",
+  "records": [
+    {
+      "key": "presentedShown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "presentedEvents",
+      "kind": "value",
+      "value": ["appear:modal"]
+    },
+    {
+      "key": "presentedCounts",
+      "kind": "value",
+      "value": {
+        "modal": 1,
+        "presenter": 2
+      }
+    },
+    {
+      "key": "presentedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "closedShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "closedEvents",
+      "kind": "value",
+      "value": ["write:false", "write:false", "onDismiss", "disappear:modal"]
+    },
+    {
+      "key": "closedCounts",
+      "kind": "value",
+      "value": {
+        "modal": 1,
+        "presenter": 3
+      }
+    },
+    {
+      "key": "closedPresented",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1030446ffcc684d62f7e618f3cc945326b079bbc8b1ff20d7e98795a4077e3e7"
+}

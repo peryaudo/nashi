@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/phase_read_in_sheet",
+  "records": [
+    {
+      "key": "presentedSeen",
+      "kind": "value",
+      "value": {
+        "presenter": ["background"],
+        "sheet": ["background"]
+      }
+    },
+    {
+      "key": "presentedChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "presentedCounts",
+      "kind": "value",
+      "value": {
+        "presenter": 1,
+        "sheet": 1
+      }
+    },
+    {
+      "key": "isPresented",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00d9253df60faf22ad410905dff53208b751709edf57245afbbaa8e775061ad4"
+}

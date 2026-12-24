@@ -1,0 +1,100 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/scheme_preferred_in_pushed_screen",
+  "records": [
+    {
+      "key": "pushWindowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pushWindowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pushViewOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pushViewStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "pushControllerStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "pushSeen",
+      "kind": "value",
+      "value": {
+        "pushed": ["light", "dark"],
+        "root": ["light", "dark"]
+      }
+    },
+    {
+      "key": "pushCounts",
+      "kind": "value",
+      "value": {
+        "pushed": 2,
+        "root": 2
+      }
+    },
+    {
+      "key": "pushBarStyles",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "popWindowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "popWindowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "popViewOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "popViewStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "popControllerStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "popSeen",
+      "kind": "value",
+      "value": {
+        "pushed": ["light", "dark"],
+        "root": ["light", "dark", "light"]
+      }
+    },
+    {
+      "key": "popCounts",
+      "kind": "value",
+      "value": {
+        "pushed": 2,
+        "root": 3
+      }
+    },
+    {
+      "key": "popBarStyles",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ac540763f205c97d9c248738bdf2e39d901040ec32faa6a3e2566677dc0bc3a"
+}

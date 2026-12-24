@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/walnut_ember_fjord",
+  "records": [
+    {
+      "key": "firstImmediate",
+      "kind": "value",
+      "value": ["handler:nashi-elsewhere://path/a?q=1", "completion:true"]
+    },
+    {
+      "key": "firstSettled",
+      "kind": "value",
+      "value": ["handler:nashi-elsewhere://path/a?q=1", "completion:true"]
+    },
+    {
+      "key": "secondImmediate",
+      "kind": "value",
+      "value": ["handler:nashi-elsewhere://path/b#tail", "completion:true"]
+    },
+    {
+      "key": "secondSettled",
+      "kind": "value",
+      "value": ["handler:nashi-elsewhere://path/b#tail", "completion:true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8c1f90d8ab79490883b3b717370aab022a20fb9df2b939f675f7fd3dc24009a"
+}

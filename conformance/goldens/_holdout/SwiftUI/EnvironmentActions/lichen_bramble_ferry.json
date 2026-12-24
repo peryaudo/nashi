@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/lichen_bramble_ferry",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": {
+        "above": [false],
+        "below": [false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7d289f4389ceb838cf353eae94a56d4fd9500497673ca9e995edb6597b80e04"
+}

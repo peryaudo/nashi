@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/phase_environment_override",
+  "records": [
+    {
+      "key": "mountedSeen",
+      "kind": "value",
+      "value": {
+        "overridden": ["background"],
+        "sibling": ["background"]
+      }
+    },
+    {
+      "key": "mountedChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "overridden": 1,
+        "sibling": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fe76cf347f28011b87983fbc8d70b85c34dae5c3c71a118b3e76ea6e70d0614"
+}

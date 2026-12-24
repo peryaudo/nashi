@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/url_action_used_outside_environment",
+  "records": [
+    {
+      "key": "handledImmediate",
+      "kind": "value",
+      "value": ["handler:handled", "completion:true"]
+    },
+    {
+      "key": "handledSettled",
+      "kind": "value",
+      "value": ["handler:handled", "completion:true"]
+    },
+    {
+      "key": "handledUrls",
+      "kind": "value",
+      "value": {
+        "handled": ["nashi-nobody-handles://item/10"]
+      }
+    },
+    {
+      "key": "discardedImmediate",
+      "kind": "value",
+      "value": ["handler:discarded", "completion:false"]
+    },
+    {
+      "key": "discardedSettled",
+      "kind": "value",
+      "value": ["handler:discarded", "completion:false"]
+    },
+    {
+      "key": "discardedUrls",
+      "kind": "value",
+      "value": {
+        "discarded": ["nashi-nobody-handles://item/11"]
+      }
+    },
+    {
+      "key": "systemImmediate",
+      "kind": "value",
+      "value": ["handler:system"]
+    },
+    {
+      "key": "systemSettled",
+      "kind": "value",
+      "value": ["handler:system"]
+    },
+    {
+      "key": "systemUrls",
+      "kind": "value",
+      "value": {
+        "system": ["nashi-nobody-handles://item/12"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a80da78b45820061148ea81e5c260ab485c0f29b8ebc40be92d73beab85bf63"
+}

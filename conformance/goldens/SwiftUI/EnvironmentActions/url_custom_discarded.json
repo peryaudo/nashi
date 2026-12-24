@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/url_custom_discarded",
+  "records": [
+    {
+      "key": "callImmediate",
+      "kind": "value",
+      "value": ["handler:custom", "completion:false"]
+    },
+    {
+      "key": "callSettled",
+      "kind": "value",
+      "value": ["handler:custom", "completion:false"]
+    },
+    {
+      "key": "callUrls",
+      "kind": "value",
+      "value": {
+        "custom": ["nashi-nobody-handles://item/2"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e419d4bbc5dd76890dec70dd2b7be5e2cd333a8804f50b4056f5928b15768fe6"
+}

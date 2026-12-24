@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_stack_pushed_in_sheet",
+  "records": [
+    {
+      "key": "afterShown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterEvents",
+      "kind": "value",
+      "value": ["appear:innerRoot", "disappear:innerPushed", "path:0"]
+    },
+    {
+      "key": "afterCounts",
+      "kind": "value",
+      "value": {
+        "innerPushed": 2,
+        "innerRoot": 3,
+        "presenter": 2
+      }
+    },
+    {
+      "key": "afterPresented",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96c26757466668f9353daecb367c3f20aac4f50d3ca3e6889e03eaa8f98be943"
+}

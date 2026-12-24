@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/harbor_pebble_meadow",
+  "records": [
+    {
+      "key": "immediateShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["write:false", "write:false", "onDismiss"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2466250f539d237ca1b83e1f63cdd476267d893e8c1098b2a1cdff230422613"
+}

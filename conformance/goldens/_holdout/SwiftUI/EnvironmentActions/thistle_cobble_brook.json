@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/thistle_cobble_brook",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["innerDismiss"]
+    },
+    {
+      "key": "outerStill",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "innerStill",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a9ffd749411ce10c9dde7323cf3aea39b29a2506888e93510132cfd580ded7a"
+}

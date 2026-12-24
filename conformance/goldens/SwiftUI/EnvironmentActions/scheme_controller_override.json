@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/scheme_controller_override",
+  "records": [
+    {
+      "key": "controllerOverride",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48b599e535b1d1f850d0def70666c32266c1a4766c4e78803cc956ab216b35fc"
+}

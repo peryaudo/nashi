@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_controller_pushed_by_uikit",
+  "records": [
+    {
+      "key": "pushedCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["disappear:hosted"]
+    },
+    {
+      "key": "hasWindow",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8ee71d29f7cbff1835be45c2f7ca18f8abced8078c95038db39ce113c827771"
+}

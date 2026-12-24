@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/maple_quarry_beacon",
+  "records": [
+    {
+      "key": "mountedSeen",
+      "kind": "value",
+      "value": {
+        "deep": ["inactive"],
+        "outside": ["background"]
+      }
+    },
+    {
+      "key": "deactivatedSeen",
+      "kind": "value",
+      "value": {
+        "deep": ["inactive"],
+        "outside": ["background"]
+      }
+    },
+    {
+      "key": "deactivatedChanges",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e2a21081c28798e6dc7c59e23d366db1023d248ace3bd9fe47d6264e0bf602"
+}

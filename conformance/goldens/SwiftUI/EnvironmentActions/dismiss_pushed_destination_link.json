@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_pushed_destination_link",
+  "records": [
+    {
+      "key": "activated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushedEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "pushedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "settledShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "settledEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "settledCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "settledPresented",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07b1487817cdf94e7e0fc17b88498a0c1990669e3bfd71ea98bc25526036fc6e"
+}

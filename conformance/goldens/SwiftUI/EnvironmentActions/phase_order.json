@@ -1,0 +1,46 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/phase_order",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["background", "inactive", "active"]
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": [
+        [false, false, false],
+        [true, false, true],
+        [true, false, false]
+      ]
+    },
+    {
+      "key": "lessOrEqual",
+      "kind": "value",
+      "value": [
+        [true, false, false],
+        [true, true, true],
+        [true, false, true]
+      ]
+    },
+    {
+      "key": "largest",
+      "kind": "value",
+      "value": "active"
+    },
+    {
+      "key": "smallest",
+      "kind": "value",
+      "value": "background"
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcf250b869872f0cbb90323e1292f53447caa9678b7db84516261f3eb7be97d4"
+}

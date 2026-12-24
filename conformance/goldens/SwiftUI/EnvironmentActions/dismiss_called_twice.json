@@ -1,0 +1,54 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_called_twice",
+  "records": [
+    {
+      "key": "immediateShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "immediateEvents",
+      "kind": "value",
+      "value": ["write:false", "write:false"]
+    },
+    {
+      "key": "immediateCounts",
+      "kind": "value",
+      "value": {
+        "modal": 1,
+        "presenter": 2
+      }
+    },
+    {
+      "key": "immediatePresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "settledShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "settledEvents",
+      "kind": "value",
+      "value": ["write:false", "write:false", "write:false", "onDismiss", "disappear:modal"]
+    },
+    {
+      "key": "settledCounts",
+      "kind": "value",
+      "value": {
+        "modal": 1,
+        "presenter": 3
+      }
+    },
+    {
+      "key": "settledPresented",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d4a55dd9310fa37964d9506c2fac10924de5ff166e3ab925e0065dd63eea1e8"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/url_discarded_without_completion",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": ["handler:custom"]
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": ["handler:custom"]
+    },
+    {
+      "key": "urls",
+      "kind": "value",
+      "value": {
+        "custom": ["nashi-nobody-handles://item/3"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f63af1b7d8c8448024de9fab330917c8c562d89d79a204395e7f7efef9ab3117"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/clover_summit_reef",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": ["near:nashi-elsewhere://path/e"]
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": ["near:nashi-elsewhere://path/e", "completion:false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3f2a066773a4e0c996339ef2320684ca8cabf4a2a67bdef86711fc6eb2d99d1"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/scheme_return_to_nil",
+  "records": [
+    {
+      "key": "step0WindowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step0WindowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0ViewOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step0ViewStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0ControllerStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Seen",
+      "kind": "value",
+      "value": {
+        "view": ["light", "dark"]
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "view": 2
+      }
+    },
+    {
+      "key": "step1WindowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step1WindowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step1ViewOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step1ViewStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step1ControllerStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step1Seen",
+      "kind": "value",
+      "value": {
+        "view": ["light", "dark", "light"]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "owner": 2,
+        "view": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cd7031937f0a39eafc49b630d84c7fe4ffc45498dc3f80f1bc5196f3ebaa570"
+}

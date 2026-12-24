@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/motion_matches_accessibility",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f3f020203cf981aeda58e8954c84064ea9214816f405832c10c19f62bbaa361"
+}

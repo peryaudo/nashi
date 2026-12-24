@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/sorrel_kite_hollow",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": {
+        "coverFirst": ["light", "dark"],
+        "coverSecond": ["light", "dark"],
+        "presenter": ["light"]
+      }
+    },
+    {
+      "key": "windowStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "presenterStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "coverStyle",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23eb2e1641c7d9a097517e7d7628098bc4173503335c6ae39111a98d9472564f"
+}

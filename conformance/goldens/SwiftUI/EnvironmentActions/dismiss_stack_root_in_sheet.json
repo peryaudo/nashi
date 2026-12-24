@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_stack_root_in_sheet",
+  "records": [
+    {
+      "key": "afterShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterEvents",
+      "kind": "value",
+      "value": ["write:false", "onDismiss", "disappear:innerRoot", "path:0"]
+    },
+    {
+      "key": "afterCounts",
+      "kind": "value",
+      "value": {
+        "innerRoot": 6,
+        "presenter": 3
+      }
+    },
+    {
+      "key": "afterPresented",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a802dca9f8162eadc82a0fac88e3c8a4359f54f9986cb3ac08b8cccc019a33e"
+}

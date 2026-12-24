@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_action_of_presenter",
+  "records": [
+    {
+      "key": "afterShown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterEvents",
+      "kind": "value",
+      "value": ["appear:modal"]
+    },
+    {
+      "key": "afterCounts",
+      "kind": "value",
+      "value": {
+        "modal": 1
+      }
+    },
+    {
+      "key": "afterPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootKept",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55a702fa6151bef069bfe0dddf1bf01423ab1fb2be73c3505c72bcb6151f909b"
+}

@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_outside_presentation",
+  "records": [
+    {
+      "key": "plainShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainEvents",
+      "kind": "value",
+      "value": ["appear:root"]
+    },
+    {
+      "key": "plainCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "plainPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainHasWindow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stackedShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stackedEvents",
+      "kind": "value",
+      "value": ["appear:root", "appear:stackRoot", "disappear:root"]
+    },
+    {
+      "key": "stackedCounts",
+      "kind": "value",
+      "value": {
+        "root": 1,
+        "stackRoot": 1
+      }
+    },
+    {
+      "key": "stackedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stackedKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stackedHasWindow",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cefbbc914bbf5e2c1486c90f9ed413f30b53dd35f85a8499d5272a6b6cfbdeda"
+}

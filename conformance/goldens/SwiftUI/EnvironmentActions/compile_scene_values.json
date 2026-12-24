@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/compile_scene_values",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f26327d10befec74c6163fb3c6431f45c058acfc2e01e97f2cd082f3d5b60a9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/motion_default_value",
+  "records": [
+    {
+      "key": "reduceMotion",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e8e36dffd0d30532037621d3221815cc1918c2fef874f25db4e087fdef6be6a"
+}

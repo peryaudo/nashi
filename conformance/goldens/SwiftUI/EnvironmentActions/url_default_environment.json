@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/url_default_environment",
+  "records": [
+    {
+      "key": "defaultImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "defaultSettled",
+      "kind": "value",
+      "value": ["completion:false"]
+    },
+    {
+      "key": "defaultUrls",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56e591e3dbe72a11761579dee251d6c7b790428adcc62ca677786670afcd9a13"
+}

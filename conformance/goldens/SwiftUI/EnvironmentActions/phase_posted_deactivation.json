@@ -1,0 +1,65 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/phase_posted_deactivation",
+  "records": [
+    {
+      "key": "mountedSeen",
+      "kind": "value",
+      "value": {
+        "hosted": ["background"]
+      }
+    },
+    {
+      "key": "mountedChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "hosted": 1
+      }
+    },
+    {
+      "key": "deactivatedSeen",
+      "kind": "value",
+      "value": {
+        "hosted": ["background"]
+      }
+    },
+    {
+      "key": "deactivatedChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "deactivatedCounts",
+      "kind": "value",
+      "value": {
+        "hosted": 1
+      }
+    },
+    {
+      "key": "activatedSeen",
+      "kind": "value",
+      "value": {
+        "hosted": ["background"]
+      }
+    },
+    {
+      "key": "activatedChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "activatedCounts",
+      "kind": "value",
+      "value": {
+        "hosted": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91fa1f72891cf2ad475d641b9f29d2f5a109aff7ca7ca2071a6a68e9f9eb14a6"
+}

@@ -1,0 +1,84 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/phase_posted_background_cycle",
+  "records": [
+    {
+      "key": "willDeactivateSeen",
+      "kind": "value",
+      "value": {
+        "hosted": ["background"]
+      }
+    },
+    {
+      "key": "willDeactivateChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "willDeactivateCounts",
+      "kind": "value",
+      "value": {
+        "hosted": 1
+      }
+    },
+    {
+      "key": "didEnterBackgroundSeen",
+      "kind": "value",
+      "value": {
+        "hosted": ["background"]
+      }
+    },
+    {
+      "key": "didEnterBackgroundChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "didEnterBackgroundCounts",
+      "kind": "value",
+      "value": {
+        "hosted": 1
+      }
+    },
+    {
+      "key": "willEnterForegroundSeen",
+      "kind": "value",
+      "value": {
+        "hosted": ["background"]
+      }
+    },
+    {
+      "key": "willEnterForegroundChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "willEnterForegroundCounts",
+      "kind": "value",
+      "value": {
+        "hosted": 1
+      }
+    },
+    {
+      "key": "didActivateSeen",
+      "kind": "value",
+      "value": {
+        "hosted": ["background"]
+      }
+    },
+    {
+      "key": "didActivateChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "didActivateCounts",
+      "kind": "value",
+      "value": {
+        "hosted": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2865ad0742a64c676344823468d5ca09a55884626f079439571627139e85359f"
+}

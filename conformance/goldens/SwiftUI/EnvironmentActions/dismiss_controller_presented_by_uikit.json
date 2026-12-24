@@ -1,0 +1,57 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_controller_presented_by_uikit",
+  "records": [
+    {
+      "key": "presentedShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "presentedEvents",
+      "kind": "value",
+      "value": ["appear:hosted"]
+    },
+    {
+      "key": "presentedCounts",
+      "kind": "value",
+      "value": {
+        "hosted": 1
+      }
+    },
+    {
+      "key": "presentedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterEvents",
+      "kind": "value",
+      "value": ["disappear:hosted"]
+    },
+    {
+      "key": "afterCounts",
+      "kind": "value",
+      "value": {
+        "hosted": 2
+      }
+    },
+    {
+      "key": "afterPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasWindow",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87a5a56b6f757b2237dd4a82dbc03a4444aa55fc55c6026f5da76c5d04afe419"
+}

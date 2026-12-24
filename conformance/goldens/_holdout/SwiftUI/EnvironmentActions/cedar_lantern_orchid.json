@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/cedar_lantern_orchid",
+  "records": [
+    {
+      "key": "enteredSeen",
+      "kind": "value",
+      "value": {
+        "lower": ["background"],
+        "upper": ["background"]
+      }
+    },
+    {
+      "key": "enteredChanges",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "returningSeen",
+      "kind": "value",
+      "value": {
+        "lower": ["background"],
+        "upper": ["background"]
+      }
+    },
+    {
+      "key": "returningChanges",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e252738a720ced25e3e8b0586bb31990eb00a47569357c95353d087c4b06eaeb"
+}

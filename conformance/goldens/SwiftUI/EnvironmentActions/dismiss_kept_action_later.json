@@ -1,0 +1,54 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/dismiss_kept_action_later",
+  "records": [
+    {
+      "key": "endedShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "endedEvents",
+      "kind": "value",
+      "value": ["write:false"]
+    },
+    {
+      "key": "endedCounts",
+      "kind": "value",
+      "value": {
+        "modal": 1,
+        "presenter": 3
+      }
+    },
+    {
+      "key": "endedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reopenedShown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reopenedEvents",
+      "kind": "value",
+      "value": ["write:false", "write:false", "onDismiss", "disappear:modal"]
+    },
+    {
+      "key": "reopenedCounts",
+      "kind": "value",
+      "value": {
+        "modal": 2,
+        "presenter": 5
+      }
+    },
+    {
+      "key": "reopenedPresented",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4334d68b88bcf360492b9ad42365aec5004a4f89dc08cda5bb790d062d328ef8"
+}

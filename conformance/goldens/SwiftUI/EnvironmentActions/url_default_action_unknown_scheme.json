@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/url_default_action_unknown_scheme",
+  "records": [
+    {
+      "key": "callImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "callSettled",
+      "kind": "value",
+      "value": ["completion:false"]
+    },
+    {
+      "key": "callUrls",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c43aedbe5d21491ca3e52429adab13a1d0f1d5b7ef069d86931f6e8a87e885e"
+}

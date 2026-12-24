@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/fennel_otter_plateau",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": {
+        "bright": ["light"],
+        "dim": ["light"],
+        "empty": ["light"]
+      }
+    },
+    {
+      "key": "windowOverride",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "viewStyle",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df0bb31ac4f752a924b2df86d42463ea9f28956e133f98c6691d9784718309cc"
+}
