@@ -35,3 +35,4 @@ These public compile probes wait for those types: `compile_color_gradient` (`Any
 ## Not verified against the oracle by any probe
 
 - `Color(_:bundle:)` with a color set that exists, and with a bundle other than the main one: the probe host has no asset catalog. Only a missing name is probed.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Color.swift`:231: `Color.black.description`, `Color.white.description` and `Color.clear.description`: the target prints the component form, which is open, not verified against the oracle.
