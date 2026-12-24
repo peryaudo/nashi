@@ -7,6 +7,11 @@
       "value": [20.0, 20.0, 40.0, 40.0]
     },
     {
+      "key": "beforeNested",
+      "kind": "geometry",
+      "value": [35.0, 155.0, 20.0, 20.0]
+    },
+    {
       "key": "beforeGeometry",
       "kind": "geometry",
       "value": [40.0, 40.0]
@@ -15,6 +20,11 @@
       "key": "at0",
       "kind": "geometry",
       "value": [20.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "at0Nested",
+      "kind": "geometry",
+      "value": [35.0, 155.0, 20.0, 20.0]
     },
     {
       "key": "at0Geometry",
@@ -27,6 +37,11 @@
       "value": [20.0, 20.0, 60.0, 50.0]
     },
     {
+      "key": "at25Nested",
+      "kind": "geometry",
+      "value": [38.666667, 158.666667, 25.0, 25.0]
+    },
+    {
       "key": "at25Geometry",
       "kind": "geometry",
       "value": [120.0, 80.0]
@@ -35,6 +50,11 @@
       "key": "at50",
       "kind": "geometry",
       "value": [20.0, 20.0, 80.0, 60.0]
+    },
+    {
+      "key": "at50Nested",
+      "kind": "geometry",
+      "value": [42.666667, 162.666667, 29.666667, 29.666667]
     },
     {
       "key": "at50Geometry",
@@ -47,6 +67,11 @@
       "value": [20.0, 20.0, 100.0, 70.0]
     },
     {
+      "key": "at75Nested",
+      "kind": "geometry",
+      "value": [46.333333, 166.333333, 35.0, 35.0]
+    },
+    {
       "key": "at75Geometry",
       "kind": "geometry",
       "value": [120.0, 80.0]
@@ -57,6 +82,11 @@
       "value": [20.0, 20.0, 120.0, 80.0]
     },
     {
+      "key": "at100Nested",
+      "kind": "geometry",
+      "value": [50.0, 170.0, 40.0, 40.0]
+    },
+    {
       "key": "at100Geometry",
       "kind": "geometry",
       "value": [120.0, 80.0]
@@ -65,6 +95,11 @@
       "key": "ended",
       "kind": "geometry",
       "value": [20.0, 20.0, 120.0, 80.0]
+    },
+    {
+      "key": "endedNested",
+      "kind": "geometry",
+      "value": [50.0, 170.0, 40.0, 40.0]
     },
     {
       "key": "endedGeometry",
@@ -79,5 +114,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "face575ec5a7e1cc81de1dd3370555e11575cb53ffebdbf0aaeee1856fe6f8c5"
+  "source_sha256": "d29edbc7a684747e95fe416543cb8e4bc60b2c75d953345ce4d48d66df613fc5"
 }
