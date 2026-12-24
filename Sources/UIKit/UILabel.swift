@@ -50,6 +50,8 @@ open class UILabel: UIView {
         drawingColor = nil
         storedTextColor = .label
         super.init(frame: frame)
+        // Unlike a plain view's nil (docs/spec/UIKit/UIView.md).
+        backgroundColor = .clear
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("UILabel.init(coder:)") }
     internal init(navigationFrame: CGRect, drawingColor: UIColor? = nil) {

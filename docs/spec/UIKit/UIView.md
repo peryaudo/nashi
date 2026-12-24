@@ -100,6 +100,11 @@ Defaults
 | `tintColor` | `UIColor!` | inherited, at the top a color the system defines | [tint] |
 | `superview`, `window` | optional | nil when there is none | [super], [window] |
 
+A `UILabel` differs: the labels an app makes with `init(frame:)` answer a clear color in the oracle's recording of
+`Tests/XcodeGenRecordingApp` (`recorded-trees.json`), read in a window. Not probed: what a label answers before
+it joins a window, and one made by another initializer; a probe reading `UILabel(frame:).backgroundColor` at once
+would settle it.
+
 The page of `alpha` names no default [alpha].
 
 Geometry, all in points

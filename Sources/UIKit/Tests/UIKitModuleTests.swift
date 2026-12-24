@@ -509,6 +509,7 @@ final class UIKitImportTests: XCTestCase {
             import UIKit
             @MainActor func check() {
             let label = UILabel()
+            precondition(label.backgroundColor == UIColor.clear && UIView().backgroundColor == nil)
             precondition(label.textColor === UIColor.label)
             label.textColor = .systemRed
             precondition(label.textColor === UIColor.systemRed)
