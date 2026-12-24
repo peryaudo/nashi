@@ -60,9 +60,49 @@
         [244.333333, 836.0],
         [249.166667, 806.166667]
       ]
+    },
+    {
+      "key": "insideMountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "insideMountedLabels",
+      "kind": "value",
+      "value": ["One", "Home", "Home", "3"]
+    },
+    {
+      "key": "insideMountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [243.666667, 836.0],
+        [244.5, 836.0],
+        [249.166667, 806.166667]
+      ]
+    },
+    {
+      "key": "insideSelectedEvents",
+      "kind": "value",
+      "value": ["appear:one", "appear:home", "disappear:one"]
+    },
+    {
+      "key": "insideSelectedLabels",
+      "kind": "value",
+      "value": ["One", "Home", "Home", "3"]
+    },
+    {
+      "key": "insideSelectedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [243.666667, 836.0],
+        [244.5, 836.0],
+        [249.166667, 806.166667]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "876dba160552b964f748df807c4cc4a5fd60c0e5fcc37e22abf6c1f8829432ad"
+  "source_sha256": "caf5ff734751ce5e40fa81c80fa168ab162fcb6280c33438826fe2af7e7d518a"
 }
