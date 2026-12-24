@@ -66,7 +66,7 @@ private func withFace(_ r: Recorder, _ file: String, _ name: String, _ observe: 
             directory = parent
         }
     }
-    guard let url else { r.record("testFontAvailable", false); return }
+    guard let url else { r.record("testFontAvailable" + name, false); return }
     let registered = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
     defer {
         #if canImport(Darwin)
@@ -74,9 +74,9 @@ private func withFace(_ r: Recorder, _ file: String, _ name: String, _ observe: 
         #endif
     }
     guard UIFont(name: name, size: 20)?.fontName == name else {
-        r.record("testFontAvailable", false); return
+        r.record("testFontAvailable" + name, false); return
     }
-    r.record("testFontAvailable", true)
+    r.record("testFontAvailable" + name, true)
     observe()
 }
 
