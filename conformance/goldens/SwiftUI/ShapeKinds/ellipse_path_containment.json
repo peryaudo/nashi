@@ -10,9 +10,29 @@
       "key": "evenOdd",
       "kind": "value",
       "value": [true, false, false, false, true, true, true, true, false, false, false, false, false]
+    },
+    {
+      "key": "strokedWinding",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, false]
+    },
+    {
+      "key": "strokedEvenOdd",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, true, true, true, true, false]
+    },
+    {
+      "key": "wedgeWinding",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "wedgeEvenOdd",
+      "kind": "value",
+      "value": [false, false, false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f7f1c06bfd2f34a654ecc279eaf07126f0d6fa34d8f44b9f6f6e851d3c1a9b93"
+  "source_sha256": "f050530bd12739e574d4fa2e8b109b02169aae603f64e16e5f13b5d40ccc6d1c"
 }
