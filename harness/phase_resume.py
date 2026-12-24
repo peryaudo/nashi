@@ -85,9 +85,10 @@ def valid(state, item):
         return False
     completed, end = state["completed"], state["end"]
     if end is not None and (
-        not isinstance(end, dict) or end.keys() != {"kind", "failure"}
+        not isinstance(end, dict) or end.keys() - {"given"} != {"kind", "failure"}
         or not isinstance(end["kind"], str) or end["kind"] not in ENDS
         or not isinstance(end["failure"], str) or not end["failure"]
+        or "given" in end and not (end["kind"] == "item" and valid_given(end["given"]))
     ):
         return False
     if completed is None:
@@ -99,6 +100,14 @@ def valid(state, item):
             and isinstance(completed["commits"], str) and re.fullmatch(r"[0-9a-f]{64}", completed["commits"])
             and isinstance(completed["open"], list) and all(isinstance(p, str) for p in completed["open"])
             and valid_work_result(completed["work_result"], item, flow))
+
+
+def valid_given(given):
+    """The tree and time of a saved failure (harness/item-result.md, earlier verdicts)."""
+    return (isinstance(given, dict) and given.keys() == {"tip", "main", "time"}
+            and all(isinstance(value, str) for value in given.values())
+            and all(re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", given[key]) for key in ("tip", "main"))
+            and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", given["time"]) is not None)
 
 
 def valid_work_result(result, item, flow):
@@ -167,8 +176,10 @@ class Journal:
     def save(self):
         write(self.path, self.state)
 
-    def finish(self, kind, failure):
+    def finish(self, kind, failure, given=None):
         self.state["end"] = dict(kind=kind, failure=failure)
+        if kind == "item" and given:
+            self.state["end"]["given"] = given
         self.save()
 
     def checkpoint(self, phase, goal, patch, commits, points, work_result):

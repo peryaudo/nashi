@@ -22,7 +22,35 @@ UNMET = ("In unmet, state what you could not do of the work this step was given,
          "cannot go on from it. What a later phase supplies is never unmet.")
 AUTHOR_GOAL = UNMET + " In open, list any points of the item's goal that a later phase still has to make true or verify."
 INITIAL_AUTHOR_GOAL = AUTHOR_GOAL + " The oracle has not run. Missing goldens and unverified probes belong in open."
-IMPLEMENTER_GOAL = UNMET + " In open, list any points of the item's goal that only the landing's judges can verify."
+LANDING_JUDGES = ("What you cannot check yourself, such as the pass rates of an area, is judged by the landing "
+                  "and does not belong in `unmet`.")
+IMPLEMENTER_GOAL = (UNMET + " In open, list any points of the item's goal that only the landing's judges can verify. "
+                    + LANDING_JUDGES)
+
+# What can change a verdict besides the judged code (harness/item-result.md, earlier verdicts).
+JUDGING_PATHS = ("Makefile", "PROMPT.md", "tools/conform", "tools/comparator", "tools/lint-integrity", ".claude",
+                 "harness/land", "harness/preland-lints", "conformance/quarantine.txt", "conformance/VARYING.txt")
+
+
+def earlier_verdict(given, tip, main, judges):
+    """The words before an earlier run's failure. `judges` is None when the files could not be compared."""
+    if not given:
+        return ("The failure below is from an earlier run, not from this one. Its record does not say for which "
+                "tip, main or time it was given: it is a hint to be checked and no open finding.")
+    text = ("The failure below is from an earlier run, not from this one. It was given for branch tip "
+            f"{given['tip']} on main {given['main']} at {given['time']}.")
+    changes = []
+    if tip != given["tip"]:
+        changes.append(f"the branch has changed (its tip is now {tip})")
+    if main != given["main"]:
+        changes.append(f"main has changed (it is now {main})")
+    if judges is None:
+        changes.append("the judging files could not be compared")
+    elif judges:
+        changes.append("the judging files have changed")
+    if not changes:
+        return text + " The branch, main and the judging files are unchanged since."
+    return text + f" Since then {', '.join(changes)}: it is a hint to be checked and no open finding."
 PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the item goal names as left failing "
                      "or the four known-gap cases or the two ways of PROMPT.md §7.6 below cover. "
                      "Name the probes left failing in your summary and in `docs/known-gaps/<Module>/<Area>.md` for the area. "

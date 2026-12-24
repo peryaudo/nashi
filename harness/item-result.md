@@ -529,7 +529,8 @@ worktree leaves this file in place.
 
 The driver clears the previous end at the beginning of a run. A crash or
 kill that leaves `end` null gives the run an unknown end. A recorded end is an
-object with `kind` and `failure`. Its kind is one of the following.
+object with `kind` and `failure`, and for `item` also `given` where it is
+known (see "Earlier verdicts" below). Its kind is one of the following.
 
 - `landed` records the landed commit in `failure`.
 - `outside` records the reason for a block, an unavailable oracle, a
@@ -546,6 +547,26 @@ object with `kind` and `failure`. Its kind is one of the following.
   The next run on the kept branch gives the saved text verbatim to its
   first ordinary implementer step. A rebase owner receives only the context
   for its assigned paths.
+
+### Earlier verdicts
+
+`given` is an object with `tip`, the item branch's commit, `main`, the merge
+base of that commit and main, and `time`, in UTC as `YYYY-MM-DDTHH:MM:SSZ`.
+It is taken when the run ends. When the saved text comes with a landing check
+output, it is the one taken when that check failed.
+
+Before the saved text the implementer reads that it is from an earlier run,
+with the three values. The driver compares them with the current branch tip
+and main, and compares the judging files between the two mains and between
+the two tips: `Makefile`, `PROMPT.md`, `tools/conform`, `tools/comparator`,
+`tools/lint-integrity`, `.claude`, `harness/land`, `harness/preland-lints`,
+`conformance/quarantine.txt` and `conformance/VARYING.txt`. If any of the
+branch, main or judging files has changed, or the files cannot be compared,
+the text is called a hint to be checked and no open finding. A record without
+`given` is such a hint too. Output of the running run is handed over without
+these words. Every implementer task says that what the implementer cannot
+check himself, such as the pass rates of an area, is judged by the landing
+and does not belong in `unmet`.
 
 For a kept branch with no phase record on its first start, the driver can
 recover a completion from the newest matching archived run in

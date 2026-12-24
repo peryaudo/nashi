@@ -3274,6 +3274,91 @@ class PhaseResumeTest(Scratch):
                 self.scenario({})
                 self.prior_review("fix")
 
+    def stuck_over_a_verdict(self):
+        """A run that ends stuck as the item's own failure, and the record it leaves."""
+        self.scenario({"implementer": {"unmet": "the rates are too far apart"}})
+        self.assertEqual(self.run_item("fix")[0], "stuck")
+        end = self.read_record()["end"]
+        tip = git(self.root, "rev-parse", "item/" + self.slug).strip()
+        base = git(self.root, "merge-base", "main", tip).strip()
+        self.assertEqual((end["kind"], end["given"]["tip"], end["given"]["main"]), ("item", tip, base))
+        given_at = datetime.strptime(end["given"]["time"], "%Y-%m-%dT%H:%M:%S%z")
+        self.assertLess(abs((datetime.now(timezone.utc) - given_at).total_seconds()), HANG_LIMIT)
+        return end
+
+    def next_task_about(self, end):
+        """The next run's first implementer task, from the earlier verdict's words on."""
+        self.scenario({"implementer": {"unmet": "stop before Work ends"}})
+        start = len(self.calls())
+        self.run_item("fix")
+        task = self.calls()[start]["task"]
+        given = end["given"]
+        self.assertIn("The failure below is from an earlier run, not from this one. It was given for branch tip "
+                      f"{given['tip']} on main {given['main']} at {given['time']}.", task)
+        self.assertIn(f"\nPrevious run's failure:\n{end['failure']}\nITEM: {ITEM}", task)
+        self.assertIn("such as the pass rates of an area, is judged by the landing and does not belong in `unmet`",
+                      task)
+        return task.partition("The failure below")[2].partition("\nPrevious run's failure:")[0]
+
+    def test_an_earlier_verdict_on_the_unchanged_tree_is_not_called_a_hint(self):
+        said = self.next_task_about(self.stuck_over_a_verdict())
+        self.assertIn("The branch, main and the judging files are unchanged since.", said)
+        self.assertNotIn("hint to be checked", said)
+
+    def test_an_earlier_verdict_on_a_moved_main_is_a_hint(self):
+        end = self.stuck_over_a_verdict()
+        self.item("park")
+        self.commit(self.root, "unrelated.txt", "main changed\n")
+        said = self.next_task_about(end)
+        main = git(self.root, "rev-parse", "main").strip()
+        self.assertIn(f"main has changed (it is now {main})", said)
+        self.assertIn("the branch has changed (its tip is now ", said)
+        self.assertIn("it is a hint to be checked and no open finding.", said)
+        self.assertNotIn("judging files", said)
+
+    def test_an_earlier_verdict_of_a_changed_judge_is_a_hint(self):
+        end = self.stuck_over_a_verdict()
+        self.item("park")
+        self.commit(self.root, "tools/comparator/rule.txt", "new pass-rate rule\n")
+        said = self.next_task_about(end)
+        self.assertIn("the judging files have changed: it is a hint to be checked and no open finding.", said)
+
+    def test_an_earlier_verdict_whose_commit_is_gone_is_a_hint(self):
+        end = self.stuck_over_a_verdict()
+        state = self.read_record()
+        state["end"]["given"]["main"] = end["given"]["main"] = "1" * 40
+        self.record.write_text(json.dumps(state))
+        said = self.next_task_about(end)
+        self.assertIn("the judging files could not be compared: it is a hint", said)
+
+    def test_an_earlier_verdict_without_its_tree_is_a_hint(self):
+        self.stuck_over_a_verdict()
+        state = self.read_record()
+        del state["end"]["given"]
+        self.record.write_text(json.dumps(state))
+        self.scenario({"implementer": {"unmet": "stop before Work ends"}})
+        start = len(self.calls())
+        self.run_item("fix")
+        self.assertIn("does not say for which tip, main or time it was given: it is a hint to be checked",
+                      self.calls()[start]["task"])
+
+    def test_output_of_the_running_run_is_handed_over_without_its_age(self):
+        path = Path(self.root, "harness/preland-lints")
+        path.rename(path.with_name(path.name + "-real"))
+        output = Path(self.root, "harness/state/lint-says-no.out")
+        write(output, "$ tools/lint-fixture\nlint-says-no\nmake check: FAILED (status 1): tools/lint-fixture\n"
+                      "make check: FAILED: tools/lint-fixture\n")
+        payload = json.dumps(dict(status="failed", output=str(output)))
+        write(path, '#!/bin/sh\nif [ "$1" != "--rebase-only" ] && [ ! -e harness/state/linted ]; then\n'
+                    f"    mkdir -p harness/state; touch harness/state/linted; echo '{payload}'; exit 1\nfi\n"
+                    'exec harness/preland-lints-real "$@"\n', 0o755)
+        self.commit(self.root, "harness/preland-lints", path.read_text())
+        self.run_item("fix")
+        repairs = [call["task"] for call in self.calls()
+                   if call["role"] == "implementer" and "lint-says-no" in call["task"]]
+        self.assertEqual(len(repairs), 1, self.calls())
+        self.assertNotIn("from an earlier run", repairs[0])
+
     def test_fuzz_resume_keeps_the_command_result_for_the_planner(self):
         self.block_landing()
         args = dict(ARGS, kind="fuzz", goal="Run `echo fuzz-result`")

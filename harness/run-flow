@@ -105,6 +105,7 @@ class Driver:
         self.sessions = set()
         self.journal = None
         self.previous_failure = ""
+        self.previous_given = None
         self.failed_check_outputs = []
         self.old_checkpoint = None
         self.start_repaired = False
@@ -278,6 +279,7 @@ class Driver:
         end = previous and previous["end"]
         if end and end["kind"] == "item":
             self.previous_failure = end["failure"]
+            self.previous_given = end.get("given")
         if self.journal.reason != "no phase record":
             return
         dates = self.start_git(directory, "log", "--format=%at %ct", "main..HEAD").stdout.split()
@@ -330,24 +332,53 @@ class Driver:
         if kind is None:
             kind = ("landed" if status == "landed" else
                     "outside" if status in ("blocked", "conflict-limit", "waiting-for-oracle") else "item")
+        given = None
         if status == "stuck" and self.failed_check_outputs:
             try:
-                self.keep_terminal_check(result)
+                given = self.keep_terminal_check(result)
             except (OSError, HarnessDefect) as error:
                 diagnostic = f"could not preserve terminal landing output: {error}"
                 self.log(diagnostic)
                 result["reason"] += "\n" + diagnostic
                 result.pop("_end_failure", None)
                 kind = "outside"
-        self.journal.finish(kind, result.pop("_end_failure", result["reason"]))
+        if kind == "item":
+            given = given or self.verdict_stamp()
+        self.journal.finish(kind, result.pop("_end_failure", result["reason"]), given)
+
+    def verdict_stamp(self):
+        """The branch tip, the main it stands on and the time, for a verdict given now."""
+        try:
+            tip = self.branch_tip(".")
+            main = self.start_git(".", "merge-base", "refs/heads/main", tip).stdout.strip()
+        except HarnessDefect as error:
+            self.log(f"the tree of this verdict is unknown: {error}")
+            return None
+        return dict(tip=tip, main=main, time=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+
+    def previous_failure_text(self):
+        given, tip, main, judges = self.previous_given, None, None, False
+        if given:
+            tip = self.branch_tip(".")
+            main = self.start_git(".", "rev-parse", "--verify", "refs/heads/main").stdout.strip()
+            for old, new in ((given["main"], main), (given["tip"], tip)):
+                # 128: the recorded commit is no longer in the repository.
+                changed = self.start_git(".", "diff", "--quiet", "--no-ext-diff", old, new, "--",
+                                         *self.common.JUDGING_PATHS, exits=(0, 1, 128)).returncode
+                if changed == 128:
+                    judges = None
+                    break
+                judges = judges or changed == 1
+        return (self.common.earlier_verdict(given, tip, main, judges)
+                + f"\nPrevious run's failure:\n{self.previous_failure}")
 
     def keep_terminal_check(self, result):
         failure = result.get("_end_failure", result["reason"])
-        source, report = self.failed_check_outputs[-1]
+        source, report, given = self.failed_check_outputs[-1]
         # A repeated patch may refer to an earlier landing in this run.
-        for candidate_source, candidate_report in reversed(self.failed_check_outputs):
+        for candidate_source, candidate_report, candidate_given in reversed(self.failed_check_outputs):
             if f"saved judge output at {candidate_report} for context." in failure:
-                source, report = candidate_source, candidate_report
+                source, report, given = candidate_source, candidate_report, candidate_given
                 break
         directory = self.state_dir / "task-inputs"
         directory.mkdir(parents=True, exist_ok=True)
@@ -372,6 +403,7 @@ class Driver:
         if failure == original:
             failure += f"\nRead the saved landing check output at {saved} for context."
         result["_end_failure"] = failure
+        return given
 
     def branch_changes(self, directory, paths):
         """Whether the committed branch diff from main touches these paths, or any path if empty."""
@@ -494,7 +526,7 @@ class Driver:
         if schema is not None:
             argv.extend(["--schema", self.common.compact(schema)])
         if role == "implementer" and owned is None and self.previous_failure:
-            failure = f"Previous run's failure:\n{self.previous_failure}"
+            failure = self.previous_failure_text()
             if fresh_task is None:
                 body, newline, item_line = task.rpartition("\n")
                 task = f"{body}{newline}{failure}\n{item_line}"
@@ -749,7 +781,7 @@ class Driver:
                 if said.get("status") in ("failed", "check-failed", "judge-unable", "error") and self.name != "nightly":
                     self.copy_failure(source, target)
                     if said["status"] == "check-failed":
-                        self.failed_check_outputs.append((source, target))
+                        self.failed_check_outputs.append((source, target, self.verdict_stamp()))
                 elif os.path.isfile(source):
                     shutil.copyfile(source, target)
             return line
