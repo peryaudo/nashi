@@ -74,14 +74,19 @@ extension UITextField: HostedTextInput {}
     var color = UIColor.label
     var alignment = NSTextAlignment.natural
     var isEnabled = true
+    var lineStep: CGFloat = 22
+    var rounded = false
     private var contentLayer: CALayer?
     // The public views of the recorded field: its text area, its scroll indicator and its text
     // (SwiftUI/TextFields/axis_vertical_placeholder_tree).
     private let area = UIView(frame: .zero)
     private let indicator = UIView(frame: .zero)
     private let label = UILabel(frame: .zero)
+    private let caret = UIView(frame: .zero)
+    private let caretHolder: HostedTextPart
 
     init() {
+        caretHolder = HostedTextPart(containing: caret)
         super.init(hostedFrame: .zero)
         indicator.backgroundColor = UIColor(white: 0, alpha: 0.35)
         indicator.layer.cornerRadius = 1.5
@@ -113,8 +118,12 @@ extension UITextField: HostedTextInput {}
     }
     internal override var focusEligibility: Bool { isEnabled }
     internal override var privateSublayer: CALayer? { contentLayer }
-    internal override func didAcquireFocus() { hosting?.gainedFocus() }
+    internal override func didAcquireFocus() {
+        setNeedsLayout()
+        hosting?.gainedFocus()
+    }
     internal override func focusDidChange() {
+        setNeedsLayout()
         if window?.focusedResponder !== self { hosting?.lostFocus() }
     }
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -123,63 +132,70 @@ extension UITextField: HostedTextInput {}
 
     internal override func layoutBackingContents() {
         super.layoutBackingContents()
-        area.superview?.frame = bounds
-        area.frame = bounds
         indicator.superview?.frame = CGRect(x: 3, y: bounds.height - 6, width: max(0, bounds.width - 6), height: 3)
         indicator.frame = indicator.superview?.bounds ?? .zero
         label.text = stored.isEmpty ? placeholder : stored
         label.font = textFont
         label.frame = CGRect(x: 0, y: 0, width: bounds.width,
                              height: min(bounds.height, (textFont.lineHeight * 3).rounded(.up) / 3))
+        func width(_ line: String) -> CGFloat {
+            (textFont.runs(line) ?? [(textFont.face, line)]).reduce(0) {
+                $0 + $1.face.drawnAdvance($1.text) * textFont.pointSize / CGFloat($1.face.units)
+            }
+        }
+        let shown = stored.isEmpty ? placeholder : stored
+        let usable = bounds.width > 0 && bounds.height > 0 && textFont.pointSize.isFinite && textFont.pointSize > 0
+        // The rounded style keeps the text 7 points from each side and 4 from the top and bottom.
+        let inset: CGSize = rounded ? CGSize(width: 7, height: 4) : .zero
+        let textWidth = max(0, bounds.width - 2 * inset.width)
+        let lines = usable ? wrapped(shown, to: textWidth, width: width) : [""]
+        let textHeight = CGFloat(lines.count) * lineStep
+        let textTop = rounded ? max(inset.height, (bounds.height - textHeight) / 2) : 0
+        let visible = max(0, bounds.height - 2 * inset.height)
+        // While it is edited the view scrolls to its last line, where the insertion point is.
+        let scrolled = isFirstResponder ? max(0, textHeight - visible) : 0
+        area.superview?.frame = bounds
+        area.frame = CGRect(x: 0, y: -scrolled, width: bounds.width, height: max(bounds.height, textHeight))
+        func offset(_ line: String) -> CGFloat {
+            let spare = max(0, textWidth - width(line))
+            return inset.width + (alignment == .center ? spare / 2 : alignment == .right ? spare : 0)
+        }
+        // The insertion point is among the views only while it shows, ahead of the scroll indicator.
+        caretHolder.removeFromSuperview()
+        if isFirstResponder && usable {
+            insertSubview(caretHolder, at: 1)
+            caretHolder.frame = bounds
+            let last = stored.isEmpty ? "" : lines[lines.count - 1]
+            let x = min(offset(last) + width(last), max(0, bounds.width - 2))
+            let top = textTop + CGFloat(stored.isEmpty ? 0 : lines.count - 1) * lineStep - scrolled
+            // The recorded insertion point is 2 wide and reaches a point beyond its line at each end.
+            caret.frame = CGRect(x: x, y: top - 1, width: 2, height: lineStep + 2)
+            caret.backgroundColor = tintColor
+        }
         contentLayer?.removeFromSuperlayer()
         contentLayer = nil
-        let shown = stored.isEmpty ? placeholder : stored
         let scale = window?.screen.scale ?? UIScreen.main.scale
         let size = bounds.size
-        guard !shown.isEmpty, size.width > 0, size.height > 0, size.width * scale <= 16_384,
-              size.height * scale <= 16_384, textFont.pointSize.isFinite, textFont.pointSize > 0 else { return }
+        guard usable, rounded || !shown.isEmpty, size.width * scale <= 16_384, size.height * scale <= 16_384 else { return }
         guard let context = CGContext(data: nil, width: Int((size.width * scale).rounded(.up)),
                                       height: Int((size.height * scale).rounded(.up)), bitsPerComponent: 8,
                                       bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
         else { nashiUnimplemented("UITextView drawing") }
         context.scaleBy(x: scale, y: scale)
+        if rounded {
+            drawRoundedFieldBorder(in: context, size: size, inside: backgroundColor ?? .systemBackground, traits: styleTraits)
+            context.clip(to: CGRect(origin: .zero, size: size).insetBy(dx: inset.width, dy: inset.height))
+        }
         let paint = stored.isEmpty ? hosting?.placeholderColor ?? .placeholderText : color
         context.setFillColor(paint.resolvedColor(with: styleTraits).cgColor)
-        func width(_ line: String) -> CGFloat {
-            (textFont.runs(line) ?? [(textFont.face, line)]).reduce(0) {
-                $0 + $1.face.drawnAdvance($1.text) * textFont.pointSize / CGFloat($1.face.units)
-            }
-        }
-        // Lines break between words, and inside a word that is wider than the view.
-        var lines: [String] = []
-        for paragraph in shown.split(separator: "\n", omittingEmptySubsequences: false) {
-            var line = ""
-            for word in paragraph.split(separator: " ", omittingEmptySubsequences: false) {
-                let longer = line.isEmpty ? String(word) : line + " " + word
-                if line.isEmpty || width(longer) <= size.width {
-                    line = longer
-                } else {
-                    lines.append(line)
-                    line = String(word)
-                }
-                while line.count > 1 && width(line) > size.width {
-                    var head = line
-                    while head.count > 1 && width(head) > size.width { head.removeLast() }
-                    lines.append(head)
-                    line.removeFirst(head.count)
-                }
-            }
-            lines.append(line)
-        }
         for (index, line) in lines.enumerated() {
-            let top = CGFloat(index) * textFont.lineHeight
+            let top = textTop + CGFloat(index) * lineStep - scrolled
             guard top < size.height else { break }
-            let spare = max(0, size.width - width(line))
+            guard top + lineStep > 0, !line.isEmpty else { continue }
             context.saveGState()
-            context.translateBy(x: alignment == .center ? spare / 2 : alignment == .right ? spare : 0,
-                                y: size.height - top - textFont.ascender)
-            if !line.isEmpty { nashiFillText(line, font: textFont, in: context, member: "UITextView drawing") }
+            context.translateBy(x: offset(line), y: size.height - top - textFont.ascender)
+            nashiFillText(line, font: textFont, in: context, member: "UITextView drawing")
             context.restoreGState()
         }
         guard let image = context.makeImage() else { nashiUnimplemented("UITextView drawing") }
@@ -189,6 +205,31 @@ extension UITextField: HostedTextInput {}
         target.contents = image
         layer.insertSublayer(target, at: 0)
         contentLayer = target
+    }
+
+    // Lines break between words, and inside a word that is wider than the view.
+    private func wrapped(_ text: String, to limit: CGFloat, width: (String) -> CGFloat) -> [String] {
+        var lines: [String] = []
+        for paragraph in text.split(separator: "\n", omittingEmptySubsequences: false) {
+            var line = ""
+            for word in paragraph.split(separator: " ", omittingEmptySubsequences: false) {
+                let longer = line.isEmpty ? String(word) : line + " " + word
+                if line.isEmpty || width(longer) <= limit {
+                    line = longer
+                } else {
+                    lines.append(line)
+                    line = String(word)
+                }
+                while line.count > 1 && width(line) > limit {
+                    var head = line
+                    while head.count > 1 && width(head) > limit { head.removeLast() }
+                    lines.append(head)
+                    line.removeFirst(head.count)
+                }
+            }
+            lines.append(line)
+        }
+        return lines
     }
 }
 
@@ -287,13 +328,16 @@ internal func nashiMakeHostedTextView() -> UITextView { HostedTextView() }
 @usableFromInline
 @MainActor
 internal func nashiSetHostedTextViewLook(_ view: UITextView, _ placeholder: String, _ font: UIFont,
-                                         _ color: UIColor, _ alignment: NSTextAlignment, _ enabled: Bool) {
+                                         _ color: UIColor, _ alignment: NSTextAlignment, _ enabled: Bool,
+                                         _ lineStep: CGFloat, _ rounded: Bool) {
     guard let area = view as? HostedTextView else { nashiUnimplemented("UITextView hosting") }
     area.placeholder = placeholder
     area.textFont = font
     area.color = color
     area.alignment = alignment
     area.isEnabled = enabled
+    area.lineStep = lineStep
+    area.rounded = rounded
     if !enabled && area.isFirstResponder { _ = area.resignFirstResponder() }
     area.setNeedsLayout()
 }

@@ -9,6 +9,7 @@ private struct Root: View {
     @State private var mail = ""
     @State private var notes = "first\nsecond"
     @State private var secret = ""
+    @State private var long = "one\ntwo"
     @State private var submits = 0
     @FocusState private var spot: Spot?
 
@@ -24,6 +25,10 @@ private struct Root: View {
             Text("focus \(spot == .name ? "name" : spot == .mail ? "mail" : "none")")
                 .accessibilityAddTraits(.isHeader)
             Text("submits \(submits) \(name) \(mail)")
+            TextField("Long", text: $long, axis: .vertical)
+                .frame(height: 40)
+                .accessibilityAddTraits([.isHeader, .isButton])
+                .accessibilityRemoveTraits(.isButton)
             Spacer()
         }
         .padding(20)

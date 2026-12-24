@@ -114,13 +114,25 @@ extension UITextField {
             fill(.systemGray, CGRect(x: 0, y: size.height - 1, width: size.width, height: 1))
             fill(.systemGray, CGRect(x: 0, y: 0, width: 1, height: size.height))
         case .roundedRect:
-            let rect = CGRect(origin: .zero, size: size)
-            fill(.systemGray4, rect, radius: roundedCornerRadius)
-            fill(backgroundColor ?? .systemBackground, rect.insetBy(dx: 1, dy: 1), radius: roundedCornerRadius - 1)
+            drawRoundedFieldBorder(in: context, size: size, inside: backgroundColor ?? .systemBackground, traits: styleTraits)
         default:
             nashiUnimplemented("UITextField.borderStyle")
         }
     }
+}
+
+// The rounded style's border and background, of a field and of a vertical field's view.
+@MainActor internal func drawRoundedFieldBorder(in context: CGContext, size: CGSize, inside: UIColor,
+                                                traits: UITraitCollection) {
+    func fill(_ color: UIColor, _ rect: CGRect, radius: CGFloat) {
+        guard rect.width > 0, rect.height > 0 else { return }
+        context.setFillColor(color.resolvedColor(with: traits).cgColor)
+        context.addPath(UIBezierPath(roundedRect: rect, cornerRadius: radius).cgPath)
+        context.fillPath()
+    }
+    let rect = CGRect(origin: .zero, size: size)
+    fill(.systemGray4, rect, radius: roundedCornerRadius)
+    fill(inside, rect.insetBy(dx: 1, dy: 1), radius: roundedCornerRadius - 1)
 }
 
 // Nashi-owned Swift ABI entry point for the hosted search field in SwiftUI.

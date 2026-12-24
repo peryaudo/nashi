@@ -305,6 +305,7 @@ internal struct SafeArea {
                 refreshRoot()
                 currentView = host?.root ?? currentView
             }
+            textEntry.beginPass()
             for layer in colorLayers { layer.removeFromSuperlayer() }
             colorLayers.removeAll()
             for view in indicatorViews { view.stop(); view.removeFromSuperview() }
@@ -313,7 +314,6 @@ internal struct SafeArea {
             listContainers.removeAll()
             for view in formViews { view.removeFromSuperview() }
             formViews.removeAll()
-            textEntry.beginPass()
             tapRegions.removeAll()
             searchInputRegions.removeAll()
             dragRegions.removeAll()

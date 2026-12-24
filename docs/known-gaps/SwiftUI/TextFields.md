@@ -5,8 +5,12 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
 
 ## Behavior
 
-- A field with a vertical axis takes no border style, no submit label and no keyboard traits; its `UITextView` is one
-  only for text, focus and typing. `SecureField` does not clear on editing again.
+- A field with a vertical axis takes no submit label and no keyboard traits; its `UITextView` is one only for text,
+  focus and typing, and its insertion point stands at the end of the text. The look of its `roundedBorder` style
+  follows the one-line field's, with no recording. `SecureField` does not clear on editing again.
+- `onSubmit(of: .search)` runs for no field: the field of `searchable` traps where such an action reaches it
+  ([Searchable](Searchable.md)).
+- `accessibilityElement(children: .combine)` of a field traps.
 - A field in a row of a `List` that is scrolled out of sight loses the focus.
 - A label of a field without a prompt is read through `Text`, the stacks, groups and layout modifiers; another view
   around the text traps. A gradient foreground on a field traps.
@@ -16,9 +20,8 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
 
 `tools/app-scenario --source-directory Tests/TextFieldsApp` passes the launch and differs afterwards only in these:
 
-- A field that was edited holds no views for the insertion point and the selection, which iOS keeps under it with the
-  public class `UIView` ([UIKit/TextInput](../UIKit/TextInput.md)).
-- A vertical field with more lines than its height neither scrolls to its last line nor shows an insertion point.
+- A field that was edited holds no views for the selection, and a one-line field none for the insertion point, which
+  iOS keeps under it with the public class `UIView` ([UIKit/TextInput](../UIKit/TextInput.md)).
 - After the second return key one reading has the unfocused secure field 20 high; the others, and the target, have
   20.333.
 
@@ -43,8 +46,6 @@ Nothing below is declared, so code that uses it does not build.
 - `BorderedTextFieldStyle` and `textFieldStyle(.bordered)`, from iOS 27.0, after the oracle's 26.2.
   `SquareBorderTextFieldStyle`, which is for macOS.
 - An app's own `TextFieldStyle`: the protocol's requirement is not public.
-- `onSubmit(of: .search)` for the field of `searchable` is not part of this area
-  ([Searchable](Searchable.md)).
 
 ## Not observed by the probes
 

@@ -303,6 +303,9 @@ internal struct HostedElement {
         if children.contains(where: { $0.kind == .progress || $0.kind == .picker }) {
             nashiUnimplemented("AccessibilityChildBehavior.combine of a ProgressView or a Picker")
         }
+        if children.contains(where: { $0.kind == .field }) {
+            nashiUnimplemented("AccessibilityChildBehavior.combine of a TextField")
+        }
         // A hidden child adds nothing, and neither does an image without a label.
         let parts = children.filter { $0.isListed && !($0.kind == .image && $0.label == nil) }
         result.modal = parts.contains(where: \.modal)
@@ -342,6 +345,8 @@ internal struct HostedElement {
         view.isAccessibilityElement = element.isListed
         if let label = element.label { view.accessibilityLabel = label }
         if let value = element.value { view.accessibilityValue = value }
+        // A field's traits are written to its element; a slider and a switch set their own.
+        if element.kind == .field { view.accessibilityTraits = element.traits }
     }
 
     func publish(to host: UIView) {

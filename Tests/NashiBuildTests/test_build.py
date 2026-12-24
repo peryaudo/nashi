@@ -3329,8 +3329,56 @@ precondition(germanSize.width > englishSize.width)
                 self.assertGreater(inked(pixel, secret, 100), 30)
                 # Two dots: nothing is inked farther along the field.
                 self.assertEqual(inked(pixel, [secret[0] + 60, secret[1], secret[2] - 60, secret[3]], 100), 0)
+
+                # The written traits join the field's own.
+                long = [element for element in elements if element["value"] == "one\ntwo"]
+                self.assertEqual([element["traits"] for element in long], [262144 | 65536])
+                frame = long[0]["frame"]
+                self.assertEqual(frame[3], 40)
+
+                def blue(pixel):
+                    x, y, width, height = frame
+                    return sum(pixel(column, row)[2] > 200 and pixel(column, row)[0] < 80
+                               for row in range(round(y * 3), round((y + height) * 3))
+                               for column in range(round(x * 3), round((x + width) * 3)))
+
+                self.assertEqual(blue(shot("long")), 0)
+                command("tap", center(frame))
+                # An insertion point stands after the typed text, which is on the last line shown.
+                command("type", "\nthree")
+                fields, elements, labels = read()
+                pixel = shot("long-typed")
+                self.assertGreater(blue(pixel), 60)
+                self.assertGreater(inked(pixel, [frame[0], frame[1] + 18, frame[2], frame[3] - 18], 100), 30)
             finally:
                 os.kill(pid, signal.SIGKILL)
+
+    def test_swiftui_text_fields_over_passes(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-text-field-state-") as scratch:
+            executable = Path(scratch) / "text-field-state"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITextFieldState.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            fonts = dict(os.environ,
+                         NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                         NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def run(section):
+                return subprocess.run([executable, section], env=fonts, capture_output=True, text=True,
+                                      timeout=HANG_LIMIT)
+
+            for section in ("list", "vertical", "bordered", "search-text"):
+                with self.subTest(section):
+                    result = run(section)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+            # The search field submits nothing, so an action for it stops the app by name.
+            stopped = run("search-action")
+            self.assertNotEqual(stopped.returncode, 0)
+            self.assertIn("View.onSubmit(of:_:)", stopped.stderr)
 
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:

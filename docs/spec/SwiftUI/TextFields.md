@@ -171,6 +171,8 @@ Focus:
 - The keyboard's will and did show notifications (height 335) come with each focus, also when it moves from one field to
   another, and the hide ones when it goes (`keyboard_arrives_for_state`, `focus_moves_between_fields`,
   `focus_cleared_by_state`).
+- A field in a `List`, focused by its state, keeps the focus, the state, the binding and the keyboard over two
+  insertions (`styles_in_list`).
 
 Accessibility:
 
@@ -184,6 +186,8 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
 - Typing the return key into a one-line field runs `onSubmit` and takes the focus and the keyboard away. In a vertical
   field it is a newline in the text and runs nothing.
 - A focused secure field with text is 22 high, as a plain field; without the focus it is 20.333 (one reading has 20).
+- A vertical field 40 high that holds two lines of 22 has scrolled to the last: its content stands 4 points higher,
+  44 high, with an insertion point 2 by 24 in the tint after the last character, one point above the line.
 
 ## Target behavior
 
@@ -193,6 +197,13 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
 - A newline that a session types into a one-line field is the keyboard's return key: it runs the `onSubmit` actions of
   `.text`, inner ones first, and ends the editing. Text after it goes to the input that has the focus then; with none,
   the request fails.
+- A focused vertical field with more lines than its height shows the last ones, and has the insertion point as
+  recorded after the typed text. A rounded one has the one-line field's border, its text 7 points in from each side,
+  is its lines and 8 points high, at least 34, and scrolls within 4 points of its top and bottom.
+- The field of `searchable` submits nothing, so it traps with `View.onSubmit(of:_:)` where an action of the `search`
+  trigger reaches it. On another view such an action is kept and never runs.
+- Traits that `accessibilityAddTraits` or `accessibilityRemoveTraits` write join or leave the field's own.
+  `accessibilityElement(children: .combine)` of a field traps.
 
 ## Not probed
 
@@ -201,9 +212,10 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
 - A field's size under a `nil` width proposal (`fixedSize`, which the target lacks).
 - A rounded field whose placeholder is in a registered face.
 - A field in a `Form`, and a vertical field under `lineLimit`.
-
-`styles_in_list` also asks whether a field in a `List`, focused by its state, keeps the focus, the binding and the
-keyboard over two insertions; no golden holds it yet.
+- A vertical field with `roundedBorder`: its frame, its insets and how it scrolls (inputs: one and several lines, with
+  and without a fixed height, in the test face and the default font).
+- The insertion point of a vertical field in another font, and where it stands when the field is not scrolled.
+- The traits written onto a field, and a field inside `accessibilityElement(children:)`.
 
 ## Declarations
 

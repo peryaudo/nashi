@@ -272,6 +272,13 @@ private extension EnvironmentValues {
     }
 }
 
+extension EnvironmentValues {
+    // The search field of `searchable` submits nothing, so an action for it could never run.
+    func requireNoSearchSubmit() {
+        if submitActions.contains(where: { $0.triggers.contains(.search) }) { nashiUnimplemented("View.onSubmit(of:_:)") }
+    }
+}
+
 // MARK: - Focus
 
 @MainActor internal protocol FocusFollowing: AnyObject {
@@ -406,13 +413,15 @@ extension AccessibilityElements {
     func textField(_ view: UIView, value: String?, secure: Bool, in rect: CGRect) {
         guard collecting else { return }
         view.isAccessibilityElement = true
+        // The view is kept from pass to pass, so what a modifier wrote last time is taken back.
+        view.accessibilityLabel = nil
         view.accessibilityValue = value
         var traits: UInt64 = 1 << 18
         if view.isFirstResponder { traits |= 1 << 21 }
         if secure { traits |= 1 << 24 }
         view.accessibilityTraits = UIAccessibilityTraits(rawValue: traits)
         modified = true
-        add(HostedElement(kind: .field, frame: rect, view: view))
+        add(HostedElement(kind: .field, frame: rect, traits: view.accessibilityTraits, view: view))
     }
 }
 
@@ -550,8 +559,7 @@ private struct FieldContent {
         field.autocapitalizationType = environment.textFieldCapitalization
         field.tintColor = environment.tint.map { environment.resolved($0.uiColor) }
     } else if let area = mount.view as? UITextView {
-        guard border == UITextField.BorderStyle.none else { nashiUnimplemented("a bordered TextField with a vertical axis") }
-        nashiSetHostedTextViewLook(area, placeholder, font, color, alignment, environment.isEnabled)
+        area.tintColor = environment.tint.map { environment.resolved($0.uiColor) }
     }
     nashiSetHostedPlaceholderLook(mount.view, placeholderFont,
                                   shownPrompt?.foreground.map { environment.foregroundColor(own: $0) })
@@ -574,19 +582,28 @@ private struct FieldContent {
     let ordinary = Text("").resolvedFont(in: environment)
     let prompted = shownPrompt?.resolvedFont(in: environment) ?? ordinary
     let system = Font.system(size: 17).resolved(environment.sizeCategory)
+    let rounded = border == .roundedRect
+    // The rounded style takes 7 points at each side of the text.
+    let inset: CGFloat = rounded ? 14 : 0
+    // A vertical field's lines: 22 points each in the default font.
+    func step(_ set: Face) -> CGFloat { environment.font == nil ? holding(set) : upToPixel(line(set)) }
+    if let area = mount.view as? UITextView {
+        nashiSetHostedTextViewLook(area, placeholder, font, color, alignment, environment.isEnabled,
+                                   step(mount.text.isEmpty ? prompted : ordinary), rounded)
+    }
     func size(_ offer: CGSize) -> CGSize {
         let typed = mount.text
         let shown = typed.isEmpty ? placeholder : typed
         let shownSet = typed.isEmpty ? prompted : ordinary
         let bounded = !offer.width.isNaN && offer.width != .greatestFiniteMagnitude
-        let inset: CGFloat = border == .roundedRect ? 14 : 0
         let width = bounded ? max(0, offer.width)
             : (shown.isEmpty ? 0 : measured(shown, shownSet).size.width) + inset
         var height: CGFloat
         if vertical {
-            let count = shown.isEmpty ? 1 : max(1, measured(shown, shownSet, width: bounded ? width : .nan).lines.count)
-            // In the default font each line is 22 points high.
-            height = CGFloat(count) * (environment.font == nil ? holding(shownSet) : upToPixel(line(shownSet)))
+            let wrap = bounded ? max(0, width - inset) : .nan
+            let count = shown.isEmpty ? 1 : max(1, measured(shown, shownSet, width: wrap).lines.count)
+            height = CGFloat(count) * step(shownSet)
+            if rounded { height = max(34, height + 8) }
             if !offer.height.isNaN { height = min(height, max(0, offer.height)) }
         } else {
             // A field that never held text nor the focus is as high as one of the system font.
@@ -597,7 +614,7 @@ private struct FieldContent {
             } else {
                 height = max(holding(held ? ordinary : system), prompting)
             }
-            if border == .roundedRect {
+            if rounded {
                 // The rounded style adds 8 points to the field's height, and is at least 34 high.
                 height = max(34, height + 8)
             }
@@ -678,4 +695,5 @@ private func nashiMakeHostedTextView() -> UITextView
 @_silgen_name("_NashiSetHostedTextViewLook")
 @MainActor
 private func nashiSetHostedTextViewLook(_ view: UITextView, _ placeholder: String, _ font: UIFont,
-                                        _ color: UIColor, _ alignment: NSTextAlignment, _ enabled: Bool)
+                                        _ color: UIColor, _ alignment: NSTextAlignment, _ enabled: Bool,
+                                        _ lineStep: CGFloat, _ rounded: Bool)
