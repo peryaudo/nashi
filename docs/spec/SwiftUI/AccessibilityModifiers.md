@@ -130,12 +130,12 @@ Without an accessibility client:
   (`trait_set_operations`). `ignore`, `combine` and `contain` are three distinct values (`child_behavior_equality`).
 - `trait_set_mutations` records that `remove(_:)` of a trait that is not a member does not answer nil, that removing a
   member does not answer that member, and that later comparisons with literals are all false. The answers do not say
-  what `remove(_:)` returns or leaves behind.
+  what `remove(_:)` returns or leaves behind. `trait_remove_absent`, `trait_remove_present` and `trait_remove_several`
+  ask that on fresh values, and `trait_form_operations` asks for the mutating set operations on values that never had
+  `remove(_:)` called; they have no golden yet.
 
 ## Not probed
 
-- `AccessibilityTraits.remove(_:)`: its returned value and the set it leaves, read member by member with `contains`,
-  `isEmpty` and `==`, for an absent member, a present member and a multi-member argument. Until then it traps.
 - Everything under an accessibility client: `Tests/AccessibilityModifiersApp` records it (U1 and U3 to U13). Until
   its recording is in, a modified view under a client traps.
 - `insert(_:)` and `update(with:)` with an argument that overlaps the set in part: they answer as on a bit set.
@@ -166,8 +166,8 @@ The four `representable_…` probes read a `UIView` of their own and wait for th
 | U11 | `identifier_and_hint_read_back` (waits for `UIAccessibilityIdentification`) |
 | U12 | `element_frames_under_layout` (its scrolling container is a `List`) |
 | U13 | `state_dependent_writes` |
-| Value types | `trait_constants_relations`, `trait_set_operations`, `trait_set_mutations`, `child_behavior_equality` |
+| Value types | `trait_constants_relations`, `trait_set_operations`, `trait_set_mutations`, `trait_remove_absent`, `trait_remove_present`, `trait_remove_several`, `trait_form_operations`, `child_behavior_equality` |
 
 The holdout covers repeated and empty writes, hint strings, trait addition and removal, the trait bits of seven
-constants, hidden flags, the three child behaviors, a state change, the set operations and writes on a shape, a padded
+constants, hidden flags, the three child behaviors, a state change, the set operations, removal of an absent and of a present trait and writes on a shape, a padded
 control and a `Text`.
