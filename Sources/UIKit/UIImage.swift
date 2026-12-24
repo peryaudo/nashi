@@ -286,13 +286,13 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
 
     private static func symbol(_ name: String, configuration: Configuration?) -> UIImage? {
         // A symbol without a recorded size or without an icon is one still: what needs either traps.
-        switch SymbolRecordings.recorded(name) ?? (SystemIconTable.icon(for: name) != nil ? true : nil) {
+        switch SymbolRecordings.answered(name) ?? (SystemIconTable.icon(for: name) != nil ? true : nil) {
         case false: return nil
         case true: return cachedSymbol(name, SymbolConfiguration.nashiImageConfiguration(configuration))
         default:
             // A lookup is exact: a name that differs from a symbol's in case or outer space has none.
             let plain = name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-            if name.isEmpty || (plain != name && (SymbolRecordings.recorded(plain) == true || SystemIconTable.icon(for: plain) != nil)) { return nil }
+            if name.isEmpty || (plain != name && (SymbolRecordings.answered(plain) == true || SystemIconTable.icon(for: plain) != nil)) { return nil }
             nashiUnimplemented("UIImage(systemName:) of \(name), a name no recording knows")
         }
     }
