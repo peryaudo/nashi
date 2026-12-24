@@ -11,6 +11,7 @@
         "passer": [""],
         "reader": ["a"],
         "redirected": ["name:s"],
+        "stepped": ["a"],
         "switcher": ["name:a"]
       }
     },
@@ -24,6 +25,7 @@
         "passer": [""],
         "reader": ["a", "b"],
         "redirected": ["name:s"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b"]
       }
     },
@@ -37,6 +39,7 @@
         "passer": [""],
         "reader": ["a", "b", "c"],
         "redirected": ["name:s"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c"]
       }
     },
@@ -50,6 +53,7 @@
         "passer": [""],
         "reader": ["a", "b", "c"],
         "redirected": ["name:s"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c", "other:0"]
       }
     },
@@ -63,6 +67,7 @@
         "passer": [""],
         "reader": ["a", "b", "c", "d"],
         "redirected": ["name:s"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c", "other:0"]
       }
     },
@@ -76,6 +81,7 @@
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e"],
         "redirected": ["name:s"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c", "other:0"]
       }
     },
@@ -89,6 +95,7 @@
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e"],
         "redirected": ["name:s"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     },
@@ -102,6 +109,7 @@
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e"],
         "redirected": ["name:s"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     },
@@ -115,6 +123,7 @@
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e", "f"],
         "redirected": ["name:s"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     },
@@ -128,6 +137,7 @@
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e", "f", "g"],
         "redirected": ["name:s"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     },
@@ -141,6 +151,7 @@
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e", "f", "g"],
         "redirected": ["name:s", "other:0"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     },
@@ -154,6 +165,7 @@
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e", "f", "g"],
         "redirected": ["name:s", "other:0", "other:0"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     },
@@ -167,6 +179,7 @@
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e", "f", "g"],
         "redirected": ["name:s", "other:0", "other:0"],
+        "stepped": ["a"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     },
@@ -180,11 +193,82 @@
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e", "f", "g"],
         "redirected": ["name:s", "other:0", "other:0", "other:1"],
+        "stepped": ["a"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "steppedSecond",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "redirected": ["name:s", "other:0", "other:0", "other:1"],
+        "stepped": ["a", "b"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "steppedThird",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "redirected": ["name:s", "other:0", "other:0", "other:1"],
+        "stepped": ["a", "b", "c"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "middleReadChanged",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "redirected": ["name:s", "other:0", "other:0", "other:1"],
+        "stepped": ["a", "b", "c", "c"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "firstReadChanged",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "redirected": ["name:s", "other:0", "other:0", "other:1"],
+        "stepped": ["a", "b", "c", "c"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "latestReadChanged",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "redirected": ["name:s", "other:0", "other:0", "other:1"],
+        "stepped": ["a", "b", "c", "c", "c2"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "30832dc2ecd54f6477340c21d4a30461a8e25b4729f43e0c9be3930a2dc30106"
+  "source_sha256": "fc8e01845133d66a240f3456443fb203eda4e9992ccd36663c64fffb715800a7"
 }
