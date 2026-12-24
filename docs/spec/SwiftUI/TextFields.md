@@ -195,9 +195,6 @@ Accessibility:
 - A rounded field whose placeholder is in a registered face.
 - A field in a `Form`, and a vertical field under `lineLimit`.
 
-`field_system_font` also asks for a `SecureField`'s height in the default font, empty and holding text, unstyled and
-rounded; no golden holds it yet.
-
 ## Declarations
 
 In `Sources/SwiftUI/TextFields.swift`, and the three trait properties in `Sources/UIKit/UITextField+Traits.swift`; implemented in the same file and in
