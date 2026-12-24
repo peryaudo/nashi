@@ -45,6 +45,58 @@ private struct Page: View {
 }
 
 @MainActor
+private func subtree(_ view: UIView) -> [UIView] {
+    if view.isHidden || view.alpha < 0.01 { return [] }
+    return [view] + view.subviews.flatMap { subtree($0) }
+}
+
+@MainActor
+private func windowRect(_ view: UIView, _ window: UIWindow) -> [Double] {
+    let rect = view.convert(view.bounds, to: window)
+    return [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
+}
+
+private struct Mark {
+    let text: String
+    let center: [Double]
+}
+
+// The bar's titles, badges and images: the contents under test draw no label and no image view.
+@MainActor
+private func distinct(_ marks: [Mark]) -> [Mark] {
+    var seen: Set<String> = []
+    var kept: [Mark] = []
+    for mark in marks {
+        let key = mark.text + "@" + String(Int(mark.center[0].rounded())) + "," + String(Int(mark.center[1].rounded()))
+        if seen.insert(key).inserted { kept.append(mark) }
+    }
+    return kept.sorted { ($0.center[0], $0.center[1], $0.text) < ($1.center[0], $1.center[1], $1.text) }
+}
+
+@MainActor
+private func recordLabels(_ r: Recorder, _ key: String, _ window: UIWindow) {
+    let marks = distinct(subtree(window).compactMap { view -> Mark? in
+        guard let label = view as? UILabel, let text = label.text, !text.isEmpty else { return nil }
+        let rect = windowRect(label, window)
+        return Mark(text: text, center: [rect[0] + rect[2] / 2, rect[1] + rect[3] / 2])
+    })
+    r.record(key + "Labels", marks.map { $0.text })
+    r.record(key + "LabelCenters", marks.map { $0.center }, as: marks.isEmpty ? .value : .geometry)
+}
+
+@MainActor
+private func recordImages(_ r: Recorder, _ key: String, _ window: UIWindow) {
+    let marks = distinct(subtree(window).compactMap { view -> Mark? in
+        guard let imageView = view as? UIImageView, let image = imageView.image else { return nil }
+        let rect = windowRect(imageView, window)
+        let size = String(Int(rect[2].rounded())) + "x" + String(Int(rect[3].rounded()))
+        return Mark(text: size + " mode " + String(image.renderingMode.rawValue), center: [rect[0] + rect[2] / 2, rect[1] + rect[3] / 2])
+    })
+    r.record(key + "Images", marks.map { $0.text })
+    r.record(key + "ImageCenters", marks.map { $0.center }, as: marks.isEmpty ? .value : .geometry)
+}
+
+@MainActor
 private func elements(_ view: UIView, _ depth: Int = 0) -> [UIView] {
     if view.isHidden || view.alpha < 0.01 || depth > 40 { return [] }
     if view.isAccessibilityElement { return [view] }
@@ -137,15 +189,19 @@ func probe_SwiftUI_TabView_elements_second_selected(_ r: Recorder) {
     let journal = Journal()
     let root = Owner(journal: journal, selection: 2, root: { selection, revision in
         TabView(selection: selection) {
-            Tab("One", systemImage: "star", value: 1) { Page(journal: journal, name: "one") }
+            Tab("A considerably longer title", systemImage: "star", value: 1) { Page(journal: journal, name: "one") }
             Tab("Two", systemImage: "gear", value: 2) { Page(journal: journal, name: "two") }
         }
     })
     host(root) { window, controller in
         recordElements(r, "mounted", window)
+        recordLabels(r, "mounted", window)
+        recordImages(r, "mounted", window)
         journal.actions["select1"]?()
         settle(window)
         recordElements(r, "step0", window)
+        recordLabels(r, "step0", window)
+        recordImages(r, "step0", window)
         journal.actions.removeAll()
     }
 }

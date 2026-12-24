@@ -163,6 +163,20 @@ private func host<V: View>(_ root: V, style: UIUserInterfaceStyle = .light,
     body(window, controller)
 }
 
+@MainActor
+private func recordTitlesAndBadges(_ r: Recorder, _ key: String, _ window: UIWindow, _ titles: [String]) {
+    let marks = distinct(subtree(window).compactMap { view -> Mark? in
+        guard let label = view as? UILabel, let text = label.text, !text.isEmpty else { return nil }
+        let rect = windowRect(label, window)
+        return Mark(text: text, center: [rect[0] + rect[2] / 2, rect[1] + rect[3] / 2])
+    })
+    r.record(key + "Labels", marks.map { $0.text })
+    let own = marks.filter { titles.contains($0.text) }
+    let badges = marks.filter { !titles.contains($0.text) }
+    r.record(key + "TitleCenters", own.map { $0.center }, as: own.isEmpty ? .value : .geometry)
+    r.record(key + "BadgeCenterRows", badges.map { $0.center[1] }, as: badges.isEmpty ? .value : .geometry)
+}
+
 private struct Owner<Root: View>: View {
     let journal: Journal
     @State var selection: Int
@@ -189,14 +203,17 @@ func probe_SwiftUI_TabView_badge_counts(_ r: Recorder) {
     let journal = Journal()
     let root = Owner(journal: journal, selection: 1, root: { selection, revision in
         TabView(selection: selection) {
-            Tab("One", systemImage: "star", value: 1) { Page(journal: journal, name: "one") }.badge(1)
-            Tab("Two", systemImage: "gear", value: 2) { Page(journal: journal, name: "two") }.badge(100)
-            Tab("Three", systemImage: "house", value: 3) { Page(journal: journal, name: "three") }.badge(7)
+            Tab("One", systemImage: "star", value: 1) { Page(journal: journal, name: "one") }.badge(revision == 0 ? 1 : 999)
+            Tab("Two", systemImage: "gear", value: 2) { Page(journal: journal, name: "two") }.badge(revision == 0 ? 100 : 1000)
+            Tab("Three", systemImage: "house", value: 3) { Page(journal: journal, name: "three") }.badge(revision == 0 ? 7 : 1234567)
         }
     })
     host(root) { window, controller in
         recordLabels(r, "mounted", window)
         recordElements(r, "mounted", window)
+        journal.actions["revise"]?()
+        settle(window)
+        recordTitlesAndBadges(r, "large", window, ["One", "Two", "Three"])
         journal.actions.removeAll()
     }
 }

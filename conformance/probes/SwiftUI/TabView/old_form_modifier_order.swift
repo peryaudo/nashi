@@ -153,8 +153,8 @@ func probe_SwiftUI_TabView_old_form_modifier_order(_ r: Recorder) {
     let journal = Journal()
     let root = Owner(journal: journal, selection: 1, root: { selection, revision in
         TabView(selection: selection) {
-            Page(journal: journal, name: "one").tag(1).badge(4).tabItem { Text("One") }
-            Page(journal: journal, name: "two").badge(5).tabItem { Text("Two") }.tag(2)
+            Page(journal: journal, name: "one").tag(1).badge(4).badge(6).tabItem { Text("One") }
+            Page(journal: journal, name: "two").badge(5).tabItem { Text("Two") }.tag(2).tag(3)
         }
     })
     host(root) { window, controller in
@@ -164,6 +164,10 @@ func probe_SwiftUI_TabView_old_form_modifier_order(_ r: Recorder) {
         settle(window)
         r.record("step0" + "Events", journal.events)
         recordLabels(r, "step0", window)
+        journal.actions["select3"]?()
+        settle(window)
+        r.record("step1" + "Events", journal.events)
+        recordLabels(r, "step1", window)
         journal.actions.removeAll()
     }
 }

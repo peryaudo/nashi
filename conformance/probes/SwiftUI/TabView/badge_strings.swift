@@ -163,6 +163,20 @@ private func host<V: View>(_ root: V, style: UIUserInterfaceStyle = .light,
     body(window, controller)
 }
 
+@MainActor
+private func recordTitlesAndBadges(_ r: Recorder, _ key: String, _ window: UIWindow, _ titles: [String]) {
+    let marks = distinct(subtree(window).compactMap { view -> Mark? in
+        guard let label = view as? UILabel, let text = label.text, !text.isEmpty else { return nil }
+        let rect = windowRect(label, window)
+        return Mark(text: text, center: [rect[0] + rect[2] / 2, rect[1] + rect[3] / 2])
+    })
+    r.record(key + "Labels", marks.map { $0.text })
+    let own = marks.filter { titles.contains($0.text) }
+    let badges = marks.filter { !titles.contains($0.text) }
+    r.record(key + "TitleCenters", own.map { $0.center }, as: own.isEmpty ? .value : .geometry)
+    r.record(key + "BadgeCenterRows", badges.map { $0.center[1] }, as: badges.isEmpty ? .value : .geometry)
+}
+
 private struct Owner<Root: View>: View {
     let journal: Journal
     @State var selection: Int
@@ -195,7 +209,7 @@ func probe_SwiftUI_TabView_badge_strings(_ r: Recorder) {
         }
     })
     host(root) { window, controller in
-        recordLabels(r, "mounted", window)
+        recordTitlesAndBadges(r, "mounted", window, ["One", "Two", "Three"])
         recordElements(r, "mounted", window)
         journal.actions.removeAll()
     }

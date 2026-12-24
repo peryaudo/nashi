@@ -162,7 +162,7 @@ Each takes the behavior that assumes the least.
 
 ## Probe coverage
 
-The public probes are under `conformance/probes/SwiftUI/TabView/` (59). The holdout set covers the same behaviors with other inputs.
+The public probes are under `conformance/probes/SwiftUI/TabView/` (60). The holdout set covers the same behaviors with other inputs.
 
 | Points | Public probes |
 |---|---|
@@ -172,7 +172,7 @@ The public probes are under `conformance/probes/SwiftUI/TabView/` (59). The hold
 | M5, M6 | `missing_value_*`, `unbound_activate` |
 | M8, M10 | `hidden_tab_*`, `title_changes_shown`, `badge_changes_shown` |
 | M9 | `old_form_*`, `optional_value_tabs`, `string_values` |
-| G1, G2 | `content_*`, `bar_*`, `host_child_controllers` |
+| G1, G2 | `content_*`, `bar_*`, `host_child_controllers`; long titles at 2 and 5 items in `elements_*` |
 | G3, G4 | `item_*`, `navigation_*` |
 | B1–B3 | `badge_*` |
 | A1, A2 | none (see below) |
@@ -181,4 +181,8 @@ The public probes are under `conformance/probes/SwiftUI/TabView/` (59). The hold
 How the probes observe, within what "How to observe" allows:
 
 - No public call delivers a touch. The `activate_*` probes and others call `accessibilityActivate()` on the element that carries the item's label, but found no such element, so they observe no tap. A tap and the entries for accessibility need tests of the target's own, or a recording under an accessibility client.
+- A badge's label is centered in a shape whose width follows the system font's text, so probes of word, styled and negative badges record only the text and the row of a badge. `badge_counts` records the places of short counts and, after a change, the texts of 999 and above.
+- Where a bar holds four or five items, a title can be found twice, less than a point apart. Those probes record one title per item and take the item's place from its image view.
+- `bar_symbol_sizes` records the image view's size for 24 common symbol names, outlined and filled. It does not cover every symbol name: sizes of symbol images at large belong to the area of those images.
+- What a touch writes (on an item, on the selected item, between items) has no probe. It needs a real touch or a recording of an app under an accessibility client, and neither is a probe request.
 - The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views; no tree snapshot is taken, and no pixel of the bar is sampled.
