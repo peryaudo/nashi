@@ -22,4 +22,7 @@ item. Pages read 2026-12-24, under https://developer.apple.com/documentation/swi
 
 ## Not verified against the oracle
 
+- `ContentUnavailableView(_:image:description:)` with an image set that exists: the probes' host holds no asset catalog.
+- The wording of `search` and `search(text:)`: no public call reads it, so the probes record only its ink and a screenshot.
+- A destructive `Button` in a form row: `Button(role:action:label:)` belongs to `SwiftUI/Buttons`.
 - What a tap changes: the switch of a toggle, its row's title, and the buttons of a form row or of `ContentUnavailableView`.

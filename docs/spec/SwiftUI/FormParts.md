@@ -136,12 +136,19 @@ ContentUnavailableView
 
 ## How to observe
 
-- Mount as the probes of [List](List.md) do, with a `GeometryReader` in the background of the parts a probe owns. Parts that only SwiftUI makes
-  (the title of a title form, the search texts, the switch) are read from the accessibility elements and the hosted `UIView` subclasses that are
-  public.
+- Parts a probe owns are read by a `GeometryReader` in their background. The oracle's host is no accessibility client
+  ([TabView](TabView.md), A1), so what only SwiftUI draws is read from the window's picture: the bounding boxes of the ink
+  in a region, the filled section cards and their separators, and the frames of the `UISwitch` views.
+- The strings of `search` cannot be read. The probes record their ink, whether it equals that of a candidate wording,
+  and a screenshot for a person to read.
 - Content of fixed size and the test font answer layout questions that do not ask for a default font.
 - No public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)). A write of the bound value from the
   program is probed; what a tap changes is not.
+- The probes' host holds no asset catalog, so U24 is probed with a missing name only.
+- Holdout coverage: form rows against the list styles, dark colors, a form in landscape inside a `NavigationStack`, the
+  short form in a stack, a header's letter case, `LabeledContent` outside a form, with long texts and with a format,
+  titled and symbol toggles, a write of the bound value, custom slots of `ContentUnavailableView`, its symbol form and
+  `search(text:)`.
 
 ## What a tap changes (not probed)
 
