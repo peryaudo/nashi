@@ -188,3 +188,6 @@ Open, not verified against the oracle. The target answers false on every new vie
 recording would read the default on a new `UIView`, `UIScrollView`, `UIImageView`, `UIControl`, `UISwitch`, `UISlider`,
 `UITextField`, `UIWindow` and the view of a `UIHostingController`, and read it back after setting true and then false.
 A class whose default is true would take a second finger on the simulator that the target drops.
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:614: UIView.tintColorDidChange(): the number of calls a view with the inherited default tint gets when it is added to a superview whose tintAdjustmentMode is .dimmed, or moved from such a superview to a normal one.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:357: UIView.tintColor under a dark user interface style with the default tint: the value of a view whose tintAdjustmentMode is .dimmed, and of a subview of such a view that sets its own mode to .normal.

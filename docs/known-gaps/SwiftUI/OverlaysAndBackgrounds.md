@@ -28,3 +28,4 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 ## Public probes left failing
 
 - `closure_input_updates`, `shape_state_updates`: wait for `ObservedObject`, which the target does not declare. Their updates (memo C6, H9) are not verified on the target.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/OverlaysAndBackgrounds.swift`:76: View.overlay(alignment:content:) and View.background(alignment:content:): the order of onChange(of:) actions written on the modified view and on the layer when one update changes both values.
