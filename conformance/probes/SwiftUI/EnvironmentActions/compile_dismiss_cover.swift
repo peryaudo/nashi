@@ -10,7 +10,7 @@ private func sendable<Value: Sendable & SendableMetatype>(_: Value.Type) {}
 func probe_SwiftUI_EnvironmentActions_compile_dismiss_cover(_ r: Recorder) {
     sendable(DismissAction.self)
     let read = { (values: EnvironmentValues) -> DismissAction in values.dismiss }
-    let run = { @MainActor (action: DismissAction) in action() }
+    @MainActor func run(_ action: DismissAction) { action() }
     let plain = { (base: Color, shown: Binding<Bool>) in
         base.fullScreenCover(isPresented: shown) { Color.red }
     }

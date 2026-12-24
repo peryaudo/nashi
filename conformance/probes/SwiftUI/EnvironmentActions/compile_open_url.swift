@@ -16,11 +16,11 @@ func probe_SwiftUI_EnvironmentActions_compile_open_url(_ r: Recorder) {
     let results = { (url: URL) -> [OpenURLAction.Result] in
         [.handled, .discarded, .systemAction, .systemAction(url)]
     }
-    let plain = { @MainActor (action: OpenURLAction, url: URL) in action(url) }
-    let completed = { @MainActor (action: OpenURLAction, url: URL) in
+    @MainActor func plain(_ action: OpenURLAction, _ url: URL) { action(url) }
+    @MainActor func completed(_ action: OpenURLAction, _ url: URL) {
         action(url, completion: { (accepted: Bool) in _ = accepted })
     }
-    let environment = { @MainActor (values: inout EnvironmentValues, action: OpenURLAction) -> OpenURLAction in
+    @MainActor func environment(_ values: inout EnvironmentValues, _ action: OpenURLAction) -> OpenURLAction {
         values.openURL = action
         return values.openURL
     }
