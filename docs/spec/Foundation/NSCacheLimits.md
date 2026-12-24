@@ -54,14 +54,19 @@ describes another platform's implementation.
   total equal to the limit is kept. An object whose cost alone passes the limit is evicted at
   once, after every other object [G:cost_over_limit]. Objects set without a cost add nothing to
   the total [G:both_limits].
-- U2. `countLimit = -1` reads back 4294967295 and `totalCostLimit = -1` reads back -1; three
-  objects stay under either [G:negative_limits]. An object set with cost -5 under a limit of 10
-  is evicted at once; later costs of 8, 6 and 4 are counted as if it had never been there
-  [G:negative_cost].
+- U2. `countLimit` keeps the low 32 bits of what is assigned, read as unsigned: -1 reads back
+  4294967295, -2 4294967294, 4294967296 0, 4294967297 1 and `Int.max` 4294967295, and the
+  value read back is the limit [G:negative_limits, G:limit_and_cost_extremes].
+  `totalCostLimit = -1` reads back -1 and limits nothing [G:negative_limits]. The costs add up
+  as unsigned 64-bit integers that wrap: an object of cost -5 alone under a limit of 10 is
+  evicted at once and later costs are counted as if it had never been there
+  [G:negative_cost], while beside two objects of cost 3, or without a total limit, it stays
+  [G:limit_and_cost_extremes].
 - U3. Lowering a limit below the contents evicts at the assignment [G:limit_lowered].
 - U4. Reading an object makes it the most recently used. Setting a key again with another
   object tells the delegate of the old value, and the key counts as newly used
-  [G:count_limit_order].
+  [G:count_limit_order], as it does when set again with the same object
+  [G:limit_and_cost_extremes].
 - U5. The delegate hears of evictions, of `removeObject(forKey:)` of a present key (not of an
   absent one), of each object at `removeAllObjects()`, of a value replaced by a different object
   (not by the same one) and of each object when the cache is released [G:delegate_removals,
@@ -107,25 +112,16 @@ The public probes of `conformance/probes/Foundation/NSCacheLimits/`:
 | Delegate on removal, replacement and release (U5) | `delegate_removals`, `delegate_replacement`, `delegate_cache_released` |
 | The cache during the delegate call (U6) | `delegate_during_eviction`, `delegate_during_removal` |
 | Mutable and equal keys (U7) | `mutable_and_equal_keys` |
-| Other limits, a negative cost beside other objects, the same object set again (U2, U4) | `limit_and_cost_extremes`, no golden yet |
+| Other limits, a negative cost beside other objects, the same object set again (U2, U4) | `limit_and_cost_extremes` |
 
 Four holdout probes sample the count limit with a read, uneven costs, negative inputs and the
 delegate on removal and replacement. Memory pressure is not probed.
 
 ## Not probed
 
-The target takes the following. `limit_and_cost_extremes` has the inputs that would settle the
-first three, and has no golden yet, so they are not verified against the oracle.
+The target takes the following; no probe has the inputs for these.
 
-- A negative `countLimit` other than -1 reads back as its low 32 bits, and a positive one as
-  written.
-- An object of negative cost is evicted as one that alone passes the total limit, after every
-  other object, and stays where there is no total limit.
-- Setting a key again with the same object makes it the most recently used and takes the new
-  cost (the probe gives no cost, so the new cost stays unprobed).
-
-No probe has the inputs for these:
-
+- Setting a key again with the same object takes the new cost: that call with another cost.
 - The order of the calls at `removeAllObjects()` and at release is the least recently used
   first.
 - Of the calls listed under "Ended the process", only `object(forKey:)` was run; each of the

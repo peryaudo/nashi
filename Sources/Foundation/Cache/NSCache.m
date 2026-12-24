@@ -68,12 +68,13 @@ static void requireUntold(const NSCache *cache) {
     // Owns the entries; the list through them, from the least recently used, does not.
     NSMutableDictionary *_entries;
     _NashiCacheEntry *_oldest, *_newest;
-    // 128 bits hold the sum of any number of costs.
-    unsigned __int128 _totalCost;
+    // The sum of the costs as unsigned integers, modulo their range (U2).
+    NSUInteger _totalCost;
     NSUInteger _count;
     NSString *_name;
     id<NSCacheDelegate> _delegate;
-    NSInteger _totalCostLimit, _countLimit;
+    NSInteger _totalCostLimit;
+    uint32_t _countLimit;
 }
 
 @synthesize delegate = _delegate;
@@ -187,10 +188,10 @@ static void evict(NSCache *cache, _NashiCacheEntry *entry) {
     [entry release];
 }
 
-// A limit that is not positive limits nothing (U2).
+// A count limit of 0 and a total limit that is not positive limit nothing (U2).
 static BOOL passesALimit(NSCache *cache) {
     return (cache->_countLimit > 0 && cache->_count > (NSUInteger)cache->_countLimit) ||
-           (cache->_totalCostLimit > 0 && cache->_totalCost > (unsigned __int128)cache->_totalCostLimit);
+           (cache->_totalCostLimit > 0 && cache->_totalCost > (NSUInteger)cache->_totalCostLimit);
 }
 
 // Evicts the least recently used entries until the limits hold.
@@ -213,8 +214,8 @@ static void trim(NSCache *cache) {
 - (void)setCountLimit:(NSInteger)limit {
     requireUntold(self);
     pthread_mutex_lock(&_lock);
-    // -1 reads back as 4294967295 (U2).
-    _countLimit = limit < 0 ? (NSInteger)(uint32_t)limit : limit;
+    // The low 32 bits are kept (U2).
+    _countLimit = (uint32_t)limit;
     pthread_mutex_unlock(&_lock);
     trim(self);
 }
@@ -255,7 +256,6 @@ static void trim(NSCache *cache) {
     entry->_key = [key retain];
     entry->_hash = [key hash];
     entry->_object = [obj retain];
-    // A negative cost, read as unsigned, passes every total limit (U2).
     entry->_cost = (NSUInteger)g;
 
     pthread_mutex_lock(&_lock);

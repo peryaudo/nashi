@@ -67,6 +67,14 @@ cache.totalCostLimit = -1
 check(cache.totalCostLimit == -1, "a negative cost limit")
 for number in 4...9 { cache.setObject(Value(number), forKey: key(number), cost: 100) }
 check(listener.evicted == [1, 2], "negative limits")
+cache.countLimit = 4_294_967_296
+check(cache.countLimit == 0, "a count limit of 2 to the 32")
+cache.countLimit = Int.max
+check(cache.countLimit == 4294967295, "the largest count limit")
+listener.evicted = []
+cache.countLimit = 4_294_967_297
+check(cache.countLimit == 1 && listener.evicted.count > 0 && cache.object(forKey: key(9)) != nil, "the low 32 bits of a count limit")
+cache.countLimit = 0
 cache.removeAllObjects()
 
 listener.evicted = []
@@ -77,7 +85,11 @@ check(listener.evicted == [], "at the cost limit")
 cache.setObject(Value(3), forKey: key(3), cost: 1)
 check(listener.evicted == [1], "over the cost limit")
 cache.setObject(Value(4), forKey: key(4), cost: -5)
-check(listener.evicted == [1, 2, 3, 4] && cache.object(forKey: key(4)) == nil, "a negative cost")
+check(listener.evicted == [1] && cache.object(forKey: key(4)) != nil, "a negative cost beside others")
+cache.removeAllObjects()
+listener.evicted = []
+cache.setObject(Value(5), forKey: key(5), cost: -5)
+check(listener.evicted == [5] && cache.object(forKey: key(5)) == nil, "a negative cost alone")
 cache.totalCostLimit = Int.max
 listener.evicted = []
 cache.setObject(Value(6), forKey: key(6), cost: Int.max)
@@ -91,7 +103,7 @@ cache.totalCostLimit = 0
 let other = NSCache<NSString, Value>()
 var told = false
 listener.during = { teller in
-    told = teller === cache && teller.name == "pictures" && teller.countLimit == 4294967295
+    told = teller === cache && teller.name == "pictures" && teller.countLimit == 0
     other.setObject(Value(1), forKey: key(1))
     told = told && other.object(forKey: key(1)) != nil
 }
