@@ -7,10 +7,12 @@ https://developer.apple.com/documentation/swiftui/graphicscontext, its `shading`
 
 ## Not named by the goal
 
+`api-docs/SwiftUI.json` has these members under `SwiftUI/GraphicsContext`, an area the target does not judge.
+
 - Symbols: `Canvas.init(opaque:colorMode:rendersAsynchronously:renderer:symbols:)`, `resolveSymbol(id:)`, `ResolvedSymbol` with `size`, and the `draw` forms that take a symbol.
 - The properties of `Canvas`: `renderer`, `symbols`, `isOpaque`, `colorMode`, `rendersAsynchronously`. The initializer takes `opaque`, `colorMode` and `rendersAsynchronously`;
   a target that does not draw a color mode or option traps with the initializer's name.
-- `GraphicsContext.environment`, `withCGContext(content:)`, `draw(_:options:)` for `Text.Layout.Line` and its forms.
+- `GraphicsContext.environment`, `withCGContext(content:)`, `resolve(_:)` of a shading, `draw(_:options:)` for `Text.Layout.Line` and its forms.
 - Shadings: `tiledImage`, `palette`, `backdrop`, `shader`, `meshGradient`, `radialGradient(_:startCenter:...)`, and the `AnyGradient` forms of the three gradients (iOS 18.0).
 - Filters other than `blur` and `shadow`: `brightness`, `contrast`, `saturation`, `colorInvert`, `colorMultiply`, `hueRotation`, `grayscale`, `colorMatrix` in both forms,
   `luminanceToAlpha`, `alphaThreshold`, `alphaMultiply`, `projectionTransform`, `colorShader`, `distortionShader`, `layerShader`.

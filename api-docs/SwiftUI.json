@@ -31719,7 +31719,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/canvas",
       "area": "SwiftUI/Canvas",
       "compileProbe": "SwiftUI/Canvas/compile_canvas",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "Canvas:View",
@@ -31919,7 +31919,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/graphicscontext",
       "area": "SwiftUI/Canvas",
       "compileProbe": "SwiftUI/Canvas/compile_graphics_context",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "GraphicsContext.opacity",
@@ -32552,7 +32552,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading",
       "area": "SwiftUI/Canvas",
       "compileProbe": "SwiftUI/Canvas/compile_shading",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "GraphicsContext.Shading:Sendable",
@@ -32751,7 +32751,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter",
       "area": "SwiftUI/Canvas",
       "compileProbe": "SwiftUI/Canvas/compile_filters",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "GraphicsContext.Filter:Sendable",
@@ -34962,6 +34962,683 @@
       "url": "https://developer.apple.com/documentation/swift/comparable/<(_:_:)",
       "area": "SwiftUI/Angle",
       "compileProbe": null
+    },
+    {
+      "name": "Canvas.init(opaque:colorMode:rendersAsynchronously:renderer:symbols:)",
+      "kind": "init",
+      "declaration": "nonisolated init(opaque: Bool = false, colorMode: ColorRenderingMode = .nonLinear, rendersAsynchronously: Bool = false, renderer: @escaping (inout GraphicsContext, CGSize) -> Void, @ContentBuilder symbols: () -> Symbols)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/canvas/init(opaque:colormode:rendersasynchronously:renderer:symbols:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "Canvas.isOpaque",
+      "kind": "property",
+      "declaration": "nonisolated var isOpaque: Bool { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/canvas/isopaque",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "Canvas.colorMode",
+      "kind": "property",
+      "declaration": "nonisolated var colorMode: ColorRenderingMode { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/canvas/colormode",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "Canvas.symbols",
+      "kind": "property",
+      "declaration": "var symbols: Symbols",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/canvas/symbols",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "Canvas.rendersAsynchronously",
+      "kind": "property",
+      "declaration": "nonisolated var rendersAsynchronously: Bool { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/canvas/rendersasynchronously",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "Canvas.renderer",
+      "kind": "property",
+      "declaration": "var renderer: (inout GraphicsContext, CGSize) -> Void",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/canvas/renderer",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.draw(_:in:)",
+      "kind": "method",
+      "declaration": "func draw(_ symbol: GraphicsContext.ResolvedSymbol, in rect: CGRect)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:in:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.draw(_:options:)",
+      "kind": "method",
+      "declaration": "func draw(_ line: Text.Layout.Line, options: Text.Layout.DrawingOptions = .init())",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:options:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.resolveSymbol(id:)",
+      "kind": "method",
+      "declaration": "func resolveSymbol<ID>(id: ID) -> GraphicsContext.ResolvedSymbol? where ID : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvesymbol(id:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.ResolvedSymbol",
+      "kind": "struct",
+      "declaration": "struct ResolvedSymbol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedsymbol",
+      "area": "SwiftUI/GraphicsContext",
+      "membersTranscribed": true
+    },
+    {
+      "name": "GraphicsContext.ResolvedSymbol.size",
+      "kind": "property",
+      "declaration": "var size: CGSize { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolvedsymbol/size",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.withCGContext(content:)",
+      "kind": "method",
+      "declaration": "func withCGContext(content: (CGContext) throws -> Void) rethrows",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/withcgcontext(content:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.environment",
+      "kind": "property",
+      "declaration": "var environment: EnvironmentValues { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/environment",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.brightness(_:)",
+      "kind": "method",
+      "declaration": "static func brightness(_ amount: Double) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/brightness(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.contrast(_:)",
+      "kind": "method",
+      "declaration": "static func contrast(_ amount: Double) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/contrast(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.saturation(_:)",
+      "kind": "method",
+      "declaration": "static func saturation(_ amount: Double) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/saturation(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.colorInvert(_:)",
+      "kind": "method",
+      "declaration": "static func colorInvert(_ amount: Double = 1) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/colorinvert(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.colorMultiply(_:)",
+      "kind": "method",
+      "declaration": "static func colorMultiply(_ color: Color) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/colormultiply(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.hueRotation(_:)",
+      "kind": "method",
+      "declaration": "static func hueRotation(_ angle: Angle) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/huerotation(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.grayscale(_:)",
+      "kind": "method",
+      "declaration": "static func grayscale(_ amount: Double) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/grayscale(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.colorMatrix(_:)",
+      "kind": "method",
+      "declaration": "static func colorMatrix(_ matrix: ColorMatrix) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/colormatrix(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.luminanceToAlpha",
+      "kind": "property",
+      "declaration": "static var luminanceToAlpha: GraphicsContext.Filter { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/luminancetoalpha",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.alphaThreshold(min:max:color:)",
+      "kind": "method",
+      "declaration": "static func alphaThreshold(min: Double, max: Double = 1, color: Color = Color.black) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/alphathreshold(min:max:color:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.projectionTransform(_:)",
+      "kind": "method",
+      "declaration": "static func projectionTransform(_ matrix: ProjectionTransform) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/projectiontransform(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.colorShader(_:)",
+      "kind": "method",
+      "declaration": "static func colorShader(_ shader: Shader) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/colorshader(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.distortionShader(_:maxSampleOffset:)",
+      "kind": "method",
+      "declaration": "static func distortionShader(_ shader: Shader, maxSampleOffset: CGSize) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/distortionshader(_:maxsampleoffset:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.layerShader(_:maxSampleOffset:)",
+      "kind": "method",
+      "declaration": "static func layerShader(_ shader: Shader, maxSampleOffset: CGSize) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/layershader(_:maxsampleoffset:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.alphaMultiply(_:)",
+      "kind": "method",
+      "declaration": "static func alphaMultiply(_ color: Color) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/alphamultiply(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Filter.colorMatrix(_:isPremultiplied:)",
+      "kind": "method",
+      "declaration": "static func colorMatrix(_ matrix: ColorMatrix, isPremultiplied: Bool) -> GraphicsContext.Filter",
+      "availability": {
+        "iOS": "18.2",
+        "iPadOS": "18.2",
+        "macCatalyst": "18.2",
+        "macOS": "15.2",
+        "tvOS": "18.2",
+        "visionOS": "2.2",
+        "watchOS": "11.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filter/colormatrix(_:ispremultiplied:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Shading.tiledImage(_:origin:sourceRect:scale:)",
+      "kind": "method",
+      "declaration": "static func tiledImage(_ image: Image, origin: CGPoint = .zero, sourceRect: CGRect = CGRect(x: 0, y: 0, width: 1, height: 1), scale: CGFloat = 1) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/tiledimage(_:origin:sourcerect:scale:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Shading.palette(_:)",
+      "kind": "method",
+      "declaration": "static func palette(_ array: [GraphicsContext.Shading]) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/palette(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Shading.backdrop",
+      "kind": "property",
+      "declaration": "static var backdrop: GraphicsContext.Shading { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/backdrop",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Shading.shader(_:bounds:)",
+      "kind": "method",
+      "declaration": "static func shader(_ shader: Shader, bounds: CGRect = .zero) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/shader(_:bounds:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Shading.meshGradient(_:)",
+      "kind": "method",
+      "declaration": "static func meshGradient(_ mesh: MeshGradient) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/meshgradient(_:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Shading.radialGradient(_:startCenter:startRadius:endCenter:endRadius:options:)",
+      "kind": "method",
+      "declaration": "static func radialGradient(_ gradient: AnyGradient, startCenter: CGPoint, startRadius: CGFloat, endCenter: CGPoint, endRadius: CGFloat, options: GraphicsContext.GradientOptions = GradientOptions()) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "18.2",
+        "iPadOS": "18.2",
+        "macCatalyst": "18.2",
+        "macOS": "15.2",
+        "tvOS": "18.2",
+        "visionOS": "2.2",
+        "watchOS": "11.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/radialgradient(_:startcenter:startradius:endcenter:endradius:options:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Shading.linearGradient(_:startPoint:endPoint:options:)",
+      "kind": "method",
+      "declaration": "static func linearGradient(_ gradient: AnyGradient, startPoint: CGPoint, endPoint: CGPoint, options: GraphicsContext.GradientOptions = GradientOptions()) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/lineargradient(_:startpoint:endpoint:options:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Shading.radialGradient(_:center:startRadius:endRadius:options:)",
+      "kind": "method",
+      "declaration": "static func radialGradient(_ gradient: AnyGradient, center: CGPoint, startRadius: CGFloat, endRadius: CGFloat, options: GraphicsContext.GradientOptions = GradientOptions()) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/radialgradient(_:center:startradius:endradius:options:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.Shading.conicGradient(_:center:angle:options:)",
+      "kind": "method",
+      "declaration": "static func conicGradient(_ gradient: AnyGradient, center: CGPoint, angle: Angle = Angle(), options: GraphicsContext.GradientOptions = GradientOptions()) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shading/conicgradient(_:center:angle:options:)",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.draw(_:at:anchor:)",
+      "kind": "method",
+      "declaration": "func draw(_ symbol: GraphicsContext.ResolvedSymbol, at point: CGPoint, anchor: UnitPoint = .center)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/draw(_:at:anchor:)-7jmr8",
+      "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.resolve(_:)",
+      "kind": "method",
+      "declaration": "func resolve(_ shading: GraphicsContext.Shading) -> GraphicsContext.Shading",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolve(_:)-28u0d",
+      "area": "SwiftUI/GraphicsContext"
     }
   ]
 }
