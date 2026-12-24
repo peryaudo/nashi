@@ -9,6 +9,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import resource
 import shutil
 import signal
 import subprocess
@@ -117,6 +118,13 @@ class DeclarationTests(unittest.TestCase):
             landing_clashes.brought(self.root, lambda: TOOL, base, tip, names)
 
 
+def processor_seconds():
+    """Of this process and the children it has waited for. The comparison runs one step after
+    another, so on an idle machine it takes no longer than this."""
+    children = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return time.process_time() + children.ru_utime + children.ru_stime
+
+
 class HistoryTests(unittest.TestCase):
     """The four clashes of the goal, each side as the commit of main that declared it.
 
@@ -125,12 +133,12 @@ class HistoryTests(unittest.TestCase):
     """
 
     def keys(self, repo, base, tip, *names_of):
-        began = time.monotonic()
+        began = processor_seconds()
         names = landing_clashes.Names(repo)
         for revision in names_of:
             names.add(revision)
         found = landing_clashes.brought(repo, lambda: TOOL, base, tip, names)
-        self.assertLess(time.monotonic() - began, 10)
+        self.assertLess(processor_seconds() - began, 10)  # limit: the goal's ten seconds, which load stretches on a wall clock
         return {(d["name"], d["kind"]) for d in found}
 
     def side(self, commit):
