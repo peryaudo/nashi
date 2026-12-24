@@ -127,8 +127,9 @@ def threads_option(threads):
     return ["-num-threads", str(threads)] if threads > 1 else []
 
 
-def swift_sources(directory):
-    """Every *.swift file below `directory`, sorted; anything else there is an error, so that nothing is left out unseen."""
+def swift_sources(directory, apart=()):
+    """Every *.swift file below `directory`, sorted; anything else there is an error, so that nothing is left out unseen.
+    A directory of `apart` is left to the step that builds it."""
     found = []
     for name in sorted(os.listdir(directory)):
         path = os.path.join(directory, name)
@@ -136,7 +137,8 @@ def swift_sources(directory):
         if name.startswith(".") or not (stat.S_ISDIR(mode) or stat.S_ISREG(mode)):
             raise Failed("%s is not a source file or a directory of them" % path)
         if stat.S_ISDIR(mode):
-            found += swift_sources(path)
+            if path not in apart:
+                found += swift_sources(path, apart)
         elif name.endswith(".swift"):
             found.append(path)
         else:
@@ -231,7 +233,9 @@ def target_modules(log_path, threads):
     if unbuilt:
         raise Failed("nothing builds Sources/%s for the Nashi target; name it in tools/build" % ", Sources/".join(unbuilt))
     files = {module: swift_sources(os.path.join(sources, module, "Swift") if module == "NashiHost"
-                                   else os.path.join(sources, module)) for module in TARGET_SWIFT_MODULES}
+                                   else os.path.join(sources, module),
+                                   # The C interface to libcrypto, which build-frameworks builds.
+                                   (os.path.join(sources, "CryptoKit", "Crypto"),)) for module in TARGET_SWIFT_MODULES}
     frameworks, underlays, quartz, uikit = (os.path.join(TARGET_OUT, name) for name in ("frameworks", "underlays", "QuartzCore", "UIKit"))
 
     def script(*command):
@@ -275,6 +279,8 @@ def target_modules(log_path, threads):
             flags["clang_flags"] += png_cflags
             flags["link_flags"] += pkg_config_flags("--libs", "libpng", "zlib")
         private_flags = coretext_flags(log_path) if module == "CoreText" else None
+        if module == "CryptoKit":
+            private_flags = {"swiftc_flags": [], "link_flags": ["-lNashiCrypto"]}
         swift_module(module, files[module], os.path.join(TARGET_OUT, module), flags, threads, log_path, private_flags)
     for executable in TARGET_EXECUTABLES:
         output = os.path.join(TARGET_OUT, "bin", executable)

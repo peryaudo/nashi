@@ -53,6 +53,13 @@ let package = Package(
         .target(name: "CNashiAudio", path: "Sources/ObjCRuntime/AudioBackend", sources: ["shim.c"], publicHeadersPath: ".",
                 cSettings: [.headerSearchPath("../../../ThirdParty/miniaudio")]),
         .testTarget(name: "MiniaudioTests", dependencies: ["CNashiAudio"]),
+        // The C interface of the system's libcrypto for CryptoKit (ADR-0313), which
+        // Sources/ObjCRuntime/build-frameworks builds for the Nashi target.
+        .systemLibrary(name: "CLibcrypto", path: "Sources/CryptoKit/Crypto/System", pkgConfig: "libcrypto",
+                       providers: [.apt(["libssl-dev"])]),
+        .target(name: "CNashiCrypto", dependencies: ["CLibcrypto"], path: "Sources/CryptoKit/Crypto",
+                exclude: ["System"], sources: ["shim.c"], publicHeadersPath: "."),
+        .testTarget(name: "CryptoTests", dependencies: ["CNashiCrypto"]),
         // The framework modules, each named as Apple's is (PROMPT.md §6.1). Besides Combine, those of
         // harness/target_modules.py are built for the Nashi target alone and have no target here:
         // the official toolchain cannot compile what imports Nashi's Foundation (ADR-0315).

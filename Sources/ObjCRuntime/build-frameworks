@@ -927,6 +927,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     ffi_cflags = pkg_config_flags("--cflags", "libffi", timeout)
     ffi_libraries = pkg_config_flags("--libs", "libffi", timeout)
     curl_flags = [*pkg_config_flags("--cflags", "libcurl", timeout), *pkg_config_flags("--libs", "libcurl", timeout)]
+    crypto_flags = [*pkg_config_flags("--cflags", "libcrypto", timeout), *pkg_config_flags("--libs", "libcrypto", timeout)]
     png_cflags = pkg_config_flags("--cflags", "libpng", timeout)
     png_libraries = pkg_config_flags("--libs", "libpng", timeout)
     png_flags = ["-I", os.path.join(SOURCES, "NashiHost", "PNG"), *png_libraries]
@@ -1051,6 +1052,8 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     steps.append(Step(lambda: build_public_suffix_library(clang, triple, include, lib, timeout), 1))
     steps.append(Step(lambda: build_interface_library(
         clang, triple, include, lib, os.path.join(SOURCES, "Foundation", "Curl"), "CNashiCurl", "NashiCurl", curl_flags, timeout), 1))
+    steps.append(Step(lambda: build_interface_library(
+        clang, triple, include, lib, os.path.join(SOURCES, "CryptoKit", "Crypto"), "CNashiCrypto", "NashiCrypto", crypto_flags, timeout), 1))
     # Only the two exported functions of each interface are visible. miniaudio's warnings are not
     # Nashi's, and it opens a sound library only when a device is asked for, so none is linked.
     steps.append(Step(lambda: build_interface_library(

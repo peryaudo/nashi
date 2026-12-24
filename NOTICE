@@ -332,6 +332,10 @@ libcurl (system library, linked by the Linux target Foundation):
   Apache License, version 2.0. The libraries the system's build of
   libcurl loads in turn are those the distribution built it with.
 
+libcrypto of OpenSSL 3 (system library, linked by the Linux target CryptoKit):
+  Copyright the OpenSSL Project Authors, Apache License, version 2.0,
+  https://www.openssl.org/source/license.html.
+
 libffi (system library, linked by the Linux target Foundation):
   Copyright (c) 1996-2024 Red Hat, Inc., Anthony Green, and contributors.
   MIT (Expat), https://github.com/libffi/libffi/blob/master/LICENSE

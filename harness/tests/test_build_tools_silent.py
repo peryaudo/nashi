@@ -115,6 +115,18 @@ class BuildToolsSilentTests(unittest.TestCase):
             for key in ("swiftc_flags", "clang_flags", "link_flags"):
                 self.assertNotIn(value, flags[key])
 
+    def test_libcrypto_interface_is_linked_to_cryptokit_alone(self):
+        self.assertIn("CryptoKit", self.target_modules)
+        interface = self.tree / "Sources/CryptoKit/Crypto"
+        interface.mkdir()
+        (interface / "shim.c").write_text("")
+        _, log = self.build(0)
+        for module in self.target_modules:
+            commands = [line.decode().split() for line in log.splitlines()
+                        if ("-module-name " + module + " ").encode() in line]
+            self.assertEqual(len(commands), 1, module)
+            self.assertEqual("-lNashiCrypto" in commands[0], module == "CryptoKit", module)
+
     def test_malformed_text_flags_fail_coretext_build(self):
         self.script("tools/build-harfbuzz", "printf '%s\\n' '{\"swiftc_flags\":[]}'\n")
         report, log = self.build(3)
