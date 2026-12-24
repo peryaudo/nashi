@@ -5,6 +5,9 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/AssetImages.md
 these names is declared on the target. The names are on https://developer.apple.com/documentation/swiftui/image
 (read 2026-12-23).
 
+All public probes of the area pass, so none is named as left failing over single pixels of a reduced or enlarged
+image.
+
 ## Members beside the goal
 
 - `Image(_:variableValue:bundle:)` and `Image(_:)` for an `ImageResource`.
@@ -24,6 +27,8 @@ these names is declared on the target. The names are on https://developer.apple.
   and has no api-docs entry.
 - HEIC files, and the catalog contents `nashi build` diagnoses: symbol and vector sets, other idioms, gamuts and
   appearances ([Resources](../../spec/nashi/Resources.md)).
+- `.high` reducing by more than 10, or two axes by different factors, is not recorded: the target applies the rule of
+  the memo's A17.
 - `interpolation(.none)` with cap insets or tiling traps.
 - A resampled image of more than 67,108,864 device pixels is filtered as an image view filters it; `.none` traps there.
 - Finding an image set in a bundle other than the main one is not recorded on iOS: `nashi build` makes no second bundle

@@ -93,8 +93,7 @@ extension Image {
         var templateColor: UIColor?
         let template = content.renderingMode.map { $0 == .template } ?? (image.renderingMode == .alwaysTemplate)
         if template {
-            guard let color = foregroundPaint(environment).color else { nashiUnimplemented("View.tint(_:)") }
-            templateColor = Self.halfPrecision(color)
+            templateColor = Self.halfPrecision(foregroundPaint(environment).color)
             shown = image.withTintColor(templateColor!, renderingMode: .alwaysOriginal)
         } else if image.renderingMode == .alwaysTemplate {
             shown = image.withRenderingMode(.alwaysOriginal)
