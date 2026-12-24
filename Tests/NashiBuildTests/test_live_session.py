@@ -3,6 +3,7 @@
 
 Wire format: docs/spec/NashiHost/SessionRequests.md, "Live stream".
 """
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -13,6 +14,7 @@ import socket
 import struct
 import subprocess
 import tempfile
+import termios
 import time
 import unittest
 
@@ -191,6 +193,17 @@ class Client:
         offset = (int(y * scale) * width + int(x * scale)) * 4
         return tuple(data[offset:offset + 4])
 
+    def wait_until_read(self):
+        """Waits until the app has taken all this client sent, for input it logs nothing about.
+
+        The app carries out what it took before it looks at another connection.
+        """
+        deadline = time.monotonic() + HANG_LIMIT
+        while struct.unpack("i", fcntl.ioctl(self.socket, termios.TIOCOUTQ, bytes(4)))[0]:
+            if time.monotonic() > deadline:
+                raise AssertionError("the app did not read what was sent")
+            time.sleep(0.01)
+
     def touch(self, phase, finger, x, y):
         self.socket.sendall(struct.pack(">BBBdd", 2, phase, finger, x, y))
 
@@ -298,11 +311,13 @@ class LiveSessionTests(unittest.TestCase):
             self.assertEqual(self.logged(session, len(expected)), expected)
 
             # Several fingers, of one client and of another, are one sequence.
+            # Two connections have no order between them: the log shows that one's touches are in.
             client.touch(Client.BEGAN, 0, 100, 550)
             client.touch(Client.BEGAN, 1, 200, 550)
+            expected += ["pad began 100,550 from 100,550 of 1", "pad began 200,550 from 200,550 of 2"]
+            self.assertEqual(self.logged(session, len(expected)), expected)
             second.touch(Client.BEGAN, 0, 300, 550)
-            expected += ["pad began 100,550 from 100,550 of 1", "pad began 200,550 from 200,550 of 2",
-                         "pad began 300,550 from 300,550 of 3"]
+            expected += ["pad began 300,550 from 300,550 of 3"]
             self.assertEqual(self.logged(session, len(expected)), expected)
             client.touch(Client.MOVED, 1, 210, 560)
             client.touch(Client.ENDED, 0, 100, 550)
@@ -408,6 +423,7 @@ class LiveSessionTests(unittest.TestCase):
             client.touch(Client.ENDED, 0, 110, 550)
             client.touch(Client.BEGAN, 0, 110, 550)
             client.touch(Client.ENDED, 0, 110, 550)
+            client.wait_until_read()
             self.assertEqual(self.logged(session, len(lines)), lines)
             command("lifecycle", "foreground")
             client.touch(Client.BEGAN, 0, 100, 550)
