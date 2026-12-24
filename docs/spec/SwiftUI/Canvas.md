@@ -7,7 +7,8 @@ paths, stroke and fill styles in [Shapes](Shapes.md), gradients as shape styles 
 [CGContext](../CoreGraphics/CGContext.md), [BlendModes](../CoreGraphics/BlendModes.md), [ClipMasks](../CoreGraphics/ClipMasks.md), [Shadows](../CoreGraphics/Shadows.md) and
 [Gradients](../CoreGraphics/Gradients.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Canvas.md).
 
-The oracle has not run for this area. Everything below is from the documentation or is marked as open. The Core Graphics memos say nothing about what SwiftUI does.
+D1–D26 are from the documentation; "Oracle answers" gives what the recordings of the public probes under `conformance/goldens/SwiftUI/Canvas/` add and where they
+differ from the documentation. The Core Graphics memos say nothing about what SwiftUI does.
 
 ## Scope
 
@@ -108,7 +109,78 @@ are not declared.
   and `sourceAtop` this makes an inner shadow [shadow] [SO].
 - D26. `drawLayer` gives its closure a new context that stands for a new transparency layer, and draws that layer into the current context when the closure returns [layer].
 
+## Oracle answers
+
+Probe names are those of `SwiftUI/Canvas`.
+
+- O1 (E1). The canvas takes a finite proposal, zero included, and 10 points on an axis proposed nil or infinity (`size_proposed`). The renderer's size is the frame's
+  rounded to pixels: 50.5 by 33.25 is given as 50.666667 by 33.333333 (`size_fixed_and_fractional`).
+- O2 (E2, E3). The origin is the top-left corner, y grows downward and the transform starts as the identity (`origin_and_axis`). Drawing past the frame is cut off
+  (`drawing_beyond_frame`).
+- O3 (E4). Where nothing is drawn the views behind show, with `opaque` true as with false (`background_where_empty`).
+- O4 (E5). The renderer runs once at first, again when the body passes a new closure or size, and again when an observed property it read changes, without the body.
+  A change of a property nobody read runs neither (`renders_after_captured_change`, `renders_after_change_read_inside`).
+- O5 (E6). `.color` shadings of sRGB and sRGBLinear components are those colors. A Display P3 shading gives the pixels of the same numbers taken as linear sRGB
+  (`color_shading_spaces`, one input). `.foreground` is the environment's foreground style, not the tint, except in a button's label, where `.color(.primary)` stays the
+  label color (`color_shading_semantic`, `foreground_shading`).
+- O6 (E7). A gradient given to `style` has its unit points in the path's bounding rectangle, not the clip's or the canvas', and mixes colors as a gradient on a shape
+  does (`style_shading_unit_rectangle`). The secondary level under a foreground color is that color at half opacity (`style_shading_hierarchical`).
+- O7 (E8, E9). A shading gradient mixes in encoded sRGB, holds its end colors outside its range, and takes `repeat`, `mirror` (which wins) and `linearColor` as D12 says.
+  The conic sweep turns clockwise on the screen from `angle`. Its geometry is in the user space current at the drawing (`linear_outside_range`,
+  `linear_repeat_and_mirror`, `radial_radii`, `conic_sweep`, `gradient_across_transform`).
+- O8 (E10, E11). `eoFill` leaves the overlap out; a stroke of width 0 draws nothing; caps, joins and dashes are those of the shape; the width is in user space, so
+  unequal scales widen one direction only (`fill_even_odd`, `stroke_line_widths`, `stroke_style_against_shape`, `stroke_under_scale`).
+- O9 (E12, E13). The transform composes as D22 says, and a positive angle turns clockwise on the screen (`transform_composition`). `opacity` reads back as set, also
+  outside 0...1, draws clamped, and multiplies the alpha of colors and gradients (`opacity_read_back`, `opacity_on_alpha_and_gradient`).
+- O10 (E14). A layer starts with opacity 1, the normal mode and the outer transform and clip bounds; the outer opacity and filters apply to the layer as a whole
+  (`layer_starting_state`, `layer_opacity_as_whole`, `layer_filter_as_whole`).
+- O11 (E15). Blend modes combine with what the canvas holds, not with the views behind it (`blend_over_opaque`, `blend_over_half_transparent`,
+  `blend_against_views_behind`).
+- O12 (E16, E17). With no clip `clipBoundingRect` is the canvas' bounds; disjoint clips give the null rectangle; an inverse clip does not change it; a path's clip gives its
+  bounding rectangle. A clip keeps the transform of the time it was set (`clip_bounding_rect`, `clip_time_transform`, `clip_inverse_and_style`). `clipToLayer`
+  masks with the layer's alpha times `opacity`, inverted on `inverse` (`clip_to_layer_mask`).
+- O13 (E18). A resolved image's size is the image's in points and its baseline the height; only a template has a shading. Drawing into a rectangle stretches the image,
+  resizable or not; `anchor` places that unit point of the image at the point. A shading colors an image by its alpha (`resolved_image_values`,
+  `image_into_rectangle`, `image_at_anchor_points`, `image_shading_assigned`).
+- O14 (E19). `measure(in:)` is what a `Text` of the same font takes in that proposal, and the baselines are its first and last. `draw(_:in:)` lays the text out from the
+  rectangle's top-left corner within its size. A text with a color of its own keeps it against `shading`; the canvas' `font` is inherited (`text_measured_size`,
+  `text_into_rectangle`, `text_at_anchor_points`, `text_color_and_shading`, `text_takes_canvas_font`).
+- O15 (E21, E22). A shadow's standard deviation is its `radius`, as a blur's is (`shadow_falloff`, `blur_spread`). An opaque blur of an opaque fill is solid past
+  its edge.
+- O16 (E23). A shadow's offset is in user space: scales and turns move it (`shadow_offset_under_transform`).
+- O17 (shadow options). `shadowAbove`, `shadowOnly` and `disablesGroup` are as D25 says. Under `invertsAlpha` the shadow of a color of alpha a has, before the shadow
+  color's alpha, a less what the object covers there (`shadow_option_members`).
+- O18 (E24, E25). The raw values: blend modes as `CGBlendMode`'s; `inverse` 1; `repeat` 1, `mirror` 2, `linearColor` 4; filter `linearColor` 1; `opaque` 1,
+  `dithersResult` 2; `shadowAbove` 1, `shadowOnly` 2, `invertsAlpha` 4, `disablesGroup` 8. `BlendMode.init(rawValue:)` takes any number and does not fail. `Angle`
+  converts by π/180, `init()` is `zero`, `<` compares radians (`raw_values_of_members`, `compile_blend_modes`).
+
+E20, the order of two filters, stays open: `filter_later_drawing_order` samples where both orders give the same.
+
+## Drawing
+
+The canvas is one bitmap of the frame's pixels. Each operation makes its coverage and its colors over the pixels it can reach, passes them through the filters in the order
+they were added, and composites them with the clip's mask, the opacity and the blend mode; without filters the mode acts only where the object covers. A blur is three box
+blurs, which approximate the Gaussian. A turned or mirrored context keeps a filter's radius.
+
+## Not probed
+
+Each of these takes what is named here, or traps with the member's name.
+
+- Accessibility of a canvas (D3): none is made. `rendersAsynchronously` draws at once.
+- A right-to-left layout: the canvas is not mirrored. A canvas with a mirrored right-to-left recording would settle it.
+- The order of two filters (E20): the order of addition. A shadow of radius 0 with an opaque blur, sampled at the shadow, in both orders would settle it.
+- Gradient colors of unequal alpha: mixed premultiplied.
+- Display P3 shadings (O5): more inputs, with components that differ and with `white`, would settle the rule.
+- The secondary level in the dark style and deeper levels; levels under a gradient trap.
+- A filter's radius under a scale or shear, a shadow's offset where the transform changed between `addFilter` and the drawing, `FilterOptions.linearColor`,
+  `BlurOptions.dithersResult`, `disablesGroup` with a mode other than normal: trap.
+- `clipBoundingRect` after `clipToLayer`, the baseline of a symbol image, `draw(_:in:style:)` of an image without antialiasing, the color modes other than
+  `nonLinear`: trap.
+- The raw type of `BlendMode` and the option sets: `Int`, which no source gives.
+
 ## Unspecified: confirm with a probe
+
+The questions the probes were written for; "Oracle answers" has what they recorded.
 
 Each point names what a probe must tell apart. "Sample" means a sample point inside an area of one color wherever possible.
 
@@ -150,7 +222,3 @@ Each point names what a probe must tell apart. "Sample" means a sample point ins
   gives them, and they are data per member with no known rule, so the whole domain must be recorded. The declared raw type `Int` is a placeholder that comes from no source;
   a compile witness settles it, along with whether `BlendMode.init(rawValue:)` is failable.
 - E25. `Angle`: `degrees` of `init(radians:)` and the reverse; `init()` against `zero`; `<`.
-
-## Not probed
-
-Nothing has been probed. Accessibility of a canvas (D3), `rendersAsynchronously`, and `dithersResult` are settled by no sample a probe can rely on.

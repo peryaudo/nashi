@@ -1,15 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Canvas and GraphicsContext: declarations of docs/spec/SwiftUI/Canvas.md.
+// Canvas and GraphicsContext: docs/spec/SwiftUI/Canvas.md. The pixels are in CanvasDrawing.swift.
 import Foundation
 import CoreGraphics
+import UIKit
+internal import NashiFontBackend
 internal import NashiRuntime
-
-// Give an opaque declaration a concrete result type while retaining its trap.
-private func nashiUnimplemented<Result>(_ api: String, returning: Result.Type,
-                                        file: String = #fileID, line: UInt = #line) -> Result {
-    NashiRuntime.nashiUnimplemented(api, file: file, line: line)
-}
 
 public enum ColorRenderingMode: Equatable, Hashable, Sendable {
     case nonLinear
@@ -18,153 +14,341 @@ public enum ColorRenderingMode: Equatable, Hashable, Sendable {
 }
 
 public nonisolated struct Canvas<Symbols> where Symbols : View {
+    internal let renderer: (inout GraphicsContext, CGSize) -> Void
+
     public nonisolated init(opaque: Bool = false, colorMode: ColorRenderingMode = .nonLinear, rendersAsynchronously: Bool = false,
                             renderer: @escaping (inout GraphicsContext, CGSize) -> Void) where Symbols == EmptyView {
-        nashiUnimplemented("Canvas.init(opaque:colorMode:rendersAsynchronously:renderer:)")
+        // Only the gamma-corrected mode is drawn. Presenting at once is one way of rendering asynchronously.
+        if colorMode != .nonLinear { nashiUnimplemented("Canvas.init(opaque:colorMode:rendersAsynchronously:renderer:)") }
+        self.renderer = renderer
     }
 }
 
-extension Canvas: View {
-    public var body: some View { return nashiUnimplemented("Canvas.body", returning: EmptyView.self) }
+extension Canvas: View {}
+
+/// What a canvas last drew, and what it drew it for.
+private final class CanvasDrawing {
+    let revision: Int
+    let size: CGSize
+    let scale: CGFloat
+    let scheme: ColorScheme
+    let image: UIImage?
+
+    init(revision: Int, size: CGSize, scale: CGFloat, scheme: ColorScheme, image: UIImage?) {
+        (self.revision, self.size, self.scale, self.scheme, self.image) = (revision, size, scale, scheme, image)
+    }
+}
+
+extension Canvas: LayoutView {
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        ViewLayout(count: 1, draw: { rect, _ in
+            guard !HiddenLayout.active else { return [:] }
+            let scale = UIScreen.main.scale
+            let size = CGSize(width: (rect.width * scale).rounded(.toNearestOrEven) / scale,
+                              height: (rect.height * scale).rounded(.toNearestOrEven) / scale)
+            var drawing = node.updateValue as? CanvasDrawing
+            if node.dirty || drawing?.revision != revision || drawing?.size != size || drawing?.scale != scale
+                || drawing?.scheme != environment.colorScheme {
+                // A write the renderer makes marks the node again.
+                node.dirty = false
+                let surface = CanvasSurface(size: size, scale: scale)
+                var context = GraphicsContext(surface: surface, environment: environment)
+                node.observing("canvas") { renderer(&context, size) }
+                drawing = CanvasDrawing(revision: revision, size: size, scale: scale, scheme: environment.colorScheme, image: surface.image())
+                node.updateValue = drawing
+            }
+            if let image = drawing?.image { engine.drawImage(image, in: CGRect(origin: rect.origin, size: size)) }
+            return [:]
+        }).textless()
+    }
 }
 
 @frozen public struct GraphicsContext {
+    @usableFromInline internal let surface: CanvasSurface
+    @usableFromInline internal var state: CanvasState
+
+    internal init(surface: CanvasSurface, environment: EnvironmentValues) {
+        self.surface = surface
+        state = CanvasState(environment: environment, bounds: surface.bounds)
+    }
+
     public var opacity: Double {
-        get { nashiUnimplemented("GraphicsContext.opacity") }
-        set { nashiUnimplemented("GraphicsContext.opacity") }
+        get { state.opacity }
+        set { state.opacity = newValue }
     }
     public var blendMode: GraphicsContext.BlendMode {
-        get { nashiUnimplemented("GraphicsContext.blendMode") }
-        set { nashiUnimplemented("GraphicsContext.blendMode") }
+        get { state.blendMode }
+        set { state.blendMode = newValue }
     }
     public var transform: CGAffineTransform {
-        get { nashiUnimplemented("GraphicsContext.transform") }
-        set { nashiUnimplemented("GraphicsContext.transform") }
+        get { state.transform }
+        set { state.transform = newValue }
     }
-    public var clipBoundingRect: CGRect { nashiUnimplemented("GraphicsContext.clipBoundingRect") }
-    public mutating func scaleBy(x: CGFloat, y: CGFloat) { nashiUnimplemented("GraphicsContext.scaleBy(x:y:)") }
-    public mutating func translateBy(x: CGFloat, y: CGFloat) { nashiUnimplemented("GraphicsContext.translateBy(x:y:)") }
-    public mutating func rotate(by angle: Angle) { nashiUnimplemented("GraphicsContext.rotate(by:)") }
-    public mutating func concatenate(_ matrix: CGAffineTransform) { nashiUnimplemented("GraphicsContext.concatenate(_:)") }
-    public mutating func clip(to path: Path, style: FillStyle = FillStyle(), options: GraphicsContext.ClipOptions = GraphicsContext.ClipOptions()) { nashiUnimplemented("GraphicsContext.clip(to:style:options:)") }
-    public mutating func clipToLayer(opacity: Double = 1, options: GraphicsContext.ClipOptions = GraphicsContext.ClipOptions(), content: (inout GraphicsContext) throws -> Void) rethrows { nashiUnimplemented("GraphicsContext.clipToLayer(opacity:options:content:)") }
-    public mutating func addFilter(_ filter: GraphicsContext.Filter, options: GraphicsContext.FilterOptions = GraphicsContext.FilterOptions()) { nashiUnimplemented("GraphicsContext.addFilter(_:options:)") }
-    public func drawLayer(content: (inout GraphicsContext) throws -> Void) rethrows { nashiUnimplemented("GraphicsContext.drawLayer(content:)") }
-    public func fill(_ path: Path, with shading: GraphicsContext.Shading, style: FillStyle = FillStyle()) { nashiUnimplemented("GraphicsContext.fill(_:with:style:)") }
-    public func stroke(_ path: Path, with shading: GraphicsContext.Shading, lineWidth: CGFloat = 1) { nashiUnimplemented("GraphicsContext.stroke(_:with:lineWidth:)") }
-    public func stroke(_ path: Path, with shading: GraphicsContext.Shading, style: StrokeStyle) { nashiUnimplemented("GraphicsContext.stroke(_:with:style:)") }
-    public func resolve(_ image: Image) -> GraphicsContext.ResolvedImage { nashiUnimplemented("GraphicsContext.resolve(_:)") }
-    public func resolve(_ text: Text) -> GraphicsContext.ResolvedText { nashiUnimplemented("GraphicsContext.resolve(_:)") }
-    public func draw(_ image: GraphicsContext.ResolvedImage, in rect: CGRect, style: FillStyle = FillStyle()) { nashiUnimplemented("GraphicsContext.draw(_:in:style:)") }
-    public func draw(_ image: Image, in rect: CGRect, style: FillStyle = FillStyle()) { nashiUnimplemented("GraphicsContext.draw(_:in:style:)") }
-    public func draw(_ image: GraphicsContext.ResolvedImage, at point: CGPoint, anchor: UnitPoint = .center) { nashiUnimplemented("GraphicsContext.draw(_:at:anchor:)") }
-    public func draw(_ image: Image, at point: CGPoint, anchor: UnitPoint = .center) { nashiUnimplemented("GraphicsContext.draw(_:at:anchor:)") }
-    public func draw(_ text: GraphicsContext.ResolvedText, at point: CGPoint, anchor: UnitPoint = .center) { nashiUnimplemented("GraphicsContext.draw(_:at:anchor:)") }
-    public func draw(_ text: Text, at point: CGPoint, anchor: UnitPoint = .center) { nashiUnimplemented("GraphicsContext.draw(_:at:anchor:)") }
-    public func draw(_ text: GraphicsContext.ResolvedText, in rect: CGRect) { nashiUnimplemented("GraphicsContext.draw(_:in:)") }
-    public func draw(_ text: Text, in rect: CGRect) { nashiUnimplemented("GraphicsContext.draw(_:in:)") }
+    public var clipBoundingRect: CGRect {
+        // A layer's mask has no path to take bounds from.
+        guard state.clipBoundsKnown else { nashiUnimplemented("GraphicsContext.clipBoundingRect") }
+        guard !state.clipBounds.isNull else { return .null }
+        guard state.transform.isInvertible else { nashiUnimplemented("GraphicsContext.clipBoundingRect") }
+        return state.clipBounds.applying(state.transform.inverted())
+    }
+    public mutating func scaleBy(x: CGFloat, y: CGFloat) { state.transform = state.transform.scaledBy(x: x, y: y) }
+    public mutating func translateBy(x: CGFloat, y: CGFloat) { state.transform = state.transform.translatedBy(x: x, y: y) }
+    public mutating func rotate(by angle: Angle) { state.transform = state.transform.rotated(by: CGFloat(angle.radians)) }
+    public mutating func concatenate(_ matrix: CGAffineTransform) { state.transform = matrix.concatenating(state.transform) }
+    public mutating func clip(to path: Path, style: FillStyle = FillStyle(), options: GraphicsContext.ClipOptions = GraphicsContext.ClipOptions()) {
+        let inverse = options.isInverse("GraphicsContext.clip(to:style:options:)")
+        let device = surface.device(state.transform)
+        var mask = surface.coverage(of: path, .fill(style), device: device, region: surface.pixelBounds)
+        if inverse {
+            mask = mask.map { 255 - $0 }
+        } else {
+            state.clipBounds = state.clipBounds.intersection(path.boundingRect.applying(state.transform))
+        }
+        state.clip(with: mask)
+    }
+    public mutating func clipToLayer(opacity: Double = 1, options: GraphicsContext.ClipOptions = GraphicsContext.ClipOptions(), content: (inout GraphicsContext) throws -> Void) rethrows {
+        let inverse = options.isInverse("GraphicsContext.clipToLayer(opacity:options:content:)")
+        var layer = layerContext()
+        try content(&layer)
+        let factor = CanvasState.unit(opacity, "GraphicsContext.clipToLayer(opacity:options:content:)")
+        let pixels = layer.surface.pixels()
+        var mask = [UInt8](repeating: 0, count: surface.width * surface.height)
+        for index in mask.indices {
+            let value = UInt8((Double(pixels.data[index * 4 + 3]) * factor).rounded())
+            mask[index] = inverse ? 255 - value : value
+        }
+        state.clip(with: mask)
+        state.clipBoundsKnown = false
+    }
+    public mutating func addFilter(_ filter: GraphicsContext.Filter, options: GraphicsContext.FilterOptions = GraphicsContext.FilterOptions()) {
+        guard options.rawValue == 0 else { nashiUnimplemented("GraphicsContext.addFilter(_:options:)") }
+        state.filters.append(CanvasFilter(filter: filter, transform: state.transform))
+    }
+    /// A context that draws into a new transparent layer, with this one's transform and clip bounds.
+    private func layerContext() -> GraphicsContext {
+        var layer = GraphicsContext(surface: CanvasSurface(size: surface.size, scale: surface.scale), environment: state.environment)
+        layer.state.transform = state.transform
+        layer.state.clipBounds = state.clipBounds
+        layer.state.clipBoundsKnown = state.clipBoundsKnown
+        return layer
+    }
+    public func drawLayer(content: (inout GraphicsContext) throws -> Void) rethrows {
+        var layer = layerContext()
+        try content(&layer)
+        nonisolated(unsafe) let me = self, drawn = layer.surface
+        onMain { me.draw(drawn) }
+    }
+    public func fill(_ path: Path, with shading: GraphicsContext.Shading, style: FillStyle = FillStyle()) {
+        nonisolated(unsafe) let me = self
+        onMain { me.draw(path, .fill(style), shading) }
+    }
+    public func stroke(_ path: Path, with shading: GraphicsContext.Shading, lineWidth: CGFloat = 1) {
+        nonisolated(unsafe) let me = self
+        onMain { me.draw(path, .stroke(StrokeStyle(lineWidth: lineWidth)), shading) }
+    }
+    public func stroke(_ path: Path, with shading: GraphicsContext.Shading, style: StrokeStyle) {
+        nonisolated(unsafe) let me = self
+        onMain { me.draw(path, .stroke(style), shading) }
+    }
+    public func resolve(_ image: Image) -> GraphicsContext.ResolvedImage {
+        return onMain { ResolvedImage(image) }
+    }
+    public func resolve(_ text: Text) -> GraphicsContext.ResolvedText {
+        nonisolated(unsafe) let me = self
+        return onMain { ResolvedText(text, environment: me.state.environment) }
+    }
+    public func draw(_ image: GraphicsContext.ResolvedImage, in rect: CGRect, style: FillStyle = FillStyle()) {
+        nonisolated(unsafe) let me = self, drawn = image
+        onMain { me.drawImage(drawn, in: rect, style: style) }
+    }
+    public func draw(_ image: Image, in rect: CGRect, style: FillStyle = FillStyle()) { draw(resolve(image), in: rect, style: style) }
+    public func draw(_ image: GraphicsContext.ResolvedImage, at point: CGPoint, anchor: UnitPoint = .center) {
+        draw(image, in: CGRect(anchoring: anchor, of: image.size, at: point))
+    }
+    public func draw(_ image: Image, at point: CGPoint, anchor: UnitPoint = .center) { draw(resolve(image), at: point, anchor: anchor) }
+    public func draw(_ text: GraphicsContext.ResolvedText, at point: CGPoint, anchor: UnitPoint = .center) {
+        let size = text.measure(in: CGSize(width: CGFloat.infinity, height: .infinity))
+        draw(text, in: CGRect(anchoring: anchor, of: size, at: point))
+    }
+    public func draw(_ text: Text, at point: CGPoint, anchor: UnitPoint = .center) { draw(resolve(text), at: point, anchor: anchor) }
+    public func draw(_ text: GraphicsContext.ResolvedText, in rect: CGRect) {
+        nonisolated(unsafe) let me = self, drawn = text
+        onMain { me.drawText(drawn, in: rect) }
+    }
+    public func draw(_ text: Text, in rect: CGRect) { draw(resolve(text), in: rect) }
 
     public struct ResolvedImage {
-        public var size: CGSize { nashiUnimplemented("GraphicsContext.ResolvedImage.size") }
-        public var baseline: CGFloat { nashiUnimplemented("GraphicsContext.ResolvedImage.baseline") }
-        public var shading: GraphicsContext.Shading? {
-            get { nashiUnimplemented("GraphicsContext.ResolvedImage.shading") }
-            set { nashiUnimplemented("GraphicsContext.ResolvedImage.shading") }
+        internal let image: UIImage
+        public let size: CGSize
+        public var shading: GraphicsContext.Shading?
+
+        @MainActor internal init(_ source: Image) {
+            let rendered = source.caps.map {
+                source.image.resizableImage(withCapInsets: UIEdgeInsets(top: $0.top, left: $0.leading, bottom: $0.bottom, right: $0.trailing),
+                                            resizingMode: source.mode == .stretch ? .stretch : .tile)
+            } ?? source.image
+            image = rendered
+            size = source.image.size
+            shading = rendered.nashiIsTemplate ? .foreground : nil
+        }
+
+        public var baseline: CGFloat {
+            guard !image.isSymbolImage else { nashiUnimplemented("GraphicsContext.ResolvedImage.baseline") }
+            return size.height
         }
     }
 
     public struct ResolvedText {
-        public var shading: GraphicsContext.Shading {
-            get { nashiUnimplemented("GraphicsContext.ResolvedText.shading") }
-            set { nashiUnimplemented("GraphicsContext.ResolvedText.shading") }
+        internal let content: String
+        internal let font: UIFont
+        internal let face: FontFace
+        internal let own: ForegroundPaint?
+        internal let alignment: TextAlignment
+        internal let direction: LayoutDirection
+        public var shading: GraphicsContext.Shading = .foreground
+
+        @MainActor internal init(_ text: Text, environment: EnvironmentValues) {
+            content = text.resolvedContent(in: environment)
+            (font, face) = text.resolvedFont(in: environment)
+            own = text.foreground
+            alignment = environment.multilineTextAlignment
+            direction = environment.layoutDirection
         }
-        public func measure(in size: CGSize) -> CGSize { nashiUnimplemented("GraphicsContext.ResolvedText.measure(in:)") }
-        public func firstBaseline(in size: CGSize) -> CGFloat { nashiUnimplemented("GraphicsContext.ResolvedText.firstBaseline(in:)") }
-        public func lastBaseline(in size: CGSize) -> CGFloat { nashiUnimplemented("GraphicsContext.ResolvedText.lastBaseline(in:)") }
+
+        public func measure(in size: CGSize) -> CGSize {
+            nonisolated(unsafe) let text = self
+            return onMain { Text.measure(text.content, font: text.font, face: text.face, proposal: size, alignment: text.alignment, direction: text.direction) }
+        }
+        private func baselines(in size: CGSize, _ api: String) -> TextBaselines {
+            nonisolated(unsafe) let text = self
+            let found = onMain { Text.baselines(text.content, font: text.font, face: text.face, proposal: size, alignment: text.alignment, direction: text.direction) }
+            guard let found else { nashiUnimplemented(api) }
+            return found
+        }
+        public func firstBaseline(in size: CGSize) -> CGFloat { baselines(in: size, "GraphicsContext.ResolvedText.firstBaseline(in:)").first }
+        public func lastBaseline(in size: CGSize) -> CGFloat { baselines(in: size, "GraphicsContext.ResolvedText.lastBaseline(in:)").last }
     }
 
     public struct Shading: Sendable {
-        public static func color(_ color: Color) -> GraphicsContext.Shading { nashiUnimplemented("GraphicsContext.Shading.color(_:)") }
-        public static func color(_ colorSpace: Color.RGBColorSpace = .sRGB, red: Double, green: Double, blue: Double, opacity: Double = 1) -> GraphicsContext.Shading { nashiUnimplemented("GraphicsContext.Shading.color(_:red:green:blue:opacity:)") }
-        public static func color(_ colorSpace: Color.RGBColorSpace = .sRGB, white: Double, opacity: Double = 1) -> GraphicsContext.Shading { nashiUnimplemented("GraphicsContext.Shading.color(_:white:opacity:)") }
-        public static func linearGradient(_ gradient: Gradient, startPoint: CGPoint, endPoint: CGPoint, options: GraphicsContext.GradientOptions = GraphicsContext.GradientOptions()) -> GraphicsContext.Shading { nashiUnimplemented("GraphicsContext.Shading.linearGradient(_:startPoint:endPoint:options:)") }
-        public static func radialGradient(_ gradient: Gradient, center: CGPoint, startRadius: CGFloat, endRadius: CGFloat, options: GraphicsContext.GradientOptions = GraphicsContext.GradientOptions()) -> GraphicsContext.Shading { nashiUnimplemented("GraphicsContext.Shading.radialGradient(_:center:startRadius:endRadius:options:)") }
-        public static func conicGradient(_ gradient: Gradient, center: CGPoint, angle: Angle = Angle(), options: GraphicsContext.GradientOptions = GraphicsContext.GradientOptions()) -> GraphicsContext.Shading { nashiUnimplemented("GraphicsContext.Shading.conicGradient(_:center:angle:options:)") }
-        public static func style<S>(_ style: S) -> GraphicsContext.Shading where S : ShapeStyle { nashiUnimplemented("GraphicsContext.Shading.style(_:)") }
-        public static var foreground: GraphicsContext.Shading { nashiUnimplemented("GraphicsContext.Shading.foreground") }
+        internal enum Source: Sendable {
+            case color(Color)
+            case linear(Gradient, start: CGPoint, end: CGPoint, GradientOptions)
+            case radial(Gradient, center: CGPoint, start: CGFloat, end: CGFloat, GradientOptions)
+            case conic(Gradient, center: CGPoint, angle: Angle, GradientOptions)
+            case style(any ShapeStyle)
+            case foreground
+        }
+        internal let source: Source
+
+        public static func color(_ color: Color) -> GraphicsContext.Shading { Shading(source: .color(color)) }
+        public static func color(_ colorSpace: Color.RGBColorSpace = .sRGB, red: Double, green: Double, blue: Double, opacity: Double = 1) -> GraphicsContext.Shading {
+            // A shading takes Display P3 components as linear sRGB ones (SwiftUI/Canvas/color_shading_spaces).
+            let space: Color.RGBColorSpace = colorSpace == .displayP3 ? .sRGBLinear : colorSpace
+            return color(Color(space, red: red, green: green, blue: blue, opacity: opacity))
+        }
+        public static func color(_ colorSpace: Color.RGBColorSpace = .sRGB, white: Double, opacity: Double = 1) -> GraphicsContext.Shading {
+            color(colorSpace, red: white, green: white, blue: white, opacity: opacity)
+        }
+        public static func linearGradient(_ gradient: Gradient, startPoint: CGPoint, endPoint: CGPoint, options: GraphicsContext.GradientOptions = GraphicsContext.GradientOptions()) -> GraphicsContext.Shading {
+            Shading(source: .linear(gradient, start: startPoint, end: endPoint, options))
+        }
+        public static func radialGradient(_ gradient: Gradient, center: CGPoint, startRadius: CGFloat, endRadius: CGFloat, options: GraphicsContext.GradientOptions = GraphicsContext.GradientOptions()) -> GraphicsContext.Shading {
+            Shading(source: .radial(gradient, center: center, start: startRadius, end: endRadius, options))
+        }
+        public static func conicGradient(_ gradient: Gradient, center: CGPoint, angle: Angle = Angle(), options: GraphicsContext.GradientOptions = GraphicsContext.GradientOptions()) -> GraphicsContext.Shading {
+            Shading(source: .conic(gradient, center: center, angle: angle, options))
+        }
+        public static func style<S>(_ style: S) -> GraphicsContext.Shading where S : ShapeStyle { Shading(source: .style(style)) }
+        public static var foreground: GraphicsContext.Shading { Shading(source: .foreground) }
     }
 
     public struct Filter: Sendable {
-        public static func blur(radius: CGFloat, options: GraphicsContext.BlurOptions = GraphicsContext.BlurOptions()) -> GraphicsContext.Filter { nashiUnimplemented("GraphicsContext.Filter.blur(radius:options:)") }
-        public static func shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0, blendMode: GraphicsContext.BlendMode = .normal, options: GraphicsContext.ShadowOptions = GraphicsContext.ShadowOptions()) -> GraphicsContext.Filter { nashiUnimplemented("GraphicsContext.Filter.shadow(color:radius:x:y:blendMode:options:)") }
+        internal enum Kind: Sendable {
+            case blur(radius: CGFloat, opaque: Bool)
+            case shadow(color: Color, radius: CGFloat, offset: CGSize, blendMode: BlendMode, options: ShadowOptions)
+        }
+        internal let kind: Kind
+
+        public static func blur(radius: CGFloat, options: GraphicsContext.BlurOptions = GraphicsContext.BlurOptions()) -> GraphicsContext.Filter {
+            guard radius.isFinite, radius >= 0, options.rawValue & ~1 == 0 else {
+                nashiUnimplemented("GraphicsContext.Filter.blur(radius:options:)")
+            }
+            return Filter(kind: .blur(radius: radius, opaque: options.contains(.opaque)))
+        }
+        public static func shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0, blendMode: GraphicsContext.BlendMode = .normal, options: GraphicsContext.ShadowOptions = GraphicsContext.ShadowOptions()) -> GraphicsContext.Filter {
+            guard radius.isFinite, radius >= 0, x.isFinite, y.isFinite, options.rawValue & ~15 == 0 else {
+                nashiUnimplemented("GraphicsContext.Filter.shadow(color:radius:x:y:blendMode:options:)")
+            }
+            return Filter(kind: .shadow(color: color, radius: radius, offset: CGSize(width: x, height: y), blendMode: blendMode, options: options))
+        }
     }
 
     @frozen public struct BlendMode: BitwiseCopyable, Equatable, RawRepresentable, Sendable {
         public let rawValue: Int
-        public init(rawValue: Int) { nashiUnimplemented("GraphicsContext.BlendMode.init(rawValue:)") }
-        public static var normal: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.normal") }
-        public static var darken: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.darken") }
-        public static var multiply: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.multiply") }
-        public static var colorBurn: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.colorBurn") }
-        public static var plusDarker: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.plusDarker") }
-        public static var lighten: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.lighten") }
-        public static var screen: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.screen") }
-        public static var colorDodge: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.colorDodge") }
-        public static var plusLighter: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.plusLighter") }
-        public static var overlay: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.overlay") }
-        public static var softLight: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.softLight") }
-        public static var hardLight: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.hardLight") }
-        public static var difference: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.difference") }
-        public static var exclusion: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.exclusion") }
-        public static var hue: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.hue") }
-        public static var saturation: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.saturation") }
-        public static var color: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.color") }
-        public static var luminosity: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.luminosity") }
-        public static var clear: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.clear") }
-        public static var copy: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.copy") }
-        public static var sourceIn: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.sourceIn") }
-        public static var sourceOut: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.sourceOut") }
-        public static var sourceAtop: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.sourceAtop") }
-        public static var destinationOver: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.destinationOver") }
-        public static var destinationIn: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.destinationIn") }
-        public static var destinationOut: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.destinationOut") }
-        public static var destinationAtop: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.destinationAtop") }
-        public static var xor: GraphicsContext.BlendMode { nashiUnimplemented("GraphicsContext.BlendMode.xor") }
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static var normal: GraphicsContext.BlendMode { BlendMode(rawValue: 0) }
+        public static var darken: GraphicsContext.BlendMode { BlendMode(rawValue: 4) }
+        public static var multiply: GraphicsContext.BlendMode { BlendMode(rawValue: 1) }
+        public static var colorBurn: GraphicsContext.BlendMode { BlendMode(rawValue: 7) }
+        public static var plusDarker: GraphicsContext.BlendMode { BlendMode(rawValue: 26) }
+        public static var lighten: GraphicsContext.BlendMode { BlendMode(rawValue: 5) }
+        public static var screen: GraphicsContext.BlendMode { BlendMode(rawValue: 2) }
+        public static var colorDodge: GraphicsContext.BlendMode { BlendMode(rawValue: 6) }
+        public static var plusLighter: GraphicsContext.BlendMode { BlendMode(rawValue: 27) }
+        public static var overlay: GraphicsContext.BlendMode { BlendMode(rawValue: 3) }
+        public static var softLight: GraphicsContext.BlendMode { BlendMode(rawValue: 8) }
+        public static var hardLight: GraphicsContext.BlendMode { BlendMode(rawValue: 9) }
+        public static var difference: GraphicsContext.BlendMode { BlendMode(rawValue: 10) }
+        public static var exclusion: GraphicsContext.BlendMode { BlendMode(rawValue: 11) }
+        public static var hue: GraphicsContext.BlendMode { BlendMode(rawValue: 12) }
+        public static var saturation: GraphicsContext.BlendMode { BlendMode(rawValue: 13) }
+        public static var color: GraphicsContext.BlendMode { BlendMode(rawValue: 14) }
+        public static var luminosity: GraphicsContext.BlendMode { BlendMode(rawValue: 15) }
+        public static var clear: GraphicsContext.BlendMode { BlendMode(rawValue: 16) }
+        public static var copy: GraphicsContext.BlendMode { BlendMode(rawValue: 17) }
+        public static var sourceIn: GraphicsContext.BlendMode { BlendMode(rawValue: 18) }
+        public static var sourceOut: GraphicsContext.BlendMode { BlendMode(rawValue: 19) }
+        public static var sourceAtop: GraphicsContext.BlendMode { BlendMode(rawValue: 20) }
+        public static var destinationOver: GraphicsContext.BlendMode { BlendMode(rawValue: 21) }
+        public static var destinationIn: GraphicsContext.BlendMode { BlendMode(rawValue: 22) }
+        public static var destinationOut: GraphicsContext.BlendMode { BlendMode(rawValue: 23) }
+        public static var destinationAtop: GraphicsContext.BlendMode { BlendMode(rawValue: 24) }
+        public static var xor: GraphicsContext.BlendMode { BlendMode(rawValue: 25) }
     }
 
     @frozen public struct ClipOptions: BitwiseCopyable, OptionSet, Sendable {
         public let rawValue: Int
-        public init(rawValue: Int) { nashiUnimplemented("GraphicsContext.ClipOptions.init(rawValue:)") }
-        public static var inverse: GraphicsContext.ClipOptions { nashiUnimplemented("GraphicsContext.ClipOptions.inverse") }
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static var inverse: GraphicsContext.ClipOptions { ClipOptions(rawValue: 1) }
     }
 
     @frozen public struct GradientOptions: BitwiseCopyable, OptionSet, Sendable {
         public let rawValue: Int
-        public init(rawValue: Int) { nashiUnimplemented("GraphicsContext.GradientOptions.init(rawValue:)") }
-        public static var `repeat`: GraphicsContext.GradientOptions { nashiUnimplemented("GraphicsContext.GradientOptions.repeat") }
-        public static var mirror: GraphicsContext.GradientOptions { nashiUnimplemented("GraphicsContext.GradientOptions.mirror") }
-        public static var linearColor: GraphicsContext.GradientOptions { nashiUnimplemented("GraphicsContext.GradientOptions.linearColor") }
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static var `repeat`: GraphicsContext.GradientOptions { GradientOptions(rawValue: 1) }
+        public static var mirror: GraphicsContext.GradientOptions { GradientOptions(rawValue: 2) }
+        public static var linearColor: GraphicsContext.GradientOptions { GradientOptions(rawValue: 4) }
     }
 
     @frozen public struct FilterOptions: BitwiseCopyable, OptionSet, Sendable {
         public let rawValue: Int
-        public init(rawValue: Int) { nashiUnimplemented("GraphicsContext.FilterOptions.init(rawValue:)") }
-        public static var linearColor: GraphicsContext.FilterOptions { nashiUnimplemented("GraphicsContext.FilterOptions.linearColor") }
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static var linearColor: GraphicsContext.FilterOptions { FilterOptions(rawValue: 1) }
     }
 
     @frozen public struct BlurOptions: BitwiseCopyable, OptionSet, Sendable {
         public let rawValue: Int
-        public init(rawValue: Int) { nashiUnimplemented("GraphicsContext.BlurOptions.init(rawValue:)") }
-        public static var opaque: GraphicsContext.BlurOptions { nashiUnimplemented("GraphicsContext.BlurOptions.opaque") }
-        public static var dithersResult: GraphicsContext.BlurOptions { nashiUnimplemented("GraphicsContext.BlurOptions.dithersResult") }
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static var opaque: GraphicsContext.BlurOptions { BlurOptions(rawValue: 1) }
+        public static var dithersResult: GraphicsContext.BlurOptions { BlurOptions(rawValue: 2) }
     }
 
     @frozen public struct ShadowOptions: BitwiseCopyable, OptionSet, Sendable {
         public let rawValue: Int
-        public init(rawValue: Int) { nashiUnimplemented("GraphicsContext.ShadowOptions.init(rawValue:)") }
-        public static var shadowAbove: GraphicsContext.ShadowOptions { nashiUnimplemented("GraphicsContext.ShadowOptions.shadowAbove") }
-        public static var shadowOnly: GraphicsContext.ShadowOptions { nashiUnimplemented("GraphicsContext.ShadowOptions.shadowOnly") }
-        public static var invertsAlpha: GraphicsContext.ShadowOptions { nashiUnimplemented("GraphicsContext.ShadowOptions.invertsAlpha") }
-        public static var disablesGroup: GraphicsContext.ShadowOptions { nashiUnimplemented("GraphicsContext.ShadowOptions.disablesGroup") }
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static var shadowAbove: GraphicsContext.ShadowOptions { ShadowOptions(rawValue: 1) }
+        public static var shadowOnly: GraphicsContext.ShadowOptions { ShadowOptions(rawValue: 2) }
+        public static var invertsAlpha: GraphicsContext.ShadowOptions { ShadowOptions(rawValue: 4) }
+        public static var disablesGroup: GraphicsContext.ShadowOptions { ShadowOptions(rawValue: 8) }
     }
 }

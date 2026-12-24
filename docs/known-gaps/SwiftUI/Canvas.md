@@ -25,8 +25,40 @@ placeholder (memo E24).
 
 - Non-finite coordinates, sizes and radii, negative line widths and radii, and transforms without an inverse.
 - A renderer whose writes of state keep the canvas redrawing.
-- Single pixels of antialiased edges, filtered images, gradients, blurs and shadows (PROMPT.md §7.6); probes that differ only there are named here with their largest
-  difference once measured.
+- Inputs that trap are listed under "Not probed" in the memo.
+
+## Differences in single pixels
+
+PROMPT.md §7.6, "Single pixels in a line of an app": each probe below differs only where an edge is antialiased, an image is filtered, or colors run or blur into each other.
+The largest difference, in levels of 255:
+
+| Probe | Where | Recorded | Target | Difference |
+|---|---|---|---|---|
+| `blur_spread` | blurred edge | 68 | 72 | 4 |
+| `conic_sweep` | seam of the sweep | 204 | 236 | 33 |
+| `context_copy_keeps_original` | corner of two fills | 211 | 192 | 19 |
+| `filter_later_drawing_order` | blurred edge | 20 | 25 | 5 |
+| `image_at_anchor_points` | between two colors of an image | 62 | 27 | 35 |
+| `image_shading_assigned` | gradient | 68 | 71 | 3 |
+| `layer_filter_as_whole` | edge of a shape over a shadow | 29 | 20 | 9 |
+| `linear_repeat_and_mirror` | gradient | 187 | 181 | 6 |
+| `radial_radii` | gradient | 132 | 136 | 4 |
+| `shadow_falloff` | shadow | 177 | 180 | 3 |
+| `shadow_offset_under_transform` | edge of a shadow | 208 | 246 | 38 |
+| `stroke_line_widths` | edge of a line | 168 | 183 | 15 |
+| `stroke_style_against_shape` | end of a dash, on the shape too | 0 | 3 | 3 |
+| `stroke_under_scale` | edge of a line | 208 | 246 | 38 |
+| `style_shading_unit_rectangle` | gradient | 224 | 227 | 3 |
+| `text_at_anchor_points` | edge of a glyph | 66 | 27 | 39 |
+
+## Members of other areas
+
+`Path(ellipseIn:)`, `ScrollView` and `View.fixedSize()` are not declared.
+
+## A probe of the system font that draws in a canvas
+
+`SwiftUI/SystemFont/canvas_default_text` differs in the measured width of two U+2588 characters, 34 points recorded and 24.333333 on the target, whose substitute system
+font has a narrower glyph, in a `Text` view as in a canvas. Its other records agree.
 
 ## Probes waiting for another area
 

@@ -162,10 +162,21 @@ extension Text {
                             alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
         context.scaleBy(x: scale, y: scale)
         context.setFillColor(color.cgColor)
-        for (line, frame) in layout.lines {
-            let start = rect.minX - visible.minX + frame.minX
+        let top = CGPoint(x: rect.minX - visible.minX, y: visible.height + (visible.minY - rect.minY))
+        fillGlyphs(layout.lines, font: font, face: face, origin: top, downward: false, in: context)
+        guard let image = context.makeImage() else { return nil }
+        return UIImage(cgImage: image, scale: scale, orientation: .up)
+    }
+
+    /// Fills the glyphs of a layout's lines. `origin` is the text's top-left corner in the context,
+    /// whose y grows up or, `downward`, down.
+    @MainActor internal static func fillGlyphs(_ lines: [(String, CGRect)], font: UIFont, face: FontFace,
+                                                origin: CGPoint, downward: Bool, in context: CGContext) {
+        let sign: CGFloat = downward ? 1 : -1
+        for (line, frame) in lines {
+            let start = origin.x + frame.minX
             var x = start
-            let baseline = visible.height + (visible.minY - rect.minY) - frame.minY - font.ascender
+            let baseline = origin.y + sign * (frame.minY + font.ascender)
             for (index, segment) in line.split(separator: "\t", omittingEmptySubsequences: false).enumerated() {
                 if index > 0 { x = start + ((x - start) / 28).rounded(.down) * 28 + 28 }
                 guard let runs = runs(String(segment), font: font, face: face) else { nashiUnimplemented("Text glyph fallback") }
@@ -173,15 +184,13 @@ extension Text {
                     context.saveGState()
                     context.translateBy(x: x, y: baseline)
                     let ratio = font.pointSize / CGFloat(run.face.units)
-                    context.scaleBy(x: ratio, y: ratio)
+                    context.scaleBy(x: ratio, y: -sign * ratio)
                     nashiFillGlyphOutlines(context, run.face.outlines(run.text))
                     context.restoreGState()
                     x += run.face.measure(run.text, member: "Text glyph outlines").0 * ratio
                 }
             }
         }
-        guard let image = context.makeImage() else { return nil }
-        return UIImage(cgImage: image, scale: scale, orientation: .up)
     }
 
     internal static func alignedLineFrames(_ widths: [(full: CGFloat, visible: CGFloat)], lineHeight: CGFloat,

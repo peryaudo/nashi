@@ -32,7 +32,7 @@ internal nonisolated struct ResolvedGradient {
 
     /// The ramp as the stops of a Core Graphics gradient within 0...1, fine enough that
     /// its straight segments follow the perceptual mix.
-    private func ramp() -> (components: [CGFloat], locations: [CGFloat]) {
+    func ramp() -> (components: [CGFloat], locations: [CGFloat]) {
         var components: [CGFloat] = [], locations: [CGFloat] = []
         let breaks = ([0, 1] + stops.map(\.location).filter { $0 > 0 && $0 < 1 }).sorted()
         for (from, to) in zip(breaks, breaks.dropFirst()) where to > from {

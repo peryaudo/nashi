@@ -241,3 +241,4 @@ SwiftUI/ShapeKinds
 CryptoKit/Hashes
 SwiftUI/TextFields
 SwiftUI/ListStyling
+SwiftUI/Canvas
