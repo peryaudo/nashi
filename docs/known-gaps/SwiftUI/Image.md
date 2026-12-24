@@ -117,8 +117,9 @@ Waiting on recordings:
   (under another weight or scale), which the size approximation misses by one to five pixels. The
   natural size of a resizable symbol is approximated the same way there.
 
-- `toolbar_button_image_color_dark_tinted`, `toolbar_label_icon_color_dark_tinted`: how a dark
-  navigation bar brightens a tint, recorded for green alone.
+- `toolbar_tint_black_dark`: its `itemColor` is the brightest pixel of the dark bar's item shape,
+  (56, 56, 56), where the target's reaches (50, 50, 50) (`SwiftUI/NavigationStack`); the symbol's
+  middle agrees.
 
 Waiting on another area:
 

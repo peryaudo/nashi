@@ -136,22 +136,17 @@ In the dark style both have (243, 243, 243) as their brightest point
 (`toolbar_button_image_color_dark`, `toolbar_label_icon_color_dark`). Under `.tint(.green)` on the
 button both take the tint: (51, 198, 88) in light and (57, 219, 97) in dark
 (`toolbar_button_image_color_tinted`, `_dark_tinted`, `toolbar_label_icon_color_tinted`,
-`_dark_tinted`).
+`_dark_tinted`). In a dark bar `.red` is (255, 76, 79) and `.blue` (10, 155, 255)
+(`toolbar_tint_red_dark`, `_blue_dark`): each system color is about 10 of 255 brighter in each
+channel than its dark value. Colors that are the same in both styles keep their value at the symbol's middle: a mid gray, white
+and (153, 89, 38), dark and light, and black too (`toolbar_tint_gray_dark`, `_white_dark`,
+`_custom_dark`, `_custom_light`, `_black_dark`). Under black the pixel furthest from the dark bar is
+(56, 56, 56), which is not the symbol's ink but the bar's own drawing around it
+(`SwiftUI/NavigationStack`).
 
-Nashi paints a tinted symbol in the tint's color for the style, which in dark is short of the recorded
-ink by about 10 of 255: one tint does not say how the bar brightens a color.
-
-Nashi's choices, not recorded: a font set in the bar replaces the medium weight; a sheet attached to a
-bar item has none of the bar's defaults.
-
-## How a navigation bar draws a tint: asked, not yet recorded
-
-The dark bar records `.tint(.green)` brighter than the dark green, the light bar nearly the light
-one, so the rule is open. `toolbar_tint_*_dark` ask a symbol in a toolbar `Button` under red, blue,
-mid gray, black, white and a color of three different channels in the dark style, and
-`toolbar_tint_custom_light` that color in light: the pixel at the symbol's middle and the one that
-differs most from the bar. Red, green and blue channels at, between and near the ends of the range
-tell an added amount from a blend toward white and from a scale.
+Nashi's choices, not recorded: orange and a color of the app's that differs between the styles are
+brightened as red, green and blue are; a font set in the bar replaces the medium weight; a sheet
+attached to a bar item has none of the bar's defaults.
 
 ## Not probed
 

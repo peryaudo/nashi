@@ -59,10 +59,29 @@ extension EnvironmentValues {
     fileprivate var symbolColor: UIColor {
         guard foregroundPaint == nil, isButtonLabel else { return foregroundColor() }
         guard isEnabled else { return resolved(.tertiaryLabel) }
-        // A bar's content takes a tint that is set, and otherwise the label color.
-        if self[BarItemKey.self] && tint == nil { return foregroundColor() }
+        if self[BarItemKey.self] {
+            // A bar's content takes a tint that is set, and otherwise the label color.
+            guard let tint else { return foregroundColor() }
+            return barColor(tint)
+        }
         // A tint without a value is a color that has no resolution yet.
         return resolved(tint.map { $0.color ?? .systemRed } ?? .systemBlue)
+    }
+
+    /// A tint as a bar draws it: a system color, one that differs between the styles, is 10/255
+    /// brighter in each channel in a dark bar (memo, "A symbol in a navigation bar item").
+    private func barColor(_ tint: Color) -> UIColor {
+        let color = tint.color ?? .systemRed
+        let styled = [UIUserInterfaceStyle.light, .dark].map {
+            color.resolvedColor(with: UITraitCollection(userInterfaceStyle: $0))
+        }
+        guard colorScheme == .dark, styled[0] != styled[1] else { return resolved(color) }
+        var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+        guard styled[1].getRed(&red, green: &green, blue: &blue, alpha: &alpha) else {
+            nashiUnimplemented("View.tint(_:) of a color without components in a navigation bar")
+        }
+        func brighter(_ value: CGFloat) -> CGFloat { min(1, value + 10.0 / 255) }
+        return UIColor(red: brighter(red), green: brighter(green), blue: brighter(blue), alpha: alpha)
     }
 }
 

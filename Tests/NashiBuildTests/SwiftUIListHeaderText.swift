@@ -397,6 +397,7 @@ private struct Screen {
         precondition(stride(from: white.minX, to: white.maxX, by: 1.0 / 3).contains {
             result.color($0, white.midY) == [255, 255, 255]
         }, "White text")
+        near(screen(Text("MMMM").foregroundStyle(.blue).measured("blue")).ink("blue"), [0, 136, 255], "Blue text")
     }
 
     /// The secondary level of a color has half its opacity (SwiftUI/Tint/secondary_over_color).
