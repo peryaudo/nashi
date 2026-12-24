@@ -231,7 +231,8 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/ObjCRuntime/include/objc/objc-api.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-api.h`)
 - `Sources/ObjCRuntime/include/objc/objc-sync.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-sync.h`)
 - `Sources/ObjCRuntime/include/objc/runtime.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/runtime.h`)
-- `Sources/SwiftUI/ViewCore.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/ReflectionMirror.swift`, `stdlib/public/core/OutputStream.swift`)
+- `Sources/SwiftUI/InputComparison.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/ReflectionMirror.swift`, `stdlib/public/core/OutputStream.swift`)
+- `Sources/SwiftUI/ViewEngine.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/ReflectionMirror.swift`)
 
 In more words:
 

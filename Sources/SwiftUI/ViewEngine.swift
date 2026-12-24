@@ -1,0 +1,872 @@
+// SPDX-License-Identifier: Apache-2.0
+
+@_spi(Reflection) import Swift
+import Foundation
+import Observation
+import UIKit
+import CoreGraphics
+import QuartzCore
+import Combine
+internal import NashiRuntime
+
+// Internal Swift ABI entry point defined in QuartzCore/CALayer.swift.
+@_silgen_name("_NashiSetLayerGaussianBlur")
+private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool)
+
+@_silgen_name("_NashiSetLayerClipPath")
+internal func nashiSetLayerClipPath(_ layer: CALayer, _ path: CGPath)
+
+// The safe area of hosted content: the container's, and the keyboard's while it is up.
+internal struct SafeArea {
+    let frame: CGRect
+    let container: UIEdgeInsets
+    let keyboard: CGFloat
+
+    // Content that ends at or above the keyboard is inset by it; content that reaches
+    // past its top has ignored it.
+    func insets(endingAt maxY: CGFloat) -> UIEdgeInsets {
+        var insets = container
+        if keyboard > container.bottom && maxY <= frame.maxY - keyboard { insets.bottom = keyboard }
+        return insets
+    }
+}
+
+@MainActor internal final class ViewEngine {
+    weak var host: HostingView?
+    weak var controller: UIViewController?
+    var navigationMount: NavigationMount?
+    var navigationScreen: NavigationScreen?
+    var navigationRegion: NavigationRegion?
+    lazy var root = ViewNode(engine: self)
+    private var revision = 0
+    private var colorLayers: [CALayer] = []
+    private var indicatorViews: [IndicatorContainer] = []
+    var listContainers: [UIView] = []
+    /// Tells the list drawn under `point` of the window of a touch; its rows are drawn outside its scroll view.
+    func touchList(at point: CGPoint) {
+        for container in listContainers {
+            for case let list as ListScrollContainer in container.subviews { list.touched(at: point) }
+        }
+    }
+    var isBuildingList = false
+    var isDiscoveringListRows = false
+    var isMeasuringListRow = false
+    var recordRowTextFrame: ((CGRect) -> Void)?
+    private var drawingDestinationRevision = 0
+    var drawingView: UIView? {
+        didSet {
+            if oldValue !== drawingView { drawingDestinationRevision &+= 1 }
+        }
+    }
+    struct HitMask {
+        let rect: CGRect
+        let path: Path
+        let evenOdd: Bool
+        func contains(_ point: CGPoint) -> Bool {
+            rect.contains(point) && path.containsForHitTesting(
+                CGPoint(x: point.x - rect.minX, y: point.y - rect.minY),
+                evenOdd: evenOdd)
+        }
+    }
+    private var formViews: [UIView] = []
+    var dragRegions: [FormDragRegion] = []
+    struct TapRegion {
+        let node: ObjectIdentifier
+        let rect: CGRect
+        let count: Int
+        let action: TapAction
+        var masks: [HitMask] = []
+        func contains(_ point: CGPoint) -> Bool {
+            rect.contains(point) && masks.allSatisfy { $0.contains(point) }
+        }
+    }
+    var tapRegions: [TapRegion] = []
+    var searchInputRegions: [NavigationSearchRegion] = []
+    var rootRevision = 0
+    var refreshRoot: (() -> Void)?
+    func nextRevision() -> Int { revision += 1; return revision }
+    private var layoutScheduled = false
+    private var rendering = false
+    private var hasRendered = false
+    private(set) var renderCount = 0
+    private var renderRequested = false
+    private var requestedFrame: CGRect?
+    // Whether state or the environment changed since the last pass, and before the pass under way.
+    var changePending = false
+    private(set) var passFollowsChange = false
+    private var preferenceActions: [() -> Void] = []
+    private var updateActions: [() -> Void] = []
+    private var listUpdateActions: [() -> Void] = []
+    private var removalActions: [() -> Void] = []
+    private var deliveryActions: [() -> Void] = []
+    private var isMeasuringNavigationTransition = false
+    var isRendering: Bool { rendering && !isMeasuringListRow && !isMeasuringNavigationTransition }
+    var updatePosition: Int { updateActions.count }
+    func takeUpdates(from position: Int) -> [() -> Void] {
+        let actions = Array(updateActions[position...])
+        updateActions.removeSubrange(position...)
+        return actions
+    }
+    func appendUpdates(_ actions: [() -> Void]) { updateActions.append(contentsOf: actions) }
+    var removalPosition: Int { removalActions.count }
+    func takeRemovals(from position: Int) -> [() -> Void] {
+        let actions = Array(removalActions[position...])
+        removalActions.removeSubrange(position...)
+        return actions
+    }
+    func appendRemovals(_ actions: [() -> Void]) { removalActions.append(contentsOf: actions) }
+    func appendListUpdates(_ actions: [() -> Void]) { listUpdateActions.append(contentsOf: actions) }
+    func enqueueUpdate(_ action: @escaping () -> Void) { updateActions.append(action) }
+    func enqueueRemoval(_ action: @escaping () -> Void) { removalActions.append(action) }
+    func enqueueDelivery(_ action: @escaping () -> Void) { deliveryActions.append(action) }
+
+    func measureDepartingToolbar(_ measure: () -> Void) {
+        let previous = isMeasuringNavigationTransition
+        isMeasuringNavigationTransition = true
+        defer { isMeasuringNavigationTransition = previous }
+        measure()
+    }
+
+    func measureUnpresentedScreen(_ render: () -> Preferences) -> Preferences {
+        let position = preferenceActions.count
+        let preferences = render()
+        preferenceActions.removeSubrange(position...)
+        return preferences
+    }
+
+    func enqueuePreference(_ action: @escaping () -> Void) { preferenceActions.append(action) }
+
+    func invalidate() {
+        if rendering { renderRequested = true }
+        host?.setNeedsLayout()
+        guard !layoutScheduled else { return }
+        layoutScheduled = true
+        RunLoop.main.perform { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.layoutScheduled = false
+                self.host?.window?.layoutIfNeeded()
+            }
+        }
+    }
+    func sizeThatFits(_ view: any View, proposal: CGSize) -> CGSize {
+        defer { finish(root, measuring: true) }
+        let layout = EvaluationContext.atRoot { build(view, node: root, environment: rootEnvironment(), revision: rootRevision) }
+        let insets = host?.safeAreaInsets ?? .zero
+        let horizontal = insets.left + insets.right
+        let vertical = insets.top + insets.bottom
+        func contentProposal(_ dimension: CGFloat, inset: CGFloat) -> CGFloat {
+            if !dimension.isFinite || dimension == .greatestFiniteMagnitude { return dimension }
+            return max(0, dimension - inset)
+        }
+        if layout.sizing != nil {
+            let size = layout.size(CGSize(width: proposal.width.isFinite ? contentProposal(proposal.width, inset: horizontal) : CGFloat.nan, height: proposal.height.isFinite ? contentProposal(proposal.height, inset: vertical) : CGFloat.nan))
+            let scale = UIScreen.main.scale
+            return CGSize(width: ((size.width + horizontal) * scale).rounded(.up) / scale,
+                          height: ((size.height + vertical) * scale).rounded(.up) / scale)
+        }
+        let count = max(1, layout.measurementCount)
+        let spacing = layout.minimumHeight
+        func fitted(_ dimension: CGFloat, ideal: CGFloat, minimum: CGFloat = 0) -> CGFloat {
+            if dimension.isNaN || dimension == .infinity || dimension == .greatestFiniteMagnitude { return ideal }
+            return max(minimum, dimension)
+        }
+        let height = fitted(contentProposal(proposal.height, inset: vertical), ideal: layout.idealHeight, minimum: spacing)
+        // Distribute the remaining space among the remaining children in order.
+        var remaining = height - spacing
+        var total: CGFloat = 0
+        for index in 0..<count {
+            let childHeight = remaining / CGFloat(count - index)
+            remaining -= childHeight
+            total += childHeight
+            if index + 1 < count { total += spacing / CGFloat(count - 1) }
+        }
+        let pixel = 1 / UIScreen.main.scale
+        func aligned(_ dimension: CGFloat) -> CGFloat {
+            dimension <= .greatestFiniteMagnitude * pixel ? (dimension / pixel).rounded(.up) * pixel : dimension
+        }
+        return CGSize(width: aligned(fitted(contentProposal(proposal.width, inset: horizontal), ideal: 10) + horizontal), height: aligned(total + vertical))
+    }
+
+    // The height of `frame`, in window coordinates, that the keyboard covers.
+    func keyboardOverlap(_ frame: CGRect) -> CGFloat {
+        guard nashiKeyboardIsUp(), let window = host?.window else { return 0 }
+        let top = nashiKeyboardFrame().minY - window.frame.minY
+        return max(0, min(frame.height, frame.maxY - top))
+    }
+
+    func safeArea(of host: UIView) -> SafeArea {
+        let device = detachedSheetInsets ?? host.safeAreaInsets
+        let frame = navigationRegion?.frame ?? host.convert(host.bounds, to: host.window)
+        var container = navigationRegion?.insets ?? device
+        var keyboard = keyboardOverlap(frame)
+        // A navigation region already ends above the keyboard, unless it ignores it.
+        if let region = navigationRegion, keyboard > device.bottom {
+            if region.insets.bottom >= keyboard {
+                keyboard = region.insets.bottom
+                container.bottom = device.bottom
+            } else {
+                keyboard = 0
+            }
+        }
+        return SafeArea(frame: frame, container: container, keyboard: keyboard)
+    }
+
+    // GeometryProxy memo: a measured container inherits the margins of the
+    // safe region along the edges it meets. Content inside the region has none.
+    func geometryInsets(for rect: CGRect, environment: EnvironmentValues) -> EdgeInsets {
+        guard let host else { return EdgeInsets() }
+        let area = safeArea(of: host)
+        let frame = area.frame
+        let insets = area.insets(endingAt: rect.maxY)
+        let top = rect.minY == frame.minY + insets.top ? insets.top : 0
+        let bottom = rect.maxY == frame.maxY - insets.bottom ? insets.bottom : 0
+        let left = rect.minX == frame.minX + insets.left ? insets.left : 0
+        let right = rect.maxX == frame.maxX - insets.right ? insets.right : 0
+        return EdgeInsets(top: top, leading: environment.layoutDirection == .rightToLeft ? right : left,
+                          bottom: bottom, trailing: environment.layoutDirection == .rightToLeft ? left : right)
+    }
+
+    var inheritedEnvironment: EnvironmentValues?
+    var detachedSheetInsets: UIEdgeInsets?
+    // Set until the turn after the host's content is installed.
+    private var holdsAccessibilityWrites = true
+    private var releaseScheduled = false
+    func holdAccessibilityWrites() {
+        guard nashiAccessibilityClientArrived() else { return }
+        holdsAccessibilityWrites = true
+        invalidate()
+    }
+    private func releaseAccessibilityWrites() {
+        guard nashiAccessibilityClientArrived(), holdsAccessibilityWrites, !releaseScheduled, host?.window != nil else { return }
+        releaseScheduled = true
+        RunLoop.main.perform { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.releaseScheduled = false
+                self.holdsAccessibilityWrites = false
+                self.invalidate()
+            }
+        }
+    }
+    // Content that is already installed takes the client's value at once.
+    func accessibilityClientDidArrive() {
+        holdsAccessibilityWrites = false
+        changePending = true
+        invalidate()
+    }
+    func rootEnvironment(mounted: Bool = false) -> EnvironmentValues {
+        if var environment = inheritedEnvironment {
+            environment.servesAccessibilityClient = nashiAccessibilityClientArrived()
+            environment.holdsAccessibilityWrites = nashiAccessibilityClientArrived() && holdsAccessibilityWrites
+            return environment
+        }
+        var environment = EnvironmentValues()
+        environment.servesAccessibilityClient = nashiAccessibilityClientArrived()
+        environment.holdsAccessibilityWrites = nashiAccessibilityClientArrived() && holdsAccessibilityWrites
+        if let host, nashiHasDarkStyle(host) { environment.colorScheme = .dark }
+        if mounted || host?.window != nil { environment.locale = .current }
+        return environment
+    }
+
+    func render(_ view: any View, in rect: CGRect) {
+        if rendering {
+            renderRequested = true
+            requestedFrame = rect
+            return
+        }
+        rendering = true
+        renderCount += 1
+        defer { rendering = false; hasRendered = true }
+        var currentView = view
+        var currentFrame = rect
+        // A target safety measure, not an oracle limit (ViewCore F2): a loop that does not
+        // rest gives up the turn and goes on in a later one.
+        let passBudget = 1 << 16
+        var passes = 0
+        repeat {
+            passes += 1
+            renderRequested = false
+            requestedFrame = nil
+            passFollowsChange = changePending
+            changePending = false
+            if let refreshRoot {
+                refreshRoot()
+                currentView = host?.root ?? currentView
+            }
+            for layer in colorLayers { layer.removeFromSuperlayer() }
+            colorLayers.removeAll()
+            for view in indicatorViews { view.stop(); view.removeFromSuperview() }
+            indicatorViews.removeAll()
+            for container in listContainers { container.removeFromSuperview() }
+            listContainers.removeAll()
+            for view in formViews { view.removeFromSuperview() }
+            formViews.removeAll()
+            tapRegions.removeAll()
+            searchInputRegions.removeAll()
+            dragRegions.removeAll()
+            _ = EvaluationContext.atRoot {
+                let environment = rootEnvironment()
+                let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
+                return layout.render(in: placed(layout.size(currentFrame.size), in: currentFrame, alignment: .center, environment: environment))
+            }
+            finish(root)
+            let actions = preferenceActions
+            preferenceActions.removeAll()
+            for action in actions { action() }
+            let updates = updateActions
+            updateActions.removeAll()
+            for action in updates { action() }
+            let listUpdates = listUpdateActions
+            listUpdateActions.removeAll()
+            for action in listUpdates { action() }
+            let removals = removalActions
+            removalActions.removeAll()
+            for action in removals { action() }
+            let deliveries = deliveryActions
+            deliveryActions.removeAll()
+            for action in deliveries { action() }
+            if !deliveryActions.isEmpty { renderRequested = true }
+            if renderRequested {
+                currentView = host?.root ?? currentView
+                currentFrame = requestedFrame ?? currentFrame
+            }
+        } while renderRequested && passes < passBudget
+        passFollowsChange = false
+        if renderRequested { invalidate() }
+        releaseAccessibilityWrites()
+    }
+
+    private func finish(_ node: ViewNode, measuring: Bool = false) {
+        // A measurement never runs the geometry content closure and cannot retire its mounted children.
+        if measuring && node.geometry != nil { return }
+        node.finishVisits()
+        for child in node.orderedChildren.reversed() { finish(child, measuring: measuring) }
+    }
+
+    func build(_ view: any View, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        var layout = buildContent(view, node: node, environment: environment, revision: revision)
+        // A view around a single other view is the button or image that view is, and as hidden.
+        if layout.barButton == nil, node.visited.count == 1, let child = node.children[node.visited.first!] {
+            layout.barButton = child.barButton
+            layout.isHidden = layout.isHidden || child.isHidden
+            layout.isImage = layout.isImage || child.isImage
+        }
+        node.barButton = layout.barButton
+        node.isHidden = layout.isHidden
+        node.isImage = layout.isImage
+        return layout
+    }
+
+    private func buildContent(_ view: any View, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        node.resetVisits()
+        if let container = view as? any ContainerView {
+            node.keepsListConditionalSection = isDiscoveringListRows && container is any ListConditionalSection
+            if node.dirty || node.childViews == nil || node.inputRevision != revision {
+                node.dirty = false
+                node.inputRevision = revision
+                node.bodyRevision = nextRevision()
+                let initial = node.childViews == nil
+                node.childViews = EvaluationContext.deferredOwner.withValue(container.deferredClosureOwner) {
+                    EvaluationContext.evaluate(on: node) {
+                        if initial && container.discoversChildrenBeforeLayout {
+                            // A dynamically identified collection first discovers its child identities.
+                            for child in container.children(in: node) { _ = node.child(child.key) }
+                        }
+                        return container.children(in: node)
+                    }
+                }
+            }
+            var siblingActions: [[() -> Void]] = []
+            var siblingRemovals: [[() -> Void]] = []
+            let coveredScreen = navigationScreen?.isVisible == false
+            let children = node.childViews!.map { child in
+                let position = updatePosition
+                let removalStart = removalPosition
+                let childNode = node.child(child.key)
+                var layout: ViewLayout
+                if isDiscoveringListRows, stackAxis.value == nil, !EvaluationContext.overlaysContent.value, singleListRow(child.view) {
+                    let revision = node.bodyRevision
+                    let deferred = ListDeferredRow(node: childNode) {
+                        self.build(child.view, node: childNode, environment: environment, revision: revision)
+                    }
+                    layout = ViewLayout(count: 1, rowIdentity: ObjectIdentifier(childNode), deferredRow: deferred)
+                } else {
+                    layout = build(child.view, node: childNode, environment: environment, revision: node.bodyRevision)
+                }
+                if container.discoversChildrenBeforeLayout {
+                    for index in layout.options.indices where layout.options[index].tag == nil {
+                        layout.options[index].tag = child.key.base
+                    }
+                }
+                siblingActions.append(takeUpdates(from: position))
+                if coveredScreen { siblingRemovals.append(takeRemovals(from: removalStart)) }
+                return layout
+            }
+            for actions in siblingActions.reversed() { appendUpdates(actions) }
+            for actions in siblingRemovals.reversed() { appendRemovals(actions) }
+            // ViewCore S1 and S3: the implicit vertical layout separates visible children by 8 points.
+            let visible = children.filter { $0.count > 0 }
+            let count = visible.reduce(0) { $0 + $1.count }
+            let overlays = EvaluationContext.overlaysContent.value
+            let gaps = CGFloat(max(0, visible.count - 1)) * 8
+            let measuredLeaves = visible.reduce(0) { $0 + $1.measurementCount }
+            let minimum = overlays ? visible.map(\.minimumHeight).max() ?? 0
+                : visible.reduce(gaps) { $0 + $1.minimumHeight }
+            let ideal = overlays ? visible.map(\.idealHeight).max() ?? 10
+                : (visible.isEmpty ? 10 : visible.reduce(gaps) { $0 + $1.idealHeight })
+            if visible.contains(where: { $0.sizing != nil }) {
+                var layout = stackLayout(visible.flatMap { $0.members ?? [$0] }, axis: overlays ? nil : false, spacing: nil, alignment: .center, environment: environment)
+                layout.isScrollingList = visible.count == 1 && visible[0].isScrollingList
+                layout.members = visible.flatMap { $0.members ?? [$0] }
+                if isBuildingList { layout.listEntries = visible.flatMap(\.rows) }
+                layout.options = visible.flatMap(\.options)
+                return layout
+            }
+            return ViewLayout(count: count, options: visible.flatMap(\.options), members: visible.flatMap { $0.members ?? [$0] }, listEntries: isBuildingList ? visible.flatMap(\.rows) : nil, measuredLeaves: measuredLeaves, minimum: minimum, ideal: ideal, draw: { rect, _ in
+                if overlays {
+                    var preferences: Preferences = [:]
+                    for child in children { merge(&preferences, child.render(in: rect)) }
+                    return preferences
+                }
+                var offset = rect.minY
+                var preferences: Preferences = [:]
+                let height = count > 0 ? max(0, rect.height - CGFloat(count - 1) * 8) / CGFloat(count) : 0
+                for child in children {
+                    let childHeight = child.count > 0 ? CGFloat(child.count) * height + CGFloat(child.count - 1) * 8 : 0
+                    merge(&preferences, child.render(in: CGRect(x: rect.minX, y: offset, width: rect.width, height: childHeight)))
+                    if child.count > 0 { offset += childHeight + 8 }
+                }
+                return preferences
+            })
+        }
+        if view is EmptyView { return ViewLayout() }
+        if let text = view as? Text {
+            let content = text.resolvedContent(in: environment)
+            let resolved = text.resolvedFont(in: environment)
+            let color = environment.foregroundColor(own: text.foreground)
+            return ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
+                Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
+                             alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
+            }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect, _ in
+                guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
+                if environment.isButtonLabel { requireNoTint(environment) }
+                if !content.isEmpty { self.recordRowTextFrame?(rect) }
+                let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
+                if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment) {
+                    self.drawImage(image, in: visible)
+                }
+                return [:]
+            })
+        }
+        if let shape = view as? any Shape {
+            var layout = shapeLayout(shape, engine: self, node: node, environment: environment, revision: revision, paint: foregroundPaint(environment), api: "Shape.body")
+            layout.rowIdentity = isBuildingList ? ObjectIdentifier(node) : nil
+            return layout
+        }
+        if let color = view as? Color {
+            return ViewLayout(count: 1, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, draw: { rect, _ in
+                if !HiddenLayout.active, let host = self.host {
+                    let layer: CALayer
+                    if let resolved = color.color {
+                        layer = CALayer()
+                        layer.backgroundColor = environment.resolved(resolved).cgColor
+                    } else {
+                        layer = UnresolvedRedLayer()
+                    }
+                    let destination = self.drawingView ?? host
+                    layer.frame = destination.convert(rect, from: host.window)
+                    destination.layer.addSublayer(layer)
+                    self.colorLayers.append(layer)
+                }
+                return [:]
+            })
+        }
+        if let special = view as? any LayoutView {
+            let discovering = isDiscoveringListRows
+            if !(view is any ListSectionView) { isDiscoveringListRows = false }
+            defer { isDiscoveringListRows = discovering }
+            var layout = special.layout(engine: self, node: node, environment: environment, revision: revision)
+            if isBuildingList && layout.members == nil && layout.listEntries == nil && layout.rowIdentity == nil {
+                layout.rowIdentity = ObjectIdentifier(node)
+            }
+            return layout
+        }
+        return buildBody(view, node: node, environment: environment, revision: revision)
+    }
+
+    func withOpacity(_ opacity: Double, _ draw: () -> Preferences) -> Preferences {
+        let start = colorLayers.count, controlStart = formViews.count, indicatorStart = indicatorViews.count
+        let preferences = draw()
+        let alpha = Float(opacity.isNaN ? 0 : min(1, max(0, opacity)))
+        for layer in colorLayers.dropFirst(start) { layer.opacity *= alpha }
+        // Views fade through their containers, so a control keeps its own alpha.
+        for view in formViews.dropFirst(controlStart) { view.alpha *= CGFloat(alpha) }
+        for view in indicatorViews.dropFirst(indicatorStart) { view.alpha *= CGFloat(alpha) }
+        return preferences
+    }
+
+    /// Places a UIKit control in a private container that covers its layout slot, `rect`.
+    /// A control may reach beyond its slot's trailing and bottom edges by `overhang`.
+    func drawControl(_ control: UIView, in rect: CGRect, overhang: CGSize = .zero) {
+        guard !HiddenLayout.active, let host else { return }
+        // Layout D2: a view's corners are rounded to the nearest pixel.
+        let scale = UIScreen.main.scale
+        func pixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
+        let minX = pixel(rect.minX), minY = pixel(rect.minY)
+        let snapped = CGRect(x: minX, y: minY, width: pixel(rect.maxX) - minX, height: pixel(rect.maxY) - minY)
+        let container = FormControlContainer(frame: host.convert(snapped, from: host.window))
+        control.frame = CGRect(x: 0, y: 0, width: snapped.width + overhang.width, height: snapped.height + overhang.height)
+        control.isUserInteractionEnabled = false
+        container.isUserInteractionEnabled = false
+        container.addSubview(control)
+        host.addSubview(container)
+        formViews.append(container)
+    }
+
+    func drawColor(_ color: UIColor, in rect: CGRect) {
+        guard !HiddenLayout.active, let host else { return }
+        let layer = CALayer()
+        layer.backgroundColor = color.cgColor
+        let destination = drawingView ?? host
+        layer.frame = destination.convert(rect, from: host.window)
+        destination.layer.addSublayer(layer)
+        colorLayers.append(layer)
+    }
+    func withBlur(_ radius: CGFloat, opaque: Bool, in rect: CGRect, _ draw: () -> Preferences) -> Preferences {
+        guard radius.isFinite, radius > 0, !rect.isEmpty, let host, !HiddenLayout.active else { return draw() }
+        let destination = drawingView ?? host
+        let destinationRevision = drawingDestinationRevision
+        let hostSubviews = host.subviews.map(ObjectIdentifier.init)
+        let destinationSubviews = destination.subviews.map(ObjectIdentifier.init)
+        let start = colorLayers.count
+        let preferences = draw()
+        let layers = Array(colorLayers.dropFirst(start))
+        let frame = destination.convert(rect, from: host.window)
+        if destinationRevision != drawingDestinationRevision || hostSubviews != host.subviews.map(ObjectIdentifier.init)
+            || destinationSubviews != destination.subviews.map(ObjectIdentifier.init)
+            || layers.contains(where: { $0.superlayer !== destination.layer }) {
+            // Preserve layout and report unsupported content when the hierarchy is rasterized.
+            let marker = UnresolvedBlurLayer()
+            marker.frame = frame
+            destination.layer.insertSublayer(marker, at: 0)
+            colorLayers.append(marker)
+            return preferences
+        }
+        guard !layers.isEmpty else { return preferences }
+        let group = CALayer()
+        group.frame = frame
+        for layer in layers {
+            let local = layer.frame.offsetBy(dx: -frame.minX, dy: -frame.minY)
+            group.addSublayer(layer)
+            layer.frame = local
+        }
+        nashiSetLayerGaussianBlur(group, radius, opaque)
+        destination.layer.addSublayer(group)
+        colorLayers.replaceSubrange(start..., with: [group])
+        return preferences
+    }
+
+    /// Paints a path whose coordinates start at `origin`, a point of the window.
+    func drawShape(_ path: Path, paint: ShapePaint, at origin: CGPoint) {
+        guard let host else { return }
+        // Layout D2: a view's corner is rounded to the nearest pixel.
+        let scale = UIScreen.main.scale
+        let x = (origin.x * scale).rounded() / scale, y = (origin.y * scale).rounded() / scale
+        guard let edges = path.paintedEdges(paint.operation) else { return }
+        // A rectangle's fill is a plain color layer, composited as a color view is.
+        if case .fill(let style) = paint.operation, style.isAntialiased, let color = paint.color,
+           let rect = path.soleRectangle {
+            if !rect.isEmpty { drawColor(color, in: rect.offsetBy(dx: x, dy: y)) }
+            return
+        }
+        var minX = x + edges.minX, minY = y + edges.minY, maxX = x + edges.maxX, maxY = y + edges.maxY
+        // A region larger than the window is rasterized only where the window can show it.
+        let window = host.window?.bounds ?? host.bounds
+        if !(maxX - minX <= window.width && maxY - minY <= window.height) {
+            (minX, minY) = (max(minX, window.minX), max(minY, window.minY))
+            (maxX, maxY) = (min(maxX, window.maxX), min(maxY, window.maxY))
+        }
+        minX = (minX * scale).rounded(.down) / scale
+        minY = (minY * scale).rounded(.down) / scale
+        maxX = (maxX * scale).rounded(.up) / scale
+        maxY = (maxY * scale).rounded(.up) / scale
+        guard minX < maxX, minY < maxY else { return }
+        let region = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+        let layer: CALayer
+        if let color = paint.color {
+            guard let image = path.image(paint.operation, color: color.cgColor,
+                                         region: region.offsetBy(dx: -x, dy: -y), scale: scale) else { return }
+            layer = CALayer()
+            layer.contents = image
+            layer.contentsScale = scale
+        } else {
+            layer = UnresolvedRedLayer()
+        }
+        let destination = drawingView ?? host
+        layer.frame = destination.convert(region, from: host.window)
+        destination.layer.addSublayer(layer)
+        colorLayers.append(layer)
+    }
+
+    func drawImage(_ image: UIImage, in rect: CGRect) {
+        guard !HiddenLayout.active, let host else { return }
+        // A SwiftUI template takes the foreground style, which this view does not carry.
+        guard image.renderingMode != .alwaysTemplate else { nashiUnimplemented("Image(uiImage:) template rendering") }
+        let layer = UIImageView(image: image).layer
+        let destination = drawingView ?? host
+        layer.frame = destination.convert(rect, from: host.window)
+        destination.layer.addSublayer(layer)
+        colorLayers.append(layer)
+    }
+
+    /// The set's chevron at the trailing edge of a linked list row, pointing away from the leading edge
+    /// (PROMPT.md §2.2 item 10). Its box, insets and color are those of the SwiftUI/List/link_mark_* recordings.
+    func drawDisclosureMark(in row: CGRect, enabled: Bool, environment: EnvironmentValues) {
+        let size = CGSize(width: 7, height: 12)
+        let scale = UIScreen.main.scale
+        let rightToLeft = environment.layoutDirection == .rightToLeft
+        let traits = UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)
+        let color = UIColor.tertiaryLabel.resolvedColor(with: traits).cgColor
+        let mark = SystemIcon.image(named: "chevron.right", weight: .regular, size: size,
+                                    fitting: CGRect(origin: .zero, size: size),
+                                    color: enabled ? color : color.copy(alpha: color.alpha / 2)!,
+                                    scale: scale, mirrored: rightToLeft)!
+        // The recorded insets differ by a pixel between the two directions.
+        let x = rightToLeft ? row.minX + 8 / 3 : row.maxX - 7 / 3 - size.width
+        let origin = CGPoint(x: (x * scale).rounded() / scale, y: ((row.midY - size.height / 2) * scale).rounded() / scale)
+        drawImage(mark, in: CGRect(origin: origin, size: size))
+    }
+
+    func drawIndicator(in rect: CGRect, color: UIColor) {
+        guard !HiddenLayout.active, let host else { return }
+        let destination = drawingView ?? host
+        let container = IndicatorContainer(frame: destination.convert(rect, from: host.window))
+        container.layer.anchorPoint = .zero
+        container.frame = destination.convert(rect, from: host.window)
+        let content = IndicatorContainer(frame: container.bounds)
+        let image = UIImageView(frame: content.bounds)
+        var spokes: [CALayer] = []
+        for index in 0..<12 {
+            let angle = CGFloat(index) * .pi / 6
+            let spoke = CALayer()
+            spoke.backgroundColor = color.cgColor
+            spoke.opacity = Float(index + 1) / 12
+            spoke.cornerRadius = 1
+            spoke.frame = CGRect(x: 9 + 7 * cos(angle), y: 9 + 7 * sin(angle), width: 2, height: 2)
+            image.layer.addSublayer(spoke)
+            spokes.append(spoke)
+        }
+        content.addSubview(image)
+        container.addSubview(content)
+        container.isUserInteractionEnabled = false
+        destination.addSubview(container)
+        container.animate(spokes)
+        indicatorViews.append(container)
+    }
+
+    // Field offsets come from the official Swift ReflectionMirror.swift SPI.
+    // Work on an independent value copy; the typed assignment also replaces immutable stored fields.
+    private func transformProperties<V>(_ input: V, _ transform: (any DynamicProperty, Int) -> any DynamicProperty) -> V {
+        var result = input
+        var slot = 0
+        _forEachField(of: V.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, offset, type, _ in
+            defer { slot += 1 }
+            if let type = type as? any DynamicProperty.Type {
+                @MainActor func field<P: DynamicProperty>(_ type: P.Type) {
+                    withUnsafeMutablePointer(to: &result) { pointer in
+                        let field = UnsafeMutableRawPointer(pointer).advanced(by: offset).assumingMemoryBound(to: P.self)
+                        let value = transform(field.pointee, slot)
+                        field.pointee = value as! P
+                    }
+                }
+                field(type)
+            }
+            return true
+        }
+        return result
+    }
+
+    func prepare<V>(_ input: V, node: ViewNode, environment: EnvironmentValues, inputChanged: Bool, path: [Int] = []) -> V {
+        transformProperties(input) { value, slot in
+            let fieldPath = path + [slot]
+            if var property = value as? any MountProperty {
+                property.mount(on: node, slot: fieldPath, environment: environment, inputChanged: inputChanged)
+                return property as! any DynamicProperty
+            }
+            if var property = value as? any ExternalMountProperty {
+                var storage = node.externalProperties[fieldPath]
+                property.mount(environment: environment, storage: &storage, initialRender: !hasRendered, invalidate: { [weak node] in
+                    node?.deliverExternalChange()
+                }, refresh: { node.needsInstallationRefresh = true; node.dirty = true })
+                node.externalProperties[fieldPath] = storage
+                return property as! any DynamicProperty
+            }
+            return prepare(value, node: node, environment: environment, inputChanged: inputChanged, path: fieldPath)
+        }
+    }
+
+    func updated<V>(_ input: V, initial: Bool = false) -> V {
+        transformProperties(input) { value, _ in
+            var property: any DynamicProperty = value is any MountProperty || value is any ExternalMountProperty ? value : updated(value, initial: initial)
+            // An environment-containing property gets an installation update on a copy.
+            if initial && containsEnvironmentFields(property) {
+                var installation = property
+                installation.update()
+            }
+            property.update()
+            return property
+        }
+    }
+
+    private func buildBody<V: View>(_ input: V, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let changed = node.previous.map { node.changedInput($0, input, revision: revision) } ?? true
+        // Equal view inputs keep the last evaluated value. A local state or environment
+        // invalidation reevaluates that value rather than an input suppressed by equality.
+        let evaluatedInput = !changed && input is any Equatable ? (node.previous as? V ?? input) : input
+        let mounted = prepare(evaluatedInput, node: node, environment: environment, inputChanged: node.inputRevision >= 0 && node.inputRevision != revision)
+        if node.dirty || node.previous == nil || changed {
+            node.bodyRevision = nextRevision()
+            node.dirty = false
+            let initial = node.previous == nil
+            node.previous = evaluatedInput
+            node.body = EvaluationContext.evaluate(on: node) {
+                let prepared = updated(mounted, initial: initial)
+                if node.externalProperties.isEmpty { return prepared.body }
+                return withObservationTracking { prepared.body } onChange: { [weak node] in
+                    node?.invalidateObservedProperty()
+                }
+            }
+            node.finishEvaluation()
+        }
+        node.inputRevision = revision
+        var layout = build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
+        if isBuildingList && layout.members == nil && layout.listEntries == nil { layout.rowIdentity = ObjectIdentifier(node) }
+        return layout
+    }
+}
+
+private final class UnresolvedRedLayer: CALayer {
+    override var backgroundColor: CGColor? {
+        get { nashiUnimplemented("Color.red resolution") }
+        set { nashiUnimplemented("Color.red resolution") }
+    }
+}
+
+private final class UnresolvedBlurLayer: CALayer {
+    override var backgroundColor: CGColor? {
+        get { nashiUnimplemented("View.blur(radius:opaque:)") }
+        set { nashiUnimplemented("View.blur(radius:opaque:)") }
+    }
+}
+
+@MainActor internal final class HostingView: UIView {
+    let engine: ViewEngine
+    var root: any View {
+        didSet {
+            engine.rootRevision = engine.nextRevision()
+            engine.changePending = true
+            engine.invalidate()
+        }
+    }
+    init(root: any View, engine: ViewEngine) {
+        self.engine = engine
+        self.root = root
+        super.init(frame: UIScreen.main.bounds)
+        backgroundColor = .systemBackground
+        engine.host = self
+        nashiKeepDirection(self)
+        nashiObserveStyle(self) { [weak engine] in
+            engine?.changePending = true
+            engine?.invalidate()
+        }
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardDidChange),
+                                               name: NSNotification.Name("NashiKeyboardDidChange"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(accessibilityClientDidArrive),
+                                               name: NSNotification.Name("NashiAccessibilityClientDidArrive"), object: nil)
+    }
+    @objc private func keyboardDidChange() { engine.invalidate() }
+    @objc private func accessibilityClientDidArrive() { engine.accessibilityClientDidArrive() }
+    required init?(coder: NSCoder) { nashiUnimplemented("HostingView.init(coder:)") }
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hit = super.hitTest(point, with: event)
+        // Hosted navigation handles SwiftUI gestures in this view, while its
+        // UIKit search field needs direct input and responder focus.
+        guard hit === self else { return hit }
+        for region in engine.searchInputRegions.reversed() {
+            if let input = region.hitTest(region.convert(point, from: self), with: event),
+               input is NavigationSearchFieldContent || input is NavigationSearchCloseButton {
+                return input
+            }
+        }
+        return hit
+    }
+    private var pressed: ViewEngine.TapRegion?
+    private var dragging: FormDragRegion?
+    private var lastTap: (ObjectIdentifier, TimeInterval, Int)?
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let touch = touches.first else { return }
+        let point = touch.location(in: window)
+        engine.touchList(at: point)
+        dragging = engine.dragRegions.first { $0.thumb.contains(point) }
+        if let dragging { dragging.editing(true); return }
+        pressed = engine.tapRegions.first { $0.contains(point) }
+    }
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if let dragging, let touch = touches.first { dragging.move(touch.location(in: window)) }
+    }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        pressed = nil
+        let previous = dragging
+        dragging = nil
+        previous?.editing(false)
+    }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if let active = dragging {
+            dragging = nil
+            if let touch = touches.first { active.move(touch.location(in: window)) }
+            active.editing(false)
+            return
+        }
+        let previous = pressed
+        pressed = nil
+        guard let touch = touches.first, let previous,
+              let region = engine.tapRegions.first(where: { $0.node == previous.node && $0.contains(touch.location(in: window)) }) else { return }
+        let count: Int
+        if let lastTap, lastTap.0 == region.node, touch.timestamp - lastTap.1 <= 0.3 {
+            count = lastTap.2 + 1
+        } else { count = 1 }
+        if count == region.count {
+            lastTap = nil
+            region.action.perform()
+        } else { lastTap = (region.node, touch.timestamp, count) }
+    }
+    private var opaque = true
+    override var isOpaque: Bool { get { opaque } set { opaque = newValue } }
+    override func didMoveToWindow() { super.didMoveToWindow(); setNeedsLayout() }
+    override func layoutSubviews() {
+        guard let window else { return }
+        let safe = safeAreaInsets
+        let bottom = max(safe.bottom, engine.keyboardOverlap(convert(bounds, to: window)))
+        let rect = CGRect(x: safe.left, y: safe.top,
+                          width: max(0, bounds.width - safe.left - safe.right),
+                          height: max(0, bounds.height - safe.top - bottom))
+        engine.render(root, in: convert(rect, to: window))
+    }
+}
+
+@_silgen_name("_NashiAccessibilityClientArrived")
+@MainActor
+private func nashiAccessibilityClientArrived() -> Bool
+
+@_silgen_name("_NashiKeepDirection")
+@MainActor
+private func nashiKeepDirection(_ view: UIView)
+
+@_silgen_name("_NashiHasDarkStyle")
+@MainActor
+private func nashiHasDarkStyle(_ view: UIView) -> Bool
+
+@_silgen_name("_NashiObserveStyle")
+@MainActor
+private func nashiObserveStyle(_ view: UIView, _ handler: @escaping () -> Void)
