@@ -1,0 +1,10 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: SwiftUI/ObservableEnvironment
+
+The behavior this area covers is in [the memo](../../spec/SwiftUI/ObservableEnvironment.md). The following members beside it are not covered and have
+no declaration on the target:
+
+- `ObservableObject` data flow: `StateObject`, `ObservedObject`, `EnvironmentObject`, `View.environmentObject(_:)` and `Scene.environmentObject(_:)`.
+- Focused objects: `FocusedObject`, `View.focusedObject(_:)`, `View.focusedValue(_:)` and `View.focusedSceneValue(_:)` with an object, and
+  `@FocusedValue` with an observable type.
+- The members of `Observation` itself (`withObservationTracking`, the registrar, the macros) come from the Swift toolchain and are not specified here.

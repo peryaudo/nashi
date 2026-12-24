@@ -11811,7 +11811,7 @@
         "watchOS": "7.0"
       },
       "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/identifiable/id-swift.property",
+      "url": "https://developer.apple.com/documentation/swift/identifiable/id-8t2ws",
       "area": "SwiftUI/ToolbarItem",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ToolbarItem_id_witness",
       "where": "ID : Hashable",
@@ -20080,6 +20080,306 @@
       "area": "SwiftUI/TabView",
       "compileProbe": "SwiftUI/TabView/compile_tab_initializers",
       "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the entry DefaultTabLabel:View."
+    },
+    {
+      "name": "View.environment(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func environment<T>(_ object: T?) -> some View where T : AnyObject, T : Observable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/environment(_:)",
+      "area": "SwiftUI/View"
+    },
+    {
+      "name": "Scene.environment(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func environment<T>(_ object: T?) -> some Scene where T : AnyObject, T : Observable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scene/environment(_:)",
+      "area": "SwiftUI/Scene"
+    },
+    {
+      "name": "Environment.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ objectType: Value.Type) where Value : AnyObject, Value : Observable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environment/init(_:)",
+      "area": "SwiftUI/Environment",
+      "note": "Listed as an other declaration on the page of the key-path initializer; availability is that of the Observable protocol."
+    },
+    {
+      "name": "Environment.init(_:)",
+      "kind": "init",
+      "declaration": "init<T>(_ objectType: T.Type) where Value == T?, T : AnyObject, T : Observable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environment/init(_:)",
+      "area": "SwiftUI/Environment",
+      "note": "Listed as an other declaration on the page of the key-path initializer; availability is that of the Observable protocol."
+    },
+    {
+      "name": "Bindable",
+      "kind": "struct",
+      "declaration": "@dynamicMemberLookup @propertyWrapper struct Bindable<Value>",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable",
+      "area": "SwiftUI/ObservableEnvironment",
+      "membersTranscribed": true
+    },
+    {
+      "name": "Bindable.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ wrappedValue: Value)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable/init(_:)",
+      "area": "SwiftUI/ObservableEnvironment",
+      "where": "Value : Observable"
+    },
+    {
+      "name": "Bindable.init(wrappedValue:)",
+      "kind": "init",
+      "declaration": "init(wrappedValue: Value)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable/init(wrappedvalue:)",
+      "area": "SwiftUI/ObservableEnvironment",
+      "where": "Value : Observable"
+    },
+    {
+      "name": "Bindable.init(projectedValue:)",
+      "kind": "init",
+      "declaration": "init(projectedValue: Bindable<Value>)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable/init(projectedvalue:)",
+      "area": "SwiftUI/ObservableEnvironment",
+      "where": "Value : Observable"
+    },
+    {
+      "name": "Bindable.wrappedValue",
+      "kind": "property",
+      "declaration": "var wrappedValue: Value",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable/wrappedvalue",
+      "area": "SwiftUI/ObservableEnvironment"
+    },
+    {
+      "name": "Bindable.projectedValue",
+      "kind": "property",
+      "declaration": "var projectedValue: Bindable<Value> { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable/projectedvalue",
+      "area": "SwiftUI/ObservableEnvironment"
+    },
+    {
+      "name": "Bindable.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<Subject>(dynamicMember keyPath: ReferenceWritableKeyPath<Value, Subject>) -> Binding<Subject> { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable/subscript(dynamicmember:)",
+      "area": "SwiftUI/ObservableEnvironment"
+    },
+    {
+      "name": "Bindable:Identifiable",
+      "kind": "conformance",
+      "declaration": "extension Bindable : Identifiable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable",
+      "area": "SwiftUI/ObservableEnvironment",
+      "where": "Value : Identifiable",
+      "note": "The type page lists the conformance without a condition; the condition is unconfirmed."
+    },
+    {
+      "name": "Bindable.id",
+      "kind": "property",
+      "declaration": "var id: Value.ID { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/identifiable/id-8t2ws",
+      "area": "SwiftUI/ObservableEnvironment",
+      "note": "SwiftUI has no page for this member; the page is that of the Identifiable requirement. Availability and condition are those of the entry Bindable:Identifiable."
+    },
+    {
+      "name": "Bindable:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Bindable : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable",
+      "area": "SwiftUI/ObservableEnvironment",
+      "where": "Value : Sendable",
+      "note": "The type page lists the conformance without a condition; the condition is unconfirmed."
+    },
+    {
+      "name": "Bindable:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Bindable : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable",
+      "area": "SwiftUI/ObservableEnvironment"
+    },
+    {
+      "name": "Bindable:Copyable",
+      "kind": "conformance",
+      "declaration": "extension Bindable : Copyable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable",
+      "area": "SwiftUI/ObservableEnvironment"
+    },
+    {
+      "name": "Bindable:Escapable",
+      "kind": "conformance",
+      "declaration": "extension Bindable : Escapable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/bindable",
+      "area": "SwiftUI/ObservableEnvironment"
     }
   ]
 }

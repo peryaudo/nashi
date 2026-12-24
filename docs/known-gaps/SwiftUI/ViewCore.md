@@ -8,8 +8,8 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
 
 - Animations:  `Binding.animation(_:)`, `ViewModifier.animation(_:)`.
 - Transactions: `Transaction`, `Binding.transaction`, `Binding.transaction(_:)`, `ViewModifier.transaction(_:)`.
-- `Observable` models: `Environment.init(_:)` for an observable type, `View.environment(_:)` for an object, and dependencies on observable
-  properties. Also `StateObject`, `ObservedObject` and `EnvironmentObject`.
+- `Observable` models are the subject of [ObservableEnvironment](ObservableEnvironment.md), which also names `StateObject`, `ObservedObject`
+  and `EnvironmentObject`.
 - Preferences beyond `preference(key:value:)` and `onPreferenceChange(_:perform:)`: `transformPreference`, anchor preferences, and
   `overlayPreferenceValue` and `backgroundPreferenceValue`.
 
@@ -53,7 +53,7 @@ Read against the types' pages on 2026-12-20, 14 types that this area uses are no
 and `UIHostingController` (22). Their entries are filed under `SwiftUI/<Type>`, which is not a target area, with `membersTranscribed` false on the type
 ([DECISIONS.md](../../../DECISIONS.md), 2026-12-20). What is missing stays so until the type's own area is queued:
 
-- `Environment`: the two initializers from an observable type. `EmptyView`: its conformances to `ChartContent`, `Commands`, `CustomizableToolbarContent`,
+- `EmptyView`: its conformances to `ChartContent`, `Commands`, `CustomizableToolbarContent`,
   `HomeContent`, `SceneAccessoryContent` and `ToolbarContent`, as far as they exist on the pinned release. `GeometryReader.content`.
   `ViewModifier.concat(_:)`. `ViewBuilder`: the pages of `buildBlock(_:)`, `buildIf(_:)` and `buildLimitedAvailability(_:)` give
   further overloads, for content other than views; only the forms for views have entries.
