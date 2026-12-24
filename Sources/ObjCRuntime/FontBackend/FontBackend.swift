@@ -41,7 +41,7 @@ public final class FontFace: @unchecked Sendable {
     private static func isDigit(_ character: Character) -> Bool { ("0"..."9").contains(character) }
 
     // Nil when this face serves all of `text`; else its stretches of digits and of other characters.
-    private func digitParts(_ text: String) -> [(face: FontFace, text: String)]? {
+    func digitParts(_ text: String) -> [(face: FontFace, text: String)]? {
         guard let digitFace, text.contains(where: Self.isDigit) else { return nil }
         var parts: [(face: FontFace, text: String)] = []
         for character in text {

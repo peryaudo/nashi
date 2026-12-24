@@ -3437,6 +3437,9 @@ precondition(germanSize.width > englishSize.width)
             def blue(color):
                 return color[2] > 200 and color[0] < 100
 
+            def yellow(color):
+                return color[0] > 200 and color[1] > 200 and color[2] < 100
+
             def extent(points):
                 xs = [x for x, _ in points]
                 return min(xs), max(xs) + 1 / 3
@@ -3452,6 +3455,22 @@ precondition(germanSize.width > englishSize.width)
                     # The line runs under the words from their start to their end.
                     self.assertAlmostEqual(extent(drawn)[0], extent(words)[0], delta=5)
                     self.assertAlmostEqual(extent(drawn)[1], extent(words)[1], delta=5)
+            with self.subTest("trailing spaces and kerned glyphs"):
+                # The yellow boxes are the two texts' frames; the first row is above the others.
+                columns = sorted({round(x * 3) for x, _ in found(-1, yellow)})
+                split = next(i for i in range(1, len(columns)) if columns[i] - columns[i - 1] > 30)
+                spaced = (columns[0] / 3, (columns[split - 1] + 1) / 3)
+                kerned = (columns[split] / 3, (columns[-1] + 1) / 3)
+                # The underline stops with the letters, well short of the spaces' end.
+                underline = extent(found(-1, red))
+                # The status bar's ink is above the row's padding.
+                black = [(x, y) for x, y in found(-1, ink) if y > 60]
+                letters = extent([(x, y) for x, y in black if x < spaced[1]])
+                self.assertAlmostEqual(underline[1], letters[1], delta=5)
+                self.assertGreater(spaced[1] - underline[1], 40)
+                # The last glyph is whole: after it comes the kerning of 4 points that the frame holds.
+                words = extent([(x, y) for x, y in black if x >= kerned[0]])
+                self.assertTrue(2 < kerned[1] - words[1] < 7, (words, kerned))
             with self.subTest("two of three lines, apart by the spacing"):
                 first, second = bands(found(2, ink))
                 self.assertTrue(first[1] <= 48 and 68 <= second[0] and second[1] <= 116, (first, second))

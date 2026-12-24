@@ -20,7 +20,6 @@ declaration on the target unless it says "declared". Pages are under https://dev
 - Negative or non-finite arguments beyond what the memo's questions name.
 - Widths in the system font: judged by the tolerance of `SystemFont/` ([SystemFont](../UIKit/SystemFont.md)).
 - Single pixels of lines and glyphs beyond PROMPT.md §7.6.
-- The dot and dash patterns' stroke lengths, which no page gives: the target's are a guess until the recording asked for in the memo is followed.
 - The modifiers on texts the system draws itself: navigation and tab titles and the labels of pickers and search fields.
 - The accessibility label of a text under `textCase`: the target gives the text as written. The oracle records no label of a `Text` in a probe's
   host window; a recording of an app under an accessibility client could settle it.

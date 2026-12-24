@@ -37,8 +37,9 @@ extension EnvironmentValues {
     }
 }
 
-/// A text's size, its lines in their frames, the font they are set in and whether any is cut.
-internal typealias TextLayoutResult = (size: CGSize, lines: [(String, CGRect)], font: UIFont, truncated: Bool)
+/// A text's size, its lines in their frames, the font they are set in, whether any is cut and each
+/// line's width without its trailing spaces.
+internal typealias TextLayoutResult = (size: CGSize, lines: [(String, CGRect)], font: UIFont, truncated: Bool, shownWidths: [CGFloat])
 
 extension Text {
     internal func resolvedContent(in environment: EnvironmentValues) -> String {
@@ -82,7 +83,7 @@ extension Text {
         if modifiers.scaleFactor < 1 { return scaledLayout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction, modifiers: modifiers) }
         let scale = UIScreen.main.scale
         func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
-        guard !text.isEmpty else { return (CGSize(width: 0, height: 14), [], font, false) }
+        guard !text.isEmpty else { return (CGSize(width: 0, height: 14), [], font, false, []) }
         func advance(_ text: String, in face: FontFace) -> CGFloat {
             face.measure(text, member: "Text glyph measurement").0 * font.pointSize / CGFloat(face.units)
         }
@@ -146,7 +147,7 @@ extension Text {
             }
             for part in wrapped { append(String(part), rest: line[part.startIndex...]) }
         }
-        guard let stack = TextLineStack(font: font, spacing: modifiers.spacing) else { return (.zero, [], font, false) }
+        guard let stack = TextLineStack(font: font, spacing: modifiers.spacing) else { return (.zero, [], font, false, []) }
         let count = modifiers.limited(stack.count(of: widths.count, in: proposal.height))
         let truncated = cutLastLine(of: count, lines: &lines, widths: &widths, rests: rests, mode: modifiers.truncation, limit: limit, width: width)
         let frames = alignedLineFrames(Array(widths.prefix(count)), lineHeight: stack.step,
@@ -155,7 +156,7 @@ extension Text {
         // A breaking space does not take a text past its proposal (SwiftUI/TextModifiers/line_limit_wrapping_text).
         let boundsWidth = min(frames.map(\.maxX).max() ?? 0, limit)
         return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(modifiers.height(of: count, in: stack, font: font))),
-                Array(zip(lines, frames)), font, truncated)
+                Array(zip(lines, frames)), font, truncated, widths.prefix(count).map(\.visible))
     }
 
     @MainActor internal static func image(_ text: String, font: UIFont, face: FontFace, rect: CGRect,
@@ -176,10 +177,9 @@ extension Text {
         context.setFillColor(color.cgColor)
         let top = CGPoint(x: rect.minX - visible.minX, y: visible.height + (visible.minY - rect.minY))
         fillGlyphs(layout.lines, font: font, face: face, origin: top, downward: false, in: context,
-                   modifiers: modifiers) { line, frame, start, end in
-            let shown = line.reversed().drop(while: \.isWhitespace)
+                   modifiers: modifiers, filled: color.cgColor.alpha > 0) { line, frame, start in
             drawDecorations(modifiers, in: context, font: font, face: face, start: start,
-                            width: shown.count == line.count ? frame.width : end - start, top: rect.minY - visible.minY + frame.minY,
+                            width: layout.shownWidths[line], top: rect.minY - visible.minY + frame.minY,
                             height: visible.height, color: color, environment: environment)
             context.setFillColor(color.cgColor)
         }
@@ -188,14 +188,14 @@ extension Text {
     }
 
     /// Fills the glyphs of a layout's lines. `origin` is the text's top-left corner in the context,
-    /// whose y grows up or, `downward`, down. `afterLine` gets each line, its frame and where its glyphs
-    /// begin and end.
+    /// whose y grows up or, `downward`, down. Glyphs that would not show need not be `filled`.
+    /// `afterLine` gets each line's index, its frame and where its glyphs begin.
     @MainActor internal static func fillGlyphs(_ lines: [(String, CGRect)], font: UIFont, face: FontFace,
                                                 origin: CGPoint, downward: Bool, in context: CGContext,
-                                                modifiers: TextLayoutModifiers = .init(),
-                                                afterLine: @MainActor (String, CGRect, CGFloat, CGFloat) -> Void = { _, _, _, _ in }) {
+                                                modifiers: TextLayoutModifiers = .init(), filled: Bool = true,
+                                                afterLine: @MainActor (Int, CGRect, CGFloat) -> Void = { _, _, _ in }) {
         let sign: CGFloat = downward ? 1 : -1
-        for (line, frame) in lines {
+        for (row, (line, frame)) in lines.enumerated() {
             let start = origin.x + frame.minX
             var x = start
             let baseline = origin.y + sign * (frame.minY + font.ascender)
@@ -207,18 +207,13 @@ extension Text {
                     context.translateBy(x: x, y: baseline)
                     let ratio = font.pointSize / CGFloat(run.face.units)
                     context.scaleBy(x: ratio, y: -sign * ratio)
-                    var advance: CGFloat
-                    if modifiers.kerning == 0 {
-                        nashiFillGlyphOutlines(context, run.face.outlines(run.text))
-                        advance = run.face.measure(run.text, member: "Text glyph outlines").0
-                    } else {
-                        advance = fillKernedRun(run.text, face: run.face, kerning: modifiers.kerning / ratio, in: context, fill: nashiFillGlyphOutlines)
-                    }
+                    let drawn = run.face.spacedOutlines(run.text, spacing: modifiers.kerning / ratio, member: "Text glyph outlines")
+                    if filled { nashiFillGlyphOutlines(context, drawn.commands) }
                     context.restoreGState()
-                    x += advance * ratio
+                    x += drawn.advance * ratio
                 }
             }
-            afterLine(line, frame, start, x)
+            afterLine(row, frame, start)
         }
     }
 

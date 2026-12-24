@@ -152,8 +152,11 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
 - U1. Neither changes a frame (`underline_*_frames`, `strikethrough_*_frames`).
 - U2. A `Text`'s own setting wins over the views', the inner view over the outer (`underline_precedence`, `strikethrough_precedence`).
 - Where they are drawn, for LiberationSans (`underline_drawn_place`, `strikethrough_drawn_place`, `alignment_of_underlined_line`): both are as thick
-  as the font's underline rounded up to a pixel and run along each line. The underline's top is below the baseline by the
+  as the font's underline rounded up to a pixel and run along each line, not under its trailing spaces. The underline's top is below the baseline by the
   font's underline position and half the thickness, rounded up to a pixel. The strikethrough is centered half the x-height above the baseline.
+- The strokes and gaps of a pattern, in line thicknesses and from the line's start: `dot` 3 and 3, `dash` 10 and 5, `dashDot` 10, 3, 3, 3,
+  `dashDotDot` 10, 3, 3, 3, 3, 3; the same for both lines at both sizes read (`underline_drawn_place`, `strikethrough_drawn_place`).
+- Padding under `fixedSize` passes no proposal on (`fixed_size_non_text_children`); kerning adds to the font's pair kerning (`kerning_widths`).
 - A1. The alignments give equal frames (`alignment_with_spacing`, `alignment_with_truncation`).
 
 ### Selection and values
@@ -161,12 +164,6 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
 - V1. Selectability changes no frame and no view below the hosting view; `allowsSelection` is true for the enabled and false for the disabled type
   (`selection_*`).
 - E1. The defaults are `nil`, 0, 1, `tail` and `nil` (`environment_default_values`).
-- Whether either line covers trailing spaces: the target draws none under them. `underline_drawn_place` and `strikethrough_drawn_place` read the
-  bounds of a line that ends in spaces and of a wrapped one.
-- The strokes of the patterns: the target takes dashes of three and gaps of one line thickness. The same two probes read the runs along the line
-  of each pattern at two sizes.
-- Padding between `fixedSize` and a text (`fixed_size_non_text_children`), and a nonzero kerning on a font with pair kerning (`kerning_widths`).
-
 ## Not probed
 
 - `reservesSpace: false` after an outer lower bound, and `...b` after one: the target leaves the lower bound.

@@ -4,7 +4,7 @@
 import SwiftUI
 
 // Each text stands at the top left of a row of this height, so that the test knows its place. The
-// first row is left empty: the status bar is over it.
+// first row keeps clear of the status bar over it.
 private struct Row<Content: View>: View {
     @ViewBuilder let content: Content
     var body: some View { content.frame(width: 400, height: 120, alignment: .topLeading) }
@@ -13,7 +13,13 @@ private struct Row<Content: View>: View {
 private struct Root: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Row { Color.clear }
+            Row {
+                HStack(spacing: 20) {
+                    Text(verbatim: "MM      ").underline(color: .red).background(Color(red: 1, green: 1, blue: 0))
+                    Text(verbatim: "AVAVAV").kerning(4).background(Color(red: 1, green: 1, blue: 0))
+                }
+                .padding(.top, 60)
+            }
             Row { Text(verbatim: "Underlined").underline(color: .red) }
             Row { Text(verbatim: "Struck out").strikethrough(color: .blue) }
             Row { Text(verbatim: "one\ntwo\nthree").lineLimit(2).lineSpacing(20) }

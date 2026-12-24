@@ -76,13 +76,14 @@ extension Text {
 
     public struct LineStyle {
         public struct Pattern: Sendable {
-            /// The lengths of the strokes and gaps in line thicknesses; empty for an unbroken line.
+            /// The lengths of the strokes and gaps in line thicknesses, empty for an unbroken line
+            /// (SwiftUI/TextModifiers/underline_drawn_place).
             internal let dashes: [CGFloat]
             public static var solid: Text.LineStyle.Pattern { Pattern(dashes: []) }
-            public static var dot: Text.LineStyle.Pattern { Pattern(dashes: [1, 1]) }
-            public static var dash: Text.LineStyle.Pattern { Pattern(dashes: [3, 1]) }
-            public static var dashDot: Text.LineStyle.Pattern { Pattern(dashes: [3, 1, 1, 1]) }
-            public static var dashDotDot: Text.LineStyle.Pattern { Pattern(dashes: [3, 1, 1, 1, 1, 1]) }
+            public static var dot: Text.LineStyle.Pattern { Pattern(dashes: [3, 3]) }
+            public static var dash: Text.LineStyle.Pattern { Pattern(dashes: [10, 5]) }
+            public static var dashDot: Text.LineStyle.Pattern { Pattern(dashes: [10, 3, 3, 3]) }
+            public static var dashDotDot: Text.LineStyle.Pattern { Pattern(dashes: [10, 3, 3, 3, 3, 3]) }
         }
     }
 }
@@ -316,19 +317,6 @@ private func longest(_ limit: Int, fits: (Int) -> Bool) -> Int {
         if fits(middle) { low = middle } else { over = middle }
     }
     return low
-}
-
-/// Fills the glyphs of `text` with the kerning after every character, from the context's origin in
-/// font units, and returns their advance.
-internal func fillKernedRun(_ text: String, face: FontFace, kerning: CGFloat, in context: CGContext,
-                            fill: (CGContext, [(UInt8, [CGPoint])]) -> Void) -> CGFloat {
-    var pen: CGFloat = 0
-    for character in text {
-        let cluster = String(character)
-        fill(context, face.outlines(cluster).map { kind, points in (kind, points.map { CGPoint(x: $0.x + pen, y: $0.y) }) })
-        pen += face.measure(cluster, member: "Text glyph outlines").0 + kerning
-    }
-    return pen
 }
 
 /// Draws a line's underline and strikethrough into its image, whose y axis points up. `top` is

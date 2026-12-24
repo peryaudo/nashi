@@ -197,14 +197,16 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             let left = environment.layoutDirection == .rightToLeft ? insets.trailing : insets.leading
             let horizontal = insets.leading + insets.trailing
             let vertical = insets.top + insets.bottom
+            // No proposal on an axis stays none.
+            @MainActor func within(_ offer: CGFloat, _ inset: CGFloat) -> CGFloat { offer.isNaN ? offer : max(0, offer - inset) }
             return applyToMembers { child in
                 ViewLayout(count: child.count, sizing: { offer in
-                    let size = child.size(CGSize(width: max(0, offer.width - horizontal), height: max(0, offer.height - vertical)))
+                    let size = child.size(CGSize(width: within(offer.width, horizontal), height: within(offer.height, vertical)))
                     return CGSize(width: max(0, size.width + horizontal), height: max(0, size.height + vertical))
                 }, textSpacing: insets.top == 0 && insets.bottom == 0 ? child.textSpacing : nil, draw: { rect, proposal in
                     child.render(in: CGRect(x: rect.minX + left, y: rect.minY + insets.top,
                                             width: max(0, rect.width - horizontal), height: max(0, rect.height - vertical)),
-                                 proposal: CGSize(width: max(0, proposal.width - horizontal), height: max(0, proposal.height - vertical)))
+                                 proposal: CGSize(width: within(proposal.width, horizontal), height: within(proposal.height, vertical)))
                 }).withBaselines(of: child) { CGRect(x: left, y: insets.top, width: max(0, $0.width - horizontal), height: max(0, $0.height - vertical)) }
             }
         case let .aspect(ratio, mode):
