@@ -46,15 +46,9 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        // The presentation depends on the value; the view that owns it does not.
-        let shown = EvaluationContext.mountedBindingRead.withValue(true) {
-            EvaluationContext.evaluate(on: node) { binding.wrappedValue }
-        }
+        let shown = node.presentationValue(of: binding)
         let presenterNode = node.child(0)
-        // Presenting is an update of the presenter too, though its owner is not evaluated again.
-        let presents = node.updateValue as? Bool == false && shown
-        node.updateValue = shown
-        if node.inputRevision >= 0 && (node.inputRevision != revision || presents) && !node.hasComparedInputs {
+        if node.updatesPresenter(revision: revision, shown: shown) {
             node.hasComparedInputs = true
             presenterNode.refreshInstalledContent()
         }
@@ -63,14 +57,14 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
             if shown {
                 if let mount = node.sheet {
                     // The appearance changes the environment without any change of the presenter's inputs.
-                    if !mount.dismissing && (mount.revision != revision || node.observedReads.changed(at: "sheet")
+                    if !mount.dismissing && (mount.revision != revision || node.sheetContentChanged
                         || mount.engine.inheritedEnvironment?.colorScheme != environment.colorScheme) {
                         mount.revision = revision
                         mount.inherit(environment)
-                        mount.controller.rootView = AnyView(node.observing("sheet", content))
+                        mount.controller.rootView = node.sheetContent(content)
                     }
                 } else if owner.presentedViewController == nil {
-                    let mount = SheetMount(content: AnyView(node.observing("sheet", content)), environment: environment, revision: revision,
+                    let mount = SheetMount(content: node.sheetContent(content), environment: environment, revision: revision,
                                            screen: engine.navigationScreen)
                     node.sheet = mount
                     node.removal = { [weak mount] in mount?.controller.dismiss(animated: false) }

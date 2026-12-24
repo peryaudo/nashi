@@ -540,7 +540,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         var screenLayouts: [ViewLayout] = []
         var screenViews: [any View] = []
         var resolvingScreen: ViewNode?
-        func build(_ view: any View, key: AnyHashable, revision: Int) -> ViewLayout {
+        func build(_ view: any View, key: AnyHashable) -> ViewLayout {
             let screen = NavigationScreen()
             screen.legacy = legacy
             screen.isPushed = !screens.isEmpty
@@ -558,7 +558,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             } else if screen.isPushed {
                 screenEnvironment.holdsAccessibilityWrites = false
             }
-            let layout = engine.build(view, node: childNode, environment: screenEnvironment, revision: revision)
+            let layout = engine.build(view, node: childNode, environment: screenEnvironment, revision: node.screenRevision(key, else: revision))
             let bodyRevision = childNode.navigationBodyRevision
             if let previous = mount.screenRevisions[key], previous != bodyRevision { mount.preferences.removeValue(forKey: key) }
             mount.screenRevisions[key] = bodyRevision
@@ -568,7 +568,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         }
         let pathChanged = mount.lastRenderedPath != mount.path
         mount.lastRenderedPath = mount.path
-        var visible = build(root, key: 0, revision: revision)
+        var visible = build(root, key: 0)
         mount.registrations = screens[0].registrations
         var currentDestinations: [NavigationScreenIdentity: (element: NavigationElement, owner: ObjectIdentifier?, revision: Int, view: any View)] = [:]
         for (index, element) in mount.path.elements.enumerated() {
@@ -597,16 +597,15 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let destination: (element: NavigationElement, owner: ObjectIdentifier?, revision: Int, view: any View)
             if let previous = mount.destinations[key], let registration, previous.element == element,
                previous.owner == registration.owner, previous.revision == registration.revision || pathChanged,
-               !node.observedReads.changed(at: key) {
+               !node.destinationChanged(key) {
                 destination = (element, registration.owner, registration.revision, previous.view)
             } else if let registration {
-                if node.observedReads.changed(at: key) { node.observedReads.revise(at: key, engine.nextRevision()) }
-                destination = (element, registration.owner, registration.revision, node.observing(key) { registration.make(element) })
+                destination = (element, registration.owner, registration.revision, node.makeDestination(key, engine: engine) { registration.make(element) })
             } else {
                 destination = (element, nil, -1, EmptyView())
             }
             currentDestinations[key] = destination
-            visible = build(destination.view, key: key, revision: node.observedReads.revision(at: key, else: revision))
+            visible = build(destination.view, key: key)
             mount.registrations.merge(screens.last!.registrations) { first, _ in first }
             // A path may retain values beyond an unresolved screen. These do not
             // get controllers until the missing registration becomes available (T2).
@@ -617,7 +616,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         mount.presentedPathCount = currentDestinations.count
         if resolvingScreen == nil {
             for (index, destination) in mount.pushed.enumerated() {
-                visible = build(destination, key: "destination-\(index)", revision: revision)
+                visible = build(destination, key: "destination-\(index)")
                 mount.registrations.merge(screens.last!.registrations) { first, _ in first }
             }
         }

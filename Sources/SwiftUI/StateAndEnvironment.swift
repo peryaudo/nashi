@@ -47,8 +47,8 @@ internal enum EvaluationContext {
     static let environmentLookup = EvaluationLocal<EnvironmentLookup?>("EnvironmentLookup", initial: nil)
     static let overlaysContent = EvaluationLocal("OverlaysContent", initial: false)
 
-    static func evaluate<T>(on node: ViewNode, file: String = #fileID, line: Int = #line, _ body: () -> T) -> T {
-        active.withValue(Scope(node: node, deferredOwner: deferredOwner.value)) { node.observing("\(file):\(line)", body) }
+    static func evaluate<T>(on node: ViewNode, _ body: () -> T) -> T {
+        active.withValue(Scope(node: node, deferredOwner: deferredOwner.value)) { node.observing("evaluation", body) }
     }
 
     static func atRoot<T>(_ body: () -> T) -> T {

@@ -152,6 +152,36 @@ extension ViewNode {
     nonisolated func observing<T>(_ site: AnyHashable, _ body: () -> T) -> T {
         observedReads.observe(at: site, onChange: { [weak self] in self?.inputChanged() }, body)
     }
+
+    // The presentation depends on the value; the view that owns it does not.
+    func presentationValue(of binding: Binding<Bool>) -> Bool {
+        EvaluationContext.mountedBindingRead.withValue(true) {
+            EvaluationContext.evaluate(on: self) { binding.wrappedValue }
+        }
+    }
+
+    // Whether this is the first update of a sheet's presenter. Presenting is one, though the
+    // owner of the binding is not evaluated again.
+    func updatesPresenter(revision: Int, shown: Bool) -> Bool {
+        let presents = updateValue as? Bool == false && shown
+        updateValue = shown
+        return inputRevision >= 0 && (inputRevision != revision || presents) && !hasComparedInputs
+    }
+
+    var sheetContentChanged: Bool { observedReads.changed(at: "sheet") }
+
+    func sheetContent<Content: View>(_ content: () -> Content) -> AnyView {
+        AnyView(observing("sheet", content))
+    }
+
+    func destinationChanged(_ key: AnyHashable) -> Bool { observedReads.changed(at: key) }
+
+    func makeDestination(_ key: AnyHashable, engine: ViewEngine, _ make: () -> any View) -> any View {
+        if destinationChanged(key) { observedReads.revise(at: key, engine.nextRevision()) }
+        return observing(key, make)
+    }
+
+    func screenRevision(_ key: AnyHashable, else current: Int) -> Int { observedReads.revision(at: key, else: current) }
 }
 
 public extension View {
