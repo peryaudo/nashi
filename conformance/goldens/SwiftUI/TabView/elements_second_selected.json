@@ -22,30 +22,29 @@
       "value": []
     },
     {
-      "key": "mountedLabels",
+      "key": "mountedTitles",
       "kind": "value",
       "value": ["A considerably longer title", "Two"]
     },
     {
-      "key": "mountedLabelCenters",
+      "key": "mountedTitleRows",
       "kind": "geometry",
-      "value": [
-        [120.166667, 836.0],
-        [282.333333, 836.0]
-      ]
+      "value": [836.0, 836.0]
     },
     {
-      "key": "mountedImages",
+      "key": "mountedImageSizes",
       "kind": "value",
-      "value": ["30x28 mode 0", "29x29 mode 0"]
+      "value": ["30x28", "29x29"]
     },
     {
-      "key": "mountedImageCenters",
+      "key": "mountedImageRows",
       "kind": "geometry",
-      "value": [
-        [120.166667, 814.166667],
-        [282.5, 814.833333]
-      ]
+      "value": [814.166667, 814.833333]
+    },
+    {
+      "key": "mountedGapsWiderThanUsual",
+      "kind": "value",
+      "value": [true]
     },
     {
       "key": "step0ElementLabels",
@@ -68,33 +67,32 @@
       "value": []
     },
     {
-      "key": "step0Labels",
+      "key": "step0Titles",
       "kind": "value",
       "value": ["A considerably longer title", "Two"]
     },
     {
-      "key": "step0LabelCenters",
+      "key": "step0TitleRows",
       "kind": "geometry",
-      "value": [
-        [120.166667, 836.0],
-        [282.333333, 836.0]
-      ]
+      "value": [836.0, 836.0]
     },
     {
-      "key": "step0Images",
+      "key": "step0ImageSizes",
       "kind": "value",
-      "value": ["30x28 mode 0", "29x29 mode 0"]
+      "value": ["30x28", "29x29"]
     },
     {
-      "key": "step0ImageCenters",
+      "key": "step0ImageRows",
       "kind": "geometry",
-      "value": [
-        [120.166667, 814.166667],
-        [282.5, 814.833333]
-      ]
+      "value": [814.166667, 814.833333]
+    },
+    {
+      "key": "step0GapsWiderThanUsual",
+      "kind": "value",
+      "value": [true]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dea2fe0c8748a83066e49a16f2f7e69e6931696f32ac665589f183b10d356de8"
+  "source_sha256": "880b8b7dcb45c4bc247fb6664ee236afd04a224bea4d81427e14d737a4c9555a"
 }

@@ -37,15 +37,14 @@
       "value": ["30x28", "29x29", "33x28", "26x28", "25x25"]
     },
     {
-      "key": "mountedImageCenters",
+      "key": "mountedImageRows",
       "kind": "geometry",
-      "value": [
-        [59.166667, 814.166667],
-        [152.3, 814.833333],
-        [245.266667, 815.0],
-        [293.566667, 815.0],
-        [342.866667, 815.0]
-      ]
+      "value": [814.166667, 814.833333, 815.0, 815.0, 815.0]
+    },
+    {
+      "key": "mountedGapsWiderThanUsual",
+      "kind": "value",
+      "value": [true, true, false, false]
     },
     {
       "key": "step0ElementLabels",
@@ -83,18 +82,17 @@
       "value": ["30x28", "29x29", "33x28", "26x28", "25x25"]
     },
     {
-      "key": "step0ImageCenters",
+      "key": "step0ImageRows",
       "kind": "geometry",
-      "value": [
-        [59.166667, 814.166667],
-        [152.3, 814.833333],
-        [245.266667, 815.0],
-        [293.566667, 815.0],
-        [342.866667, 815.0]
-      ]
+      "value": [814.166667, 814.833333, 815.0, 815.0, 815.0]
+    },
+    {
+      "key": "step0GapsWiderThanUsual",
+      "kind": "value",
+      "value": [true, true, false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6ecd9e2d9218313b41e7a836c3274e9de9656cc1f73206dd9fafdd9fc7e32432"
+  "source_sha256": "e1fc82b8ada116b43b12a7de856f8a2aa158f19764a27b59f8b26dd2384469a5"
 }

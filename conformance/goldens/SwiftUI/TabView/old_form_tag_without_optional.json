@@ -26,9 +26,36 @@
         "one": 1,
         "owner": 2
       }
+    },
+    {
+      "key": "plainMountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "plainMountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "plainSelectedEvents",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "plainSelectedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fba51ecedd48a3bc5000411bd018bd6963422f8698a220e2614bee103fda58c8"
+  "source_sha256": "8e2834ef085b576d91a4d905de8b9ba54a6c227b3669b658a7d7b7a22a9559d5"
 }
