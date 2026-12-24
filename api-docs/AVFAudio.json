@@ -8807,7 +8807,9 @@
       "name": "AVAudioSessionDeactivationOptions",
       "kind": "struct",
       "declaration": "struct AVAudioSessionDeactivationOptions",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
@@ -8818,7 +8820,9 @@
       "name": "AVAudioSessionDeactivationOptions:BitwiseCopyable",
       "kind": "conformance",
       "declaration": "extension AVAudioSessionDeactivationOptions : BitwiseCopyable",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
@@ -8828,7 +8832,9 @@
       "name": "AVAudioSessionDeactivationOptions:Equatable",
       "kind": "conformance",
       "declaration": "extension AVAudioSessionDeactivationOptions : Equatable",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
@@ -8838,7 +8844,9 @@
       "name": "AVAudioSessionDeactivationOptions:ExpressibleByArrayLiteral",
       "kind": "conformance",
       "declaration": "extension AVAudioSessionDeactivationOptions : ExpressibleByArrayLiteral",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
@@ -8848,7 +8856,9 @@
       "name": "AVAudioSessionDeactivationOptions:OptionSet",
       "kind": "conformance",
       "declaration": "extension AVAudioSessionDeactivationOptions : OptionSet",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
@@ -8858,7 +8868,9 @@
       "name": "AVAudioSessionDeactivationOptions:RawRepresentable",
       "kind": "conformance",
       "declaration": "extension AVAudioSessionDeactivationOptions : RawRepresentable",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
@@ -8868,7 +8880,9 @@
       "name": "AVAudioSessionDeactivationOptions:Sendable",
       "kind": "conformance",
       "declaration": "extension AVAudioSessionDeactivationOptions : Sendable",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
@@ -8878,7 +8892,9 @@
       "name": "AVAudioSessionDeactivationOptions:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension AVAudioSessionDeactivationOptions : SendableMetatype",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
@@ -8888,7 +8904,9 @@
       "name": "AVAudioSessionDeactivationOptions:SetAlgebra",
       "kind": "conformance",
       "declaration": "extension AVAudioSessionDeactivationOptions : SetAlgebra",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
@@ -8898,7 +8916,9 @@
       "name": "AVAudioSessionDeactivationOptions.init(rawValue:)",
       "kind": "init",
       "declaration": "init(rawValue: UInt)",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions/init(rawvalue:)",
       "area": "AVFAudio/AVAudioSession",
@@ -10335,7 +10355,9 @@
       "name": "AVAudioSessionDeactivationOptions.rawValue",
       "kind": "property",
       "declaration": "var rawValue: UInt { get }",
-      "availability": {},
+      "availability": {
+        "iOS": "27.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",

@@ -234,7 +234,9 @@ First run, iOS 26.2, with `import AVFAudio` alone:
 
 - `AVAudioSession.RouteSelection` and `prepareRouteSelectionForPlayback` were not found. Their probes now import `AVKit`
   too, a module Nashi lacks.
-- `AVAudioSessionDeactivationOptions` was not found; it is not asked and needs no declaration.
+- `AVAudioSessionDeactivationOptions` was not found; it is not asked and needs no declaration. Its page states platforms
+  without a version (https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions). `api-docs`
+  records iOS 27.0, the version of its one constant and of `deactivate(options:completionHandler:)`, which takes it.
 - `AVAudioSessionInterruptionFlags_ShouldResume` and `AVAudioSessionSetActiveFlags_NotifyOthersOnDeactivation` are
   unavailable in Swift; they need no declaration.
 - Probes that recorded whole matrices of modes, or of options with input categories, did not agree between runs. The
