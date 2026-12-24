@@ -161,8 +161,9 @@ Lazy stacks
   length before its section (`pinned_headers_vertical`, `pinned_footers_vertical`, `pinned_both_vertical`,
   `pinned_headers_horizontal`, `pinned_header_drawn_above_rows`). Outside a lazy stack a section does not pin and its
   parts take the enclosing stack's spacing (`sections_outside_lazy_stacks`).
-- S13. Equal rows give the exact content size (`content_size_equal_rows`). Otherwise it is an estimate that no rule found
-  here gives; see the gaps file.
+- S13. Equal rows with no section give the exact content size, and the estimate stays under offsets that build at most a
+  row (`content_size_equal_rows`, `content_size_with_sections_and_single_views`). Otherwise it is an estimate that no
+  rule found here gives (`content_size_growing_rows`); see the gaps file.
 
 `scrollTo`
 
@@ -195,10 +196,8 @@ Indicators and updates
 
 ## Not probed
 
-- The estimate of a lazy stack's content size has no rule yet. Recordings asked of it: content size and built views at
-  first and after offsets under one row, for runs of rows with distinct lengths (the second mount of
-  `content_size_growing_rows`), for sections of several counts and header and footer lengths, and for a single view before
-  and after the rows (`content_size_with_sections_and_single_views`).
+- The estimate of a lazy stack's content size has no rule yet: none found gives `content_size_growing_rows` and
+  `content_size_with_sections_and_single_views`. The size and built views after each single row is built would settle it.
 - A pinned footer pushed out of the bounds, a pinned header of a vertical view pushed wholly out: positions at offsets
   within one header length of a section's end.
 - A non-finite anchor leaves the offset where it is.

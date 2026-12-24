@@ -275,6 +275,11 @@ The target unit tests `test_swiftui_text_line_alignment` and `test_build_compile
 - F2/F3: the refreshed `SystemFont/bold_styles` records false for both `Font` equality comparisons and both `Text` equality comparisons at each style. The earlier width comparisons describe the oracle's rendering; the new equality observations describe distinct public values. The target's configured font has identical advances for its two heavier weights.
 - L9: the refreshed `SystemFont/mixed_neighbor_spacing` records after/before gaps of 10.642415/6.433919 for body, 17.352214/10.420573 for title and 7.531901/4.561198 for caption. Title produces the same gaps with both color sizes. The rule these gaps follow is under "Stack spacing beside a view that is not text".
 - L9: for spacing with a font other than the system's, see also [SafeAreaInsets](SafeAreaInsets.md), U28.
+- L9, named faces: `default_spacing_beside_named_font` and `SwiftUI/ScrollContainers/vertical_default_spacing` record,
+  beside a view that is no text, a space of 1.1 point sizes rounded up to the pixel, less the face's ascender above the
+  text and less its cap height below. It holds for `BIZUDGothic-Regular` at 12, 20 and 40 points and for the face drawn
+  for the unregistered name `LiberationSans` (ascender 0.77 and cap height 0.717 of the size). The target applies it to
+  every face but its system faces.
 - F6: `SystemFont/unknown_face_comparison` records sizes 41×14, 68×23 and 108.666667×37 at 12, 20 and 32 points. Its width comparisons change with point size, and the height comparisons differ at 32. The new measurements do not identify a unique system face and the target uses the configured system fallback.
 - L6/L7: `repeated_tabs` records widths consistent with the 28-point tab interval for two successive tabs at both 16 and 24 points and all starting columns. `empty_line_sizes` and `SystemFont/empty_style_heights` record zero width and 14-point height for each tested empty string, independently of font size or style. The existing rules match these observations.
 - K10: `key_equality` records copied interpolated keys equal and independently created interpolated keys unequal. The target preserves the interpolation identity across copies.

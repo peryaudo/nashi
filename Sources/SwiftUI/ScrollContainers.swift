@@ -760,7 +760,7 @@ private enum LazyRole: Hashable {
         let known = lengths.filter { role == nil || roles[$0.key] == role }.values
         return known.isEmpty ? nil : known.reduce(0, +) / CGFloat(known.count)
     }
-    func estimate(_ role: LazyRole) -> CGFloat { units[role] ?? mean(role) ?? mean(nil) ?? 0 }
+    func estimate(_ role: LazyRole) -> CGFloat { units[role] ?? mean(role) ?? mean(.row) ?? mean(nil) ?? 0 }
 }
 
 @MainActor private struct LazyList {
