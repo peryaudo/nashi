@@ -920,7 +920,8 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
                 report.areas[area][kind] = count(e for e in report.entries if e["set"] == kind and area_of(e["id"]) == area)
             if holdout:
                 public, held = report.areas[area][PUBLIC], report.areas[area][HOLDOUT]
-                named = named_gaps(root, area, report.entries)
+                # A set without a judged probe has no rate, so the area's gaps have no say.
+                named = named_gaps(root, area, report.entries) if judged(public) and judged(held) else 0
                 fails = overfit(public, held, named)
                 if fails:
                     report.overfit.append(area)

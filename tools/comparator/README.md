@@ -397,9 +397,9 @@ exit 1. Any other outcome leaves the claimed coverage unverified.
   an entry of `docs/known-gaps.md` for the area, names, read from the tree that is judged; what
   is an entry is `judge.gap_entries`, which `probe-repairs.py` uses too. An area with no judged
   public probe left is judged by the first difference alone. A gaps file that is not a regular
-  UTF-8 file, or that has another spelling in another case, ends a run that judges both sets
-  with exit code 2. Nothing printed says which difference decided; a landing writes that to a
-  sealed record (`harness/check-signature.md`, "Sealed overfit records").
+  UTF-8 file, or that has another spelling in another case, ends with exit code 2 a run that
+  judges an area with a judged probe in each set. Nothing printed says which difference
+  decided; a landing writes that to a sealed record (`harness/check-signature.md`, "Sealed overfit records").
 - **`--gate --holdout --baseline --filter <Module>/<Area>`** (PROMPT.md §7.6): the gate
   of an area whose module has no target in `Package.swift` or in the Nashi target build
   inventory (`harness/target_modules.py`). It differs from the gate above in one condition: instead of
