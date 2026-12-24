@@ -44,6 +44,9 @@ The documentation leaves these unspecified; each line is what the named probe re
   tint of (204, 51, 128) (`Tint/progress_spokes_tinted`).
 - A tint changes no pixel of a segmented picker: white selected segment, (238, 238, 239) track and black titles over white
   (`SystemFont/segmented_picker_tinted`).
+- The track of a `Toggle` that is on from the start is the tint, under a white thumb, in both styles. Off, the track is
+  (197, 197, 199) over white and (70, 70, 73) over black, tinted or not at the sampled points. The switch reports no tint
+  color; the view around it reports the tint, on or off (`Tint/toggle_track_at_rest`).
 - Over a color foreground style the secondary level has half the color's opacity, the tertiary a quarter, and the quaternary and
   quinary 0.18 of it, in both styles, for shapes and text (`Tint/secondary_over_color`, `levels_over_color`,
   `SystemFont/secondary_text_over_color`).
@@ -54,15 +57,13 @@ The documentation leaves these unspecified; each line is what the named probe re
 
 A dynamic color is resolved by the color scheme of the environment, and `Color.red` is the system's red, as for a foreground
 style. The target follows the recorded answers; the spoke's opacity is 0.855 of the tint in the light style and 0.78 in the dark.
-The tint is also the `tintColor` of a hosted `Slider`, segmented control, progress view and navigation stack. The track of a
-`Toggle` that is on takes the tint.
+The tint is also the `tintColor` of a hosted `Slider`, segmented control, progress view and navigation stack, and of the view
+around a `Toggle`'s switch.
 
 ## Not probed
 
-- The track of a tinted `Toggle`: no golden yet. `Tint/toggle_track_at_rest` (one on and one off from the start) and
-  `Tint/toggle_track_turned_on` (turned on by a binding write, the first of two equal readings in a row) replace the
-  discarded `toggle_track_tinted`, whose oracle runs did not agree. If the second still varies between runs, it stays a
-  named gap and is not asked again.
+- The track of a tinted `Toggle` turned on by a binding write: `Tint/toggle_track_turned_on` is quarantined, its oracle runs
+  did not agree, and it is not asked again. The target paints it as a switch that is on from the start.
 - A disabled title in a list row or a toolbar in the dark style: the target takes white at the light style's opacity. A dark
   sample of each would settle it.
 - A shape in a disabled button, a toolbar item or a disabled link, and a disabled link's title: samples of those points.

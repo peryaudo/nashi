@@ -127,8 +127,8 @@ private func nashiDrawSegments(_ control: UISegmentedControl, dark: Bool)
     return part
 }
 
-/// `drawn` paints the white thumb in a layer, so that the views are those of either style: in a slider
-/// (SwiftUI/Tint/slider_parts_tinted) and in the dark style (SwiftUI/Appearance/dark_toggle_slider_points).
+/// `drawn` paints the white thumb in a layer, so that the views stay those of the recorded trees: in a slider
+/// (SwiftUI/Tint/slider_parts_tinted) and a switch (SwiftUI/Tint/toggle_track_at_rest).
 @MainActor private func formThumb(in parent: UIView, frame: CGRect, tint: UIColor? = nil, drawn: Bool = false) {
     let container = formPart(in: parent, frame: frame)
     container.tintColor = tint
@@ -217,8 +217,10 @@ extension Toggle: LayoutView {
             on.tintColor = .white
             on.alpha = value ? 1 : 0
             symbols.addSubview(on)
-            formThumb(in: control, frame: CGRect(x: value ? 24 : 2, y: 2, width: 37, height: 24), tint: value ? green : gray, drawn: dark)
+            formThumb(in: control, frame: CGRect(x: value ? 24 : 2, y: 2, width: 37, height: 24), tint: value ? green : gray, drawn: true)
             engine.drawControl(control, in: slot, overhang: CGSize(width: 2, height: 0))
+            // The switch reports no tint of its own; the view around it holds the tint (SwiftUI/Tint/toggle_track_at_rest).
+            if let container = control.superview { applyTint(environment.tintColor, to: container) }
             if control.isEnabled {
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: controlRect, count: 1, action: .button {
                     isOn.wrappedValue.toggle()

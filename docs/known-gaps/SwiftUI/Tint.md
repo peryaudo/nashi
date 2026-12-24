@@ -12,10 +12,10 @@ The colors are in [the memo](../../spec/SwiftUI/Tint.md); what it lists under "N
 - `CircularProgressViewStyle.init(tint:)` stops with a diagnostic.
 - A tint on a `TabView` stops as `View.tint(_:)` ([TabView](TabView.md)).
 - The switch of a `Toggle` that was turned on after it first showed is painted only with a tint; without one its track stays gray.
-  In the light style the target draws no thumb for a `Toggle`.
 - Not reached by a tint on the target: a `UIViewRepresentable`'s view, `TextField`, and the content of views the target does not
   have. `View.accentColor(_:)` is not declared.
-- No golden yet holds the color of a tinted `Toggle`'s track (`Tint/toggle_track_at_rest`,
-  `Tint/toggle_track_turned_on`); until then the target's track is not verified against the oracle.
+- `Tint/toggle_track_turned_on` stays quarantined: its oracle runs did not agree on the track of a tinted switch turned on
+  by a binding write, so no golden holds it and it is not asked again. The target paints it as a switch on from the start
+  (tint track, white thumb), which is not verified against the oracle.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Navigation.swift`:439: A Button title inside a sheet presented by `.sheet` attached to a view in a navigation toolbar item, enabled or disabled: from the code, the target paints it as a toolbar title (foreground color or the bar's gray) instead of the accent or tint.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/TextAndImages.swift`:41: A template or symbol `Image` in the label of a `Button`, a `NavigationLink` or a toolbar item, with or without `tint(_:)`: the target draws it without the tint or accent.

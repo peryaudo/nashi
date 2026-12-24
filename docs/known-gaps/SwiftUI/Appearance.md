@@ -49,8 +49,7 @@ verified against the oracle (ADR-0301); each is a UIKit dynamic color resolved d
 | Search prompt and query | `secondaryLabel`, `label` |
 | Back mark of UIKit's own `UINavigationBar` | its tint |
 
-A `Divider`'s color is observed over black only; the target draws it translucent, as UIKit's `separator` is. The light style draws
-no thumb for a `Toggle` ([FormControls](FormControls.md)). A color scheme set
+A `Divider`'s color is observed over black only; the target draws it translucent, as UIKit's `separator` is. A color scheme set
 in the environment alone does not reach the parts UIKit's traits color: the bar's titles, the back button and the search field. Views of
 UIKit that SwiftUI does not host are outside this list.
 
