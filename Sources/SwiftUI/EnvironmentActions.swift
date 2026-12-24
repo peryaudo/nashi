@@ -212,8 +212,8 @@ private extension UIViewController {
 extension ViewNode {
     // The dismissal of the presentation this node makes, one for all the times it presents.
     func presentationDismissal(write: @escaping @MainActor () -> Void, close: @escaping @MainActor () -> Void) -> DismissTarget {
-        let target = updateValue as? DismissTarget ?? DismissTarget()
-        updateValue = target
+        let target = dismissTarget ?? DismissTarget()
+        dismissTarget = target
         let whole = target.whole ?? DismissTarget()
         target.whole = whole
         target.perform = write
