@@ -599,11 +599,17 @@ internal struct SafeArea {
         colorLayers.append(layer)
     }
 
-    func drawImage(_ image: UIImage, in rect: CGRect) {
+    func drawImage(_ image: UIImage, in rect: CGRect, scheme: ColorScheme? = nil) {
         guard !HiddenLayout.active, let host else { return }
         // A SwiftUI template takes the foreground style, which this view does not carry.
         guard !image.nashiIsTemplate else { nashiUnimplemented("Image(uiImage:) template rendering") }
-        let layer = UIImageView(image: image).layer
+        // Only the layer is kept: the view is gone before the layer joins the hierarchy.
+        let layer = {
+            let view = UIImageView(image: image)
+            // Outside the hierarchy the view has to be told the scheme of the content.
+            if let scheme { view.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light }
+            return view.layer
+        }()
         let destination = drawingView ?? host
         layer.frame = destination.convert(rect, from: host.window)
         destination.layer.addSublayer(layer)

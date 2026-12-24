@@ -49,7 +49,7 @@ extension Image: LayoutView {
             }
             return CGSize(width: dimension(offer.width, ideal: intrinsic.width), height: dimension(offer.height, ideal: intrinsic.height))
         }, draw: { rect, _ in
-            engine.drawImage(rendered, in: rect)
+            engine.drawImage(rendered, in: rect, scheme: environment.colorScheme)
             return [:]
         })
     }

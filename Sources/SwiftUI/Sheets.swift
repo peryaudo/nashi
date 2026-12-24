@@ -56,7 +56,9 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
         if engine.isRendering, let owner = engine.controller, owner.viewIfLoaded?.window != nil {
             if shown {
                 if let mount = node.sheet {
-                    if !mount.dismissing && mount.revision != revision {
+                    // The appearance changes the environment without any change of the presenter's inputs.
+                    if !mount.dismissing && (mount.revision != revision
+                        || mount.engine.inheritedEnvironment?.colorScheme != environment.colorScheme) {
                         mount.revision = revision
                         mount.inherit(environment)
                         mount.controller.rootView = AnyView(content())
