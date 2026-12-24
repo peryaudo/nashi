@@ -95,6 +95,19 @@ private struct Flagged: View {
     }
 }
 
+// Reads `name` while its own state says so, then `other` instead.
+private struct Redirected: View {
+    let journal: Journal
+    @Environment(Model.self) private var model: Model?
+    @State private var flag = true
+    var body: some View {
+        guard let model else { return Color.clear }
+        journal.actions["redirect"] = { flag = false }
+        journal.body("redirected", flag ? "name:" + model.name : "other:" + String(model.other))
+        return Color.clear
+    }
+}
+
 private struct Owner: View {
     let journal: Journal
     let model: Model
@@ -113,7 +126,12 @@ private struct Owner: View {
 func probe_SwiftUI_ObservableEnvironment_counts_read_property(_ r: Recorder) {
     let journal = Journal()
     let object = Model("a")
-    mount(Owner(journal: journal, model: object), journal, r, steps: [
+    // Its own object, so that no write comes before its switch.
+    let separate = Model("s")
+    mount(VStack {
+        Owner(journal: journal, model: object)
+        Redirected(journal: journal).environment(separate)
+    }, journal, r, steps: [
         ("changed", { object.name = "b" }),
         ("changedAgain", { object.name = "c" }),
         ("switched", { object.readsOther = true }),
@@ -122,6 +140,10 @@ func probe_SwiftUI_ObservableEnvironment_counts_read_property(_ r: Recorder) {
         ("takenChanged", { object.other = 1 }),
         ("flagCleared", { journal.actions["clearFlag"]?() }),
         ("unflaggedChanged", { object.name = "f" }),
-        ("unflaggedChangedAgain", { object.name = "g" })
+        ("unflaggedChangedAgain", { object.name = "g" }),
+        ("redirected", { journal.actions["redirect"]?() }),
+        ("redirectedDroppedChanged", { separate.name = "t" }),
+        ("redirectedDroppedChangedAgain", { separate.name = "u" }),
+        ("redirectedTakenChanged", { separate.other = 1 })
     ])
 }
