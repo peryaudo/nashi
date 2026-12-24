@@ -64,7 +64,7 @@ class NotificationDelegate: UIResponder, UIApplicationDelegate {
         if mode == "provisional" {
             center.delegate = asyncResponder
             center.requestAuthorization(options: [.provisional]) { granted, error in
-                note("answered granted=\(granted) error=\(error == nil ? "none" : "some")")
+                note("answered granted=\\(granted) error=\\(error == nil ? "none" : "some")")
                 add("quiet", 30)
                 report("answered")
             }
@@ -108,11 +108,11 @@ final class Watcher: NSObject, UNUserNotificationCenterDelegate, @unchecked Send
 final class AsyncResponder: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void) {
-        note("present \(notification.request.identifier)")
+        note("present \\(notification.request.identifier)")
         completionHandler([.list])
     }
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        note("tapped async \(response.notification.request.identifier) \(response.actionIdentifier)")
+        note("tapped async \\(response.notification.request.identifier) \\(response.actionIdentifier)")
     }
 }
 UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(NotificationDelegate.self))
