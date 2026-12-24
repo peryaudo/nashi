@@ -3149,12 +3149,13 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             run = subprocess.run([executable, "template"], capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
-            for case in ("automatic", "original", "nil", "always-template-original"):
+            symbol = "Image(uiImage:) template rendering"
+            for case, member in (("automatic", symbol), ("original", symbol), ("nil", symbol),
+                                 ("always-template-original", symbol), ("gradient", "View.foregroundStyle(_:)")):
                 with self.subTest(case):
                     trapped = subprocess.run([executable, case], capture_output=True, text=True, timeout=HANG_LIMIT)
                     self.assertLess(trapped.returncode, 0)
-                    self.assertIn("unimplemented API reached: Image(uiImage:) template rendering (declared at",
-                                  trapped.stderr)
+                    self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr)
 
     def test_swiftui_image_follows_the_content_scheme(self):
         with tempfile.TemporaryDirectory(prefix="nashi-image-scheme-") as scratch:
