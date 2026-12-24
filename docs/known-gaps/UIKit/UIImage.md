@@ -184,37 +184,45 @@ These trap or are undefined by the goldens; none has a public probe.
 ## System icons without one in the set
 
 `Sources/UIKit/SystemIcons/SystemIconTable.swift` maps Apple's symbol names to icons of Material
-Symbols (`ThirdParty/material-symbols`, ADR-0302). A name without an icon traps at the lookup (`UIKit/SymbolLookup`). The names below are
-symbol names that the Swift sources of the 20 pinned apps of `apps/` write as string literals and
-that have no fitting icon in the set, so the table lacks them. The first count is of the literals
-written as a `systemName:` or `systemImage:` argument, alone, in a ternary or after `??`, outside
-comments. Every such literal is in the table or in this list, except `nameOfSFSymbol` and
-`bolt.square.fill`, which stand in commented-out code alone. The second count is of all literals
-without interpolation that equal the name. Names with 0 in the first stand elsewhere in the apps;
-the list is not claimed to hold every one of those.
+Symbols (`ThirdParty/material-symbols`, ADR-0302). The names below are literals of the apps of
+`apps/` for which the simulator gave an image (`UIKit/SymbolNames`) and which have no fitting icon
+in the set, so the table lacks them. The target gives an image for such a name too; its size and its
+drawing trap with the name. Every literal of `docs/spec/UIKit/symbol-name-literals.tsv` that the
+simulator gave an image for is in the table or in this list.
 
-A literal that names an image set or a symbol set of the app's own asset catalog is not one of
-Apple's names and is neither mapped nor listed (`wallet.fill`, also an Apple name, is mapped, and
-`nsfw`, a symbol set of the app's own in mlem's list of icons, is listed). Which of the other
-literals are symbol names is one reader's judgment from where each stands: no list of Apple's names
-is at hand. Names built at run time are not counted.
+The first count is of the literals written as a `systemName:` or `systemImage:` argument, alone, in a
+ternary or after `??`, outside comments (0 for the names first found by `UIKit/SymbolNames`, by the
+earlier claim that all such arguments were listed or mapped). The second is of all literals without
+interpolation that equal the name, as `symbol-name-literals.tsv` counts them; a few older rows hold
+the earlier count. A literal that is also the name of an image or symbol set of an app's own is
+counted like any other. Names built at run time are not counted.
+
+The names that the simulator gave nil for give nil on the target (ADR-0332), `nsfw` among them.
+The table also holds `wallet.fill` and `code.on.square`, for which the simulator gave nil; the
+recorded answer wins, so their icons are not shown.
 
 | Name | As `systemName:` or `systemImage:` | All literals |
 |---|---:|---:|
-| `nsfw` | 0 | 28 |
+| `a` | 0 | 290 |
+| `atom` | 0 | 24 |
+| `swift` | 0 | 18 |
+| `k` | 0 | 8 |
+| `left` | 0 | 5 |
+| `level` | 0 | 5 |
 | `centsign.circle` | 0 | 4 |
+| `right` | 0 | 4 |
 | `app.connected.to.app.below.fill` | 0 | 3 |
 | `pencil.tip.crop.circle` | 1 | 3 |
 | `square.and.arrow.up.badge.clock` | 0 | 3 |
+| `2h` | 0 | 2 |
 | `a.circle` | 0 | 2 |
 | `centsign.circle.fill` | 0 | 2 |
-| `dot` | 0 | 2 |
 | `m.circle` | 0 | 2 |
-| `pencil.tip.crop.circle.on` | 0 | 2 |
 | `platter.filled.bottom.iphone` | 1 | 2 |
 | `selection.pin.in.out` | 1 | 2 |
 | `star.slash.fill` | 1 | 2 |
 | `tortoise` | 0 | 2 |
+| `ac` | 0 | 1 |
 | `alternatingcurrent` | 1 | 1 |
 | `arrow.up.and.down.and.sparkles` | 0 | 1 |
 | `arrow.up.heart` | 0 | 1 |
@@ -226,14 +234,17 @@ is at hand. Names built at run time are not counted.
 | `circle.dotted.and.circle` | 0 | 1 |
 | `coloncurrencysign.square.fill` | 1 | 1 |
 | `d.square.fill` | 0 | 1 |
+| `divide` | 0 | 1 |
 | `document.on.trash` | 0 | 1 |
 | `drop.triangle.fill` | 1 | 1 |
 | `eye.trianglebadge.exclamationmark` | 0 | 1 |
 | `f.circle` | 0 | 1 |
 | `f.square` | 0 | 1 |
 | `firewall` | 0 | 1 |
+| `fish` | 0 | 1 |
 | `fleuron` | 0 | 1 |
 | `fossil.shell.fill` | 0 | 1 |
+| `guitars` | 0 | 1 |
 | `h.square.fill` | 1 | 1 |
 | `heart.circle.fill` | 1 | 1 |
 | `laptopcomputer.trianglebadge.exclamationmark` | 1 | 1 |
@@ -248,10 +259,12 @@ is at hand. Names built at run time are not counted.
 | `person.icloud` | 0 | 1 |
 | `photo.badge.checkmark` | 0 | 1 |
 | `photo.circle.fill` | 1 | 1 |
+| `pi` | 0 | 1 |
 | `popcorn` | 0 | 1 |
 | `rays` | 1 | 1 |
 | `rectangle.portrait.center.inset.filled` | 0 | 1 |
 | `shareplay` | 1 | 1 |
+| `siri` | 0 | 1 |
 | `square.and.arrow.up.trianglebadge.exclamationmark` | 0 | 1 |
 | `star.slash` | 0 | 1 |
 | `sun.max.circle` | 1 | 1 |

@@ -1912,3 +1912,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (2): a process with a session takes its notification time from the launch and the command's advances; one without follows real time, so that a probe sees a short interval fire.
 - Decision (3), settling ADR-0268: the completion-handler method is called when the delegate has it, otherwise the `async` one through its inferred selector and completion handler. Rejected: the Swift call of the optional `async` requirement, which crashes the Nashi compiler (an assertion in `SILGenBridging.cpp`).
 - Decision (4): foreground deliveries are presented one at a time, the next after the handler was called, so calls and the delivered list keep the order of due times. A delegate that never calls its handler holds the later ones.
+
+## ADR-0332 — Which names are symbols is held as the simulator answered it
+
+- Purpose: `UIKit/SymbolNames` requires that a literal of the apps that is no symbol name give nil on the target, and that one that is a name be known, with or without an icon.
+- Decision: `Sources/UIKit/SymbolNameData.swift` holds both answers for every candidate of `docs/spec/UIKit/symbol-name-literals.tsv`, taken whole from the area's goldens (one datum per name, R68). A name with an image and no icon gives an image whose size and drawing trap. A name in neither list, without a recorded size and outside the icon table, still traps at the lookup.
+- Rejected: nil for every name the table lacks (a made-up answer for a name Apple has); a trap for a recorded non-name (the simulator answers nil).
+- Reversal: delete the file and the two sets in `SymbolRecordings.recorded`.

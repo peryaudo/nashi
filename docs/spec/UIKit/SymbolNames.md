@@ -26,6 +26,13 @@ Each records `asked`, the number of names it asked, and `with_image`, those of t
 `UIImage(systemName:)` gave an image; every other name of its tenth gave `nil`. No size or drawing
 is recorded. Holdout samples ask the same about two further selections of the same lines.
 
-## Not verified
+## Recorded
 
-Until the oracle has recorded these probes, whether any candidate is a name.
+The ten public probes `asking_literals_part_one` to `asking_literals_part_ten` record an image for
+754 of the 13,933 candidates and nil for the other 13,179 (`with_image` of each). The target holds
+both lists, taken whole (`Sources/UIKit/SymbolNameData.swift`, ADR-0332). Among the names Apple does
+not have are `wallet.fill`, `code.on.square`, `nsfw` and `dot`.
+
+## Not probed
+
+- Names not written as a literal in the apps: `UIImage(systemName:)` of any other string.

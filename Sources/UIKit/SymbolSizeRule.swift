@@ -104,7 +104,14 @@ final class SymbolRecordings: @unchecked Sendable {
     private var read: [String: SymbolRecording] = [:]
 
     /// Whether the recordings answer the name with an image; nil where they do not know it.
-    static func recorded(_ name: String) -> Bool? { nashiSymbolSizes[name].map { !$0.isEmpty } }
+    static func recorded(_ name: String) -> Bool? {
+        if let size = nashiSymbolSizes[name] { return !size.isEmpty }
+        if namesWithImage.contains(name[...]) { return true }
+        return namesWithoutImage.contains(name[...]) ? false : nil
+    }
+
+    private static let namesWithImage = Set(nashiSymbolNamesWithImage.split(separator: "\n"))
+    private static let namesWithoutImage = Set(nashiSymbolNamesWithoutImage.split(separator: "\n"))
 
     /// Nil for a name without a recorded size.
     func of(_ name: String) -> SymbolRecording? {

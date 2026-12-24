@@ -94,9 +94,12 @@ are of iOS 26.0, and their pages give declarations only.
 - The drawing is that of the icon `SystemIconTable` gives for the name, never probed. Color is by
   rendering mode and tint; for a palette or hierarchical color the one-layer icon takes the first
   color (D8's primary layer). This is a choice of Nashi, not an observation.
-- A name the table holds gives an image, unless the oracle records nil for it; then nil.
-- A name the table lacks traps with the name (PROMPT.md §2.3 item 2) unless the oracle records that
-  Apple has no such name. Names of `docs/known-gaps/UIKit/UIImage.md` that have no icon trap too.
+- A name the oracle records an image for gives an image, and one it records nil for gives nil,
+  whatever the table holds: the answers of this area's size table and of `UIKit/SymbolNames`
+  (every literal of the apps shaped like a name, ADR-0332).
+- A name no recording knows gives an image if the table holds it, and otherwise traps with the name
+  (PROMPT.md §2.3 item 2). An image without an icon, or without a recorded size, traps with the name
+  where its size or drawing is needed.
 - `nil` is answered for the empty name and for a name that differs from a symbol's in case or outer
   space alone (U1 records `Trash` and `trash `; extending this to every name is Nashi's reading).
   A well-formed name that no recording knows traps, since nothing tells it from a name Apple has.
