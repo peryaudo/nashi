@@ -73,10 +73,40 @@ private func outcome(within seconds: TimeInterval, of operation: @escaping @Send
     return answer.read()
 }
 
+private func matchesFeatureUnsupported(_ error: any Error) -> Bool {
+    do {
+        throw error
+    } catch DCError.featureUnsupported {
+        return true
+    } catch {
+        return false
+    }
+}
+
+private func matchesInvalidKey(_ error: any Error) -> Bool {
+    do {
+        throw error
+    } catch DCError.invalidKey {
+        return true
+    } catch {
+        return false
+    }
+}
+
 @MainActor
 func probe_DeviceCheck_AppAttest_generate_token_async(_ r: Recorder) {
+    let matched = Box<(featureUnsupported: Bool?, invalidKey: Bool?)>((nil, nil))
     let result = outcome(within: 0.8) {
-        _ = try await DCDevice.current.generateToken()
+        do {
+            _ = try await DCDevice.current.generateToken()
+        } catch {
+            let featureUnsupported = matchesFeatureUnsupported(error)
+            let invalidKey = matchesInvalidKey(error)
+            matched.update { $0 = (featureUnsupported, invalidKey) }
+            throw error
+        }
     }
     write(result, "", r)
+    r.record("catchesFeatureUnsupported", matched.read().featureUnsupported)
+    r.record("catchesInvalidKey", matched.read().invalidKey)
 }

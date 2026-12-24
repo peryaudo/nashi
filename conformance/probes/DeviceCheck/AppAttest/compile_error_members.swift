@@ -23,6 +23,7 @@ private func references() {
     let _: (DCError) -> DCError.Code = { $0.code }
     let _: (DCError) -> Int = { $0.errorCode }
     let _: (DCError) -> [String: Any] = { $0.userInfo }
+    let _: (DCError) -> [String: Any] = { $0.errorUserInfo }
 }
 
 @MainActor

@@ -13,6 +13,7 @@ func probe_DeviceCheck_AppAttest_error_cast_from_nserror(_ r: Recorder) {
     let other = unknown as? DCError
     r.record("unknownCast", other != nil)
     r.record("unknownCode", other?.errorCode)
+    r.record("unknownCodeNumber", other?.code.rawValue)
     let foreign: any Error = NSError(domain: "example", code: 1)
     r.record("foreignCast", foreign is DCError)
 }

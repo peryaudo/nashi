@@ -20,4 +20,7 @@ func probe_DeviceCheck_AppAttest_error_made_from_code(_ r: Recorder) {
     r.record("notedValue", noted.userInfo["note"] as? String)
     r.record("notedBridgedValue", (noted as NSError).userInfo["note"] as? String)
     r.record("notedEqualPlain", noted == DCError(.invalidInput))
+    r.record("plainErrorUserInfoKeys", error.errorUserInfo.keys.sorted())
+    r.record("notedErrorUserInfoKeys", noted.errorUserInfo.keys.sorted())
+    r.record("notedErrorUserInfoValue", noted.errorUserInfo["note"] as? String)
 }

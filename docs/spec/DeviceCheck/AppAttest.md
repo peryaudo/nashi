@@ -95,8 +95,16 @@ Probes are named under `conformance/probes/DeviceCheck/AppAttest/`.
 - Whether a completion handler can run before its method returns: its thread, and whether it ran inside the call, are
   what is recorded. Nashi calls it from a global queue. A probe that holds the calling thread inside the call and then
   asks whether the handler ran would tell.
-- `code` of a `DCError` cast from an `NSError` whose code no case has: Nashi gives the number as it is.
-- Whether `catch DCError.featureUnsupported` matches a thrown error: a compile probe and the matched value would tell.
+
+## Added by review
+
+- `DCError.errorUserInfo` is documented as an instance property
+  (https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/erroruserinfo). What it holds is not said;
+  `error_made_from_code` records its keys and the `note` value, with and without a `userInfo`.
+- No documentation page was found for the `~=` behind `catch DCError.featureUnsupported`, so `api-docs` has no entry
+  for it. `generate_token_async` records whether that pattern and `catch DCError.invalidKey` match the error of token
+  generation; it builds only where the patterns compile.
+- `error_cast_from_nserror` records `code.rawValue` of the `DCError` cast from an `NSError` with code 99.
 
 ## Probes
 
