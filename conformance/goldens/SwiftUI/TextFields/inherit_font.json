@@ -2,6 +2,11 @@
   "probe": "SwiftUI/TextFields/inherit_font",
   "records": [
     {
+      "key": "faceAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "fields.count",
       "kind": "value",
       "value": 1
@@ -9,7 +14,7 @@
     {
       "key": "fields.0.frame",
       "kind": "geometry",
-      "value": [71.0, 434.0, 260.0, 34.0]
+      "value": [71.0, 434.666667, 260.0, 33.0]
     },
     {
       "key": "fields.0.class",
@@ -62,11 +67,11 @@
       "key": "frames",
       "kind": "geometry",
       "value": {
-        "field": [71.0, 434.0, 260.0, 34.0]
+        "field": [71.0, 434.5, 260.0, 33.0]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "37ab6cfbfeee8c2d694ea815792cc5f7497ef9e4678f96cdb6c000f2e3fdbd38"
+  "source_sha256": "3a3e20efab51c7a6526ed89dbe21171618f2a38bd983b986894dea236fdae3d8"
 }

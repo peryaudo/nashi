@@ -104,9 +104,69 @@
         "long": [51.0, 472.0, 300.0, 18.666667],
         "short": [51.0, 443.333333, 300.0, 18.666667]
       }
+    },
+    {
+      "key": "empty.zero",
+      "kind": "geometry",
+      "value": [0.0, 22.0]
+    },
+    {
+      "key": "empty.greatest",
+      "kind": "geometry",
+      "value": [128.0, 22.0]
+    },
+    {
+      "key": "empty.infinite",
+      "kind": "geometry",
+      "value": [128.0, 22.0]
+    },
+    {
+      "key": "filled.zero",
+      "kind": "geometry",
+      "value": [0.0, 19.0]
+    },
+    {
+      "key": "filled.greatest",
+      "kind": "geometry",
+      "value": [119.0, 19.0]
+    },
+    {
+      "key": "filled.infinite",
+      "kind": "geometry",
+      "value": [119.0, 19.0]
+    },
+    {
+      "key": "secureEmpty.zero",
+      "kind": "geometry",
+      "value": [0.0, 17.0]
+    },
+    {
+      "key": "secureEmpty.greatest",
+      "kind": "geometry",
+      "value": [128.0, 17.0]
+    },
+    {
+      "key": "secureEmpty.infinite",
+      "kind": "geometry",
+      "value": [128.0, 17.0]
+    },
+    {
+      "key": "secureFilled.zero",
+      "kind": "geometry",
+      "value": [0.0, 17.0]
+    },
+    {
+      "key": "secureFilled.greatest",
+      "kind": "geometry",
+      "value": [119.0, 17.0]
+    },
+    {
+      "key": "secureFilled.infinite",
+      "kind": "geometry",
+      "value": [119.0, 17.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "65c0fe013e7a6464a9b26b6964086a292a2c296b4cfab49a207d693b743a317f"
+  "source_sha256": "b1fdbf088a1fb2eee3ced3feb115f48abb5b7f935be6dd4367ef488575cd9851"
 }

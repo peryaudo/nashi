@@ -2,6 +2,11 @@
   "probe": "SwiftUI/TextFields/lucky_granite_ferry",
   "records": [
     {
+      "key": "faceAvailable",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "look.styles",
       "kind": "value",
       "value": [0, 0]
@@ -27,5 +32,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "52468ebe031f05423151d93bf357d5aa92831011781d6ec3b52632baf2704c41"
+  "source_sha256": "0d1c2e02a6ca04f5e5e41856691a7242730e0d4512e7615ef5490f1e72c7fb77"
 }

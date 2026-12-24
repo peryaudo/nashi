@@ -2,6 +2,11 @@
   "probe": "SwiftUI/TextFields/placeholder_styled_prompt",
   "records": [
     {
+      "key": "faceAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "fields.count",
       "kind": "value",
       "value": 3
@@ -9,7 +14,7 @@
     {
       "key": "fields.0.frame",
       "kind": "geometry",
-      "value": [51.0, 399.666667, 300.0, 22.0]
+      "value": [51.0, 400.333333, 300.0, 22.0]
     },
     {
       "key": "fields.0.class",
@@ -39,7 +44,7 @@
     {
       "key": "fields.1.frame",
       "kind": "geometry",
-      "value": [51.0, 433.666667, 300.0, 34.666667]
+      "value": [51.0, 434.333333, 300.0, 33.666667]
     },
     {
       "key": "fields.1.class",
@@ -69,7 +74,7 @@
     {
       "key": "fields.2.frame",
       "kind": "geometry",
-      "value": [51.0, 480.333333, 300.0, 22.0]
+      "value": [51.0, 480.0, 300.0, 22.0]
     },
     {
       "key": "fields.2.class",
@@ -123,5 +128,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "91646c17d96cab2e08dff18185bb9109e34d5a457a7a0c5ff0c294fbdcecee7e"
+  "source_sha256": "a737867737909c358caa96a833a4998f06db5a252f1e2f04b9c110445433da2b"
 }
