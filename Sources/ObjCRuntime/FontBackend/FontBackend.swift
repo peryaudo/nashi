@@ -11,9 +11,11 @@ public final class FontFace: @unchecked Sendable {
     let face: OpaquePointer
     let font: OpaquePointer
     public let path: String
-    public let postScript: String
-    public let family: String
-    public let fullName: String
+    public private(set) var postScript: String
+    public private(set) var family: String
+    public private(set) var fullName: String
+    /// Whether the face answers to the names of a font it stands in for.
+    private(set) var isStandIn = false
     public let subfamily: String
     public let units: UInt32
     /// The face that serves ASCII digits in place of this one.
@@ -35,6 +37,12 @@ public final class FontFace: @unchecked Sendable {
     public func withDigits(of digits: FontFace) -> FontFace {
         guard digits.units == units else { nashiUnimplemented("UIFont.monospacedDigitSystemFont(ofSize:weight:)") }
         return FontFace(self, digitFace: digits)
+    }
+
+    // Called before the face is shared.
+    func standsFor(postScript: String, family: String, fullName: String) {
+        (self.postScript, self.family, self.fullName) = (postScript, family, fullName)
+        isStandIn = true
     }
 
     private static func isDigit(_ character: Character) -> Bool { ("0"..."9").contains(character) }
@@ -492,7 +500,7 @@ public enum SystemFontFaces {
     }
 
     // The face a setting names, else the one staged with the app; the path is the one tried.
-    private static func load(_ variable: String, bundled: String) -> (face: FontFace?, path: String) {
+    static func load(_ variable: String, bundled: String) -> (face: FontFace?, path: String) {
         if let value = getenv(variable) {
             let path = String(cString: value)
             guard !path.isEmpty else { fatalError("\(variable) is empty") }
@@ -561,7 +569,7 @@ public final class FontRegistry: Sendable {
     }
 
     public func lookup(_ name: String) -> FontFace? {
-        faces.withLock { faces in
+        let registered = faces.withLock { faces -> FontFace? in
             let key = name.lowercased()
             if let exact = faces[key] { return exact.face }
             let registered = faces.values.map(\.face)
@@ -570,6 +578,7 @@ public final class FontRegistry: Sendable {
             if let regular = family.first(where: { $0.subfamily.lowercased() == "regular" }) { return regular }
             return family.sorted(by: { $0.postScript < $1.postScript }).first
         }
+        return registered ?? NamedSystemFonts.face(named: name)
     }
 
     // Unregistering keeps a face listed (spec memo of UIFontDescriptor, P22), though no name finds it.

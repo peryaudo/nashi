@@ -326,6 +326,10 @@ BIZ UDGothic 1.05 (ThirdParty/biz-udgothic/):
   Regular and Bold; Copyright 2022 The BIZ UDGothic Project Authors;
   SIL Open Font License 1.1 (ThirdParty/biz-udgothic/LICENSE.txt).
 
+Zen Maru Gothic (ThirdParty/zen-maru-gothic/):
+  Regular; Copyright 2021 The Zen Maru Gothic Project Authors;
+  SIL Open Font License 1.1 (ThirdParty/zen-maru-gothic/LICENSE.txt).
+
 Test fonts (conformance/fonts/, not part of the product):
   BIZ UDGothic, Copyright 2022 The BIZ UDGothic Project Authors,
   SIL Open Font License 1.1 (conformance/fonts/OFL.txt).

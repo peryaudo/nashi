@@ -20,6 +20,7 @@ extension FontFace {
 
     /// The name table's entry `id`, in English when the table has it, else in its first language.
     public func nameEntry(_ id: UInt32) -> String? {
+        if isStandIn { return standInName(id) }
         var count: UInt32 = 0
         guard let entries = hb_ot_name_list_names(face, &count) else { return nil }
         let matching = UnsafeBufferPointer(start: entries, count: Int(count)).filter { $0.name_id == id }

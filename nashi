@@ -186,7 +186,7 @@ def nashi_inputs():
     for compiler in (flags["swiftc"], flags.get("clang"), "swift", "plutil"):
         if isinstance(compiler, str):
             inputs.add("program", compiler)
-    for fonts in ("liberation-fonts", "biz-udgothic"):
+    for fonts in ("liberation-fonts", "biz-udgothic", "zen-maru-gothic"):
         inputs.add("path", repository / "ThirdParty" / fonts)
     return inputs, flags
 
@@ -1767,7 +1767,7 @@ def copy_resource(path, bundle):
     taken = {entry.name.casefold() for entry in destination.iterdir()}
     if destination == bundle:
         taken |= {"info.plist", "nashicolors", "nashiimages", "nashiappicons", ".nashi-system-fonts",
-                  ".nashi-fallback-fonts"}
+                  ".nashi-fallback-fonts", ".nashi-named-fonts"}
     if path.name.casefold() in taken:
         raise ValueError(f"{path}: another resource has the bundle path {path.name}")
     if folder:
@@ -1811,7 +1811,8 @@ def stage_fonts(bundle):
     faces += [f"LiberationMono-{style}.ttf" for style in ("Regular", "Bold", "Italic", "BoldItalic")]
     for directory, source, filenames in (
             (".nashi-system-fonts", "liberation-fonts", faces),
-            (".nashi-fallback-fonts", "biz-udgothic", ["BIZUDGothic-Regular.ttf", "BIZUDGothic-Bold.ttf"])):
+            (".nashi-fallback-fonts", "biz-udgothic", ["BIZUDGothic-Regular.ttf", "BIZUDGothic-Bold.ttf"]),
+            (".nashi-named-fonts", "zen-maru-gothic", ["ZenMaruGothic-Regular.ttf"])):
         source = Path(__file__).resolve().parent / "ThirdParty" / source
         destination = bundle / directory
         destination.mkdir()

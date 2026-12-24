@@ -1931,3 +1931,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Implementation statuses: no key of an `api-docs` entry states one and no document orders any, so the driver takes no value for more complete than another. Two different values of a key stop. A key that states a status needs its order written in the driver's docstring first.
 - The four conflicts of `SwiftUI/NamedSystemFonts`, taken from the rebases of its branch, still stop: main had inserted entries before the line that the item rewrote, so neither text holds the other. Settling an insertion beside a rewritten line is not part of ADR-0340's rule, and an existing test keeps the touching case a conflict. ADR-0340's decision 5, the planner writing at the top, keeps the planner's own collision from recurring.
 - Rejected: a union of lists (it brings a removed name back); taking `true` over `false` as a status (no document says so).
+
+## ADR-0329 — Zen Maru Gothic stands for Hiragino Maru Gothic asked for by name
+
+- Purpose: draw a font of iOS that an app asks for by its PostScript name, where Nashi may not carry it (item `SwiftUI/NamedSystemFonts`; PROMPT.md §2.1.8).
+- Situation: the target app asks for Hiragino Maru Gothic ProN W4, a system font of iOS (https://developer.apple.com/fonts/system-fonts/).
+- Options: Zen Maru Gothic, M PLUS Rounded 1c (both OFL-1.1); Motoya L Maruberi (Apache-2.0, outside the item's choice of an OFL font).
+- Decision: vendor `ZenMaruGothic-Regular.ttf` and its license, unmodified, from google/fonts at a pinned commit (PROMPT.md §2.2 items 4, 6, 7): a round gothic with Latin, kana and Japanese kanji, maintained and widely used. Hiragino Maru Gothic ProN has the one weight W4, so one face is taken. `NamedSystemFonts.swift` holds the table by name; `nashi build` stages the file beside the executable as it does the system faces (ADR-0271), and `NASHI_NAMED_FONT_MARU_GOTHIC` names another file.
+- Consequence: glyphs and widths are not Apple's and are judged as system-font text is. A further font is one entry of the table and one vendored file.

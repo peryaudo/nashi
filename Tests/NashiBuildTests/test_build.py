@@ -678,6 +678,62 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_named_system_font_picture(self):
+        # docs/spec/SwiftUI/NamedSystemFonts.md.
+        with tempfile.TemporaryDirectory(prefix="nashi-named-fonts-") as scratch:
+            package = self.make_package(scratch)
+            shutil.copyfile(HERE / "NamedSystemFontsApp.swift", package / "Sources/MinimalApp/main.swift")
+            environment = {key: value for key, value in os.environ.items()
+                           if not key.startswith(("NASHI_SYSTEM_FONT_", "NASHI_NAMED_FONT_"))}
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
+                                        env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)
+
+            bundle = Path(command("build")["bundle"])
+            for name in ("ZenMaruGothic-Regular.ttf", "LICENSE.txt"):
+                self.assertEqual((bundle / ".nashi-named-fonts" / name).read_bytes(),
+                                 (REPOSITORY / "ThirdParty/zen-maru-gothic" / name).read_bytes())
+            session = command("run")["session"]
+            pid = int((package / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                image = Path(scratch) / "window.png"
+                command("screenshot", "-o", image)
+                pixel = png_pixels(image.read_bytes())
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
+            def ink(top):
+                # The dark pixels of the band 60 points high from `top`, at the device's scale of 3.
+                return {(x, y - top * 3) for y in range(top * 3, (top + 60) * 3) for x in range(0, 402 * 3)
+                        if max(pixel(x, y)) < 128}
+
+            def box(dots):
+                self.assertTrue(dots)
+                xs, ys = [x for x, _ in dots], [y for _, y in dots]
+                return min(xs) / 3, min(ys) / 3, (max(xs) + 1) / 3, (max(ys) + 1) / 3
+
+            field, system, line, hosted = (ink(top) for top in (100, 180, 260, 340))
+            boxes = [box(dots) for dots in (field, system, line, hosted)]
+            for (left, top, right, bottom) in boxes:
+                self.assertTrue(8 < top < 30 and 30 < bottom < 52, boxes)
+                self.assertTrue(100 < right - left < 180, boxes)
+            for left, *_ in boxes[:3]:
+                self.assertTrue(20 <= left < 30, boxes)
+            # The hosted text is centered in its 402 points.
+            self.assertAlmostEqual((boxes[3][0] + boxes[3][2]) / 2, 201, delta=3, msg=boxes)
+            self.assertAlmostEqual(boxes[0][0], boxes[2][0], delta=1, msg=boxes)
+            # UIKit, Core Text and SwiftUI draw one face, and it is not the system font's.
+            for other in (boxes[2], boxes[3]):
+                self.assertAlmostEqual(other[2] - other[0], boxes[0][2] - boxes[0][0], delta=1, msg=boxes)
+                self.assertAlmostEqual(other[3] - other[1], boxes[0][3] - boxes[0][1], delta=1, msg=boxes)
+            self.assertNotEqual(field, system)
+            # Nothing is drawn between the bands' texts.
+            for y in (90, 170, 250, 330, 420):
+                self.assertEqual([x for x in range(402 * 3) if max(pixel(x, y * 3)) < 128], [], y)
+
     def test_appearance_at_launch_and_changed_in_a_session(self):
         # docs/spec/NashiHost/SessionRequests.md, "Appearance".
         with tempfile.TemporaryDirectory(prefix="nashi-app-appearance-") as scratch:

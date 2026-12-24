@@ -2129,6 +2129,8 @@ class Runner:
         bundled = os.path.join(self.root, "ThirdParty", "liberation-fonts")
         environment["NASHI_SYSTEM_FONT_ITALIC"] = os.path.join(bundled, "LiberationSans-Italic.ttf")
         environment["NASHI_SYSTEM_FONT_BOLD_ITALIC"] = os.path.join(bundled, "LiberationSans-BoldItalic.ttf")
+        environment["NASHI_NAMED_FONT_MARU_GOTHIC"] = os.path.join(self.root, "ThirdParty", "zen-maru-gothic",
+                                                                   "ZenMaruGothic-Regular.ttf")
         environment.pop(DETERMINISTIC_HASHING, None)
         if self.pinned_hashing:
             environment[DETERMINISTIC_HASHING] = "1"

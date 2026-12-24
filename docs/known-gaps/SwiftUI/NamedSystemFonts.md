@@ -1,0 +1,24 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: SwiftUI/NamedSystemFonts
+
+The behavior this area covers is in [the memo](../../spec/SwiftUI/NamedSystemFonts.md). The following is not covered.
+
+## Cannot be matched
+
+- The glyphs and widths of Apple's fonts. Zen Maru Gothic stands for Hiragino Maru Gothic ProN.
+
+## Not covered
+
+- Fonts of iOS other than `HiraMaruProN-W4`: `UIFont(name:size:)` gives nil for them, `Font.custom` the system font
+  and `CTFontCreateWithName` the substitute for the system font.
+- The font by its family or full name.
+- The font in lists: `UIFont.familyNames`, `UIFont.fontNames(forFamilyName:)`,
+  `CTFontManagerCopyAvailablePostScriptNames`, `CTFontManagerCopyAvailableFontFamilyNames`, and descriptors matched
+  by family.
+- Characters Zen Maru Gothic lacks, such as emoji: no other face serves them, and laying them out traps, as for
+  any font but the system font.
+- Metrics beyond names and sizes (bounding box, underline, traits and tables) are Zen Maru Gothic's.
+
+## Traps
+
+- `CTFontCopyName` for a key other than the family, full and PostScript names (`CTFontCopyName(_:_:)`).
