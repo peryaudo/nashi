@@ -37,3 +37,4 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ShapeKinds.md)
 - `circle_unbounded`: the record `textColumnFrames` alone, where the second view's top and height differ by 9.74 points (447.70 and 93.30 recorded, 457.44 and 83.56 on the target). The default stack
   spacing between a text in a custom font and a shape is 16.4 points on the target and 6.7 on the oracle, which is `SwiftUI/TextStackSpacing`; see [Text](Text.md) under "Stack spacing beside a view that
   is not text". A stack of spacing zero would measure the `fixedSize` sizes without it.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeKinds.swift`:411: Path.contains for a path built from lines, for a point outside the shape but inside its bounding box, level with a vertex that only one side of the shape has and where the boundary continues in the same vertical direction.
