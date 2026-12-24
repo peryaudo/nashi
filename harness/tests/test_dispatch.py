@@ -51,7 +51,7 @@ COPIED = ["harness/origin_worktrees.py", "harness/run_reaper.py", "harness/long_
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 NAME_LINT = "harness/holdout-names-check"
 REPAIR_LINT = "tools/claudemd-check"
-TRACE_LINTS = (REPAIR_LINT, "tools/readme-check", LINTS[0], LINTS[2])
+TRACE_LINTS = (REPAIR_LINT, "tools/readme-check", *LINTS)
 ITEM = "Foundation/Demo"
 # The path of a file in the holdout that does not exist, put together here so that this file names none.
 HELD = "/".join(["conformance", "holdout", "Demo", "Zed", "zz_none.swift"])

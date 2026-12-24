@@ -54,8 +54,9 @@ LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tool
 # gen-registry 3.9, target-areas 0.6, api-docs-check 0.1, goldens 4.7,
 # clone-apps 0.1, readme-check 0.1, holdout-names-check 0.3, similarity 0.2,
 # integrity 9.3 with a warm build (builds swift-decls before scanning).
+# The license check takes 75 s of processor time and runs early all the same: a missing notice it
+# found only at landing cost four landings of 35 minutes or more on 2026-12-23.
 LAND_ONLY_LINTS = (
-    LICENSE,            # 29.7 s to scan tracked files.
     "tools/hook-test",  # 129.4 s to run the hook subprocess cases.
 )
 # The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.
