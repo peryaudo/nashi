@@ -104,5 +104,17 @@ func probe_SwiftUI_TextModifiers_truncation_explicit_breaks(_ r: Recorder) {
         layout(r, key, Text(verbatim: "abcd\nab\nabcdefgh").measured("text").lineLimit(2)
             .frame(width: width, alignment: .leading).font(gothic(20)))
     }
+    // The first paragraph fits and only the later one is left out, under each mode.
+    for (key, mode) in [("head", Text.TruncationMode.head), ("middle", .middle), ("tail", .tail)] {
+        layout(r, "later_" + key, Text(verbatim: "abcd\nefgh").measured("text").lineLimit(1).truncationMode(mode)
+            .frame(width: 200, alignment: .leading).font(sans(20)))
+    }
+    layout(r, "candidates", VStack(alignment: .leading, spacing: 0) {
+        Text(verbatim: "abcd").measured("alone").fixedSize()
+        Text(verbatim: "abcd\u{2026}").measured("after_first").fixedSize()
+        Text(verbatim: "\u{2026}abcd").measured("before_first").fixedSize()
+        Text(verbatim: "efgh").measured("second").fixedSize()
+        Text(verbatim: "\u{2026}efgh").measured("before_second").fixedSize()
+    }.font(sans(20)))
     }
 }

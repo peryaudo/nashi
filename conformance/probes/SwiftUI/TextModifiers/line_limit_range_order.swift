@@ -108,5 +108,13 @@ func probe_SwiftUI_TextModifiers_line_limit_range_order(_ r: Recorder) {
     let short = Text(verbatim: "a").measured("text")
     layout(r, "lower_in_one", short.lineLimit(3...).lineLimit(1).font(gothic(20)))
     layout(r, "one_in_lower", short.lineLimit(1).lineLimit(3...).font(gothic(20)))
+    // A limit below an outer lower bound: the baselines tell how many lines are drawn in the reserved height.
+    let four = Text(verbatim: "a\nb\nc\nd").lineLimit(1).lineLimit(3...)
+    for (key, alignment) in [("first", VerticalAlignment.firstTextBaseline), ("last", .lastTextBaseline)] {
+        layout(r, key + "_baseline", HStack(alignment: alignment, spacing: 0) {
+            four.measured("text")
+            Text(verbatim: "z").font(gothic(35)).measured("other")
+        }.font(gothic(20)))
+    }
     }
 }

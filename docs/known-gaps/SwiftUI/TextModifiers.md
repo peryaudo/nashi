@@ -22,6 +22,8 @@ declaration on the target unless it says "declared". Pages are under https://dev
 - Single pixels of lines and glyphs beyond PROMPT.md §7.6.
 - The dot and dash patterns' stroke lengths, which no source gives.
 - The modifiers on texts the system draws itself: navigation and tab titles and the labels of pickers and search fields.
+- The accessibility label of a text under `textCase`: the target gives the text as written. The oracle records no label of a `Text` in a probe's
+  host window; a recording of an app under an accessibility client could settle it.
 
 The general text gaps are in [Text](Text.md); its entries on truncation, line limits, scaling, fixed size, case, kerning, underline and
 strikethrough are taken up by this area.

@@ -160,16 +160,22 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
   (`selection_*`).
 - E1. The defaults are `nil`, 0, 1, `tail` and `nil` (`environment_default_values`).
 
+## Asked, not yet recorded
+
+- A limit below an outer lower bound on a text with more lines than the limit: the target shows the limit's lines and reserves the lower bound's
+  height. `line_limit_range_order` reads the first and last baselines and the height under `lineLimit(1).lineLimit(3...)`.
+- Head and middle truncation where the shown paragraph fits and only later ones are left out: the target puts the ellipsis before the text under
+  `head` and after it under `middle`. `truncation_explicit_breaks` reads the width under each mode beside candidate strings.
+
 ## Not probed
 
-- A limit below a lower bound on a text with more lines than the limit: the target shows the limit's lines and reserves the lower bound's height.
-  A probe would record the lines drawn under `lineLimit(1).lineLimit(2...4)`, read from the baselines.
 - `reservesSpace: false` after an outer lower bound, and `...b` after one: the target leaves the lower bound.
 - A reserved height under a proposed height smaller than it: the target keeps the reserved height.
 - A word wider than the line under a scale factor and no line limit: the target takes a size at which it breaks inside the word.
 - Kerning under a scale factor (the target does not scale it), and kerning of a ligature font.
-- Head and middle truncation where the cut paragraph fits and only later paragraphs are left out.
 - The strokes of the dashed and dotted patterns (the target takes dashes of three and gaps of one line thickness), and the places of both lines in
   other fonts and sizes, the system font among them.
-- The accessibility label of a text under `textCase`: the target reads the text as written.
+- The accessibility label of a text under `textCase`: the target reads the text as written. No probe can record it: in a host window without an
+  accessibility client a `Text` gives no element and no label (`SwiftUI/AccessibilityModifiers/carrier_text`, "Host-window answers" of
+  [AccessibilityModifiers](AccessibilityModifiers.md)). A recording of an app under a client, as that memo's, could settle it.
 - Non-finite spacing and kerning: the target takes 0.
