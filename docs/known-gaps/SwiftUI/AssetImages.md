@@ -23,6 +23,9 @@ these names is declared on the target. The names are on https://developer.apple.
   (`Image.interpolation(_:) .high reducing`). The records give the filter at the factors 2, 20 to 7 and 10 only, not
   how its width follows the factor ([the memo](../../spec/SwiftUI/AssetImages.md), A17).
 
+- `named_template_and_original`: `View.tint(_:)` above a `NavigationStack` and on a `NavigationLink` traps
+  ([Shapes](Shapes.md)).
+
 ## Not covered inside the goal
 
 - The accessibility label of an image made by name and its localization.
@@ -31,4 +34,7 @@ these names is declared on the target. The names are on https://developer.apple.
 - HEIC files, and the catalog contents `nashi build` diagnoses: symbol and vector sets, other idioms, gamuts and
   appearances ([Resources](../../spec/nashi/Resources.md)).
 - `interpolation(.none)` with cap insets or tiling traps.
+- A resampled image of more than 67,108,864 device pixels is filtered as an image view filters it; `.none` traps there.
+- Finding an image set in a bundle other than the main one is not recorded on iOS: `nashi build` makes no second bundle
+  with a catalog (a local package with resources is not supported).
 - Feedback that does not come to rest, and degenerate input (empty images, zero, negative or non-finite ratios).

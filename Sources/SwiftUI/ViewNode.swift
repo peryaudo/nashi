@@ -51,6 +51,7 @@ internal import NashiRuntime
     var isHidden = false
     var isImage = false
     var shapePathInput: (revision: Int, rect: CGRect, path: Path)?
+    var imageRaster: ImageRaster?
     var environmentInput: EnvironmentValues?
     var environmentOutput: EnvironmentValues?
     var modifierContent: (any View)?

@@ -51,7 +51,7 @@ extension Image: LayoutView {
             return CGSize(width: dimension(offer.width, ideal: intrinsic.width), height: dimension(offer.height, ideal: intrinsic.height))
         }, draw: { rect, _ in
             engine.accessibility.image(in: rect)
-            self.draw(rendered, in: rect, engine: engine, environment: environment)
+            self.draw(rendered, of: image, in: rect, engine: engine, node: node, environment: environment)
             return [:]
         }).textless()
     }

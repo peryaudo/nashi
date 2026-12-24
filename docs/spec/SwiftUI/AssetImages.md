@@ -169,7 +169,8 @@ scale 3:
 
 - A19. An image with no explicit mode (an automatic `UIImage`, and after `renderingMode(nil)`) in the label of a
   `Button` or a `NavigationLink`: its own pixels, or a template in the tint; and the same for an `alwaysOriginal`
-  `UIImage` (`named_template_and_original`, whose name is from an earlier form).
+  `UIImage` (`named_template_and_original`, whose name is from an earlier form). Recorded: all of them draw their own
+  pixels, in both controls, under a tint.
 
 ### Lookup by name
 
@@ -220,6 +221,10 @@ scale 3:
 
 ## Not probed
 
+- A found image made by name under `resizable()`, `scaledToFit()`, `scaledToFill()`, `aspectRatio(_:contentMode:)` and
+  `interpolation(_:)` has its lines in `Tests/AssetImagesApp`; its recording has to answer them.
+- An image set found in a bundle other than the main one. It takes a second bundle with a catalog Xcode compiled, which
+  `nashi build` does not make; the target looks in that bundle as it does in the main one.
 - A catalog set with no intent or the original intent in the label of a control: the probes' host has no catalog, and
   the app has no control. Lines of an app that draws `Tile` and `Kept` in a `Button` and a `NavigationLink` would
   settle it. A19 asks the same of an automatic `UIImage`, which is not known to answer for a set.
