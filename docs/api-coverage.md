@@ -13,14 +13,16 @@ Unattributed member references excluded: 716367.
 | Combine | 3070 | 2921 | 2872 | 98.3% | 26/28 | 92.8% |
 | CoreFoundation | 22 | 21 | 21 | 100.0% | 7/7 | 100.0% |
 | CoreGraphics | 15200 | 14476 | 14476 | 100.0% | 15/15 | 100.0% |
-| CoreText | 53 | 51 | 45 | 88.2% | 3/6 | 50.0% |
+| CoreText | 53 | 51 | 51 | 100.0% | 6/6 | 100.0% |
+| DeviceCheck | 19 | 19 | 19 | 100.0% | 4/4 | 100.0% |
 | Dispatch | 0 | 0 | 0 | N/A | 0/0 | N/A |
 | Foundation | 76348 | 72558 | 72558 | 100.0% | 191/191 | 100.0% |
 | ImageIO | 171 | 163 | 163 | 100.0% | 20/20 | 100.0% |
-| QuartzCore | 47 | 45 | 45 | 100.0% | 4/4 | 100.0% |
+| Network | 23 | 22 | 22 | 100.0% | 3/3 | 100.0% |
+| QuartzCore | 424 | 403 | 403 | 100.0% | 24/24 | 100.0% |
 | SwiftData | 447 | 425 | 389 | 91.5% | 15/21 | 71.4% |
 | SwiftUI | 73544 | 69891 | 17672 | 25.2% | 25/98 | 25.5% |
-| UIKit | 28625 | 27197 | 18231 | 67.0% | 87/170 | 51.1% |
+| UIKit | 32174 | 30569 | 22180 | 72.5% | 117/191 | 61.2% |
 | UserNotifications | 404 | 384 | 247 | 64.3% | 6/13 | 46.1% |
 
 ## Combine
@@ -46,13 +48,15 @@ None.
 
 ## CoreText
 
-Unimplemented rows in the top 95% (3).
+Unimplemented rows in the top 95% (0).
 
-| Reference | Kind | Count | Cause |
-|---|---|---:|---|
-| CTFontCreateWithName | types | 2 | CoreText/LineMeasure: an unimplemented trap names CTFontCreateWithName(_:_:_:) |
-| CTFontCreateWithName.init(_:_:_:) | members | 2 | CoreText/LineMeasure: an unimplemented trap names CTFontCreateWithName(_:_:_:) |
-| CTFontManagerRegisterFontsForURL | types | 2 | CoreText/LineMeasure: an unimplemented trap names CTFontManagerRegisterFontsForURL(_:_:_:) |
+None.
+
+## DeviceCheck
+
+Unimplemented rows in the top 95% (0).
+
+None.
 
 ## Dispatch
 
@@ -67,6 +71,12 @@ Unimplemented rows in the top 95% (0).
 None.
 
 ## ImageIO
+
+Unimplemented rows in the top 95% (0).
+
+None.
+
+## Network
 
 Unimplemented rows in the top 95% (0).
 
@@ -173,18 +183,16 @@ Unimplemented rows in the top 95% (73).
 
 ## UIKit
 
-Unimplemented rows in the top 95% (83).
+Unimplemented rows in the top 95% (74).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
 | UILabel | types | 1496 | UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
-| UIApplication | types | 1135 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
-| UIApplication.shared | members | 648 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
-| UIBarButtonItem | types | 533 | UIKit/UIBarButtonItem: area is not listed in conformance/TARGET_AREAS.txt |
+| NSLayoutConstraint | types | 1461 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint is not listed in conformance/PASSING.txt |
+| NSLayoutConstraint.activate(_:) | members | 905 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint is not listed in conformance/PASSING.txt |
 | UITextField | types | 285 | UIKit/UITextField: area is not listed in conformance/TARGET_AREAS.txt |
 | UILabel.lens | members | 262 | No area: no api-docs entry |
 | UITextView | types | 237 | UIKit/UITextView: area is not listed in conformance/TARGET_AREAS.txt |
-| UITraitCollection | types | 216 | UIKit/UITraitCollection: area is not listed in conformance/TARGET_AREAS.txt |
 | UILabel.init() | members | 178 | UIKit/UILabel: an unimplemented trap names UILabel.init(coder:)<br>UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
 | UIWindowScene | types | 178 | UIKit/UIWindowScene: area is not listed in conformance/TARGET_AREAS.txt |
 | UILabel.init(frame:) | members | 174 | UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
@@ -196,62 +204,56 @@ Unimplemented rows in the top 95% (83).
 | UIControl | types | 139 | UIKit/UIControl: area is not listed in conformance/TARGET_AREAS.txt |
 | UIScreen | types | 137 | UIKit/UIScreen: area is not listed in conformance/TARGET_AREAS.txt |
 | UIScene | types | 129 | UIKit/UIScene: area is not listed in conformance/TARGET_AREAS.txt |
+| UIContentSizeCategory | types | 127 | UIKit/UIContentSizeCategory: api-docs names no compile probe<br>UIKit/UIContentSizeCategory: area is not listed in conformance/TARGET_AREAS.txt |
 | UIScreen.main | members | 126 | UIKit/UIScreen: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.animate(withDuration:) | members | 114 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
-| UIImpactFeedbackGenerator | types | 101 | UIKit/UIImpactFeedbackGenerator: area is not listed in conformance/TARGET_AREAS.txt |
-| UIImpactFeedbackGenerator.init(style:) | members | 95 | UIKit/UIImpactFeedbackGenerator: an unimplemented trap names UIImpactFeedbackGenerator.init(style:)<br>UIKit/UIImpactFeedbackGenerator: area is not listed in conformance/TARGET_AREAS.txt |
-| UIBarButtonItem.init(title:style:target:action:) | members | 91 | No area: no api-docs entry |
 | UIControl.Event | types | 76 | No area: no api-docs entry |
-| UIBarButtonItem.init(image:style:target:action:) | members | 74 | No area: no api-docs entry |
 | UIEvent | types | 70 | UIKit/UIEvent: area is not listed in conformance/TARGET_AREAS.txt |
+| UIContentSizeCategory.didChangeNotification | members | 69 | No area: no api-docs entry |
 | UITouch | types | 63 | UIKit/UITouch: area is not listed in conformance/TARGET_AREAS.txt |
-| UIUserInterfaceStyle | types | 62 | UIKit/UITraitCollection: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UITraitCollection: its compile probe UIKit/TraitStyleInventory/compile_type_UIUserInterfaceStyle is not listed in conformance/PASSING.txt |
+| UIUserInterfaceStyle | types | 62 | UIKit/UITraitCollection: its compile probe UIKit/TraitStyleInventory/compile_type_UIUserInterfaceStyle is not listed in conformance/PASSING.txt |
 | UIGestureRecognizerDelegate | types | 61 | UIKit/UIGestureRecognizerDelegate: area is not listed in conformance/TARGET_AREAS.txt |
-| UIApplication.didEnterBackgroundNotification | members | 60 | No area: no api-docs entry |
-| UIBarButtonItem.init(barButtonSystemItem:target:action:) | members | 59 | No area: no api-docs entry |
-| UIApplication.willEnterForegroundNotification | members | 57 | No area: no api-docs entry |
+| UILayoutPriority | types | 55 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_UILayoutPriority is not listed in conformance/PASSING.txt |
 | UINavigationBarAppearance | types | 45 | UIKit/UINavigationBarAppearance: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextFieldDelegate | types | 44 | UIKit/UITextFieldDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.animate(withDuration:delay:options:) | members | 44 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
-| UIApplication.didBecomeActiveNotification | members | 43 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
 | UISearchBar | types | 42 | UIKit/UISearchBar: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UISearchBar: its compile probe UIKit/UISearchBar/compile_UISearchBar is not listed in conformance/PASSING.txt |
-| UIBarButtonItem.init(customView:) | members | 41 | No area: no api-docs entry |
 | UIControl.Event.valueChanged | members | 40 | No area: no api-docs entry |
 | UIImage.init(systemName:withConfiguration:) | members | 39 | UIKit/UIImage: an unimplemented trap names UIImage.init(systemName:withConfiguration:) |
-| UIFontDescriptor | types | 38 | UIKit/UIFontDescriptor: area is not listed in conformance/TARGET_AREAS.txt |
 | UINavigationBarAppearance.init() | members | 38 | UIKit/UINavigationBarAppearance: an unimplemented trap names UINavigationBarAppearance.init()<br>UIKit/UINavigationBarAppearance: area is not listed in conformance/TARGET_AREAS.txt |
 | UINavigationController.init() | members | 37 | UIKit/UINavigationController: an unimplemented trap names UINavigationController.init(coder:)<br>UIKit/UINavigationController: an unimplemented trap names UINavigationController.init(navigationBarClass:toolbarClass:) |
 | UIView.animate(withDuration:animations:) | members | 37 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:) |
-| UIApplication.LaunchOptionsKey | types | 36 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
 | UISceneSession | types | 36 | UIKit/UISceneSession: area is not listed in conformance/TARGET_AREAS.txt |
 | UIScrollViewDelegate | types | 35 | UIKit/UIScrollViewDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UIRefreshControl | types | 33 | UIKit/UIRefreshControl: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIRefreshControl: its compile probe UIKit/UIRefreshControl/compile_UIRefreshControl is not listed in conformance/PASSING.txt |
 | UIView.animate(withDuration:delay:options:animations:completion:) | members | 33 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:) |
+| UIFont.init(descriptor:size:) | members | 32 | UIKit/UIFontTextStyles: an unimplemented trap names UIFont.init(descriptor:size:) |
 | UIScene.ConnectionOptions | types | 32 | UIKit/UIScene: area is not listed in conformance/TARGET_AREAS.txt |
-| UIApplication.willResignActiveNotification | members | 30 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
+| NSLayoutConstraint.deactivate(_:) | members | 31 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint is not listed in conformance/PASSING.txt |
 | UISceneConfiguration | types | 30 | UIKit/UISceneConfiguration: area is not listed in conformance/TARGET_AREAS.txt |
+| NSLayoutConstraint.Axis | types | 29 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums is not listed in conformance/PASSING.txt |
 | UIView.animate(withDuration:animations:completion:) | members | 29 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:completion:) |
+| UIBackgroundTaskIdentifier | types | 26 | UIKit/UIBackgroundTaskIdentifier: area is not listed in conformance/TARGET_AREAS.txt |
 | UIResponder.keyboardWillHideNotification | members | 26 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.performWithoutAnimation() | members | 26 | UIKit/UIView: an unimplemented trap names UIView.performWithoutAnimation(_:) |
-| UIApplication.openSettingsURLString | members | 25 | UIKit/UIApplication: an unimplemented trap names UIApplication.openSettingsURLString<br>UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
-| UINotificationFeedbackGenerator | types | 25 | UIKit/UINotificationFeedbackGenerator: area is not listed in conformance/TARGET_AREAS.txt |
-| UITraitCollection.init(preferredContentSizeCategory:) | members | 25 | No area: no api-docs entry |
 | UIScrollView.init() | members | 24 | UIKit/UIScrollView: an unimplemented trap names UIScrollView.init(coder:) |
 | UIApplicationDelegate | types | 23 | UIKit/UIApplicationDelegate: area is not listed in conformance/TARGET_AREAS.txt |
-| UITraitCollection.init(userInterfaceStyle:) | members | 23 | UIKit/UITraitCollection: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UITraitCollection: its compile probe UIKit/TraitStyleInventory/compile_UITraitCollection_init_userInterfaceStyle is not listed in conformance/PASSING.txt |
+| UITraitCollection.init(userInterfaceStyle:) | members | 23 | UIKit/UITraitCollection: its compile probe UIKit/TraitStyleInventory/compile_UITraitCollection_init_userInterfaceStyle is not listed in conformance/PASSING.txt |
 | UIControl.State | types | 21 | No area: no api-docs entry |
+| UILayoutGuide | types | 21 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_UILayoutGuide is not listed in conformance/PASSING.txt |
 | UIView.animate(withDuration:delay:options:animations:) | members | 21 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIResponder.keyboardFrameEndUserInfoKey | members | 20 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextField.lens | members | 20 | No area: no api-docs entry |
 | UIWindowSceneDelegate | types | 20 | UIKit/UIWindowSceneDelegate: area is not listed in conformance/TARGET_AREAS.txt |
-| UIBarButtonItem.lens | members | 19 | No area: no api-docs entry |
-| UINotificationFeedbackGenerator.init() | members | 19 | UIKit/UINotificationFeedbackGenerator: an unimplemented trap names UINotificationFeedbackGenerator.init()<br>UIKit/UINotificationFeedbackGenerator: area is not listed in conformance/TARGET_AREAS.txt |
+| NSLayoutConstraint.init(item:attribute:relatedBy:toItem:attribute:multiplier:constant:) | members | 19 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint is not listed in conformance/PASSING.txt |
 | UIImage.SymbolConfiguration.init(weight:) | members | 18 | No area: no api-docs entry |
 | UITextAutocapitalizationType | types | 18 | UIKit/UITextAutocapitalizationType: area is not listed in conformance/TARGET_AREAS.txt |
 | UIBackgroundFetchResult | types | 17 | UIKit/UIBackgroundFetchResult: area is not listed in conformance/TARGET_AREAS.txt |
 | UIImage.SymbolConfiguration.init(pointSize:weight:) | members | 17 | No area: no api-docs entry |
+| UILayoutPriority.init(_:) | members | 17 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_UILayoutPriority is not listed in conformance/PASSING.txt |
 | UIOpenURLContext | types | 17 | UIKit/UIOpenURLContext: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextView.init() | members | 17 | UIKit/UITextView: an unimplemented trap names UITextView.init(coder:)<br>UIKit/UITextView: an unimplemented trap names UITextView.init(frame:)<br>UIKit/UITextView: area is not listed in conformance/TARGET_AREAS.txt |
+| NSLayoutConstraint.Axis.vertical | members | 16 | UIKit/LayoutConstraints: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/LayoutConstraints: its compile probe UIKit/LayoutConstraints/compile_NSLayoutConstraint_enums is not listed in conformance/PASSING.txt |
 | UIControl.Event.editingChanged | members | 16 | No area: no api-docs entry |
 | UIImage.SymbolConfiguration.init(paletteColors:) | members | 16 | No area: no api-docs entry |
 | UIImage.init(named:in:with:) | members | 16 | UIKit/UIImage: an unimplemented trap names UIImage.init(named:in:with:) |
@@ -259,7 +261,6 @@ Unimplemented rows in the top 95% (83).
 | UIResponder.keyboardWillShowNotification | members | 16 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) | members | 16 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIWindow.init(windowScene:) | members | 16 | UIKit/UIWindow: area is not listed in conformance/TARGET_AREAS.txt |
-| UIKeyboardType | types | 15 | UIKit/UIKeyboardType: area is not listed in conformance/TARGET_AREAS.txt |
 
 ## UserNotifications
 

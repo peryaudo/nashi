@@ -1,11 +1,11 @@
 {
  "holdout_total": {
-  "fail": 169,
+  "fail": 184,
   "no_golden": 0,
-  "pass": 10302,
-  "quarantined": 2,
-  "total": 10484,
-  "trap": 11
+  "pass": 10676,
+  "quarantined": 4,
+  "total": 10872,
+  "trap": 8
  },
  "modules": {
   "Combine": {
@@ -468,16 +468,16 @@
       "trap": 0
      },
      "public": {
-      "fail": 2,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 38,
+      "pass": 40,
       "quarantined": 0,
       "total": 40,
       "trap": 0
      }
     }
    },
-   "fail": 2,
+   "fail": 0,
    "holdout": {
     "fail": 0,
     "no_golden": 0,
@@ -487,7 +487,7 @@
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 38,
+   "pass": 40,
    "quarantined": 0,
    "total": 40,
    "trap": 0
@@ -554,17 +554,17 @@
     "CGColor": {
      "build": "target",
      "holdout": {
-      "fail": 24,
+      "fail": 23,
       "no_golden": 0,
-      "pass": 51,
+      "pass": 52,
       "quarantined": 0,
       "total": 75,
       "trap": 0
      },
      "public": {
-      "fail": 98,
+      "fail": 91,
       "no_golden": 0,
-      "pass": 243,
+      "pass": 250,
       "quarantined": 0,
       "total": 341,
       "trap": 0
@@ -573,11 +573,11 @@
     "CGContext": {
      "build": "target",
      "public": {
-      "fail": 11,
+      "fail": 2,
       "no_golden": 0,
-      "pass": 71,
+      "pass": 82,
       "quarantined": 0,
-      "total": 82,
+      "total": 84,
       "trap": 0
      }
     },
@@ -592,9 +592,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 7,
+      "fail": 4,
       "no_golden": 0,
-      "pass": 360,
+      "pass": 363,
       "quarantined": 0,
       "total": 367,
       "trap": 0
@@ -670,30 +670,30 @@
       "trap": 0
      },
      "public": {
-      "fail": 10,
+      "fail": 11,
       "no_golden": 0,
-      "pass": 303,
+      "pass": 315,
       "quarantined": 0,
-      "total": 329,
-      "trap": 16
+      "total": 332,
+      "trap": 6
      }
     },
     "EdgeCoverage": {
      "build": "target",
      "holdout": {
-      "fail": 7,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 8,
+      "pass": 14,
       "quarantined": 0,
       "total": 15,
       "trap": 0
      },
      "public": {
-      "fail": 20,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 36,
+      "pass": 62,
       "quarantined": 0,
-      "total": 56,
+      "total": 63,
       "trap": 0
      }
     },
@@ -727,12 +727,12 @@
       "trap": 0
      },
      "public": {
-      "fail": 8,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 261,
+      "pass": 281,
       "quarantined": 0,
-      "total": 274,
-      "trap": 5
+      "total": 282,
+      "trap": 1
      }
     },
     "ImageDrawing": {
@@ -754,22 +754,41 @@
       "trap": 0
      }
     },
-    "PathDerived": {
+    "LayersAndConsumers": {
      "build": "target",
      "holdout": {
-      "fail": 10,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 73,
+      "pass": 12,
       "quarantined": 0,
-      "total": 83,
+      "total": 13,
       "trap": 0
      },
      "public": {
-      "fail": 36,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 308,
+      "pass": 60,
       "quarantined": 0,
-      "total": 344,
+      "total": 60,
+      "trap": 0
+     }
+    },
+    "PathDerived": {
+     "build": "target",
+     "holdout": {
+      "fail": 8,
+      "no_golden": 0,
+      "pass": 79,
+      "quarantined": 0,
+      "total": 87,
+      "trap": 0
+     },
+     "public": {
+      "fail": 31,
+      "no_golden": 0,
+      "pass": 329,
+      "quarantined": 0,
+      "total": 360,
       "trap": 0
      }
     },
@@ -807,34 +826,34 @@
      "holdout": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 44,
+      "pass": 46,
       "quarantined": 0,
       "total": 46,
-      "trap": 2
+      "trap": 0
      },
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 204,
+      "pass": 206,
       "quarantined": 0,
       "total": 207,
-      "trap": 3
+      "trap": 1
      }
     },
     "Shadows": {
      "build": "target",
      "holdout": {
-      "fail": 2,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 41,
+      "pass": 43,
       "quarantined": 0,
       "total": 43,
       "trap": 0
      },
      "public": {
-      "fail": 13,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 173,
+      "pass": 186,
       "quarantined": 0,
       "total": 186,
       "trap": 0
@@ -860,23 +879,99 @@
      }
     }
    },
-   "fail": 232,
+   "fail": 169,
    "holdout": {
-    "fail": 45,
+    "fail": 35,
     "no_golden": 0,
-    "pass": 936,
+    "pass": 965,
     "quarantined": 0,
-    "total": 983,
-    "trap": 2
+    "total": 1000,
+    "trap": 0
    },
    "no_golden": 0,
-   "pass": 4777,
+   "pass": 4952,
    "quarantined": 0,
-   "total": 5034,
-   "trap": 25
+   "total": 5130,
+   "trap": 9
   },
   "CoreText": {
    "areas": {
+    "FontDescriptors": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 17,
+      "quarantined": 0,
+      "total": 17,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 78,
+      "quarantined": 0,
+      "total": 79,
+      "trap": 1
+     }
+    },
+    "FontMetrics": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 17,
+      "quarantined": 0,
+      "total": 17,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 75,
+      "quarantined": 0,
+      "total": 78,
+      "trap": 3
+     }
+    },
+    "FontRegistration": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 17,
+      "quarantined": 0,
+      "total": 17,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 60,
+      "quarantined": 0,
+      "total": 60,
+      "trap": 0
+     }
+    },
+    "LineDrawing": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 16,
+      "quarantined": 0,
+      "total": 16,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 80,
+      "quarantined": 0,
+      "total": 80,
+      "trap": 0
+     }
+    },
     "LineMeasure": {
      "build": "target",
      "holdout": {
@@ -890,26 +985,120 @@
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 138,
+      "pass": 139,
       "quarantined": 0,
-      "total": 138,
+      "total": 139,
+      "trap": 0
+     }
+    },
+    "LinePositions": {
+     "build": "target",
+     "holdout": {
+      "fail": 2,
+      "no_golden": 0,
+      "pass": 18,
+      "quarantined": 0,
+      "total": 20,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 80,
+      "quarantined": 0,
+      "total": 80,
+      "trap": 0
+     }
+    },
+    "Truncation": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 12,
+      "quarantined": 0,
+      "total": 12,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 60,
+      "quarantined": 0,
+      "total": 60,
+      "trap": 0
+     }
+    },
+    "Typesetter": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 19,
+      "quarantined": 0,
+      "total": 20,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 80,
+      "quarantined": 0,
+      "total": 80,
       "trap": 0
      }
     }
    },
    "fail": 0,
    "holdout": {
-    "fail": 1,
+    "fail": 4,
     "no_golden": 0,
-    "pass": 16,
+    "pass": 132,
     "quarantined": 0,
-    "total": 17,
+    "total": 136,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 138,
+   "pass": 652,
    "quarantined": 0,
-   "total": 138,
+   "total": 656,
+   "trap": 4
+  },
+  "DeviceCheck": {
+   "areas": {
+    "AppAttest": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 5,
+      "quarantined": 0,
+      "total": 5,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 20,
+      "quarantined": 0,
+      "total": 20,
+      "trap": 0
+     }
+    }
+   },
+   "fail": 0,
+   "holdout": {
+    "fail": 0,
+    "no_golden": 0,
+    "pass": 5,
+    "quarantined": 0,
+    "total": 5,
+    "trap": 0
+   },
+   "no_golden": 0,
+   "pass": 20,
+   "quarantined": 0,
+   "total": 20,
    "trap": 0
   },
   "Dispatch": {
@@ -1540,6 +1729,25 @@
       "pass": 442,
       "quarantined": 0,
       "total": 442,
+      "trap": 0
+     }
+    },
+    "NSCacheLimits": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 4,
+      "quarantined": 0,
+      "total": 4,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 20,
+      "quarantined": 0,
+      "total": 20,
       "trap": 0
      }
     },
@@ -2403,15 +2611,15 @@
    "holdout": {
     "fail": 54,
     "no_golden": 0,
-    "pass": 6239,
+    "pass": 6243,
     "quarantined": 1,
-    "total": 6294,
+    "total": 6298,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 30004,
+   "pass": 30024,
    "quarantined": 1,
-   "total": 30191,
+   "total": 30211,
    "trap": 2
   },
   "ImageIO": {
@@ -2419,59 +2627,115 @@
     "ImageDestination": {
      "build": "target",
      "holdout": {
-      "fail": 13,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 39,
+      "pass": 51,
       "quarantined": 0,
       "total": 52,
       "trap": 0
      },
      "public": {
-      "fail": 61,
+      "fail": 6,
       "no_golden": 0,
-      "pass": 388,
+      "pass": 447,
       "quarantined": 0,
-      "total": 451,
+      "total": 455,
       "trap": 2
      }
     },
     "ImageSource": {
      "build": "target",
      "holdout": {
-      "fail": 4,
+      "fail": 2,
       "no_golden": 0,
-      "pass": 86,
+      "pass": 88,
       "quarantined": 0,
       "total": 92,
       "trap": 2
      },
      "public": {
-      "fail": 19,
+      "fail": 7,
       "no_golden": 0,
-      "pass": 663,
+      "pass": 675,
       "quarantined": 0,
       "total": 685,
       "trap": 3
      }
     }
    },
-   "fail": 80,
+   "fail": 13,
    "holdout": {
-    "fail": 17,
+    "fail": 3,
     "no_golden": 0,
-    "pass": 125,
+    "pass": 139,
     "quarantined": 0,
     "total": 144,
     "trap": 2
    },
    "no_golden": 0,
-   "pass": 1051,
+   "pass": 1122,
    "quarantined": 0,
-   "total": 1136,
+   "total": 1140,
    "trap": 5
+  },
+  "Network": {
+   "areas": {
+    "PathMonitor": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 5,
+      "quarantined": 0,
+      "total": 5,
+      "trap": 0
+     },
+     "public": {
+      "fail": 2,
+      "no_golden": 0,
+      "pass": 18,
+      "quarantined": 0,
+      "total": 20,
+      "trap": 0
+     }
+    }
+   },
+   "fail": 2,
+   "holdout": {
+    "fail": 0,
+    "no_golden": 0,
+    "pass": 5,
+    "quarantined": 0,
+    "total": 5,
+    "trap": 0
+   },
+   "no_golden": 0,
+   "pass": 18,
+   "quarantined": 0,
+   "total": 20,
+   "trap": 0
   },
   "QuartzCore": {
    "areas": {
+    "AnimationObjects": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 19,
+      "quarantined": 0,
+      "total": 19,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 80,
+      "quarantined": 0,
+      "total": 80,
+      "trap": 0
+     }
+    },
     "CALayer": {
      "build": "target",
      "holdout": {
@@ -2483,11 +2747,30 @@
       "trap": 0
      },
      "public": {
-      "fail": 18,
+      "fail": 13,
       "no_golden": 0,
-      "pass": 383,
+      "pass": 416,
       "quarantined": 0,
-      "total": 401,
+      "total": 429,
+      "trap": 0
+     }
+    },
+    "CATransaction": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 9,
+      "quarantined": 0,
+      "total": 9,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 40,
+      "quarantined": 0,
+      "total": 40,
       "trap": 0
      }
     },
@@ -2549,19 +2832,19 @@
      }
     }
    },
-   "fail": 21,
+   "fail": 16,
    "holdout": {
     "fail": 8,
     "no_golden": 0,
-    "pass": 116,
+    "pass": 144,
     "quarantined": 0,
-    "total": 124,
+    "total": 152,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 753,
+   "pass": 906,
    "quarantined": 0,
-   "total": 774,
+   "total": 922,
    "trap": 0
   },
   "SwiftData": {
@@ -2615,9 +2898,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 3,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 221,
+      "pass": 224,
       "quarantined": 0,
       "total": 224,
       "trap": 0
@@ -2643,7 +2926,7 @@
      }
     }
    },
-   "fail": 16,
+   "fail": 13,
    "holdout": {
     "fail": 3,
     "no_golden": 0,
@@ -2653,7 +2936,7 @@
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 365,
+   "pass": 368,
    "quarantined": 0,
    "total": 381,
    "trap": 0
@@ -2684,17 +2967,17 @@
      "holdout": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 11,
+      "pass": 12,
       "quarantined": 0,
-      "total": 11,
+      "total": 12,
       "trap": 0
      },
      "public": {
       "fail": 2,
       "no_golden": 0,
-      "pass": 51,
+      "pass": 53,
       "quarantined": 0,
-      "total": 53,
+      "total": 55,
       "trap": 0
      }
     },
@@ -2790,36 +3073,36 @@
      "holdout": {
       "fail": 1,
       "no_golden": 0,
-      "pass": 14,
+      "pass": 16,
       "quarantined": 0,
-      "total": 15,
+      "total": 17,
       "trap": 0
      },
      "public": {
       "fail": 5,
       "no_golden": 0,
-      "pass": 66,
-      "quarantined": 1,
-      "total": 72,
+      "pass": 74,
+      "quarantined": 2,
+      "total": 81,
       "trap": 0
      }
     },
     "NavigationStack": {
      "build": "target",
      "holdout": {
-      "fail": 9,
+      "fail": 10,
       "no_golden": 0,
       "pass": 6,
       "quarantined": 0,
-      "total": 15,
+      "total": 16,
       "trap": 0
      },
      "public": {
-      "fail": 42,
+      "fail": 47,
       "no_golden": 0,
       "pass": 39,
       "quarantined": 0,
-      "total": 81,
+      "total": 86,
       "trap": 0
      }
     },
@@ -2940,19 +3223,19 @@
     "SystemFont": {
      "build": "target",
      "holdout": {
-      "fail": 12,
+      "fail": 14,
       "no_golden": 0,
-      "pass": 19,
-      "quarantined": 1,
-      "total": 34,
+      "pass": 22,
+      "quarantined": 3,
+      "total": 41,
       "trap": 2
      },
      "public": {
-      "fail": 103,
+      "fail": 110,
       "no_golden": 0,
-      "pass": 71,
+      "pass": 80,
       "quarantined": 4,
-      "total": 178,
+      "total": 194,
       "trap": 0
      }
     },
@@ -2988,9 +3271,9 @@
      "public": {
       "fail": 3,
       "no_golden": 0,
-      "pass": 53,
+      "pass": 54,
       "quarantined": 0,
-      "total": 56,
+      "total": 57,
       "trap": 0
      }
     },
@@ -3005,11 +3288,11 @@
       "trap": 0
      },
      "public": {
-      "fail": 1,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 234,
+      "pass": 236,
       "quarantined": 0,
-      "total": 235,
+      "total": 236,
       "trap": 0
      }
     },
@@ -3033,19 +3316,19 @@
      }
     }
    },
-   "fail": 180,
+   "fail": 191,
    "holdout": {
-    "fail": 26,
+    "fail": 29,
     "no_golden": 0,
-    "pass": 240,
-    "quarantined": 1,
-    "total": 270,
+    "pass": 246,
+    "quarantined": 3,
+    "total": 281,
     "trap": 3
    },
    "no_golden": 0,
-   "pass": 1650,
-   "quarantined": 5,
-   "total": 1836,
+   "pass": 1672,
+   "quarantined": 6,
+   "total": 1870,
    "trap": 1
   },
   "UIKit": {
@@ -3099,11 +3382,30 @@
       "trap": 0
      },
      "public": {
-      "fail": 7,
+      "fail": 3,
       "no_golden": 0,
-      "pass": 462,
+      "pass": 466,
       "quarantined": 0,
       "total": 469,
+      "trap": 0
+     }
+    },
+    "FeedbackGenerators": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 10,
+      "quarantined": 0,
+      "total": 10,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 30,
+      "quarantined": 0,
+      "total": 30,
       "trap": 0
      }
     },
@@ -3134,6 +3436,43 @@
       "pass": 190,
       "quarantined": 0,
       "total": 190,
+      "trap": 0
+     }
+    },
+    "LayoutConstraints": {
+     "holdout": {
+      "fail": 28,
+      "no_golden": 0,
+      "pass": 0,
+      "quarantined": 0,
+      "total": 28,
+      "trap": 0
+     },
+     "public": {
+      "fail": 116,
+      "no_golden": 0,
+      "pass": 0,
+      "quarantined": 0,
+      "total": 116,
+      "trap": 0
+     }
+    },
+    "ParagraphStyle": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 19,
+      "quarantined": 0,
+      "total": 19,
+      "trap": 0
+     },
+     "public": {
+      "fail": 2,
+      "no_golden": 0,
+      "pass": 78,
+      "quarantined": 0,
+      "total": 80,
       "trap": 0
      }
     },
@@ -3185,26 +3524,46 @@
       "trap": 0
      }
     },
-    "SystemFont": {
+    "StringMeasurement": {
      "build": "target",
      "holdout": {
-      "fail": 1,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 26,
+      "pass": 27,
       "quarantined": 0,
       "total": 27,
       "trap": 0
      },
      "public": {
-      "fail": 15,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 122,
+      "pass": 100,
       "quarantined": 0,
-      "total": 137,
+      "total": 100,
+      "trap": 0
+     }
+    },
+    "SystemFont": {
+     "build": "target",
+     "holdout": {
+      "fail": 4,
+      "no_golden": 0,
+      "pass": 30,
+      "quarantined": 0,
+      "total": 34,
+      "trap": 0
+     },
+     "public": {
+      "fail": 27,
+      "no_golden": 0,
+      "pass": 137,
+      "quarantined": 0,
+      "total": 164,
       "trap": 0
      }
     },
     "SystemFontMetrics": {
+     "build": "target",
      "public": {
       "fail": 7,
       "no_golden": 0,
@@ -3214,22 +3573,41 @@
       "trap": 0
      }
     },
+    "TextAttributes": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 19,
+      "quarantined": 0,
+      "total": 20,
+      "trap": 0
+     },
+     "public": {
+      "fail": 4,
+      "no_golden": 0,
+      "pass": 76,
+      "quarantined": 0,
+      "total": 80,
+      "trap": 0
+     }
+    },
     "TextInput": {
      "build": "target",
      "holdout": {
-      "fail": 0,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 8,
+      "pass": 9,
       "quarantined": 0,
-      "total": 8,
+      "total": 10,
       "trap": 0
      },
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 64,
+      "pass": 72,
       "quarantined": 0,
-      "total": 64,
+      "total": 72,
       "trap": 0
      }
     },
@@ -3259,6 +3637,44 @@
       "pass": 0,
       "quarantined": 0,
       "total": 10,
+      "trap": 0
+     }
+    },
+    "UIApplication": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 15,
+      "quarantined": 0,
+      "total": 15,
+      "trap": 0
+     },
+     "public": {
+      "fail": 2,
+      "no_golden": 0,
+      "pass": 58,
+      "quarantined": 0,
+      "total": 60,
+      "trap": 0
+     }
+    },
+    "UIBarButtonItem": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 18,
+      "quarantined": 0,
+      "total": 18,
+      "trap": 0
+     },
+     "public": {
+      "fail": 4,
+      "no_golden": 0,
+      "pass": 73,
+      "quarantined": 0,
+      "total": 77,
       "trap": 0
      }
     },
@@ -3300,6 +3716,44 @@
       "trap": 0
      }
     },
+    "UIFontDescriptor": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 19,
+      "quarantined": 0,
+      "total": 20,
+      "trap": 1
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 77,
+      "quarantined": 0,
+      "total": 80,
+      "trap": 3
+     }
+    },
+    "UIFontMetrics": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 14,
+      "quarantined": 0,
+      "total": 14,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 79,
+      "quarantined": 0,
+      "total": 79,
+      "trap": 0
+     }
+    },
     "UIFontTextStyles": {
      "build": "target",
      "holdout": {
@@ -3311,9 +3765,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 8,
+      "fail": 7,
       "no_golden": 0,
-      "pass": 553,
+      "pass": 554,
       "quarantined": 0,
       "total": 561,
       "trap": 0
@@ -3322,17 +3776,17 @@
     "UIGraphicsImageRenderer": {
      "build": "target",
      "holdout": {
-      "fail": 2,
+      "fail": 1,
       "no_golden": 0,
-      "pass": 29,
+      "pass": 30,
       "quarantined": 0,
       "total": 31,
       "trap": 0
      },
      "public": {
-      "fail": 3,
+      "fail": 2,
       "no_golden": 0,
-      "pass": 193,
+      "pass": 194,
       "quarantined": 0,
       "total": 196,
       "trap": 0
@@ -3343,18 +3797,18 @@
      "holdout": {
       "fail": 1,
       "no_golden": 0,
-      "pass": 28,
+      "pass": 30,
       "quarantined": 0,
       "total": 31,
-      "trap": 2
+      "trap": 0
      },
      "public": {
-      "fail": 17,
+      "fail": 21,
       "no_golden": 0,
-      "pass": 264,
+      "pass": 270,
       "quarantined": 0,
       "total": 292,
-      "trap": 11
+      "trap": 1
      }
     },
     "UIImageView": {
@@ -3389,9 +3843,9 @@
      "public": {
       "fail": 12,
       "no_golden": 0,
-      "pass": 348,
+      "pass": 349,
       "quarantined": 0,
-      "total": 360,
+      "total": 361,
       "trap": 0
      }
     },
@@ -3464,6 +3918,25 @@
       "trap": 0
      }
     },
+    "UITraitCollection": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 18,
+      "quarantined": 0,
+      "total": 19,
+      "trap": 0
+     },
+     "public": {
+      "fail": 2,
+      "no_golden": 0,
+      "pass": 77,
+      "quarantined": 0,
+      "total": 79,
+      "trap": 0
+     }
+    },
     "UIView": {
      "build": "target",
      "holdout": {
@@ -3475,9 +3948,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 99,
+      "fail": 98,
       "no_golden": 0,
-      "pass": 508,
+      "pass": 509,
       "quarantined": 0,
       "total": 607,
       "trap": 0
@@ -3503,20 +3976,20 @@
      }
     }
    },
-   "fail": 318,
+   "fail": 457,
    "holdout": {
-    "fail": 15,
+    "fail": 48,
     "no_golden": 0,
-    "pass": 734,
+    "pass": 901,
     "quarantined": 0,
-    "total": 753,
-    "trap": 4
+    "total": 952,
+    "trap": 3
    },
    "no_golden": 0,
-   "pass": 5195,
+   "pass": 5880,
    "quarantined": 0,
-   "total": 5528,
-   "trap": 15
+   "total": 6345,
+   "trap": 8
   },
   "UserNotifications": {
    "areas": {
@@ -3568,11 +4041,11 @@
   }
  },
  "total": {
-  "fail": 1036,
+  "fail": 1048,
   "no_golden": 0,
-  "pass": 51471,
-  "quarantined": 6,
-  "total": 52561,
-  "trap": 48
+  "pass": 53154,
+  "quarantined": 7,
+  "total": 54238,
+  "trap": 29
  }
 }

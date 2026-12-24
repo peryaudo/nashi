@@ -14,16 +14,18 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 | Module | Probes | Passing | Rate |
 |---|---|---|---|
 | Combine | 7341 | 7338 | 100.0% |
-| CoreFoundation | 40 | 38 | 95.0% |
-| CoreGraphics | 5034 | 4777 | 94.9% |
-| CoreText | 138 | 138 | 100.0% |
+| CoreFoundation | 40 | 40 | 100.0% |
+| CoreGraphics | 5130 | 4952 | 96.5% |
+| CoreText | 656 | 652 | 99.4% |
+| DeviceCheck | 20 | 20 | 100.0% |
 | Dispatch | 10 | 10 | 100.0% |
-| Foundation | 30191 | 30004 | 99.4% |
-| ImageIO | 1136 | 1051 | 92.5% |
-| QuartzCore | 774 | 753 | 97.3% |
-| SwiftData | 381 | 365 | 95.8% |
-| SwiftUI | 1836 | 1650 | 89.9% |
-| UIKit | 5528 | 5195 | 94.0% |
+| Foundation | 30211 | 30024 | 99.4% |
+| ImageIO | 1140 | 1122 | 98.4% |
+| Network | 20 | 18 | 90.0% |
+| QuartzCore | 922 | 906 | 98.3% |
+| SwiftData | 381 | 368 | 96.6% |
+| SwiftUI | 1870 | 1672 | 89.4% |
+| UIKit | 6345 | 5880 | 92.7% |
 | UserNotifications | 152 | 152 | 100.0% |
 <!-- status:end -->
 
