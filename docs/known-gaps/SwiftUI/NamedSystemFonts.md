@@ -22,3 +22,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NamedSystemFon
 ## Traps
 
 - `CTFontCopyName` for a key other than the family, full and PostScript names (`CTFontCopyName(_:_:)`).
+
+## Beside the item
+
+- In UIKit a `UITextField` and Core Text draw the font; a `UILabel` draws no text on the target in any font.
