@@ -6,7 +6,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_Buttons_compile_members(_ r: Recorder) {
-    let reference = { @MainActor (title: String, configuration: PrimitiveButtonStyleConfiguration) in
+    let reference = { (title: String, configuration: PrimitiveButtonStyleConfiguration) in
         let _: [ButtonRole] = [.cancel, .destructive, .close, .confirm]
         let _: [ButtonBorderShape] = [.automatic, .capsule, .circle, .roundedRectangle, .roundedRectangle(radius: 4)]
         let _: [ControlSize] = [.mini, .small, .regular, .large, .extraLarge]
