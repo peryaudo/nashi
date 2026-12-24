@@ -188,11 +188,11 @@ internal protocol MountProperty {
     func write(_ value: Value) {
         // A state assignment while evaluating the view is not applied to the mounted graph.
         guard EvaluationContext.node == nil else { return }
-        CurrentTransaction.willWrite()
         let targets = lock.withLock {
             guard node != nil else { return [ViewNode]() }
             let changed = !equal(storedValue, value, structural: !hasCompared, firstComparison: hasCompared ? .none : .state)
             hasCompared = true
+            if changed { AnimationDriver.willReplace(self, storedValue, in: node) }
             storedValue = value
             guard changed else { return [ViewNode]() }
             readers = readers.filter { $0.value.value != nil }

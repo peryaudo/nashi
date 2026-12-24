@@ -44,6 +44,9 @@ internal struct SafeArea {
     private var revision = 0
     var colorLayers: [CALayer] = []
     let animation = AnimationDriver()
+    /// Counts what a draw puts on screen as UIKit views, which a scale cannot reach.
+    var placedViews: Int { formViews.count + indicatorViews.count + listContainers.count + persistentViewDraws }
+    var persistentViewDraws = 0
     private var indicatorViews: [IndicatorContainer] = []
     var listContainers: [UIView] = []
     let accessibility = AccessibilityElements()
@@ -742,6 +745,7 @@ internal struct SafeArea {
             node.previous = evaluatedInput
             node.body = EvaluationContext.evaluate(on: node) {
                 let prepared = updated(mounted, initial: initial)
+                if node.externalProperties.isEmpty { return animation.followingModel(of: node) { prepared.body } }
                 return withObservationTracking { prepared.body } onChange: { [weak node] in
                     node?.invalidateObservedProperty()
                 }

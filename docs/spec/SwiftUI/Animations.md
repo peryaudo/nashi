@@ -170,12 +170,17 @@ Both rules below are fitted to the recorded values and agree with all of them (`
 
 - A value of a view (opacity, offset, scale with anchor, the frame modifier's rect without the offsets around it, a color) keeps the new value and runs the animations
   toward it (U14).
-- A write of a state or of an `@Observable` property, and entering `withTransaction`, first draw what changed in another transaction (another animation or `disablesAnimations`), so each write is drawn
-  in its own; leaving a nested closure does too. This is the target's own means; SwiftUI draws later. So a write after a closure
-  is not animated (`held_write_outside_closure`, `held_nil_nested_after_write`).
+- Each change is drawn with its own transaction. Writes are grouped by the transaction they are made in, and the next draws take one group each, in order; while a group is
+  drawn, the states written by later groups hold their earlier values, and they are restored before any action runs. No write draws, so no body or action runs inside a
+  write. A change that is not of a state (an `@Observable` property) cannot be put back: it is drawn first, unless its group writes a state an earlier one wrote. This is
+  the target's own means. A write after a closure is therefore not animated (`held_write_outside_closure`, `held_nil_nested_after_write`).
 - The `@Observable` properties that any view's body reads are followed, not only those of a view with a mounted property, so that such a write reaches its view.
-- Time is the number of frames since the animation began, at 60 a second, given by a `Timer` of the main run loop. The framework reads no clock. The target's run loop
-  still waits in real time, so under load an animation takes longer, not fewer steps.
+- Time is the number of frames since the animation began, at 60 a second, read from one count for all view trees (PROMPT.md, "Determinism"). A `Timer` of the main run
+  loop advances it while something moves, by as many frames as its schedule has passed, so a late timer does not slow an animation. A host or test can hold the count and
+  advance it (`_NashiHoldAnimationClock`, `_NashiAdvanceAnimationClock`); then nothing moves by itself. The target has no virtual clock for the whole process yet: its
+  run loop waits in real time, so a probe's wait is a real one.
+- A value that would not be finite on the way is shown as the new value. A size of a moving frame is not below 0, and the content is laid out in the size shown, so that
+  it follows a frame that grows from or shrinks to 0. A negative scale, which a spring passes through on its way to 0, draws the content mirrored.
 
 ## Not probed
 
@@ -185,7 +190,7 @@ The inputs named would settle each.
   (`Appearance/animation_nil_update`).
 
 - A negative or unbounded delay or duration, a speed of 0 or below, a repeat count below 1, a spring with response, mass or stiffness of 0 or below or a damping below 0,
-  a timing curve with x outside 0...1, a negative scale: trapped.
+  a timing curve with x outside 0...1: trapped.
 - A change of an `ObservableObject` after a `withAnimation` closure has returned: a view follows one through `ObservedObject`, `StateObject` or `EnvironmentObject`, which
   the target does not declare ([ViewCore gaps](../../known-gaps/SwiftUI/ViewCore.md)), so such a probe would not build. The settling input is the `@Observable` mounting of
   `held_nil_nested_after_write` with a `@Published` property read through `ObservedObject`.
@@ -193,8 +198,9 @@ The inputs named would settle each.
 - Whether a spring takes over one that is delayed or speeded: record the values `animate` returns after a `shouldMerge` of the two.
 - A spring that follows a curve that has begun to move; a custom animation under a repetition.
 - A spring of a `repeatForever` with autoreverses; a change made in a callback during a pass with another animation.
-- `scaleEffect` in a right-to-left layout (the target mirrors the anchor's x, as it does an offset), over a control (trapped) or a shaped tap area (trapped); the pixels of
-  a shape or text scaled up (the target scales what it drew).
+- `scaleEffect` in a right-to-left layout (the target mirrors the anchor's x, as it does an offset), over UIKit content such as a control or a navigation stack
+  (trapped) or a shaped tap area (trapped); the pixels of a shape or text scaled up (the target scales what it drew) and of a negative scale (the target mirrors).
+- What a spring shows while it is below 0 for a size or a scale: record a `scaleEffect` and a frame held by a `Freeze` at a negative fraction.
 - The frame of a modifier over several views, and views that move because a sibling's size changes: they move at once.
 
 ## How to observe
@@ -218,8 +224,8 @@ for these methods. `scaled(by:)` and `interpolate` are not declared publicly.
 
 Stay within 80 public probes: put the times of one curve into one probe, and several curves of one family into one probe.
 
-On the target, time is that of the virtual clock: `animate` gets the virtual time elapsed, and a run that waits advances the clock until the animation has ended (PROMPT.md, "Determinism").
-The points between start and end on the target are also a matter for unit tests.
+On the target, `animate` gets the time of the frame count above, not a clock reading, and a run that waits long enough gets the end (PROMPT.md, "Determinism").
+The points between start and end on the target are checked by the unit test `testHostedAnimationsFollowAHeldClock`, which holds the count and advances it.
 
 ## Compile probes
 

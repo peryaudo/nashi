@@ -4,47 +4,169 @@
 // "The animations of a mounted view".
 
 import Foundation
+import Observation
 import UIKit
 import CoreGraphics
 internal import NashiRuntime
 
 private let framesPerSecond = 60.0
 
-/// The transaction of the main thread and the engines with changes that are not yet drawn.
+/// The transaction of the main thread.
 internal enum CurrentTransaction {
     nonisolated(unsafe) static var value = Transaction()
-    @MainActor private static var changed: [WeakEngine] = []
+}
 
-    private struct WeakEngine { weak var engine: ViewEngine? }
-
-    @MainActor static func watch(_ engine: ViewEngine) {
-        if !changed.contains(where: { $0.engine === engine }) { changed.append(WeakEngine(engine: engine)) }
+/// The changes a view tree has yet to draw, grouped by the transaction they were made in, in the order
+/// made. Each group is drawn by a pass of its own, with the states of the later groups put back to what
+/// they were for the length of its drawing, so that no write draws and no drawing runs inside a write.
+@MainActor internal final class WriteJournal {
+    /// A state written in a group: `exchange` swaps its value with the one held here.
+    private struct Write {
+        let storage: ObjectIdentifier
+        let exchange: () -> Void
     }
+    private struct Group {
+        var transaction: Transaction
+        var writes: [Write] = []
+        /// Whether a change came from elsewhere than a state, whose value cannot be put back.
+        var external = false
+    }
+    private var groups: [Group] = []
+    private var later: [Write] = []
+    private var exchanging = false
+    // Groups past this many, as of a tree that never draws, join the last one.
+    private static let groupLimit = 16
 
-    static func same(_ first: Transaction, _ second: Transaction) -> Bool {
+    private static func same(_ first: Transaction, _ second: Transaction) -> Bool {
         first.animation == second.animation && first.disablesAnimations == second.disablesAnimations
     }
 
-    /// Called before a state or an observed value is written: what waits to be drawn in another transaction is drawn first,
-    /// so that the write does not join it.
-    static func willWrite() {
-        if Thread.isMainThread { flush(before: value) }
+    /// Makes the last group the one of the current transaction. True if it was not.
+    private func open() -> Bool {
+        let current = CurrentTransaction.value
+        if let last = groups.last, Self.same(last.transaction, current) { return false }
+        if groups.count == Self.groupLimit { groups[groups.count - 1].transaction = current }
+        else { groups.append(Group(transaction: current)) }
+        return true
     }
 
-    /// Draws the changes that were not made in `transaction`, before others are made in it.
-    static func flush(before transaction: Transaction) {
-        MainActor.assumeIsolated {
-            let engines = changed
-            changed = []
-            for case let engine? in engines.map(\.engine) {
-                if engine.changePending && !engine.isRendering && !same(engine.animation.pending, transaction) {
-                    engine.host?.window?.layoutIfNeeded()
-                }
-                // One that could not draw now, as during its own pass, is drawn by a later one.
-                if engine.changePending { watch(engine) }
+    func wrote(_ storage: ObjectIdentifier, exchange: @escaping () -> Void) {
+        guard !exchanging else { return }
+        _ = open()
+        guard !groups[groups.count - 1].writes.contains(where: { $0.storage == storage }) else { return }
+        groups[groups.count - 1].writes.append(Write(storage: storage, exchange: exchange))
+    }
+
+    /// A change a view has been told of. That of a state has opened its group already.
+    func changed() {
+        if !exchanging && open() { groups[groups.count - 1].external = true }
+    }
+
+    /// The transaction of the next pass, with the states of the groups after it put back.
+    func begin() -> Transaction {
+        guard !groups.isEmpty else { return Transaction() }
+        // What cannot be put back is drawn before the states that were written apart from it.
+        if let index = groups.indices.dropFirst().first(where: { groups[$0].external }) {
+            let earlier = Set(groups[..<index].flatMap { $0.writes.map(\.storage) })
+            if !groups[index].writes.contains(where: { earlier.contains($0.storage) }) {
+                groups.insert(groups.remove(at: index), at: 0)
             }
         }
+        let group = groups.removeFirst()
+        later = groups.flatMap(\.writes)
+        exchange(later.reversed())
+        return group.transaction
     }
+
+    /// Gives the states of the later groups their values again.
+    func end() {
+        exchange(later)
+        later = []
+    }
+
+    func discard() { groups = [] }
+
+    private func exchange(_ writes: [Write]) {
+        exchanging = true
+        defer { exchanging = false }
+        for write in writes { write.exchange() }
+    }
+}
+
+/// The clock of animations: a count of frames, 60 to the second, that every view tree reads. A timer
+/// advances it while something moves, by as many frames as its schedule has passed, unless it is held;
+/// a held clock moves only when advanced, frame by frame.
+@MainActor internal enum AnimationClock {
+    private(set) static var frame = 0
+    private static var held = false
+    private static var timer: Timer?
+    private static var scheduled = Date(timeIntervalSinceReferenceDate: 0)
+    private struct Watched { weak var engine: ViewEngine? }
+    private static var watched: [Watched] = []
+
+    static func watch(_ engine: ViewEngine) {
+        if !watched.contains(where: { $0.engine === engine }) { watched.append(Watched(engine: engine)) }
+        run()
+    }
+
+    static func hold(_ hold: Bool) {
+        held = hold
+        if held {
+            timer?.invalidate()
+            timer = nil
+        } else {
+            run()
+        }
+    }
+
+    static func advance(frames: Int) {
+        for _ in 0..<frames {
+            frame += 1
+            draw()
+        }
+    }
+
+    private static func run() {
+        guard !held, timer == nil, !watched.isEmpty else { return }
+        let timer = Timer(timeInterval: 1 / framesPerSecond, repeats: true) { timer in
+            let date = timer.fireDate
+            if !MainActor.assumeIsolated({ tick(next: date) }) { timer.invalidate() }
+        }
+        self.timer = timer
+        scheduled = timer.fireDate
+        RunLoop.main.add(timer, forMode: .common)
+    }
+
+    /// False if nothing moves any more, which ends the timer.
+    private static func tick(next: Date) -> Bool {
+        // A repeating timer's next date is the first point of its schedule still to come.
+        frame += max(1, Int((next.timeIntervalSince(scheduled) * framesPerSecond).rounded()))
+        scheduled = next
+        draw()
+        if watched.isEmpty { timer = nil }
+        return !watched.isEmpty
+    }
+
+    private static func draw() {
+        watched = watched.filter {
+            guard let engine = $0.engine, engine.animation.moving, let window = engine.host?.window else { return false }
+            return !window.isHidden
+        }
+        for case let engine? in watched.map(\.engine) {
+            engine.host?.setNeedsLayout()
+            engine.host?.window?.layoutIfNeeded()
+        }
+    }
+}
+
+// What a host or a test that drives the time of the target calls.
+@_silgen_name("_NashiHoldAnimationClock")
+@usableFromInline @MainActor internal func nashiHoldAnimationClock(_ held: Bool) { AnimationClock.hold(held) }
+
+@_silgen_name("_NashiAdvanceAnimationClock")
+@usableFromInline @MainActor internal func nashiAdvanceAnimationClock(_ seconds: TimeInterval) {
+    precondition(seconds >= 0 && seconds <= 3600, "the animation clock advances by 0 to 3600 seconds")
+    AnimationClock.advance(frames: Int((seconds * framesPerSecond).rounded()))
 }
 
 /// The values of a view as one vector. A missing component is zero.
@@ -73,9 +195,13 @@ internal struct AnimatableVector: VectorArithmetic {
     }
     private var model: AnimatableVector
     private var running: [Running] = []
+    /// The pass that last drew the value.
+    var pass = 0
     var isRunning: Bool { !running.isEmpty }
 
     init(_ model: [Double]) { self.model = AnimatableVector(components: model) }
+
+    func shows(_ target: [Double]) -> Bool { model == AnimatableVector(components: target) }
 
     /// What is shown at `frame` of a value that is now `target`.
     func shown(_ target: [Double], animation: Animation?, frame: Int) -> [Double] {
@@ -123,16 +249,13 @@ internal struct AnimatableVector: VectorArithmetic {
     }
 }
 
-/// The frames of one hosted view tree. Its clock counts the frames it has been given while something
-/// moves; it never reads the time.
+/// What one hosted view tree draws of the changes of its values.
 @MainActor internal final class AnimationDriver {
     /// The transaction of the pass under way, or of the part of it being drawn.
     private(set) var transaction = Transaction()
-    var pending = Transaction()
+    let journal = WriteJournal()
     private(set) var pass = 0
-    private var frame = 0
-    private var moving = false
-    private var timer: Timer?
+    private(set) var moving = false
     private var frameRects: [(model: CGRect, shown: CGRect)] = []
     /// How far the offsets around what is being drawn have moved it.
     private(set) var offset = CGPoint.zero
@@ -140,29 +263,36 @@ internal struct AnimatableVector: VectorArithmetic {
     func beginPass(followsChange: Bool) {
         pass += 1
         moving = false
-        transaction = followsChange ? pending : Transaction()
-        pending = Transaction()
+        if !followsChange { journal.discard() }
+        transaction = journal.begin()
     }
 
+    /// After the drawing and before any action, which sees every state as it is.
     func endPass(of engine: ViewEngine) {
-        guard moving, timer == nil else { return }
-        let timer = Timer(timeInterval: 1 / framesPerSecond, repeats: true) { [weak self, weak engine] timer in
-            if !MainActor.assumeIsolated({ self?.tick(engine) ?? false }) { timer.invalidate() }
-        }
-        self.timer = timer
-        RunLoop.main.add(timer, forMode: .common)
+        journal.end()
+        if moving { AnimationClock.watch(engine) }
     }
 
-    /// Draws the next frame. False if nothing moves or nothing shows it, which ends the frames.
-    private func tick(_ engine: ViewEngine?) -> Bool {
-        guard moving, let host = engine?.host, let window = host.window, !window.isHidden else {
-            timer = nil
-            return false
+    /// Records a state about to be replaced, for the tree that holds it.
+    nonisolated static func willReplace<Value>(_ storage: StateStorage<Value>, _ previous: Value, in node: ViewNode?) {
+        guard Thread.isMainThread, let node else { return }
+        var held = previous
+        let exchange = {
+            let now = storage.value
+            storage.write(held)
+            held = now
         }
-        frame += 1
-        host.setNeedsLayout()
-        window.layoutIfNeeded()
-        return true
+        // Made here: an isolated closure may not take the metatype of `Value` with it.
+        nonisolated(unsafe) let write = (node, ObjectIdentifier(storage), exchange)
+        MainActor.assumeIsolated {
+            guard let engine = write.0.engine, engine.host?.window != nil else { return }
+            engine.animation.journal.wrote(write.1, exchange: write.2)
+        }
+    }
+
+    /// Evaluates a body so that a later change of an observed model it reads reaches its view.
+    func followingModel<T>(of node: ViewNode, _ body: () -> T) -> T {
+        withObservationTracking(body) { [weak node] in node?.inputChanged() }
     }
 
     func drawing<T>(movedBy distance: CGSize, _ draw: () -> T) -> T {
@@ -179,16 +309,27 @@ internal struct AnimatableVector: VectorArithmetic {
         return draw()
     }
 
-    func shown(_ target: [Double], of node: ViewNode, engine: ViewEngine) -> [Double] {
+    /// Draws under a modifier's animation, unless the transaction disables animations.
+    func drawing<T>(over animation: Animation?, _ draw: () -> T) -> T {
+        transaction.disablesAnimations ? draw() : drawing(with: animation, draw)
+    }
+
+    /// What is shown of `target`, the value of `node`. A node over several rects, as a frame over
+    /// several members, is one value only for the first of a pass: `once` leaves the others as they are.
+    func shown(_ target: [Double], of node: ViewNode, engine: ViewEngine, once: Bool = false) -> [Double] {
         // A measurement or a hidden drawing is no frame of the view.
         guard engine.isRendering, !HiddenLayout.active else { return target }
         guard let value = node.animated else {
             node.animated = AnimatedValue(target)
+            node.animated?.pass = pass
             return target
         }
-        let result = value.shown(target, animation: transaction.animation, frame: frame)
+        if once && value.pass == pass && !value.shows(target) { return target }
+        value.pass = pass
+        let result = value.shown(target, animation: transaction.animation, frame: AnimationClock.frame)
         if value.isRunning { moving = true }
-        return result
+        // A value on the way, unlike its ends, may be one that nothing can draw.
+        return result.allSatisfy(\.isFinite) ? result : target
     }
 
     /// Draws with what is laid out in `model` shown in `shown`.
@@ -203,21 +344,24 @@ internal struct AnimatableVector: VectorArithmetic {
         frameRects.reversed().reduce(rect) { rect, frame in Self.map(rect, from: frame.shown, to: frame.model) }
     }
 
-    static func map(_ rect: CGRect, from: CGRect, to: CGRect) -> CGRect {
-        guard from != to, from.width != 0, from.height != 0 else { return rect }
-        let x = to.width / from.width, y = to.height / from.height
-        return CGRect(x: to.minX + (rect.minX - from.minX) * x, y: to.minY + (rect.minY - from.minY) * y,
-                      width: rect.width * x, height: rect.height * y)
+    private static func map(_ rect: CGRect, from: CGRect, to: CGRect) -> CGRect {
+        guard from != to else { return rect }
+        // Along a side of no length there is nothing to take a part of: the whole of the other stands for it.
+        func side(_ start: CGFloat, _ length: CGFloat, _ from: (CGFloat, CGFloat), _ to: (CGFloat, CGFloat)) -> (CGFloat, CGFloat) {
+            guard from.1 != 0 else { return to }
+            return (to.0 + (start - from.0) * to.1 / from.1, length * to.1 / from.1)
+        }
+        let x = side(rect.minX, rect.width, (from.minX, from.width), (to.minX, to.width))
+        let y = side(rect.minY, rect.height, (from.minY, from.height), (to.minY, to.height))
+        return CGRect(x: x.0, y: y.0, width: x.1, height: y.1)
     }
 }
 
 extension ViewEngine {
     /// Takes note of a change of state or of an observed value in the current transaction.
     func noteChange() {
-        let current = CurrentTransaction.value
-        if !changePending || current.animation != nil || current.disablesAnimations { animation.pending = current }
+        if host?.window != nil { animation.journal.changed() }
         changePending = true
-        CurrentTransaction.watch(self)
     }
 
     /// The color as shown: a change of color goes through the Oklab space, which reproduces the
@@ -237,34 +381,60 @@ extension ViewEngine {
         return ShapePaint(operation: paint.operation, color: animatedColor(color, of: node))
     }
 
-    /// Draws a frame modifier laid out in `rect`; `draw` maps the rects of its content to the shown frame.
-    func drawFrame(_ rect: CGRect, of node: ViewNode?, _ draw: ((CGRect) -> CGRect) -> Preferences) -> Preferences {
-        guard let node else { return draw { $0 } }
-        // An offset moves the rect and animates that itself.
-        let moved = animation.offset
-        let values = animation.shown([rect.minX - moved.x, rect.minY - moved.y, rect.width, rect.height].map(Double.init), of: node, engine: self)
-        let shown = CGRect(x: values[0] + moved.x, y: values[1] + moved.y, width: values[2], height: values[3])
-        guard shown != rect else { return draw { $0 } }
-        return animation.drawing(rect, as: shown) { draw { AnimationDriver.map($0, from: rect, to: shown) } }
+    /// Draws the content of an offset modifier.
+    func drawOffset(_ distance: CGSize, of node: ViewNode, in rect: CGRect, environment: EnvironmentValues, _ draw: (CGRect) -> Preferences) -> Preferences {
+        let values = animation.shown([distance.width, distance.height].map(Double.init), of: node, engine: self)
+        let moved = CGSize(width: environment.layoutDirection == .rightToLeft ? -values[0] : values[0], height: values[1])
+        return animation.drawing(movedBy: moved) { draw(rect.offsetBy(dx: moved.width, dy: moved.height)) }
     }
 
-    /// Scales what `draw` shows about `anchor`, a point of the window.
+    func animatedOpacity(_ opacity: Double, of node: ViewNode) -> Double {
+        animation.shown([opacity], of: node, engine: self)[0]
+    }
+
+    /// Draws a frame modifier laid out in `rect`. While its rect moves, its content is laid out in the
+    /// shown one, so that it follows a frame that grows from or shrinks to nothing.
+    func drawFrame(_ child: ViewLayout, _ x: AxisConstraint, _ y: AxisConstraint, _ alignment: Alignment, in rect: CGRect,
+                   proposal: CGSize, of node: ViewNode, environment: EnvironmentValues) -> Preferences {
+        // An offset moves the rect and animates that itself.
+        let moved = animation.offset
+        let model = [rect.minX - moved.x, rect.minY - moved.y, rect.width, rect.height].map(Double.init)
+        let values = animation.shown(model, of: node, engine: self, once: true)
+        // A spring may pass zero on the way there; a size does not.
+        let shown = values == model ? rect : CGRect(x: values[0] + moved.x, y: values[1] + moved.y,
+                                                    width: max(0, values[2]), height: max(0, values[3]))
+        let across = shown.width == rect.width ? x : AxisConstraint(fixed: shown.width)
+        let down = shown.height == rect.height ? y : AxisConstraint(fixed: shown.height)
+        return animation.drawing(rect, as: shown) {
+            let size = child.size(CGSize(width: across.proposal(shown.width), height: down.proposal(shown.height)))
+            return child.render(in: placed(size, in: shown, alignment: alignment, environment: environment),
+                                proposal: CGSize(width: across.proposal(proposal.width), height: down.proposal(proposal.height)))
+        }
+    }
+
+    /// Scales what `draw` shows about `anchor`, a point of the window. A negative scale mirrors it.
     func withScale(x: CGFloat, y: CGFloat, anchor: CGPoint, _ draw: () -> Preferences) -> Preferences {
         guard x != 1 || y != 1, let host, !HiddenLayout.active else { return draw() }
-        guard x >= 0, y >= 0, x.isFinite, y.isFinite else { nashiUnimplemented("View.scaleEffect with a negative or unbounded scale") }
+        guard x.isFinite, y.isFinite else { nashiUnimplemented("View.scaleEffect with an unbounded scale") }
         let destination = drawingView ?? host
         let layerStart = colorLayers.count, tapStart = tapRegions.count
-        let controls = host.subviews.map(ObjectIdentifier.init)
+        // What is not a layer of this pass stays where it is, so a scale over it is not drawn.
+        let placed = [placedViews, dragRegions.count, searchInputRegions.count]
+        let views = host.subviews.map(ObjectIdentifier.init)
         let preferences = draw()
-        guard controls == host.subviews.map(ObjectIdentifier.init) else { nashiUnimplemented("View.scaleEffect of a control") }
+        guard placed == [placedViews, dragRegions.count, searchInputRegions.count],
+              views == host.subviews.map(ObjectIdentifier.init) else { nashiUnimplemented("View.scaleEffect of UIKit content") }
         func scaled(_ rect: CGRect, about point: CGPoint) -> CGRect {
             CGRect(x: point.x + (rect.minX - point.x) * x, y: point.y + (rect.minY - point.y) * y,
-                   width: rect.width * x, height: rect.height * y)
+                   width: rect.width * x, height: rect.height * y).standardized
         }
         let local = destination.convert(anchor, from: host.window)
         for layer in colorLayers.dropFirst(layerStart) {
             guard layer.superlayer === destination.layer else { nashiUnimplemented("View.scaleEffect of this content") }
+            let transform = layer.transform
+            layer.transform = CATransform3DIdentity
             layer.frame = scaled(layer.frame, about: local)
+            layer.transform = x < 0 || y < 0 ? CATransform3DScale(transform, x < 0 ? -1 : 1, y < 0 ? -1 : 1, 1) : transform
         }
         for index in tapRegions.indices.dropFirst(tapStart) {
             let region = tapRegions[index]

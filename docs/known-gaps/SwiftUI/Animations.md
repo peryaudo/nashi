@@ -29,7 +29,8 @@ None: all 80 public probes of the area pass.
 - `CustomAnimation.velocity` of the built-in animations is not used; a spring takes over position and velocity only from a spring.
 - The deprecated `animation(_:)` is followed as the memo says under "Not probed"; only its `nil` form is recorded ([Appearance](Appearance.md)).
 - Only the values the memo names move; the frame of a modifier over several views, a sibling's reflow, text and symbol colors, shape paths and strokes' widths move at once.
-- A scale that is not 1 traps over a control or a shaped tap area, and a negative scale traps.
+- A scale that is not 1 traps over UIKit content (controls, lists, navigation, drag and search regions) or a shaped tap area.
+- There is no virtual clock for the whole process: the run loop waits in real time, and only the animation clock can be held and advanced.
 
 ## Beyond the bound of the item
 

@@ -272,14 +272,8 @@ public func withTransaction<Result>(_ transaction: Transaction, _ body: () throw
     // A change made off the main thread is delivered later, in no transaction.
     guard Thread.isMainThread else { return try body() }
     let previous = CurrentTransaction.value
-    // What changed in another transaction is drawn under its own, apart from what changes in the closure.
-    CurrentTransaction.flush(before: transaction)
     CurrentTransaction.value = transaction
-    defer {
-        // The rest of an outer closure goes on in its transaction, so what changed in this one is drawn now.
-        if !CurrentTransaction.same(previous, Transaction()) { CurrentTransaction.flush(before: previous) }
-        CurrentTransaction.value = previous
-    }
+    defer { CurrentTransaction.value = previous }
     return try body()
 }
 

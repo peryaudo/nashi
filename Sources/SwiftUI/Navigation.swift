@@ -671,6 +671,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: contentLeft - frame.minX, bottom: bottom + searchInset, right: frame.maxX - contentRight), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
+                engine.persistentViewDraws += 1
                 let staysOnScreen = mount.visibleScreen == screenKeys.last
                 if !staysOnScreen {
                     mount.visibleScreen = screenKeys.last

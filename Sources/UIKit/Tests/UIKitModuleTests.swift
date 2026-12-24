@@ -4003,6 +4003,124 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testHostedAnimationsFollowAHeldClock() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            import Observation
+            @_silgen_name("_NashiHoldAnimationClock") @MainActor func holdClock(_ held: Bool)
+            @_silgen_name("_NashiAdvanceAnimationClock") @MainActor func advanceClock(_ seconds: TimeInterval)
+            @Observable final class Model { var flag = false }
+            @MainActor final class Driver {
+                var fade = {}, collapse = {}, vanish = {}, write = {}, model = {}
+                var count = 0
+            }
+            func ink(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat) -> Color {
+                Color(UIColor(red: red, green: green, blue: blue, alpha: 1))
+            }
+            struct Root: View {
+                let driver: Driver
+                let observed: Model
+                @State private var faded = false
+                @State private var collapsed = false
+                @State private var vanished = false
+                @State private var moved = false
+                @State private var marked = false
+                @State private var count = 0
+                var body: some View {
+                    driver.fade = { withAnimation(.linear(duration: 1)) { faded = true } }
+                    driver.collapse = { withAnimation(.linear(duration: 1)) { collapsed = true } }
+                    driver.vanish = { withAnimation(.bouncy) { vanished = true } }
+                    driver.write = { withAnimation(.linear(duration: 1)) { moved = true }; count += 1 }
+                    driver.model = { withAnimation(.linear(duration: 1)) { marked = true }; observed.flag = true }
+                    driver.count = count
+                    return VStack(spacing: 0) {
+                        ink(1, 0, 0).frame(width: 40, height: 40).opacity(faded ? 0.2 : 1)
+                        ink(0, 1, 0).frame(width: 40, height: collapsed ? 0 : 200)
+                        ink(0, 0, 1).frame(width: 40, height: 40).scaleEffect(vanished ? 0 : 1)
+                        ink(1, 1, 0).frame(width: vanished ? 0 : 100, height: 10)
+                        ink(0, 1, 1).frame(width: 40, height: 10).opacity(moved ? 0.2 : 1)
+                        ink(1, 0, 1).frame(width: 40, height: 10).opacity(marked ? 0.2 : 1)
+                        ink(0.5, 0.5, 0.5).frame(width: 40, height: 10).opacity(observed.flag ? 0.2 : 1)
+                    }
+                    .onChange(of: moved) { count = 10 }
+                }
+            }
+            @MainActor func verify() {
+                holdClock(true)
+                let driver = Driver()
+                let host = UIHostingController(rootView: Root(driver: driver, observed: Model()))
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                func layer(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat) -> CALayer {
+                    let wanted = UIColor(red: red, green: green, blue: blue, alpha: 1).cgColor.components!
+                    return host.view.layer.sublayers!.first {
+                        guard let found = $0.backgroundColor?.components, found.count == wanted.count else { return false }
+                        return zip(found, wanted).allSatisfy { abs($0 - $1) < 0.01 }
+                    }!
+                }
+                func near(_ value: CGFloat, _ expected: CGFloat) -> Bool { abs(value - expected) < 0.001 }
+                func opacity(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat) -> CGFloat { CGFloat(layer(red, green, blue).opacity) }
+                func step(_ change: () -> Void) { change(); window.layoutIfNeeded() }
+
+                step(driver.fade)
+                precondition(near(opacity(1, 0, 0), 1), "start \\(opacity(1, 0, 0))")
+                advanceClock(0.25)
+                precondition(near(opacity(1, 0, 0), 0.8), "quarter \\(opacity(1, 0, 0))")
+                advanceClock(0.25)
+                precondition(near(opacity(1, 0, 0), 0.6), "half \\(opacity(1, 0, 0))")
+                advanceClock(1)
+                precondition(near(opacity(1, 0, 0), 0.2), "end \\(opacity(1, 0, 0))")
+
+                step(driver.collapse)
+                precondition(near(layer(0, 1, 0).frame.height, 200), "collapse start \\(layer(0, 1, 0).frame)")
+                advanceClock(0.5)
+                precondition(near(layer(0, 1, 0).frame.height, 100), "collapse half \\(layer(0, 1, 0).frame)")
+                advanceClock(1)
+                precondition(near(layer(0, 1, 0).frame.height, 0), "collapse end \\(layer(0, 1, 0).frame)")
+
+                step(driver.vanish)
+                var overshot = false
+                for _ in 0..<120 {
+                    advanceClock(1.0 / 60)
+                    let scaled = layer(0, 0, 1)
+                    precondition(scaled.bounds.size.width >= 0 && scaled.bounds.size.height >= 0)
+                    if !CATransform3DIsIdentity(scaled.transform) { overshot = true }
+                    precondition(layer(1, 1, 0).bounds.size.width >= 0)
+                }
+                precondition(overshot, "the spring did not mirror on its way to 0")
+                precondition(near(layer(0, 0, 1).frame.width, 0) && near(layer(1, 1, 0).frame.width, 0))
+
+                step(driver.write)
+                precondition(driver.count == 10, "the action of the earlier change wrote last: \\(driver.count)")
+                precondition(near(opacity(0, 1, 1), 1), "written in the closure \\(opacity(0, 1, 1))")
+
+                step(driver.model)
+                precondition(near(opacity(1, 0, 1), 1), "in the closure \\(opacity(1, 0, 1))")
+                precondition(near(opacity(0.5, 0.5, 0.5), 0.2), "after the closure \\(opacity(0.5, 0.5, 0.5))")
+                advanceClock(2)
+                precondition(near(opacity(1, 0, 1), 0.2))
+                holdClock(false)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-animation-clock", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+                                 "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                 program.path])
+        XCTAssertEqual(ended.status, 0, ended.everything)
+    }
+
     func testHostedSwitchWrittenInOnAppearShowsNoChange() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
