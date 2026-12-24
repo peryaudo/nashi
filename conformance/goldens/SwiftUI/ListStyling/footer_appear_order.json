@@ -5,9 +5,14 @@
       "key": "events",
       "kind": "value",
       "value": ["body first", "body second", "body header", "body footer", "appear footer", "appear header", "appear second", "appear first"]
+    },
+    {
+      "key": "headerOnlyEvents",
+      "kind": "value",
+      "value": ["body first", "body second", "body header", "appear header", "appear second", "appear first"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "114bb7b00a50870e1e18ff1e06210246b84fa42f5da442b6da56c833f788d36c"
+  "source_sha256": "3cff5dc1ee7495f2d0bbcde7c9715318864f5e70ce8dc7875cac9316bcc23426"
 }

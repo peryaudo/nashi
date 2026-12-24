@@ -124,9 +124,57 @@
       "value": [
         [0.909804, 0.909804, 0.909804, 1.0]
       ]
+    },
+    {
+      "key": "unbuiltInsetBuiltBefore",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unbuiltInsetBefore",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1300.666667, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "unbuiltInsetBuiltAfter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unbuiltInsetAfter",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1357.0, 0.0, 460.666667, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "unbuiltGroupedBuiltBefore",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unbuiltGroupedBefore",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1300.666667, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "unbuiltGroupedBuiltAfter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unbuiltGroupedAfter",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1357.0, 0.0, 460.666667, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b831d71450ee45794a44e147121c714e8e52b3d22eedc1fd51eb3b2f92e51d2a"
+  "source_sha256": "0b5fd18d2a97f0dc785705e5f56505c42a39ddd3a6dcc65420f3757105fa3f60"
 }
