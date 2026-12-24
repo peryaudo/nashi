@@ -27,6 +27,18 @@ Not implemented (those declared trap with their name):
 - `UIViewController.prefersInterfaceOrientationLocked`, `setNeedsUpdateOfPrefersInterfaceOrientationLocked()`,
   `childForInterfaceOrientationLock`, `UIApplication.invalidInterfaceOrientationException`,
   `UIApplication.statusBarHidden` and the other deprecated status bar and orientation members.
+- `UIViewController.willTransition(to:with:)`, the trait collection's transition: a turn does not call it.
+- Every member of `UIViewControllerTransitionCoordinatorContext`, which is declared empty: `isAnimated`,
+  `presentationStyle`, `initiallyInteractive`, `isInteractive`, `isInterruptible`, `isCancelled`,
+  `transitionDuration`, `percentComplete`, `completionVelocity`, `completionCurve`, `viewController(forKey:)`,
+  `view(forKey:)`, `containerView` and `targetTransform`.
+- Of `UIViewControllerTransitionCoordinator`, all but the two `animate(alongsideTransition:)` forms:
+  `animateAlongsideTransition(in:animation:completion:)`, `notifyWhenInteractionChanges(_:)` and
+  `notifyWhenInteractionEnds(_:)`.
+- `UIStatusBarManager.statusBarFrame` and `statusBarStyle`: only `isStatusBarHidden` is there.
+- `UIInterfaceOrientation.isPortrait` and `isLandscape`; of a scene's geometry, all but `interfaceOrientation`;
+  the geometry preferences of the Mac and of visionOS; the window scene delegate's
+  `windowScene(_:didUpdate:interfaceOrientation:traitCollection:)` and `windowScene(_:didUpdateEffectiveGeometry:)`.
 - The navigation and tab bar controller delegates' supported orientations, `UIDevice` and its orientation
   notifications, `traitCollectionDidChange` and registered trait observers on a turn, `UITraitCollection.current`
   in landscape.
