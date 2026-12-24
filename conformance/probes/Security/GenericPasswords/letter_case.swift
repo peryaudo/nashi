@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import CoreFoundation
+import Security
+import ProbeKit
+
+func probe_Security_GenericPasswords_letter_case(_ r: Recorder) {
+    let cls = kSecClass as String
+    let svc = kSecAttrService as String
+    let acct = kSecAttrAccount as String
+    let val = kSecValueData as String
+    let acc = kSecAttrAccessible as String
+    let limit = kSecMatchLimit as String
+    let retData = kSecReturnData as String
+    let retAttrs = kSecReturnAttributes as String
+    func item(_ extra: [String: Any]) -> [String: Any] {
+        var query: [String: Any] = [kSecClass as String: kSecClassGenericPassword]
+        for (key, value) in extra { query[key] = value }
+        return query
+    }
+    func bytes(_ text: String) -> Data { Data(text.utf8) }
+    func wipe(_ services: [String]) {
+        for service in services {
+            _ = SecItemDelete(item([kSecAttrService as String: service]) as CFDictionary)
+        }
+    }
+    func add(_ query: [String: Any]) -> Int { Int(SecItemAdd(query as CFDictionary, nil)) }
+    func kind(_ value: Any) -> String {
+        if let data = value as? Data { return data.isEmpty ? "data_empty" : "data" }
+        if value is String { return "string" }
+        if value is [Any] { return "array" }
+        if value is [String: Any] { return "dictionary" }
+        if value is Date { return "date" }
+        if let number = value as? NSNumber {
+            return CFGetTypeID(number as CFTypeRef) == CFBooleanGetTypeID() ? "bool" : "number"
+        }
+        return "other"
+    }
+    func describe(_ value: Any?) -> Any {
+        guard let value = value else { return "nil" }
+        if let data = value as? Data { return ["data": data.map { Int($0) }] }
+        if let text = value as? String { return ["string": text] }
+        if let list = value as? [Any] { return list.map { describe($0) } }
+        if let fields = value as? [String: Any] {
+            let stable = [kSecClass as String, kSecAttrService as String, kSecAttrAccount as String,
+                          kSecValueData as String, kSecAttrAccessible as String, "sync", "tomb"]
+            var out: [String: Any] = [:]
+            for (key, field) in fields {
+                if !stable.contains(key) {
+                    out[key] = kind(field)
+                } else if let number = field as? NSNumber {
+                    out[key] = [kind(field): number.intValue]
+                } else {
+                    out[key] = describe(field)
+                }
+            }
+            return out
+        }
+        return kind(value)
+    }
+    func copy(_ query: [String: Any]) -> [String: Any] {
+        var result: CFTypeRef?
+        let status = SecItemCopyMatching(query as CFDictionary, &result)
+        return ["status": Int(status), "result": describe(result)]
+    }
+    let lower = "probe.letter_case"
+    let upper = "PROBE.LETTER_CASE"
+    wipe([lower, upper])
+    r.record("first", add(item([svc: lower, acct: "carol", val: bytes("1")])))
+    r.record("other_account_case", copy(item([svc: lower, acct: "CAROL", retData: true])))
+    r.record("other_service_case", copy(item([svc: upper, acct: "carol", retData: true])))
+    r.record("add_account_case", add(item([svc: lower, acct: "Carol", val: bytes("2")])))
+    r.record("add_service_case", add(item([svc: upper, acct: "carol", val: bytes("3")])))
+    r.record("exact", copy(item([svc: lower, acct: "carol", retData: true])))
+    wipe([lower, upper])
+}
