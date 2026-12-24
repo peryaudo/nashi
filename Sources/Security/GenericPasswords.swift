@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // The generic password calls (docs/spec/Security/GenericPasswords.md), from
 // https://developer.apple.com/documentation/security/secitemadd(_:_:) and the pages of the other
-// members. OSStatus is the SInt32 of CFBase.h in swift-corelibs-foundation. The strings and numbers
-// of the constants are those of the probe Security/GenericPasswords/constant_values. What the calls
-// answer is what the probes of the area record; the names of the other keys, the hashing of the
-// account and service and the order it gives are those of Apple's Security, apple-oss-distributions
-// keychain/securityd/SecItemSchema.c, SecDbItem.c and OSX/sec/Security/SecItemConstants.c
+// members. OSStatus is the SInt32 of Sources/CoreFoundation/include/CFBase.h in
+// swiftlang/swift-corelibs-foundation. The strings and numbers of the constants are those of the
+// probe Security/GenericPasswords/constant_values. What the calls answer is what the probes of the
+// area record; the names of the other keys, the hashing of the account and service and the order it
+// gives are those of Apple's Security, apple-oss-distributions keychain/securityd/SecItemSchema.c,
+// keychain/securityd/SecDbItem.c and OSX/sec/Security/SecItemConstants.c
 // (https://github.com/apple-oss-distributions/Security).
 @_exported import Foundation
 internal import Glibc
