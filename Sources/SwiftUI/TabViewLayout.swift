@@ -114,6 +114,7 @@ extension LayoutModifierView: TabModifierView { @MainActor fileprivate var modif
 extension NavigationDestinationView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension NavigationTitleView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension NavigationToolbarView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
+extension ToolbarPreferenceView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension PreferenceObserver: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension PreferenceView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
 extension ReceiveView: TabModifierView { @MainActor fileprivate var modifiedView: any View { content } }
@@ -326,7 +327,11 @@ extension TabView: LayoutView {
             return engine.build(tab.entry.content, node: node.child(tab.key), environment: environment, revision: revision)
         }
         var shownLayout: ViewLayout?
+        let bars = ToolbarScope()
+        let outerBars = engine.toolbarScope
+        defer { engine.toolbarScope = outerBars }
         for index in tabs.indices {
+            engine.toolbarScope = index == selected ? bars : ToolbarScope()
             let key = tabs[index].key
             let child = node.child(key)
             if index == selected {
@@ -383,7 +388,8 @@ extension TabView: LayoutView {
             let reach = backgroundReach(rect, host: hostFrame, safe: UIEdgeInsets(
                 top: safe.top, left: safe.left, bottom: covered, right: safe.right))
             let contentTop = max(rect.minY, safeTop)
-            let barTop = max(contentTop, (reachesBottom ? safeBottom : rect.maxY) - TabBarMount.contentInset)
+            let barInset = bars.hides(.tab) ? 0 : TabBarMount.contentInset
+            let barTop = max(contentTop, (reachesBottom ? safeBottom : rect.maxY) - barInset)
             let contentBottom = max(contentTop, min(barTop, hostFrame.maxY - keyboard))
             let region = CGRect(x: rect.minX, y: contentTop, width: rect.width, height: contentBottom - contentTop)
             var preferences: Preferences = [:]
@@ -399,7 +405,9 @@ extension TabView: LayoutView {
                 engine.navigationRegion = oldRegion
                 engine.tabInsets = oldInsets
             }
-            if !HiddenLayout.active {
+            if bars.hides(.tab) {
+                mount.bar.remove()
+            } else if !HiddenLayout.active {
                 let frames = mount.bar.show(items, selected: selected, top: barTop, in: rect, engine: engine,
                                             environment: environment, actions: actions)
                 if environment.isEnabled {

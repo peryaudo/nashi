@@ -1032,25 +1032,6 @@ public nonisolated struct Toggle<Label>: View where Label : View {
     public var body: some View { return nashiUnimplemented("Toggle.body", returning: EmptyView.self) }
 }
 
-@MainActor @preconcurrency public protocol ToolbarContent {
-    associatedtype Body : ToolbarContent
-    @ToolbarContentBuilder @MainActor @preconcurrency var body: Self.Body { get }
-}
-
-@resultBuilder public struct ToolbarContentBuilder {
-    public static func buildBlock<Content>(_ content: Content) -> some ToolbarContent where Content : ToolbarContent { content }
-    public static func buildExpression<Content>(_ content: Content) -> Content where Content : ToolbarContent { content }
-}
-
-public nonisolated struct ToolbarItem<ID, Content> where Content : View {
-    internal let content: Content
-    public nonisolated init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) where ID == Void { self.content = content() }
-}
-
-public struct ToolbarItemPlacement {
-    public static var automatic: ToolbarItemPlacement { ToolbarItemPlacement() }
-}
-
 @frozen public nonisolated struct TupleView<T> {
     public nonisolated init(_ value: T) { self.value = value }
     public var value: T
@@ -1221,7 +1202,6 @@ public extension View {
     nonisolated func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View { SheetView(presenter: self, binding: isPresented, onDismiss: onDismiss, content: content) }
     nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { EnvironmentView(content: self, keyPath: keyPath, transform: transform, closureOwner: EvaluationContext.closureOwner) }
     nonisolated func tag<V>(_ tag: V, includeOptional: Bool = true) -> some View where V : Hashable { TagLayoutView(content: self, tag: tag, includeOptional: includeOptional) }
-    nonisolated func toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content : ToolbarContent { NavigationToolbarView(content: self, toolbar: content()) }
 }
 
 public extension DynamicProperty {
@@ -1250,12 +1230,6 @@ extension Text: View {}
 extension VStack: View {}
 extension ZStack: View {}
 
-public extension ToolbarContent where Body == Never {
-    var body: Never { nashiUnimplemented("ToolbarContent.body") }
-}
-
-extension ToolbarItem: ToolbarContent {}
-extension Group: ToolbarContent where Content: ToolbarContent {}
 
 public extension Scene where Body == Never {
     var body: Never { nashiUnimplemented("Scene.body") }
@@ -1300,9 +1274,6 @@ extension Binding: Identifiable where Value: Identifiable {
     public var id: Value.ID { wrappedValue.id }
 }
 
-extension ToolbarItem: Identifiable where ID: Hashable {
-    public var id: ID { nashiUnimplemented("ToolbarItem.id") }
-}
 
 extension Binding: Sequence, Collection where Value: MutableCollection {
     public typealias Index = Value.Index

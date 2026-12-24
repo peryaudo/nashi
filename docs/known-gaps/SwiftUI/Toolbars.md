@@ -17,13 +17,33 @@ compile on the target.
   `toolbarTitleDisplayMode(_:)`, `toolbarTitleAlignment(_:)`, `toolbarTitleMenu(content:)`, `toolbarOverflowMenu(content:)`, the minimization and
   vertical behaviors, `navigationBarHidden(_:)`, `navigationBarBackButtonHidden(_:)`, `navigationBarItems`, `navigationBarTitle(_:displayMode:)`.
 - Bars: `ToolbarPlacement.accessoryBar(id:)`, `bottomOrnament`, `windowToolbar`, `statusBar`, `init(id:)`.
-- The overflow of items that do not fit.
+- The overflow of items that do not fit, and the menu of the overflow button of `secondaryAction`: a tap on the button traps with
+  `ToolbarItemPlacement.secondaryAction`. The button has no accessibility entry.
+- The keyboard toolbar: a `keyboard` item shows nowhere, and traps with `ToolbarItemPlacement.keyboard` while a keyboard is up.
+- A `Spacer` among the navigation bar's items traps. A `toolbarBackground` of a style that is no `Color` traps once it would be drawn.
+- A `ToolbarContent` type of the app's own, with a `body`, traps with `ToolbarContent.body`.
+- `UIToolbar`: the bar of a `bottomBar` item outside every stack is a private view (see the probes below).
 
 ## Drawing
 
-- The glass of bars and groups (ADR-0301).
+- The glass of bars and groups (ADR-0301): each shape is the plain plate (251, 251, 255) with its shadow and rim.
+- The edge effect under an inline bar over scrolled content: the content shows unchanged under the bar.
 
 ## Probes that wait for another area
 
 - `SwiftUI/Toolbars/keyboard_item_with_focus` focuses a `TextField` through `@FocusState`. The target declares neither, so the probe does not build
   there until a text input area declares them. No other view the target has brings up a SwiftUI keyboard toolbar.
+- `SwiftUI/Toolbars/bottom_item_without_stack` records a view whose class reflects as `UIToolbar`. The target declares no such class (it is not in
+  `api-docs/UIKit.json`), so it records no bar; frames and safe area are the recorded ones.
+
+## Probes that differ only in single pixels (PROMPT.md §7.6)
+
+The plate stays (251, 251, 255) over a red backdrop, where the glass takes its color from what is behind it. These record a shape's fill as
+`other` and the target's reads as `light`; the frames and spans are as recorded:
+`bottom_three_with_spacers`, `cancellation_and_destructive_shapes`, `confirmation_beside_primary_shape`, `group_beside_separate_item_shapes`,
+`leading_navigation_alone`, `plain_two_views`, `secondary_action_beside_primary`, `text_buttons_cancel_and_done`, `trailing_placements_mixed`,
+`two_leading_items` (all `SwiftUI/Toolbars/`).
+
+The glass and edge effects of bars over content:
+
+BACKGROUND_ROWS

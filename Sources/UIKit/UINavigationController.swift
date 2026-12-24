@@ -244,8 +244,10 @@ open class UINavigationController: UIViewController {
     open var interactivePopGestureRecognizer: UIGestureRecognizer? { nashiUnimplemented("UINavigationController.interactivePopGestureRecognizer") }
     open var interactiveContentPopGestureRecognizer: UIGestureRecognizer? { nashiUnimplemented("UINavigationController.interactiveContentPopGestureRecognizer") }
     open var navigationBar: UINavigationBar { loadViewIfNeeded(); return bar }
+    // SwiftUI hides the bar of the controller it hosts; no setter of UIKit hides one here.
+    internal var hostedBarHidden = false
     open var isNavigationBarHidden: Bool {
-        get { nashiUnimplemented("UINavigationController.isNavigationBarHidden") }
+        get { hostedBarHidden }
         set { nashiUnimplemented("UINavigationController.isNavigationBarHidden") }
     }
     open func setNavigationBarHidden(_ hidden: Bool, animated: Bool) { nashiUnimplemented("UINavigationController.setNavigationBarHidden(_:animated:)") }
@@ -283,6 +285,12 @@ open class UINavigationController: UIViewController {
 }
 
 // Nashi-owned Swift ABI entry point for the hosted navigation bar in SwiftUI.
+@_silgen_name("_NashiSetHostedNavigationBarHidden")
+@usableFromInline
+@MainActor internal func nashiSetHostedNavigationBarHidden(_ controller: UINavigationController, _ hidden: Bool) {
+    controller.hostedBarHidden = hidden
+}
+
 @_silgen_name("_NashiMakeHostedNavigationController")
 @usableFromInline
 @MainActor

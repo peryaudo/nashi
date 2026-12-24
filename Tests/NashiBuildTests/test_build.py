@@ -3977,6 +3977,110 @@ precondition(germanSize.width > englishSize.width)
                     self.assertNotEqual(run.returncode, 0)
                     self.assertIn("AnyTransition.scale(scale:anchor:) with a value that is not finite", run.stderr)
 
+    def test_swiftui_toolbar_picture_and_taps(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-toolbar-picture-") as scratch:
+            executable = Path(scratch) / "toolbar-picture"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIToolbarPicture.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args, extra=None):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch,
+                                        env=dict(environment, **(extra or {})),
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def picture(session, name):
+                image = Path(scratch) / f"{name}.png"
+                command("screenshot", "-o", str(image), "--session", session)
+                pixel = png_pixels(image.read_bytes())
+                return lambda x, y: tuple(pixel(round(x * 3), round(y * 3))[:3])
+
+            def inked(pixel, frame, background):
+                x, y, width, height = frame
+                return sum(max(abs(a - b) for a, b in zip(pixel(x + column / 3, y + row / 3), background)) > 60
+                           for row in range(int(height * 3)) for column in range(int(width * 3)))
+
+            def near(color, expected):
+                return max(abs(a - b) for a, b in zip(color, expected)) <= 2
+
+            def ran(session):
+                log = (Path(scratch) / ".nashi/sessions" / session / "output.log").read_text()
+                return [line[4:] for line in log.splitlines() if line.startswith("ran ")]
+
+            def tap(session, x, y):
+                before = len(ran(session))
+                command("tap", f"{x},{y}", "--session", session)
+                time.sleep(0.5)
+                return ran(session)[before:]
+
+            def launch():
+                session = command("run", "toolbar-picture").strip()
+                pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+                time.sleep(2)
+                return session, pid
+
+            plate, white, blue = (251, 251, 255), (255, 255, 255), (0, 64, 191)
+            # The frames of the labels: 14 points inside their shapes, which start 16 points from the
+            # leading edge of the bar, or 28 from that of the bottom. The trailing shape ends with the
+            # overflow button, 46 wide and 8 after its neighbor, whose label stands 11 inside.
+            texts = {"Cancel": (30, 74, 53, 20), "Middle": (176, 74, 50, 20), "Done": (280, 74, 41, 20),
+                     "Left": (42, 812, 29, 20), "Off": (179, 812, 23, 20), "Switch": (310, 812, 50, 20)}
+            command("install", "toolbar-picture", executable)
+            session, pid = launch()
+            try:
+                pixel = picture(session, "full")
+                for name, frame in texts.items():
+                    under = white if name == "Middle" else plate
+                    self.assertGreater(inked(pixel, frame, under), 20, name)
+                    # Nothing of the label lies beside its frame.
+                    beside = (frame[0] - 6, frame[1], 5, frame[3])
+                    self.assertEqual(inked(pixel, beside, under), 0, name)
+                # The overflow button's mark.
+                self.assertGreater(inked(pixel, (350, 74, 26, 20), plate), 20)
+                # Each shape's plate, just inside its ends: two in the bar and three at the bottom.
+                for point in ((20, 84), (93, 84), (274, 84), (382, 84), (32, 822), (80, 822), (168, 822),
+                              (212, 822), (299, 822), (370, 822)):
+                    self.assertTrue(near(pixel(*point), plate), (point, pixel(*point)))
+                # The soft shadow under a shape darkens the white content, and not far from it.
+                self.assertTrue(225 < pixel(56, 849)[0] < 255, pixel(56, 849))
+                self.assertEqual(pixel(201, 400), white)
+
+                for name, point in (("cancel", (56, 84)), ("middle", (201, 84)), ("done", (300, 84)),
+                                    ("left", (56, 822))):
+                    self.assertEqual(tap(session, *point), [name], name)
+                # A disabled button, the content and the space between two items run nothing.
+                for point in ((190, 822), (120, 822), (130, 84)):
+                    self.assertEqual(tap(session, *point), [], point)
+
+                self.assertEqual(tap(session, 334, 822), ["switch"])
+                pixel = picture(session, "hidden")
+                self.assertEqual(inked(pixel, texts["Done"], white), 0)
+                self.assertEqual(pixel(20, 84), white)
+                self.assertEqual(tap(session, 300, 84), [])
+                self.assertEqual(tap(session, 56, 822), ["left"])
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
+            environment["NASHI_TOOLBAR_BANNER"] = "1"
+            session, pid = launch()
+            try:
+                pixel = picture(session, "banner")
+                for point in ((201, 5), (100, 70), (100, 112)):
+                    self.assertTrue(near(pixel(*point), blue), (point, pixel(*point)))
+                self.assertEqual(pixel(201, 140), white)
+                self.assertGreater(inked(pixel, (350, 74, 30, 20), plate), 20)
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:
             executable = Path(scratch) / "shape-drawing"

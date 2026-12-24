@@ -40,6 +40,7 @@ internal struct SafeArea {
     var navigationRegion: NavigationRegion?
     // The safe area a tab view leaves its content, in place of the device's.
     var tabInsets: UIEdgeInsets?
+    var toolbarScope: ToolbarScope?
     lazy var root = ViewNode(engine: self)
     private var revision = 0
     var colorLayers: [CALayer] = []

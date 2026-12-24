@@ -246,3 +246,4 @@ SwiftUI/Canvas
 SwiftUI/EnvironmentActions
 SwiftUI/Transitions
 SwiftUI/FormParts
+SwiftUI/Toolbars

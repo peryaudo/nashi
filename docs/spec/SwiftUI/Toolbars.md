@@ -89,14 +89,9 @@ The goldens and measurements are cited in [NavigationStack](NavigationStack.md):
 
 ## Declarations
 
-- In `Sources/SwiftUI/Toolbars.swift`, all trapping: the placements of D6 to D12, `ToolbarItemGroup.init(placement:content:)`, `buildBlock` for two
-  to ten items, `buildIf`, `toolbar(content:)` with views, `toolbar(_:for:)`, both `toolbarBackground(_:for:)`, `ToolbarPlacement` with four
-  members, and `navigationBarTitleDisplayMode(_:)`. `NavigationBarItem.TitleDisplayMode` is an enum with its three cases.
-- `extension Optional: ToolbarContent where Wrapped: ToolbarContent` follows from the return type of `buildIf`; the protocol's page does not list
-  it.
-- `ToolbarItem.init(placement:content:)` drops the placement today, which was harmless with one placement; it must be kept.
-- `Group` as toolbar content, and any content that is not one `ToolbarItem`, is read by the existing code as no item at all. The implementation
-  must read every content form declared here, `Group` among them, and trap on what it does not read.
+In `Sources/SwiftUI/Toolbars.swift`; layout and drawing in `Sources/SwiftUI/ToolbarLayout.swift`. `extension Optional: ToolbarContent where
+Wrapped: ToolbarContent` follows from the return type of `buildIf`; the protocol's page does not list it. A `ToolbarContent` type of the app's own
+traps when it is read.
 
 ## How to observe
 
@@ -172,11 +167,44 @@ records them.
 
 ## Oracle answers
 
-None yet.
+The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 high.
+
+- Shapes (U1 to U4, U12). Every item gets a cell at least 44 wide with its view in the middle; cells of one side stand 8 apart and share one
+  shape that starts 16 points from the leading edge or ends 16 from the trailing one. A view that is no button has 4 points on each side; a
+  button's label 10 alone and 11 in a shared shape (`two_trailing_items`, `group_beside_separate_item_shapes`, `plain_two_views`). A group and a
+  separate item share one shape. `NavigationStack/paired_text_capsule_points` is nearer with 11 than it was with 10.
+- Order (U1, U2). On one side items stand in the order declared, an outer `toolbar` modifier's before an inner one's
+  (`toolbars_on_same_and_nested_views`). On the trailing side the placement comes first: `automatic`, `topBarTrailing`, `primaryAction`,
+  `destructiveAction`, `confirmationAction`, from the leading end (`trailing_placements_mixed`, one declaration order). `confirmationAction` has
+  the shape of `primaryAction`.
+- Pushed screens (U5). The back button stays; `cancellationAction` and `topBarLeading` stand 12 points after it, `navigation` goes to the
+  trailing side.
+- Principal (U6). It stands in the middle of the bar, moved as little as needed to stay 12 points clear of the sides' cells; a flexible view
+  keeps its ideal width; it hides the inline title, a large title stays; under the automatic mode a screen with a principal view has the large bar
+  also without a title.
+- Sheet (U7): the same bar.
+- Bottom (U8). Shapes 48 high, from 42 above the content's safe end, between 28 points from the sides. A cell is its view and 5 points on each
+  side, at least 48; cells of one run stand 4 apart and share a shape. Spacers cut runs and share the free width. Without them the run is centred;
+  `status` takes the middle and the other items then start at the leading end. The content loses 52 points more than the safe area. A screen with
+  bottom items alone has no navigation bar, and `isNavigationBarHidden` is true. Without a stack the bar is a `UIToolbar` 48 high at the safe end.
+- Keyboard (U9): without a keyboard the item is evaluated at the origin and shows nowhere.
+- Secondary action (U10): not in the bar; a button 46 wide ends the trailing side's shape, and the item is evaluated at the origin.
+- Plain views (U11): each is an item in the automatic placement. `if`/`else` among them compiles (C1).
+- A conditional item (U13) keeps the other items' evaluations.
+- Visibility (U14 to U18). Hidden navigation bar: absent, `isNavigationBarHidden` true, its items not evaluated, also with no bar named. The
+  modifier counts inside a screen, not on the stack; outer beats inner; `visible` shows an empty bar. A screen's word on the tab bar holds while
+  it shows. A hidden bottom bar's items are evaluated at the origin.
+- Background (U19 to U21). A color of the navigation bar shows with `visible`, and with `automatic` once content is scrolled under the bar, from
+  the screen's top to the bar's end; of two styles the outer one. No color shows on the tab bar or the bottom toolbar.
+- Title mode (U22 to U24). `inline` gives the 54-point bar, `large` the 106-point one; a pushed screen without a mode takes the one before it;
+  the modifier on the stack itself does nothing.
 
 ## Not probed
 
-All of U1 to U24 and C1.
+- The order of `status`, several leading placements and several `status` or `principal` items declared in other orders.
+- The padding of a text alone or a button at the bottom (the top bar's values are used), and of an image label in a shared shape (4 is used).
+- The mode of two modifiers that disagree (the outer one is used), `large` without a title, and a bottom bar in a tab view or a sheet.
+- The overflow button's mark, label and menu.
 
 ## Probe coverage
 

@@ -28,7 +28,7 @@ declaration only.
   `autoresizingMask`, `sizeThatFits(_:)`, `sizeToFit()`. The default controller view's initial
   mask can be read (AppLaunch Q14); the public setter and general autoresizing remain unimplemented.
 - Events: `isExclusiveTouch` (hit-testing, `isUserInteractionEnabled` and the gesture recognizer members
-  are specified in `docs/spec/UIKit/TouchEvents.md`), interactions, `endEditing(_:)`, focus, motion effects.
+  are specified in `docs/spec/UIKit/TouchEvents.md`), interactions, focus, motion effects.
 - Layout: margins, the safe area, constraints, anchors, layout guides, `LayoutRegion`, `ReservedRegion`, the
   layout and constraint passes, the fitting sizes, layout direction, the keyboard layout guide.
 - Updates: trait overrides and updates, the property update pass, `Invalidating` and `Invalidations`.
