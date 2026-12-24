@@ -41202,7 +41202,7 @@
       "area": "SwiftUI/Buttons",
       "compileProbe": "SwiftUI/Buttons/compile_custom_styles",
       "requirementOf": "View",
-      "note": "The member has no page under Label; the page is that of the View requirement."
+      "note": "The member has no page under Label; the page is that of the View requirement. The oracle's compiler finds no member body on the type itself; it is reached through View."
     },
     {
       "name": "ButtonStyleConfiguration.label",

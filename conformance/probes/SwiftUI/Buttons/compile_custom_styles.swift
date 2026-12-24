@@ -34,13 +34,16 @@ private func bodies<A: ButtonStyle, B: PrimitiveButtonStyle>(_: A.Type, _: B.Typ
 }
 
 @MainActor
+private func requirementBody<V: View>(_ view: V) -> V.Body { view.body }
+
+@MainActor
 func probe_SwiftUI_Buttons_compile_custom_styles(_ r: Recorder) {
     let reference = { (plain: ButtonStyleConfiguration.Label, other: PrimitiveButtonStyleConfiguration.Label) in
         bodies(Lifted.self, Carried.self)
         let _: ButtonStyleConfiguration.Label.Body.Type = ButtonStyleConfiguration.Label.Body.self
         let _: PrimitiveButtonStyleConfiguration.Label.Body.Type = PrimitiveButtonStyleConfiguration.Label.Body.self
-        _ = plain.body
-        _ = other.body
+        _ = requirementBody(plain)
+        _ = requirementBody(other)
         _ = Color.red.buttonStyle(Lifted())
         _ = Color.red.buttonStyle(Carried())
     }
