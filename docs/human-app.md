@@ -191,7 +191,7 @@ types, fetches with sort descriptors and predicates, insert, save and delete of 
 | After the first reply | the notification permission | Needs a way to answer the request in a session; the app does not ask under its UI-test arguments. |
 | Settings | the store, the server's delete request | As above. |
 | Sound that can be heard | a sound device | Not on a headless machine; the human's. |
-| The window of a live run | GTK 4 development files | Missing on 2026-12-23 (ADR-0313); only the human can install them. |
+| The window of a live run | GTK 4 development files | Installed on 2026-12-24 (`libgtk-4-dev` 4.14.5, ADR-0313). |
 
 For the oracle, the app's trees are recorded on the Mac, whose app scenario takes an Xcode project
 and no launch arguments (`oracle/README.md`). XcodeGen cannot be installed there (PROMPT.md §2.4.2),
@@ -261,7 +261,7 @@ The audio lines 45 and 46 are needed before line 42 can run the app past its sta
 app creates the session there; the planner may move them and line 43 ahead of it.
 
 "Fully" (PROMPT.md §9) also needs what only the human can give: the built art and sounds, the
-development server's address and secret, a sound device, and the GTK development files.
+development server's address and secret, and a sound device.
 
 ## Not measured
 
