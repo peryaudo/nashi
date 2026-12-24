@@ -145,9 +145,17 @@
       "key": "unargumentedSmallLastValue",
       "kind": "value",
       "value": 0.009897
+    },
+    {
+      "key": "zeroValues",
+      "kind": "value",
+      "value": {
+        "zeroResponse": [null, null, null],
+        "zeroUnargumented": [null, null, null]
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "40c3a045d3fe8a0f1feca5b5b51729aeb352cb9ab4b0fd509c621ce319ac66e8"
+  "source_sha256": "93c2dc0ddf29cbae60a0cf24a66fd899721b6f94b2a290808520d09b683124d3"
 }

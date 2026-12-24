@@ -15,9 +15,24 @@
       "key": "asked",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "modelAfter",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "stateInside",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "modelledAsked",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "54b6d2b67fc26b7ffbf21a356ec6ddcffc0cd31979a2bb5bb09f11c6d17f7bfd"
+  "source_sha256": "228c24c83c68cea45520ae28f4ad09229a6099bf7f157a48db759a2b9edb672f"
 }
