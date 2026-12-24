@@ -648,9 +648,10 @@ private func encodeJPEG(_ image: CGImage, _ metadata: ImageMetadata, _ propertie
     }
     var thumbnail: [UInt8]? = nil
     if (properties[kCGImageDestinationEmbedThumbnail] as? Bool) == true {
-        // U32 records 160 x 120 for a 640 x 480 image.
-        let small = pixels.fitting(min(160, max(pixels.width, pixels.height)))
-        guard let data = jpegStream(small, quality: defaultQuality, progressive: false, density: (72, 72),
+        // The longer side is 160, also for a smaller image, and the thumbnail's quality is its own
+        // (Tests/JPEGTablesApp/recorded-launch.json).
+        let small = pixels.fitting(160)
+        guard let data = jpegStream(small, quality: 0.5, progressive: false, density: (72, 72),
                                     exif: nil, iptc: nil) else { return nil }
         thumbnail = data
     }

@@ -30,7 +30,7 @@
 | Probe | Oracle | Target | Cause |
 |---|---|---|---|
 | `jpeg_to_jpeg_quality` (0.1) | samples such as 0.819608, 0.305882 | 0.835294, 0.317647 | Not established. The tables and sampling are the oracle's (`Tests/JPEGTablesApp`); the coded data is libjpeg-turbo's, and the input is decoded and coded anew. Up to 5/255. |
-| `jpeg_tables_cmyk_and_thumbnail` | CMYK tables, for example at 0.25 an entry 46 where the quality-0 entry is 68; no thumbnail for 320 x 240 | 45; a 160 x 120 thumbnail | No rule found for the CMYK scale or for which images get a thumbnail. `Tests/JPEGTablesApp` records both over more qualities and sizes. |
+| `jpeg_tables_cmyk_and_thumbnail` | no thumbnail for a 320 x 240 pattern | a 160 x 120 thumbnail | No rule found for which images get a thumbnail: `Tests/JPEGTablesApp` records none for most noisy patterns, but one at 161 x 120 and not at 160 x 120. The CMYK and main-image tables agree. |
 | `png_layout_p3` | drawn (195,46,111) | (196,47,111) | Drawing converts Display P3 to sRGB one step off (`CoreGraphics`). The written samples agree. |
 | `png_physical` | `ProfileName` Calibrated RGB Colorspace, drawn (215,37,78) | no name, (210,35,70) | The source applies no gamma or chromaticities of a PNG (`ImageIO/ImageSource`). |
 | `png_layout_mask` | `ProfileName` Generic Gray Gamma 2.2 Profile | none | `png_layout_gray_alpha`, the same layout, has no name; no golden says what the file holds. |
@@ -73,6 +73,8 @@ keys that no probe sets.
 Each needs an oracle answer. The two probes the item's goal counts are used, so each of these needs
 a changed or new probe or a recording.
 
+- An embedded thumbnail of a detailed image: the bytes of the thumbnails that are written, and images
+  between those that have one and those that have none. They would say what drops it.
 - JPEG at quality 0.1 from a JPEG source, and at 0 from an image: the marker segments with their
   lengths and the bytes of the scan, and the same of the quality-1 input file. They would say why
   decoded samples differ under the same tables.

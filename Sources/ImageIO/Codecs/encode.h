@@ -141,8 +141,9 @@ static inline void nashi_jpeg_encode_message(j_common_ptr jpeg, int level) {
     (void)level;
 }
 
-/* The oracle's tables at quality 0 (luminance, chrominance), in natural order. Every entry at quality q
- * is that entry over 1 + 32q^3, rounded; from 0.995 all are 1 and the chroma is not subsampled
+/* The oracle's tables at quality 0 (luminance, chrominance), in natural order. Below 0.995 an entry of
+ * a gray or RGB file at quality q is that entry over 1 + 32q^3, rounded; a CMYK file takes the
+ * percentages of nashi_jpeg_cmyk_steps instead. From 0.995 all are 1 and nothing is subsampled
  * (Tests/JPEGTablesApp/recorded-launch.json). */
 static const unsigned char nashi_jpeg_tables[2][64] = {
     { 28,  28,  28,  48,  68,  92, 116, 140,
@@ -163,18 +164,40 @@ static const unsigned char nashi_jpeg_tables[2][64] = {
      230, 230, 230, 230, 230, 230, 230, 230},
 };
 
+/* From the quality of `hundredths` / 100 on, a CMYK file's entries are the entries at quality 0 times
+ * `half_percents` / 200, rounded. Recorded at every hundredth (Tests/JPEGTablesApp). */
+static const struct {
+    unsigned char hundredths, half_percents;
+} nashi_jpeg_cmyk_steps[] = {
+    {0, 200}, {11, 192}, {14, 185}, {16, 178}, {18, 172}, {19, 166}, {20, 161}, {21, 156}, {22, 151},
+    {23, 147}, {24, 138}, {25, 135}, {26, 128}, {27, 125}, {28, 119}, {29, 113}, {30, 108}, {31, 104},
+    {32, 98}, {33, 94}, {34, 90}, {35, 86}, {36, 82}, {37, 78}, {38, 74}, {39, 70}, {40, 66},
+    {41, 64}, {42, 60}, {43, 58}, {44, 54}, {45, 52}, {46, 50}, {47, 48}, {48, 46}, {49, 42},
+    {50, 40}, {52, 38}, {53, 36}, {54, 34}, {55, 32}, {57, 30}, {58, 28}, {60, 26}, {62, 24},
+    {64, 22}, {66, 20}, {69, 18}, {72, 16}, {75, 14}, {79, 12}, {85, 10}, {91, 8},
+};
+
 static inline void nashi_jpeg_quality(struct jpeg_compress_struct *jpeg, double quality) {
     int finest = quality >= 0.995;
+    int cmyk = jpeg->num_components == 4;
     double divisor = 1 + 32 * quality * quality * quality;
+    unsigned half_percents = 0;
+    for (size_t s = 0; s < sizeof(nashi_jpeg_cmyk_steps) / sizeof(*nashi_jpeg_cmyk_steps); ++s)
+        if (quality >= nashi_jpeg_cmyk_steps[s].hundredths / 100.0)
+            half_percents = nashi_jpeg_cmyk_steps[s].half_percents;
     for (int t = 0; t < 2; ++t) {
         unsigned table[64];
-        for (int i = 0; i < 64; ++i)
-            table[i] = finest ? 1 : (unsigned)(nashi_jpeg_tables[t][i] / divisor + 0.5);
+        for (int i = 0; i < 64; ++i) {
+            unsigned base = nashi_jpeg_tables[t][i];
+            table[i] = finest ? 1
+                : cmyk ? (base * half_percents + 100) / 200
+                : (unsigned)(base / divisor + 0.5);
+        }
         jpeg_add_quant_table(jpeg, t, table, 100, TRUE); /* 100 percent: as given */
     }
     /* A CMYK file numbers its components 1 to 4, and the last three take the second table
      * (conformance/goldens/ImageIO/ImageDestination/jpeg_tables_cmyk_and_thumbnail.json). */
-    if (jpeg->num_components == 4)
+    if (cmyk)
         for (int c = 0; c < 4; ++c) {
             jpeg->comp_info[c].component_id = c + 1;
             jpeg->comp_info[c].quant_tbl_no = c > 0;
