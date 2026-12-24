@@ -115,14 +115,16 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
 - U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
 
+## Awaiting a golden
+
+- U8: `parent_reevaluation_same_instance` now also counts, under the same re-evaluated parent, a read and an unread non-optional
+  property, and a read and an unread optional one with no object in the environment. Its earlier golden gives the U8 answer above;
+  the added children have no recorded value yet.
+
 ## Not probed
 
 Each takes the behavior that assumes the least.
 
-- A non-optional object property under a parent evaluated again with the same instance (U8): the target adds no evaluation. The counts of
-  `parent_reevaluation_same_instance` with `@Environment(T.self) var m: T` would settle it.
-- An optional object property with no object under such a parent: the target treats it as the present one (one more evaluation). The same
-  probe with no `environment(_:)` would settle it.
 - U14. `Scene.environment(_:)`: the target applies it to the scene and its window content, and a view's modifier inside wins, as the nearer
   one does (U4). A probe cannot run a scene; an app recording that reads the object in the window, with and without an inner modifier, would
   settle it.

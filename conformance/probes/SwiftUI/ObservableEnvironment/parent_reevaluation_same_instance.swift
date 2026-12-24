@@ -56,9 +56,28 @@ private struct Reader: View {
 
 private struct Silent: View {
     let journal: Journal
+    var label = "silent"
     @Environment(Model.self) private var model: Model?
     var body: some View {
-        journal.body("silent")
+        journal.body(label)
+        return Color.clear
+    }
+}
+
+private struct Required: View {
+    let journal: Journal
+    @Environment(Model.self) private var model
+    var body: some View {
+        journal.body("required", model.name)
+        return Color.clear
+    }
+}
+
+private struct RequiredSilent: View {
+    let journal: Journal
+    @Environment(Model.self) private var model
+    var body: some View {
+        journal.body("requiredSilent")
         return Color.clear
     }
 }
@@ -71,11 +90,17 @@ private struct Owner: View {
         journal.body("owner", String(tick))
         journal.actions["tick"] = { tick += 1 }
         return VStack {
-            Text(String(tick))
-            Reader(journal: journal)
-            Silent(journal: journal)
+            VStack {
+                Text(String(tick))
+                Reader(journal: journal)
+                Silent(journal: journal)
+                Required(journal: journal)
+                RequiredSilent(journal: journal)
+            }
+            .environment(model)
+            Reader(journal: journal, label: "missingReader")
+            Silent(journal: journal, label: "missingSilent")
         }
-        .environment(model)
     }
 }
 
