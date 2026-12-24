@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/toolbar_button_image_color",
+  "records": [
+    {
+      "key": "itemGround",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 0.988235, 1.0]
+    },
+    {
+      "key": "itemHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32279520bb075568d16095a10b75c77997bf4ded31afa17e065a3aa3a973a1b1"
+}

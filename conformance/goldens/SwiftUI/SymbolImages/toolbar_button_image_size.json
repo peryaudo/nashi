@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SymbolImages/toolbar_button_image_size",
+  "records": [
+    {
+      "key": "symbolSize",
+      "kind": "geometry",
+      "value": [24.333333, 28.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17e89a9cf69b4e59fadd01eb760718ec31923d9a0a20be7b56f15f62e2e1b0ef"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SymbolImages/umber_swallow_perching",
+  "records": [
+    {
+      "key": "symbolSize",
+      "kind": "geometry",
+      "value": [27.333333, 27.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76e7d309190ac0f61117519d6c39bbabfe3354237eca80a5fb3ec7145626ed7a"
+}

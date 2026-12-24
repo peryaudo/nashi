@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/russet_beetle_humming",
+  "records": [
+    {
+      "key": "itemGround",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 0.988235, 1.0]
+    },
+    {
+      "key": "itemHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemColor",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41d16248c4cefc1fda312b5bf79c187927810915150b46c44101684ed29922cd"
+}

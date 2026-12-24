@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/toolbar_label_icon_color",
+  "records": [
+    {
+      "key": "itemGround",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 0.988235, 1.0]
+    },
+    {
+      "key": "itemHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemColor",
+      "kind": "sample",
+      "value": [0.098039, 0.098039, 0.098039, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46430a32bb7bf39fd9fc412f94df05ff012ade31568e23fcd18d2d3aab84fcb1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/sage_marmot_yawning",
+  "records": [
+    {
+      "key": "itemGround",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 0.988235, 1.0]
+    },
+    {
+      "key": "itemHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae98766bf79d55c7001daa1b7299a940d2109904f4aefd0166973b54fae634f4"
+}
