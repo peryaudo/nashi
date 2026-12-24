@@ -35639,6 +35639,1037 @@
       "compileProbe": "SwiftUI/Canvas/compile_options",
       "requirementOf": "OptionSet",
       "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "View.lineLimit(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func lineLimit(_ number: Int?) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/linelimit(_:)-513mb",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.lineLimit(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func lineLimit(_ limit: PartialRangeFrom<Int>) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/linelimit(_:)-251ko",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.lineLimit(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func lineLimit(_ limit: PartialRangeThrough<Int>) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/linelimit(_:)-7ufty",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.lineLimit(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func lineLimit(_ limit: ClosedRange<Int>) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/linelimit(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.lineLimit(_:reservesSpace:)",
+      "kind": "method",
+      "declaration": "nonisolated func lineLimit(_ limit: Int, reservesSpace: Bool) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/linelimit(_:reservesspace:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.lineSpacing(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func lineSpacing(_ lineSpacing: CGFloat) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/linespacing(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.minimumScaleFactor(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func minimumScaleFactor(_ factor: CGFloat) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/minimumscalefactor(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.truncationMode(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func truncationMode(_ mode: Text.TruncationMode) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/truncationmode(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.fixedSize()",
+      "kind": "method",
+      "declaration": "@export(implementation) nonisolated func fixedSize() -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/fixedsize()",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.textCase(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func textCase(_ textCase: Text.Case?) -> some View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/textcase(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.kerning(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func kerning(_ kerning: CGFloat) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/kerning(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.underline(_:pattern:color:)",
+      "kind": "method",
+      "declaration": "nonisolated func underline(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern = .solid, color: Color? = nil) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/underline(_:pattern:color:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.strikethrough(_:pattern:color:)",
+      "kind": "method",
+      "declaration": "nonisolated func strikethrough(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern = .solid, color: Color? = nil) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/strikethrough(_:pattern:color:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.textSelection(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func textSelection<S>(_ selectability: S) -> some View where S : TextSelectability",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/textselection(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.kerning(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func kerning(_ kerning: CGFloat) -> Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/kerning(_:)",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.underline(_:color:)",
+      "kind": "method",
+      "declaration": "nonisolated func underline(_ isActive: Bool = true, color: Color? = nil) -> Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/underline(_:color:)",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.underline(_:pattern:color:)",
+      "kind": "method",
+      "declaration": "nonisolated func underline(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern, color: Color? = nil) -> Text",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/underline(_:pattern:color:)",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.strikethrough(_:color:)",
+      "kind": "method",
+      "declaration": "nonisolated func strikethrough(_ isActive: Bool = true, color: Color? = nil) -> Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/strikethrough(_:color:)",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.strikethrough(_:pattern:color:)",
+      "kind": "method",
+      "declaration": "nonisolated func strikethrough(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern, color: Color? = nil) -> Text",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/strikethrough(_:pattern:color:)",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.Case",
+      "kind": "enum",
+      "declaration": "enum Case",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/case",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "Text.Case:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Text.Case : Equatable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/case",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.Case:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Text.Case : Hashable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/case",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.Case:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Text.Case : Sendable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/case",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.Case:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Text.Case : SendableMetatype",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/case",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.Case.uppercase",
+      "kind": "case",
+      "declaration": "case uppercase",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/case/uppercase",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.Case.lowercase",
+      "kind": "case",
+      "declaration": "case lowercase",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/case/lowercase",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.TruncationMode",
+      "kind": "enum",
+      "declaration": "enum TruncationMode",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/truncationmode",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "Text.TruncationMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Text.TruncationMode : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/truncationmode",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.TruncationMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Text.TruncationMode : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/truncationmode",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.TruncationMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Text.TruncationMode : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/truncationmode",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.TruncationMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Text.TruncationMode : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/truncationmode",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.TruncationMode.head",
+      "kind": "case",
+      "declaration": "case head",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/truncationmode/head",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.TruncationMode.tail",
+      "kind": "case",
+      "declaration": "case tail",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/truncationmode/tail",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.TruncationMode.middle",
+      "kind": "case",
+      "declaration": "case middle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/truncationmode/middle",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.LineStyle",
+      "kind": "struct",
+      "declaration": "struct LineStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null,
+      "membersTranscribed": false
+    },
+    {
+      "name": "Text.LineStyle.Pattern",
+      "kind": "struct",
+      "declaration": "struct Pattern",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "Text.LineStyle.Pattern:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Text.LineStyle.Pattern : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.LineStyle.Pattern:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Text.LineStyle.Pattern : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.LineStyle.Pattern.solid",
+      "kind": "property",
+      "declaration": "static let solid: Text.LineStyle.Pattern",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern/solid",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.LineStyle.Pattern.dot",
+      "kind": "property",
+      "declaration": "static let dot: Text.LineStyle.Pattern",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern/dot",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.LineStyle.Pattern.dash",
+      "kind": "property",
+      "declaration": "static let dash: Text.LineStyle.Pattern",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern/dash",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.LineStyle.Pattern.dashDot",
+      "kind": "property",
+      "declaration": "static let dashDot: Text.LineStyle.Pattern",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern/dashdot",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.LineStyle.Pattern.dashDotDot",
+      "kind": "property",
+      "declaration": "static let dashDotDot: Text.LineStyle.Pattern",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern/dashdotdot",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "EnvironmentValues.lineLimit",
+      "kind": "property",
+      "declaration": "var lineLimit: Int? { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/linelimit",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": null
+    },
+    {
+      "name": "EnvironmentValues.lineSpacing",
+      "kind": "property",
+      "declaration": "var lineSpacing: CGFloat { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/linespacing",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": null
+    },
+    {
+      "name": "EnvironmentValues.minimumScaleFactor",
+      "kind": "property",
+      "declaration": "var minimumScaleFactor: CGFloat { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/minimumscalefactor",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": null
+    },
+    {
+      "name": "EnvironmentValues.truncationMode",
+      "kind": "property",
+      "declaration": "var truncationMode: Text.TruncationMode { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/truncationmode",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": null
+    },
+    {
+      "name": "EnvironmentValues.textCase",
+      "kind": "property",
+      "declaration": "var textCase: Text.Case? { get set }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/textcase",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": null
+    },
+    {
+      "name": "TextSelectability",
+      "kind": "protocol",
+      "declaration": "protocol TextSelectability",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textselectability",
+      "area": "SwiftUI/TextModifiers",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "TextSelectability.allowsSelection",
+      "kind": "property",
+      "declaration": "static var allowsSelection: Bool { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textselectability/allowsselection",
+      "area": "SwiftUI/TextModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "TextSelectability.enabled",
+      "kind": "property",
+      "declaration": "@export(implementation) static var enabled: EnabledTextSelectability { get }",
+      "where": "Self == EnabledTextSelectability",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textselectability/enabled",
+      "area": "SwiftUI/TextModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "EnabledTextSelectability",
+      "kind": "struct",
+      "declaration": "struct EnabledTextSelectability",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/enabledtextselectability",
+      "area": "SwiftUI/TextModifiers",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "EnabledTextSelectability:TextSelectability",
+      "kind": "conformance",
+      "declaration": "extension EnabledTextSelectability : TextSelectability",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/enabledtextselectability",
+      "area": "SwiftUI/TextModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "EnabledTextSelectability.allowsSelection",
+      "kind": "property",
+      "declaration": "static var allowsSelection: Bool { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textselectability/allowsselection",
+      "area": "SwiftUI/TextModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "TextSelectability.disabled",
+      "kind": "property",
+      "declaration": "@export(implementation) static var disabled: DisabledTextSelectability { get }",
+      "where": "Self == DisabledTextSelectability",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textselectability/disabled",
+      "area": "SwiftUI/TextModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "DisabledTextSelectability",
+      "kind": "struct",
+      "declaration": "struct DisabledTextSelectability",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/disabledtextselectability",
+      "area": "SwiftUI/TextModifiers",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "DisabledTextSelectability:TextSelectability",
+      "kind": "conformance",
+      "declaration": "extension DisabledTextSelectability : TextSelectability",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/disabledtextselectability",
+      "area": "SwiftUI/TextModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "DisabledTextSelectability.allowsSelection",
+      "kind": "property",
+      "declaration": "static var allowsSelection: Bool { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textselectability/allowsselection",
+      "area": "SwiftUI/TextModifiers",
+      "compileProbe": null
     }
   ]
 }

@@ -6,6 +6,9 @@ declaration on the target. "Declared" here means that it traps when used. Page: 
 
 ## Left out by the item's goal
 
+Line limits, truncation, scaling, `fixedSize`, `textCase`, `kerning`, underline and strikethrough have since been declared under
+[TextModifiers](TextModifiers.md).
+
 - Styled runs: Markdown in a localized string or key, which [the page of the initializer](https://developer.apple.com/documentation/swiftui/text/init(_:tablename:bundle:comment:)) says is
   styled; concatenation with `+`; interpolation of a `Text` or an `Image` into a key.
 - Attributed strings: `Text.init(_:)` for `AttributedString`, the interpolation of `AttributedString` and `AttributedSubstring`, `Text.customAttribute(_:)`, and the SwiftUI attribute scope.
