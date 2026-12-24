@@ -65,3 +65,9 @@ A tap and the software keyboard's return key need a recorded app session.
 `accessibilityAddTraits`, `accessibilityRemoveTraits` and `accessibilityElement(children: .combine)` around a
 `TextField` are unrecorded: a probe finds no element for a field without a client. An app recording under a session
 that reads the element's traits, label and value could settle them.
+
+## Field bodies (open, not verified against the oracle)
+
+No compile probe references `TextField.body` or `SecureField.body`. A probe shaped like
+`SwiftUI/WitnessInventory/compile_Slider_body`, reading `body` on `TextField<Text>` and `SecureField<Text>`, would
+settle it. The probe set of this area is closed and at its bound of 70, so none was added.
