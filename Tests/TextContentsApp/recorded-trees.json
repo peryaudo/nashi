@@ -1,0 +1,418 @@
+{
+ "result": 1,
+ "ok": true,
+ "exit": 0,
+ "schema": 1,
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "scenario_sha256": "3de12c03733a491d9f716e640501f9aef7e46dda2236d134c1414ca47a47f877",
+ "steps": [
+  {
+   "id": "launch",
+   "tree": {
+    "alpha": 1.0,
+    "backgroundColor": null,
+    "bounds": [
+     0.0,
+     0.0,
+     402.0,
+     874.0
+    ],
+    "children": [
+     {
+      "alpha": 1.0,
+      "backgroundColor": null,
+      "bounds": [
+       0.0,
+       0.0,
+       402.0,
+       874.0
+      ],
+      "children": [
+       {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [
+         0.0,
+         0.0,
+         402.0,
+         874.0
+        ],
+        "children": [
+         {
+          "accessibilityElements": [
+           {
+            "frame": [
+             157.166667,
+             284.666667,
+             87.666667,
+             20.333333
+            ],
+            "label": "1,234,567.5",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             183.166667,
+             309.0,
+             35.666667,
+             20.333333
+            ],
+            "label": "42%",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             126.0,
+             333.333333,
+             150.0,
+             20.333333
+            ],
+            "label": "November 14, 2023",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             167.5,
+             357.666667,
+             67.0,
+             20.333333
+            ],
+            "label": "10:13\u202fPM",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             156.0,
+             382.0,
+             90.0,
+             20.333333
+            ],
+            "label": "2 hr, 23 min",
+            "traits": 576,
+            "value": null
+           },
+           {
+            "frame": [
+             167.166667,
+             406.333333,
+             67.666667,
+             20.333333
+            ],
+            "label": "\u22122 hours",
+            "traits": 576,
+            "value": null
+           },
+           {
+            "frame": [
+             171.666667,
+             430.666667,
+             58.666667,
+             20.333333
+            ],
+            "label": "2:23:37",
+            "traits": 576,
+            "value": null
+           },
+           {
+            "frame": [
+             137.166667,
+             455.0,
+             127.666667,
+             40.666667
+            ],
+            "label": "big under link",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             89.166667,
+             499.666667,
+             223.666667,
+             20.333333
+            ],
+            "label": "bold slanted struck code mill",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             94.833333,
+             524.0,
+             212.333333,
+             20.333333
+            ],
+            "label": "go https://example.com/mm",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             154.833333,
+             548.333333,
+             92.333333,
+             20.333333
+            ],
+            "label": "Wave image",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             151.666667,
+             572.666667,
+             98.666667,
+             20.333333
+            ],
+            "label": "sum of parts",
+            "traits": 64,
+            "value": null
+           },
+           {
+            "frame": [
+             82.833333,
+             597.0,
+             236.333333,
+             20.333333
+            ],
+            "label": "in side and November 14, 2023",
+            "traits": 64,
+            "value": null
+           }
+          ],
+          "alpha": 1.0,
+          "backgroundColor": [
+           1.0,
+           1.0,
+           1.0,
+           1.0
+          ],
+          "bounds": [
+           0.0,
+           0.0,
+           402.0,
+           874.0
+          ],
+          "children": [],
+          "class": "<private>",
+          "frame": [
+           0.0,
+           0.0,
+           402.0,
+           874.0
+          ],
+          "isHidden": false,
+          "layer": {
+           "bounds": [
+            0.0,
+            0.0,
+            402.0,
+            874.0
+           ],
+           "cornerRadius": 0.0,
+           "opacity": 1.0,
+           "position": [
+            201.0,
+            437.0
+           ],
+           "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ]
+          },
+          "rootFrame": [
+           0.0,
+           0.0,
+           402.0,
+           874.0
+          ],
+          "tintColor": [
+           0.0,
+           0.533333,
+           1.0,
+           1.0
+          ]
+         }
+        ],
+        "class": "<private>",
+        "frame": [
+         0.0,
+         0.0,
+         402.0,
+         874.0
+        ],
+        "isHidden": false,
+        "layer": {
+         "bounds": [
+          0.0,
+          0.0,
+          402.0,
+          874.0
+         ],
+         "cornerRadius": 0.0,
+         "opacity": 1.0,
+         "position": [
+          201.0,
+          437.0
+         ],
+         "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        },
+        "rootFrame": [
+         0.0,
+         0.0,
+         402.0,
+         874.0
+        ],
+        "tintColor": [
+         0.0,
+         0.533333,
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "class": "<private>",
+      "frame": [
+       0.0,
+       0.0,
+       402.0,
+       874.0
+      ],
+      "isHidden": false,
+      "layer": {
+       "bounds": [
+        0.0,
+        0.0,
+        402.0,
+        874.0
+       ],
+       "cornerRadius": 0.0,
+       "opacity": 1.0,
+       "position": [
+        201.0,
+        437.0
+       ],
+       "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      "rootFrame": [
+       0.0,
+       0.0,
+       402.0,
+       874.0
+      ],
+      "tintColor": [
+       0.0,
+       0.533333,
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "class": "UIWindow",
+    "frame": [
+     0.0,
+     0.0,
+     402.0,
+     874.0
+    ],
+    "isHidden": false,
+    "layer": {
+     "bounds": [
+      0.0,
+      0.0,
+      402.0,
+      874.0
+     ],
+     "cornerRadius": 0.0,
+     "opacity": 1.0,
+     "position": [
+      201.0,
+      437.0
+     ],
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rootFrame": [
+     0.0,
+     0.0,
+     402.0,
+     874.0
+    ],
+    "tintColor": null
+   },
+   "waitHeldAtFirstReading": true,
+   "logs": []
+  }
+ ],
+ "unmatched_requests": [],
+ "id": "001798155291801-bd5d2b2c",
+ "kind": "app-scenario"
+}
