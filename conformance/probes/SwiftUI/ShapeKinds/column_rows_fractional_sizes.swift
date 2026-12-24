@@ -118,15 +118,17 @@ private func column(_ r: Recorder, _ label: String, part: CGFloat, insets: UIEdg
     let spacing: CGFloat = 20
     let target = (((insets.top + 40) * scale).rounded(.down) + part) / scale
     let safeHeight = viewHeight - insets.top - insets.bottom
-    let shapesHeight: CGFloat = (90.5) + (80 + 2.0 / 9) + (120.5) + (40.5) + (80 + 2.0 / 9)
+    let ninth: CGFloat = 80 + 2.0 / 9
+    let heights: [CGFloat] = [90.5, ninth, 120.5, 40.5, ninth]
+    let shapesHeight: CGFloat = heights.reduce(0, +)
     let filler = safeHeight - 2 * (target - insets.top) - shapesHeight - spacing * 5
     let journal = Journal()
     let root = VStack(alignment: .center, spacing: spacing) {
             Circle().fill(ink).frame(width: 90.5, height: 90.5).measured("circleHalf")
-            Rectangle().fill(ink).frame(width: 80 + 2.0 / 9, height: 80 + 2.0 / 9).measured("rectangleNinth")
+            Rectangle().fill(ink).frame(width: ninth, height: ninth).measured("rectangleNinth")
             Circle().fill(ink).frame(width: 120.5, height: 120.5).measured("circleLarge")
             Rectangle().fill(ink).frame(width: 90.5, height: 40.5).measured("rectangleHalf")
-            Circle().fill(ink).frame(width: 80 + 2.0 / 9, height: 80 + 2.0 / 9).measured("circleNinth")
+            Circle().fill(ink).frame(width: ninth, height: ninth).measured("circleNinth")
         Color.clear.frame(width: 1, height: filler)
     }
     .measured("column")
