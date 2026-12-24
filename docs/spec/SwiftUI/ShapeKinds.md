@@ -123,13 +123,18 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - U18. At the height of an element's end, `contains` counts an edge at both its ends, for a stroked rectangle and a closed polygon as for a stroked circle, and a point outside the bounds is
   outside (`ellipse_path_containment`). Nashi applies this to paths built from elements and to stroked outlines.
 
+## Unspecified: asked, awaiting the oracle
+
+- U22. A pen of `stroke(style:)` wider than the circle turns, as a view, filled by both rules, and `contains` at its center (`pixels_stroked_style`).
+- U23. `path(in: .null)` of each shape (`circle_path_degenerate`, `capsule_path_degenerate`, `uneven_path_degenerate_rect`).
+- U24. Containment on the edges of `Path(rect)` and level with the joints of rounded rectangle paths (`ellipse_path_containment`).
+- U25. `fixedSize()` and `fixedSize(horizontal:vertical:)` on text, alone and in stacks with default spacing, and on a `Group` (`circle_unbounded`).
+
 ## Not probed
 
 - The child evaluation counts after a state change for these shapes are outside the goal.
-- A null rectangle gives an empty path for the shapes; only `Path(ellipseIn:)` is recorded.
 - A NaN height, and a NaN size of one side with a finite radius on the adjacent corner. Would settle: `path(in:)` with a NaN height and with two adjacent radii, one NaN.
 - A non-finite miter limit stops with a diagnostic. Would settle: the outline for a NaN miter limit.
-- Containment at the height of a joint for `Path(rect)` and rounded paths, which answer as before. Would settle: `contains` at the bottom edge of a rectangle and level with a joint of a rounded rectangle.
 - `Path.closeSubpath()` (https://developer.apple.com/documentation/swiftui/path/closesubpath()), declared for U18's polygon, stops with a diagnostic on an empty or already closed path.
   Would settle: the elements after it on both.
 - No curve's chord count lies near a whole number. Would settle: dash ends on a curve whose `sqrt(M / 2)` or `sqrt(2 M)` lies just beside one.

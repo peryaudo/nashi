@@ -47,4 +47,7 @@ func probe_SwiftUI_ShapeKinds_uneven_path_degenerate_rect(_ r: Recorder) {
     r.record("case0_rect1", values(UnevenRoundedRectangle(topLeadingRadius: 4, bottomLeadingRadius: 8, bottomTrailingRadius: 12, topTrailingRadius: 16, style: .circular).path(in: CGRect(x: 5, y: 7, width: 0, height: 60))))
     r.record("case0_rect2", values(UnevenRoundedRectangle(topLeadingRadius: 4, bottomLeadingRadius: 8, bottomTrailingRadius: 12, topTrailingRadius: 16, style: .circular).path(in: CGRect(x: 5, y: 7, width: 100, height: 0))))
     r.record("case0_rect3", values(UnevenRoundedRectangle(topLeadingRadius: 4, bottomLeadingRadius: 8, bottomTrailingRadius: 12, topTrailingRadius: 16, style: .circular).path(in: CGRect(x: 5, y: 7, width: 0, height: 0))))
+    let corners = RectangleCornerRadii(topLeading: 4, bottomLeading: 8, bottomTrailing: 12, topTrailing: 16)
+    r.record("nullContinuous", values(UnevenRoundedRectangle(cornerRadii: corners).path(in: CGRect.null)))
+    r.record("nullCircular", values(UnevenRoundedRectangle(cornerRadii: corners, style: .circular).path(in: CGRect.null)))
 }

@@ -28,4 +28,18 @@ func probe_SwiftUI_ShapeKinds_ellipse_path_containment(_ r: Recorder) {
     let beside: [CGPoint] = [CGPoint(x: 20, y: 40), CGPoint(x: 50, y: 40), CGPoint(x: 5, y: 40), CGPoint(x: 70, y: 40)]
     r.record("wedgeWinding", beside.map { wedge.contains($0) })
     r.record("wedgeEvenOdd", beside.map { wedge.contains($0, eoFill: true) })
+    let box = CGRect(x: 10, y: 10, width: 100, height: 60)
+    let edges: [CGPoint] = [CGPoint(x: 10, y: 10), CGPoint(x: 50, y: 10), CGPoint(x: 110, y: 10), CGPoint(x: 10, y: 40),
+        CGPoint(x: 50, y: 40), CGPoint(x: 110, y: 40), CGPoint(x: 10, y: 70), CGPoint(x: 50, y: 70),
+        CGPoint(x: 110, y: 70), CGPoint(x: 5, y: 70), CGPoint(x: 120, y: 10)]
+    let joints: [CGPoint] = [CGPoint(x: 50, y: 25), CGPoint(x: 50, y: 55), CGPoint(x: 10, y: 25), CGPoint(x: 110, y: 55),
+        CGPoint(x: 5, y: 25), CGPoint(x: 115, y: 55), CGPoint(x: 25, y: 10), CGPoint(x: 50, y: 10),
+        CGPoint(x: 50, y: 70), CGPoint(x: 10, y: 40), CGPoint(x: 25, y: 40)]
+    let corner = CGSize(width: 15, height: 15)
+    for (name, shaped, points) in [("rect", Path(box), edges),
+                                   ("rounded", Path(roundedRect: box, cornerSize: corner, style: .circular), joints),
+                                   ("continuous", Path(roundedRect: box, cornerSize: corner, style: .continuous), joints)] {
+        r.record(name + "Winding", points.map { shaped.contains($0) })
+        r.record(name + "EvenOdd", points.map { shaped.contains($0, eoFill: true) })
+    }
 }

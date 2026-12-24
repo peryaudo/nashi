@@ -51,4 +51,6 @@ func probe_SwiftUI_ShapeKinds_capsule_path_degenerate(_ r: Recorder) {
     r.record("circular1", values(Capsule(style: .circular).path(in: CGRect(x: 5, y: 7, width: 0, height: 60))))
     r.record("circular2", values(Capsule(style: .circular).path(in: CGRect(x: 5, y: 7, width: 100, height: 0))))
     r.record("circular3", values(Capsule(style: .circular).path(in: CGRect(x: 5, y: 7, width: 0, height: 0))))
+    r.record("nullContinuous", values(Capsule().path(in: CGRect.null)))
+    r.record("nullCircular", values(Capsule(style: .circular).path(in: CGRect.null)))
 }

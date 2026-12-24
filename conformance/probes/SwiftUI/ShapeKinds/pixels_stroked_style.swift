@@ -110,4 +110,16 @@ func probe_SwiftUI_ShapeKinds_pixels_stroked_style(_ r: Recorder) {
     }
     let points: [(Int, Int)] = [(12, 25), (17, 25), (22, 25), (30, 25), (40, 25), (57, 25), (62, 25), (68, 25), (40, -3), (40, 2), (40, 7), (40, 13), (40, 42), (40, 47), (40, 52)]
     sample(r, "shot", root, samples: [("bare", points), ("filled", points), ("evenOdd", points), ("dashed", points)])
+    let pen = StrokeStyle(lineWidth: 60)
+    let wide = VStack(spacing: 90) {
+        Circle().stroke(style: pen).foregroundStyle(ink).frame(width: 80, height: 50).measured("bare")
+        Circle().stroke(style: pen).fill(ink).frame(width: 80, height: 50).measured("filled")
+        Circle().stroke(style: pen).fill(ink, style: FillStyle(eoFill: true)).frame(width: 80, height: 50).measured("evenOdd")
+    }
+    let inside: [(Int, Int)] = [(40, 25), (45, 25), (40, 15), (58, 25), (75, 25), (40, -20), (40, 70)]
+    sample(r, "wide", wide, samples: [("bare", inside), ("filled", inside), ("evenOdd", inside)])
+    let outline = Circle().stroke(style: pen).path(in: CGRect(x: 0, y: 0, width: 50, height: 50))
+    let places: [CGPoint] = [CGPoint(x: 25, y: 25), CGPoint(x: 28, y: 27), CGPoint(x: 25, y: 12), CGPoint(x: 60, y: 25)]
+    r.record("wideWinding", places.map { outline.contains($0) })
+    r.record("wideEvenOdd", places.map { outline.contains($0, eoFill: true) })
 }

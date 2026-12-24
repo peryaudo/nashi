@@ -48,4 +48,6 @@ func probe_SwiftUI_ShapeKinds_circle_path_degenerate(_ r: Recorder) {
     r.record("r2", values(Circle().path(in: CGRect(x: 5, y: 7, width: 0, height: 60))))
     r.record("r3", values(Circle().path(in: CGRect(x: 5, y: 7, width: 100, height: 0))))
     r.record("r4", values(Circle().path(in: CGRect(x: 5, y: 7, width: 0, height: 0))))
+    r.record("nullCircle", values(Circle().path(in: CGRect.null)))
+    r.record("nullEllipse", values(Ellipse().path(in: CGRect.null)))
 }
