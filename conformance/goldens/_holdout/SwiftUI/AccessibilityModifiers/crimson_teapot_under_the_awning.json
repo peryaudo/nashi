@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/crimson_teapot_under_the_awning",
+  "records": [
+    {
+      "key": "resultIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result.contains",
+      "kind": "value",
+      "value": [13]
+    },
+    {
+      "key": "result.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result.equals",
+      "kind": "value",
+      "value": [false, false, false, true, false]
+    },
+    {
+      "key": "value.contains",
+      "kind": "value",
+      "value": [13]
+    },
+    {
+      "key": "value.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value.equals",
+      "kind": "value",
+      "value": [false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56f13d68df3dafbbdfbaace3a26a4568d5a376801d73648034bdd410fa7d825b"
+}

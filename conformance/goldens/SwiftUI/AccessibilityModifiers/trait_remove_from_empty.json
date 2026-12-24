@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_remove_from_empty",
+  "records": [
+    {
+      "key": "resultIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultIsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "remainingIsEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcc5e4a2897f8a5aa707440a21c7bac878b0146e625e0bf17c4e7e05705fb3e7"
+}

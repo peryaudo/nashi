@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_update_partial",
+  "records": [
+    {
+      "key": "resultIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result.contains",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "result.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result.equals",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    },
+    {
+      "key": "value.contains",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "value.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value.equals",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c9bcd15993d4b69b2d03e7a23e43076d1d01272ec1ee4cf5a0b0efc3efea229"
+}

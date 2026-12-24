@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_update_absent",
+  "records": [
+    {
+      "key": "resultIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.contains",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "value.isEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.equals",
+      "kind": "value",
+      "value": [false, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f7cdc4a1f08ddd547e907298d0ec29ff7397298754f88a29ccd3ef126a13663"
+}

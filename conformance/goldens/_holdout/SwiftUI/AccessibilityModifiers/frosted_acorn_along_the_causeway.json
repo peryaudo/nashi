@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/frosted_acorn_along_the_causeway",
+  "records": [
+    {
+      "key": "resultIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultIsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "remainingIsEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "862ff6fded45a6daab3f9b0a70c3bb851924e05d029139cc3438781fa381f055"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_remove_only_member",
+  "records": [
+    {
+      "key": "resultIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultIsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "remainingIsEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6febfbf857c5b6e0b05e51ef2ddf1bb926ae9d95c972bc17bcbdd25041e5f5cb"
+}
