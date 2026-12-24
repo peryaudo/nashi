@@ -23,3 +23,15 @@ that uses it does not build.
 - An app's own `TextFieldStyle`: the protocol's requirement is not public.
 - `onSubmit(of: .search)` for the field of `searchable` is not part of this area
   ([Searchable](Searchable.md)).
+
+## Not observed by the probes
+
+The target declares none of these, so no probe uses them and the oracle records nothing about them:
+
+- a field in a `Form` (U1; the styles are recorded in a stack and a `List`);
+- a vertical field under `lineLimit` (U3);
+- a focus state set from `task` (U10; `onAppear` and a set after mounting are recorded);
+- `sendActions(for: .editingDidEndOnExit)` on the found field (U7; the delegate's return and a typed newline are
+  recorded).
+
+A tap and the software keyboard's return key need a recorded app session.
