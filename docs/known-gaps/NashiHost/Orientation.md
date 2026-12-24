@@ -46,3 +46,4 @@ Not implemented (those declared trap with their name):
   resize that view.
 - The software keyboard in landscape (traps), portrait upside down (traps).
 - The `INFOPLIST_KEY_UISupportedInterfaceOrientations` build settings of a project without the key in its plist.
+- Review finding open, not verified against the oracle: `Sources/UIKit/InterfaceOrientation.swift`:85: The size `viewWillTransition(to:with:)` passes on a turn to a controller presented `.overFullScreen`, `.overCurrentContext` or `.custom`: the target passes the size it passes a sheet.
