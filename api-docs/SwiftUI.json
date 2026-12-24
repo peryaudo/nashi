@@ -31758,26 +31758,6 @@
       "compileProbe": "SwiftUI/Canvas/compile_canvas"
     },
     {
-      "name": "Canvas.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Canvas<Symbols>.Body { get }",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_canvas",
-      "requirementOf": "View",
-      "note": "The member has no page under Canvas; the page is that of the View requirement. Availability is that of the entry Canvas:View."
-    },
-    {
       "name": "ColorRenderingMode",
       "kind": "enum",
       "declaration": "enum ColorRenderingMode",
