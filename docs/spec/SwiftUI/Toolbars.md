@@ -180,6 +180,27 @@ All of U1 to U24 and C1.
 
 ## Probe coverage
 
-To be written by the probe author, at most 60 public probes: placements and order U1 to U7 (about 20), bottom, keyboard and secondary U8 to U10
-(8), content forms U11 to U13 (5), visibility U14 to U18 (10), background U19 to U21 (7), title mode U22 to U24 (6), and compile probes for the
-declarations.
+59 public probes and 15 holdout probes under `conformance/probes/SwiftUI/Toolbars/` and `conformance/holdout/SwiftUI/Toolbars/`.
+
+| Behavior | Public probes |
+|---|---|
+| Trailing order (U1, U2, D10) | two_trailing_items, trailing_group_three, toolbars_on_same_and_nested_views, trailing_placements_mixed, deprecated_bar_edge_names |
+| Leading places, titles, pushed screens, sheets (U4, U5, U7) | leading_cancellation_alone, leading_top_bar_leading_alone, leading_navigation_alone, two_leading_items, both_edges_inline_title, pushed_cancellation_item, pushed_top_bar_leading_item, pushed_navigation_item, sheet_cancel_and_confirm |
+| Principal (U6) | principal_without_title, principal_with_inline_title, principal_with_large_title, principal_flexible_width, principal_between_unequal_items |
+| Shapes (U3, U12) | confirmation_beside_primary_shape, cancellation_and_destructive_shapes, group_beside_separate_item_shapes, text_buttons_cancel_and_done |
+| Bottom, keyboard, secondary (U8 to U10) | bottom_one_item, bottom_two_items, bottom_three_with_spacers, bottom_status_beside_action, bottom_item_without_stack, keyboard_item_without_focus, keyboard_item_with_focus, secondary_action_beside_primary |
+| Content forms (U11, U13, D3) | plain_single_view, plain_two_views, five_items_across_edges, conditional_item_appears_and_leaves |
+| Visibility (U14 to U18) | hidden_navigation_bar_named, hidden_bar_without_name, hidden_bar_on_pushed_then_popped, hidden_on_stack_or_sibling, inner_and_outer_visibility_disagree, visible_bar_with_nothing_in_it, hidden_tab_bar_at_root, hidden_tab_bar_on_pushed, hidden_bottom_bar_with_items, two_bars_hidden_at_once |
+| Background (U19 to U21) | background_colour_automatic, background_colour_visible, background_hidden_over_scroll, background_two_styles, background_of_tab_and_bottom_bars |
+| Title mode (U22 to U24) | title_mode_inline_root, title_mode_large_root, title_mode_pushed_under_inline, title_mode_pushed_under_large, title_mode_large_pushed_over_inline, title_mode_on_view_or_stack, title_mode_changed_after_mount |
+| Declarations (C1) | compile_toolbar_members, compile_plain_view_branches |
+
+The holdout covers trailing and leading order with shapes, principal beside a title, a pushed screen, a sheet, the bottom bar, plain views, a
+conditional item, hidden navigation, bottom and tab bars, a background over a list, the title mode and its inheritance, and the declarations.
+
+How the probes observe: item and content frames come from a `GeometryReader`; a bar is a `UINavigationBar`, or a view whose class or superclass
+reflects as `UIToolbar` (no type is named, since the target has none). A tab bar is told only by the content's frame and safe area. Shapes in a bar
+are the runs of points that differ from a red backdrop. The background probes scroll a `List`.
+
+C1's mix of a `ToolbarItem` with a plain view is not probed: by the declared types neither builder takes both, and a probe cannot hold an
+expression that does not compile.

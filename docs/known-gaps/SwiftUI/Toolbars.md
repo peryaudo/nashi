@@ -22,3 +22,8 @@ compile on the target.
 ## Drawing
 
 - The glass of bars and groups (ADR-0301).
+
+## Probes that wait for another area
+
+- `SwiftUI/Toolbars/keyboard_item_with_focus` focuses a `TextField` through `@FocusState`. The target declares neither, so the probe does not build
+  there until a text input area declares them. No other view the target has brings up a SwiftUI keyboard toolbar.
