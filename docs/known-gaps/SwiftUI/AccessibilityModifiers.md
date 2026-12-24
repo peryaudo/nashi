@@ -42,3 +42,5 @@ Under an accessibility client (the memo, "Under an accessibility client" and "No
   without.
 - Text frames follow the target's fonts.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/AccessibilityElements.swift`:152: Under an accessibility client, the frame of the element of a `Button` whose label holds a color or shape behind or over its text (`Button {} label: { Text(..).padding().background(..) }`), with and without an accessibility modifier on the button, is open, not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/TabViewLayout.swift`:136: Under an accessibility client, what `accessibilityLabel` or `accessibilityValue` written on the content of a `.tabItem` label does to the tab bar item is open, not verified against the oracle; the target ignores it.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/AccessibilityElements.swift`:61: Under an accessibility client, whether a `Text` or `Button` under `.opacity(0)` is listed, in content with an accessibility modifier, is open, not verified against the oracle; the target lists it.
