@@ -255,6 +255,8 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
 Each choice below holds until the named inputs are recorded.
 
 - Negative limits other than -1, -2 and -5: as -2. A negative one but -1 over a single match: an array of it.
+  Neither is verified. `match_all_with_data` asks -1 and -2 over a single match (`only_*`) and `Int32.min`, `Int.min`
+  and -4294967297 over two (`far_data_*`); the oracle has not answered those records yet.
 - Persistence and separation of apps (D14) are held by a test on the target; a probe runs in one process.
 - Locked devices and passcodes.
 - The statuses of other numbers: an infinite or fractional limit or account gives -26275 as 1.5 does; a whole number

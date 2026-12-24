@@ -153,4 +153,25 @@ func probe_Security_GenericPasswords_match_all_with_data(_ r: Recorder) {
     r.record("late_add_kept", add(item([svc: late, acct: "kept"])))
     r.record("late_data_two", copy(item([svc: late, limit: 2, retData: true])))
     wipe([late])
+    // A negative limit where exactly one item matches: an array, or the value itself.
+    let only = "probe.match_all_with_data.only"
+    wipe([only])
+    r.record("only_add", add(item([svc: only, acct: "x", val: bytes("1")])))
+    for (limitName, count) in [("negative", -1), ("negative_two", -2)] {
+        r.record("only_data_" + limitName, copy(item([svc: only, limit: count, retData: true])))
+        r.record("only_attributes_" + limitName, copy(item([svc: only, limit: count, retAttrs: true])))
+    }
+    wipe([only])
+    // Negative limits far from zero. In 32 bits -4294967297 would read as -1.
+    let far = "probe.match_all_with_data.far"
+    wipe([far])
+    r.record("far_add_x", add(item([svc: far, acct: "x", val: bytes("1")])))
+    r.record("far_add_with", add(item([svc: far, acct: "with", val: bytes("2")])))
+    let farLimits: [(String, Int)] = [
+        ("int32_min", Int(Int32.min)), ("int_min", Int.min), ("beyond_int32", -4_294_967_297),
+    ]
+    for (limitName, count) in farLimits {
+        r.record("far_data_" + limitName, copy(item([svc: far, limit: count, retData: true])))
+    }
+    wipe([far])
 }
