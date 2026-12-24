@@ -9,7 +9,7 @@ extension ModelContext {
         includeSubclasses: Bool = true
     ) throws where T: PersistentModel {
         // The target has no model inheritance, so `includeSubclasses` selects nothing.
-        try validateBatchRules(of: T.self)
+        try refuseDenyRules(from: T.self)
         try container.lock.withLock {
             // A new context matches the stored values, without this context's pending changes.
             let matches = try ModelContext(container).fetchIdentifiers(FetchDescriptor(predicate: predicate))
@@ -39,20 +39,19 @@ extension ModelContext {
         return !state.dirty && !state.inserted && !state.deleted && state.identifier.storeIdentifier != nil
     }
 
-    // A batch delete judges the type's rules before it looks at any row.
-    private func validateBatchRules(of type: any PersistentModel.Type) throws {
-        for property in type.schemaMetadata {
-            guard let target = destination(Swift.type(of: property.keypath).valueType) else { continue }
-            switch deleteRule(property.keypath, of: type) {
-            case .deny:
-                throw NSError(domain: NSCocoaErrorDomain, code: 134060)
-            case .nullify:
-                if let inverse = inverseProperty(for: property.keypath, owner: type, target: target),
-                   !(Swift.type(of: inverse.keypath).valueType is any OptionalValue.Type) {
-                    throw NSError(domain: NSCocoaErrorDomain, code: 134050)
+    // Deny is judged on the types a batch delete can reach, before it looks at any row.
+    private func refuseDenyRules(from type: any PersistentModel.Type) throws {
+        var pending = [type]
+        var reached = Set<ObjectIdentifier>()
+        while let next = pending.popLast() {
+            guard reached.insert(ObjectIdentifier(next)).inserted else { continue }
+            for property in next.schemaMetadata {
+                guard let target = destination(Swift.type(of: property.keypath).valueType) else { continue }
+                switch deleteRule(property.keypath, of: next) {
+                case .deny: throw NSError(domain: NSCocoaErrorDomain, code: 134060)
+                case .cascade: pending.append(target)
+                case .nullify, .noAction: break
                 }
-            case .cascade, .noAction:
-                break
             }
         }
     }
@@ -81,7 +80,8 @@ extension ModelContext {
                     return keepsReference(key, from: record.type, to: target.type)
                 }
                 guard kept.count != links.count else { continue }
-                guard Swift.type(of: key).valueType is any ModelReference.Type else {
+                if !(Swift.type(of: key).valueType is any OptionalValue.Type),
+                   !isManyToMany(key, of: record.type) {
                     throw NSError(domain: NSCocoaErrorDomain, code: 134050)
                 }
                 revised = revised.replacingRelationship(key, with: kept)
@@ -89,6 +89,15 @@ extension ModelContext {
             }
             return changed ? revised : nil
         }
+    }
+
+    private func isManyToMany(_ key: AnyKeyPath, of owner: any PersistentModel.Type) -> Bool {
+        func isToMany(_ key: AnyKeyPath) -> Bool {
+            (Swift.type(of: key).valueType as? any ModelReference.Type)?.multiple == true
+        }
+        guard isToMany(key), let target = destination(Swift.type(of: key).valueType),
+              let inverse = inverseProperty(for: key, owner: owner, target: target) else { return false }
+        return isToMany(inverse.keypath)
     }
 
     /// Whether a stored reference stays when the model it names is deleted.

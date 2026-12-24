@@ -181,33 +181,40 @@ listed nowhere yet (`DECISIONS.md`, 2026-12-14, the decision on which area owns 
 
 ### Batch delete
 
-`delete(model:where:includeSubclasses:)` removes every model of the type that satisfies the
-predicate, or every model of the type when there is none, from persistent storage at the next save
+The page of `delete(model:where:includeSubclasses:)` says the matching models, or every model of the
+type, leave persistent storage during the next save
 (https://developer.apple.com/documentation/swiftdata/modelcontext/delete(model:where:includesubclasses:),
-read 2026-12-23). The target does what `delete(_:)` on each result of a default fetch with that
-predicate does.
+read 2026-12-23). **The simulator contradicts the timing:** the call itself removes them. The goldens
+of the public probes, named here without `batch_delete_`, record:
 
-The goldens of the `batch_delete_*` probes differ from that reading, and they decide: a batch delete
-takes effect in the store at the call, so a second context no longer fetches the matches before a save
-and a rollback does not bring them back; `deletedModelsArray` stays empty and a held match keeps
-`isDeleted` false. Some inputs throw `NSCocoaErrorDomain` 134050 or 134060 and remove nothing.
+- The rows are gone at the call, in this and in a second context, without a save and after a rollback
+  (`predicate_save`, `all_save`, `predicate_rollback`, `all_rollback`, `autosave_off_reader`). The
+  context's `hasChanges` and `deletedModelsArray` do not change, and a held model is not marked deleted and
+  stays attached, also after rollback. A `@Query` view lists the remaining rows at once (`query_listing`).
+- The stored values decide the match. A pending insert stays; a saved model changed out of the match is
+  removed and stays in fetches that include pending changes until the save; one changed into the match stays
+  (`pending_insert_match`, `changed_out_of_match`, `changed_into_match`). A row another context saved is
+  removed (`other_context_insert`). No match and an empty store are no error (`no_match`, `empty_store`).
+- Under `nullify`, a stored reference to a removed model is cleared when the pair has an inverse
+  (`to_many_parents`, `to_one_pair`) and kept when it has none (`unpaired_reference`).
+- The call throws `NSCocoaErrorDomain` 134050 and removes nothing when it would clear a surviving row's
+  reference held in a property that is not optional: a required to-one (`required_reference`) or a to-many
+  array (`to_many_children`). A many-to-many pair is cleared without an error (`many_to_many`). No match and
+  nothing stored are no error (`refusal_no_match`, `refusal_empty_store`).
+- `cascade` removes the related rows, also through two levels and through a required reference
+  (`cascade_saved`, `cascade_chain`, `cascade_chain_required`). `noAction` leaves their references to the
+  removed model (`no_action_saved`). `deny` throws 134060 even while nothing is stored, and also on a type
+  reached only by `cascade` (`deny_saved`, `deny_pending`, `cascade_chain_denied`).
+- `includeSubclasses` false removes the same rows as true on a schema without subclasses (`subclass_flag`).
 
-The delete rules `cascade`, `deny` and `noAction` delete related models, refuse the deletion while
-references remain, and leave related models unchanged
-(https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum, read
-2026-12-23). How a batch delete applies them is for the probes below.
+### Delete rules
 
-| Public probes (`batch_delete_` + name) | What they record |
-|---|---|
-| `predicate_save`, `all_save`, `predicate_rollback`, `all_rollback`, `no_match`, `empty_store` | fetches, counts and pending state before and after a save or rollback, in two contexts |
-| `pending_insert_match`, `changed_into_match`, `changed_out_of_match`, `other_context_insert`, `autosave_off_reader` | unsaved and concurrently saved changes |
-| `query_listing` | what a `@Query` view lists |
-| `to_many_parents`, `to_many_children`, `to_one_pair`, `required_reference`, `unpaired_reference` | relationships under `nullify` |
-| `cascade_saved`, `cascade_pending`, `deny_saved`, `deny_pending`, `no_action_saved`, `no_action_pending` | the other delete rules, batch beside `delete(_:)` |
-| `refusal_no_match`, `refusal_empty_store` | the refusing type with nothing to delete (no golden yet) |
-| `cascade_chain`, `cascade_chain_denied`, `cascade_chain_required` | two levels of cascade, then `deny` or a required inverse below the middle type (no golden yet) |
-| `many_to_many` | array inverses on both sides (no golden yet) |
-| `subclass_flag` | `includeSubclasses` true and false on a schema without subclasses |
+The rules are named on
+https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum (read
+2026-12-23). `delete(_:)` under `cascade` marks the related models, saved or pending, deleted at the call.
+Under `deny` and `noAction` it behaves as under `nullify`, which the simulator shows although the page
+says `deny` refuses (the `single` halves of `cascade_saved`, `cascade_pending`, `deny_saved`,
+`deny_pending`, `no_action_saved`, `no_action_pending`, `cascade_chain_denied`).
 
 ## Unspecified: confirm with a probe
 
@@ -316,7 +323,12 @@ only type-check them, within closures that are never called.
 
 ## Not probed
 
-Batch delete: `includeSubclasses` on a schema with model inheritance, which the target lacks.
+Batch delete: `includeSubclasses` on a schema with model inheritance, which the target lacks. Also
+not probed, with what the target does:
+
+- A `deny` rule with a predicate that matches nothing while rows are stored, or whose relationship is
+  empty: it throws, since `deny` is judged on the types before any row.
+- A store that does not allow saving: the failure a save gives.
 
 - Negative fetchLimit and fetchOffset with pending changes, and with fetchCount:
   observe each separately on a bounded data set, including the error domain and
