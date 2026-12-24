@@ -20540,7 +20540,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/custom(_:size:)",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "Font.custom(_:size:relativeTo:)",
@@ -20558,7 +20558,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/custom(_:size:relativeto:)",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "Font.system(_:design:weight:)",
@@ -20576,7 +20576,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/system(_:design:weight:)",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "Font.italic()",
@@ -20594,7 +20594,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/italic()",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "Font.monospacedDigit()",
@@ -20612,7 +20612,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/monospaceddigit()",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "Font.TextStyle",
@@ -20630,7 +20630,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
       "area": "SwiftUI/Font",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members",
       "membersTranscribed": true
     },
     {
@@ -20649,7 +20649,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle:Equatable",
@@ -20667,7 +20667,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle:Hashable",
@@ -20685,7 +20685,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle:Sendable",
@@ -20703,7 +20703,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle:SendableMetatype",
@@ -20721,7 +20721,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.largeTitle",
@@ -20739,7 +20739,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/largetitle",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.title",
@@ -20757,7 +20757,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/title",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.title2",
@@ -20775,7 +20775,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/title2",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.title3",
@@ -20793,7 +20793,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/title3",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.headline",
@@ -20811,7 +20811,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/headline",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.subheadline",
@@ -20829,7 +20829,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/subheadline",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.body",
@@ -20847,7 +20847,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/body",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.callout",
@@ -20865,7 +20865,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/callout",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.footnote",
@@ -20883,7 +20883,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/footnote",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.caption",
@@ -20901,7 +20901,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/caption",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.caption2",
@@ -20919,7 +20919,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/caption2",
       "area": "SwiftUI/Font",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members"
     },
     {
       "name": "Font.TextStyle.allCases",
@@ -20937,7 +20937,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases",
       "area": "SwiftUI/Font",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/CustomFonts/compile_text_style_members",
       "requirementOf": "CaseIterable"
     },
     {
@@ -20956,7 +20956,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/bold(_:)",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "Text.italic()",
@@ -20974,7 +20974,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/italic()",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "Text.italic(_:)",
@@ -20992,7 +20992,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/italic(_:)",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "Text.monospacedDigit()",
@@ -21010,7 +21010,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/monospaceddigit()",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "View.bold(_:)",
@@ -21028,7 +21028,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/bold(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "View.italic(_:)",
@@ -21046,7 +21046,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/italic(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "View.monospacedDigit()",
@@ -21064,7 +21064,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/monospaceddigit()",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_font_and_modifier_members"
     },
     {
       "name": "VerticalAlignment.firstTextBaseline",
@@ -21082,7 +21082,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticalalignment/firsttextbaseline",
       "area": "SwiftUI/VerticalAlignment",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_baseline_alignment_members"
     },
     {
       "name": "VerticalAlignment.lastTextBaseline",
@@ -21100,7 +21100,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticalalignment/lasttextbaseline",
       "area": "SwiftUI/VerticalAlignment",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_baseline_alignment_members"
     },
     {
       "name": "Alignment.leadingFirstTextBaseline",
@@ -21118,7 +21118,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/leadingfirsttextbaseline",
       "area": "SwiftUI/Alignment",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_baseline_alignment_members"
     },
     {
       "name": "Alignment.centerFirstTextBaseline",
@@ -21136,7 +21136,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/centerfirsttextbaseline",
       "area": "SwiftUI/Alignment",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_baseline_alignment_members"
     },
     {
       "name": "Alignment.trailingFirstTextBaseline",
@@ -21154,7 +21154,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/trailingfirsttextbaseline",
       "area": "SwiftUI/Alignment",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_baseline_alignment_members"
     },
     {
       "name": "Alignment.leadingLastTextBaseline",
@@ -21172,7 +21172,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/leadinglasttextbaseline",
       "area": "SwiftUI/Alignment",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_baseline_alignment_members"
     },
     {
       "name": "Alignment.centerLastTextBaseline",
@@ -21190,7 +21190,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/centerlasttextbaseline",
       "area": "SwiftUI/Alignment",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_baseline_alignment_members"
     },
     {
       "name": "Alignment.trailingLastTextBaseline",
@@ -21208,7 +21208,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/trailinglasttextbaseline",
       "area": "SwiftUI/Alignment",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/CustomFonts/compile_baseline_alignment_members"
     }
   ]
 }

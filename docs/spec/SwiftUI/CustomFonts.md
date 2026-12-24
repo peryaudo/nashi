@@ -36,7 +36,9 @@ In scope, to work on the target with the faces of `conformance/fonts` and of the
 `Font.system(size:weight:design:)` with all nine weights and four designs; `bold()`, `italic()` and
 `monospacedDigit()` on `Font`, `Text` and `View`, with `Text.bold(_:)` and `Text.italic(_:)`; and
 `VerticalAlignment.firstTextBaseline` and `lastTextBaseline` with the six `Alignment` members made of them.
-`Font.system(_:design:weight:)` is declared and left out. At most 60 public probes, under `SwiftUI/CustomFonts/`.
+`Font.system(_:design:weight:)` is declared and left out. At most 60 public probes: those that judge test
+fonts, values and compilation under `SwiftUI/CustomFonts/`, and, as PROMPT.md §7.1 requires, those of the system
+font under `SwiftUI/SystemFont/` with names that start with `fonts_`.
 
 The `api-docs` entries stand under the area of their owner type (`SwiftUI/Font`, `TextType`, `View`,
 `VerticalAlignment`, `Alignment`).
