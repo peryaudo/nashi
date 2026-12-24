@@ -2156,3 +2156,9 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (1): `run_tests.py` gives each test to a new process of `unittest`, and a class or module with a fixture one process for all its tests, so that a process that dies or hangs names exactly what it held. Rejected: long-lived workers, which save an import of the test modules in tests that take seconds and carry one test's state into the next; `pytest-xdist`, a new dependency whose report `check-suites` cannot read.
 - Decision (2): as many processes run at once as `build-frameworks --threads` prints, the rule of the compilers. The tests of the list `APART` in the runner, which use a sound device's pace, real time or a directory of the repository, run after them one by one.
 - Decision (3): a process is ended after `HANG_LIMIT` seconds without a result. It is the limit of each wait of the tests, and here of a test as a whole.
+
+## ADR-0336 — The Markdown of a text is parsed by swift-cmark, vendored (`SwiftUI/TextContents`)
+
+- Purpose: a literal of `Text` that holds Markdown is shown styled (docs/spec/SwiftUI/TextContents.md, C12 and C13) without a parser of Nashi's own (PROMPT.md §2.2 item 2).
+- Decision: `ThirdParty/swift-cmark/` holds the sources of Apple's fork of cmark-gfm (swiftlang/swift-cmark, BSD-2-Clause with MIT parts) at the pin of `toolchain/PINS.json`, unchanged. `build-frameworks` compiles them with a C interface of one function (`Sources/ObjCRuntime/MarkdownBackend`) into `libNashiMarkdown.so`. The fork's option that reads inline syntax alone and keeps white space gives what the pages describe; only its strikethrough extension is attached.
+- Rejected: a parser written here (generic machinery with many cases); linking the archive the toolchain build leaves (not a part of the released toolchain); Foundation's `AttributedString(markdown:)`, which traps and is another area's.

@@ -66,6 +66,11 @@ its own, beside Nashi's Apache-2.0 code:
   https://github.com/mozilla-mobile/firefox-ios at commit
   d1d60f1066993896af9778130ce3fb56ee87cfdd.
 
+  swift-cmark (ThirdParty/swift-cmark/), Copyright 2014 John MacFarlane
+  and others. BSD-2-Clause and MIT (ThirdParty/swift-cmark/COPYING). Tag
+  swift-6.4.3-RELEASE, commit 924936d0427cb25a61169739a7660230bffa6ea6,
+  of https://github.com/swiftlang/swift-cmark, unmodified.
+
   swift-foundation (ThirdParty/swift-foundation/) and swift-collections
   (ThirdParty/swift-collections/), Copyright Apple Inc. and the Swift
   project authors. Apache License, Version 2.0, with the Runtime Library

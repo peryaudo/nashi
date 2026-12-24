@@ -1,0 +1,3 @@
+repository: https://github.com/swiftlang/swift-cmark
+tag: swift-6.4.3-RELEASE
+commit: 924936d0427cb25a61169739a7660230bffa6ea6
