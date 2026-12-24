@@ -3,6 +3,7 @@ import json
 import os
 import plistlib
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -39,6 +40,72 @@ PROJECT = '''// !$*UTF8*$!
     };
 }
 '''
+
+
+class PinnedAppPackageTests(unittest.TestCase):
+    """A remote package of a pinned app is built from apps/<name>/packages/, wherever in the clone
+    apps/PINS.json says the project is. The repository is one of the test's own, with a copy of nashi."""
+
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name).resolve()
+        shutil.copy2(REPOSITORY / "nashi", self.root / "nashi")
+        (self.root / ".build/nashi-target").mkdir(parents=True)
+        shutil.copy(REPOSITORY / ".build/nashi-target/flags.json", self.root / ".build/nashi-target")
+        package = self.root / "apps/demo/packages/pkg"
+        self.write(package / "Package.swift", '// swift-tools-version: 6.0\nimport PackageDescription\n'
+                   'let package = Package(name: "pkg", products: [.library(name: "Library", targets: ["Library"])],\n'
+                   '                      targets: [.target(name: "Library")])\n')
+        self.write(package / "Sources/Library/Library.swift", 'public let greeting = "from the pinned package"\n')
+        self.write(package / ".gitignore", ".build/\n")
+        git = ["git", "-C", str(package), "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+               "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false"]
+        for arguments in (["init", "--quiet"], ["add", "."], ["commit", "--quiet", "-m", "pkg"]):
+            subprocess.run([*git, *arguments], check=True, capture_output=True, timeout=60)
+        self.commit = subprocess.check_output([*git, "rev-parse", "HEAD"], text=True, timeout=60).strip()
+
+    def write(self, path, text):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+    def app(self, relative, stated):
+        """The app at `relative` of the clone, with `stated` as its project_directory."""
+        entry = {"name": "demo", "packages": [{"name": "pkg", "url": "https://example.org/pkg",
+                                               "commit": self.commit}]}
+        if stated is not None:
+            entry["project_directory"] = stated
+        self.write(self.root / "apps/PINS.json", json.dumps({"schema": 1, "apps": [entry]}))
+        directory = self.root / "apps/demo/src" / relative
+        generated = ('PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; SWIFT_VERSION = 5.0; '
+                     'PRODUCT_BUNDLE_IDENTIFIER = org.example.demo; MARKETING_VERSION = 1.0; '
+                     'CURRENT_PROJECT_VERSION = 1;')
+        self.write(directory / "Demo.xcodeproj/project.pbxproj",
+                   PROJECT.replace('buildPhases = (sources, resources);', 'buildPhases = (sources);')
+                   .replace('settings = { COMPILER_FLAGS = "-D FEATURE"; };', '')
+                   .replace('OTHER = target; CUSTOM = (one, "two words");', generated)
+                   .replace('SWIFT_VERSION = 6.0;', generated))
+        self.write(directory / "Source Files/main.swift", "import Library\nprint(greeting)\n")
+        return subprocess.run([self.root / "nashi", "build", directory, "--json"], capture_output=True,
+                              text=True, timeout=240)
+
+    def test_the_package_of_an_app_in_a_subdirectory_or_at_the_top_is_built(self):
+        for relative, stated in (("ios/app", "ios/app"), ("", None)):
+            with self.subTest(relative=relative):
+                result = self.app(relative, stated)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                executable = json.loads(result.stdout)["executable"]
+                self.assertEqual(subprocess.check_output([executable], text=True, timeout=60),
+                                 "from the pinned package\n")
+
+    def test_a_directory_that_the_pins_do_not_name_is_no_pinned_app(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        for relative, stated in (("ios", None), ("ios", "other"), ("ios", "../src/absent")):
+            with self.subTest(relative=relative, stated=stated):
+                result = self.app(relative, stated)
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn("remote package dependencies require a pinned app checkout", result.stderr)
 
 
 class XcodeProjectTests(unittest.TestCase):

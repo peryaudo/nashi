@@ -1803,11 +1803,23 @@ def build_app(args, *, quiet=False):
     return 0
 
 
+def holds_project(app, clone, source_root):
+    """Whether source_root is the top of the app's clone or its `project_directory` (tools/clone-apps)."""
+    if source_root == clone:
+        return True
+    if "project_directory" not in app:
+        return False
+    if not isinstance(app["project_directory"], str):
+        raise ValueError(f"apps/PINS.json gives {app['name']} a project_directory that is not a string")
+    directory = (clone / app["project_directory"]).resolve()
+    return directory.is_relative_to(clone.resolve()) and source_root.resolve() == directory
+
+
 def pinned_package(source_root, dependency):
     repository = Path(__file__).resolve().parent
     pins = resource_json(repository / "apps/PINS.json")
     matches = [app for app in pins["apps"]
-               if repository / "apps" / app["name"] / "src" == source_root]
+               if holds_project(app, repository / "apps" / app["name"] / "src", source_root)]
     if len(matches) != 1:
         raise ValueError("remote package dependencies require a pinned app checkout")
     app = matches[0]
@@ -1816,7 +1828,7 @@ def pinned_package(source_root, dependency):
     if len(packages) != 1:
         raise ValueError(f"expected one pinned package for {url}")
     pin = packages[0]
-    checkout = directory_entry(source_root.parent / "packages" / pin["name"])
+    checkout = directory_entry(repository / "apps" / app["name"] / "packages" / pin["name"])
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=checkout,
                               capture_output=True, text=True, check=True).stdout.strip()
     changes = subprocess.run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=checkout,

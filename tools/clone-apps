@@ -31,8 +31,8 @@ An optional `project_directory` says where the app's project (its project.yml or
 when that is not the top of the repository: the path of a directory of the clone, relative to
 apps/<name>/src, of one line, its parts separated by `/`. No part is empty or begins with `.` (so
 the path is not absolute and has no `..`), and no symbolic link on the way leads out of the clone.
-The oracle's recording of the app, the generator of its Xcode project and tools/app-scenario take
-the project from that directory; the whole clone still goes to the recorder, since a project may
+The oracle's recording of the app, the generator of its Xcode project, tools/app-scenario and
+`nashi build` (for the app's pinned packages) take the project from that directory; the whole clone still goes to the recorder, since a project may
 name files beside its directory. tools/api-usage counts whole clones.
 
 - `pinned`: `commit`, the 40 lower-case hexadecimal digits of the commit the app was at when it
