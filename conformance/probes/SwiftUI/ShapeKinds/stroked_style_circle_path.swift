@@ -46,7 +46,9 @@ func probe_SwiftUI_ShapeKinds_stroked_style_circle_path(_ r: Recorder) {
     let rect = CGRect(x: 5, y: 7, width: 100, height: 60)
     let path = Circle().stroke(style: StrokeStyle(lineWidth: 10)).path(in: rect)
     let points: [CGPoint] = [CGPoint(x: 55, y: 37), CGPoint(x: 82, y: 37), CGPoint(x: 87, y: 37), CGPoint(x: 93, y: 37),
-        CGPoint(x: 55, y: 4), CGPoint(x: 55, y: 10), CGPoint(x: 55, y: 20), CGPoint(x: 10, y: 37)]
+        CGPoint(x: 55, y: 4), CGPoint(x: 55, y: 10), CGPoint(x: 55, y: 20), CGPoint(x: 10, y: 37),
+        CGPoint(x: 82, y: 38), CGPoint(x: 87, y: 38)]
+    r.record("path", values(path))
     r.record("bounds", box(path.boundingRect))
     r.record("empty", path.isEmpty)
     r.record("winding", points.map { path.contains($0) })

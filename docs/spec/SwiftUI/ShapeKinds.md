@@ -67,7 +67,8 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2). `C
 
 As in [Shapes](Shapes.md#how-to-observe). Use rectangles with a nonzero origin and unequal sides, both wider and taller than high, and four different corner radii, so that
 swapped axes or corners show. Read elements by `forEach` with `boundingRect` and `currentPoint`. Take frames of each shape as a view in a fixed frame of unequal sides, in a
-stack beside another view, and unbounded (`fixedSize()`). Sample pixels at least two points from every expected edge, plus samples that tell inner from centered strokes.
+stack beside another view, and unbounded (`fixedSize()`). Sample pixels at the screen's scale, so that no resampling changes
+them, away from every expected edge, plus samples that tell inner from centered strokes.
 
 ## Unspecified: answered by the oracle
 
@@ -95,6 +96,15 @@ Each answer names its public probes.
 - U13. An ellipse path does not contain the points of its outline at the left and right ends (`ellipse_path_containment`); Nashi excludes the whole outline.
 
 U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](../../known-gaps/SwiftUI/ShapeKinds.md) for those the target does not match.
+
+## Unspecified: asked, awaiting the oracle
+
+- U14. NaN and infinite rectangle coordinates and sizes, corner radii and line widths: what `path(in:)` of each shape and of `stroke(style:)` returns (`nan_input_paths`,
+  `infinite_input_paths`, `nan_input_stroked`, `infinite_input_stroked`).
+- U15. A negative `strokeBorder` width: what is drawn (`pixels_stroke_border_negative`).
+- U16. An inset of an uneven rectangle whose radius exceeds its sides: whether the given or the limited radius is reduced (`uneven_inset_oversized`).
+- U13 further: an ellipse path's top and bottom outline points (`ellipse_path_containment`); the elements of a stroked circle beside its even-odd containment
+  (`stroked_style_circle_path`).
 
 ## Not probed
 

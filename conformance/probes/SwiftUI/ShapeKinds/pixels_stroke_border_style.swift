@@ -39,15 +39,16 @@ private func paint(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat) -> Color {
 private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
                            frames: [String: [Double]], samples: [(String, [(Int, Int)])]) {
     let format = UIGraphicsImageRendererFormat()
-    format.scale = 1
+    let scale = view.window?.screen.scale ?? UIScreen.main.scale
+    format.scale = scale
     format.opaque = false
     format.preferredRange = .standard
     let size = view.bounds.size
     let output = UIGraphicsImageRenderer(size: size, format: format).image { _ in
         view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
     }
-    let width = Int(size.width)
-    let height = Int(size.height)
+    let width = Int(size.width * scale)
+    let height = Int(size.height * scale)
     guard let cg = output.cgImage,
           let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
                                   bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
@@ -57,7 +58,7 @@ private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
         return
     }
     context.setBlendMode(.copy)
-    context.draw(cg, in: CGRect(origin: .zero, size: size))
+    context.draw(cg, in: CGRect(x: 0, y: 0, width: width, height: height))
     let bytes = data.assumingMemoryBound(to: UInt8.self)
     for (name, points) in samples {
         guard let frame = frames[name] else {
@@ -65,8 +66,8 @@ private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
             continue
         }
         let colors = points.map { dx, dy -> [Double] in
-            let x = Int(frame[0].rounded(.down)) + dx
-            let y = Int(frame[1].rounded(.down)) + dy
+            let x = Int(((CGFloat(frame[0].rounded(.down) + Double(dx)) + 0.5) * scale).rounded(.down))
+            let y = Int(((CGFloat(frame[1].rounded(.down) + Double(dy)) + 0.5) * scale).rounded(.down))
             guard x >= 0, x < width, y >= 0, y < height else { return [] }
             let offset = y * context.bytesPerRow + x * 4
             return (0..<4).map { Double(bytes[offset + $0]) / 255 }
@@ -106,6 +107,6 @@ func probe_SwiftUI_ShapeKinds_pixels_stroke_border_style(_ r: Recorder) {
         Capsule().strokeBorder(style: StrokeStyle(lineWidth: 10, dash: [18, 14])).frame(width: 80, height: 50).measured("plain")
         Capsule().inset(by: 5).stroke(ink, style: StrokeStyle(lineWidth: 10, dash: [18, 14])).frame(width: 80, height: 50).measured("inset")
     }
-    let points: [(Int, Int)] = [(-3, 25), (2, 25), (7, 25), (13, 25), (40, -3), (40, 2), (40, 7), (40, 13), (40, 43), (40, 48), (40, 53), (68, 25), (73, 25), (77, 25), (83, 25), (8, 8), (72, 8), (8, 42), (72, 42)]
+    let points: [(Int, Int)] = [(-3, 25), (2, 25), (7, 25), (13, 25), (40, -3), (40, 2), (40, 7), (40, 13), (40, 43), (40, 48), (40, 53), (68, 25), (73, 25), (77, 25), (83, 25), (6, 6), (74, 6), (6, 44), (74, 44)]
     sample(r, "shot", root, samples: [("content", points), ("plain", points), ("inset", points)])
 }
