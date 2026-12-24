@@ -233,8 +233,10 @@ Messages to the client start with a type byte:
 A client gets the picture when it connects, or as soon as there is a key window. After a picture it gets no other
 until it sends `ready`; then it gets one when the picture differs from the last one it got. Pictures between are not
 kept, so a client that reads slowly sees the latest and costs the app no rendering meanwhile. The server looks for a
-change after the layer tree was committed and after input of a client; what changes only the status bar's time waits for
-the next such look. A diagnostic is left out, and the connection only closed, when it would cut into a picture still being
+change after the layer tree was committed, after input of a client and when a client connects or goes away. A picture it
+draws at such a look goes to every client, at once to one that has sent `ready` and later to one that has not, so a
+client gets without asking what another one's arrival shows. What changes only the status bar's time waits for the next
+such look. A diagnostic is left out, and the connection only closed, when it would cut into a picture still being
 sent.
 
 Messages from the client:

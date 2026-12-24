@@ -254,21 +254,26 @@ public final class SessionLive {
         let takers = waiting
         guard !takers.isEmpty else { return }
         let shown = generation
-        let result = picture()
-        for client in takers where !client.closed {
-            client.seen = shown
-            switch result {
-            case .none:
-                break
-            case .failure(let diagnostic):
-                reject(client, diagnostic)
-            case .picture(let picture):
-                if client.sent?.matches(picture) == true { continue }
-                client.sent = picture
-                client.ready = false
-                client.output = [picture.header, picture.rgba]
-                client.written = 0
-                flush(client)
+        switch picture() {
+        case .none:
+            for client in takers { client.seen = shown }
+        case .failure(let diagnostic):
+            for client in takers where !client.closed { reject(client, diagnostic) }
+        case .picture(let picture):
+            // One drawing is for every client, so that none holds an older one than another.
+            for client in clients.values.sorted(by: { $0.identifier < $1.identifier }) where !client.closed {
+                if client.sent?.matches(picture) == true {
+                    client.seen = shown
+                } else if client.ready && client.output.isEmpty {
+                    client.seen = shown
+                    client.sent = picture
+                    client.ready = false
+                    client.output = [picture.header, picture.rgba]
+                    client.written = 0
+                    flush(client)
+                } else {
+                    client.seen = -1
+                }
             }
         }
         schedule()

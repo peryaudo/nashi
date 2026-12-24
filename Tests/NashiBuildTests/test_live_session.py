@@ -238,6 +238,21 @@ class LiveSessionTests(unittest.TestCase):
         self.addCleanup(client.close)
         return client
 
+    def agree(self, first, second):
+        """Takes pictures at both clients until they hold the same one."""
+        deadline = time.monotonic() + HANG_LIMIT
+        clients = (first, second)
+        while first.picture is None or second.picture is None or first.picture != second.picture:
+            for client in clients:
+                if client.owes_ready:
+                    client.ready()
+            left = deadline - time.monotonic()
+            arrived = select.select([client.socket for client in clients], [], [], max(0, left))[0]
+            self.assertTrue(left > 0 and arrived, "the clients see different pictures")
+            for client in clients:
+                if client.socket in arrived:
+                    client.receive()
+
     def logged(self, session, count):
         """The first `count` lines the app logs, and whatever it logs soon after."""
         deadline = time.monotonic() + HANG_LIMIT
@@ -260,6 +275,7 @@ class LiveSessionTests(unittest.TestCase):
             self.assertEqual(client.pixel(200, 600), (255, 0, 0, 255))
             second = self.client(session)
             second.settle()
+            self.agree(client, second)
             self.assertTrue(second.picture == client.picture, "the clients see different pictures")
 
             # A drag scrolls: the content takes the touch first and loses it, and no tap follows.
@@ -268,7 +284,8 @@ class LiveSessionTests(unittest.TestCase):
             client.touch(Client.MOVED, 0, 200, 250)
             client.touch(Client.ENDED, 0, 200, 250)
             client.until(lambda: client.rows() == (20, 40))
-            second.until(lambda: second.picture == client.picture)
+            self.agree(client, second)
+            self.assertEqual((client.rows(), second.rows()), ((20, 40), (20, 40)))
             expected = ["row2 began 200,350 from 200,350 of 1", "row2 cancelled 200,300 from 200,350 of 1"]
             self.assertEqual(self.logged(session, 2), expected)
 

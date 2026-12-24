@@ -9,6 +9,8 @@ probes.
 - The picture is the key window's, as `nashi screenshot` writes it; other shown windows are not composed into it.
 - A picture costs a whole software rendering of the window at device scale. A screen of a SwiftUI list took 0.7 to
   1.8 seconds on the machine of 2026-12-23, so a client sees a drag in few steps.
+- The status bar's time alone starts no new picture: in an app at rest the clients keep the minute of the last
+  look until a commit, input, or a client that connects or goes away.
 - A SwiftUI view takes one finger at a time.
 - An explicit `SessionRequestServer` serves no live stream.
 - Dragging a scroll view and several fingers are modeled without oracle recordings; see
