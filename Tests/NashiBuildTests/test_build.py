@@ -3212,11 +3212,10 @@ precondition(germanSize.width > englishSize.width)
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
-            for case in ("system-design", "font-weight"):
+            for case in ("system-design", "font-weight", "custom-weight"):
                 checked = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(checked.returncode, 0, f"{case}: {checked.stderr}")
             for case, member in (("system-size", "Font.system(size:weight:design:)"),
-                                 ("custom-weight", "Font.Weight.heavy"),
                                  ("label-segment", "Picker segment other than Text")):
                 trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertLess(trapped.returncode, 0, case)

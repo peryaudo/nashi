@@ -39,8 +39,6 @@ internal struct BarButton {
     var spacer = false
     var zeroSpacingEdges: Edge.Set = []
     var textSpacing: TextSpacing? = nil
-    /// The distance from the top to the first baseline, which a label aligns on.
-    var firstBaseline: CGFloat? = nil
     var hitShape: ((CGRect) -> Path)? = nil
     var hitEvenOdd = false
     func size(_ offer: CGSize) -> CGSize {

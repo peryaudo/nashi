@@ -64,14 +64,13 @@ extension EnvironmentValues {
             guard let tint else { return foregroundColor() }
             return barColor(tint)
         }
-        // A tint without a value is a color that has no resolution yet.
-        return resolved(tint.map { $0.color ?? .systemRed } ?? .systemBlue)
+        return resolved(tint?.uiColor ?? .systemBlue)
     }
 
     /// A tint as a bar draws it: a system color, one that differs between the styles, is 10/255
     /// brighter in each channel in a dark bar (memo, "A symbol in a navigation bar item").
     private func barColor(_ tint: Color) -> UIColor {
-        let color = tint.color ?? .systemRed
+        let color = tint.uiColor
         let styled = [UIUserInterfaceStyle.light, .dark].map {
             color.resolvedColor(with: UITraitCollection(userInterfaceStyle: $0))
         }
@@ -88,10 +87,15 @@ extension EnvironmentValues {
 extension Image {
     @MainActor internal func symbolLayout(_ symbol: SystemSymbol, engine: ViewEngine,
                                           environment: EnvironmentValues) -> ViewLayout {
+        // A symbol's own colors are not observed; as a template it takes the style as without a mode.
+        if content.renderingMode == .some(.some(.original)) { nashiUnimplemented("Image.renderingMode(_:) of a symbol") }
         let font = environment.font ?? (environment[ListHeaderKey.self] ? .headline : .body)
-        var (pointSize, weight) = font.symbolAttributes(environment.sizeCategory)
+        let styled = environment.textStyling.applied(to: font, weight: nil)
+        var (pointSize, weight) = styled.symbolAttributes(environment.sizeCategory)
         let inBar = environment[BarItemKey.self]
-        if inBar && environment.font == nil { weight = .medium }
+        if inBar && environment.font == nil && environment.textStyling.bold != true && environment.textStyling.weight == nil {
+            weight = .medium
+        }
         let scale: UIImage.SymbolScale
         switch environment[ImageScaleKey.self] ?? (inBar ? .large : .medium) {
         case .small: scale = .small
@@ -106,7 +110,7 @@ extension Image {
         // The frame leaves out the horizontal alignment insets, which the drawing overhangs.
         let insets = found?.alignmentRectInsets ?? .zero
         let plain = found.map { CGSize(width: $0.size.width - insets.left - insets.right, height: $0.size.height) } ?? .zero
-        return ViewLayout(isImage: true, count: 1, sizing: { offer in
+        var layout = ViewLayout(isImage: true, count: 1, sizing: { offer in
             guard caps != nil else { return plain }
             func dimension(_ value: CGFloat, _ axis: KeyPath<CGSize, CGFloat>) -> CGFloat {
                 guard value.isNaN || value == .greatestFiniteMagnitude else { return max(0, value) }
@@ -121,9 +125,7 @@ extension Image {
                 return size
             }
             return CGSize(width: dimension(offer.width, \.width), height: dimension(offer.height, \.height))
-        }, zeroSpacingEdges: [.top, .bottom],
-        firstBaseline: (caps == nil ? found : nil).flatMap { image in image.baselineOffsetFromBottom.map { image.size.height - $0 } },
-        draw: { rect, _ in
+        }, zeroSpacingEdges: [.top, .bottom], draw: { rect, _ in
             guard var image = found, !rect.isEmpty else { return [:] }
             if let caps {
                 image = image.resizableImage(withCapInsets: UIEdgeInsets(top: caps.top, left: caps.leading, bottom: caps.bottom, right: caps.trailing),
@@ -134,6 +136,11 @@ extension Image {
             engine.drawImage(image, in: area)
             return [:]
         })
+        // Where a resizable symbol's baseline goes is not known. A name without a symbol has none.
+        guard caps == nil else { return layout }
+        let baseline = found.flatMap { image in image.baselineOffsetFromBottom.map { image.size.height - $0 } }
+        layout.baselines = { _ in baseline.map { TextBaselines(first: $0, last: $0) } }
+        return layout
     }
 }
 
@@ -161,10 +168,10 @@ extension Label: LayoutView {
         // The icon of a label in a light bar is a little short of black.
         if inBar && environment.foregroundPaint == nil && environment.tint == nil && environment.isEnabled
             && environment.colorScheme == .light {
-            iconEnvironment.foregroundPaint = .fixed(UIColor(white: 25.0 / 255, alpha: 1))
+            iconEnvironment.foregroundPaint = .color(Color(UIColor(white: 25.0 / 255, alpha: 1)))
         }
         if inList && environment.foregroundPaint == nil && !environment.isButtonLabel && environment.isEnabled {
-            iconEnvironment.foregroundPaint = .fixed(environment.tint.map { $0.color ?? .systemRed } ?? .systemBlue)
+            iconEnvironment.foregroundPaint = .color(environment.tint ?? Color(.systemBlue))
         }
         let icon = engine.build(self.icon, node: node.child(0), environment: iconEnvironment, revision: revision)
         if inBar { return icon }
@@ -175,27 +182,37 @@ extension Label: LayoutView {
             let lead: CGFloat = inList ? 40 : iconSize.width + 8
             let titleWidth = offer.width.isNaN ? offer.width : max(0, offer.width - lead)
             let titleSize = title.size(CGSize(width: titleWidth, height: offer.height))
-            let titleAscent = title.firstBaseline ?? titleSize.height
-            let iconAscent = icon.firstBaseline ?? iconSize.height
+            let titleAscent = title.baselines?(titleSize)?.first ?? titleSize.height
+            let iconAscent = icon.baselines?(iconSize)?.first ?? iconSize.height
             let ascent = inList ? titleAscent : max(titleAscent, iconAscent)
             let descent = inList ? titleSize.height - titleAscent
                 : max(titleSize.height - titleAscent, iconSize.height - iconAscent)
             return (iconSize, lead, titleSize, ascent, CGSize(width: lead + titleSize.width, height: ascent + descent))
         }
-        return ViewLayout(count: 1, sizing: { parts($0).size }, textSpacing: title.textSpacing,
-                          firstBaseline: parts(CGSize(width: CGFloat.greatestFiniteMagnitude, height: .greatestFiniteMagnitude)).ascent, draw: { rect, proposal in
-            let (iconSize, lead, titleSize, ascent, _) = parts(rect.size)
+        @MainActor func tops(_ offer: CGSize) -> (icon: CGFloat, title: CGFloat) {
+            let (iconSize, _, titleSize, ascent, _) = parts(offer)
+            return (ascent - (icon.baselines?(iconSize)?.first ?? iconSize.height),
+                    ascent - (title.baselines?(titleSize)?.first ?? titleSize.height))
+        }
+        var layout = ViewLayout(count: 1, sizing: { parts($0).size }, textSpacing: title.textSpacing, draw: { rect, proposal in
+            let (iconSize, lead, titleSize, _, _) = parts(rect.size)
             // In a list the icon is centered in the first 28 points of its column.
             let inset = inList ? (28 - iconSize.width) / 2 : 0
-            let iconTop = rect.minY + ascent - (icon.firstBaseline ?? iconSize.height)
-            let titleTop = rect.minY + ascent - (title.firstBaseline ?? titleSize.height)
+            let (iconTop, titleTop) = tops(rect.size)
             var preferences = icon.render(in: CGRect(x: rtl ? rect.maxX - inset - iconSize.width : rect.minX + inset,
-                                                     y: iconTop, width: iconSize.width, height: iconSize.height))
+                                                     y: rect.minY + iconTop, width: iconSize.width, height: iconSize.height))
             merge(&preferences, title.render(in: CGRect(x: rtl ? rect.maxX - lead - titleSize.width : rect.minX + lead,
-                                                        y: titleTop, width: titleSize.width, height: titleSize.height),
+                                                        y: rect.minY + titleTop, width: titleSize.width, height: titleSize.height),
                                              proposal: proposal))
             return preferences
         })
+        guard icon.baselines != nil && title.baselines != nil else { return layout }
+        layout.baselines = { size in
+            let sizes = parts(size), places = tops(size)
+            return TextBaselines.combined([icon.baselines?(sizes.icon)?.offset(by: places.icon),
+                                           title.baselines?(sizes.title)?.offset(by: places.title)].compactMap { $0 })
+        }
+        return layout
     }
 }
 

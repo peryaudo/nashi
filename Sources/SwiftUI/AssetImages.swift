@@ -53,7 +53,7 @@ extension Image {
     }
 
     public init(_ name: String, bundle: Bundle? = nil) {
-        content = ImageContent(source: .named(name, bundle))
+        (content, symbol) = (ImageContent(source: .named(name, bundle)), nil)
     }
 
     public func renderingMode(_ renderingMode: Image.TemplateRenderingMode?) -> Image {
@@ -72,7 +72,7 @@ extension Image {
 extension Image {
     /// The bitmap a tab item takes as it is; a name or a mode of the image's own is not drawn there.
     var tabPicture: UIImage {
-        guard case let .uiImage(picture) = content.source, content.renderingMode == nil, content.interpolation == nil else {
+        guard symbol == nil, case let .uiImage(picture) = content.source, content.renderingMode == nil, content.interpolation == nil else {
             nashiUnimplemented("View.tabItem(_:)")
         }
         return picture

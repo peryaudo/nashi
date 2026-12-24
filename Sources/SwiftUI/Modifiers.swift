@@ -237,8 +237,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             }
             return applyToMembers { child in
                 ViewLayout(count: child.count, options: child.options, sizing: { child.size(proposed($0)) }, spacer: child.spacer,
-                           zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing,
-                           firstBaseline: child.firstBaseline, draw: { rect, proposal in
+                           zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect, proposal in
                     child.render(in: rect, proposal: proposed(proposal))
                 }).withBaselines(of: child)
             }

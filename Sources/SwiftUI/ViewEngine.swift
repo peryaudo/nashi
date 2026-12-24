@@ -461,7 +461,7 @@ internal struct SafeArea {
             var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
-            }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), firstBaseline: resolved.font.ascender, draw: { rect, _ in
+            }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect, _ in
                 guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 self.accessibility.text(content, enabled: environment.isEnabled, in: rect)

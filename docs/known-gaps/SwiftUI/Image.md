@@ -97,16 +97,15 @@ Not transcribed:
 - Label styles: `labelStyle(_:)`, `LabelStyle` and its built-in styles,
   `labelIconToTitleSpacing(_:)`, `labelReservedIconWidth(_:)`.
 - Symbol drawing: `symbolRenderingMode(_:)`, `symbolVariant(_:)`, `symbolEffect` and the other
-  symbol modifiers; `Image.renderingMode(_:)`.
+  symbol modifiers. `renderingMode(.original)` on a symbol traps.
+- A symbol as the image of a `tabItem` traps. A resizable symbol has no baseline, so a stack
+  aligned by one traps.
 - Symbol image sets of the app's asset catalog.
 
 ## Public probes left failing
 
 Waiting on members the target does not declare; they stay unedited until the member is there.
 
-- `first_baseline_tall_symbol`, `first_baseline_flat_symbol`, `last_baseline_large_symbol`,
-  `label_first_baseline_row`: `VerticalAlignment.firstTextBaseline` and `lastTextBaseline`.
-- `font_view_weight_modifier`: `View.fontWeight(_:)` and `View.bold()`.
 - `accessibility_symbol_images`: the accessibility members of `NSObject`, through which elements
   that are not views are read.
 

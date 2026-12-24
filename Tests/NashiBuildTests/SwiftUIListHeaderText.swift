@@ -60,7 +60,7 @@ private struct Screen {
         case "system-size": _ = Font.system(size: .nan)
         case "system-design": systemDesigns()
         case "font-weight": mediumWeight()
-        case "custom-weight": _ = screen(Text("Marsh").font(.custom("LiberationSans", fixedSize: 17).weight(.heavy)))
+        case "custom-weight": customWeight()
         case "label-segment":
             _ = screen(Picker("", selection: .constant(0)) { Label("Marsh", systemImage: "trash").tag(0) }
                 .pickerStyle(.segmented))
@@ -497,6 +497,20 @@ private struct Screen {
         let medium = result.frames["medium"]!.size
         precondition(medium.width > 0 && medium == result.frames["regular"]!.size, "Medium takes the regular face")
         precondition(medium.width != result.frames["semibold"]!.width, "Semibold takes the bold face")
+    }
+
+    /// A named font takes a face its family has for a weight, here the bold one.
+    private static func customWeight() {
+        func text(_ font: Font) -> some View { Text(verbatim: "Marsh Quail").font(font) }
+        let named = Font.custom("LiberationSans", fixedSize: 17)
+        let result = screen(VStack {
+            text(named).measured("regular")
+            text(named.weight(.heavy)).measured("heavy")
+            text(named.bold()).measured("bold")
+        })
+        let heavy = result.frames["heavy"]!.size
+        precondition(heavy == result.frames["bold"]!.size, "Heavy takes the bold face")
+        precondition(heavy.width > result.frames["regular"]!.width, "The bold face is wider")
     }
 
     private static func outsideList() {

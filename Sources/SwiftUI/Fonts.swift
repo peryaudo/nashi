@@ -184,6 +184,25 @@ private func nashiStyleFont(_ base: UIFont, weight: UIFont.Weight, italic: Bool,
         }
     }
 
+    /// The point size and weight a symbol image takes from this font (SwiftUI/SymbolImages, U2).
+    internal func symbolAttributes(_ sizeCategory: ContentSizeCategory) -> (CGFloat, UIImage.SymbolWeight) {
+        let request = request
+        let size: CGFloat, own: Weight
+        switch source {
+        case let .system(points, weight, _):
+            (size, own) = (points, weight ?? .regular)
+        case .named:
+            (size, own) = (resolvedUIFont(sizeCategory).pointSize, .regular)
+        case let .style(style):
+            let category = ContentSizeCategory.allCases.firstIndex(of: sizeCategory)!
+            size = nashiPreferredFont(forTextStyle: style.uiStyle, category: category).pointSize
+            own = style == .headline ? .semibold : .regular
+        }
+        let weights: [UIImage.SymbolWeight] = [.ultraLight, .thin, .light, .regular, .medium, .semibold, .bold, .heavy, .black]
+        let weight = request.weight ?? (request.emphasis ? .bold : own)
+        return (size, weights[weight.value - Weight.ultraLight.value])
+    }
+
     // The system font setting has no rounded or serif face (memo R3).
     private static func systemFont(size: CGFloat, weight: Weight, design: Design?, request: Request) -> UIFont {
         let font: UIFont
@@ -242,23 +261,28 @@ private func nashiStyleFont(_ base: UIFont, weight: UIFont.Weight, italic: Bool,
 
 /// What a text or the views around it ask of its font; nil leaves it to the one further out.
 @usableFromInline internal struct TextStyling: Equatable, Sendable {
-    @usableFromInline init(bold: Bool? = nil, italic: Bool? = nil, monospacedDigit: Bool = false) {
-        (self.bold, self.italic, self.monospacedDigit) = (bold, italic, monospacedDigit)
+    @usableFromInline init(bold: Bool? = nil, italic: Bool? = nil, monospacedDigit: Bool = false,
+                          weight: Font.Weight? = nil) {
+        (self.bold, self.italic, self.monospacedDigit, self.weight) = (bold, italic, monospacedDigit, weight)
     }
+    /// Set by the views around a text; a text's own weight is its `weight`.
+    var weight: Font.Weight?
     var bold: Bool?
     var italic: Bool?
     var monospacedDigit: Bool
 
     func over(_ outer: TextStyling) -> TextStyling {
-        TextStyling(bold: bold ?? outer.bold, italic: italic ?? outer.italic,
-                    monospacedDigit: monospacedDigit || outer.monospacedDigit)
+        // Of `bold` and a weight, whichever is set nearer decides.
+        TextStyling(bold: bold ?? (weight == nil ? outer.bold : nil), italic: italic ?? outer.italic,
+                    monospacedDigit: monospacedDigit || outer.monospacedDigit,
+                    weight: weight ?? (bold == nil ? outer.weight : nil))
     }
 
     /// The font with this styling; a weight of the text's own comes after `bold`.
     func applied(to font: Font, weight: Font.Weight?) -> Font {
         var font = font
         if bold == true { font = font.bold() }
-        if let weight { font = font.weight(weight) }
+        if let weight = weight ?? self.weight { font = font.weight(weight) }
         if italic == true { font = font.italic() }
         if monospacedDigit { font = font.monospacedDigit() }
         return font
@@ -293,7 +317,18 @@ extension Text {
 }
 
 public extension View {
-    nonisolated func bold(_ isActive: Bool = true) -> some View { environment(\.textStyling.bold, isActive) }
+    nonisolated func bold(_ isActive: Bool = true) -> some View {
+        transformEnvironment(\.textStyling) {
+            $0.bold = isActive
+            if isActive { $0.weight = nil }
+        }
+    }
+    nonisolated func fontWeight(_ weight: Font.Weight?) -> some View {
+        transformEnvironment(\.textStyling) {
+            $0.weight = weight
+            if weight != nil { $0.bold = nil }
+        }
+    }
     nonisolated func italic(_ isActive: Bool = true) -> some View { environment(\.textStyling.italic, isActive) }
     nonisolated func monospacedDigit() -> some View { environment(\.textStyling.monospacedDigit, true) }
 }

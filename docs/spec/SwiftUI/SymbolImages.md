@@ -79,7 +79,7 @@ Read 2026-12-23 on developer.apple.com, at most one page per second, in their JS
   and `font(nil)` (body) (`font_text_styles_wide`, `_tall`, `font_on_container`,
   `font_nil_and_inner_over_outer`); a custom face gives its point size at regular weight
   (`font_custom_face`). `Font.bold()` and `weight(_:)` change it (`font_bold_modifiers`).
-  `View.fontWeight(_:)` and `View.bold()` do too (`font_view_weight_modifier`; not declared).
+  `View.fontWeight(_:)` and `View.bold()` do too (`font_view_weight_modifier`).
 - U3. The default image scale is medium, the innermost setting wins and a bitmap ignores it
   (`environment_image_scale_default`, `_modifier`, `image_scale_cases_wide`,
   `image_scale_inner_over_outer`, `image_scale_on_bitmap`).
@@ -113,6 +113,10 @@ Read 2026-12-23 on developer.apple.com, at most one page per second, in their JS
 - U14. Symbol images are equal when name and variable value agree and both are resizable or not;
   one never equals `Image(uiImage:)` (`image_equality`).
 - U15. `variableValue` does not change the frame (`variable_value_frames`).
+
+- U16. A symbol's first and last baseline are the UIKit one; a label has the topmost first and the
+  bottommost last baseline of its two parts (`first_baseline_tall_symbol`,
+  `first_baseline_flat_symbol`, `last_baseline_large_symbol`, `label_first_baseline_row`).
 
 ## Nashi's choices beyond the recordings
 
@@ -149,6 +153,13 @@ brightened as red, green and blue are; a font set in the bar replaces the medium
 attached to a bar item has none of the bar's defaults.
 
 ## Not probed
+
+- `italic()` and `monospacedDigit()` around a symbol (Nashi: no effect; both are documented for
+  text).
+- `bold()` and `fontWeight(_:)` set on the same view (Nashi: the nearer decides), and
+  `fontWeight(nil)` (Nashi: removes a weight set farther out, as documented).
+- The baseline of a resizable symbol (Nashi traps) and of a name without a symbol (Nashi: the
+  bottom).
 
 - Spacing beside a symbol in a `VStack` when the text comes first, and with a bitmap image.
 - A label in a list section header.

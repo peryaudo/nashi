@@ -15,7 +15,7 @@ Unless marked "declared", the name has no declaration on the target. "Declared" 
 - The `Decodable` and `Encodable` conformances of `Font.TextStyle`; `extraLargeTitle` and `extraLargeTitle2`
   (visionOS).
 - `Text` and `View`: `monospaced`, `fontDesign`, `fontWidth`, `underline`, `strikethrough`, `kerning`, `tracking`,
-  `baselineOffset`; `View.fontWeight(_:)`; `dynamicTypeSize`.
+  `baselineOffset`; `dynamicTypeSize`.
 - `VerticalAlignment.init(_:)`, `combineExplicit(_:)` and `View.alignmentGuide(_:computeValue:)`
   ([Layout](Layout.md)).
 

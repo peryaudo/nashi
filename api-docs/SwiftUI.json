@@ -27432,6 +27432,24 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/fixedsize(horizontal:vertical:)",
       "area": "SwiftUI/View",
       "compileProbe": null
+    },
+    {
+      "name": "View.fontWeight(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func fontWeight(_ weight: Font.Weight?) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/fontweight(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/SymbolImages/font_view_weight_modifier"
     }
   ]
 }
