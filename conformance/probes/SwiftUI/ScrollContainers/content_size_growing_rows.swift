@@ -176,4 +176,20 @@ func probe_SwiftUI_ScrollContainers_content_size_growing_rows(_ r: Recorder) {
         slide(window, view, y: 0)
         capture(r, "step3", journal, view, watch: [])
     }
+    // Ten runs of ten rows, each run of a length of its own, moved by less than a row.
+    let blocks = Journal()
+    let lengths: [CGFloat] = [20, 50, 35, 90, 28, 70, 44, 110, 32, 60]
+    mounted(ScrollView {
+        LazyVStack(spacing: 0) {
+            ForEach(0..<100, id: \.self) { i in Row(journal: blocks, name: "r\(i)", height: lengths[i / 10]) }
+        }
+    }) { window, view in
+        capture(r, "blocksRest", blocks, view, watch: [])
+        r.record("blocksRestBuilt", ordered(blocks.built.keys))
+        for (index, distance) in [CGFloat(5), 10, 15].enumerated() {
+            slide(window, view, y: distance)
+            capture(r, "blocksStep\(index)", blocks, view, watch: [])
+            r.record("blocksStep\(index)Built", ordered(blocks.built.keys))
+        }
+    }
 }

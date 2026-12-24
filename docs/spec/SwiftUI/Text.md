@@ -197,6 +197,8 @@ Use a test font at sizes whose line height is no whole number of pixels, such as
 - L11. A text in `frame(width:)`, in `frame(maxWidth: .infinity, alignment: .leading)`, in padding, and as the root of the hosting controller: frames; whether the width is the widest line's and not the frame's.
 - L12. `sizeThatFits(in:)` of the host with a very large width, with a small width and a very large height, and with zero width.
 - L13. The structural snapshot: whether a `Text` makes a UIKit view or layer below the hosting view, and its class if public.
+- L14. The default distance above and below a text in a named font beside a color, in `VStack` and `LazyVStack`, for two
+  fonts of different ascender, descender and cap height at 12, 20 and 40 points (`default_spacing_beside_named_font`).
 
 ### Alignment
 

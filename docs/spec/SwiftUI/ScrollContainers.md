@@ -195,8 +195,10 @@ Indicators and updates
 
 ## Not probed
 
-- The estimate of a lazy stack's content size: sizes of many built sets, with rows, headers and footers of distinct
-  lengths, read after each small step, would settle it.
+- The estimate of a lazy stack's content size has no rule yet. Recordings asked of it: content size and built views at
+  first and after offsets under one row, for runs of rows with distinct lengths (the second mount of
+  `content_size_growing_rows`), for sections of several counts and header and footer lengths, and for a single view before
+  and after the rows (`content_size_with_sections_and_single_views`).
 - A pinned footer pushed out of the bounds, a pinned header of a vertical view pushed wholly out: positions at offsets
   within one header length of a section's end.
 - A non-finite anchor leaves the offset where it is.
