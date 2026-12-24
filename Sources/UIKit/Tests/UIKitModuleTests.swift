@@ -4517,7 +4517,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             import SwiftUI
             import UIKit
             import CoreGraphics
-            @MainActor func tinted<V: View>(_ view: V) -> Int {
+            @MainActor func tinted<V: View>(_ view: V, green: ClosedRange<UInt8> = 0...0) -> Int {
                 let host = UIHostingController(rootView: view)
                 let window = UIWindow(frame: UIScreen.main.bounds)
                 window.overrideUserInterfaceStyle = .light
@@ -4540,21 +4540,22 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 for y in 0..<Int(size.height) {
                     for x in 0..<Int(size.width) {
                         let at = y * context.bytesPerRow + x * 4
-                        if bytes[at] == 255 && bytes[at + 1] == 0 && bytes[at + 2] == 255 { count += 1 }
+                        if bytes[at] == 255 && green.contains(bytes[at + 1]) && bytes[at + 2] == 255 { count += 1 }
                     }
                 }
                 window.isHidden = true
                 return count
             }
-            @MainActor func check<V: View>(_ name: String, _ view: V) {
-                let plain = tinted(view)
-                let painted = tinted(view.tint(Color(UIColor(red: 1, green: 0, blue: 1, alpha: 1))))
+            @MainActor func check<V: View>(_ name: String, _ view: V, green: ClosedRange<UInt8> = 0...0) {
+                let plain = tinted(view, green: green)
+                let painted = tinted(view.tint(Color(UIColor(red: 1, green: 0, blue: 1, alpha: 1))), green: green)
                 precondition(plain == 0 && painted > 3, "\\(name): \\(plain) \\(painted)")
             }
             @MainActor func verify() {
                 check("toggle", Toggle(isOn: .constant(true)) { EmptyView() })
                 check("slider", Slider(value: .constant(0.5)))
-                check("spinner", ProgressView())
+                // The strongest spoke has 0.855 of the tint over white.
+                check("spinner", ProgressView(), green: 36...38)
                 check("button", Button(action: {}) { Text("Title") })
                 check("link", NavigationStack { NavigationLink("Title") { Text("Next") } })
                 let picker = Picker("", selection: .constant(0)) { Text("One").tag(0) }.pickerStyle(.segmented)

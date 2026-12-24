@@ -3114,9 +3114,10 @@ precondition(germanSize.width > englishSize.width)
                          NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                          NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             for section in ("fills", "strokes", "composition", "wide-curves", "buttons", "styles", "semantic",
-                            "updates", "mirroring"):
+                            "updates", "mirroring", "tints"):
                 with self.subTest(section):
-                    run = subprocess.run([executable, section], capture_output=True, text=True, timeout=HANG_LIMIT)
+                    run = subprocess.run([executable, section], env=fonts, capture_output=True, text=True,
+                                         timeout=HANG_LIMIT)
                     self.assertEqual(run.returncode, 0, run.stderr)
             for given, diagnostic in (
                     ("negative-width", "Shape.stroke(_:style:)"),
@@ -3124,12 +3125,7 @@ precondition(germanSize.width > englishSize.width)
                     ("infinite-width", "Shape.stroke(_:style:)"),
                     ("nan-limit", "Shape.stroke(_:style:)"),
                     ("nan-path", "Shape.fill(_:style:)"),
-                    ("other-style", "Shape.fill(_:style:)"),
-                    ("tinted-text", "View.tint(_:)"),
-                    ("tinted-progress", "View.tint(_:)"),
-                    ("tinted-stack", "View.tint(_:)"),
-                    ("tinted-view", "View.tint(_:)"),
-                    ("tinted-search", "View.tint(_:)")):
+                    ("other-style", "Shape.fill(_:style:)")):
                 with self.subTest(given):
                     run = subprocess.run([executable, given], env=fonts, capture_output=True, text=True,
                                          timeout=HANG_LIMIT)
@@ -3204,8 +3200,7 @@ precondition(germanSize.width > englishSize.width)
             for case in ("system-design", "font-weight"):
                 checked = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(checked.returncode, 0, f"{case}: {checked.stderr}")
-            for case, member in (("system-size", "Font.system(size:weight:design:)"),
-                                 ("secondary-of-color", "ShapeStyle.secondary of a color")):
+            for case, member in (("system-size", "Font.system(size:weight:design:)"),):
                 trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertLess(trapped.returncode, 0, case)
                 self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)

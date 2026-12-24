@@ -59,7 +59,6 @@ private struct Screen {
         switch CommandLine.arguments.dropFirst().first {
         case "system-size": _ = Font.system(size: .nan)
         case "system-design": systemDesigns()
-        case "secondary-of-color": _ = screen(VStack { Text("Marsh").foregroundStyle(.secondary) }.foregroundStyle(.red))
         case "font-weight": mediumWeight()
         case nil: checks()
         default: preconditionFailure("unknown case")
@@ -77,6 +76,7 @@ private struct Screen {
         outsideList()
         appForeground()
         namedColors()
+        secondaryOfColor()
         dynamicBackground()
         unpaintedShapes()
         // The target gives an app's own UISwitch no drawing in either style; laying it out is all.
@@ -319,8 +319,8 @@ private struct Screen {
         draws(Divider(), "Divider")
         draws(Toggle(isOn: .constant(true)) { Text("Marsh") }, "Toggle")
         draws(Slider(value: .constant(0.5)), "Slider")
-        // A spinner is slow to render to an image and the target gives a light segmented control no
-        // pixels: the view the hosting view gains for each is what is checked.
+        // A spinner is slow to render to an image: the view the hosting view gains for it and for a
+        // segmented control is what is checked.
         func mounts<V: View>(_ view: V, _ name: String) {
             for dark in [false, true] {
                 let host = UIHostingController(rootView: view.colorScheme(.dark))
@@ -393,6 +393,14 @@ private struct Screen {
         precondition(stride(from: white.minX, to: white.maxX, by: 1.0 / 3).contains {
             result.color($0, white.midY) == [255, 255, 255]
         }, "White text")
+    }
+
+    /// The secondary level of a color has half its opacity (SwiftUI/Tint/secondary_over_color).
+    private static func secondaryOfColor() {
+        let result = screen(VStack {
+            Text(verbatim: "MMMM").foregroundStyle(.secondary).measured("text")
+        }.foregroundStyle(.red))
+        near(result.ink("text"), [255, 156, 158], "Secondary of a color")
     }
 
     private static func appForeground() {

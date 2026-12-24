@@ -69,6 +69,7 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "semantic": semantic()
         case "updates": updates()
         case "mirroring": mirroring()
+        case "tints": tints()
         case let input?: stops(input)
         case nil: preconditionFailure("name a section or an input")
         }
@@ -279,6 +280,60 @@ private let clear: Pixel = [0, 0, 0, 0]
         }
     }
 
+    /// Views a tint reaches, which the target once could not draw (docs/spec/SwiftUI/Tint.md).
+    private static func tints() {
+        let tiles = VStack(spacing: 4) {
+            Button(action: {}) { Nested() }.tint(Color.red).tile("systemRed")
+            Button(action: {}) { Text("MMMM") }.tint(Color(red)).tile("text")
+            ProgressView().tint(Color(red)).tile("progress")
+            Nested().tile("search").searchable(text: .constant("")).tint(Color(red))
+        }
+        mounted(tiles) { pixel, _ in
+            expect(pixel("systemRed", 20, 30), [255, 56, 60, 255], "Color.red as a tint is the system's red")
+            func reddened(_ name: String) -> Bool {
+                (0..<60).contains { y in
+                    (0..<100).contains { x in
+                        let found = pixel(name, x, y)
+                        return found[0] == 255 && found[1] < 160 && found[2] < 160 && found[3] == 255
+                    }
+                }
+            }
+            precondition(reddened("text"), "a button's text takes the tint")
+            // A spoke is too small for a whole pixel here: its red hue is what tells the tint from the gray.
+            precondition((0..<60).contains { y in
+                (0..<100).contains { x in Int(pixel("progress", x, y)[0]) - Int(pixel("progress", x, y)[1]) > 40 }
+            }, "a spinner takes the tint")
+            expect(pixel("search", 20, 30), [0, 0, 0, 255], "a tint leaves a searchable shape")
+        }
+        for view in [AnyView(NavigationStack { Nested() }.tint(Color(red))),
+                     AnyView(NavigationView { Nested() }.tint(Color(red)))] {
+            let host = UIHostingController(rootView: view)
+            let window = UIWindow(frame: UIScreen.main.bounds)
+            window.rootViewController = host
+            window.makeKeyAndVisible()
+            window.layoutIfNeeded()
+            var views: [UIView] = [host.view]
+            var bars: [UINavigationBar] = []
+            var controllers: [UIViewController] = [host]
+            while let next = views.popLast() {
+                views += next.subviews
+                if let bar = next as? UINavigationBar { bars.append(bar) }
+            }
+            // A stack without a bar still carries the tint on its controller's view.
+            while let next = controllers.popLast() {
+                controllers += next.children
+                if let navigation = next as? UINavigationController {
+                    precondition(navigation.view.tintColor == red, "a stack carries the tint: \(navigation.view.tintColor!)")
+                    bars.append(navigation.navigationBar)
+                }
+            }
+            precondition(!bars.isEmpty && bars.allSatisfy { $0.superview == nil || $0.tintColor == red },
+                         "a stack's bar takes the tint")
+            window.isHidden = true
+            window.rootViewController = nil
+        }
+    }
+
     /// Mounts a view that the target cannot draw; the process is expected to end.
     private static func stops(_ input: String) {
         func stroke(_ width: CGFloat, limit: CGFloat = 10) -> AnyView {
@@ -291,11 +346,6 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "nan-limit": stroke(2, limit: .nan)
         case "nan-path": AnyView(Path(CGRect(x: 0, y: CGFloat.nan, width: 10, height: 10)).fill(Color(red)).tile("t"))
         case "other-style": AnyView(Nested().fill(OtherStyle()).tile("t"))
-        case "tinted-text": AnyView(Button(action: {}) { Text("a") }.tint(Color(red)).tile("t"))
-        case "tinted-progress": AnyView(ProgressView().tint(Color(red)).tile("t"))
-        case "tinted-stack": AnyView(NavigationStack { Nested() }.tint(Color(red)))
-        case "tinted-view": AnyView(NavigationView { Nested() }.tint(Color(red)))
-        case "tinted-search": AnyView(Nested().searchable(text: .constant("")).tint(Color(red)))
         default: preconditionFailure("unknown input " + input)
         }
         mounted(view) { _, _ in }
