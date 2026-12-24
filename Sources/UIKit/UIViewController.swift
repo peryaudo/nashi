@@ -95,10 +95,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open var overrideUserInterfaceStyle = UIUserInterfaceStyle.unspecified {
         didSet { if oldValue != overrideUserInterfaceStyle { viewIfLoaded?.userInterfaceStyleDidChange() } }
     }
-    open var traitCollection: UITraitCollection {
-        guard let view = viewIfLoaded else { nashiUnimplemented("UIViewController.traitCollection") }
-        return view.traitCollection
-    }
+    open var traitCollection: UITraitCollection { viewTraits }
     open var preferredContentSize: CGSize {
         get { nashiUnimplemented("UIViewController.preferredContentSize") }
         set { nashiUnimplemented("UIViewController.preferredContentSize") }

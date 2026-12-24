@@ -119,6 +119,7 @@ open class UIApplication: UIResponder {
     private var sceneWindow: UIWindow?
     private var idleTimerDisabled = false
     internal var hasLeft = false
+    internal var settingsDepartures = 0
     private var sceneWindowFactory: (@MainActor (UIWindowScene) -> UIWindow)?
     private var sessionRequests: DispatchSourceRead?
     internal private(set) var sessionLive: SessionLive?

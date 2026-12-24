@@ -155,6 +155,8 @@ Preferred color scheme:
 
 ## Not probed
 
+- How long after `open` of the Settings URL a scene app reaches the background: the target takes 2 s, between the 1 s and 3 s that two
+  recordings bound ([UIApplication](../UIKit/UIApplication.md)).
 - Q5 for the return from the background to the foreground: the recording ends in the background. The target follows the same notifications back.
 - The rule by which readers of `dismiss` are evaluated again (Q11). The counts are recorded but not derived from anything the target models, and
   a table of them would fit only the recorded cases, so the target evaluates such a reader only when its presentation changes. Push and pop in a

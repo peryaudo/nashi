@@ -252,3 +252,46 @@ extension NavigationMount {
         node?.invalidate()
     }
 }
+
+extension SheetView {
+    // The target lives on the node, so what it holds must not own the node or the engine.
+    @MainActor func dismissal(engine: ViewEngine, node: ViewNode) -> DismissTarget {
+        let binding = binding, onDismiss = onDismiss
+        return node.presentationDismissal(write: { binding.wrappedValue = false }, close: { [weak engine, weak node] in
+            guard let engine, let node, let mount = node.sheet, !mount.dismissing else { return }
+            mount.close(engine: engine, node: node, binding: binding, onDismiss: onDismiss)
+        })
+    }
+}
+
+extension SheetMount {
+    func missedPhase(_ environment: EnvironmentValues) -> Bool {
+        engine.inheritedEnvironment?.scenePhase != environment.scenePhase
+    }
+
+    // Also run for a dismissal that starts from the presented controller, while the binding is still true.
+    func close(engine presenter: ViewEngine, node: ViewNode, binding: Binding<Bool>, onDismiss: (() -> Void)?) {
+        dismissing = true
+        presenter.enqueueUpdate { [self] in
+            let insets = controller.view.safeAreaInsets
+            controller.dismiss(animated: false) { [self] in
+                node.sheet = nil
+                node.removal = nil
+                binding.wrappedValue = false
+                onDismiss?()
+                if let host = engine.host {
+                    engine.detachedSheetInsets = insets
+                    let rect = CGRect(x: insets.left, y: insets.top,
+                                      width: max(0, host.bounds.width - insets.left - insets.right),
+                                      height: max(0, host.bounds.height - insets.top - insets.bottom))
+                    engine.render(host.root, in: rect)
+                }
+                for action in engine.root.transferNavigationAppearance() { action() }
+                if !fromPushedScreen { presenter.holdAccessibilityWrites() }
+                presenter.invalidate()
+            }
+        }
+        // The update runs in the next render, which a call from outside one has to ask for.
+        presenter.invalidate()
+    }
+}

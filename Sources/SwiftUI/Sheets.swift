@@ -60,16 +60,14 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
             presenterNode.refreshInstalledContent()
         }
         node.inputRevision = revision
-        let dismissal = node.presentationDismissal(write: { binding.wrappedValue = false }, close: {
-            if let mount = node.sheet, !mount.dismissing { close(mount, engine: engine, node: node) }
-        })
+        let dismissal = dismissal(engine: engine, node: node)
         if engine.isRendering, let owner = engine.controller, owner.viewIfLoaded?.window != nil {
             if shown {
                 if let mount = node.sheet {
                     // The appearance and the scene phase change the environment without any change of the presenter's inputs.
                     if !mount.dismissing && (mount.revision != revision || node.sheetContentChanged
                         || mount.engine.inheritedEnvironment?.colorScheme != environment.colorScheme
-                        || mount.engine.inheritedEnvironment?.scenePhase != environment.scenePhase) {
+                        || mount.missedPhase(environment)) {
                         mount.revision = revision
                         mount.inherit(environment)
                         mount.controller.rootView = node.sheetContent(content)
@@ -85,35 +83,9 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
                     }
                 }
             } else if let mount = node.sheet, !mount.dismissing {
-                close(mount, engine: engine, node: node)
+                mount.close(engine: engine, node: node, binding: binding, onDismiss: onDismiss)
             }
         }
         return engine.build(presenter, node: presenterNode, environment: environment, revision: revision)
-    }
-
-    // Also run for a dismissal that starts from the presented controller, while the binding is still true.
-    @MainActor private func close(_ mount: SheetMount, engine: ViewEngine, node: ViewNode) {
-        mount.dismissing = true
-        engine.enqueueUpdate {
-            let insets = mount.controller.view.safeAreaInsets
-            mount.controller.dismiss(animated: false) {
-                node.sheet = nil
-                node.removal = nil
-                binding.wrappedValue = false
-                onDismiss?()
-                if let host = mount.engine.host {
-                    mount.engine.detachedSheetInsets = insets
-                    let rect = CGRect(x: insets.left, y: insets.top,
-                                      width: max(0, host.bounds.width - insets.left - insets.right),
-                                      height: max(0, host.bounds.height - insets.top - insets.bottom))
-                    mount.engine.render(host.root, in: rect)
-                }
-                for action in mount.engine.root.transferNavigationAppearance() { action() }
-                if !mount.fromPushedScreen { engine.holdAccessibilityWrites() }
-                engine.invalidate()
-            }
-        }
-        // The update runs in the next render, which a call from outside one has to ask for.
-        engine.invalidate()
     }
 }

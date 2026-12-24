@@ -2238,36 +2238,40 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                     self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_scene_phase_log_matches_oracle(self):
-        # docs/spec/SwiftUI/EnvironmentActions.md, Q5: the recorded app leaves for Settings and is in
-        # the background a moment later; a target app gets there when its host sends it.
-        replay = runpy.run_path(str(REPOSITORY / "tools/app-launch-log"))
-        golden = json.loads((REPOSITORY / "Tests/ScenePhaseApp.recorded-launch.json").read_bytes())
+        # docs/spec/SwiftUI/EnvironmentActions.md, Q5: the recorded app leaves for Settings by itself.
         with tempfile.TemporaryDirectory(prefix="nashi-scene-phase-") as scratch:
-            app = Path(scratch) / "ScenePhaseApp"
-            shutil.copytree(REPOSITORY / "Tests/ScenePhaseApp", app, ignore=shutil.ignore_patterns(".build"))
-            self.assertEqual(replay["run"].launch_fingerprint(app), golden["source_sha256"])
+            result = subprocess.run(
+                [REPOSITORY / "tools/app-launch-log", REPOSITORY / "Tests/ScenePhaseApp",
+                 REPOSITORY / "Tests/ScenePhaseApp.recorded-launch.json",
+                 "--target-log", Path(scratch) / "ScenePhaseApp.log"],
+                capture_output=True, text=True, timeout=400)
+            self.assertEqual(result.returncode, 0, result.stderr)
 
-            def command(*args):
-                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch,
-                                        capture_output=True, text=True, timeout=HANG_LIMIT)
-                self.assertEqual(result.returncode, 0, result.stderr)
-                return result.stdout
-
-            command("build", app)
-            session = json.loads(command("run", app, "--json"))["session"]
-            directory = Path(scratch) / ".nashi/sessions" / session
-            pid = int((directory / "pid").read_text())
-            try:
-                output = directory / "output.log"
-                resigned = "NASHI_LAUNCH: view change active>inactive"
-                deadline = time.monotonic() + HANG_LIMIT
-                while resigned not in (output.read_text() if output.exists() else ""):
-                    self.assertLess(time.monotonic(), deadline, "the app did not resign")
-                    time.sleep(0.1)
-                command("lifecycle", "background", "--session", session)
-                self.assertEqual(replay["app_launch"].wait_log(output), golden["lines"])
-            finally:
-                os.kill(pid, signal.SIGKILL)
+    def test_swiftui_environment_actions_release_and_trap_names(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-environment-actions-") as scratch:
+            executable = Path(scratch) / "environment-actions"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUIEnvironmentActions.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(run.stdout.splitlines(), [
+                "none unpresented true", "sheet unpresented true", "sheet dismissed true",
+                "cover unpresented true", "cover dismissed true"])
+            for case, member in (("fill", "ShapeStyle.blue"), ("stroke", "ShapeStyle.green"),
+                                 ("tint", "ShapeStyle.blue")):
+                trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True,
+                                         timeout=HANG_LIMIT)
+                self.assertNotEqual(trapped.returncode, 0, case)
+                self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)
 
     def test_touch_delivery_matches_recording(self):
         from contextlib import redirect_stdout

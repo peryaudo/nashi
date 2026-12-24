@@ -9,9 +9,6 @@ every other name has no declaration on the target. Pages are under https://devel
 - The aggregate phase read in an `App`, and `Scene.onChange(of:)` with which the page's example watches it ([AppScene](AppScene.md)).
 - Several scenes with different phases.
 
-- Opening the app's page in Settings from an app with scenes leaves a target app `inactive`: it reaches `background` when its host sends it
-  ([UIApplication](../../spec/UIKit/UIApplication.md)), where the recorded SwiftUI app reached it by itself.
-
 ## Dismissing
 
 - `EnvironmentValues.isPresented`, the deprecated `presentationMode`, `dismissWindow`, `DismissWindowAction`.

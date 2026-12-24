@@ -70,11 +70,7 @@ extension UIApplication {
         guard hasLeft else { return }
         setState(.background, sceneState: .background)
         ApplicationPresence.isInBackground = true
-        if usesScenes, let scene = connectedScenes.first {
-            NotificationCenter.default.post(name: UIScene.didEnterBackgroundNotification, object: scene)
-        } else {
-            delegate?.applicationDidEnterBackground?(self)
-        }
+        announceBackground()
         NotificationCenter.default.post(name: Self.didEnterBackgroundNotification, object: self)
         backgroundTasks.isRemainingTimeUnknown = hasLeft
     }
@@ -128,10 +124,10 @@ extension UIApplication {
         DispatchQueue.main.async {
             MainActor.assumeIsolated {
                 if self.isAway { nashiUnimplemented(member) }
-                // With scenes the record ends at the resignation: the background waits for the host.
                 if self.usesScenes {
                     self.setSceneActive(false)
                     completion?(true)
+                    self.enterBackgroundAfterSettings()
                     return
                 }
                 self.resignForBackground()

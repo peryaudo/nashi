@@ -213,9 +213,10 @@ configuration. These need further apps of Nashi's own:
 
 - An app with a scene delegate that goes to the background and back: the target posts the application's notifications
   after the scene's own callbacks, as the recorded resignation of `UIKit/SceneLifecycle` does, and calls none of the
-  delegate's transition methods (D1). Its `open` of the Settings URL stops at the resignation, where that recording
-  ends, and calls the completion with true there as the sceneless recording does; the background follows when the
-  host asks.
+  delegate's transition methods (D1). Its `open` of the Settings URL calls the completion with true at the
+  resignation, as the sceneless recording does, and goes on to the background 2 s later: `Tests/LaunchResignApp` was
+  still inactive after 1 s, and `Tests/ScenePhaseApp` was in the background within 3 s. A recording that times the
+  notifications would settle the delay.
 - A delegate that has `applicationDidFinishLaunching(_:)` besides a launch method with options: the target calls it only
   when `application(_:didFinishLaunchingWithOptions:)` is missing, in an app with scenes too.
 - The return to the foreground, a memory warning and termination: the oracle's app-launch request has no way to cause
