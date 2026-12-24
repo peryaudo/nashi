@@ -118,6 +118,14 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
 - U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
 
+## Awaiting a golden
+
+The earlier goldens of these probes give the answers above; what was added to them has no recorded value yet.
+
+- U9: `replace_instance` also puts three instances in, one after another, over one reader of `name`, then writes the first, the second
+  and the third.
+- U9: `optional_object_arrives` also writes the object after `environment(nil)` has taken its place.
+
 ## Not probed
 
 Each takes the behavior that assumes the least.
@@ -126,10 +134,6 @@ Each takes the behavior that assumes the least.
   one does (U4). A probe cannot run a scene; an app recording that reads the object in the window, with and without an inner modifier, would
   settle it.
 - A full-screen cover: its modifier is not declared on the target.
-- An object replaced twice before the first one changes: the target still evaluates the reader for the second only. A reader given three
-  instances in turn, then a write of the first, would settle it.
-- An object replaced by `nil`: the target drops the dependency on the old one. The same probe with an optional property and a write after
-  `environment(nil)` would settle it.
 
 ## Ended the process
 

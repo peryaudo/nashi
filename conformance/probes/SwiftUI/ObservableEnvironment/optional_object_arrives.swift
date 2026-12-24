@@ -69,8 +69,10 @@ private struct Owner: View {
 @MainActor
 func probe_SwiftUI_ObservableEnvironment_optional_object_arrives(_ r: Recorder) {
     let journal = Journal()
-    mount(Owner(journal: journal, next: Model("arrived")), journal, r, steps: [
+    let object = Model("arrived")
+    mount(Owner(journal: journal, next: object), journal, r, steps: [
         ("given", { journal.actions["give"]?() }),
-        ("taken", { journal.actions["take"]?() })
+        ("taken", { journal.actions["take"]?() }),
+        ("takenObjectChanged", { object.name = "stale" })
     ])
 }

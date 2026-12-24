@@ -77,12 +77,32 @@ private struct Owner: View {
     }
 }
 
+// Puts three instances in, one after another, over one reader, with no write in between.
+private struct Sequence3: View {
+    let journal: Journal
+    let models: [Model]
+    @State private var index = 0
+    var body: some View {
+        journal.actions["next"] = { index += 1 }
+        return Reader(journal: journal, label: "sequence").environment(models[index])
+    }
+}
+
 @MainActor
 func probe_SwiftUI_ObservableEnvironment_replace_instance(_ r: Recorder) {
     let journal = Journal()
     let first = Model("first")
-    mount(Owner(journal: journal, model: first), journal, r, steps: [
+    let models = [Model("a"), Model("b"), Model("c")]
+    mount(VStack {
+        Owner(journal: journal, model: first)
+        Sequence3(journal: journal, models: models)
+    }, journal, r, steps: [
         ("swapped", { journal.actions["swap"]?() }),
-        ("oldChanged", { first.name = "stale" })
+        ("oldChanged", { first.name = "stale" }),
+        ("sequenceSecond", { journal.actions["next"]?() }),
+        ("sequenceThird", { journal.actions["next"]?() }),
+        ("firstOfThreeChanged", { models[0].name = "a2" }),
+        ("secondOfThreeChanged", { models[1].name = "b2" }),
+        ("thirdOfThreeChanged", { models[2].name = "c2" })
     ])
 }
