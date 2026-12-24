@@ -39,6 +39,21 @@ all these answers (ADR-0332): the names with an image and 5,155 of the others in
 a to z and digits joined by periods was a candidate. Among the names Apple does
 not have are `wallet.fill`, `code.on.square`, `nsfw` and `dot`.
 
+## The domain suffixes in the probes
+
+The names written in the probes include entries of
+`BrowserKit/Sources/Common/Constants/EffectiveTLDNames.swift` of
+https://github.com/mozilla-mobile/firefox-ios (MPL-2.0; unmodified copy and license in
+`ThirdParty/effective-tld-names`). The `SPDX-License-Identifier` line of those probes does not
+relicense these entries. The probes serve test comparison only and are no part of the product,
+for which PROMPT.md §2.2 item 9 admits common open-source material under any license.
+
+A probe cannot take the entries from the vendored file instead. The oracle receives no
+`ThirdParty` directory (`SYNCED` of `harness/oracle-daemon`), builds no file but the probes, the
+host and ProbeKit, and a copy of the list in ProbeKit would fail `tools/lint-integrity`, which
+requires Nashi's Apache-2.0 header of every Swift file there. Sending and building the vendored
+file needs a change of the harness.
+
 ## Not probed
 
 - Names not written as a literal in the apps: `UIImage(systemName:)` of any other string.
