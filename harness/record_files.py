@@ -102,9 +102,10 @@ def code_lines(path, data):
 
 def from_the_root(before):
     """Whether a name that follows `before` is looked up in the root: nothing but `./` and `../` leads
-    to it there, or a root held in a variable, as in `$root/`, `{root}/`, `\\(root)/` or `+ "/`."""
+    to it there, or a root held in a variable, as in `$root/`, `{root}/`, `\\(root)/`, `+ "/` or `%s/`."""
     path = re.search(r"[\w./-]*\Z", before)[0]
-    if before[:len(before) - len(path)].endswith("$"):
+    # The first part of the path is then the variable's name, or the letter of the conversion.
+    if re.search(r"(?:\$|%(?:\([^()]*\))?[-#0+]*\d*)\Z", before[:len(before) - len(path)]):
         path = path[len(path.split("/")[0]):]
     return not path or all(part in ("", ".", "..") for part in os.path.normpath(path).split("/"))
 

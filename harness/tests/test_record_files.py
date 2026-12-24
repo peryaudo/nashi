@@ -71,6 +71,12 @@ class ReaderTests(unittest.TestCase):
             ("Sources/M/b.swift", 'let path = "\\(root)/docs/api-usage.md"\n'),
             ("Sources/M/c.swift", 'let path = "\\(root)/./DECISIONS.md"\n'),
             ("Tests/T/e.py", 'open("Tests/T/../../DECISIONS.md")\n'),
+            # After a root put in by %-formatting.
+            ("Tests/T/f.py", 'open("%s/DECISIONS.md" % ROOT)\n'),
+            ("Tests/T/g.py", 'open("%s/docs/spec/a.md" % ROOT)\n'),
+            ("Tests/T/h.py", 'open("%(root)s/NOTICE" % names)\n'),
+            ("tools/conform", '#!/usr/bin/env python3\nopen("%r/./THIRD_PARTY_NOTICES.md" % root)\n'),
+            ("tools/build", '#!/bin/bash\ncat "$(printf "%s/NOTICE" "$root")"\n'),
             # Every tree and harness module that a unit test or tools/conform reads.
             ("fuzz/M/check.py", 'open("NOTICE")\n'),
             ("fuzz/minimize/tests/test_a.py", 'open("NOTICE")\n'),

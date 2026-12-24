@@ -10,9 +10,11 @@ stop is resolved as the flow resolves it, through harness/preland-lints --contin
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
+import tempfile
 import unittest
 
 sys.path.append(str(Path(__file__).resolve().parent))
@@ -22,6 +24,23 @@ from test_land_builds import HANG_LIMIT, HOOK, ROOT
 RECORDS = ("DECISIONS.md", "THIRD_PARTY_NOTICES.md", "NOTICE", "docs/note.md")
 MAKEFILE = "check:\n\t@sh check.sh\ncheck-records:\n\t@sh records.sh\n"
 LOG = 'echo "$slug" >> "$root/.git/%s"\n'
+# The lints that `make check-records` runs, and what it adds for a change of the harness or of the
+# API usage tally (land-result.md).
+LINTS = ("harness/adr-purpose", "tools/claudemd-check", "tools/lint-integrity", "tools/license-check",
+         "tools/hook-test", "tools/gen-registry --check", "tools/conform --target-areas",
+         "tools/api-docs-check --check", "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
+         "harness/holdout-names-check", "harness/record_files.py --check", "tools/thirdparty-similarity")
+RECORD_TESTS = ("harness/tests/test_appends_merge.py", "harness/tests/test_quarantined_probe_repair.py",
+                "harness/tests/test_dispatch.py ConsoleNameTests")
+API_USAGE = ("tools/clone-apps", "tools/api-usage/run --check docs/api-usage.md")
+# Each command notes how it was run and fails when .build/fail names it.
+STAND_IN = """import os, sys
+said = " ".join([os.path.relpath(os.path.abspath(sys.argv[0])), *sys.argv[1:]])
+open(".build/ran", "a").write(said + "\\n")
+if os.path.exists(".build/fail") and open(".build/fail").read() == said:
+    print("stand-in failure")
+    sys.exit(1)
+"""
 
 
 class LandRecordsTests(unittest.TestCase):
@@ -206,6 +225,82 @@ class LandRecordsTests(unittest.TestCase):
         self.assertEqual(self.land()["status"], "root-dirty")
         os.unlink(self.root / "dirt")
         self.assert_checked_again("no rebase has stopped")
+
+
+class RecordsCheckTests(unittest.TestCase):
+    """The real `make check-records`: the Makefile and tools/check, with stand-ins for what they run."""
+    git = scratch.LandBuildsTests.git
+    write = scratch.LandBuildsTests.write
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        for path in ("Makefile", "tools/check", "harness/env.sh", "harness/check_details.py",
+                     "harness/holdout_names.py", "harness/flaky_tests.py", "toolchain/SWIFT_VERSION"):
+            (self.root / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / path, self.root / path)
+        for command in (*LINTS, *API_USAGE):
+            self.write(command.split()[0], "#!/usr/bin/env python3\n" + STAND_IN)
+            (self.root / command.split()[0]).chmod(0o755)
+        for command in RECORD_TESTS:
+            self.write(command.split()[0], STAND_IN)
+        self.write("harness/limited", '#!/bin/sh\nexec "$@"\n')
+        (self.root / "harness/limited").chmod(0o755)
+        self.write("harness/flaky-tests.txt", "")
+        # The redaction of a failure reads both trees of probes; the names are put together so that this file
+        # names none.
+        for tree in ("holdout", "probes"):
+            self.write("/".join(["conformance", tree, ".keep"]), "")
+        self.write(".gitignore", ".build/\nharness/state/\n__pycache__/\n")
+        self.git("init", "-qb", "main")
+        self.git("config", "user.name", "Test")
+        self.git("config", "user.email", "test@example.invalid")
+        self.git("add", ".")
+        self.git("commit", "-qm", "fixture")
+        self.git("checkout", "-qb", "item/Demo_First")
+
+    def check(self, fail=None):
+        shutil.rmtree(self.root / ".build", ignore_errors=True)
+        (self.root / ".build").mkdir()
+        if fail:
+            (self.root / ".build/fail").write_text(fail)
+        env = {key: value for key, value in os.environ.items()
+               if key != "FULL" and not key.startswith(("MAKE", "MFLAGS"))}
+        done = subprocess.run(["make", "check-records"], cwd=self.root, env=env, capture_output=True, text=True,
+                              timeout=HANG_LIMIT)
+        ran = self.root / ".build/ran"
+        return done, sorted(ran.read_text().splitlines()) if ran.exists() else []
+
+    def test_it_runs_the_lints_and_licenses_and_nothing_else(self):
+        done, ran = self.check()
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual(ran, sorted(LINTS))
+        self.assertEqual(sorted(runpy.run_path(str(ROOT / "tools/check"))["LINT"]), sorted(LINTS))
+        self.assertIn("records_s", json.loads((self.root / ".build/check-phases.json").read_text()))
+
+    def test_a_change_of_the_harness_adds_the_self_tests_that_read_record_files(self):
+        self.write("harness/new", "new\n")
+        done, ran = self.check()
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual(ran, sorted((*LINTS, *RECORD_TESTS)))
+
+    def test_a_change_of_the_api_usage_tally_adds_its_check(self):
+        self.write("docs/api-usage.md", "tally\n")
+        done, ran = self.check()
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual(ran, sorted((*LINTS, *API_USAGE)))
+
+    def test_each_failing_command_fails_it(self):
+        self.write("harness/new", "new\n")
+        self.write("docs/api-usage.md", "tally\n")
+        for command in (*LINTS, *RECORD_TESTS, *API_USAGE):
+            with self.subTest(command=command):
+                done, ran = self.check(fail=command)
+                self.assertNotEqual(done.returncode, 0, done.stdout)
+                self.assertIn(command, ran)
+                self.assertIn("make check-records: FAILED (status 1): ", done.stdout)
+                self.assertIn("stand-in failure", done.stdout)
 
 
 if __name__ == "__main__":
