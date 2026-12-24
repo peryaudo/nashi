@@ -32,6 +32,7 @@ internal struct BarButton {
     var count = 0
     var options: [PickerOption] = []
     var isModifierOutput = false
+    var transition: AnyTransition?
     var isScrollingList = false
     var sizing: ((CGSize) -> CGSize)? = nil
     var members: [ViewLayout]? = nil

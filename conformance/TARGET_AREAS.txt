@@ -244,3 +244,4 @@ SwiftUI/TextFields
 SwiftUI/ListStyling
 SwiftUI/Canvas
 SwiftUI/EnvironmentActions
+SwiftUI/Transitions

@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: Apache-2.0
+// When a view under a transition is mounted and retired (docs/spec/SwiftUI/Transitions.md).
+import SwiftUI
+import UIKit
+
+private func require(_ condition: Bool, _ message: String) {
+    if !condition { fatalError(message) }
+}
+
+/// Stays half way until released.
+private final class Dial: @unchecked Sendable {
+    var released = false
+}
+
+private struct Held: CustomAnimation {
+    let dial: Dial
+    static func == (lhs: Held, rhs: Held) -> Bool { lhs.dial === rhs.dial }
+    func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(dial)) }
+    nonisolated func animate<V: VectorArithmetic>(value: V, time: TimeInterval, context: inout AnimationContext<V>) -> V? {
+        if dial.released { return nil }
+        var half = value
+        half.scale(by: 0.5)
+        return half
+    }
+}
+
+@MainActor private final class Journal {
+    var log: [String] = []
+    var show: ((Bool) -> Void)?
+}
+
+private struct Counted: View {
+    let journal: Journal
+    @State private var times = 0
+    var body: some View {
+        Color(UIColor.red).frame(width: 80, height: 40)
+            .onAppear {
+                times += 1
+                journal.log.append("appear \(times)")
+            }
+            .onDisappear { journal.log.append("disappear \(times)") }
+    }
+}
+
+private struct Screen: View {
+    let journal: Journal
+    @State private var shown = true
+    var body: some View {
+        journal.show = { shown = $0 }
+        return VStack {
+            if shown { Counted(journal: journal) }
+        }
+    }
+}
+
+@MainActor private func settle(_ window: UIWindow) {
+    for _ in 0..<5 {
+        window.layoutIfNeeded()
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02))
+    }
+}
+
+@main @MainActor struct TransitionLifetimes {
+    static func main() {
+        if CommandLine.arguments.dropFirst().first == "nan-scale" { _ = AnyTransition.scale(scale: .nan) }
+        if CommandLine.arguments.dropFirst().first == "infinite-anchor" {
+            _ = AnyTransition.scale(scale: 1, anchor: UnitPoint(x: .infinity, y: 0))
+        }
+        let journal = Journal()
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIHostingController(rootView: Screen(journal: journal))
+        window.makeKeyAndVisible()
+        settle(window)
+        require(journal.log == ["appear 1"], "mounting: \(journal.log)")
+
+        // Without an animation the view goes at once.
+        journal.show?(false)
+        settle(window)
+        require(journal.log == ["appear 1", "disappear 1"], "removal without animation: \(journal.log)")
+        journal.show?(true)
+        settle(window)
+        require(journal.log == ["appear 1", "disappear 1", "appear 1"], "return without animation: \(journal.log)")
+
+        // With one it stays mounted while it leaves, and coming back keeps its state.
+        journal.log = []
+        let first = Dial()
+        withAnimation(Animation(Held(dial: first))) { journal.show?(false) }
+        settle(window)
+        require(journal.log == [], "held removal: \(journal.log)")
+        withAnimation(Animation(Held(dial: first))) { journal.show?(true) }
+        settle(window)
+        require(journal.log == [], "return while leaving: \(journal.log)")
+
+        // It disappears when the animation of its removal ends.
+        first.released = true
+        settle(window)
+        let second = Dial()
+        withAnimation(Animation(Held(dial: second))) { journal.show?(false) }
+        settle(window)
+        require(journal.log == [], "held second removal: \(journal.log)")
+        second.released = true
+        settle(window)
+        require(journal.log == ["disappear 1"], "removal ended: \(journal.log)")
+    }
+}

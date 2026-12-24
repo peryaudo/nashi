@@ -30,6 +30,8 @@ internal import NashiRuntime
     var updateValue: Any?
     var animated: AnimatedValue?
     var dismissTarget: DismissTarget?
+    var transitions: ContainerTransitions?
+    var transition: AnyTransition?
     var resolvedModifier: Any?
     var removal: (() -> Void)?
     var sheet: SheetMount?

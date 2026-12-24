@@ -167,33 +167,39 @@ internal enum dividerAxis {
 
 extension VStack: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let child = dividerAxis.$value.withValue(false) {
-            stackAxis.$value.withValue(false) {
-                EvaluationContext.overlaysContent.withValue(false) {
-                    engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        return engine.drawingDepartures {
+            let child = dividerAxis.$value.withValue(false) {
+                stackAxis.$value.withValue(false) {
+                    EvaluationContext.overlaysContent.withValue(false) {
+                        engine.build(content, node: node.child(0), environment: environment, revision: revision)
+                    }
                 }
             }
+            return stackLayout(child.members ?? [child], axis: false, spacing: spacing, alignment: Alignment(horizontal: alignment, vertical: .center), environment: environment)
         }
-        return stackLayout(child.members ?? [child], axis: false, spacing: spacing, alignment: Alignment(horizontal: alignment, vertical: .center), environment: environment)
     }
 }
 extension HStack: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let child = dividerAxis.$value.withValue(true) {
-            stackAxis.$value.withValue(true) {
-                EvaluationContext.overlaysContent.withValue(false) {
-                    engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        return engine.drawingDepartures {
+            let child = dividerAxis.$value.withValue(true) {
+                stackAxis.$value.withValue(true) {
+                    EvaluationContext.overlaysContent.withValue(false) {
+                        engine.build(content, node: node.child(0), environment: environment, revision: revision)
+                    }
                 }
             }
+            return stackLayout(child.members ?? [child], axis: true, spacing: spacing, alignment: Alignment(horizontal: .center, vertical: alignment), environment: environment)
         }
-        return stackLayout(child.members ?? [child], axis: true, spacing: spacing, alignment: Alignment(horizontal: .center, vertical: alignment), environment: environment)
     }
 }
 extension ZStack: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let child = dividerAxis.$value.withValue(nil) {
-            stackAxis.$value.withValue(nil) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        return engine.drawingDepartures {
+            let child = dividerAxis.$value.withValue(nil) {
+                stackAxis.$value.withValue(nil) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+            }
+            return stackLayout(child.members ?? [child], axis: nil, spacing: nil, alignment: alignment, environment: environment)
         }
-        return stackLayout(child.members ?? [child], axis: nil, spacing: nil, alignment: alignment, environment: environment)
     }
 }

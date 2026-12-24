@@ -107,6 +107,7 @@ internal struct SafeArea {
     private var updateActions: [() -> Void] = []
     private var listUpdateActions: [() -> Void] = []
     private var removalActions: [() -> Void] = []
+    var departures: [@MainActor () -> Void] = []
     private var deliveryActions: [() -> Void] = []
     private var isMeasuringNavigationTransition = false
     var isRendering: Bool { rendering && !isMeasuringListRow && !isMeasuringNavigationTransition }
@@ -320,10 +321,15 @@ internal struct SafeArea {
             tapRegions.removeAll()
             searchInputRegions.removeAll()
             dragRegions.removeAll()
+            departures.removeAll()
             let rendered = EvaluationContext.atRoot {
                 let environment = rootEnvironment()
                 let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
-                return layout.render(in: placed(layout.size(currentFrame.size), in: currentFrame, alignment: .center, environment: environment))
+                drawRemainingDepartures()
+                let preferences = layout.render(in: placed(layout.size(currentFrame.size), in: currentFrame, alignment: .center, environment: environment))
+                // Those of content built while drawing, as a geometry reader's, have no layout around.
+                drawRemainingDepartures()
+                return preferences
             }
             animation.endPass(of: self)
             finish(root)
@@ -372,6 +378,7 @@ internal struct SafeArea {
             layout.isHidden = layout.isHidden || child.isHidden
             layout.isImage = layout.isImage || child.isImage
         }
+        noteTransition(of: view, node: node, in: &layout)
         node.barButton = layout.barButton
         node.isHidden = layout.isHidden
         node.isImage = layout.isImage
@@ -400,7 +407,7 @@ internal struct SafeArea {
             var siblingActions: [[() -> Void]] = []
             var siblingRemovals: [[() -> Void]] = []
             let coveredScreen = navigationScreen?.isVisible == false
-            let children = node.childViews!.map { child in
+            let built = node.childViews!.map { child in
                 let position = updatePosition
                 let removalStart = removalPosition
                 let childNode = node.child(child.key)
@@ -423,6 +430,7 @@ internal struct SafeArea {
                 if coveredScreen { siblingRemovals.append(takeRemovals(from: removalStart)) }
                 return layout
             }
+            let children = transitioned(built, of: node.childViews!, in: node, container: container, environment: environment)
             for actions in siblingActions.reversed() { appendUpdates(actions) }
             for actions in siblingRemovals.reversed() { appendRemovals(actions) }
             // ViewCore S1 and S3: the implicit vertical layout separates visible children by 8 points.
@@ -870,7 +878,12 @@ private final class UnresolvedBlurLayer: CALayer {
     }
     private var opaque = true
     override var isOpaque: Bool { get { opaque } set { opaque = newValue } }
-    override func didMoveToWindow() { super.didMoveToWindow(); setNeedsLayout(); engine.environmentActions.moved(engine) }
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window == nil { engine.forgetTransitions() }
+        setNeedsLayout()
+        engine.environmentActions.moved(engine)
+    }
     override func layoutSubviews() {
         guard let window else { return }
         let safe = safeAreaInsets

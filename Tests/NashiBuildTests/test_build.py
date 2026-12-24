@@ -3712,6 +3712,85 @@ precondition(germanSize.width > englishSize.width)
                 self.assertTrue(left < 5 and 140 < right <= 150, (left, right))
                 self.assertLess(max(y for _, y in points), 25)
 
+    def test_swiftui_transitions_in_the_picture_of_a_session(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-transition-picture-") as scratch:
+            executable = Path(scratch) / "transition-picture"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITransitionPicture.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("install", "transition-picture", executable)
+            session = command("run", "transition-picture").strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                time.sleep(2)
+                image = Path(scratch) / "picture.png"
+                command("screenshot", "-o", str(image))
+            finally:
+                os.kill(pid, signal.SIGKILL)
+            pixel = png_pixels(image.read_bytes())
+
+            def check(name, frame, color, text):
+                x, y, width, height = frame
+                # Just inside the corners, and just outside each side.
+                for column, row in ((x + 2, y + 2), (min(x + width - 2, 400), y + height - 2)):
+                    found = pixel(round(column * 3), round(row * 3))
+                    self.assertLessEqual(max(abs(a - b) for a, b in zip(found, color)), 3, (name, found))
+                for column, row in ((x - 2, y + height / 2), (x + width + 2, y + height / 2),
+                                    (x + width / 2, y - 2), (x + width / 2, y + height + 2)):
+                    if 0 <= column < 402:
+                        found = pixel(round(column * 3), round(row * 3))
+                        self.assertGreater(max(abs(a - b) for a, b in zip(found, color)), 40, (name, found))
+                # The text's ink, darker than the ground, stands about the middle of its block.
+                dark = [(column, row)
+                        for row in range(round(y * 3), round((y + height) * 3))
+                        for column in range(round(x * 3), min(round((x + width) * 3), 1206))
+                        if sum(pixel(column, row)[:3]) < sum(color) - 100]
+                self.assertGreater(len(dark), 20, (name, text))
+                middle = (min(c for c, _ in dark) + max(c for c, _ in dark)) / 6
+                self.assertAlmostEqual(middle, x + width / 2, delta=4, msg=(name, "text"))
+
+            check("opacity", (150, 100, 200, 40), (255, 127, 127), "Fades")
+            check("move", (50, 160, 200, 40), (0, 255, 0), "Moves")
+            check("scale", (200, 230, 100, 20), (0, 255, 255), "Scales")
+            check("push", (150, 300, 200, 40), (255, 191, 127), "Pushed")
+            check("leaving", (250, 340, 200, 40), (255, 0, 255), "Leaves")
+            check("combined", (50, 400, 200, 40), (255, 255, 127), "Slides")
+            # A view leaving an overlay stays above what it lay on.
+            self.assertEqual(tuple(pixel(245 * 3, 465 * 3)[:3]), (128, 128, 128))
+            self.assertEqual(tuple(pixel(345 * 3, 465 * 3)[:3]), (0, 0, 255))
+
+    def test_swiftui_transition_lifetimes(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-transition-lifetimes-") as scratch:
+            executable = Path(scratch) / "transition-lifetimes"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITransitionLifetimes.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            for given in ("nan-scale", "infinite-anchor"):
+                with self.subTest(given):
+                    run = subprocess.run([executable, given], capture_output=True, text=True, timeout=HANG_LIMIT)
+                    self.assertNotEqual(run.returncode, 0)
+                    self.assertIn("AnyTransition.scale(scale:anchor:) with a value that is not finite", run.stderr)
+
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:
             executable = Path(scratch) / "shape-drawing"

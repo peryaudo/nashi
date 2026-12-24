@@ -4,7 +4,7 @@
 Spec memo for `transition(_:)` with `AnyTransition`: what a view that comes and goes shows while it does so, with an animation and without one. The animations themselves,
 their curves and transactions are in [Animations](Animations.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Transitions.md).
 
-The oracle has not answered any probe of this area. Every statement below is documentation, or an inference marked as one.
+Documented statements are under "Documented behavior"; what the oracle answered is under "Observed".
 
 ## Sources
 
@@ -29,7 +29,7 @@ Read 2026-12-24, at most one page per second. `S` stands for `https://developer.
 - D2. The branches of an `if` or `switch` are views of different identity, so they leave and enter; one view whose values change keeps its identity and moves instead
   [W10022].
 - D3. `opacity` goes from transparent to opaque on insertion and back on removal [opacity].
-- D4. `move(edge:)` moves the view away towards the given edge [move]. The page does not say from where it enters, or how far it goes (U4).
+- D4. `move(edge:)` moves the view away towards the given edge [move]. The page does not say from where it enters, or how far it goes (O4).
 - D5. `slide` brings the view in from the leading edge and takes it out towards the trailing edge [slide].
 - D6. `push(from:)` moves the view in from the given edge while fading it in, and on removal moves it out towards the opposite edge while fading it out (iOS 16) [push].
 - D7. `scale` scales the view [scale]; `scale(scale:anchor:)` scales it by the given amount about the anchor, which is the center by default [scale.a].
@@ -38,44 +38,66 @@ Read 2026-12-24, at most one page per second. `S` stands for `https://developer.
 - D10. For the protocol form of transitions (iOS 17): an inserted view is first shown in the appearing state and at once changed to the identity state; a removed one is
   changed from the identity state to the disappeared state. A view removed while still entering turns to leaving, and one added back while leaving returns to identity.
   In the identity state a transition should change nothing; a transition with no animatable change does nothing [phase]. That `AnyTransition` behaves the same is an
-  inference (U9).
+  inference (O9).
 
 ## Observed
 
-Nothing yet.
+Probe names are under `conformance/probes/SwiftUI/Transitions/`. "At p" is the held fraction p of the animation of "How to observe".
 
-## Unspecified: confirm with a probe
+- O1 (U1). Without an animation (no `withAnimation`, or `withAnimation(nil)`) the view is there, or gone, at once, and `onDisappear` runs with the change
+  (`without_animation`, `with_nil_animation`). A transaction with `disablesAnimations` and an animation still animates the transition (`with_disabled_animations`).
+  Removing a view without an animation while its delayed insertion runs removes it at once (`delayed_both_ways`).
+- O2 (U2). A view without the modifier fades, as with `opacity` (`without_transition_modifier`).
+- O3 (U3). The animation of the transaction drives the transition. An `animation(_:value:)` outside the branch drives it, in place of `withAnimation`'s
+  (`animation_on_container`, `animation_over_with`, `animation_by_transaction`); one inside the branch does not (`animation_inside_branch`). A delay applies to both directions
+  (`delayed_both_ways`).
+- O4 (O4). `move(edge:)` enters from the edge it leaves towards, over the view's own width or height (`move_leading`, `move_trailing`, `move_top`, `move_bottom`).
+  A leaving view draws beneath its siblings and an entering one in its own place among them (`neighbors_over_moving_view`).
+- O5 (U5). `slide` moves from the leading edge in and towards the trailing edge out, over the view's width (`slide_both_ways`). The right-to-left recording has a container
+  at the root of the branch, so it shows only the default fade (`slide_right_to_left`).
+- O6 (U6). `push(from:)` moves in over the view's size from the edge and out towards the opposite one, with the opacity at the animation's own fraction (`push_*`).
+- O7 (U7). `scale` scales from and to nothing about the center, without fading; `scale(scale:anchor:)` scales from and to that amount about that point of the view
+  (`scale_default`, `scale_half`, `scale_double_top_leading`, `scale_free_anchor`).
+- O8 (U8). Two fades multiply (opacity 1/4 at 1/2); two moves add. `asymmetric` takes the matching side of each part, also nested and inside `combined`
+  (`combined_two_fades`, `combined_two_moves`, `asymmetric_nested`, `asymmetric_in_combined`).
+- O9 (O9). A removal during the insertion, or the reverse, goes on from the values shown: the second animation is added to the first, as for any animated value. A view that
+  returns while leaving keeps its state and runs neither `onAppear` nor `onDisappear` again. A move's distance is the view's size when the change is made
+  (`interrupt_removal_while_coming`, `interrupt_return_while_going`).
+- O10 (U10). `onAppear` runs as the view enters, `onDisappear` only when its removal ends (`callbacks_while_held`).
+- O11 (U11). The other views move to their new places with the animation, the leaving view stays where it was, beneath them, and takes no change of state
+  (`siblings_while_going`, `state_change_while_going`). Of two views that replace each other the entering one is above (`replaced_in_stack`, `identity_change`,
+  `if_else_each_moving`).
+- O12 (U12). Only a transition of the branch's root counts: one on a view inside a stack that is the root does nothing, and the stack fades (`child_transition`,
+  `outside_padding_and_frame`, `outside_offset_and_opacity`, `move_tall_narrow`, `geometry_reader_during`, `two_transitions`). At the first mounting nothing moves;
+  a change made by `onAppear` in `withAnimation` does (`at_first_mounting`).
+- O13 (U13). A change of `id(_:)` and an element added to or removed from a `ForEach` come and go the same way (`identity_change`, `for_each_elements`).
+- O14 (U14). No recording shows a geometry reader inside a moving or scaled view: the probe's transitions are not at the root of the branch (`geometry_reader_during`).
 
-Unless said otherwise, the view is a flat rectangle of a size unlike its container's, placed off the container's center, inserted and removed by an `if` with
-`withAnimation`, and recorded at the fractions 0, 1/2 and 1 of each direction ("How to observe").
+## Transitions on the target
 
-- U1. No animation. The condition changes without `withAnimation` or an animation modifier: is the view there, or gone, in full by the next turn of the run loop, or does it
-  take `default` time? Record pixels at once and later, and the order of `onAppear`, `onDisappear` and the neighbors' `body` calls. The same for a transaction whose
-  animation is nil, and for `disablesAnimations`.
-- U2. No `transition(_:)`. A view without the modifier inserted and removed in `withAnimation`: does it fade (which opacity at 1/2), or appear and vanish at once?
-- U3. Which animations drive it: `animation(_:value:)` on the container, on the view inside the `if` before and after `transition(_:)`, `withTransaction`; which of two
-  wins. Do delay and duration apply to insertion and removal alike?
-- U4. `move(edge:)`, each of the four edges: does insertion start beyond the same edge that removal goes to? Is the distance the view's width or height, the container's,
-  or the way to the screen's edge? (With a view 80 wide in a container 300 wide the offset at 1/2 is 40, 150 or another number.) Does a neighbor cover or clip it?
-- U5. `slide`: the distance as in U4, and whether leading and trailing swap in a right-to-left layout (also for `move(edge: .leading)`).
-- U6. `push(from:)`: the distance; the opacity at 1/4, 1/2 and 3/4 (the animation's own fraction, or another curve); the direction of each of two edges on removal.
-- U7. `scale`: the scale at 0 of insertion and at 1 of removal (0, or a small positive number), whether it also fades, and the anchor. `scale(scale: 0.5)` and
-  `scale(scale: 2, anchor: .topLeading)`: the drawn frame at the three fractions and the opacity (1, or falling).
-- U8. `combined(with:)`: two that fade (opacity at 1/2 is 1/2 or 1/4), two that move (offsets add, or one wins), a move with a scale (which acts first, seen in the
-  offset at 1/2). `asymmetric` inside `asymmetric` and inside `combined`: which side each direction takes.
-- U9. Interruption: remove while entering, and add back while leaving, at 1/2: the value it goes on from, whether `@State` is kept, whether `onAppear` or
-  `onDisappear` runs again, and whether two copies are drawn.
-- U10. Callbacks: with the animation held at 1/2, have `onAppear` of the entering and `onDisappear` of the leaving view run, or only when it ends? Do `task` and
-  `onChange` differ?
-- U11. Layout during removal: do the siblings of a `VStack` move to their new places at once or with the animation, and does the leaving view keep its place? Does the
-  leaving view draw above or below the entering one of the same `ZStack`? Does a change of the leaving view's state or environment still reach it?
-- U12. Where the modifier counts: on the root of the `if` branch; on a child of it (does the child's transition run when the branch leaves?); inside or outside of
-  `frame`, `padding`, `opacity` and `offset` (does the distance of U4 follow the outer or inner size?); on an `if` without a change of condition at the first mounting
-  of the window (does anything animate?). Two `transition(_:)` on one view: which wins?
-- U13. Other ways of entering and leaving: a change of `id(_:)` (both copies present?), an `if`/`else` with a transition on each side, an element added to or removed
-  from a `ForEach`.
-- U14. What readers see during a transition: the global frame from a `GeometryReader` or the accessibility frame at 1/2 of a move and a scale (moved, or final), and
-  whether a tap at the old place reaches a leaving view.
+`Sources/SwiftUI/Transitions.swift`. Views come and go in an `if`, an `if`/`else`, a `switch`, `AnyView` of another type, `id(_:)` and `ForEach`, outside lists. The values of
+each effect (offset, scale, opacity) are animated as any other value of a view is (O9). The two directions share them where both make the same kinds of change in the same
+order, and each has its own where they differ, which no recording shows. A leaving view is drawn from its last layout, without being evaluated again, beneath the content
+of the stack, overlay or background around it (O4, O11). A transition reaches through modifiers and custom views and stops at `VStack`, `HStack` and `ZStack` (O12).
+
+## Questions put to the probes
+
+The answers are under "Observed", which names each question.
+
+- U1. Removal and insertion without an animation, with a nil one and with animations disabled.
+- U2. A view without `transition(_:)`.
+- U3. Which animation drives a transition, and delay and duration.
+- U4. `move(edge:)`: the side it enters from, the distance, and the drawing order among siblings.
+- U5. `slide`: the distance and a right-to-left layout.
+- U6. `push(from:)`: distance, opacity and directions.
+- U7. `scale`: the amount, fading and anchor.
+- U8. `combined(with:)` and nested `asymmetric`.
+- U9. Interruption of one direction by the other.
+- U10. When `onAppear` and `onDisappear` run.
+- U11. Layout and drawing order during a removal, and changes of state.
+- U12. Where on a view the modifier counts, and the first mounting.
+- U13. `id(_:)`, `if`/`else` and `ForEach`.
+- U14. What a geometry reader or a touch finds during a transition.
 
 ## How to observe
 
@@ -87,7 +109,7 @@ transition at all its fractions and both directions where it can.
 
 ## Probes
 
-Public probes under `conformance/probes/SwiftUI/Transitions/`, by question. None has been answered yet.
+Public probes under `conformance/probes/SwiftUI/Transitions/`, by question.
 
 | Question | Probes |
 |---|---|

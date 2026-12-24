@@ -525,7 +525,9 @@ internal nonisolated struct ValueAnimationView<Content: View, Value: Equatable>:
             node.updateValue = seen
         }
         let changed = seen?.changedPass == engine.animation.pass
-        let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        func build() -> ViewLayout { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        // A view that comes or goes is told of while the content is built.
+        let child = changed ? engine.animation.drawing(over: animation, build) : build()
         func wrap(_ layout: ViewLayout) -> ViewLayout {
             var result = layout
             result.members = layout.members?.map(wrap)
