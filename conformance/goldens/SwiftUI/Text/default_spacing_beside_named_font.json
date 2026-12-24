@@ -2,15 +2,20 @@
   "probe": "SwiftUI/Text/default_spacing_beside_named_font",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "eagerGaps",
       "kind": "geometry",
       "value": {
         "gothic12": [2.77474, 4.151693],
         "gothic20": [4.402344, 6.697266],
         "gothic40": [8.804688, 13.394531],
-        "liberation12": [4.093099, 4.725911],
-        "liberation20": [6.599609, 7.654297],
-        "liberation40": [13.199219, 15.308594]
+        "liberation12": [4.209635, 6.817057],
+        "liberation20": [6.571615, 10.917318],
+        "liberation40": [13.143229, 21.834635]
       }
     },
     {
@@ -20,9 +25,9 @@
         "gothic12": 12.0,
         "gothic20": 20.0,
         "gothic40": 40.0,
-        "liberation12": 14.0,
-        "liberation20": 23.0,
-        "liberation40": 46.0
+        "liberation12": 13.666667,
+        "liberation20": 22.666667,
+        "liberation40": 45.0
       }
     },
     {
@@ -32,9 +37,9 @@
         "gothic12": [2.77474, 4.151693],
         "gothic20": [4.402344, 6.697266],
         "gothic40": [8.804688, 13.394531],
-        "liberation12": [4.093099, 4.725911],
-        "liberation20": [6.599609, 7.654297],
-        "liberation40": [13.199219, 15.308594]
+        "liberation12": [4.209635, 6.817057],
+        "liberation20": [6.571615, 10.917318],
+        "liberation40": [13.143229, 21.834635]
       }
     },
     {
@@ -44,13 +49,13 @@
         "gothic12": 12.0,
         "gothic20": 20.0,
         "gothic40": 40.0,
-        "liberation12": 14.0,
-        "liberation20": 23.0,
-        "liberation40": 46.0
+        "liberation12": 13.666667,
+        "liberation20": 22.666667,
+        "liberation40": 45.0
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6525cefb7265062df749a25875baafd2026b0b6ba85f2e25f2623ccc2b9de311"
+  "source_sha256": "faab281d9489e6a769bf8d444ef92b47dbcce0e6ad3b99b006c72245c1335001"
 }
