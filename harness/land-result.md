@@ -38,6 +38,12 @@ A merged landing records main's new commit among the
 build is the one the landing saw succeed. `built_record` is a diagnostic
 about that record; it does not change the status.
 
+Before `make check`, a landing that brings a public declaration which an
+earlier live landing brings waits for that one and rebases again, as
+[landing-clashes.md](landing-clashes.md) states. Its report has
+`clash_wait_s` and `clashes`. `clash_unread` says that a source file did not
+parse and nothing was compared. A comparison that cannot be made is `error`.
+
 ## A passed check kept through a conflict in record files
 
 The record files are `DECISIONS.md`, `THIRD_PARTY_NOTICES.md`, `NOTICE` and

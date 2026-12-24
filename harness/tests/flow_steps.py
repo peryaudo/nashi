@@ -46,6 +46,15 @@ class Steps:
     def drop_disputes(self, item):
         self.kept_records.pop(item, None)
 
+    def keep_clashes(self, clashes):
+        raise AssertionError("no landing of these cases waits")
+
+    def drop_clashes(self, item):
+        pass
+
+    def running_declarations(self):
+        return ""
+
     def review_state(self, directory):
         return self.branch_tip(directory), "tree", "changes"
 

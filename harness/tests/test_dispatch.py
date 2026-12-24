@@ -44,7 +44,7 @@ ROOT = os.path.dirname(HARNESS)
 COPIED = ["harness/origin_worktrees.py", "harness/run_reaper.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/commit-goldens",
-          "harness/check-signature", "harness/check_details.py", "harness/adr-purpose",
+          "harness/check-signature", "harness/check_details.py", "harness/landing_clashes.py", "harness/adr-purpose",
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/built_main.py", "harness/holdout-names-check", "harness/holdout_names.py", "harness/long_run_client.py",
@@ -5055,6 +5055,39 @@ else:
         self.assert_owners([call for call in self.calls() if not call["task"].startswith("Resolve this rebase stop")
                             and not (delegated_spec and (call["role"], call["phase"]) == ("implementer", "Spec and probes"))])
         return result
+
+    def test_a_wait_for_another_landing_is_told_to_the_next_implementer_task_only(self):
+        clash = dict(item="Foundation/Other", ended=True, declarations=[dict(
+            name="Demo.value", kind="var", modules=["Foundation"], areas=["Foundation/Demo"],
+            files=["Sources/other.swift"])])
+        result = self.run_item([dict(self.check, clashes=[clash]), self.check | {"probes": ["other"]}])
+        self.assertEqual(result["status"], "landed", result)
+        first, second, third = [call for call in self.calls() if call["role"] == "implementer"]
+        line = "- Foundation/Other: Demo.value (var; areas Foundation/Demo) in Sources/other.swift"
+        self.assertNotIn(line, first["task"])
+        self.assertIn(line, second["task"].splitlines())
+        self.assertIn("Foundation/Other (its landing has ended):", second["task"].splitlines())
+        self.assertNotIn(line, third["task"])
+        self.assertFalse(Path(self.root, "harness/state/clashes/Foundation_Demo.txt").exists())
+
+    def test_work_starts_with_what_the_other_running_items_declare(self):
+        root = Path(self.root)
+        write(root / "api-docs/Foundation.json", json.dumps({"module": "Foundation", "symbols": [
+            {"name": "other()", "kind": "function", "area": "Foundation/Other"}]}))
+        git(self.root, "add", "--", "api-docs/Foundation.json")
+        git(self.root, "commit", "-qm", "name a symbol", "--", "api-docs/Foundation.json")
+        other = root / ".worktrees/Foundation_Other"
+        git(self.root, "worktree", "add", "-qb", "item/Foundation_Other", str(other))
+        write(other / "Sources/other.swift", "public func other() {}\n")
+        git(other, "add", "--", "Sources/other.swift")
+        git(other, "commit", "-qm", "declare", "--", "Sources/other.swift")
+        (root / ".build/debug").mkdir(parents=True)
+        os.symlink(Path(ROOT, ".build/debug/swift-decls"), root / ".build/debug/swift-decls")
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        call, = [call for call in self.calls() if call["role"] == "implementer"]
+        self.assertIn("- Foundation/Other: other() (func; areas Foundation/Other) in Sources/other.swift",
+                      call["task"].splitlines())
 
     def assert_route(self, expected, *, refused=False):
         # Include every phase line and agent start, plus the commands marking

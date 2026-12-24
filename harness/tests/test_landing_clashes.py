@@ -1,0 +1,368 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Landings that bring the same public declaration wait for each other (harness/landing-clashes.md).
+
+The declarations are read by the tools/swift-decls that the build of this checkout left. The landings
+run the real harness/land in the scratch repository of test_land_builds.
+"""
+import fcntl
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / "harness"))
+sys.path.append(str(ROOT / "harness/tests"))
+import landing_clashes
+from hang_limit import HANG_LIMIT
+import test_land_builds
+
+TOOL = ROOT / ".build/debug/swift-decls"
+API = {"module": "Demo", "symbols": [
+    {"name": name, "kind": kind, "area": "Demo/Area"}
+    for name, kind in (("shared()", "function"), ("Thing", "struct"), ("Thing.value", "property"),
+                       ("Thing:Sendable", "conformance"), ("uses()", "function"), ("other()", "function"))]}
+SHARED = "public func shared() {}\n"
+
+
+def git(where, *args):
+    return subprocess.run(["git", *args], cwd=where, check=True, capture_output=True, text=True,
+                          timeout=HANG_LIMIT).stdout
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+class DeclarationTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        git(self.root, "init", "-qb", "main")
+        git(self.root, "config", "user.name", "Test")
+        git(self.root, "config", "user.email", "test@example.invalid")
+        write(self.root / "api-docs/Demo.json", json.dumps(API))
+
+    def commit(self, files):
+        for path, text in files.items():
+            if text is None:
+                (self.root / path).unlink()
+            else:
+                write(self.root / path, text)
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-qm", "step", "--allow-empty")
+        return git(self.root, "rev-parse", "HEAD").strip()
+
+    def brought(self, before, after):
+        base = self.commit(before)
+        tip = self.commit(after)
+        names = landing_clashes.Names(self.root)
+        names.add(tip)
+        return [(d["name"], d["kind"], d["files"]) for d in
+                landing_clashes.brought(self.root, lambda: TOOL, base, tip, names)]
+
+    def test_added_declarations_of_api_docs_are_brought(self):
+        self.assertEqual(self.brought({}, {"Sources/Demo/a.swift":
+                                           "public struct Thing: Sendable { public var value = 1 }\n"
+                                           "public func unlisted() {}\n"}),
+                         [("Thing", "type", ["Sources/Demo/a.swift"]),
+                          ("Thing.value", "var", ["Sources/Demo/a.swift"]),
+                          ("Thing:Sendable", "conformance", ["Sources/Demo/a.swift"])])
+
+    def test_implementing_a_trap_changes_the_status(self):
+        trap = 'public func shared() { nashiUnimplemented("shared()") }\n'
+        self.assertEqual(self.brought({"Sources/Demo/a.swift": trap}, {"Sources/Demo/a.swift": SHARED}),
+                         [("shared()", "func", ["Sources/Demo/a.swift"])])
+
+    def test_a_move_a_use_and_a_changed_body_bring_nothing(self):
+        self.assertEqual(self.brought(
+            {"Sources/Demo/a.swift": SHARED, "Sources/Demo/b.swift": "func b() {}\n"},
+            {"Sources/Demo/a.swift": None, "Sources/Demo/b.swift": "func b() { shared() }\n" + SHARED}), [])
+
+    def test_a_missing_reader_is_an_error_only_when_a_source_changed(self):
+        def missing():
+            return landing_clashes.reader(self.root)
+
+        base = self.commit({})
+        tip = self.commit({"notes.md": "text\n"})
+        names = landing_clashes.Names(self.root)
+        names.add(tip)
+        self.assertEqual(landing_clashes.brought(self.root, missing, base, tip, names), [])
+        source = self.commit({"Sources/Demo/a.swift": SHARED})
+        with self.assertRaisesRegex(landing_clashes.ClashError, "no built tools/swift-decls"):
+            landing_clashes.brought(self.root, missing, base, source, names)
+
+    def test_malformed_api_docs_are_an_error(self):
+        tip = self.commit({"api-docs/Demo.json": '{"module": "Demo", "symbols": [{"name": 1}]}'})
+        with self.assertRaisesRegex(landing_clashes.ClashError, "not an api-docs document"):
+            landing_clashes.Names(self.root).add(tip)
+
+    def test_a_linked_source_file_is_an_error(self):
+        base = self.commit({})
+        (self.root / "Sources/Demo").mkdir(parents=True)
+        os.symlink("../../api-docs/Demo.json", self.root / "Sources/Demo/a.swift")
+        tip = self.commit({})
+        names = landing_clashes.Names(self.root)
+        names.add(tip)
+        with self.assertRaisesRegex(landing_clashes.ClashError, "expected a committed regular file"):
+            landing_clashes.brought(self.root, lambda: TOOL, base, tip, names)
+
+
+class HistoryTests(unittest.TestCase):
+    """The four clashes of the goal, each side as the commit of this repository that declared it."""
+
+    def side(self, commit):
+        began = time.monotonic()
+        names = landing_clashes.Names(ROOT)
+        names.add(commit)
+        found = landing_clashes.brought(ROOT, lambda: TOOL, commit + "^", commit, names)
+        self.assertLess(time.monotonic() - began, 10)
+        return {(d["name"], d["kind"]) for d in found}
+
+    def assert_both(self, first, second, *shared):
+        self.assertLessEqual(set(shared), self.side(first) & self.side(second))
+
+    def test_unit_point_of_the_gradients_and_the_view_effects(self):
+        self.assert_both("7b00aacee0", "2b0a71708b", ("UnitPoint", "type"))
+
+    def test_scale_effect_of_the_animations_and_the_view_effects(self):
+        self.assert_both("0a22797fd1", "2b0a71708b", ("View.scaleEffect(_:anchor:)", "func"),
+                         ("View.scaleEffect(x:y:anchor:)", "func"))
+
+    def test_fixed_size_of_the_symbols_and_the_shape_kinds(self):
+        self.assert_both("a685f19b46", "e0d16efefa", ("View.fixedSize()", "func"),
+                         ("View.fixedSize(horizontal:vertical:)", "func"))
+
+    def test_trait_collection_of_the_turning(self):
+        # The other side, of SwiftUI/EnvironmentActions, is no commit of main: its declaration is
+        # written out here, against the parent of the side that reached main.
+        self.assertIn(("UIViewController.traitCollection", "var"), self.side("411dc91557"))
+        with tempfile.TemporaryDirectory() as temp:
+            clone = Path(temp, "clone")
+            git(temp, "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(clone))
+            git(clone, "config", "user.name", "Test")
+            git(clone, "config", "user.email", "test@example.invalid")
+            git(clone, "read-tree", "411dc91557^")
+            write(clone / "added.swift", "extension UIViewController { open var traitCollection: "
+                                         "UITraitCollection { viewTraits } }\n")
+            blob = git(clone, "hash-object", "-w", "added.swift").strip()
+            git(clone, "update-index", "--add", "--cacheinfo",
+                f"100644,{blob},Sources/UIKit/UIKit+EnvironmentActions.swift")
+            tree = git(clone, "write-tree").strip()
+            tip = git(clone, "commit-tree", tree, "-p", "411dc91557^", "-m", "side").strip()
+            names = landing_clashes.Names(clone)
+            # As a landing does, with the names of both sides.
+            names.add("411dc91557")
+            names.add(tip)
+            found = landing_clashes.brought(clone, lambda: TOOL, tip + "^", tip, names)
+        self.assertEqual([(d["name"], d["kind"]) for d in found], [("UIViewController.traitCollection", "var")])
+
+
+class LandingTests(unittest.TestCase):
+    def setUp(self):
+        test_land_builds.LandBuildsTests.setUp(self)
+        write(self.root / "api-docs/Demo.json", json.dumps(API))
+        write(self.root / "Sources/types.swift", "public struct Thing {}\n")
+        self.git("add", "--", "api-docs/Demo.json", "Sources/types.swift")
+        self.git("commit", "-qm", "name the symbols")
+        (self.root / ".build/debug").mkdir(parents=True)
+        os.symlink(TOOL, self.root / ".build/debug/swift-decls")
+        self.started = []
+        self.addCleanup(self.stop)
+
+    git = test_land_builds.LandBuildsTests.git
+    write = test_land_builds.LandBuildsTests.write
+    item = test_land_builds.LandBuildsTests.item
+
+    def stop(self):
+        for landing in self.started:
+            if landing.poll() is None:
+                os.killpg(landing.pid, signal.SIGKILL)
+            landing.communicate(timeout=HANG_LIMIT)
+
+    def pausing_check(self, name):
+        """The check of this item waits for .git/go-<name> and exits with the status it holds."""
+        self.write(f".git/during-check-Demo_{name}",
+                   f"touch .git/checking-{name}\n"
+                   f"while [ ! -f .git/go-{name} ]; do sleep 0.05; done\n"
+                   f"exit $(cat .git/go-{name})\n")
+
+    def go(self, name, status=0):
+        self.write(f".git/go-{name}.new", str(status))
+        os.replace(self.root / f".git/go-{name}.new", self.root / f".git/go-{name}")
+
+    def start(self, name, **settings):
+        run = self.root / f".git/run-{name}"
+        run.mkdir()
+        landing = subprocess.Popen(["harness/land", "Demo/" + name], cwd=self.root, start_new_session=True,
+                                   env=dict(self.env, NASHI_RUN_DIR=str(run), **settings),
+                                   stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        self.started.append(landing)
+        return landing
+
+    def until(self, what, landing):
+        deadline = time.monotonic() + HANG_LIMIT
+        while not what():
+            self.assertIsNone(landing.poll(), "the landing ended early")
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(0.02)
+
+    def checking(self, name, landing):
+        self.until((self.root / f".git/checking-{name}").exists, landing)
+
+    def waiting(self, name, landing):
+        log = self.root / f".git/run-{name}/log"
+        self.until(lambda: log.exists() and "waiting for the landing of" in log.read_text(), landing)
+        return log
+
+    def finish(self, landing):
+        out, err = landing.communicate(timeout=HANG_LIMIT)
+        line, = out.splitlines()
+        return json.loads(line)
+
+    def two_items(self):
+        self.item("First", "Sources/first.swift", SHARED)
+        self.item("Second", "Sources/second.swift", SHARED.replace("{}", "{ _ = 0 }"))
+
+    def first_then_second(self, **settings):
+        self.two_items()
+        self.pausing_check("First")
+        first = self.start("First")
+        self.checking("First", first)
+        self.pausing_check("Second")
+        self.go("Second")
+        second = self.start("Second", **settings)
+        return first, second
+
+    def assert_clash(self, answer, ended):
+        self.assertEqual(answer["clashes"], [dict(item="Demo/First", ended=ended, declarations=[dict(
+            name="shared()", kind="func", modules=["Demo"], areas=["Demo/Area"], files=["Sources/first.swift"])])])
+
+    def assert_waited(self, second):
+        log = self.waiting("Second", second)
+        self.assertIn("Demo/First", log.read_text())
+        self.assertIn("shared()", log.read_text())
+        self.assertIn("Sources/first.swift", log.read_text())
+        time.sleep(0.5)
+        self.assertIsNone(second.poll())
+        self.assertFalse((self.root / ".git/checking-Second").exists())
+        self.assertFalse((self.root / ".git/builds").exists())
+
+    def test_the_wait_ends_when_the_earlier_landing_succeeds(self):
+        first, second = self.first_then_second()
+        self.assert_waited(second)
+        self.go("First")
+        self.assertEqual(self.finish(first)["status"], "merged")
+        answer = self.finish(second)
+        self.assert_clash(answer, True)
+        # It rebased onto the first before its check: the main it merged into holds both files.
+        self.assertGreater(answer["clash_wait_s"], 0)
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assertEqual(self.git("ls-tree", "--name-only", "main", "Sources/").split(),
+                         ["Sources/base.swift", "Sources/first.swift", "Sources/second.swift", "Sources/types.swift"])
+        self.assertEqual(list((self.root / ".git/nashi-landing").iterdir()), [])
+
+    def test_the_wait_ends_when_the_earlier_landing_fails(self):
+        first, second = self.first_then_second()
+        self.assert_waited(second)
+        self.go("First", 1)
+        self.assertEqual(self.finish(first)["status"], "check-failed")
+        answer = self.finish(second)
+        self.assert_clash(answer, True)
+        self.assertEqual(answer["status"], "merged", answer)
+
+    def test_the_wait_ends_when_the_earlier_landing_is_killed(self):
+        first, second = self.first_then_second()
+        self.assert_waited(second)
+        os.killpg(first.pid, signal.SIGKILL)
+        answer = self.finish(second)
+        self.assert_clash(answer, True)
+        self.assertEqual(answer["status"], "merged", answer)
+
+    def test_the_wait_ends_at_its_limit(self):
+        first, second = self.first_then_second(NASHI_LANDING_CLASH_WAIT_S="1")
+        answer = self.finish(second)
+        self.assert_clash(answer, False)
+        self.assertGreaterEqual(answer["clash_wait_s"], 1)
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assertIsNone(first.poll())
+
+    def test_a_limit_past_two_hours_is_refused(self):
+        self.two_items()
+        answer = self.finish(self.start("First", NASHI_LANDING_CLASH_WAIT_S="7201"))
+        self.assertEqual(answer["status"], "error", answer)
+        self.assertIn("from 1 to 7200", answer["reason"])
+
+    def test_of_two_at_once_one_lands_and_the_other_waits(self):
+        self.two_items()
+        self.pausing_check("First")
+        self.pausing_check("Second")
+        landings = dict(First=self.start("First"), Second=self.start("Second"))
+        logs = {name: self.root / f".git/run-{name}/log" for name in landings}
+        deadline = time.monotonic() + HANG_LIMIT
+        while not (waiting := [n for n, log in logs.items() if log.exists() and "waiting for" in log.read_text()]):
+            self.assertLess(time.monotonic(), deadline)
+            time.sleep(0.02)
+        waiter, = waiting
+        winner, = set(landings) - {waiter}
+        self.checking(winner, landings[winner])
+        self.assertFalse((self.root / f".git/checking-{waiter}").exists())
+        self.go(winner)
+        self.go(waiter)
+        answers = {name: self.finish(landing) for name, landing in landings.items()}
+        self.assertEqual([answers[winner]["status"], answers[waiter]["status"]], ["merged", "merged"], answers)
+        self.assertNotIn("clashes", answers[winner])
+        self.assertEqual([c["item"] for c in answers[waiter]["clashes"]], ["Demo/" + winner])
+
+    def test_a_declaration_both_only_use_makes_no_wait(self):
+        use = "public func %s() { _ = Thing() }\n"
+        self.item("First", "Sources/first.swift", use % "uses")
+        self.item("Second", "Sources/second.swift", use % "other")
+        self.pausing_check("First")
+        first = self.start("First")
+        self.checking("First", first)
+        answer = self.finish(self.start("Second"))
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assertNotIn("clashes", answer)
+        self.assertIsNone(first.poll())
+
+    def test_a_record_of_a_killed_landing_is_no_peer(self):
+        self.two_items()
+        record = self.root / ".git/nashi-landing/Demo_First.json"
+        write(record, json.dumps(dict(version=1, item="Demo/First", declarations=[])))
+        answer = self.finish(self.start("Second"))
+        self.assertEqual(answer["status"], "merged", answer)
+        self.assertNotIn("clashes", answer)
+        self.assertFalse(record.exists())
+
+    def test_a_malformed_record_of_a_live_landing_is_an_error(self):
+        self.two_items()
+        record = self.root / ".git/nashi-landing/Demo_First.json"
+        write(record, "{}")
+        with record.open() as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            answer = self.finish(self.start("Second"))
+        self.assertEqual(answer["status"], "error", answer)
+        self.assertIn("not a landing record", answer["reason"])
+
+    def test_the_running_items_are_listed_with_their_declarations(self):
+        self.two_items()
+        said = landing_clashes.describe_running(landing_clashes.running(self.root, "Demo_Second"))
+        self.assertIn("- Demo/First: shared() (func; areas Demo/Area) in Sources/first.swift", said.splitlines())
+        self.assertIn("source file of its own", said)
+        self.assertNotIn("Demo/Second", said)
+
+
+if __name__ == "__main__":
+    if not TOOL.is_file():
+        sys.exit(f"{TOOL} is not built: run make build")
+    unittest.main()

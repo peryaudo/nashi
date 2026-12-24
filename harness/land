@@ -9,6 +9,8 @@ line (.git/nashi-land.lock), rebases and builds the new tip with its test progra
 A passed check is kept, and `make check-records` run in its place, when the rebases since
 stopped in record files alone and the result equals the same rebase of the checked tip outside
 them (ADR-0340); "judged" in the answer says which way was taken and why.
+Before `make check` it waits for an earlier landing that brings a public declaration the branch
+brings too, then rebases again (harness/landing-clashes.md).
 A dirty root gets up to 30 seconds to become clean, with the lock released between attempts. Then
 the worktree and the branch are removed and main is pushed. Prints one JSON line:
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
@@ -34,6 +36,7 @@ sys.dont_write_bytecode = True
 import built_main
 from built_main import BUILD, BUILD_READS
 from checkout_env import checkout_env
+import landing_clashes
 from record_files import is_record
 
 ROOT_WAIT_S = 30
@@ -563,6 +566,20 @@ def main():
     kinds = re.findall(r"^- \[.\] (\S+) %s( |$)" % re.escape(item), backlog, re.M)
     if any(JUDGES.match(path) for path in changed) and not (item.startswith("harness/") and [kind for kind, _ in kinds] == ["fix"]):
         return end("judge-changed", paths=[path for path in changed if JUDGES.match(path)])
+    # No build or test runs while this waits for another landing.
+    landing = landing_clashes.Landing(root, wt, item)
+    try:
+        clashes, waited = landing.wait()
+    except (landing_clashes.ClashError, OSError) as error:
+        return end("error", reason=f"could not compare the declarations of landing items: {error}")
+    if landing.unread:
+        answer["clash_unread"] = landing.unread
+    if clashes:
+        answer.update(clashes=clashes, clash_wait_s=waited)
+        if stopped := rebase(root, wt, item):
+            status, fields = stopped
+            return end(status, **fields)
+        built = main_of_tip()
     output = os.path.join(wt, ".build", "check.out")
     os.makedirs(os.path.dirname(output), exist_ok=True)
     phases = Path(wt, ".build", "check-phases.json")
@@ -683,6 +700,8 @@ def main():
         if remaining <= 0:
             return end("root-dirty")
         time.sleep(min(1, remaining))
+    # What this landing brought is on main, so a landing that waits for it goes on.
+    landing.release()
     # The fast-forward is final. Report cleanup and push failures independently.
     try:
         cleanup = subprocess.run([os.path.join(root, "harness", "item"), "abandon", item], cwd=root,

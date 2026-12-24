@@ -693,6 +693,8 @@ class ItemStart:
                 task += "\nThe probe set of this item is closed (PROMPT.md §7.6, Bound of the review)."
         if phase == "Work" and self.records_apps():
             task += "\n" + self.app_recording_guidance()
+        if phase == "Work" and (running := self.steps.running_declarations()):
+            task += "\n" + running
         task += "\n" + OBSERVATION_GUIDANCE
         numbers = finding_number_task(RAISED_AGAIN, given)
         task += "\n" + numbers
@@ -827,6 +829,7 @@ class ItemStart:
         if not self.kept:
             self.steps.reset_review_rounds(self.item)
             self.steps.drop_disputes(self.item)
+            self.steps.drop_clashes(self.item)
         self.enter("Start")
         # Check stdout separately before the driver combines it with diagnostics.
         command = (f'worktree=$(harness/item start {self.item}) || '
@@ -1022,7 +1025,7 @@ CHECK_OWNERS = {
     (r"python3 harness/tests/test_(?:api_docs_merge|lines_merge|appends_merge|adr_number|adr_purpose|long_run"
      r"|next_work|run_priority|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"
      r"|thirdparty_similarity|dispatch|land_builds|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent|record_files|land_records)\.py"): "implementer",
-    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|private_text|hang_limits|check|dev|fuzz_flow|in_parts|app_recording|hook_state)\.py": "implementer",
+    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|private_text|hang_limits|check|dev|fuzz_flow|in_parts|app_recording|hook_state|landing_clashes)\.py": "implementer",
     CHECK_SCRIPT: _script_mode_owner,
 }
 

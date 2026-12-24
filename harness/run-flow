@@ -114,6 +114,7 @@ class Driver:
         self.review_exchange = []
         # The hook rule and step of the last agent answer, when its unmet outlived the rule's message.
         self.refusal = None
+        self.told_running = False
         self.round_counts = dict.fromkeys(ROUND_LIMITS, 0)
         self.round_limits = {}
 
@@ -189,6 +190,59 @@ class Driver:
 
     def reset_review_rounds(self, item):
         self.review_rounds_path(item).unlink(missing_ok=True)
+
+    def long_input(self, text, prefix):
+        """A long list as a file of its own, so that the task stays within its budget."""
+        if len(text.encode("utf-8", "backslashreplace")) <= 4096:
+            return text
+        directory = (self.state_dir / "task-inputs").absolute()
+        directory.mkdir(parents=True, exist_ok=True)
+        if directory.is_symlink() or not directory.is_dir():
+            raise HarnessDefect("invalid task-inputs directory")
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", errors="backslashreplace", dir=directory,
+                                         prefix=prefix, suffix=".txt", delete=False) as stream:
+            stream.write(text + "\n")
+        Path(stream.name).chmod(0o400)
+        return f"{text.partition(chr(10))[0]}\nRead the whole list at {stream.name} using cat or sed -n."
+
+    def clashes_path(self, item):
+        return self.state_dir / "clashes" / (item.replace("/", "_") + ".txt")
+
+    def keep_clashes(self, clashes):
+        """The notice of a wait, kept for the next task of this item's implementer."""
+        try:
+            notice = self.clashes.describe(clashes)
+        except (KeyError, TypeError) as error:
+            raise HarnessDefect(f"invalid clashes from harness/land: {error!r}") from error
+        path = self.clashes_path(self.item)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pending = path.with_suffix(".tmp")
+        pending.write_text(self.long_input(notice, "clashes-") + "\n", encoding="utf-8",
+                           errors="backslashreplace")
+        pending.replace(path)
+
+    def kept_clashes(self):
+        try:
+            return self.clashes_path(self.item).read_text(encoding="utf-8").rstrip("\n")
+        except FileNotFoundError:
+            return ""
+        except (OSError, ValueError) as error:
+            raise HarnessDefect(f"could not read the kept clash notice: {error}") from error
+
+    def drop_clashes(self, item):
+        self.clashes_path(item).unlink(missing_ok=True)
+
+    def running_declarations(self):
+        """What the other running items bring, once a run; information for the Work step."""
+        if self.told_running:
+            return ""
+        self.told_running = True
+        try:
+            said = self.clashes.describe_running(self.clashes.running(ROOT, self.slug))
+        except (self.clashes.ClashError, OSError) as error:
+            self.log(f"could not list the declarations of running items: {error}")
+            return f"The declarations of the other running items could not be listed: {error}"
+        return self.long_input(said, "running-") if said else ""
 
     def disputes_path(self, item):
         return self.state_dir / "disputes" / (item.replace("/", "_") + ".json")
@@ -534,6 +588,15 @@ class Driver:
                 body, newline, item_line = fresh_task.rpartition("\n")
                 fresh_task = f"{body}{newline}{failure}\n{item_line}"
             self.previous_failure = ""
+        notice = self.kept_clashes() if role == "implementer" and self.name != "nightly" else ""
+        if notice:
+            def told(prompt):
+                body, newline, item_line = prompt.rpartition("\n")
+                if item_line.startswith("ITEM: "):
+                    return f"{body}{newline}{notice}\n{item_line}"
+                return f"{prompt}\n{notice}"
+            task = told(task)
+            fresh_task = None if fresh_task is None else told(fresh_task)
         env = dict(self.env)
         env.pop("NASHI_WORK_STEP_ID", None)
         work_step = role == "implementer" and phase == "Work" and owned is None and self.name != "nightly"
@@ -653,6 +716,8 @@ class Driver:
                 if guarded and phase == "Work" and not answer.get("unmet"):
                     self.update_metadata(lambda meta: meta.update(workFinished=True))
                 self.worker_step_id = None
+                if notice:
+                    self.drop_clashes(self.item)
                 return answer
             if refusal is not None:
                 if holdout_refused:
@@ -1082,6 +1147,7 @@ class Driver:
                 self.resume = self.load_helper("phase_resume")
             self.common = self.load_helper("flow_common")
             self.check_details = self.load_helper("check_details")
+            self.clashes = self.load_helper("landing_clashes")
             self.rebase_owners = self.load_helper("rebase_owners")
             self.checkout_env = self.load_helper("checkout_env").checkout_env
             self.holdout_names = self.load_helper("holdout_names").HoldoutNames

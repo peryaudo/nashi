@@ -1200,6 +1200,8 @@ class Item(ItemStart):
                 if land is None:
                     self.defect("harness/land gave no result: " + (utf16_tail(ran["tail"]) if ran else "no answer"))
                 code = ran["exit"]
+            if land.get("clashes"):
+                self.steps.keep_clashes(land["clashes"])
             status = land.get("status", "undefined")
             phases = land.get("phases")
             if status == "judge-unable" or (status == "check-failed" and isinstance(phases, dict) and "judge_unable" in phases):
@@ -1229,6 +1231,7 @@ class Item(ItemStart):
                         self.planner.update(commit=land["commit"])
                         self.stuck(f"command exited {final['exit']} on landed commit {land['commit']}:\n"
                                    + final["result"])
+                self.steps.drop_clashes(self.item)
                 self.finish("landed", land["commit"])
             if status == "error" and code == 1 and text(land.get("reason")):
                 self.landing_error("harness/land", land)
