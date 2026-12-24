@@ -1,0 +1,23 @@
+{
+  "probe": "NashiHost/Orientation/swiftui_system_overlays_hidden",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "viewSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "statusBarHidden",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96150560275fd2222fbc0724a79a342c916700b9a099880317506166b93f9a7d"
+}

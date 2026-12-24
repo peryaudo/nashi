@@ -1,0 +1,33 @@
+{
+  "probe": "NashiHost/Orientation/update_drops_shown_landscape",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "beforeOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "atReturnOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "afterWaitOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterWaitScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ed9940836160d3621c40d0a29da9abbbd01b8db6fe72ebb17f545e15069397d"
+}

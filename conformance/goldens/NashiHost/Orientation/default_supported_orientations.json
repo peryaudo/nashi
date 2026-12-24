@@ -1,0 +1,43 @@
+{
+  "probe": "NashiHost/Orientation/default_supported_orientations",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "navigationAroundPortrait",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "hosting",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "applicationWhilePresenting",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "applicationWithoutWindow",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53c4349049e71c66bce585b1a7e9cf1c79d88915b0d26a1e83710ad371d52083"
+}

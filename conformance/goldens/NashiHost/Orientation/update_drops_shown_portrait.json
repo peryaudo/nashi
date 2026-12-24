@@ -1,0 +1,33 @@
+{
+  "probe": "NashiHost/Orientation/update_drops_shown_portrait",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "beforeOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "atReturnOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterWaitOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "afterWaitScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f5df10cc0a309a96fe0db7d5aeb847dbd49096a953617b77d42a71f4a64851f"
+}

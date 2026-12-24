@@ -1,0 +1,28 @@
+{
+  "probe": "NashiHost/Orientation/landscape_navigation_stack",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "readerSize",
+      "kind": "geometry",
+      "value": [750.0, 304.0]
+    },
+    {
+      "key": "readerSafeArea",
+      "kind": "geometry",
+      "value": [78.0, 62.0, 20.0, 62.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe7a4e3cd6190b4b2ad2e64688e618a921b0b80729a9e18fc9a92764f8303813"
+}

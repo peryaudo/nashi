@@ -1,0 +1,48 @@
+{
+  "probe": "NashiHost/Orientation/landscape_right_insets",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "windowFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "windowSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 20.0, 62.0]
+    },
+    {
+      "key": "viewSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 20.0, 62.0]
+    },
+    {
+      "key": "horizontal",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "vertical",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "statusBarHidden",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e7f3a95ef4b30ff2b0c3c4ea5dd92942a72701aa7655066c3c31f88ad1d5c6b"
+}

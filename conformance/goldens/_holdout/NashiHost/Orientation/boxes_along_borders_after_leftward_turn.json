@@ -1,0 +1,61 @@
+{
+  "probe": "NashiHost/Orientation/boxes_along_borders_after_leftward_turn",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "subviewSafeAreas",
+      "kind": "geometry",
+      "value": {
+        "bottomLeft_-35": [0.0, 62.0, 20.0, 0.0],
+        "bottomLeft_20": [0.0, 42.0, 0.0, 0.0],
+        "bottomLeft_5": [0.0, 57.0, 15.0, 0.0],
+        "bottomLeft_60": [0.0, 2.0, 0.0, 0.0],
+        "bottomRight_-35": [0.0, 0.0, 20.0, 62.0],
+        "bottomRight_20": [0.0, 0.0, 0.0, 42.0],
+        "bottomRight_5": [0.0, 0.0, 15.0, 57.0],
+        "bottomRight_60": [0.0, 0.0, 0.0, 2.0],
+        "bottom_-35": [0.0, 0.0, 20.0, 0.0],
+        "bottom_20": [0.0, 0.0, 0.0, 0.0],
+        "bottom_5": [0.0, 0.0, 15.0, 0.0],
+        "bottom_60": [0.0, 0.0, 0.0, 0.0],
+        "left_-35": [0.0, 62.0, 0.0, 0.0],
+        "left_20": [0.0, 42.0, 0.0, 0.0],
+        "left_5": [0.0, 57.0, 0.0, 0.0],
+        "left_60": [0.0, 2.0, 0.0, 0.0],
+        "right_-35": [0.0, 0.0, 0.0, 62.0],
+        "right_20": [0.0, 0.0, 0.0, 42.0],
+        "right_5": [0.0, 0.0, 0.0, 57.0],
+        "right_60": [0.0, 0.0, 0.0, 2.0],
+        "topLeft_-35": [0.0, 62.0, 0.0, 0.0],
+        "topLeft_20": [0.0, 42.0, 0.0, 0.0],
+        "topLeft_5": [0.0, 57.0, 0.0, 0.0],
+        "topLeft_60": [0.0, 2.0, 0.0, 0.0],
+        "topRight_-35": [0.0, 0.0, 0.0, 62.0],
+        "topRight_20": [0.0, 0.0, 0.0, 42.0],
+        "topRight_5": [0.0, 0.0, 0.0, 57.0],
+        "topRight_60": [0.0, 0.0, 0.0, 2.0],
+        "top_-35": [0.0, 0.0, 0.0, 0.0],
+        "top_20": [0.0, 0.0, 0.0, 0.0],
+        "top_5": [0.0, 0.0, 0.0, 0.0],
+        "top_60": [0.0, 0.0, 0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a7ac728c8ac1b246dc498f0cdd241c213527ffcb210fc113873f880606c7863"
+}

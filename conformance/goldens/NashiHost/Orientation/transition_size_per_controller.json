@@ -1,0 +1,63 @@
+{
+  "probe": "NashiHost/Orientation/transition_size_per_controller",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "rootSizes",
+      "kind": "value",
+      "value": ["874x402"]
+    },
+    {
+      "key": "childSizes",
+      "kind": "value",
+      "value": ["874x402"]
+    },
+    {
+      "key": "presentedSizes",
+      "kind": "value",
+      "value": ["414x394"]
+    },
+    {
+      "key": "presentedBeforeTurnShown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "presentedBeforeTurnFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "presentedBeforeTurnSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 20.0, 62.0]
+    },
+    {
+      "key": "presentedInLandscapeShown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "presentedInLandscapeFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "presentedInLandscapeSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 20.0, 62.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d072e527c40ff273e14c2c3483dd0d59d0bea9a5882a72101edfabed36e2a51a"
+}

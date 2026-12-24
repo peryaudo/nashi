@@ -1,0 +1,33 @@
+{
+  "probe": "NashiHost/Orientation/preferred_presentation_orientation",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "landscapeOnly",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "navigation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "emptyPreferences",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9ff48b5baab06e164e05829716caa798301a2f1be33dcf1ef87e64e1556e158"
+}

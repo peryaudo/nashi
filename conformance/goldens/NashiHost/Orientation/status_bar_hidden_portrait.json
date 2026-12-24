@@ -1,0 +1,33 @@
+{
+  "probe": "NashiHost/Orientation/status_bar_hidden_portrait",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "shownSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shownHidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hiddenSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "hiddenHidden",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2f8494f83baa093a46f4a37b6e1b14f04fa77c6c584fade9c88ce281444378b"
+}

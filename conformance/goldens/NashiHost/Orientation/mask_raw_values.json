@@ -1,0 +1,93 @@
+{
+  "probe": "NashiHost/Orientation/mask_raw_values",
+  "records": [
+    {
+      "key": "portraitMask",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "landscapeLeftMask",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "landscapeRightMask",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "portraitUpsideDownMask",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "landscapeMask",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "allMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "allButUpsideDownMask",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "unknownOrientation",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "unknownBit",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "portraitOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "portraitBit",
+      "kind": "value",
+      "value": ["portrait"]
+    },
+    {
+      "key": "portraitUpsideDownOrientation",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "portraitUpsideDownBit",
+      "kind": "value",
+      "value": ["portraitUpsideDown"]
+    },
+    {
+      "key": "landscapeLeftOrientation",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "landscapeLeftBit",
+      "kind": "value",
+      "value": ["landscapeLeft"]
+    },
+    {
+      "key": "landscapeRightOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "landscapeRightBit",
+      "kind": "value",
+      "value": ["landscapeRight"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16e3213f82e02a799a017d024559e5786e0cba032c1617b73091ef8e293243b2"
+}

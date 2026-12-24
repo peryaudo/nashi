@@ -1,0 +1,63 @@
+{
+  "probe": "NashiHost/Orientation/nested_child_refusing_leftward_turn",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "atReturnOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "atReturnScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "atReturnHandlerCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "atReturnErrorDomain",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "atReturnErrorCode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterWaitOrientation",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "afterWaitScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "afterWaitHandlerCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterWaitErrorDomain",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "afterWaitErrorCode",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67d1eb3eb4630a14bc042c4a335835bbda8f03d450ae924699baa8789c9ad402"
+}

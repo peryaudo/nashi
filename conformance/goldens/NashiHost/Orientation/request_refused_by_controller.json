@@ -1,0 +1,88 @@
+{
+  "probe": "NashiHost/Orientation/request_refused_by_controller",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "beforeOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforeScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "beforeHandlerCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "beforeErrorDomain",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "beforeErrorCode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "atReturnOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "atReturnScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "atReturnHandlerCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "atReturnErrorDomain",
+      "kind": "value",
+      "value": "UISceneErrorDomain"
+    },
+    {
+      "key": "atReturnErrorCode",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "afterWaitOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterWaitScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "afterWaitHandlerCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterWaitErrorDomain",
+      "kind": "value",
+      "value": "UISceneErrorDomain"
+    },
+    {
+      "key": "afterWaitErrorCode",
+      "kind": "value",
+      "value": 101
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ae144303d2ae52abee3c98e1fd08966340343553a2b1b3f9481704362871912"
+}

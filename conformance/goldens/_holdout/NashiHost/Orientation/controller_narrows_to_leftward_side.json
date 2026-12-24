@@ -1,0 +1,33 @@
+{
+  "probe": "NashiHost/Orientation/controller_narrows_to_leftward_side",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "beforeOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "atReturnOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterWaitOrientation",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "afterWaitScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e760f933b617bfcc81052c6e7d5cef0310d5b1ed56b1c1ed832775111e4302ef"
+}

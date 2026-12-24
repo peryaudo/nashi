@@ -1,0 +1,63 @@
+{
+  "probe": "NashiHost/Orientation/presented_portrait_only",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "atReturnOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "atReturnScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "atReturnHandlerCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "atReturnErrorDomain",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "atReturnErrorCode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterWaitOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "afterWaitScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "afterWaitHandlerCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterWaitErrorDomain",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "afterWaitErrorCode",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7de0671bec9c714474a3bdb0320a20cf4bf29976b259169284c4f313430fb5ca"
+}

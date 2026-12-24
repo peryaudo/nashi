@@ -1,0 +1,258 @@
+{
+  "probe": "NashiHost/Orientation/mask_set_relations",
+  "records": [
+    {
+      "key": "landscapeContains_landscape",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "landscapeUnion_landscape",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "landscapeContains_landscapeLeft",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "landscapeUnion_landscapeLeft",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "landscapeContains_landscapeRight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "landscapeUnion_landscapeRight",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "landscapeContains_all",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeUnion_all",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "landscapeContains_allButUpsideDown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeUnion_allButUpsideDown",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "landscapeLeftContains_landscape",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeLeftUnion_landscape",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "landscapeLeftContains_landscapeLeft",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "landscapeLeftUnion_landscapeLeft",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "landscapeLeftContains_landscapeRight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeLeftUnion_landscapeRight",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "landscapeLeftContains_all",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeLeftUnion_all",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "landscapeLeftContains_allButUpsideDown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeLeftUnion_allButUpsideDown",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "landscapeRightContains_landscape",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeRightUnion_landscape",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "landscapeRightContains_landscapeLeft",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeRightUnion_landscapeLeft",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "landscapeRightContains_landscapeRight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "landscapeRightUnion_landscapeRight",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "landscapeRightContains_all",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeRightUnion_all",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "landscapeRightContains_allButUpsideDown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "landscapeRightUnion_allButUpsideDown",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "allContains_landscape",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allUnion_landscape",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "allContains_landscapeLeft",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allUnion_landscapeLeft",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "allContains_landscapeRight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allUnion_landscapeRight",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "allContains_all",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allUnion_all",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "allContains_allButUpsideDown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allUnion_allButUpsideDown",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "allButUpsideDownContains_landscape",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allButUpsideDownUnion_landscape",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "allButUpsideDownContains_landscapeLeft",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allButUpsideDownUnion_landscapeLeft",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "allButUpsideDownContains_landscapeRight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allButUpsideDownUnion_landscapeRight",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "allButUpsideDownContains_all",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allButUpsideDownUnion_all",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "allButUpsideDownContains_allButUpsideDown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allButUpsideDownUnion_allButUpsideDown",
+      "kind": "value",
+      "value": 26
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd50c2f6ff59df06c60e2c97eaad468def8fcdda15684367f736a7492ca5e5aa"
+}

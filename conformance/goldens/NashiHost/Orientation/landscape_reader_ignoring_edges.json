@@ -1,0 +1,68 @@
+{
+  "probe": "NashiHost/Orientation/landscape_reader_ignoring_edges",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "noneSize",
+      "kind": "geometry",
+      "value": [750.0, 382.0]
+    },
+    {
+      "key": "noneSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 20.0, 62.0]
+    },
+    {
+      "key": "topSize",
+      "kind": "geometry",
+      "value": [750.0, 382.0]
+    },
+    {
+      "key": "topSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 20.0, 62.0]
+    },
+    {
+      "key": "leadingSize",
+      "kind": "geometry",
+      "value": [812.0, 382.0]
+    },
+    {
+      "key": "leadingSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 62.0]
+    },
+    {
+      "key": "bottomSize",
+      "kind": "geometry",
+      "value": [750.0, 402.0]
+    },
+    {
+      "key": "bottomSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 0.0, 62.0]
+    },
+    {
+      "key": "trailingSize",
+      "kind": "geometry",
+      "value": [812.0, 382.0]
+    },
+    {
+      "key": "trailingSafeArea",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 20.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "579651eccd64f4f018805ff0cbbc8c76e29df5c37b5b3b7265fd514fcb14bdb3"
+}

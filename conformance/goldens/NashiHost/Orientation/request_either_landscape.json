@@ -1,0 +1,88 @@
+{
+  "probe": "NashiHost/Orientation/request_either_landscape",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "beforeOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforeScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "beforeHandlerCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "beforeErrorDomain",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "beforeErrorCode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "atReturnOrientation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "atReturnScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "atReturnHandlerCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "atReturnErrorDomain",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "atReturnErrorCode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterWaitOrientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "afterWaitScreen",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 874.0, 402.0]
+    },
+    {
+      "key": "afterWaitHandlerCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterWaitErrorDomain",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "afterWaitErrorCode",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e07c7ec035d5b8ca1b16673dc28dfd699d45257e7780411b60ad5a321b026377"
+}

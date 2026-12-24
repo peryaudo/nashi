@@ -1,0 +1,23 @@
+{
+  "probe": "NashiHost/Orientation/swiftui_status_bar_hidden",
+  "records": [
+    {
+      "key": "hostApplicationMask",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "viewSafeArea",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "statusBarHidden",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2155c379d6854ee860d4c80a364d50f048e08153dfe7ef25d084ac83fe259d78"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "NashiHost/Orientation/joined_single_masks",
+  "records": [
+    {
+      "key": "sidesEqualsLandscape",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uprightAndLeft",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "uprightAndLeftHasRight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allButUpsideDownHasUprightAndLeft",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "landscapeSharedWithUpright",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6bdf609ff8885ca4f37492ce8e86f288992659d07b3adeb2cfd60129fc65c90"
+}
