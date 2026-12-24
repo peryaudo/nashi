@@ -15,3 +15,5 @@ reach a server the following is not covered.
 - App Transport Security; the cellular, expensive and constrained access switches;
   `urlSession(_:task:didReceiveInformationalResponse:)`; resume data; background sessions.
 - Synchronous remote reads (`Data(contentsOf:)`) are not sent to a server.
+- Review finding open, not verified against the oracle: `Sources/Foundation/URLSession/SessionTransfer.swift`:253: countOfBytesExpectedToSend and totalBytesExpectedToSend of a live load whose body is a stream, or whose request carries its own Content-Length field, are not verified.
+- Review finding open, not verified against the oracle: `Sources/Foundation/URLSession/SessionLive.swift`:334: expectedContentLength, countOfBytesExpectedToReceive and progress of a live response with a Content-Encoding (gzip and the like) are not verified.
