@@ -70,9 +70,14 @@
       "key": "output_muted",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "record_permission",
+      "kind": "value",
+      "value": 1970168948
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b19acf0a3e9e410ed30bb6e22b4ad1c225916f4c05b0ac538680a37b375f701e"
+  "source_sha256": "44db27b9d24e8bf0667a288d9092acd19333da69b4be7eadaa7ae0327fcad063"
 }

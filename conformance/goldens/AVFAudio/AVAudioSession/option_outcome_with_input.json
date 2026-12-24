@@ -5,55 +5,55 @@
       "key": "AVAudioSessionCategoryRecord",
       "kind": "value",
       "value": {
-        "a2dp": "ok",
-        "airPlay": "ok",
-        "duck": "ok",
-        "farField": "error -50",
-        "farFieldHFP": "error -50",
-        "hfp": "ok",
-        "highQuality": "ok",
-        "mix": "ok",
-        "mutedMic": "ok",
-        "speaker": "ok",
-        "spoken": "ok"
+        "a2dp": "ok 32",
+        "airPlay": "ok 64",
+        "duck": "ok 3",
+        "farField": "error -50 AVAudioSessionCategorySoloAmbient 0",
+        "farFieldHFP": "error -50 AVAudioSessionCategorySoloAmbient 0",
+        "hfp": "ok 4",
+        "highQuality": "ok 0",
+        "mix": "ok 1",
+        "mutedMic": "ok 128",
+        "speaker": "ok 8",
+        "spoken": "ok 17"
       }
     },
     {
       "key": "AVAudioSessionCategoryPlayAndRecord",
       "kind": "value",
       "value": {
-        "a2dp": "ok",
-        "airPlay": "ok",
-        "duck": "ok",
-        "farField": "error -50",
-        "farFieldHFP": "error -50",
-        "hfp": "ok",
-        "highQuality": "ok",
-        "mix": "ok",
-        "mutedMic": "ok",
-        "speaker": "ok",
-        "spoken": "ok"
+        "a2dp": "ok 32",
+        "airPlay": "ok 64",
+        "duck": "ok 3",
+        "farField": "error -50 AVAudioSessionCategoryPlayAndRecord 0",
+        "farFieldHFP": "error -50 AVAudioSessionCategoryPlayAndRecord 4",
+        "hfp": "ok 4",
+        "highQuality": "ok 0",
+        "mix": "ok 1",
+        "mutedMic": "ok 128",
+        "speaker": "ok 8",
+        "spoken": "ok 17"
       }
     },
     {
       "key": "AVAudioSessionCategoryMultiRoute",
       "kind": "value",
       "value": {
-        "a2dp": "ok",
-        "airPlay": "ok",
-        "duck": "ok",
-        "farField": "error -50",
-        "farFieldHFP": "error -50",
-        "hfp": "ok",
-        "highQuality": "ok",
-        "mix": "ok",
-        "mutedMic": "ok",
-        "speaker": "ok",
-        "spoken": "ok"
+        "a2dp": "ok 32",
+        "airPlay": "ok 64",
+        "duck": "ok 3",
+        "farField": "error -50 AVAudioSessionCategorySoloAmbient 0",
+        "farFieldHFP": "error -50 AVAudioSessionCategoryMultiRoute 4",
+        "hfp": "ok 4",
+        "highQuality": "ok 0",
+        "mix": "ok 1",
+        "mutedMic": "ok 128",
+        "speaker": "ok 8",
+        "spoken": "ok 17"
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1827c1ecd1f49c4eee9599411fdee46ccd3d79918b92b4d862584f9000415435"
+  "source_sha256": "b4535bec6ac4c293beef34fb9c3859d4f84f99085b51acef7fce173ef4ac30f1"
 }

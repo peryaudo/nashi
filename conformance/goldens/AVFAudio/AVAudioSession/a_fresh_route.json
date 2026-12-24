@@ -69,9 +69,145 @@
       "key": "output_source",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "options_steps",
+      "kind": "value",
+      "value": [
+        {
+          "ok": true,
+          "options": 0,
+          "step": "unconfigured"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "category_with_mode"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "back_to_solo_ambient"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "back_with_default_mode"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "long_form"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "after_long_form"
+        },
+        {
+          "ok": true,
+          "options": 1,
+          "step": "category_with_options"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "back_to_solo_ambient"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "back_with_default_mode"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "long_form"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "after_long_form"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "mode_alone"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "back_to_solo_ambient"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "back_with_default_mode"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "long_form"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "after_long_form"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "speaker_override"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "back_to_solo_ambient"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "back_with_default_mode"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "long_form"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "after_long_form"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "multi_route"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "back_to_solo_ambient"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "back_with_default_mode"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "long_form"
+        },
+        {
+          "ok": true,
+          "options": 0,
+          "step": "after_long_form"
+        }
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0a239aaf41b563e982d748a7e3f44f211c91af8f82f67f9b59ebed73e78631ed"
+  "source_sha256": "c660cb1f599d0b377d8ff660b4e59a58e89068751cdb969afb3ee376b313b8c3"
 }

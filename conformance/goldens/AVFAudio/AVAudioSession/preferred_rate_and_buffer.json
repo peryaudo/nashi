@@ -2,6 +2,46 @@
   "probe": "AVFAudio/AVAudioSession/preferred_rate_and_buffer",
   "records": [
     {
+      "key": "untouched",
+      "kind": "value",
+      "value": [0.0, 48000.0, 0.02, 0.01]
+    },
+    {
+      "key": "rate_alone_8000",
+      "kind": "value",
+      "value": [8000.0, 8000.0, 0.02, 0.06]
+    },
+    {
+      "key": "rate_alone_11025",
+      "kind": "value",
+      "value": [11025.0, 11025.0, 0.02, 0.043537]
+    },
+    {
+      "key": "rate_alone_32000",
+      "kind": "value",
+      "value": [32000.0, 32000.0, 0.02, 0.015]
+    },
+    {
+      "key": "rate_alone_44000",
+      "kind": "value",
+      "value": [44000.0, 32000.0, 0.02, 0.015]
+    },
+    {
+      "key": "rate_alone_48000",
+      "kind": "value",
+      "value": [48000.0, 48000.0, 0.02, 0.01]
+    },
+    {
+      "key": "rate_alone_88200",
+      "kind": "value",
+      "value": [88200.0, 48000.0, 0.02, 0.01]
+    },
+    {
+      "key": "rate_alone_96000",
+      "kind": "value",
+      "value": [96000.0, 96000.0, 0.02, 0.005]
+    },
+    {
       "key": "rate_usual",
       "kind": "value",
       "value": {
@@ -115,9 +155,64 @@
       "key": "kept",
       "kind": "value",
       "value": [22050.0, 0.02]
+    },
+    {
+      "key": "duration_at_48000_3ms",
+      "kind": "value",
+      "value": [48000.0, 48000.0, 0.003, 0.002667]
+    },
+    {
+      "key": "duration_at_48000_5ms",
+      "kind": "value",
+      "value": [48000.0, 48000.0, 0.005, 0.002667]
+    },
+    {
+      "key": "duration_at_48000_20ms",
+      "kind": "value",
+      "value": [48000.0, 48000.0, 0.02, 0.010667]
+    },
+    {
+      "key": "duration_at_48000_30ms",
+      "kind": "value",
+      "value": [48000.0, 48000.0, 0.03, 0.021333]
+    },
+    {
+      "key": "duration_at_48000_50ms",
+      "kind": "value",
+      "value": [48000.0, 48000.0, 0.05, 0.042667]
+    },
+    {
+      "key": "duration_at_48000_93ms",
+      "kind": "value",
+      "value": [48000.0, 48000.0, 0.093, 0.085333]
+    },
+    {
+      "key": "duration_at_48000_250ms",
+      "kind": "value",
+      "value": [48000.0, 48000.0, 0.25, 0.085333]
+    },
+    {
+      "key": "rate_after_duration_11025",
+      "kind": "value",
+      "value": [11025.0, 11025.0, 0.01, 0.02322]
+    },
+    {
+      "key": "rate_after_duration_32000",
+      "kind": "value",
+      "value": [32000.0, 32000.0, 0.01, 0.008]
+    },
+    {
+      "key": "rate_after_duration_88200",
+      "kind": "value",
+      "value": [88200.0, 48000.0, 0.01, 0.005333]
+    },
+    {
+      "key": "rate_after_duration_44100",
+      "kind": "value",
+      "value": [44100.0, 44100.0, 0.01, 0.005805]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d8cfbb584d3034f34011314b565bf5180325c57181161ae00fedd2f063142226"
+  "source_sha256": "a1ab3d34e512849c796448ebd7076756d1887e6a25ae278adf4cf00c765d602b"
 }

@@ -74,9 +74,74 @@
         },
         "userInfoKeys": []
       }
+    },
+    {
+      "key": "spoken",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeSpokenAudio",
+          "options": 0,
+          "policy": 1
+        }
+      }
+    },
+    {
+      "key": "set_mode_movie",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeMoviePlayback",
+          "options": 0,
+          "policy": 1
+        }
+      }
+    },
+    {
+      "key": "set_mode_spoken",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeSpokenAudio",
+          "options": 0,
+          "policy": 1
+        }
+      }
+    },
+    {
+      "key": "set_mode_measurement",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeMeasurement",
+          "options": 0,
+          "policy": 1
+        }
+      }
+    },
+    {
+      "key": "set_mode_voice_chat",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeVoiceChat",
+          "options": 0,
+          "policy": 1
+        }
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a6084e65707b64b1a3485a35f8cf7e14b130b0dec866f54878077cec5cf9ed32"
+  "source_sha256": "1d98d8830498c80d94cd60952b1165c81030c65a8e2e7e6bc1ef628e638ab22f"
 }

@@ -10,9 +10,24 @@
       "key": "route",
       "kind": "value",
       "value": ["route [\"Speaker\"]"]
+    },
+    {
+      "key": "route_read_after_set",
+      "kind": "value",
+      "value": "in=[\"MicrophoneBuiltIn\"] out=[]"
+    },
+    {
+      "key": "changes_on_return",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "changes",
+      "kind": "value",
+      "value": []
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "adb158885e89360bafbf6fcd6375f6f6508e88e69bf5553ed78ebd69f74e9d9b"
+  "source_sha256": "a6aec30529f54b3f26c47e3883cf8ecc518ad59124a60775b9c2d271f4a6090a"
 }
