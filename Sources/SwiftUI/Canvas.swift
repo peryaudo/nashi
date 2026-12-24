@@ -160,7 +160,8 @@ extension Canvas: LayoutView {
         onMain { me.draw(path, .stroke(style), shading) }
     }
     public func resolve(_ image: Image) -> GraphicsContext.ResolvedImage {
-        return onMain { ResolvedImage(image) }
+        nonisolated(unsafe) let environment = state.environment
+        return onMain { ResolvedImage(image, environment: environment) }
     }
     public func resolve(_ text: Text) -> GraphicsContext.ResolvedText {
         nonisolated(unsafe) let me = self
@@ -191,14 +192,19 @@ extension Canvas: LayoutView {
         public let size: CGSize
         public var shading: GraphicsContext.Shading?
 
-        @MainActor internal init(_ source: Image) {
-            let rendered = source.caps.map {
-                source.image.resizableImage(withCapInsets: UIEdgeInsets(top: $0.top, left: $0.leading, bottom: $0.bottom, right: $0.trailing),
-                                            resizingMode: source.mode == .stretch ? .stretch : .tile)
-            } ?? source.image
-            image = rendered
-            size = source.image.size
-            shading = rendered.nashiIsTemplate ? .foreground : nil
+        @MainActor internal init(_ source: Image, environment: EnvironmentValues) {
+            // A symbol is laid out by its font, and a sampling level changes how the bitmap is read; neither is drawn here.
+            guard source.symbol == nil, source.content.interpolation == nil else { nashiUnimplemented("GraphicsContext.resolve(_:)") }
+            let found = source.resolvedImage(in: environment)
+            // The image's own mode, unless `renderingMode(_:)` sets one.
+            let template = source.content.renderingMode.map { $0 == .template } ?? found.nashiIsTemplate
+            let picture = !template && found.renderingMode == .alwaysTemplate ? found.withRenderingMode(.alwaysOriginal) : found
+            image = source.caps.map {
+                picture.resizableImage(withCapInsets: UIEdgeInsets(top: $0.top, left: $0.leading, bottom: $0.bottom, right: $0.trailing),
+                                       resizingMode: source.mode == .stretch ? .stretch : .tile)
+            } ?? picture
+            size = found.size
+            shading = template ? .foreground : nil
         }
 
         public var baseline: CGFloat {
