@@ -104,7 +104,8 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   is not evaluated again (`parent_reevaluation_bindable_property`).
 - U9. Another instance evaluates the readers again with the new one. A later change of the old one still evaluates an earlier reader once
   (`replace_instance`, `reference_property_change`), also when `environment(nil)` took its place (`optional_object_arrives`). After two
-  replacements in a row a write of the first instance still does, and one of the second after it does not (`replace_instance`). After a write of the new instance, a
+  replacements in a row a write of the first instance still does, and one of the second after it does not; written first, the second does, and the first
+  after it does not (`replace_instance`). After a write of the new instance, a
   write of the replaced one evaluates nothing (`replace_instance`). An instance that compares equal to the old one evaluates the reader once but the reader
   keeps the old instance (`replace_equal_instance`).
 - U10. Making `$object.property` is a dependency of the view that makes it (`projection_dependency`). Passing the object on is not
@@ -120,12 +121,6 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
 - U15. `Bindable.id` is the object's `id`, also after the object changes it or `wrappedValue` is reassigned (`bindable_id`). `Bindable` is
   `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
 - U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
-
-## Awaiting a golden
-
-The earlier golden of this probe gives the answer above; what was added to it has no recorded value yet.
-
-- U9: `replace_instance` also puts three further instances in turn under one reader of `name`, then writes the middle one before the first.
 
 ## Not probed
 
