@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/SymbolImages/teal_pangolin_dozing",
+  "records": [
+    {
+      "key": "located",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middleColor",
+      "kind": "sample",
+      "value": [0.25098, 0.098039, 0.701961, 1.0]
+    },
+    {
+      "key": "itemGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "itemHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemColor",
+      "kind": "sample",
+      "value": [0.25098, 0.098039, 0.701961, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4acb19c00e6f0b53a2ad06ab00e21dc835ccf584097fead57c9b5c8cc82f3d3"
+}

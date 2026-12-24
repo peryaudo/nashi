@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/SymbolImages/toolbar_tint_custom_light",
+  "records": [
+    {
+      "key": "located",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middleColor",
+      "kind": "sample",
+      "value": [0.6, 0.34902, 0.14902, 1.0]
+    },
+    {
+      "key": "itemGround",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 0.988235, 1.0]
+    },
+    {
+      "key": "itemHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemColor",
+      "kind": "sample",
+      "value": [0.6, 0.34902, 0.14902, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9f1bc97da1846488c3b9b32b7fbedf2a9a314275b504c51d41c5f8f56f9e43a"
+}

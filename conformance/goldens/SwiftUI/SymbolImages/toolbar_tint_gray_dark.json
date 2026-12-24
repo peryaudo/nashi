@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/SymbolImages/toolbar_tint_gray_dark",
+  "records": [
+    {
+      "key": "located",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middleColor",
+      "kind": "sample",
+      "value": [0.501961, 0.501961, 0.501961, 1.0]
+    },
+    {
+      "key": "itemGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "itemHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemColor",
+      "kind": "sample",
+      "value": [0.501961, 0.501961, 0.501961, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ded4ea2616a5a4f29b3f0e0223799485700a76847729d7d9f1aad0b34c47031"
+}
