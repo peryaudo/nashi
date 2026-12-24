@@ -17,3 +17,4 @@ The colors are in [the memo](../../spec/SwiftUI/Tint.md); what it lists under "N
 - No golden holds the color of a tinted `Toggle`'s track: `Tint/toggle_track_tinted` is quarantined (its oracle runs did not
   agree). The target draws the track in the tint, which is not verified against the oracle.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Navigation.swift`:439: A Button title inside a sheet presented by `.sheet` attached to a view in a navigation toolbar item, enabled or disabled: from the code, the target paints it as a toolbar title (foreground color or the bar's gray) instead of the accent or tint.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/TextAndImages.swift`:41: A template or symbol `Image` in the label of a `Button`, a `NavigationLink` or a toolbar item, with or without `tint(_:)`: the target draws it without the tint or accent.
