@@ -61,3 +61,6 @@ for the plain one, and none for these two. A recording of the footer's frame bes
 would settle it. It was raised after the probe set closed (PROMPT.md §7.6, "Bound of the review"), so no probe is added for it.
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ListStyling.swift`:97: State of a row written as `if flag { row.listRowSeparator(.hidden) }` (or another listRow modifier) in a List after `flag` turns false and then true again: the target keeps the removed row's @State.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ListStyling.swift`:117: When the onAppear and task actions of a view given to listRowBackground on a ForEach or Section run for rows outside the viewport: the target runs them for every row.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ListStyling.swift`:877: Touches on a hosted UIKit view that handles them itself (not a UIControl) in a List row with onDelete or onMove: the target gives them to the list, so the view receives none.
+- Review finding open, not verified against the oracle: `docs/known-gaps/SwiftUI/ListStyling.md`:8: onDelete(perform:) or onMove(perform:) on content that does not give one row for each element, such as a ForEach whose row is an `if` without `else`: the target traps.
