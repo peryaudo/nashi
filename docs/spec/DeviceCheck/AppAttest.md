@@ -2,7 +2,7 @@
 # DeviceCheck/AppAttest
 
 Spec memo for `DCAppAttestService`, `DCDevice` and `DCError`: what an app gets on a simulator, where no key can be made and
-no token had. No golden exists yet, so nothing below is an oracle answer.
+no token had. What the simulator answers is under "Oracle answers"; the rest is from the documentation.
 
 ## Sources
 
@@ -65,25 +65,38 @@ No page gives the number behind a code. The domain is the five cases, and it mus
 the five, together with the string of `DCErrorDomain`. A probe that records only the code an operation ends with leaves
 the other four unknown.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-- U1. `isSupported` of each of the two objects on the simulator: true or false, each recorded on its own.
-- U2. For each of the four operations, in its `async` form: whether it returns or throws; of a thrown error the dynamic
-  type, whether `error is DCError`, `(error as NSError).domain` and `.code`, the set of `userInfo` keys and
-  `localizedDescription`. The four can differ, so each needs its own record.
-- U3. For the completion-handler form: whether the handler is called at all; before or after the call returns; on the main
-  thread or another; whether the value is `nil`; and whether the error equals that of the `async` form.
-- U4. Whether the arguments of attestation and assertion matter: the same record for an empty key identifier with an empty
-  hash, and for a non-empty unknown identifier with a 32-byte hash, tells `featureUnsupported` whatever is passed from
-  `invalidInput` or `invalidKey` for bad input.
-- U5. Whether two reads of `shared`, and two of `current`, give the identical object (`===`).
-- U6. `DCError.Code.rawValue` of all five (see above); `DCError.errorDomain` against `DCErrorDomain`; what
-  `DCError.Code(rawValue:)` gives for a number none of the five has.
-- U7. Of a `DCError` made by `DCError(code)`: its `errorCode`, the keys of its `userInfo`, `==` with another of the same
-  code, and the domain and code of it cast to `NSError`. And whether `NSError(domain: DCErrorDomain, code: n)` casts to
-  `DCError` with `as?`.
-- U8. Whether a main-actor function of a Swift 6 app may call the `async` forms on `shared` and `current` without a
-  diagnostic. A compile probe tells: it compiles, or it names a sendability error.
+Probes are named under `conformance/probes/DeviceCheck/AppAttest/`.
+
+- U1. `isSupported` is false for both objects (`simulator_support_flags`).
+- U2. Each of the four `async` forms throws an `NSError` (the dynamic type) for which `error is DCError` is true, in the
+  domain `com.apple.devicecheck.error` with code 1, `featureUnsupported`, no `userInfo` keys and the description "The
+  operation couldn’t be completed. (com.apple.devicecheck.error error 1.)" (`generate_key_async`, `attest_key_async`,
+  `generate_assertion_async`, `generate_token_async`). A second token request ends like the first
+  (`repeated_token_requests`).
+- U3. Each handler is called once, not inside the call on the calling thread and not on the main thread, with a `nil`
+  value and the same error as the `async` form (`generate_key_handler`, `attest_key_handler`,
+  `generate_assertion_handler`, `generate_token_handler`).
+- U4. Attestation and assertion end the same for an empty identifier with an empty hash and for an unknown identifier
+  with a 32-byte hash (`attest_key_async`, `generate_assertion_async`).
+- U5. `shared` and `current` each give the identical object on two reads (`shared_objects_identity`).
+- U6. The codes are 0 `unknownSystemFailure`, 1 `featureUnsupported`, 2 `invalidInput`, 3 `invalidKey`, 4
+  `serverUnavailable`; `DCErrorDomain` and `DCError.errorDomain` are `com.apple.devicecheck.error`
+  (`error_code_numbers`). `DCError.Code(rawValue:)` keeps -1, 5 and 6 (`error_code_from_number`).
+- U7. `DCError(.featureUnsupported)` has `errorCode` 1 and no `userInfo` keys, equals another of its code and not one
+  of another code, and casts to an `NSError` of the domain and code. A `userInfo` entry is kept through the cast and
+  makes the value unequal to one without it (`error_made_from_code`). An `NSError` of the domain casts to `DCError`,
+  also with code 99; one of another domain does not (`error_cast_from_nserror`).
+- U8. A main-actor function may call the four `async` forms (`compile_main_actor_calls`).
+
+## Not probed
+
+- Whether a completion handler can run before its method returns: its thread, and whether it ran inside the call, are
+  what is recorded. Nashi calls it from a global queue. A probe that holds the calling thread inside the call and then
+  asks whether the handler ran would tell.
+- `code` of a `DCError` cast from an `NSError` whose code no case has: Nashi gives the number as it is.
+- Whether `catch DCError.featureUnsupported` matches a thrown error: a compile probe and the matched value would tell.
 
 ## Probes
 

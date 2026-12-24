@@ -12,8 +12,8 @@ What the area leaves out. The memo is `docs/spec/DeviceCheck/AppAttest.md`. The 
 
 ## Members beside the goal
 
-- `DCError.init(_:userInfo:)` and `DCError.Code.init(rawValue:)` are not needed for an operation's error. Where the
-  implementation does not take them on, they stay traps with their names.
-- `DCError`'s cast from an `NSError` that the app builds itself, unless the oracle's record of an operation needs it.
+- `~=` between a `DCError.Code` and an error, so `catch DCError.featureUnsupported` does not compile: neither it nor
+  the protocol behind it is in `api-docs/DeviceCheck.json`.
+- `DCError.Code` is the C enumeration `DCErrorCode` under a type alias; its reflected name is not probed.
 - `init()`, which the two classes inherit from `NSObject`: no page says whether an app may make a second service or
-  device object, and nothing here defines what such an object answers.
+  device object. One made so answers as the shared one does; that is not probed.

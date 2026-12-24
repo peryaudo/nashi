@@ -216,3 +216,4 @@ UIKit/UIApplication
 QuartzCore/AnimationObjects
 Network/PathMonitor
 Foundation/NSCacheLimits
+DeviceCheck/AppAttest
