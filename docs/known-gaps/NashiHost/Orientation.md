@@ -27,6 +27,9 @@ Not implemented (those declared trap with their name):
 - `UIViewController.prefersInterfaceOrientationLocked`, `setNeedsUpdateOfPrefersInterfaceOrientationLocked()`,
   `childForInterfaceOrientationLock`, `UIApplication.invalidInterfaceOrientationException`,
   `UIApplication.statusBarHidden` and the other deprecated status bar and orientation members.
+- An app's override of `UIViewController.preferredInterfaceOrientationForPresentation` is not read, by a
+  presentation or by any turn, without a trap: a full-screen controller that supports both landscapes and prefers
+  landscape left is turned to landscape right.
 - `UIViewController.willTransition(to:with:)`, the trait collection's transition: a turn does not call it.
 - Every member of `UIViewControllerTransitionCoordinatorContext`, which is declared empty: `isAnimated`,
   `presentationStyle`, `initiallyInteractive`, `isInteractive`, `isInterruptible`, `isCancelled`,
