@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Buttons/role_value_equality",
+  "records": [
+    {
+      "key": "cancelIsDestructive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cancelIsCancel",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "destructiveIsDestructive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "optionalNoneIsCancel",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "optionalCancelIsCancel",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9492de1d8f283b6c44018adaf33fee0e34de76afa08b3ab47a03ef78d16c4fe9"
+}

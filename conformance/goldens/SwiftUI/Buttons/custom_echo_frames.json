@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/custom_echo_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "fixed": [121.0, 381.0, 70.0, 30.0],
+        "flexible": [141.0, 471.0, 120.0, 50.0],
+        "text": [161.0, 431.0, 80.0, 20.0],
+        "unstyled": [211.0, 381.0, 70.0, 30.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "138429656c1e88e8873694fd6ff2dbcd1ae8445f83593e3c3c01fdbd3c1e25f5"
+}

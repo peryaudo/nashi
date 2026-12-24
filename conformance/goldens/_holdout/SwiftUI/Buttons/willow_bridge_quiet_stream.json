@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/Buttons/willow_bridge_quiet_stream",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [161.0, 409.0, 80.0, 40.0],
+        "second": [176.0, 463.0, 50.0, 30.0]
+      }
+    },
+    {
+      "key": "step0Samples_first",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.098039, 0.701961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec0e9ef62ecdaaec7887b5a871b4679998d71e618ce51825623b56de0dc2d6b8"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/bordered_column_spacing",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [174.0, 380.450195, 54.0, 34.0],
+        "second": [174.0, 422.450195, 54.0, 34.0],
+        "text": [171.0, 460.852539, 60.0, 20.0],
+        "third": [164.0, 487.549805, 74.0, 34.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cd7d193a7acebfa6ad9d159003512369e70e90f41bb74c9c0bfd01968ce6958"
+}

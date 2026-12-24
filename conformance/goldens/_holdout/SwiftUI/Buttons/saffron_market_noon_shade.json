@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/Buttons/saffron_market_noon_shade",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "inLabel": "true",
+        "inStyle": "true"
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step1Values",
+      "kind": "value",
+      "value": {
+        "inLabel": "false",
+        "inStyle": "false"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f0b0d921c60b0f816f78d151df3b88eaf4f8883998bf8ce6088dacc5f30adc3"
+}

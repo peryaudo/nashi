@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Buttons/trigger_while_disabled",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Log",
+      "kind": "value",
+      "value": ["action"]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step1Log",
+      "kind": "value",
+      "value": ["action", "action"]
+    },
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41c29892a1359e5ae31109dc8171d49b076bcd1fe9e4c9b520e27dbec7591fb9"
+}

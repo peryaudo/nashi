@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Buttons/compile_conformances",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23f5c5c4447718c8673be9f271b40e36cbd2e4b4819e6f3f044dcdfcbc1e65ce"
+}

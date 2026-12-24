@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/harbor_lantern_evening_glow",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [141.0, 424.0, 120.0, 20.0],
+        "second": [141.0, 458.0, 120.0, 20.0],
+        "third": [141.0, 492.0, 120.0, 20.0],
+        "wording": [141.0, 390.0, 120.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00558796ea736ddbce46e625fd5f74a798e7735d5f2a1f911264fcdd8d47edfb"
+}

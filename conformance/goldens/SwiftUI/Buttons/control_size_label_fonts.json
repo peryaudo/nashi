@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/Buttons/control_size_label_fonts",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "extraLargeBordered": "none",
+        "extraLargeFlat": "none",
+        "largeBordered": "none",
+        "largeFlat": "none",
+        "miniBordered": "none",
+        "miniFlat": "none",
+        "regularBordered": "none",
+        "regularFlat": "none",
+        "smallBordered": "none",
+        "smallFlat": "none"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a27413377855a2539ef048cdd7d630419fcacc4516a3151cb9202da4511f23aa"
+}

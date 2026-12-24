@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/driftwood_shelter_open_shore",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [146.0, 359.0, 110.0, 30.0],
+        "fourth": [156.0, 523.0, 90.0, 20.0],
+        "second": [136.0, 399.0, 130.0, 50.0],
+        "third": [169.0, 459.0, 64.0, 54.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41dee8ff7092e0a2c8b0fdf93f862f54a28ddddd4586c88ea9c98f4239e19b0b"
+}

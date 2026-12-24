@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Buttons/shape_value_equality",
+  "records": [
+    {
+      "key": "sameRadius",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentRadius",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "radiusAgainstDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "capsuleAgainstCircle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "automaticAgainstCapsule",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "automaticSelf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "circleSelf",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae69e381f46a76f24e63a21f6f74dccb47fc3897054fa7aa30b6cd105255e483"
+}

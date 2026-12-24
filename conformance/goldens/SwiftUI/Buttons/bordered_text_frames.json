@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/bordered_text_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "bordered": [129.0, 400.0, 144.0, 34.0],
+        "prominent": [129.0, 454.0, 144.0, 34.0],
+        "short": [184.0, 508.0, 34.0, 34.0],
+        "text": [141.0, 360.0, 120.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09f5bc602da15f892530d2ca8be54fac1086b40e28aa2519c21bd988f0561efd"
+}

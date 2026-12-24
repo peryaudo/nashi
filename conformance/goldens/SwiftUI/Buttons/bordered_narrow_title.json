@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/Buttons/bordered_narrow_title",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "narrow": [141.0, 334.0, 120.0, 114.0],
+        "textRef": [153.0, 468.0, 96.0, 100.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4bfa182c398c03e46ed79682be13ade5f435928d4ef930fe4bb0a21095f76b8"
+}

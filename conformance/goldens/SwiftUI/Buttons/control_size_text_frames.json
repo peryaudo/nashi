@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/Buttons/control_size_text_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "extraLarge": [105.0, 522.0, 110.0, 50.0],
+        "extraLargeFlat": [227.0, 537.0, 70.0, 20.0],
+        "large": [105.0, 460.0, 110.0, 50.0],
+        "largeFlat": [227.0, 475.0, 70.0, 20.0],
+        "mini": [115.0, 330.0, 90.0, 30.0],
+        "miniFlat": [217.0, 335.0, 70.0, 20.0],
+        "regular": [113.0, 414.0, 94.0, 34.0],
+        "regularFlat": [219.0, 421.0, 70.0, 20.0],
+        "small": [115.0, 372.0, 90.0, 30.0],
+        "smallFlat": [217.0, 377.0, 70.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b19a6426f0c2ef79ab2658fd6ab571562e19bb989e218627fa09e6e84743e33"
+}

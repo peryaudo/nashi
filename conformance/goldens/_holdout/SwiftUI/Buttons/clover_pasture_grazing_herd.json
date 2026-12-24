@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/Buttons/clover_pasture_grazing_herd",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [134.0, 391.0, 134.0, 46.0],
+        "second": [180.0, 451.0, 42.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be68544b87d5449cbc4b3142e9c1d4aac9b49aebf0210688369b5d697fde51aa"
+}

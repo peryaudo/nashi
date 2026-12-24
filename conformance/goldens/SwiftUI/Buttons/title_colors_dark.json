@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Buttons/title_colors_dark",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "destructive": [141.0, 431.0, 120.0, 40.0],
+        "disabled": [141.0, 491.0, 120.0, 40.0],
+        "none": [141.0, 371.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples_none",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.568627, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_destructive",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.258824, 0.270588, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_disabled",
+      "kind": "sample",
+      "value": [
+        [0.27451, 0.27451, 0.286275, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d880bef7ef0a69410e28ac4fcaba4860919a3b6f613fd8769d6379dabcbfa6a"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Buttons/trigger_runs_action",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Log",
+      "kind": "value",
+      "value": ["action"]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step1Log",
+      "kind": "value",
+      "value": ["action", "action", "action"]
+    },
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "225cb5ff9539478010f6de88b467c0b291a00969a8d7a7a6fb165032e3c16610"
+}

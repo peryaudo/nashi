@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/Buttons/custom_flexible_offer",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "button": [101.0, 361.0, 200.0, 100.0],
+        "inner": [133.0, 493.0, 136.0, 36.0],
+        "wide": [121.0, 481.0, 160.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ba192c2c67a2bf0837c9c19cb53bce301ad90c2e7f613713978c35e2b25808e"
+}

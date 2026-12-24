@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Buttons/configuration_button_under_styles",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "alone": [181.0, 461.0, 40.0, 32.0],
+        "outerButton": [164.0, 409.0, 74.0, 32.0],
+        "outerStyle": [164.0, 415.0, 74.0, 20.0],
+        "rebuilt": [181.0, 467.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Samples_alone",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a164b27fbd51517b988760bfa7154477ed02d3cc312caec4845abee3b51a6f0"
+}

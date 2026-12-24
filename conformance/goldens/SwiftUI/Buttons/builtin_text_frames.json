@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/builtin_text_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "automatic": [136.0, 421.0, 130.0, 20.0],
+        "borderless": [136.0, 501.0, 130.0, 20.0],
+        "plain": [136.0, 461.0, 130.0, 20.0],
+        "text": [136.0, 381.0, 130.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8996a47a1a80c2f30d78ced85a001d7727093880eaf87280b2a61b93992cc5b6"
+}

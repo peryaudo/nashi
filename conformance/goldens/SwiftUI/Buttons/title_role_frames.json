@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/title_role_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "cancel": [146.0, 461.0, 110.0, 20.0],
+        "destructive": [146.0, 501.0, 110.0, 20.0],
+        "none": [146.0, 421.0, 110.0, 20.0],
+        "text": [146.0, 381.0, 110.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1602dc0aab72cb88292246cf7cf0c32a1944295048bb7b3e5a1aba72d4c439b4"
+}

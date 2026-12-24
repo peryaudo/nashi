@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Buttons/bordered_flexible_label",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "boxed": [91.0, 379.0, 220.0, 90.0],
+        "label": [103.0, 386.0, 196.0, 76.0],
+        "stretched": [81.0, 489.0, 240.0, 34.0],
+        "stretchedLabel": [93.0, 496.0, 216.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "834f34930e0e525fc6dab9f486acfe6a0f1fc568b79dd37e729d500a77864b29"
+}

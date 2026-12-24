@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/Buttons/builtin_fixed_label_frames",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "automatic": [166.0, 323.0, 70.0, 26.0],
+        "borderless": [166.0, 415.0, 70.0, 26.0],
+        "borderlessInit": [166.0, 553.0, 70.0, 26.0],
+        "defaultInit": [166.0, 461.0, 70.0, 26.0],
+        "plain": [166.0, 369.0, 70.0, 26.0],
+        "plainInit": [166.0, 507.0, 70.0, 26.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13e9426c8ea60fd187172459072c065305f9997c8a1f0fbd79229ff0bcf6eb10"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/custom_label_omitted",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [186.0, 451.5, 30.0, 30.0],
+        "button": [184.5, 420.5, 33.0, 21.0]
+      }
+    },
+    {
+      "key": "step0Samples_button",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.501961, 0.301961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fd46b1bf827a15e007c8fe02675eb1702989f26ec4fc03fc0010c80b57c62b6"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Buttons/custom_echo_colors",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "destructive": [141.0, 491.0, 120.0, 40.0],
+        "shape": [171.0, 371.0, 60.0, 40.0],
+        "title": [141.0, 431.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples_shape",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_title",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_destructive",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a3e283aaf35172ce42a3f5a7a084878f2e9c917b4c5da41af4e47e07cccc896"
+}

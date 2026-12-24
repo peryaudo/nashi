@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/Buttons/prominent_platter_fills",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "cancel": [144.0, 430.0, 114.0, 42.0],
+        "destructive": [144.0, 484.0, 114.0, 42.0],
+        "none": [144.0, 376.0, 114.0, 42.0]
+      }
+    },
+    {
+      "key": "step0Samples_none",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_cancel",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_destructive",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21910a1d994aa245757c1ac3ff02b6c6980656c1df658211ff076ab3071316bf"
+}

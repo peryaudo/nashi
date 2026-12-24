@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/Buttons/configuration_button_restyled",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "direct": [159.0, 461.0, 84.0, 44.0],
+        "rebuilt": [159.0, 397.0, 84.0, 44.0]
+      }
+    },
+    {
+      "key": "step0Samples_rebuilt",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_direct",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0285a6c71bb4cd636019ba3220536a6b33a010c99290da919553d76bcc0b94f2"
+}

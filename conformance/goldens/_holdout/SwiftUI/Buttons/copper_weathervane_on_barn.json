@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/Buttons/copper_weathervane_on_barn",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [170.0, 431.5, 62.0, 39.0],
+        "nearLower": [170.0, 452.5, 62.0, 18.0],
+        "nearUpper": [183.0, 431.5, 36.0, 18.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adec5474b5eba71b6af741add675a4d1d020da22c1925f3d201687d60266ed2a"
+}

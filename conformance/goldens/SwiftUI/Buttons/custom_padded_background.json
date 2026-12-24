@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Buttons/custom_padded_background",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [186.0, 466.0, 30.0, 30.0],
+        "button": [138.0, 406.0, 126.0, 40.0],
+        "inner": [156.0, 413.0, 90.0, 26.0]
+      }
+    },
+    {
+      "key": "step0Samples_button",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.4, 0.8, 1.0],
+        [0.2, 0.4, 0.8, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cda3c947525668eef6d74f38f84115dc7c0a4b5823d4be0f773e8cfb2cf21524"
+}

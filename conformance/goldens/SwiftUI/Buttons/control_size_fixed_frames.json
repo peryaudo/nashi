@@ -1,0 +1,19 @@
+{
+  "probe": "SwiftUI/Buttons/control_size_fixed_frames",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "extraLarge": [141.0, 552.0, 120.0, 70.0],
+        "large": [141.0, 470.0, 120.0, 70.0],
+        "mini": [151.0, 280.0, 100.0, 50.0],
+        "regular": [149.0, 404.0, 104.0, 54.0],
+        "small": [151.0, 342.0, 100.0, 50.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbbecf45996de934fae70cf22bdd215455199c34e0f4792450e9e32231d91d36"
+}

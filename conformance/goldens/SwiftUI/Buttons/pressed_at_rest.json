@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Buttons/pressed_at_rest",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step1Frames",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15c1c457e264fd41d6a1ff42065506912f0b77c73759392e57855f2c9cb9317b"
+}

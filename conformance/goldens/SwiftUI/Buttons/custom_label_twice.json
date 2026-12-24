@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/Buttons/custom_label_twice",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "button": [158.0, 439.0, 86.0, 24.0],
+        "first": [158.0, 439.0, 40.0, 24.0],
+        "second": [204.0, 439.0, 40.0, 24.0]
+      }
+    },
+    {
+      "key": "step0Samples_first",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5eeae2d9c3758943190071e752bd9d0141b33c9f69170d687c939f826bf4ff5"
+}

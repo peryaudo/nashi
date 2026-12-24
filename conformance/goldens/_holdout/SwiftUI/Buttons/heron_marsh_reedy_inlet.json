@@ -1,0 +1,62 @@
+{
+  "probe": "SwiftUI/Buttons/heron_marsh_reedy_inlet",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "borderedProminentAuto": [178.0, 438.0, 46.0, 54.0],
+        "borderedProminentMasked": [178.0, 578.0, 46.0, 54.0],
+        "borderedProminentOwn": [178.0, 508.0, 46.0, 54.0],
+        "plainAuto": [190.0, 270.0, 22.0, 40.0],
+        "plainMasked": [190.0, 382.0, 22.0, 40.0],
+        "plainOwn": [190.0, 326.0, 22.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples_plainAuto",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.54902, 0.078431, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plainOwn",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.54902, 0.078431, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plainMasked",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedProminentAuto",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.54902, 0.078431, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedProminentOwn",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.54902, 0.078431, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedProminentMasked",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c95830e211417cd2c5c92cda856450d059f1503ffaa7f9432a2ae5c430c63a76"
+}

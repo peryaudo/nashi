@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Buttons/bordered_tiny_label_frames",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "bordered": [187.0, 379.0, 28.0, 18.0],
+        "empty": [189.0, 509.0, 24.0, 14.0],
+        "largeOne": [179.0, 455.0, 44.0, 34.0],
+        "prominent": [187.0, 417.0, 28.0, 18.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be21bdcddda539c44fd4212fd98c6c797307ac484b2233cf7645c4032b1c5311"
+}

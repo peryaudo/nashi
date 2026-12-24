@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/Buttons/bordered_content_disabled",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "borderedDestructive": [129.0, 368.0, 144.0, 54.0],
+        "borderedShape": [159.0, 500.0, 84.0, 44.0],
+        "borderedTitle": [129.0, 302.0, 144.0, 54.0],
+        "prominentShape": [159.0, 556.0, 84.0, 44.0],
+        "prominentTitle": [129.0, 434.0, 144.0, 54.0]
+      }
+    },
+    {
+      "key": "step0Samples_borderedTitle",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedDestructive",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_prominentTitle",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderedShape",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_prominentShape",
+      "kind": "sample",
+      "value": [
+        [0.760784, 0.760784, 0.772549, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e20439550acd5cb8bfdc70c46ae1d07b62f8e5a66d24c40574f4efe0138be22"
+}

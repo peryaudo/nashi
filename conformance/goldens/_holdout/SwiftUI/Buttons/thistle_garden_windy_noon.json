@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/Buttons/thistle_garden_windy_noon",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [161.0, 358.0, 80.0, 40.0],
+        "fourth": [161.0, 504.0, 80.0, 40.0],
+        "second": [161.0, 412.0, 80.0, 40.0],
+        "third": [166.0, 466.0, 70.0, 24.0]
+      }
+    },
+    {
+      "key": "step0Samples_first",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_third",
+      "kind": "sample",
+      "value": [
+        [0.498039, 0.498039, 0.498039, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_fourth",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72a8662d77e3eb2428f6d9319d3b57ac0f31d5aa19a5692742e49d2c4917df8f"
+}

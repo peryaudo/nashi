@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Buttons/meadow_fence_morning_dew",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [161.0, 377.0, 80.0, 40.0],
+        "second": [161.0, 431.0, 80.0, 40.0],
+        "third": [181.0, 485.0, 40.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples_first",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_third",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc635b9286c7cbc97f8d69cf28c794945dcb46cde1e851db275bec20d41beda7"
+}

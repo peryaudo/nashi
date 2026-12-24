@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/Buttons/body_counts_on_state",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "button": [181.0, 432.0, 40.0, 20.0],
+        "marker": [196.0, 460.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "make": 1,
+        "parent": 1
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "button": [181.0, 432.0, 40.0, 20.0],
+        "marker": [195.5, 460.0, 11.0, 10.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "make": 1,
+        "parent": 2
+      }
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "button": [176.0, 432.0, 50.0, 20.0],
+        "marker": [195.5, 460.0, 11.0, 10.0]
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "make": 2,
+        "parent": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0306416cf3b9b931be72af99d1849458b5c0f08220c78462e778a8a33db8faac"
+}

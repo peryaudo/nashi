@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Buttons/custom_enabled_environment",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "nestedBody": "false",
+        "nestedLabel": "false",
+        "offBody": "false",
+        "offLabel": "false",
+        "onBody": "true",
+        "onLabel": "true"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e3bbf1961d88ea4b8f76032243399ff5c5ce20b60adaff15d9a236a0741d736"
+}

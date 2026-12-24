@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/Buttons/timber_cabin_snowy_ridge",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [117.5, 368.5, 167.0, 31.0],
+        "second": [183.5, 413.5, 35.0, 72.0],
+        "third": [179.0, 499.5, 44.0, 34.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "841154a18c6123954f53304c44f61050d72fbbcab5b43000519368538934462f"
+}

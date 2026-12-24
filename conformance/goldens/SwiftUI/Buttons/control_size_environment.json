@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/Buttons/control_size_environment",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "default": "regular",
+        "huge": "extraLarge",
+        "inner": "mini",
+        "label": "small",
+        "outer": "large"
+      }
+    },
+    {
+      "key": "valuesDefault",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f65e3441cfe1fa0578865789c3eaddda6bec381938908ecfde284cd30de24d74"
+}

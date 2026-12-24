@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Buttons/bordered_over_ground",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "bordered": [144.0, 368.0, 114.0, 42.0],
+        "disabled": [144.0, 492.0, 114.0, 42.0],
+        "prominent": [144.0, 430.0, 114.0, 42.0]
+      }
+    },
+    {
+      "key": "step0Samples_bordered",
+      "kind": "sample",
+      "value": [
+        [0.831373, 0.156863, 0.160784, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_prominent",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_disabled",
+      "kind": "sample",
+      "value": [
+        [0.831373, 0.156863, 0.160784, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "644671d465160110f1561ff70d31017f5e0ce7a7534c19c92520117b479e187b"
+}

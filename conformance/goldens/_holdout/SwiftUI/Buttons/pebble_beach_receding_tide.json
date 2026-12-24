@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Buttons/pebble_beach_receding_tide",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [154.0, 362.0, 94.0, 48.0],
+        "second": [154.0, 424.0, 94.0, 48.0],
+        "third": [149.0, 486.0, 104.0, 54.0]
+      }
+    },
+    {
+      "key": "step0Samples_first",
+      "kind": "sample",
+      "value": [
+        [0.956863, 0.87451, 0.827451, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second",
+      "kind": "sample",
+      "value": [
+        [0.74902, 0.301961, 0.05098, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_third",
+      "kind": "sample",
+      "value": [
+        [0.956863, 0.87451, 0.827451, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6619e7b2632bdef3e9192d0d1d53486295ec9c679723831fe9906bcef3eb97b2"
+}

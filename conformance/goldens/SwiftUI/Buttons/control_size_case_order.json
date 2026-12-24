@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/Buttons/control_size_case_order",
+  "records": [
+    {
+      "key": "allCases",
+      "kind": "value",
+      "value": ["mini", "small", "regular", "large", "extraLarge"]
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": [
+        [false, true, true, true, true],
+        [false, false, true, true, true],
+        [false, false, false, true, true],
+        [false, false, false, false, true],
+        [false, false, false, false, false]
+      ]
+    },
+    {
+      "key": "extraLargeIsLarge",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c450725b8dd88ed20c7bfc40f6e7713aa93e66018556d15e308e9d3d2922c36f"
+}

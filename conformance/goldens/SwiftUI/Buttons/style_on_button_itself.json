@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Buttons/style_on_button_itself",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [158.0, 461.0, 86.0, 20.0],
+        "direct": [176.0, 421.0, 50.0, 20.0],
+        "directButton": [176.0, 421.0, 50.0, 20.0],
+        "inheritedButton": [158.0, 461.0, 86.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b0827f80114f07a3bc45f5666967c52f0c229da5ed1327c04e2de5a309034fb"
+}

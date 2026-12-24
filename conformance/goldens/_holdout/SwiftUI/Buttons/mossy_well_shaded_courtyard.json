@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/Buttons/mossy_well_shaded_courtyard",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [32.0, 112.0, 80.0, 40.0],
+        "second": [32.0, 182.0, 60.0, 24.0]
+      }
+    },
+    {
+      "key": "step0Samples_first",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "812d8a2c8ab19261808e56eea6fc11d137be58daadb0186d04d3440f89c986a1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Buttons/custom_reads_role",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25f835bfef53f7999263159affd54be3dfa01677c7458af8b3ae66536bf46f51"
+}

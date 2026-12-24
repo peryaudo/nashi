@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Buttons/role_against_foreground",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "onButton": [141.0, 371.0, 120.0, 40.0],
+        "onContainer": [141.0, 431.0, 120.0, 40.0],
+        "onLabel": [141.0, 491.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples_onButton",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.6, 0.2, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_onContainer",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.6, 0.2, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_onLabel",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.6, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbed20b68a9783165d12d6db4b5c695274a42fc3050f7fb15a6f0c2815f9ba7d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Buttons/title_literal_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "button": [161.0, 421.0, 80.0, 20.0],
+        "longButton": [96.0, 461.0, 210.0, 20.0],
+        "longText": [96.0, 501.0, 210.0, 20.0],
+        "text": [161.0, 381.0, 80.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed57eacb53472525bd436510e80d526f95e16bc819fe45b456a2a046b0911bb2"
+}

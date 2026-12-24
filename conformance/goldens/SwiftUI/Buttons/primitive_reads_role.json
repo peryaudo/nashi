@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Buttons/primitive_reads_role",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62ce6a5ce8987650bf98d1af6e47a311c1e858499e60ff5e95f03dedd28dc20c"
+}

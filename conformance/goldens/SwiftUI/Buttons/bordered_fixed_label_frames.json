@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/Buttons/bordered_fixed_label_frames",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "bordered": [149.0, 318.0, 104.0, 44.0],
+        "borderedInit": [149.0, 476.0, 104.0, 44.0],
+        "borderedLabel": [161.0, 325.0, 80.0, 30.0],
+        "prominent": [129.0, 382.0, 144.0, 74.0],
+        "prominentInit": [149.0, 540.0, 104.0, 44.0],
+        "prominentLabel": [141.0, 389.0, 120.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7036bc9517f27d8708d5d1d35e523268e5c25c97aaab28bce068aa6ea1ee4cd"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Buttons/custom_echo_disabled",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "painted": [171.0, 491.0, 60.0, 40.0],
+        "shape": [171.0, 371.0, 60.0, 40.0],
+        "title": [141.0, 431.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples_shape",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_title",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_painted",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.4, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbb5fd0b66cfcd8844b162771d0883c4a89fb9d987c7f48a56f4f062b1e68a5a"
+}

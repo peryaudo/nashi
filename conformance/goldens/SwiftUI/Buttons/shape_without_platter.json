@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/Buttons/shape_without_platter",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "borderless": [171.0, 461.0, 60.0, 30.0],
+        "plain": [171.0, 411.0, 60.0, 30.0]
+      }
+    },
+    {
+      "key": "step0Samples_plain",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.2, 0.215686, 1.0],
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderless",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.2, 0.215686, 1.0],
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de2a3ff9919b7c51dfe54dbc8441ccdec8cfa54c5a2c94a19cee8937a1e50340"
+}

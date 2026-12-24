@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Buttons/nested_mixed_kind_styles",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [174.0, 421.0, 54.0, 20.0],
+        "plainInside": [170.0, 461.0, 62.0, 20.0],
+        "primitiveInside": [174.0, 421.0, 54.0, 20.0],
+        "second": [170.0, 461.0, 62.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aab5b8c1d4b080f98a68e7a29ad91bbf12ede2b14a3d64dc20b9146c451d6069"
+}

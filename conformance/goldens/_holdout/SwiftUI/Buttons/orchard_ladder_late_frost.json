@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/Buttons/orchard_ladder_late_frost",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [161.0, 392.0, 80.0, 30.0],
+        "second": [161.0, 436.0, 80.0, 30.0],
+        "third": [161.0, 480.0, 80.0, 30.0]
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "first": "cancel false",
+        "second": "destructive false",
+        "third": "none false"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7f8ee02cd4e8fc3cdba07e9f7ae1392721f0b44aa22d5fa52d44c48c3200617"
+}

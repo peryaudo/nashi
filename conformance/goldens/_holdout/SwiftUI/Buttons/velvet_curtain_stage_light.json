@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Buttons/velvet_curtain_stage_light",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step2Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "762487e0aa3d86b2519f63349d43ed676c7c3b7780304079ee914b09ddc2ab90"
+}

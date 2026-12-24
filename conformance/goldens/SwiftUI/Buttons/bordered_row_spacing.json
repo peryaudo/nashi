@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/Buttons/bordered_row_spacing",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [109.0, 434.0, 54.0, 34.0],
+        "second": [171.0, 434.0, 54.0, 34.0],
+        "text": [233.0, 441.0, 60.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4bc412e19591d4a352b74c84964cc20ef4ebc877580f4ce0177c03c7761137f"
+}

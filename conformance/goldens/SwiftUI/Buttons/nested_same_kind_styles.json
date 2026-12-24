@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/Buttons/nested_same_kind_styles",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "button": [174.0, 441.0, 54.0, 20.0],
+        "inner": [174.0, 441.0, 54.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c97d6dafb4deb538e8961145f41ee726a46cfa325ce691a189df455533c5ae19"
+}

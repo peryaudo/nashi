@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/Buttons/granite_path_hillside_view",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [155.0, 389.5, 92.0, 47.0],
+        "second": [131.0, 442.5, 140.0, 70.0]
+      }
+    },
+    {
+      "key": "step0Samples_first",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.6, 0.501961, 1.0],
+        [0.898039, 0.701961, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.6, 0.501961, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a9553be98a4241e28e95e088db8e55a5819fe7cc8dd74b152b2956e38bf390a"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Buttons/amber_window_rainy_dusk",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [134.0, 362.0, 134.0, 50.0],
+        "second": [134.0, 426.0, 134.0, 50.0],
+        "third": [134.0, 490.0, 134.0, 50.0]
+      }
+    },
+    {
+      "key": "step0Samples_first",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.243137, 0.835294, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_third",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.243137, 0.835294, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb8179623ce4d2c9c3f40ebd5e0515c41a339493b66e9510805ad17f414b1fa6"
+}

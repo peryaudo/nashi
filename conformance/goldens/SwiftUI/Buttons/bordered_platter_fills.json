@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/Buttons/bordered_platter_fills",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "cancel": [144.0, 430.0, 114.0, 42.0],
+        "destructive": [144.0, 484.0, 114.0, 42.0],
+        "none": [144.0, 376.0, 114.0, 42.0]
+      }
+    },
+    {
+      "key": "step0Samples_none",
+      "kind": "sample",
+      "value": [
+        [0.913725, 0.913725, 0.921569, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_cancel",
+      "kind": "sample",
+      "value": [
+        [0.913725, 0.913725, 0.921569, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_destructive",
+      "kind": "sample",
+      "value": [
+        [0.913725, 0.913725, 0.921569, 1.0],
+        [0.913725, 0.913725, 0.921569, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fadab7eaad8863bdd2ed7c07eab2dd8faa3f22c1950c3284e420ba2883fa28da"
+}
