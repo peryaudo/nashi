@@ -135,6 +135,10 @@ Layout and drawing:
 - A vertical field is a text view, as high as its lines (17 each in the test face, 22 each in the default font:
   `field_system_font`) and no higher than offered; `axis: .horizontal` is as no axis (`axis_vertical_one_line`,
   `axis_vertical_many_lines`, `axis_vertical_placeholder_tree`, `axis_horizontal_like_none`).
+- A rounded vertical field is its lines and 8 points high, with no least height (25 and 59 in the test face, 30 and 74
+  in the default font), or the height it is given. Its text view stands 6 points in from each side, as high as its
+  lines and at most the field's height less 8, centered, unscrolled without the focus; no view around it has a border,
+  a corner radius or a background (`axis_vertical_many_lines`).
 - The field takes the font, `foregroundStyle` as `textColor`, the tint, the alignment (leading reads `natural`) and
   `disabled`, under which it keeps the label color and refuses the focus (`inherit_font`, `inherit_color_and_tint`,
   `inherit_alignment`, `inherit_disabled`).
@@ -198,8 +202,8 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
   `.text`, inner ones first, and ends the editing. Text after it goes to the input that has the focus then; with none,
   the request fails.
 - A focused vertical field with more lines than its height shows the last ones, and has the insertion point as
-  recorded after the typed text. A rounded one has the one-line field's border, its text 7 points in from each side,
-  is its lines and 8 points high, at least 34, and scrolls within 4 points of its top and bottom.
+  recorded after the typed text. A rounded one is laid out as recorded and draws the one-line field's border around the
+  whole field.
 - The field of `searchable` submits nothing, so it traps with `View.onSubmit(of:_:)` where an action of the `search`
   trigger reaches it. On another view such an action is kept and never runs.
 - Traits that `accessibilityAddTraits` or `accessibilityRemoveTraits` write join or leave the field's own.
@@ -212,15 +216,10 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
 - A field's size under a `nil` width proposal (`fixedSize`, which the target lacks).
 - A rounded field whose placeholder is in a registered face.
 - A field in a `Form`, and a vertical field under `lineLimit`.
-- A vertical field with `roundedBorder`: its frame, its insets and how it scrolls (inputs: one and several lines, with
-  and without a fixed height, in the test face and the default font).
+- A vertical field with `roundedBorder`: how its border looks, where typed text sits inside its view (the target has
+  no `textContainerInset` or `caretRect`), how it scrolls under the focus, and what a tap on its margins does.
 - The insertion point of a vertical field in another font, and where it stands when the field is not scrolled.
 - The traits written onto a field, and a field inside `accessibilityElement(children:)`.
-
-`axis_vertical_many_lines` also asks for a rounded vertical field, empty, with one line and with three, at its own and a
-fixed height, in both fonts: the layout frame, the text view's frame, bordered views around it, its scroll offset and
-an empty field's placeholder label. Where typed text sits inside the view is not recorded, since the target has no
-`textContainerInset` or `caretRect`. No golden holds these yet.
 
 `accessibilityAddTraits` and `accessibilityRemoveTraits` on a field, and a field inside
 `accessibilityElement(children: .combine)`, are not observed: without a client a probe finds no element for a field

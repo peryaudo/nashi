@@ -6,8 +6,9 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
 ## Behavior
 
 - A field with a vertical axis takes no submit label and no keyboard traits; its `UITextView` is one only for text,
-  focus and typing, and its insertion point stands at the end of the text. The look of its `roundedBorder` style
-  follows the one-line field's, with no recording. `SecureField` does not clear on editing again.
+  focus and typing, and its insertion point stands at the end of the text. The border of its `roundedBorder`
+  style is drawn as the one-line field's, with no recording of it, and a tap in the margin around its text does not
+  focus it. `SecureField` does not clear on editing again.
 - `onSubmit(of: .search)` runs for no field: the field of `searchable` traps where such an action reaches it
   ([Searchable](Searchable.md)).
 - `accessibilityElement(children: .combine)` of a field traps.

@@ -85,8 +85,9 @@ private struct Listed: View {
             TextField("Two", text: .constant("a\nb"), axis: .vertical)
         }.textFieldStyle(.roundedBorder).frame(width: 200)) { window, _ in
             let areas: [UITextView] = all(window)
-            precondition(areas.map(\.bounds.height).sorted() == [34, 52],
-                         "heights \(areas.map(\.bounds.height))")
+            // The view is as high as its lines, 6 points in from each side of the field.
+            let sizes = areas.map(\.bounds.size).sorted { $0.height < $1.height }
+            precondition(sizes == [CGSize(width: 188, height: 22), CGSize(width: 188, height: 44)], "sizes \(sizes)")
         }
     }
 

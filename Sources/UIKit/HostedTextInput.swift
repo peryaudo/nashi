@@ -145,20 +145,18 @@ extension UITextField: HostedTextInput {}
         }
         let shown = stored.isEmpty ? placeholder : stored
         let usable = bounds.width > 0 && bounds.height > 0 && textFont.pointSize.isFinite && textFont.pointSize > 0
-        // The rounded style keeps the text 7 points from each side and 4 from the top and bottom.
-        let inset: CGSize = rounded ? CGSize(width: 7, height: 4) : .zero
-        let textWidth = max(0, bounds.width - 2 * inset.width)
-        let lines = usable ? wrapped(shown, to: textWidth, width: width) : [""]
+        let lines = usable ? wrapped(shown, to: bounds.width, width: width) : [""]
         let textHeight = CGFloat(lines.count) * lineStep
-        let textTop = rounded ? max(inset.height, (bounds.height - textHeight) / 2) : 0
-        let visible = max(0, bounds.height - 2 * inset.height)
         // While it is edited the view scrolls to its last line, where the insertion point is.
-        let scrolled = isFirstResponder ? max(0, textHeight - visible) : 0
+        let scrolled = isFirstResponder ? max(0, textHeight - bounds.height) : 0
+        // The rounded style's border lies around the view, over the whole of its holder.
+        let around = rounded ? superview.map { convert($0.bounds, from: $0) } ?? bounds : bounds
+        clipsToBounds = !rounded
         area.superview?.frame = bounds
         area.frame = CGRect(x: 0, y: -scrolled, width: bounds.width, height: max(bounds.height, textHeight))
         func offset(_ line: String) -> CGFloat {
-            let spare = max(0, textWidth - width(line))
-            return inset.width + (alignment == .center ? spare / 2 : alignment == .right ? spare : 0)
+            let spare = max(0, bounds.width - width(line))
+            return alignment == .center ? spare / 2 : alignment == .right ? spare : 0
         }
         // The insertion point is among the views only while it shows, ahead of the scroll indicator.
         caretHolder.removeFromSuperview()
@@ -167,7 +165,7 @@ extension UITextField: HostedTextInput {}
             caretHolder.frame = bounds
             let last = stored.isEmpty ? "" : lines[lines.count - 1]
             let x = min(offset(last) + width(last), max(0, bounds.width - 2))
-            let top = textTop + CGFloat(stored.isEmpty ? 0 : lines.count - 1) * lineStep - scrolled
+            let top = CGFloat(stored.isEmpty ? 0 : lines.count - 1) * lineStep - scrolled
             // The recorded insertion point is 2 wide and reaches a point beyond its line at each end.
             caret.frame = CGRect(x: x, y: top - 1, width: 2, height: lineStep + 2)
             caret.backgroundColor = tintColor
@@ -175,7 +173,7 @@ extension UITextField: HostedTextInput {}
         contentLayer?.removeFromSuperlayer()
         contentLayer = nil
         let scale = window?.screen.scale ?? UIScreen.main.scale
-        let size = bounds.size
+        let size = around.size
         guard usable, rounded || !shown.isEmpty, size.width * scale <= 16_384, size.height * scale <= 16_384 else { return }
         guard let context = CGContext(data: nil, width: Int((size.width * scale).rounded(.up)),
                                       height: Int((size.height * scale).rounded(.up)), bitsPerComponent: 8,
@@ -185,22 +183,24 @@ extension UITextField: HostedTextInput {}
         context.scaleBy(x: scale, y: scale)
         if rounded {
             drawRoundedFieldBorder(in: context, size: size, inside: backgroundColor ?? .systemBackground, traits: styleTraits)
-            context.clip(to: CGRect(origin: .zero, size: size).insetBy(dx: inset.width, dy: inset.height))
         }
+        // From here on the origin is the view's lower left corner.
+        context.translateBy(x: bounds.minX - around.minX, y: around.maxY - bounds.maxY)
+        context.clip(to: CGRect(origin: .zero, size: bounds.size))
         let paint = stored.isEmpty ? hosting?.placeholderColor ?? .placeholderText : color
         context.setFillColor(paint.resolvedColor(with: styleTraits).cgColor)
         for (index, line) in lines.enumerated() {
-            let top = textTop + CGFloat(index) * lineStep - scrolled
-            guard top < size.height else { break }
+            let top = CGFloat(index) * lineStep - scrolled
+            guard top < bounds.height else { break }
             guard top + lineStep > 0, !line.isEmpty else { continue }
             context.saveGState()
-            context.translateBy(x: offset(line), y: size.height - top - textFont.ascender)
+            context.translateBy(x: offset(line), y: bounds.height - top - textFont.ascender)
             nashiFillText(line, font: textFont, in: context, member: "UITextView drawing")
             context.restoreGState()
         }
         guard let image = context.makeImage() else { nashiUnimplemented("UITextView drawing") }
         let target = CALayer()
-        target.frame = bounds
+        target.frame = around
         target.contentsScale = scale
         target.contents = image
         layer.insertSublayer(target, at: 0)

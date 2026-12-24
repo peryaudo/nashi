@@ -583,10 +583,18 @@ private struct FieldContent {
     let prompted = shownPrompt?.resolvedFont(in: environment) ?? ordinary
     let system = Font.system(size: 17).resolved(environment.sizeCategory)
     let rounded = border == .roundedRect
-    // The rounded style takes 7 points at each side of the text.
-    let inset: CGFloat = rounded ? 14 : 0
+    // What the rounded style adds to the text's width; a vertical field's view stands that far in
+    // (axis_vertical_many_lines).
+    let inset: CGFloat = !rounded ? 0 : vertical ? 12 : 14
     // A vertical field's lines: 22 points each in the default font.
     func step(_ set: Face) -> CGFloat { environment.font == nil ? holding(set) : upToPixel(line(set)) }
+    // The height of a vertical field's lines in a field `width` wide.
+    func lineHeights(_ width: CGFloat) -> CGFloat {
+        let shown = mount.text.isEmpty ? placeholder : mount.text
+        let set = mount.text.isEmpty ? prompted : ordinary
+        let wrap = width.isNaN ? .nan : max(0, width - inset)
+        return CGFloat(shown.isEmpty ? 1 : max(1, measured(shown, set, width: wrap).lines.count)) * step(set)
+    }
     if let area = mount.view as? UITextView {
         nashiSetHostedTextViewLook(area, placeholder, font, color, alignment, environment.isEnabled,
                                    step(mount.text.isEmpty ? prompted : ordinary), rounded)
@@ -600,10 +608,7 @@ private struct FieldContent {
             : (shown.isEmpty ? 0 : measured(shown, shownSet).size.width) + inset
         var height: CGFloat
         if vertical {
-            let wrap = bounded ? max(0, width - inset) : .nan
-            let count = shown.isEmpty ? 1 : max(1, measured(shown, shownSet, width: wrap).lines.count)
-            height = CGFloat(count) * step(shownSet)
-            if rounded { height = max(34, height + 8) }
+            height = lineHeights(bounded ? width : .nan) + (rounded ? 8 : 0)
             if !offer.height.isNaN { height = min(height, max(0, offer.height)) }
         } else {
             // A field that never held text nor the focus is as high as one of the system font.
@@ -632,7 +637,13 @@ private struct FieldContent {
         let snapped = CGRect(x: minX, y: minY, width: pixel(slot.maxX) - minX, height: pixel(slot.maxY) - minY)
         let destination = engine.drawingView ?? host
         mount.holder.frame = destination.convert(snapped, from: host.window)
-        mount.view.frame = mount.holder.bounds
+        var shownFrame = snapped
+        if vertical && rounded {
+            let height = max(0, min(lineHeights(slot.width), slot.height - 8))
+            let x = pixel(slot.minX + inset / 2), y = pixel(slot.midY - height / 2)
+            shownFrame = CGRect(x: x, y: y, width: max(0, snapped.width - inset), height: height)
+        }
+        mount.view.frame = shownFrame.offsetBy(dx: -snapped.minX, dy: -snapped.minY)
         mount.view.isHidden = HiddenLayout.active
         mount.view.alpha = 1
         destination.addSubview(mount.holder)
@@ -645,7 +656,7 @@ private struct FieldContent {
             } else {
                 shown = content.secure ? String(repeating: "\u{2022}", count: text.count) : text
             }
-            engine.accessibility.textField(mount.view, value: shown, secure: content.secure, in: snapped)
+            engine.accessibility.textField(mount.view, value: shown, secure: content.secure, in: shownFrame)
         }
         return [:]
     })
