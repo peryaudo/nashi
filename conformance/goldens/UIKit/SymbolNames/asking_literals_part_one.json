@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/asking_literals_part_one",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1393
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["1.circle", "1.circle.fill", "2.circle", "2.circle.fill", "2h", "3.circle", "3.circle.fill", "5.arrow.trianglehead.clockwise", "5.arrow.trianglehead.counterclockwise", "a", "a.circle", "abc", "ac", "accessibility", "alt", "alternatingcurrent", "ant", "antenna.radiowaves.left.and.right", "antenna.radiowaves.left.and.right.slash", "app", "app.badge.fill", "app.connected.to.app.below.fill", "applewatch", "applewatch.radiowaves.left.and.right", "applewatch.slash", "apps.iphone", "archivebox", "archivebox.fill"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45bab3de229a0b2f35d9eb77ebceba8fe770a01f1fc8a711c27562ba0bcb8da1"
+}

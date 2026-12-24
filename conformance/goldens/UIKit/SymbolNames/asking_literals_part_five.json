@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/asking_literals_part_five",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1393
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["h.square.fill", "hammer", "hand.draw", "hand.draw.fill", "hand.point.up.braille.fill", "hand.point.up.left.fill", "hand.raised", "hand.raised.fill", "hand.raised.slash", "hand.tap", "hand.tap.fill", "hand.thumbsdown", "hand.thumbsdown.fill", "hand.thumbsup", "hand.thumbsup.fill", "hand.wave", "hand.wave.fill", "hands.sparkles.fill", "hare", "hare.fill", "heart", "heart.circle.fill", "heart.fill", "hifispeaker", "highlighter", "hourglass.bottomhalf.fill", "hourglass.tophalf.fill", "house", "house.fill", "icloud", "icloud.and.arrow.down", "icloud.and.arrow.down.fill", "icloud.and.arrow.up", "icloud.and.arrow.up.fill", "icloud.fill", "icloud.slash", "icloud.slash.fill", "infinity", "info", "info.circle", "info.circle.fill", "inset.filled.circle", "inset.filled.leadinghalf.rectangle", "internaldrive", "internaldrive.fill", "iphone", "italic", "k", "key", "key.fill", "key.horizontal", "key.icloud", "keyboard", "keyboard.fill"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e9e1586d3460a161a6a379df026cc85d6015afdac7ce78a5259e948fd365095"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/asking_literals_part_six",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1393
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["ladybug.fill", "lane", "laptopcomputer.and.arrow.down", "laptopcomputer.and.iphone", "laptopcomputer.trianglebadge.exclamationmark", "largecircle.fill.circle", "leaf", "left", "lessthan", "level", "lightbulb", "lightbulb.max.fill", "line.3.horizontal", "line.3.horizontal.decrease", "line.3.horizontal.decrease.circle", "line.3.horizontal.decrease.circle.fill", "line.horizontal.3.decrease.circle", "line.horizontal.3.decrease.circle.fill", "link", "link.badge.plus", "link.circle.fill", "list.bullet", "list.bullet.below.rectangle", "list.bullet.indent", "list.bullet.rectangle", "list.bullet.rectangle.fill", "list.bullet.rectangle.portrait", "list.clipboard", "list.clipboard.fill", "list.dash.header.rectangle", "livephoto", "livephoto.slash", "location", "lock", "lock.app.dashed", "lock.circle.fill", "lock.fill", "lock.open", "lock.rotation", "lock.shield", "lock.slash.fill", "m.circle", "m.square.fill", "magnifyingglass", "mail", "mail.stack", "map", "mappin.and.ellipse", "message", "mic", "mic.fill", "microphone", "minus", "minus.circle", "minus.circle.fill", "minus.square", "minus.square.fill", "moon", "moon.circle.fill", "moon.fill", "moon.zzz.fill", "mountain.2.fill", "multiply", "multiply.circle", "multiply.circle.fill", "music.note"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f39b9a122ce55d13b2d04551ae5a785dadda821c7935c2076fc981d1980f528"
+}

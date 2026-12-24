@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/asking_literals_part_nine",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1393
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["scope", "scroll", "selection.pin.in.out", "server.rack", "shareplay", "shield", "shield.checkerboard", "shield.checkered", "shield.lefthalf.filled", "shield.slash", "shippingbox", "shuffle", "sidebar.left", "sidebar.right", "signature", "siri", "slash.circle", "sleep", "slider.horizontal.3", "slowmo", "smiley", "space", "sparkle", "sparkle.magnifyingglass", "sparkles", "speaker", "speaker.slash", "speaker.slash.fill", "speaker.wave.2", "speaker.wave.2.fill", "speaker.wave.3", "square", "square.and.arrow.down", "square.and.arrow.down.fill", "square.and.arrow.up", "square.and.arrow.up.badge.clock", "square.and.arrow.up.circle.fill", "square.and.arrow.up.fill", "square.and.arrow.up.trianglebadge.exclamationmark", "square.and.line.vertical.and.square.fill", "square.and.pencil", "square.grid.2x2", "square.grid.2x2.fill", "square.grid.3x3", "square.grid.3x3.fill", "square.on.square", "square.on.square.dashed", "square.stack", "square.stack.3d.up", "square.stack.3d.up.fill", "square.stack.fill", "square.text.square.fill", "star", "star.circle", "star.fill", "star.slash", "star.slash.fill", "stop.circle", "stop.fill", "storefront", "strikethrough", "suitcase", "sum", "sun.max", "sun.max.circle", "sun.max.circle.fill", "sun.max.fill", "sun.min", "sun.min.fill", "sunrise", "sunset", "swift", "switch.2", "table", "tablecells", "tag", "target", "terminal", "testtube.2", "text.alignleft", "text.append", "text.badge.checkmark", "text.badge.minus", "text.badge.star", "text.below.photo", "text.book.closed", "text.bubble", "text.bubble.fill", "text.cursor", "text.document", "text.justify.left", "text.magnifyingglass", "text.pad.header", "text.page", "text.page.fill", "text.page.slash", "text.viewfinder", "textformat", "textformat.abc", "textformat.size", "textformat.subscript", "textformat.superscript"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d58ff32c79ae67c243720e3063833dd8c009956b6a016bf1a859cc4fe91915e"
+}

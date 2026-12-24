@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/asking_literals_part_eight",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1393
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["paintpalette", "paintpalette.fill", "paperclip", "paperplane", "paperplane.fill", "party.popper", "pause", "pause.circle.fill", "pause.fill", "pc", "pencil", "pencil.and.list.clipboard", "pencil.and.outline", "pencil.and.scribble", "pencil.line", "pencil.slash", "pencil.tip.crop.circle", "percent", "person", "person.2", "person.2.circle", "person.2.crop.square.stack.fill", "person.2.fill", "person.2.slash", "person.2.wave.2", "person.3", "person.3.fill", "person.3.sequence", "person.badge.key", "person.badge.key.fill", "person.badge.minus", "person.badge.plus", "person.circle.fill", "person.crop.circle", "person.crop.circle.badge.checkmark", "person.crop.circle.badge.exclamationmark", "person.crop.circle.badge.moon", "person.crop.circle.badge.plus", "person.crop.circle.badge.xmark", "person.crop.circle.badge.xmark.fill", "person.crop.circle.fill", "person.crop.rectangle.stack", "person.crop.rectangle.stack.fill", "person.fill", "person.fill.and.arrow.left.and.arrow.right", "person.fill.badge.plus", "person.fill.checkmark", "person.fill.questionmark", "person.fill.viewfinder", "person.icloud", "person.slash", "person.text.rectangle", "phone", "photo", "photo.badge.checkmark", "photo.badge.exclamationmark", "photo.badge.exclamationmark.fill", "photo.badge.plus", "photo.badge.plus.fill", "photo.circle.fill", "photo.fill", "photo.on.rectangle", "photo.on.rectangle.angled", "photo.on.rectangle.angled.fill", "photo.stack", "photo.stack.fill", "pi", "pills", "pin", "pin.fill", "pin.slash", "pip.enter", "platter.filled.bottom.iphone", "play", "play.circle", "play.circle.fill", "play.fill", "play.rectangle", "play.rectangle.fill", "play.tv", "plus", "plus.bubble", "plus.circle", "plus.circle.fill", "plus.message.fill", "plus.square", "plus.square.fill", "plusminus", "plusminus.circle.fill", "point.3.filled.connected.trianglepath.dotted", "popcorn", "poweroutlet.type.b", "poweroutlet.type.b.fill", "qrcode", "qrcode.viewfinder", "questionmark", "questionmark.app", "questionmark.circle", "questionmark.circle.fill", "questionmark.folder", "questionmark.square.dashed", "quote.bubble", "quote.bubble.fill", "quote.opening", "radio", "rainbow", "rays", "receipt", "record.circle", "rectangle", "rectangle.and.pencil.and.ellipsis", "rectangle.and.text.magnifyingglass", "rectangle.compress.vertical", "rectangle.expand.vertical", "rectangle.grid.1x2", "rectangle.grid.2x2", "rectangle.grid.2x2.fill", "rectangle.grid.3x2", "rectangle.leftthird.inset.filled", "rectangle.on.rectangle", "rectangle.portrait.and.arrow.forward", "rectangle.portrait.and.arrow.right", "rectangle.portrait.center.inset.filled", "rectangle.portrait.on.rectangle.portrait.angled.fill", "rectangle.split.2x1", "rectangle.stack", "rectangle.stack.badge.minus", "rectangle.stack.badge.person.crop.fill", "rectangle.stack.fill", "repeat", "repeat.1", "repeat.1.circle.fill", "repeat.circle.fill", "right", "safari", "scanner"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2cff5bf3dddf8adbf13a40a38d20a7478ed49a78bc3c09adc402584727ff102"
+}

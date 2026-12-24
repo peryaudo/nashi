@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/thistle_anvil_wandering",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1393
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["xmark.icloud", "wrench.adjustable.fill", "wallet.pass", "tortoise", "timer", "text.viewfinder", "text.bubble", "tag", "star.fill", "square.stack.3d.up.fill", "square.and.pencil", "rectangle.stack.badge.minus", "rectangle.grid.2x2.fill", "questionmark", "qrcode.viewfinder", "plusminus", "play.tv", "pin.fill", "photo.on.rectangle", "person.text.rectangle", "person.crop.rectangle.stack", "person.badge.plus", "person.2.wave.2", "pencil.slash", "multiply.circle.fill", "moon.zzz.fill", "lock.app.dashed", "list.clipboard", "key.fill", "internaldrive.fill", "info", "icloud", "highlighter", "hand.thumbsup.fill", "hand.point.up.braille.fill", "gobackward.10", "globe.americas", "flask", "flag", "fan", "eye.slash", "exclamationmark.circle.fill", "ellipsis", "doc.viewfinder", "doc.on.clipboard", "divide", "cylinder.split.1x2", "clock.fill", "circle.fill", "chevron.forward", "checkmark.icloud", "chart.bar", "car", "burn", "bubble.left", "asterisk", "arrowtriangle.right.and.line.vertical.and.arrowtriangle.left.fill", "arrow.uturn.right", "arrow.up.left.and.down.right.and.arrow.up.right.and.down.left", "arrow.up.arrow.down", "arrow.triangle.2.circlepath.icloud", "arrow.down.doc", "arrow.backward", "applewatch.radiowaves.left.and.right", "app", "1.circle"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4b6eae6c892c9f2d3247b84abf6fb1ab492b2d73fec4341f9c6189c2da710ed"
+}

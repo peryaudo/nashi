@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/asking_literals_part_three",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1393
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["clear", "clear.fill", "clipboard", "clock", "clock.arrow.2.circlepath", "clock.arrow.circlepath", "clock.arrow.trianglehead.counterclockwise.rotate.90", "clock.badge", "clock.fill", "cloud", "cloud.bolt", "cloud.sun", "coloncurrencysign.square.fill", "command", "control", "creditcard", "crop", "crown", "cube", "cup.and.saucer.fill", "cylinder.split.1x2", "d.square.fill", "delete.left", "delete.left.fill", "dial.max", "diamond", "display", "divide", "doc", "doc.badge.arrow.up", "doc.badge.gearshape", "doc.badge.plus", "doc.on.clipboard", "doc.on.doc", "doc.on.doc.fill", "doc.plaintext", "doc.plaintext.fill", "doc.richtext", "doc.text", "doc.text.fill", "doc.text.magnifyingglass", "doc.text.viewfinder", "doc.viewfinder", "doc.zipper", "document", "document.badge.gearshape", "document.on.document", "document.on.trash", "dog", "dollarsign.circle.fill", "dot.radiowaves.right", "drop", "drop.fill", "drop.triangle.fill"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97b931d1ef206aad8aeed3da9bb222269ce422d6901b1604d4c39613ac36eec7"
+}

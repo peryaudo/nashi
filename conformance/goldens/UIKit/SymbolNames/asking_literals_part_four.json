@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/asking_literals_part_four",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1394
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["ellipsis", "ellipsis.bubble", "ellipsis.circle", "ellipsis.circle.fill", "ellipsis.curlybraces", "envelope", "envelope.badge", "envelope.circle", "envelope.circle.fill", "envelope.open", "exclamationmark.bubble", "exclamationmark.bubble.fill", "exclamationmark.circle", "exclamationmark.circle.fill", "exclamationmark.icloud.fill", "exclamationmark.octagon", "exclamationmark.shield.fill", "exclamationmark.triangle", "exclamationmark.triangle.fill", "externaldrive", "externaldrive.fill", "externaldrive.fill.badge.icloud", "eye", "eye.slash", "eye.trianglebadge.exclamationmark", "f.circle", "f.square", "face.smiling", "face.smiling.inverse", "faceid", "fan", "faxmachine", "figure", "figure.2.circle", "figure.climbing", "figure.wave", "filemenu.and.selection", "film", "firewall", "fish", "flag", "flag.fill", "flame", "flame.fill", "flask", "flask.fill", "fleuron", "folder", "folder.badge.gearshape", "folder.badge.minus", "folder.badge.person.crop", "folder.badge.plus", "folder.fill", "football", "fork.knife", "forward", "forward.end", "forward.end.fill", "forward.fill", "fossil.shell.fill", "gauge.with.dots.needle.33percent", "gauge.with.dots.needle.bottom.100percent", "gear", "gearshape", "gearshape.2", "gearshape.2.fill", "gearshape.arrow.triangle.2.circlepath", "gearshape.arrow.trianglehead.2.clockwise.rotate.90", "gearshape.fill", "gift", "globe", "globe.americas", "globe.americas.fill", "globe.europe.africa", "gobackward", "gobackward.10", "goforward", "goforward.10", "graduationcap.fill", "greaterthan", "grid", "guitars"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b68c04b8fd9bd4935831fa108d179e3fe6c1a4498d30126c3a6216ab1b25ead"
+}

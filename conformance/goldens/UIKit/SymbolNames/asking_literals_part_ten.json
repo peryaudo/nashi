@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/asking_literals_part_ten",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1394
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["timer", "tortoise", "touchid", "translate", "trash", "trash.circle", "trash.fill", "trash.slash", "tray", "tray.and.arrow.up", "tray.fill", "tray.full", "tree.fill", "triangle.fill", "trophy", "tv", "video", "video.fill", "video.slash", "volume", "w.square.fill", "wallet.pass", "wand.and.sparkles", "wand.and.stars", "waveform", "waveform.path", "wifi", "wifi.exclamationmark", "wifi.exclamationmark.circle", "wifi.slash", "wrench.adjustable.fill", "wrench.and.screwdriver.fill", "xmark", "xmark.bin", "xmark.bin.fill", "xmark.circle", "xmark.circle.fill", "xmark.icloud", "xmark.icloud.fill", "xmark.octagon.fill", "xmark.seal", "xmark.seal.fill", "xmark.shield", "xmark.square", "zzz"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39826cbaf2ce70db52dde2697bab5bce8e041f0ae7c8aaef55b454d7d65adfd2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/sorrel_beacon_drifting",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1394
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["2.circle", "antenna.radiowaves.left.and.right", "archivebox.fill", "arrow.down", "arrow.left", "arrow.turn.up.left", "arrow.up.document", "arrow.uturn.backward", "arrowshape.turn.up.left.circle.fill", "badge.plus.radiowaves.right", "bell.badge", "binoculars", "book.closed", "bookmark.slash", "bubble.right.fill", "camera.circle", "chart.pie.fill", "checklist.unchecked", "checkmark.seal.fill", "chevron.backward.circle", "chevron.right.2", "circle.slash", "clock", "cloud.sun", "doc.richtext", "document", "drop", "envelope.open", "exclamationmark.triangle.fill", "f.circle", "faxmachine", "figure.climbing", "fish", "folder.badge.minus", "gearshape.2", "goforward.10", "greaterthan", "hand.tap", "keyboard", "laptopcomputer.and.arrow.down", "left", "line.3.horizontal.decrease", "list.bullet.below.rectangle", "livephoto", "lock.rotation", "mail.stack", "mappin.and.ellipse", "minus", "note", "paperplane", "pause", "pencil", "person.2.crop.square.stack.fill", "person.crop.circle.badge.moon", "person.fill.checkmark", "photo.badge.plus", "pills", "play.circle", "plus.circle", "questionmark.square.dashed", "radio", "rectangle.and.text.magnifyingglass", "rectangle.portrait.and.arrow.right", "repeat", "shield.checkerboard", "slash.circle", "smiley", "sparkles", "speaker.wave.2.fill", "square.and.arrow.up.badge.clock", "sun.max.circle", "sunset", "text.badge.checkmark", "text.magnifyingglass", "textformat.abc", "trash.slash", "tray", "tv", "video.fill", "w.square.fill", "waveform.path", "xmark", "xmark.shield"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecc86fc66a3279d62f9f2ff2465f5d69bde636c62487e0be5ff65096c6995751"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolNames/asking_literals_part_seven",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": 1394
+    },
+    {
+      "key": "with_image",
+      "kind": "value",
+      "value": ["network", "network.badge.shield.half.filled", "network.slash", "newspaper", "newspaper.circle.fill", "note", "note.text", "number", "number.circle", "option"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70efb0ba782d44fcb664b395f474b8f8e2ec7f7aa0bf319578ff5af7faee37cb"
+}
