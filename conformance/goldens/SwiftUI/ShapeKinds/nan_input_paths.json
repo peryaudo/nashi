@@ -1,0 +1,1096 @@
+{
+  "probe": "SwiftUI/ShapeKinds/nan_input_paths",
+  "records": [
+    {
+      "key": "originCircle",
+      "kind": "value",
+      "value": {
+        "bounds": ["nan", 7.0, 60.0, 60.0],
+        "current": ["nan", 37.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              ["nan", 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 53.568542],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 67.0],
+              ["nan", 53.568542]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 20.431458],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 7.0],
+              ["nan", 20.431458]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "originEllipse",
+      "kind": "value",
+      "value": {
+        "bounds": ["nan", 7.0, 100.0, 60.0],
+        "current": ["nan", 37.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              ["nan", 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 53.568542],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 67.0],
+              ["nan", 53.568542]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 20.431458],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 7.0],
+              ["nan", 20.431458]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "originCapsule",
+      "kind": "value",
+      "value": {
+        "bounds": ["nan", 7.0, 100.0, 60.0],
+        "current": [],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              ["nan", 37.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["nan", 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 48.05518],
+              ["nan", 38.200001],
+              ["nan", 42.4]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 64.752658],
+              ["nan", 55.81528],
+              ["nan", 61.9282]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 67.0],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 64.752658],
+              ["nan", 67.0],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 48.05518],
+              ["nan", 61.9282],
+              ["nan", 55.81528]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 42.4],
+              ["nan", 38.200001]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["nan", 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 25.94482],
+              ["nan", 35.799999],
+              ["nan", 31.6]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 9.247342],
+              ["nan", 18.18472],
+              ["nan", 12.0718]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 7.0],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 9.247342],
+              ["nan", 7.0],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 25.94482],
+              ["nan", 12.0718],
+              ["nan", 18.18472]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 31.6],
+              ["nan", 35.799999]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "originUneven",
+      "kind": "value",
+      "value": {
+        "bounds": ["nan", 7.0, 100.0, 60.0],
+        "current": [],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              ["nan", 37.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 67.0],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 67.0],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 67.0],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 67.0],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 67.0],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 67.0],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["nan", 22.286649]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 13.31494],
+              ["nan", 17.8849],
+              ["nan", 15.68407]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.749114],
+              ["nan", 10.72824],
+              ["nan", 8.6906]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 7.0],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 7.0],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 7.0],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 7.0],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "originPathEllipse",
+      "kind": "value",
+      "value": {
+        "bounds": ["nan", 7.0, 100.0, 60.0],
+        "current": ["nan", 37.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              ["nan", 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 53.568542],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 67.0],
+              ["nan", 53.568542]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 20.431458],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 7.0],
+              ["nan", 20.431458]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "sizeCircle",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, "nan", 60.0],
+        "current": ["nan", 37.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              ["nan", 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 53.568542],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 67.0],
+              ["nan", 53.568542]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 20.431458],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 7.0],
+              ["nan", 20.431458]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "sizeEllipse",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, "nan", 60.0],
+        "current": ["nan", 37.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              ["nan", 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 53.568542],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 67.0],
+              ["nan", 53.568542]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 20.431458],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 7.0],
+              ["nan", 20.431458]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "sizeCapsule",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, "nan", 60.0],
+        "current": [],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, "nan"]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", "nan"],
+              [5.0, "nan"],
+              [5.0, "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", "nan"],
+              ["nan", "nan"],
+              ["nan", "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 67.0],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", "nan"],
+              ["nan", 67.0],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", "nan"],
+              ["nan", "nan"],
+              ["nan", "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, "nan"],
+              [5.0, "nan"],
+              [5.0, "nan"]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", "nan"],
+              [5.0, "nan"],
+              [5.0, "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", "nan"],
+              ["nan", "nan"],
+              ["nan", "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 7.0],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", "nan"],
+              ["nan", 7.0],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", "nan"],
+              ["nan", "nan"],
+              ["nan", "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, "nan"],
+              [5.0, "nan"],
+              [5.0, "nan"]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "sizeUneven",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, "nan", 60.0],
+        "current": [5.0, 37.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 37.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 67.0],
+              [5.0, 67.0],
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 67.0],
+              [5.0, 67.0],
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 67.0],
+              [5.0, 67.0],
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 67.0],
+              [5.0, 67.0],
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 67.0],
+              [5.0, 67.0],
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 67.0],
+              [5.0, 67.0],
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 22.286649]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.749114, 13.31494],
+              [5.0, 17.8849],
+              [5.0, 15.68407]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [11.31494, 7.749114],
+              [6.6906, 10.72824],
+              [8.72824, 8.6906]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [20.286649, 7.0],
+              [13.68407, 7.0],
+              [15.8849, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 7.0],
+              [5.0, 7.0],
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 7.0],
+              [5.0, 7.0],
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 7.0],
+              [5.0, 7.0],
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "sizePathEllipse",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, "nan", 60.0],
+        "current": ["nan", 37.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              ["nan", 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 67.0],
+              ["nan", 53.568542],
+              ["nan", 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 67.0],
+              ["nan", 53.568542]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 20.431458],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 37.0],
+              ["nan", 7.0],
+              ["nan", 20.431458]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "continuousRadius",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, 100.0, 60.0],
+        "current": [105.0, 32.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [105.0, 32.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 51.713351]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [104.250886, 60.68506],
+              [105.0, 56.1151],
+              [105.0, 58.31593]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [98.68506, 66.250886],
+              [103.3094, 63.27176],
+              [101.27176, 65.3094]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [89.713351, 67.0],
+              [96.31593, 67.0],
+              [94.1151, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 67.0],
+              [5.0, 67.0],
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 67.0],
+              [5.0, 67.0],
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 67.0],
+              [5.0, 67.0],
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", "nan"],
+              [5.0, "nan"],
+              [5.0, "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", "nan"],
+              ["nan", "nan"],
+              ["nan", "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              ["nan", 7.0],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [105.0, 7.0],
+              [105.0, 7.0],
+              [105.0, 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [105.0, 7.0],
+              [105.0, 7.0],
+              [105.0, 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [105.0, 7.0],
+              [105.0, 7.0],
+              [105.0, 7.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "circularRadius",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, 100.0, 60.0],
+        "current": [105.0, 32.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [105.0, 32.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 57.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [95.0, 67.0],
+              [105.0, 62.522847],
+              [100.522847, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [5.0, 67.0],
+              [5.0, 67.0],
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, "nan"]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              ["nan", 7.0],
+              [5.0, "nan"],
+              ["nan", 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 7.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [105.0, 7.0],
+              [105.0, 7.0],
+              [105.0, 7.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b5cdc7f65a8de3c4ff9fde5ec5ed61ebfb89eeb216610072a78a0067e1360f9"
+}

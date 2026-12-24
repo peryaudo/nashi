@@ -13,10 +13,15 @@
       "kind": "sample",
       "value": [
         [1.0, 1.0, 1.0, 1.0],
-        [0.882353, 0.94902, 0.909804, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
         [0.098039, 0.6, 0.301961, 1.0],
         [0.098039, 0.6, 0.301961, 1.0]
       ]
+    },
+    {
+      "key": "changeAvailable",
+      "kind": "value",
+      "value": true
     },
     {
       "key": "step1Frames",
@@ -38,5 +43,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bef32c6072b4e47eb42c3a1a6be5690ec3389f430a8137bbdc4fc82e8ed58d0d"
+  "source_sha256": "371eb6d55230ba1a1b99fefa81d5f958a6f184212314bc0de8c43ac08d06f750"
 }

@@ -2,6 +2,99 @@
   "probe": "SwiftUI/ShapeKinds/stroked_style_circle_path",
   "records": [
     {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "bounds": [20.0, 2.0, 70.0, 70.0],
+        "current": [90.0, 37.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [80.0, 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [55.0, 62.0],
+              [80.0, 50.807119],
+              [68.807119, 62.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [30.0, 37.0],
+              [41.192881, 62.0],
+              [30.0, 50.807119]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [55.0, 12.0],
+              [30.0, 23.192881],
+              [41.192881, 12.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [80.0, 37.0],
+              [68.807119, 12.0],
+              [80.0, 23.192881]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [90.0, 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [55.0, 2.0],
+              [90.0, 17.670034],
+              [74.329966, 2.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [20.0, 37.0],
+              [35.670034, 2.0],
+              [20.0, 17.670034]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [55.0, 72.0],
+              [20.0, 56.329966],
+              [35.670034, 72.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [90.0, 37.0],
+              [74.329966, 72.0],
+              [90.0, 56.329966]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
       "key": "bounds",
       "kind": "value",
       "value": [20.0, 2.0, 70.0, 70.0]
@@ -14,15 +107,15 @@
     {
       "key": "winding",
       "kind": "value",
-      "value": [false, true, true, false, true, true, false, false]
+      "value": [false, true, true, false, true, true, false, false, true, true]
     },
     {
       "key": "evenOdd",
       "kind": "value",
-      "value": [false, false, false, false, true, true, false, false]
+      "value": [false, false, false, false, true, true, false, false, true, true]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0bde020a6fdb20879034dcb8499e340f6d9790f017abc61291a99c9817b069ff"
+  "source_sha256": "42fb388a80d97cac5e321023c0776b5a5e6b061a91fec33cee7d850337e6c9b5"
 }
