@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/Text/stack_spacing_row_biz",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size10",
+      "kind": "geometry",
+      "value": {
+        "after": [214.0, 441.0, 12.0, 20.0],
+        "before": [176.0, 441.0, 12.0, 20.0],
+        "stack": [176.0, 441.0, 50.0, 20.0],
+        "text": [196.0, 446.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "size20",
+      "kind": "geometry",
+      "value": {
+        "after": [219.0, 441.0, 12.0, 20.0],
+        "before": [171.0, 441.0, 12.0, 20.0],
+        "stack": [171.0, 441.0, 60.0, 20.0],
+        "text": [191.0, 441.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "size100",
+      "kind": "geometry",
+      "value": {
+        "after": [259.0, 441.0, 12.0, 20.0],
+        "before": [131.0, 441.0, 12.0, 20.0],
+        "stack": [131.0, 401.0, 140.0, 100.0],
+        "text": [151.0, 401.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "threeLines",
+      "kind": "geometry",
+      "value": {
+        "after": [219.0, 441.0, 12.0, 20.0],
+        "before": [171.0, 441.0, 12.0, 20.0],
+        "stack": [171.0, 421.0, 60.0, 60.0],
+        "text": [191.0, 421.0, 20.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6f4672b2ff5eaaca210c7a78e0f40e1a1c6e9ebeadd727b6accc1699a145d9e"
+}

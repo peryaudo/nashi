@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Text/stack_spacing_wrapped_liberation",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size20",
+      "kind": "geometry",
+      "value": {
+        "above": [195.0, 388.588867, 12.0, 20.0],
+        "below": [195.0, 493.411133, 12.0, 20.0],
+        "stack": [141.0, 388.588867, 120.0, 124.822266],
+        "text": [141.0, 415.160482, 120.0, 67.333333]
+      }
+    },
+    {
+      "key": "size40",
+      "kind": "geometry",
+      "value": {
+        "above": [195.0, 346.344401, 12.0, 20.0],
+        "below": [195.0, 535.655599, 12.0, 20.0],
+        "stack": [81.0, 346.344401, 240.0, 209.311198],
+        "text": [81.0, 379.48763, 240.0, 134.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f4538ed775f504776ee0388d09ead0599ed4e36acab7a6302760923e680b9d3"
+}
