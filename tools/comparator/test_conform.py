@@ -1474,6 +1474,143 @@ class Holdout(Case):
         self.assertFalse(judge.rates_diverge(counts(0, 10), counts(0, 0)))
 
 
+class NamedGaps(Case):
+    """The overfit rule's second difference (PROMPT.md §7.4, ADR-0339)."""
+
+    def rates(self, public_failing, holdout_failing=0, total=10):
+        for index in range(total):
+            self.tree.probe("M/A/p%d" % index, actual=2 if index < public_failing else 1)
+            self.tree.probe("M/A/h%d" % index, HOLDOUT, actual=2 if index < holdout_failing else 1)
+
+    def gaps(self, *names, path=("docs", "known-gaps", "M", "A.md")):
+        self.tree.write(self.tree.path(*path), "".join("- `%s` waits.\n" % name for name in names))
+
+    def overfit(self):
+        report = judge.run(self.tree.root, holdout=True, write=False)
+        self.assertEqual(report.ok(), False)  # a failing probe fails a run by itself
+        return report.overfit
+
+    def test_a_public_rate_above_the_holdouts_fails_with_and_without_named_gaps(self):
+        self.rates(1, holdout_failing=5)
+        self.assertEqual(self.overfit(), ["M/A"])
+        self.gaps("p0")
+        self.assertEqual(self.overfit(), ["M/A"])
+
+    def test_a_lower_public_rate_passes_by_its_named_gaps(self):
+        self.rates(3)
+        self.gaps("p0", "M/A/p1", "p2")
+        self.assertEqual(self.overfit(), [])
+        code, data = self.tree.json("--holdout")
+        self.assertEqual((code, data["overfit"], data["areas"]["M/A"]["public"]["total"]), (1, [], 10))
+        out = self.tree.conform("--holdout")[1]
+        self.assertNotIn("OVERFIT", out)
+        self.assertIn("M/A: public 7/10 PASS (3 FAIL); holdout 10/10 PASS\n", out)
+        gate = self.tree.conform(*GATE)[1]
+        self.assertIn("GATE M/A: 3 public and 0 holdout probes do not pass", gate)
+        self.assertNotIn("differ", gate)
+
+    def test_a_lower_public_rate_no_gap_explains_fails(self):
+        self.rates(3)
+        self.assertEqual(self.overfit(), ["M/A"])
+        self.assertIn("OVERFIT M/A: the public and holdout pass rates differ by more than 10 points\n",
+                      self.tree.conform("--holdout")[1])
+        self.assertIn("GATE M/A: the public and holdout pass rates differ", self.tree.conform(*GATE)[1])
+
+    def test_gaps_that_explain_only_in_part_fail(self):
+        self.rates(5)
+        self.gaps("p0")
+        self.assertEqual(self.overfit(), ["M/A"])
+
+    def test_a_passing_quarantined_or_holdout_probe_that_is_named_changes_nothing(self):
+        self.rates(3, holdout_failing=0)
+        self.tree.probe("M/A/q", actual=2)
+        self.tree.quarantine("M/A/q")
+        self.gaps("p9", "p8", "p7", "q", "h0", "h1", "h2")
+        self.assertEqual(self.overfit(), ["M/A"])
+
+    def test_an_entry_of_the_shared_file_counts_only_for_its_area(self):
+        self.rates(2)
+        shared = ("docs", "known-gaps.md")
+        self.gaps("p0", "p1", path=shared)
+        self.assertEqual(self.overfit(), ["M/A"])
+        self.gaps("M/A: p0 p1", path=shared)
+        self.assertEqual(self.overfit(), [])
+        self.gaps("M/A/p0", "M/A/p1", path=shared)
+        self.assertEqual(self.overfit(), [])
+        self.gaps("M/B/p0", "M/B/p1", path=shared)
+        self.assertEqual(self.overfit(), ["M/A"])
+
+    def test_the_first_difference_stands_where_no_judged_public_probe_is_left(self):
+        self.rates(3, total=3)
+        self.gaps("p0", "p1", "p2")
+        self.assertEqual(self.overfit(), ["M/A"])
+
+    def test_a_gaps_file_that_cannot_be_trusted_stops_a_run_with_the_holdout(self):
+        self.rates(0)
+        path = self.tree.path("docs", "known-gaps", "M", "A.md")
+
+        def stopped():
+            self.unusable("cannot be read as a file of known gaps", ("--holdout",), GATE)
+            self.assertEqual(self.tree.conform()[0], 0)
+
+        os.makedirs(path)
+        stopped()
+        os.rmdir(path)
+        for make in (lambda: os.mkfifo(path), lambda: os.symlink("nowhere", path)):
+            make()
+            stopped()
+            os.remove(path)
+        with open(path, "wb") as f:
+            f.write(b"\xff")
+        stopped()
+        os.remove(path)
+        self.tree.write(self.tree.path("docs", "known-gaps", "M", "a.md"), "")
+        stopped()
+
+    def test_no_verdict_changes_where_the_public_rate_is_not_the_lower(self):
+        counts = lambda passed, total: dict(judge.empty_counts(), total=total, **{"pass": passed})
+        changed = 0
+        for n2 in range(13):
+            for p2 in range(n2 + 1):
+                held = counts(p2, n2)
+                for n1 in range(31):
+                    for p1 in range(n1 + 1):
+                        public = counts(p1, n1)
+                        first = judge.rates_diverge(public, held)
+                        for named in range(n1 - p1 + 1):
+                            fails = judge.overfit(public, held, named)
+                            if fails != first:
+                                changed += 1
+                                self.assertTrue(first and p1 * n2 < p2 * n1, (p1, n1, p2, n2, named))
+        self.assertGreater(changed, 0)
+
+    def test_a_landing_seals_which_difference_exceeded(self):
+        self.rates(3)
+        self.gaps("p0", "p1", "p2")
+        changed = runpy.run_path(CONFORM)["changed"]
+        session = SimpleNamespace(results=self.tree.results, close=lambda: None)
+
+        def run(landing, code):
+            before = self.tree.files()
+            out = io.StringIO()
+            args = SimpleNamespace(changed="M", smoke=None, area="M/A")
+            with unittest.mock.patch.dict(os.environ, {"NASHI_LANDING_HOLDOUT_REPORT": landing}), \
+                    unittest.mock.patch.dict(changed.__globals__, {"run_probes": lambda *args: (session, None)}), \
+                    redirect_stdout(out):
+                self.assertEqual(changed(args, self.tree.root), code)
+            self.assertNotIn("holdout-names", out.getvalue())
+            written = {name: data for name, data in self.tree.files().items() if name not in before}
+            self.assertTrue(all(name.startswith("conformance/holdout/.holdout-names-overfit-") for name in written), written)
+            return out.getvalue(), list(written.values())
+
+        self.assertEqual(run("0", 0)[1], [])
+        passed, sealed = run("1", 0)
+        self.assertEqual(sealed, [b"M/A: public 7/10, 3 named gaps, holdout 10/10; only the first difference exceeds\n"])
+        self.assertNotIn("OVERFIT", passed)
+        self.gaps("p0")
+        self.assertEqual(run("1", 1)[1], [b"M/A: public 7/10, 1 named gaps, holdout 10/10; both differences exceed\n"])
+
+
 class Recording(Case):
     def test_passing_probes_are_listed_sorted(self):
         for probe_id, actual in (("M/B/z", 1), ("M/A/b", 1), ("M/A/a", 1), ("M/A/fails", 2)):

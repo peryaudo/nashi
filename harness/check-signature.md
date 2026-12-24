@@ -168,6 +168,21 @@ to compare probe identities across landings and passes the path only to
 the probe author for repair. Missing or malformed reports stop the flow.
 The run record never copies the sealed report.
 
+## Sealed overfit records
+
+During a landing, when the pass rates of the item's area differ by more than
+10 points with every public probe counted, `tools/conform` creates a fresh
+ignored file `conformance/holdout/.holdout-names-overfit-*.txt`, under the
+rules above for names and file kinds. It holds one line:
+
+```text
+<Module>/<Area>: public <passed>/<judged>, <n> named gaps, holdout <passed>/<judged>; <which>
+```
+
+`<which>` is `both differences exceed`, which fails the check, or
+`only the first difference exceeds`, which does not. No output names the
+file, and no tool of the flow reads it.
+
 ## Flaky test list
 
 `harness/flaky-tests.txt` is a regular UTF-8 file. Each entry is the

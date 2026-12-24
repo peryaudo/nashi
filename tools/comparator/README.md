@@ -388,8 +388,18 @@ exit 1. Any other outcome leaves the claimed coverage unverified.
 - **`--ratchet`**: every listed probe, public and holdout, must exist and pass unless quarantined.
 - **`--gate --holdout --filter <Module>/<Area>`** (PROMPT.md §4.2, §7.4): the area has at least
   one public and one holdout probe, every non-quarantined probe of it passes, its pass rates are
-  within 10 points, and the ratchet holds over the whole tree. A set whose probes are all
+  within 10 points by the overfit rule below, and the ratchet holds over the whole tree. A set whose probes are all
   quarantined verifies nothing and has no pass rate to compare, so it closes the gate too.
+- **The overfit rule** (PROMPT.md §7.4, ADR-0339), in every run that judges both sets: an area
+  fails when its public and holdout pass rates over the judged probes differ by more than 10
+  points both as they are and without the public probes that do not pass and that the area's
+  gaps are named by. Those are the probes an entry of `docs/known-gaps/<Module>/<Area>.md`, or
+  an entry of `docs/known-gaps.md` for the area, names, read from the tree that is judged; what
+  is an entry is `judge.gap_entries`, which `probe-repairs.py` uses too. An area with no judged
+  public probe left is judged by the first difference alone. A gaps file that is not a regular
+  UTF-8 file, or that has another spelling in another case, ends a run that judges both sets
+  with exit code 2. Nothing printed says which difference decided; a landing writes that to a
+  sealed record (`harness/check-signature.md`, "Sealed overfit records").
 - **`--gate --holdout --baseline --filter <Module>/<Area>`** (PROMPT.md §7.6): the gate
   of an area whose module has no target in `Package.swift` or in the Nashi target build
   inventory (`harness/target_modules.py`). It differs from the gate above in one condition: instead of

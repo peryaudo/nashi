@@ -72,6 +72,15 @@ class Baseline(Case):
         return out
 
 
+class NamedGaps(Baseline):
+    def test_named_gaps_open_a_gate_the_first_difference_alone_closes(self):
+        for index in range(3):
+            self.tree.probe("M/A/p%d" % index, actual=2)
+        self.closed("M/A: the public and holdout pass rates differ by more than 10 points")
+        self.tree.write(self.tree.path("docs", "known-gaps", "M", "A.md"), "- `p0` `p1` `p2` wait.\n")
+        self.opened()
+
+
 class Opens(Baseline):
     def test_open_when_everything_passes(self):
         self.opened()

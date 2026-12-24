@@ -16,7 +16,6 @@ import judge
 COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*")
 TRAILER = "Probe-Repair-Record"
-KNOWN_GAPS = ("docs", "known-gaps.md")
 
 
 def git(*args):
@@ -209,23 +208,12 @@ def paths_changed(before, after, *paths):
 
 @lru_cache(maxsize=None)
 def gap_blocks(revision, path):
-    text = optional_list(revision, path)
-    # Top-level bullets, table rows and paragraphs can each carry a reason.
-    return re.split(r"\n(?=[-+*] |\d+[.)] |[|#])|\n[ \t]*\n", text)
+    return judge.gap_blocks(optional_list(revision, path))
 
 
 def gap_entries(revision, probe):
-    area, name = probe.rsplit("/", 1)
-    full_id = rf"(?<![\w/]){re.escape(probe)}(?![\w/])"
-    short_id = rf"(?<![\w/]){re.escape(name)}(?![\w/])"
-    area_id = rf"(?<![\w/]){re.escape(area)}(?:Varying|Quarantined)?(?![\w/])"
-    legacy = [entry.strip() for entry in gap_blocks(revision, KNOWN_GAPS)
-              if re.search(full_id, entry) or re.search(area_id, entry) and re.search(short_id, entry)]
-    module, area_name = area.split("/")
-    path = ("docs", "known-gaps", module, area_name + ".md")
-    local = [entry.strip() for entry in gap_blocks(revision, path)
-             if re.search(full_id, entry) or re.search(short_id, entry)]
-    return sorted(legacy + local)
+    local = judge.area_gaps_file(judge.area_of(probe))
+    return judge.gap_entries(probe, gap_blocks(revision, judge.KNOWN_GAPS), gap_blocks(revision, local))
 
 
 def repair_explanations(base, commit, covered):

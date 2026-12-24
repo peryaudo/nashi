@@ -705,6 +705,51 @@ def check_baseline(root, prefix):
         raise ConformError("--baseline is refused: %s is built for the Nashi target, so %s is judged by the gate without --baseline" % (module, prefix))
 
 
+KNOWN_GAPS = ("docs", "known-gaps.md")
+
+
+def area_gaps_file(area):
+    module, name = area.split("/")
+    return ("docs", "known-gaps", module, name + ".md")
+
+
+def gap_blocks(text):
+    # Top-level bullets, table rows and paragraphs can each carry a reason.
+    return re.split(r"\n(?=[-+*] |\d+[.)] |[|#])|\n[ \t]*\n", text)
+
+
+def gap_entries(probe_id, shared, local):
+    """The entries that name `probe_id`, of the blocks of docs/known-gaps.md (`shared`, where an
+    entry is for an area only if it says so) and of its area's gaps file (`local`)."""
+    area, name = probe_id.rsplit("/", 1)
+    full_id = rf"(?<![\w/]){re.escape(probe_id)}(?![\w/])"
+    short_id = rf"(?<![\w/]){re.escape(name)}(?![\w/])"
+    area_id = rf"(?<![\w/]){re.escape(area)}(?:Varying|Quarantined)?(?![\w/])"
+    found = [entry.strip() for entry in shared
+             if re.search(full_id, entry) or re.search(area_id, entry) and re.search(short_id, entry)]
+    found += [entry.strip() for entry in local if re.search(full_id, entry) or re.search(short_id, entry)]
+    return sorted(found)
+
+
+def tree_gap_blocks(root, parts):
+    """The blocks of a gaps file of the tree that is judged; a file that is not there has none."""
+    try:
+        if other_spelling(root, parts):
+            raise ValueError("another entry on its path differs from it only in case")
+        text = read_text(root, parts)
+    except (OSError, ValueError) as error:
+        raise ConformError("%s cannot be read as a file of known gaps: %s" % ("/".join(parts), error))
+    return [] if text is None else gap_blocks(text)
+
+
+def named_gaps(root, area, entries):
+    """How many of the public probes among `entries` of `area` do not pass and are named as gaps."""
+    shared, local = tree_gap_blocks(root, KNOWN_GAPS), tree_gap_blocks(root, area_gaps_file(area))
+    return sum(1 for e in entries
+               if e["set"] == PUBLIC and area_of(e["id"]) == area and e["result"] not in (PASS, QUARANTINED)
+               and gap_entries(e["id"], shared, local))
+
+
 def empty_counts():
     counts = {"total": 0}
     counts.update((result.lower(), 0) for result in RESULTS)
@@ -732,12 +777,23 @@ def rates_diverge(public, holdout):
     return abs(public["pass"] * n2 - holdout["pass"] * n1) * 100 > OVERFIT_POINTS * n1 * n2
 
 
+def overfit(public, holdout, named):
+    """The overfit rule (PROMPT.md §7.4, ADR-0339): the rates diverge, and still do without the
+    `named` public probes, those that do not pass and are named as gaps. Where that leaves no
+    judged public probe the first difference stands."""
+    if not rates_diverge(public, holdout):
+        return False
+    left = dict(public, total=public["total"] - named)
+    return judged(left) == 0 or rates_diverge(left, holdout)
+
+
 class Report:
     def __init__(self):
         self.entries = []            # {"id", "set", "result", "details"}
         self.areas = {}              # area -> {set: counts}
         self.ratchet = []            # {"id", "set", "result", "details"} for listed probes that do not pass
-        self.overfit = []            # areas whose public and holdout pass rates diverge
+        self.overfit = []            # areas the overfit rule fails (`overfit`)
+        self.sealed_rates = []       # of areas whose rates diverge with every probe counted; never printed
         self.gate = []               # reasons the gate is closed
         self.listed = 0              # size of the lists the ratchet was checked against
         self.problems = []           # anything else that makes the run fail
@@ -862,8 +918,14 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
         for area in report.areas:
             for kind in sets:
                 report.areas[area][kind] = count(e for e in report.entries if e["set"] == kind and area_of(e["id"]) == area)
-            if holdout and rates_diverge(report.areas[area][PUBLIC], report.areas[area][HOLDOUT]):
-                report.overfit.append(area)
+            if holdout:
+                public, held = report.areas[area][PUBLIC], report.areas[area][HOLDOUT]
+                named = named_gaps(root, area, report.entries)
+                fails = overfit(public, held, named)
+                if fails:
+                    report.overfit.append(area)
+                if rates_diverge(public, held):
+                    report.sealed_rates.append({"area": area, "public": public, "holdout": held, "named": named, "fails": fails})
 
     # The ratchet (§2.3.4): a listed probe must still exist and pass, unless it is quarantined.
     everywhere = mode in ("ratchet", "gate")

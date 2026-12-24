@@ -1384,18 +1384,38 @@ def same_as_serial(args, root):
     return 0 if not differs else 1
 
 
+OVERFIT_RECORD_PREFIX = ".holdout-names-overfit-"
+
+
 def landing_holdout_report(root, report):
     """Write the private list described in harness/check-signature.md, version 1."""
     ids = sorted({v["id"] for v in report.ratchet if v["set"] == judge.HOLDOUT})
     if not ids or os.environ.get("NASHI_LANDING_HOLDOUT_REPORT") != "1":
         return None
+    return sealed_file(root, HOLDOUT_REPORT_PREFIX, "\n".join(ids) + "\n")
+
+
+def landing_overfit_record(root, report):
+    """Write the private record of harness/check-signature.md, "Sealed overfit records": which of
+    the two differences exceeded. Nothing printed refers to it."""
+    if os.environ.get("NASHI_LANDING_HOLDOUT_REPORT") != "1":
+        return
+    for rates in report.sealed_rates:
+        public, held = rates["public"], rates["holdout"]
+        sealed_file(root, OVERFIT_RECORD_PREFIX, "%s: public %d/%d, %d named gaps, holdout %d/%d; %s\n" % (
+            rates["area"], public["pass"], judge.judged(public), rates["named"], held["pass"], judge.judged(held),
+            "both differences exceed" if rates["fails"] else "only the first difference exceeds"))
+
+
+def sealed_file(root, prefix, text):
+    """A fresh ignored file beside the holdout; returns its path from the root."""
     directory = Path(root) / HOLDOUT_REPORT_DIR
     if not directory.is_dir() or directory.is_symlink() or directory.parent.is_symlink():
         raise judge.ConformError("invalid holdout landing report directory")
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory,
-                                     prefix=HOLDOUT_REPORT_PREFIX, suffix=HOLDOUT_REPORT_SUFFIX,
+                                     prefix=prefix, suffix=HOLDOUT_REPORT_SUFFIX,
                                      delete=False) as sealed:
-        sealed.write("\n".join(ids) + "\n")
+        sealed.write(text)
     return f"{HOLDOUT_REPORT_DIR}/{Path(sealed.name).name}"
 
 
@@ -1403,7 +1423,7 @@ def changed(args, root):
     """--changed: the probes' part of `make check`. For each module named, and for each area of
     --smoke's list, one run of its public and holdout probes, built by themselves, and on its
     results: no listed probe under it may have stopped passing, and --area, when it is under it,
-    may not have public and holdout pass rates more than 10 points apart. Then the regression
+    may not fail the overfit rule (judge.overfit). Then the regression
     cases of the modules named. A landing also gets a sealed report of the failed holdout IDs."""
     prefixes = sorted(module_names(args.changed)) if args.changed else []
     modules = list(prefixes)
@@ -1427,6 +1447,8 @@ def changed(args, root):
         finally:
             session.close()
         report.overfit = [area for area in report.overfit if area == args.area]
+        report.sealed_rates = [rates for rates in report.sealed_rates if rates["area"] == args.area]
+        landing_overfit_record(root, report)
         report.entries = [entry for entry in report.entries if entry["result"] == judge.PASS]
         total = {kind: sum(counts[kind]["total"] for counts in report.areas.values() if kind in counts) for kind in (judge.PUBLIC, judge.HOLDOUT)}
         report.areas = {}
