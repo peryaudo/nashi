@@ -44,7 +44,10 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
   bounded, redacted diagnostic in `forPlanner.reason`. Every other
   rebase error ends `stuck` with the diagnostic in `reason`.
 - `conflict-limit` means the run reached four rebases requiring owners
-  across Start, pre-landing lints and landing (ADR-0105). The dispatcher parks the branch, records `requeued` and leaves
+  across Start, pre-landing lints and landing (ADR-0105). A rebase whose
+  every conflict was in [record files](land-result.md#a-passed-check-kept-through-a-conflict-in-record-files)
+  is not one of the four; ten of those in one run end it the same way
+  (ADR-0340). The dispatcher parks the branch, records `requeued` and leaves
   the backlog line and missing-result count unchanged. The next run can
   start after the normal retry hold with a fresh conflict count.
 
@@ -229,8 +232,9 @@ to the area directory.
 
 The flow checks for markers, stages the resolutions, verifies the index
 has no unmerged paths, and continues the rebase. Later stops repeat the
-same steps. A rebase requiring owners counts once toward ADR-0105
-regardless of the number of stops. A Start conflict invalidates the
+same steps. A rebase requiring owners counts once regardless of the number
+of stops: toward the ten of record files if every conflicted path of it is
+one, else toward the four of ADR-0105. A Start conflict invalidates the
 resume checkpoint, so area and baseline flows run Oracle. A Start rebase
 that restores goldens also requests their areas. If a rebase during
 pre-landing lints or landing restores judged files, the flow requests the

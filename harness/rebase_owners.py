@@ -9,6 +9,7 @@ from pathlib import Path
 
 from flow_common import AREA, HoldoutAnswer, compact, parsed, work_error
 from rebase_forms import rebase_read_examples
+from record_files import is_record
 
 ROLES = ("spec-author", "probe-author", "implementer")
 GOLDEN_AREA = re.compile(r"conformance/goldens/(?:_holdout/)?(" + AREA + r")/")
@@ -202,7 +203,8 @@ def resolve(driver, root, item, error, report):
         except OSError:
             raise error("could not inspect conflict markers in " + display(paths)) from None
 
-    counted = False
+    counted = None
+    outside = False
     worked = None
     restored_areas = None
     available = ROLES if item.kind in ("area", "baseline") else ROLES[1:]
@@ -249,9 +251,17 @@ def resolve(driver, root, item, error, report):
                 restored_areas.update(match[1] for path in mechanical if (match := GOLDEN_AREA.match(path)))
 
             resolved = [path for owned in groups.values() for path in owned]
-            if resolved and not counted:
-                item.count_conflict()
-                counted = True
+            # One rebase counts once: with the record files alone, or else toward the four.
+            outside = outside or not all(map(is_record, paths))
+            if counted != "other" and (resolved or counted):
+                if outside:
+                    if counted == "record":
+                        item.record_conflicts -= 1
+                    counted = "other"
+                    item.count_conflict()
+                elif not counted:
+                    counted = "record"
+                    item.count_record_conflict()
 
             widths = {}
             if resolved:

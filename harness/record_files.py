@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""The record files, the one list of them, and the check that nothing built or judged reads one
+(harness/land-result.md, "A passed check kept through a conflict in record files"; ADR-0340).
+
+A conflict in these files alone does not undo a landing's passed `make check`, so no build, unit
+test, probe or `tools/conform` may read one. `harness/record_files.py --check` looks for their names
+in the text of everything these read, outside comments, and in the targets of the symbolic links
+there.
+"""
+import io
+import os
+import re
+import subprocess
+import sys
+import tokenize
+
+FILES = ("DECISIONS.md", "THIRD_PARTY_NOTICES.md", "NOTICE")
+DIRECTORY = "docs/"
+# Known gaps are read by the overfit rule (ADR-0339).
+NOT_RECORDS = ("docs/known-gaps/", "docs/known-gaps.md")
+
+# What builds, unit tests, probes and tools/conform read: these trees and files of the repository.
+READERS = re.compile(
+    r"(?:Sources|Tests|ThirdParty|toolchain|conformance/probes|conformance/ProbeKit|oracle/OracleHost"
+    r"|tools/comparator|tools/api-usage|tools/swift-decls|tools/jpeg-flow|apps)/"
+    r"|(?:Package\.(?:swift|resolved)|Makefile|nashi|nashi_notifications\.py|dev"
+    r"|tools/(?:build|build-harfbuzz|gen-registry|conform|app-scenario)"
+    r"|harness/(?:env\.sh|limited|checkout_env\.py|target_modules\.py))\Z")
+# The named exceptions, each a mention by which no build, test or judgment depends on the file's text.
+ALLOWED = {
+    # `tools/conform --retract`, which no check runs, asks DECISIONS.md whether the decision that
+    # allows a retraction is recorded (ADR-0342).
+    ("tools/comparator/retract.py", "DECISIONS.md"),
+    # A rule of where a comment's source may be found, and its test text: no memo is opened.
+    ("tools/swift-decls/Sources/SwiftDeclsCore/Declarations.swift", "docs/spec/"),
+    ("tools/swift-decls/Tests/SwiftDeclsTests.swift", "docs/spec"),
+    ("tools/swift-decls/Tests/SwiftDeclsTests.swift", "docs/spec/Combine/Sink.md"),
+    # The default output of the API usage tally, which its check reads (tools/check, API_USAGE).
+    ("tools/api-usage/Sources/ApiUsageCore/Command.swift", "docs/api-usage.md"),
+    # A domain name, and relative URLs that no file system is asked about.
+    ("ThirdParty/effective-tld-names/EffectiveTLDNames.swift", "docs/"),
+    ("conformance/probes/UIKit/UIApplication/can_open_relative_path.swift", "docs/readme.txt"),
+    ("conformance/probes/UIKit/UIApplication/open_relative_path.swift", "docs/readme.txt"),
+}
+# Report generators that no build, unit test or probe runs, and tests of the comparator that write
+# files of these names into trees of their own.
+NOT_READERS = re.compile(r"tools/api-usage/(?:report|first-app)\Z|tools/(?:comparator|api-usage/Tests)/test_[\w-]+\.py\Z")
+# Documents, which say the names and read nothing.
+PROSE = re.compile(r"\.(?:md|txt|tsv)\Z|(?:^|/)(?:LICENSE|NOTICE|COPYING)[^/]*\Z")
+
+NAME = re.compile(
+    r"(?<![\w/.-])(?:(?:\.\./|\./)*)(?P<path>docs(?=/)/[\w./-]*|DECISIONS\.md|THIRD_PARTY_NOTICES\.md|NOTICE(?![\w.-]))"
+    r"""|(?P<part>["']docs["'])(?!\s*,\s*["']known-gaps)""")
+# A string, or a comment to take out of a line of a C-like or of a shell-like file.
+C_LIKE = re.compile(r"\.(?:swift|c|h|m|mm|cc|cpp|hh|hpp|hxx|inc|metal|modulemap)\Z")
+C_PARTS = re.compile(r"""(\"""(?s:.*?)\"""|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|//[^\n]*|/\*(?s:.*?)(?:\*/|\Z)""")
+HASH_LIKE = re.compile(r"(?:\.(?:sh|yml|yaml|cmake)|(?:^|/)Makefile)\Z")
+HASH_PARTS = re.compile(r"""("(?:\\.|[^"\\])*"|'[^']*')|(?<!\S)#.*""")
+
+
+def is_record(path):
+    if path in FILES:
+        return True
+    return path.startswith(DIRECTORY) and not path.startswith(NOT_RECORDS)
+
+
+def code_lines(path, data):
+    """(number, text) of the lines, without their comments."""
+    if path.endswith(".py") or data.startswith(b"#!/usr/bin/env python3"):
+        try:
+            tokens = list(tokenize.tokenize(io.BytesIO(data).readline))
+        except (tokenize.TokenError, SyntaxError):
+            tokens = None
+        if tokens is not None:
+            kept, previous = {}, tokenize.NEWLINE
+            for token in tokens:
+                # A string that is a whole statement is a docstring.
+                docstring = token.type == tokenize.STRING and previous in (
+                    tokenize.NEWLINE, tokenize.NL, tokenize.INDENT, tokenize.DEDENT, tokenize.ENCODING)
+                if token.type not in (tokenize.COMMENT, tokenize.ENCODING) and not docstring:
+                    kept.setdefault(token.start[0], []).append(token.string)
+                if token.type != tokenize.COMMENT:
+                    previous = token.type
+            return [(number, " ".join(strings)) for number, strings in sorted(kept.items())]
+    parts = C_PARTS if C_LIKE.search(path) else None
+    if HASH_LIKE.search(path) or re.match(rb"#!.*\b(?:ba)?sh\b", data):
+        parts = HASH_PARTS
+    text = data.decode("utf-8", "replace")
+    if parts is not None:
+        # A comment goes and its line ends stay, so that the numbers stay.
+        text = parts.sub(lambda match: match[1] or "\n" * match[0].count("\n"), text)
+    return list(enumerate(text.split("\n"), 1))
+
+
+def mentions(text):
+    """The record paths a line of code names."""
+    for match in NAME.finditer(text):
+        if match["part"]:
+            yield DIRECTORY
+        elif match["path"].startswith(DIRECTORY):
+            path = match["path"].rstrip(".")
+            # "docs/known-gaps" alone is the directory that is no record.
+            if is_record(path) and path + "/" not in NOT_RECORDS:
+                yield path
+        else:
+            yield match["path"]
+
+
+def readers(root):
+    """Every mention of a record file in what is built or judged, as "path:line: names <file>"."""
+    listed = subprocess.run(["git", "-C", root, "ls-files", "-z", "--stage"], check=True,
+                            capture_output=True).stdout.split(b"\0")[:-1]
+    found = []
+    for entry in listed:
+        meta, _, raw = entry.partition(b"\t")
+        path = os.fsdecode(raw)
+        mode = meta.split()[0]
+        if not READERS.match(path) or NOT_READERS.match(path) or mode == b"160000":
+            continue
+        full = os.path.join(root, path)
+        if mode == b"120000":
+            target = os.path.relpath(os.path.realpath(full), os.path.realpath(root))
+            if is_record(target) or is_record(target + "/"):
+                found.append(f"{path}: links to {target}")
+            continue
+        if PROSE.search(path):
+            continue
+        with open(full, "rb") as stream:
+            data = stream.read()
+        if b"\0" in data or not any(word in data for word in (b"docs", b"DECISIONS", b"NOTICE")):
+            continue
+        for number, text in code_lines(path, data):
+            for name in mentions(text):
+                if (path, name) not in ALLOWED:
+                    found.append(f"{path}:{number}: names {name}")
+    return found
+
+
+def main():
+    if sys.argv[1:] != ["--check"]:
+        sys.exit("usage: harness/record_files.py --check")
+    root = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+    try:
+        found = readers(root)
+    except (OSError, subprocess.CalledProcessError) as error:
+        print(f"record-files: cannot look for readers: {error}", file=sys.stderr)
+        return 3
+    for line in found:
+        print(f"record-files: {line}, a record file (harness/record_files.py)")
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

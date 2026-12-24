@@ -38,6 +38,37 @@ A merged landing records main's new commit among the
 build is the one the landing saw succeed. `built_record` is a diagnostic
 about that record; it does not change the status.
 
+## A passed check kept through a conflict in record files
+
+The record files are `DECISIONS.md`, `THIRD_PARTY_NOTICES.md`, `NOTICE` and
+`docs/` without `docs/known-gaps/` and `docs/known-gaps.md`
+(`harness/record_files.py`, the one list of them; ADR-0340). `api-docs/` is
+not one. `harness/record_files.py --check`, a lint of every `make check`,
+fails when something a build, unit test, probe or `tools/conform` reads
+names one of them outside a comment. Its exceptions are listed in the file
+with their reasons. A file that has such a reader leaves the list.
+
+When `make check` passes, the landing records the tip, and the main under
+it, in `nashi-passed.json` of the worktree's git directory (version 1 of the
+record is `PASSED_FIELDS` of `harness/land`). Every rebase `harness/land`
+and `harness/preland-lints` run afterwards notes whether it started from the
+tip that stands for the checked one, whether it stopped, and whether it
+stopped outside the record files. Once a rebase has stopped, the next
+landing computes, in the object database and apart from the worktree, the
+tree that rebasing the checked tip onto the main under HEAD gives, each stop
+in record files settled as git's merge left it. The check is kept when HEAD
+equals that tree outside the record files (`BACKLOG.md` equals main's) by
+content, mode and the set of paths. The landing then runs
+`make check-records` in place of `make check`: the lints of `tools/check`,
+the self-tests that read record files where that check would select the
+self-tests, and the API usage check when the item changes
+`docs/api-usage.md`. The build of the tip that is landed applies as above.
+Otherwise, and when `make check-records` fails, `make check` runs.
+
+A report of a landing that came to this choice has `judged: {way, why}`.
+`way` is `kept` or `checked`; `why` is one sentence: what stood for the
+passed check, or why the whole check ran.
+
 For `dirty`, `paths` is a nonempty array of distinct worktree-relative
 paths. It includes staged and unstaged changes, both sides of moves and
 individual untracked files that Git does not ignore. The boolean

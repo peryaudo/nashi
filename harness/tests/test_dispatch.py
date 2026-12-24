@@ -48,7 +48,7 @@ COPIED = ["harness/origin_worktrees.py", "harness/run_reaper.py", "harness/long_
           "harness/flaky_tests.py", "harness/flaky_observations.py", "harness/flaky",
           "tools/comparator/judge.py", "tools/comparator/compare.py", "tools/comparator/probe-repairs.py",
           "harness/failure-origin", "harness/built_main.py", "harness/holdout-names-check", "harness/holdout_names.py", "harness/long_run_client.py",
-          "harness/preland-lints", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
+          "harness/preland-lints", "harness/record_files.py", "harness/rebase_owners.py", "harness/rebase_forms.py", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py", ".claude/hooks/codex.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 NAME_LINT = "harness/holdout-names-check"
 REPAIR_LINT = "tools/claudemd-check"
@@ -426,7 +426,7 @@ class Scratch(ScratchDirectory):
         write(os.path.join(self.root, "tools/load"), "#!/bin/sh\necho '{\"room\": true}'\n", 0o755)
         write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho 'not due'\n", 0o755)
         write(os.path.join(self.root, "tools/conform"), '#!/bin/sh\n[ "$*" = "--goldens" ] || [ "$*" = "--target-areas" ]\n', 0o755)
-        write(os.path.join(self.root, "Makefile"), "build:\n\ttrue\ncheck:\n\ttrue\n")
+        write(os.path.join(self.root, "Makefile"), "build:\n\ttrue\ncheck:\n\ttrue\ncheck-records:\n\ttrue\n")
         write(os.path.join(self.root, "conformance/probes/Foundation/Demo/p.swift"), "// probe\n")
         write(Path(self.root, "conformance/holdout/.keep"), "")
         write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n\n%s\n" % LINE)
@@ -6174,6 +6174,25 @@ exit 2
         self.assertEqual((result["status"], result["reason"]),
                          ("conflict-limit", "four rebase conflicts in one run"))
         self.assert_route(self.clean + (self.owner_step + self.review + self.land) * 3)
+
+    record = {"moveMain": ["docs/record.md"]}
+
+    def test_conflicts_in_record_files_alone_do_not_count_toward_the_four(self):
+        both = {"moveMain": ["Sources/owned.txt", "docs/record.md"]}
+        result = self.run_item([self.record] * 4 + [both] * 3)
+        self.assertEqual(result["status"], "landed", result)
+
+    def test_a_conflict_beside_a_record_file_counts_toward_the_four(self):
+        both = {"moveMain": ["Sources/owned.txt", "docs/record.md"]}
+        result = self.run_item([both] * 4)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("conflict-limit", "four rebase conflicts in one run"))
+
+    def test_ten_conflicts_in_record_files_alone_reach_their_own_limit(self):
+        result = self.run_item([self.record] * 10)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("conflict-limit", "ten rebase conflicts in record files alone in one run"))
+        self.assert_route(self.clean + (self.owner_step + self.review + self.land) * 9)
 
     # harness/land-result.md, version 1. Both item kinds run the real dirty check.
     def test_dirty_work_is_committed_and_reviewed_before_landing(self):

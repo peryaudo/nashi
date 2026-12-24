@@ -15,6 +15,9 @@ runs in its own phase after the other checks, including API usage. Any number of
 runs may execute at once, one in each worktree. Prints the seconds and the machine's CPU
 utilization of each phase, and writes them to .build/check-phases.json, which harness/land reads.
 
+`tools/check --records` (`make check-records`) runs the checks that read a record file alone,
+which harness/land does where a passed check still stands (harness/land-result.md).
+
 Every selected test runs. A unit-test or tool self-test command that exits 1 with named failing
 cases passes as quarantined when every case is listed in harness/flaky-tests.txt. Lints, build,
 probes and hook tests are protected. Main adds entries through the flaky loop, and only the
@@ -48,7 +51,7 @@ BASH_CHECK = "bash -n "
 INTEGRITY, LICENSE, SIMILARITY = PRELAND_LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 LINT = ["harness/adr-purpose", "tools/claudemd-check", INTEGRITY, LICENSE, "tools/hook-test", "tools/gen-registry --check",
         "tools/conform --target-areas", "tools/api-docs-check --check", "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
-        "harness/holdout-names-check", SIMILARITY]
+        "harness/holdout-names-check", "harness/record_files.py --check", SIMILARITY]
 # Preland runs all of LINT except these entries. Wall seconds measured one at a
 # time through phase(): adr-purpose 0.1, claudemd-check <0.1,
 # gen-registry 3.9, target-areas 0.6, api-docs-check 0.1, goldens 4.7,
@@ -81,12 +84,15 @@ APP_TREE_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/test
                             r"conformance/ProbeKit/Sources/|Tests/NashiBuildTests/MinimalApp/)")
 TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harness/tests/test_oracle_app_scenario.py", "python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B harness/tests/test_api_docs_check.py",
               "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
-              API_DOCS_MERGE_TEST, "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_land_builds.py", "python3 harness/tests/test_profiler.py",
+              API_DOCS_MERGE_TEST, "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_land_builds.py", "python3 harness/tests/test_land_records.py", "python3 harness/tests/test_record_files.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 -B harness/tests/test_app_recording.py", "python3 -B harness/tests/test_hook_state.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_private_text.py", "python3 -B harness/tests/test_hang_limits.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_dev.py", "python3 -B harness/tests/test_fuzz_flow.py",
               BUILD_TOOLS_SILENT_TEST, "python3 -B harness/tests/test_in_parts.py",
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
+# The self-tests that read a record file of the repository (harness/record_files.py).
+RECORD_TESTS = ["python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_quarantined_probe_repair.py",
+                "python3 harness/tests/test_dispatch.py ConsoleNameTests"]
 TOOLCHAIN_TESTS = ["python3 toolchain/tests/test_fetch.py", "python3 toolchain/tests/test_build.py", "python3 toolchain/acceptance/runner-tests/test_run.py"]
 FUZZ_TESTS = "python3 -B -m unittest discover -s fuzz/minimize/tests"
 # A change below these runs the smoke list: probes sampled across all modules.
@@ -168,6 +174,16 @@ def fuzz_checks(root, changed, full):
     return [FUZZ_TESTS] + [f"tools/conform --fuzz {module} --check" for module in sorted(modules)]
 
 
+def record_checks(changed, full):
+    """The checks of `make check` that read a record file (harness/land-result.md)."""
+    commands = list(LINT)
+    if full or any(TOOL_PATHS.match(path) for path in changed):
+        commands += RECORD_TESTS
+    if "docs/api-usage.md" in changed:
+        commands.append(API_USAGE)
+    return commands
+
+
 def git(*args, check=False):
     return subprocess.run(["git", "-C", WT] + list(args), capture_output=True, text=True,
                           errors="surrogateescape", check=check).stdout
@@ -194,6 +210,30 @@ def phase(name, commands, phases):
     phases[name + "_s"] = round(time.monotonic() - began, 1)
     phases[name + "_cpu"] = round(100.0 * (1 - (idle2 - idle) / max(1, total2 - total)), 1)
     return results
+
+
+def records_only(changed, full):
+    """`tools/check --records`, which harness/land runs where the passed check still stands."""
+    phases = {}
+    results = []
+    if API_USAGE in record_checks(changed, full):
+        results += phase("app-clones", [CLONE_APPS], phases)
+    results += phase("records", record_checks(changed, full), phases)
+    failed = [command for command, status, _ in results if status != 0]
+    held = HoldoutNames(WT) if failed else None
+    for command, status, said in results:
+        if status != 0:
+            print("$ %s\n%s\nmake check-records: FAILED (status %d): %s"
+                  % (command, failed_output(command, said, held), status, command), flush=True)
+    write_phases(phases)
+    print("make check-records: %s" % ("FAILED: " + "; ".join(failed) if failed else "ok"))
+    return 1 if failed else 0
+
+
+def write_phases(phases):
+    os.makedirs(os.path.join(WT, ".build"), exist_ok=True)
+    with open(os.path.join(WT, ".build", "check-phases.json"), "w") as f:
+        json.dump(phases, f)
 
 
 def main():
@@ -227,6 +267,8 @@ def main():
         print(f"make check: git {error.cmd[3]} failed (status {error.returncode})", file=sys.stderr)
         return 1
     changed = sorted((set(tracked.split("\0")) | set(untracked.split("\0"))) - {""})
+    if sys.argv[1:] == ["--records"]:
+        return records_only(changed, full)
     with_probes = {name for name in os.listdir(os.path.join(WT, "conformance", "probes"))}
     modules = affected_modules(changed, with_probes)
     smoke = full or any(FOUNDATIONAL.match(path) for path in changed)
@@ -320,9 +362,7 @@ def main():
             print(said.rstrip("\n")[-3000:])
     if unable:
         phases["judge_unable"] = "\n".join(unable)
-    os.makedirs(os.path.join(WT, ".build"), exist_ok=True)
-    with open(os.path.join(WT, ".build", "check-phases.json"), "w") as f:
-        json.dump(phases, f)
+    write_phases(phases)
     print("make check: phases %s" % json.dumps(phases, sort_keys=True))
     print("make check: %s" % ("FAILED: " + "; ".join(failed) if failed else "waiting-for-oracle" if waiting else "ok"))
     return 1 if failed else 6 if waiting else 0

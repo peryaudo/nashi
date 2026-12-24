@@ -6,6 +6,9 @@ Rebase the item's branch onto main, run `make check` in its worktree, then, unde
 harness/commit-main, rebase once more and fast-forward main; `make check` is not run again.
 When main gained a change the build reads and the item has one too, the landing first stands in
 line (.git/nashi-land.lock), rebases and builds the new tip with its test programs (ADR-0340).
+A passed check is kept, and `make check-records` run in its place, when the rebases since
+stopped in record files alone and the result equals the same rebase of the checked tip outside
+them (ADR-0340); "judged" in the answer says which way was taken and why.
 A dirty root gets up to 30 seconds to become clean, with the lock released between attempts. Then
 the worktree and the branch are removed and main is pushed. Prints one JSON line:
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
@@ -31,6 +34,7 @@ sys.dont_write_bytecode = True
 import built_main
 from built_main import BUILD, BUILD_READS
 from checkout_env import checkout_env
+from record_files import is_record
 
 ROOT_WAIT_S = 30
 JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
@@ -209,7 +213,141 @@ def replay(wt, command, options, trace, owned):
         return command, done, stderr, already_running, unmerged, failure
 
 
+PASSED = "nashi-passed.json"
+PASSED_FIELDS = dict(tip=str, built=str, head=str, stopped=bool, elsewhere=bool, pending=bool, broken=bool)
+
+
+def passed_path(wt):
+    # In the worktree's git directory, which workers do not write and which goes with the worktree.
+    return Path(wt, git(wt, "rev-parse", "--git-path", PASSED).stdout.rstrip("\n"))
+
+
+def read_passed(wt):
+    """(the record of the tip that passed `make check`, or None; why it cannot be read, or None)."""
+    path = passed_path(wt)
+    if not os.path.lexists(path):
+        return None, None
+    try:
+        if path.is_symlink() or not path.is_file():
+            raise ValueError("not a regular file")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if (not isinstance(record, dict) or set(record) != set(PASSED_FIELDS)
+                or any(type(record[key]) is not kind for key, kind in PASSED_FIELDS.items())
+                or any(not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", record[key]) for key in ("tip", "built", "head"))):
+            raise ValueError("not a record of a passed check")
+    except (OSError, ValueError) as error:
+        return None, f"the record of the passed check cannot be read: {error}"
+    return record, None
+
+
+def write_passed(wt, record):
+    path = passed_path(wt)
+    temporary = path.with_name(PASSED + ".new")
+    temporary.write_text(json.dumps(record), encoding="utf-8")
+    os.replace(temporary, path)
+
+
+def head_of(wt):
+    return git(wt, "rev-parse", "HEAD").stdout.strip()
+
+
 def rebase(root, wt, item, *, continuing=False):
+    """rebase_once, noting in the record of a passed check which tip the branch now stands for and
+    whether a rebase has stopped since, and where."""
+    record, _ = read_passed(wt)
+    if record is not None and not continuing and not rebase_in_progress(wt):
+        record["pending"] = head_of(wt) == record["head"]
+        record["broken"] = record["broken"] or not record["pending"]
+        write_passed(wt, record)
+    stopped = rebase_once(root, wt, item, continuing=continuing)
+    if record is None or record["broken"] or not record["pending"]:
+        return stopped
+    if stopped is None:
+        record.update(head=head_of(wt), pending=False)
+    elif stopped[0] == "conflict":
+        paths = stopped[1].get("paths")
+        if paths is None:
+            paths = git(wt, "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U").stdout.split("\0")[:-1]
+        record.update(stopped=True, elsewhere=record["elsewhere"] or not paths or not all(map(is_record, paths)),
+                      pending=rebase_in_progress(wt))
+    else:
+        record["pending"] = False
+    write_passed(wt, record)
+    return stopped
+
+
+def named(root, item, paths):
+    """The first paths of a list, redacted as a dirty report's are."""
+    safe, _ = dirty_paths(root, item, b"".join(b"UU " + os.fsencode(path) + b"\0" for path in paths))
+    return ", ".join(safe[:5]) + (f" and {len(safe) - 5} more" if len(safe) > 5 else "")
+
+
+def against_same_rebase(root, wt, item, tip, onto):
+    """Why HEAD is not, outside the record files, what rebasing tip onto onto gives, or None.
+
+    The rebase is computed in the object database: each commit is merged as `git rebase --merge`
+    merges it, and a stop in record files is settled by taking the merge as git left it."""
+    env = dict(os.environ, LC_ALL="C", NASHI_REBASE_DRIVER_REPAIR="1")
+
+    def run(*args):
+        return subprocess.run(["git", "-C", wt, *args], capture_output=True, env=env)
+
+    listed = run("rev-list", "--reverse", "--topo-order", "--no-merges", "--cherry-pick", "--right-only",
+                 f"{onto}...{tip}")
+    if listed.returncode:
+        return f"git rev-list failed (exit {listed.returncode}): {diagnostic(listed.stderr)}"
+    result = onto
+    for commit in listed.stdout.decode().split():
+        merged = run("merge-tree", "--write-tree", "--name-only", "--no-messages", "-z",
+                     f"--merge-base={commit}^", result, commit)
+        if merged.returncode not in (0, 1):
+            return f"git merge-tree failed (exit {merged.returncode}): {diagnostic(merged.stderr)}"
+        tree, *conflicted = [os.fsdecode(field) for field in merged.stdout.split(b"\0") if field]
+        # The rebase itself keeps main's BACKLOG.md.
+        outside = [path for path in conflicted if not is_record(path) and path != "BACKLOG.md"]
+        if outside:
+            return "the same rebase stops outside the record files: " + named(root, item, outside)
+        made = run("commit-tree", tree, "-p", result, "-m", "replayed")
+        if made.returncode:
+            return f"git commit-tree failed (exit {made.returncode}): {diagnostic(made.stderr)}"
+        result = made.stdout.decode().strip()
+    outside = set()
+    for base, ignored in ((result, "BACKLOG.md"), (onto, None)):
+        compared = run("diff-tree", "-r", "-z", "--name-only", "--no-renames", base, "HEAD",
+                       *([] if ignored else ["--", "BACKLOG.md"]))
+        if compared.returncode:
+            return f"git diff-tree failed (exit {compared.returncode}): {diagnostic(compared.stderr)}"
+        outside.update(path for path in map(os.fsdecode, compared.stdout.split(b"\0")[:-1])
+                       if not is_record(path) and path != ignored)
+    if outside:
+        return "the result differs outside the record files from the same rebase: " + named(root, item, sorted(outside))
+    return None
+
+
+def keeps_check(root, wt, item):
+    """(the record of the passed check if it stands for the rebased HEAD, else None; why)."""
+    record, unreadable = read_passed(wt)
+    if unreadable:
+        return None, unreadable
+    if record is None:
+        return None, "no passed check of this item is on record"
+    if record["broken"] or record["head"] != head_of(wt):
+        return None, "the passed check was of another tip"
+    if not record["stopped"]:
+        return None, "no rebase has stopped since the passed check"
+    if record["elsewhere"]:
+        return None, "a rebase since the passed check stopped outside the record files"
+    for name in ("tip", "built"):
+        if git(wt, "cat-file", "-e", record[name] + "^{commit}", check=False).returncode:
+            return None, "a commit of the passed check is gone"
+    onto = git(wt, "merge-base", "refs/heads/main", "HEAD").stdout.strip()
+    if differs := against_same_rebase(root, wt, item, record["tip"], onto):
+        return None, differs
+    return record, (f"every stop since the check of {record['tip'][:10]} was in record files, and the result "
+                    "equals the same rebase of it outside them")
+
+
+def rebase_once(root, wt, item, *, continuing=False):
     # An operation already present belongs to its caller.
     if not continuing and rebase_in_progress(wt):
         return existing_rebase()
@@ -428,21 +566,40 @@ def main():
     output = os.path.join(wt, ".build", "check.out")
     os.makedirs(os.path.dirname(output), exist_ok=True)
     phases = Path(wt, ".build", "check-phases.json")
-    phases.unlink(missing_ok=True)
-    with open(output, "w") as out:
-        status = subprocess.run(["make", "check"], cwd=wt, env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1"),
-                                stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT).returncode
-    try:
-        with phases.open() as f:
-            answer["phases"] = json.load(f)
-    except (OSError, ValueError):
-        pass
-    if status != 0:
-        if isinstance(answer["phases"], dict) and "judge_unable" in answer["phases"]:
-            return end("judge-unable", output=output)
-        if isinstance(answer["phases"], dict) and answer["phases"].get("oracle_waiting") is True:
-            return end("waiting-for-oracle", output=output)
-        return end("check-failed", output=output)
+
+    def judge(target):
+        phases.unlink(missing_ok=True)
+        with open(output, "w") as out:
+            status = subprocess.run(["make", target], cwd=wt, stdin=subprocess.DEVNULL, stdout=out,
+                                    stderr=subprocess.STDOUT,
+                                    env=dict(checkout_env(wt), NASHI_LANDING_HOLDOUT_REPORT="1")).returncode
+        try:
+            with phases.open() as f:
+                answer["phases"] = json.load(f)
+        except (OSError, ValueError):
+            pass
+        return status
+
+    kept, why = keeps_check(root, wt, item)
+    if kept is not None and judge("check-records") != 0:
+        kept, why = None, "a check of the record files failed after every stop was in them"
+        answer["phases"] = {}
+    answer["judged"] = dict(way="kept" if kept else "checked", why=why)
+    if kept:
+        # The build that applies compares main with the tip that was checked.
+        built = kept["built"]
+    else:
+        passed_path(wt).unlink(missing_ok=True)
+        status = judge("check")
+        if status != 0:
+            if isinstance(answer["phases"], dict) and "judge_unable" in answer["phases"]:
+                return end("judge-unable", output=output)
+            if isinstance(answer["phases"], dict) and answer["phases"].get("oracle_waiting") is True:
+                return end("waiting-for-oracle", output=output)
+            return end("check-failed", output=output)
+        tip = head_of(wt)
+        write_passed(wt, dict(tip=tip, built=built, head=tip, stopped=False, elsewhere=False, pending=False,
+                              broken=False))
 
     # The check built the tip it passed.
     built_tip = git(wt, "rev-parse", "HEAD").stdout.strip()

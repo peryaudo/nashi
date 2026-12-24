@@ -516,6 +516,7 @@ class ItemStart:
         startup = args.get("startup", {})
         self.step = startup.get("step", 0)
         self.conflicts = startup.get("conflicts", 0)
+        self.record_conflicts = startup.get("record_conflicts", 0)
         self.last_dirty = startup.get("last_dirty")
         self.dirty_warned = startup.get("dirty_warned", False)
         self.start_findings = list(startup.get("start_findings", []))
@@ -816,7 +817,8 @@ class ItemStart:
 
     def startup_state(self):
         """Carry Start repairs and their counters into the area's Work and Land phases."""
-        return dict(step=self.step, conflicts=self.conflicts, last_dirty=self.last_dirty,
+        return dict(step=self.step, conflicts=self.conflicts, record_conflicts=self.record_conflicts,
+                    last_dirty=self.last_dirty,
                     dirty_warned=self.dirty_warned, start_findings=self.start_findings,
                     last_judge=self.last_judge, codex_checks=self.codex_checks, stale_asked=self.stale_asked)
 
@@ -940,6 +942,12 @@ class ItemStart:
         if self.conflicts == 4:
             self.finish("conflict-limit", "four rebase conflicts in one run")
 
+    def count_record_conflict(self):
+        """A rebase whose every conflict was in record files (harness/record_files.py)."""
+        self.record_conflicts += 1
+        if self.record_conflicts == 10:
+            self.finish("conflict-limit", "ten rebase conflicts in record files alone in one run")
+
     def dirty_repair(self, land):
         paths = compact(land["paths"])
         if land["protected"]:
@@ -998,7 +1006,7 @@ CHECK_OWNERS = {
     r"tools/build --build-tests": "implementer",
     r"conformance/ProbeKit/check-suites(?: --self-test| [A-Za-z0-9_]+(?: [A-Za-z0-9_]+)*)": "implementer",
     r"tools/api-usage/run --check docs/api-usage\.md": "implementer",
-    r"harness/adr-purpose|tools/(?:claudemd-check|hook-test|readme-check)": "implementer",
+    r"harness/adr-purpose|harness/record_files\.py --check|tools/(?:claudemd-check|hook-test|readme-check)": "implementer",
     r"tools/clone-apps(?: --(?:check|self-test))?|tools/gen-registry --self-test|tools/conform --selftest": "implementer",
     r"tools/check --validate-flaky-list": "implementer",
     r"python3 -B -m unittest discover -s fuzz/minimize/tests": "implementer",
@@ -1013,7 +1021,7 @@ CHECK_OWNERS = {
     r"python3 toolchain/(?:tests/test_(?:fetch|build)|acceptance/runner-tests/test_run)\.py": "implementer",
     (r"python3 harness/tests/test_(?:api_docs_merge|lines_merge|appends_merge|adr_number|adr_purpose|long_run"
      r"|next_work|run_priority|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"
-     r"|thirdparty_similarity|dispatch|land_builds|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent)\.py"): "implementer",
+     r"|thirdparty_similarity|dispatch|land_builds|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent|record_files|land_records)\.py"): "implementer",
     r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|private_text|hang_limits|check|dev|fuzz_flow|in_parts|app_recording|hook_state)\.py": "implementer",
     CHECK_SCRIPT: _script_mode_owner,
 }

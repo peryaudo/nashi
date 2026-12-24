@@ -26,7 +26,8 @@ BUILD = "tools/build --build-tests"
 COPIED = [".claude/hooks/pretool.py", "harness/land", "harness/item", "harness/commit-main", "harness/env.sh",
           "harness/checkout_env.py", "harness/check-signature", "harness/check_details.py", "harness/holdout_names.py",
           "harness/failure-origin", "harness/check_worker.py", "harness/flaky_tests.py",
-          "harness/flaky_observations.py", "harness/origin_worktrees.py", "harness/built_main.py", "tools/check", "toolchain/SWIFT_VERSION"]
+          "harness/flaky_observations.py", "harness/origin_worktrees.py", "harness/built_main.py",
+          "harness/record_files.py", "tools/check", "toolchain/SWIFT_VERSION"]
 HOOK = '''root=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
 slug=$(basename "$(git rev-parse --show-toplevel)")
 hook="$root/.git/during-%s-$slug"
