@@ -366,3 +366,7 @@ Five `fonts_` probes fail on glyphs the setting's faces (Liberation Sans, regula
 
 `list_footer_default_font` (with [ListStyling](ListStyling.md)): the footer takes the recorded text style, but the frames and ink
 boxes of its text, and of the rows beside it, differ in width by up to 2.67 points with the configured system font.
+
+## Stack spacing in LazyVStack
+
+`stack_spacing_lazy_styles` stays failing: it waits for the declaration of `LazyVStack` (`SwiftUI/ScrollContainers`), which the target lacks.

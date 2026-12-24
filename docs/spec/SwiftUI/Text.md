@@ -294,3 +294,21 @@ using its measured line layout and configured font faces on the drawing layer.
 The recording is a tree, so it does not establish glyph pixels, baseline,
 foreground color or the visual treatment of enabled and disabled links.
 These remain unverified, including for mixed fonts, wrapped lines and RTL.
+
+## Stack spacing probe changes (SwiftUI/TextStackSpacing)
+
+Fourteen public probes record the default spacing between a `Text` and a fixed-size `Color`, with no explicit
+spacing, as unrounded global frames of the text, both neighbors and the stack. They have no goldens yet, and no
+holdout probe was added for them.
+
+- `VStack`, custom fonts: `stack_spacing_sizes_biz` and `stack_spacing_sizes_liberation` (one line, ten sizes from
+  10 to 100), `stack_spacing_lines_biz` and `_liberation` (2, 3 and 5 lines from `\n` at 20 and 40),
+  `stack_spacing_wrapped_biz` and `_liberation` (wrapped in a fixed width at 20 and 40).
+- `HStack`, custom fonts: `stack_spacing_row_biz` and `_liberation` (the text between two views at 10, 20 and 100,
+  and three lines at 20).
+- System text styles, under `SystemFont/`: `stack_spacing_styles_large` and `_small` (`VStack`, all eleven),
+  `stack_spacing_styles_lines` (three lines in title, body and caption2) and `stack_spacing_row_styles` (`HStack`,
+  all eleven).
+- `LazyVStack`: `Text/stack_spacing_lazy_custom` (both fonts at 20 and 40) and
+  `SystemFont/stack_spacing_lazy_styles` (body and title), with the content of the `VStack` probes. They wait for the
+  declaration of `LazyVStack`, which belongs to `SwiftUI/ScrollContainers`, and do not build for the target until then.
