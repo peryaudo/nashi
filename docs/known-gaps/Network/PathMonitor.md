@@ -8,7 +8,6 @@ The memo is `docs/spec/Network/PathMonitor.md`. `api-docs/Network.json` holds ev
 
 Each traps through `nashiUnimplemented`.
 
-- The setter of `NWPathMonitor.currentPath`.
 - `NWPath.==`, and so the `Equatable` comparison of two paths.
 - `debugDescription` of `NWPathMonitor` and of `NWPath`, and so printing them.
 

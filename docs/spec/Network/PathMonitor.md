@@ -75,20 +75,27 @@ The host's simulator has a network, so a probe sees the online answers only. Pro
 - U4. With the queue suspended, `currentPath.status` right after `start(queue:)` is `unsatisfied`. Inside the handler
   the argument's status and `currentPath.status` are both `satisfied`, as is `currentPath.status` later
   (`status_after_delivery`).
-- U5. A handler set after `start(queue:)`, once the path has been delivered to nobody, is not called without a change
-  (`handler_set_after_start`).
-- U6. A delivery already due when `cancel()` is called still reaches the handler (`cancel_before_delivery`). After
-  `cancel()` of a started monitor the status stays `satisfied`, `pathUpdateHandler` reads nil and no later call
-  arrives (`state_after_cancel`).
+- U5. A handler set after `start(queue:)`, once the path has been delivered to nobody, is not called without a change.
+  Nor is one set while that first delivery still waits on a suspended queue (`handler_set_after_start`): a delivery
+  calls the handler that was set when it was queued.
+- U6. A delivery already due when `cancel()` is called still reaches the handler, and `currentPath.status` reads
+  `satisfied` before and after it (`cancel_before_delivery`). After `cancel()` of a started monitor the status stays
+  `satisfied`, `pathUpdateHandler` reads nil and no later call arrives. A handler set then reads back and is not called
+  (`state_after_cancel`).
 - U7. `cancel()` of a never-started monitor returns, leaves the handler in place and the status `unsatisfied`
   (`cancel_without_start`). A second `cancel()` returns, and `satisfied` is read right after a start and two cancels
   (`cancel_twice`).
-- U8. `start(queue:)` after `cancel()` returns and calls nothing (`start_after_cancel`). A second `start(queue:)` with
-  another queue returns and calls nothing (`start_twice_other_queue`).
+- U8. `start(queue:)` after `cancel()` of a started monitor returns and calls nothing (`start_after_cancel`). After
+  `cancel()` of a never-started one it starts the monitor, which calls its handler with `satisfied`
+  (`cancel_without_start`). A second `start(queue:)` with another queue returns and calls nothing
+  (`start_twice_other_queue`).
 - U9. Each of two started monitors gets its own call (`two_monitors`).
 - U10. A started monitor reports `satisfied` on the simulator (`status_after_delivery`), as N1 says.
 - U11. `currentPath` can be assigned to (`compile_current_path_assignment`); the handler's type and the conformances
-  compile as listed (`compile_monitor_members`, `compile_conformances`).
+  compile as listed (`compile_monitor_members`, `compile_conformances`). A path assigned to the `currentPath` of an
+  idle monitor is the one it then reads (`status_after_delivery`).
+- A started monitor that the app no longer references is still there when its first delivery calls the handler
+  (`first_delivery_count`).
 
 ## Probes
 
@@ -131,12 +138,9 @@ The offline behavior (N2 to N4) is checked by `BuildTests.test_network_command_c
 
 Nashi's choices where no source decides, with the input that would settle each:
 
-- A handler set or replaced after `start(queue:)` while the first delivery is still queued is the one called.
-  Suspend the queue, start, set the handler, resume.
-- `cancel()` of a started monitor whose first delivery is still queued makes `currentPath` the session's path at once.
-  Suspend the queue, start, cancel, read before resuming.
-- `start(queue:)` after `cancel()` of a never-started monitor does nothing. Cancel, set a handler, start, wait.
-- A handler set after `cancel()` of a started monitor reads back and is never called. Start, cancel, set, read, wait.
-- A started monitor the app no longer references gets the first delivery and no later change. Release it after the
-  start and record whether a handler with a weak reference to it finds it.
-- Assigning `currentPath` traps. Assign another monitor's path and read it back.
+- A started monitor stays alive, and hears later changes, until it is cancelled. Release it, change the network on a
+  device and record the calls.
+- A handler set right after `start(queue:)` on a queue that is not suspended is not called for the first path, as on a
+  suspended one. Start, set the handler at once, wait.
+- A delivery still waiting when `cancel()` is called leaves `currentPath` as `cancel()` set it. Only a change of the
+  network between the start and the cancel could tell the two apart, on a device.

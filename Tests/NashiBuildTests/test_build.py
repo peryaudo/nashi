@@ -604,6 +604,7 @@ class PathDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         monitors = [watch("main", on: .main), watch("other", on: DispatchQueue.global())]
         cancelled = watch("cancelled", on: .main)
+        _ = watch("unreferenced", on: .main)
         let window = UIWindow(frame: UIScreen.main.bounds)
         window.rootViewController = UIViewController()
         self.window = window
@@ -639,21 +640,21 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             command("run")
             command("tree")
             deadline = time.monotonic() + HANG_LIMIT
-            while not (log.exists() and len(log.read_text().splitlines()) == 3):
+            while not (log.exists() and len(log.read_text().splitlines()) == 4):
                 self.assertLess(time.monotonic(), deadline, "no first delivery")
                 time.sleep(0.02)
-            self.assertEqual(added(), all_of("satisfied", "main", "other", "cancelled"))
+            self.assertEqual(added(), all_of("satisfied", "main", "other", "cancelled", "unreferenced"))
             command("network", "online")
             self.assertEqual(added(), [])
             command("network", "offline")
-            self.assertEqual(added(), all_of("unsatisfied", "main", "other", "cancelled"))
+            self.assertEqual(added(), all_of("unsatisfied", "main", "other", "cancelled", "unreferenced"))
             command("network", "offline")
             self.assertEqual(added(), [])
             command("lifecycle", "background")
             command("tree")
             self.assertEqual(added(), ["kept unsatisfied true", "late unsatisfied unsatisfied"])
             command("network", "online")
-            self.assertEqual(added(), all_of("satisfied", "main", "other", "late"))
+            self.assertEqual(added(), all_of("satisfied", "main", "other", "late", "unreferenced"))
             command("lifecycle", "terminate")
 
     def test_running_minimal_app_tap_and_type(self):
