@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransaction/compile_CACurrentMediaTime",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "552dbff4fc453793bb44e3ff0f8b05a7138b4b7224ed3bee6da014ff138b34ac"
+}
