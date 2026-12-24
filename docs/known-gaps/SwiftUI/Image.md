@@ -127,3 +127,6 @@ Waiting on another area:
 ## Drawing
 
 Nashi draws similar icons (PROMPT.md §2.2 item 10, ADR-0299) with one layer.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/SymbolImages.swift`:170: The accessibility label of a toolbar Button whose label is Label("Add", systemImage: "plus"): the target shows the icon alone and drops the title from the element tree.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/SymbolImages.swift`:60: The color of Image(systemName:).foregroundStyle(.secondary) inside a Button's label: the target draws the secondary label color, not a level of the button's tint.

@@ -63,3 +63,5 @@ recorded tree. The work that added them may add no probe (PROMPT.md, "Bound of t
 ## Resolved compilation repairs
 
 The initial local layout judge reported 81/154 PASS and 73 FAIL, all Linux compile errors. The affected probes have since been repaired by constructing the colors with `Color(UIColor.blue)` or `Color(UIColor.green)` and giving the mixed ratio arrays an explicit `[CGFloat]` type. The fresh oracle recordings are in place. The current public Layout judge reports 157/157 PASS, including the repaired `overlay_group_modifiers` probe.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/SwiftUI.swift`:1286: View.fixedSize() and fixedSize(horizontal:vertical:) on views other than a resizable symbol, such as Text, stacks and flexible frames, in a narrow proposal.
