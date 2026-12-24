@@ -35,4 +35,19 @@ func probe_AVFAudio_AVAudioSession_observation_initial_delivery(_ r: Recorder) {
     }
     r.record("volume", volumeLog.all)
     r.record("route", routeLog.all)
+    defer { try? s.setCategory(.soloAmbient, mode: .default, policy: .default, options: []) }
+    try? s.setCategory(.playback)
+    let changeLog = Log()
+    let outputs: @Sendable (AVAudioSessionRouteDescription?) -> String = { route in
+        route.map { "in=\($0.inputs.map { $0.portType.rawValue }) out=\($0.outputs.map { $0.portType.rawValue })" } ?? "nil"
+    }
+    let changes = s.observe(\.currentRoute, options: [.old, .new]) { _, change in
+        changeLog.add("old \(outputs(change.oldValue)) new \(outputs(change.newValue))")
+    }
+    defer { changes.invalidate() }
+    try? s.setCategory(.record)
+    r.record("route_read_after_set", outputs(s.currentRoute))
+    r.record("changes_on_return", changeLog.all.count)
+    ProbeRunLoop.run(for: 0.3)
+    r.record("changes", changeLog.all)
 }

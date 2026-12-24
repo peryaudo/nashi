@@ -21,4 +21,5 @@ func probe_AVFAudio_AVAudioSession_a_fresh_preferences(_ r: Recorder) {
     r.record("haptics_during_recording", s.allowHapticsAndSystemSoundsDuringRecording)
     r.record("multichannel_content", s.supportsMultichannelContent)
     r.record("output_muted", s.isOutputMuted)
+    r.record("record_permission", Int(s.recordPermission.rawValue))
 }

@@ -32,13 +32,16 @@ func probe_AVFAudio_AVAudioSession_option_outcome_with_input(_ r: Recorder) {
         ("farFieldHFP", [.farFieldInput, .allowBluetoothHFP]), ("highQuality", .bluetoothHighQualityRecording)]
     for category in [.record, .playAndRecord, .multiRoute] as [AVAudioSession.Category] {
         var rows: [String: String] = [:]
+        func readBack() -> UInt {
+            s.categoryOptions.rawValue & ~AVAudioSession.CategoryOptions.farFieldInput.rawValue
+        }
         for (name, option) in options {
             try? s.setCategory(.soloAmbient, mode: .default, options: [])
             do {
                 try s.setCategory(category, options: option)
-                rows[name] = "ok"
+                rows[name] = "ok \(readBack())"
             } catch {
-                rows[name] = "error \((error as NSError).code)"
+                rows[name] = "error \((error as NSError).code) \(s.category.rawValue) \(readBack())"
             }
         }
         r.record(category.rawValue, rows)

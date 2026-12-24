@@ -38,4 +38,18 @@ func probe_AVFAudio_AVAudioSession_long_form_policy(_ r: Recorder) {
         row["state"] = state()
         r.record(name, row)
     }
+    func longForm() {
+        try? s.setCategory(.soloAmbient, mode: .default, policy: .default, options: [])
+        try? s.setCategory(.playback, mode: .default, policy: .longFormAudio, options: [])
+    }
+    try? s.setCategory(.soloAmbient, mode: .default, policy: .default, options: [])
+    var spoken = attempt { try s.setCategory(.playback, mode: .spokenAudio, policy: .longFormAudio, options: []) }
+    spoken["state"] = state()
+    r.record("spoken", spoken)
+    for (name, mode) in [("movie", M.moviePlayback), ("spoken", .spokenAudio), ("measurement", .measurement), ("voice_chat", .voiceChat)] {
+        longForm()
+        var row = attempt { try s.setMode(mode) }
+        row["state"] = state()
+        r.record("set_mode_" + name, row)
+    }
 }

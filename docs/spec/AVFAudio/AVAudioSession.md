@@ -194,19 +194,28 @@ what it does not mention is still open.
 
 ## Not probed
 
-- What sets the far-field bit. Nashi assumes: a successful setting under the default policy with a mode other than
-  `default` or with options, or a speaker override, sets it; a long-form setting clears it. Settled by reading
-  `categoryOptions` after each of these alone in a fresh process, and after each way of going back.
-- A granted sample rate between 8000 and 96000 is taken to be the asked one (recorded at 22050 and 44100), and the buffer
-  takes the largest power of two of frames at most 4096 and at least 32 that the duration holds. Settled by more rates and
-  durations, and by `ioBufferDuration` after a rate alone and after a rate that follows a duration.
-- `recordPermission` of a fresh app; the options read back under `record`, `playAndRecord` and `multiRoute` for each
-  option (Nashi reads them as under the output categories).
-
 - Interruptions, route changes by hardware, media services resets, and the `userInfo` values they carry: they need a
   hardware or system event, which no probe waits for. Their names, keys and raw values are covered by the domains above.
 - `requestRecordPermission(_:)` and `prepareRouteSelectionForPlayback` with a long-form video policy may show a system
   prompt that no run answers.
+
+## Asked after the first implementation, not yet answered
+
+The oracle has not answered these; what Nashi does meanwhile is an assumption.
+
+- What sets and clears the far-field bit. Assumed: a successful setting under the default policy with a mode other than
+  `default` or with options, or a speaker override, sets it; a long-form setting clears it. `a_fresh_route` reads
+  `categoryOptions` after each such call and after each way of going back. Only its first call is made on an
+  unconfigured session, since the probes of a request share one process.
+- The granted sample rate and buffer. Assumed: a rate between 8000 and 96000 is granted as asked, and the buffer takes
+  the largest power of two of frames, at most 4096 and at least 32, that the duration holds
+  (`preferred_rate_and_buffer`).
+- `recordPermission` of a fresh app (`a_fresh_preferences`).
+- The options read back under `record`, `playAndRecord` and `multiRoute`, the far-field bit left out
+  (`option_outcome_with_input`).
+- Whether a category change that changes the route reaches an observer of `currentRoute`
+  (`observation_initial_delivery`).
+- `spokenAudio` with a long-form policy, and `setMode(_:)` while one is in force (`long_form_policy`).
 
 ## Probing a shared object
 
