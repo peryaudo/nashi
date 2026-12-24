@@ -52,4 +52,15 @@ func probe_SwiftUI_ShapeKinds_stroked_style_dashed_path(_ r: Recorder) {
     let shifted = StrokeStyle(lineWidth: 8, dash: [22, 1000], dashPhase: 1000)
     r.record("circle", values(circle.stroke(style: dashed).path(in: frame)))
     r.record("circleShifted", values(circle.stroke(style: shifted).path(in: frame)))
+    for (name, side, length) in [("small", CGFloat(10), CGFloat(6)), ("large", CGFloat(400), CGFloat(250))] {
+        let pattern = StrokeStyle(lineWidth: 2, dash: [length, 1000])
+        r.record(name, values(Circle().stroke(style: pattern).path(in: CGRect(x: 0, y: 0, width: side, height: side))))
+    }
+    for length in [CGFloat(20), CGFloat(100)] {
+        let pattern = StrokeStyle(lineWidth: 2, dash: [length, 1000])
+        let capsule = Capsule(style: .continuous).stroke(style: pattern)
+        r.record("capsule" + String(Int(length)), values(capsule.path(in: CGRect(x: 0, y: 0, width: 100, height: 60))))
+    }
+    let arch = Path("0 0 m 80 90 100 0 q") ?? Path()
+    r.record("quadratic", values(arch.stroke(style: StrokeStyle(lineWidth: 2, dash: [70, 1000])).path(in: frame)))
 }

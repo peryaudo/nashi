@@ -48,4 +48,12 @@ func probe_SwiftUI_ShapeKinds_stroked_style_rectangle_path(_ r: Recorder) {
     let path = stroked.path(in: rect)
     r.record("path", values(path))
     r.record("zero", values(Rectangle().stroke(style: StrokeStyle(lineWidth: 0)).path(in: rect)))
+    let capped = StrokeStyle(lineWidth: 10, lineCap: .square, dash: [20, 20])
+    r.record("cappedBounds", box(UnevenRoundedRectangle().stroke(style: capped).path(in: rect).boundingRect))
+    var wedge = Path()
+    wedge.move(to: CGPoint(x: 10, y: 20))
+    wedge.addLine(to: CGPoint(x: 70, y: 30))
+    wedge.addLine(to: CGPoint(x: 10, y: 40))
+    wedge.closeSubpath()
+    r.record("wedge", values(wedge.stroke(style: StrokeStyle(lineWidth: 10)).path(in: rect)))
 }

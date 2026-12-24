@@ -119,6 +119,11 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - U18. At the height of an element's end, `contains` counts an edge at both its ends, for a stroked rectangle and a closed polygon as for a stroked circle, and a point outside the bounds is
   outside (`ellipse_path_containment`). Nashi applies this to paths built from elements and to stroked outlines.
 
+## Unspecified: asked, awaiting the oracle
+
+- U19. The shape's measure of dashes on circles of radius 5 and 200, on a continuous capsule's corners and on a quadratic curve (`stroked_style_dashed_path`).
+- U20. Whether `boundingRect` of a stroked outline includes a miter join or square cap that reaches past half the width (`stroked_style_rectangle_path`).
+
 ## Not probed
 
 - The child evaluation counts after a state change for these shapes are outside the goal.
@@ -126,7 +131,5 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - A NaN height, and a NaN size of one side with a finite radius on the adjacent corner. Would settle: `path(in:)` with a NaN height and with two adjacent radii, one NaN.
 - A non-finite miter limit stops with a diagnostic. Would settle: the outline for a NaN miter limit.
 - Containment at the height of a joint for `Path(rect)` and rounded paths, which answer as before. Would settle: `contains` at the bottom edge of a rectangle and level with a joint of a rounded rectangle.
-- The measure of dashes on curves of another size, and on quadratics. Would settle: the elements of dashed circles of radius 5 and 200 and of a dashed quadratic path.
-- The bounds of a stroked outline whose miter join or square cap reaches past half the width. Would settle: `boundingRect` of a stroked thin triangle.
 - `Path.closeSubpath()` (https://developer.apple.com/documentation/swiftui/path/closesubpath()), declared for U18's polygon, stops with a diagnostic on an empty or already closed path.
   Would settle: the elements after it on both.
