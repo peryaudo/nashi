@@ -59,6 +59,9 @@ func probe_AVFAudio_AVAudioPlayer_create_wav_cut_header(_ r: Recorder) {
     let whole = wav(seconds: 0.25)
     r.record("twelve", outcome { try AVAudioPlayer(data: whole.prefix(12)) })
     r.record("thirty", outcome { try AVAudioPlayer(data: whole.prefix(30)) })
+    for length in [20, 24, 27] {
+        r.record("formatCutAt\(length)", outcome { try AVAudioPlayer(data: whole.prefix(length)) })
+    }
 
     func riff(_ bytes: Data) -> Data {
         var copy = Data(bytes)

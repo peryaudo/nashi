@@ -86,7 +86,9 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 - O2. A WAV cut inside its format chunk is made, with 0 channels and duration 0. Its `format` reads the channels and
   rate of the header, `otherFormat`, and settings with format id 0; its own `settings` have format id, channels and
   rate 0; `prepareToPlay()`, `play()` and `isPlaying` are false. A WAV with a format chunk and no data chunk is made
-  with duration 0, and one of rate 0 with an infinite duration (`create_wav_cut_header`). One cut
+  with duration 0, and one of rate 0 with an infinite duration (`create_wav_cut_header`).
+  Cuts at 20, 24 and 27 bytes, before or inside the sample rate, are recorded as `formatCutAt20`, `24` and `27` of
+  the same probe. One cut
   inside its samples has the whole frames that are there (`create_wav_cut_samples`); an MP3 cut inside a frame has the
   whole frames before it (`create_mp3_cut_frame`). An MP3 with zeros or letters before its first frame is refused
   with 1954115647, and made with the MP3 hint or (zeros tried) a `.mp3` name (`create_mp3_cut_frame`).
@@ -186,9 +188,12 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 
 ## Not probed
 
-- The meter's windows and decay: a long tone with a step, read at intervals, would settle them.
+- The meter's windows and decay are not yet followed: `meter_disabled_and_not_updated` records falling, rising and
+  looped tones read at intervals, the loop read just after a restart, and one falling tone read only at the end (to
+  tell whether a reading depends on earlier `updateMeters()` calls). Until its golden exists the windows under "What
+  Nashi does" are unconfirmed.
 - Playback speed for a rate above 4 or not finite.
 - `.mp3` name or `public.mp3` hint on content of another kind than text; a WAV of rate 0 with a player's other
-  members, or without samples; a format chunk cut at other lengths than 30 bytes, or with other channels and rate.
+  members, or without samples; a format chunk cut at lengths other than 20, 24, 27 and 30 bytes, or with other channels and rate.
 - A new `play()` before an end's callback has come (it still comes); the loop count after `stop()` (starts over).
 - Equality of formats of a float32 and a float64 file (equal, both delivering float32).
