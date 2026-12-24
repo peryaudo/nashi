@@ -163,3 +163,8 @@ takes the general forms from the locale data of ICU and Foundation, and the prob
 ## Not probed
 
 No public golden exists for this area yet.
+
+- A probe runs in a host window without an accessibility client, so no probe reads a label (U35, U37). The public probes learn a string by the size of the text against
+  candidate strings, and read it from the title of a navigation bar given `navigationTitle("\(text)")`. The labels under a client need a standalone app recording.
+- A tap on a link and the call of `openURL` (U18): a probe cannot send a touch.
+- Glyph pixels, and so the color of a link's letters; a part's color is read from its underline.

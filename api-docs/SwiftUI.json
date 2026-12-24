@@ -36287,7 +36287,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern",
       "area": "SwiftUI/TextType",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TextContents/compile_line_style",
       "membersTranscribed": true
     },
     {
@@ -36306,7 +36306,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextContents/compile_line_style"
     },
     {
       "name": "Text.LineStyle.Pattern:SendableMetatype",
@@ -36324,7 +36324,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextContents/compile_line_style"
     },
     {
       "name": "Text.LineStyle.Pattern.solid",
@@ -36342,7 +36342,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern/solid",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextContents/compile_line_style"
     },
     {
       "name": "Text.LineStyle.Pattern.dot",
@@ -36360,7 +36360,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern/dot",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextContents/compile_line_style"
     },
     {
       "name": "Text.LineStyle.Pattern.dash",
@@ -36378,7 +36378,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern/dash",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextContents/compile_line_style"
     },
     {
       "name": "Text.LineStyle.Pattern.dashDot",
@@ -36396,7 +36396,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern/dashdot",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextContents/compile_line_style"
     },
     {
       "name": "Text.LineStyle.Pattern.dashDotDot",
@@ -36414,7 +36414,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/pattern/dashdotdot",
       "area": "SwiftUI/TextType",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextContents/compile_line_style"
     },
     {
       "name": "EnvironmentValues.lineLimit",
@@ -44704,7 +44704,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/datestyle/date",
-      "area": "SwiftUI/TextContents"
+      "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_date_style"
     },
     {
       "name": "Text.DateStyle.time",
@@ -44721,7 +44722,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/datestyle/time",
-      "area": "SwiftUI/TextContents"
+      "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_date_style"
     },
     {
       "name": "Text.DateStyle.relative",
@@ -44738,7 +44740,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/datestyle/relative",
-      "area": "SwiftUI/TextContents"
+      "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_date_style"
     },
     {
       "name": "Text.DateStyle.offset",
@@ -44755,7 +44758,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/datestyle/offset",
-      "area": "SwiftUI/TextContents"
+      "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_date_style"
     },
     {
       "name": "Text.DateStyle.timer",
@@ -44772,7 +44776,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/datestyle/timer",
-      "area": "SwiftUI/TextContents"
+      "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_date_style"
     },
     {
       "name": "Text.DateStyle.==(_:_:)",
@@ -44790,6 +44795,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_date_style",
       "note": "The member has no page under the type; the page is that of the requirement it witnesses."
     },
     {
@@ -44808,6 +44814,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
       "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_date_style",
       "note": "The member has no page under the type; the page is that of the requirement it witnesses."
     },
     {
@@ -44826,6 +44833,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
       "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_date_style",
       "note": "The member has no page under the type; the page is that of the requirement it witnesses."
     },
     {
@@ -44911,7 +44919,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/init(pattern:color:)",
-      "area": "SwiftUI/TextContents"
+      "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_line_style"
     },
     {
       "name": "Text.LineStyle.init(nsUnderlineStyle:)",
@@ -44928,7 +44937,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/init(nsunderlinestyle:)",
-      "area": "SwiftUI/TextContents"
+      "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_line_style"
     },
     {
       "name": "Text.LineStyle.single",
@@ -44945,7 +44955,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/single",
-      "area": "SwiftUI/TextContents"
+      "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_line_style"
     },
     {
       "name": "Text.LineStyle.==(_:_:)",
@@ -44963,6 +44974,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_line_style",
       "note": "The member has no page under the type; the page is that of the requirement it witnesses."
     },
     {
@@ -44981,6 +44993,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_line_style",
       "note": "The member has no page under the type; the page is that of the requirement it witnesses."
     },
     {
@@ -44998,7 +45011,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftui",
-      "area": "SwiftUI/TextContents"
+      "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_attribute_scope"
     },
     {
       "name": "AttributeDynamicLookup.subscript(dynamicMember:)",
@@ -45015,7 +45029,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributedynamiclookup/subscript(dynamicmember:)-3q4ap",
-      "area": "SwiftUI/TextContents"
+      "area": "SwiftUI/TextContents",
+      "compileProbe": "SwiftUI/TextContents/compile_attribute_scope"
     },
     {
       "name": "AttributeScopes.SwiftUIAttributes",
