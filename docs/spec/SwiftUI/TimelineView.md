@@ -5,7 +5,8 @@ Spec memo for `TimelineView`, `TimelineSchedule` and the built-in schedules: `an
 `periodic(from:by:)`, `everyMinute` and `explicit(_:)`. The aim is the dates and the cadence that the content closure gets, and
 that updates stop when the view leaves the screen. What is left out is in [the gaps file](../../known-gaps/SwiftUI/TimelineView.md).
 
-No oracle observation of this area exists yet: every statement under "Documented behavior" comes from documentation.
+"Documented behavior" comes from documentation; "Observed behavior" from the goldens under
+`conformance/goldens/SwiftUI/TimelineView/`, which decide where the two differ.
 
 ## Sources
 
@@ -74,51 +75,75 @@ Read 2026-12-23, at most one page per second. `S` stands for `https://developer.
   the current date until the first. Mixed: the latest past date, then each later one at its time [explicit].
 - D17. The page asks for increasing dates with at least one in the future [explicit].
 
-## Unspecified: confirm with a probe
+## Observed behavior
 
-Times are best made relative to a `Date()` read by the probe, and recorded as offsets from it or from the schedule's own start,
-rounded, so that a golden does not depend on the wall clock. For `everyMinute` record whether the date is a whole minute and
-whether it lies within 60 seconds before the read, not the date.
+Each line names the public probe that records it.
 
-View and evaluation:
+View:
 
-- U1. Size and place: does the view take its content's size, or all that is proposed (content of fixed size in a larger frame)?
-  How are two views in the content closure arranged?
-- U2. How many times does the closure run at mount, and with which dates (D5 and D13 with a future start: the current date once,
-  or also the first entry early)?
-- U3. When another state the content reads changes between two entries, is the closure run again, and with the last entry's date
-  or a newer one?
-- U4. Does `@State` inside the content survive the updates, and do `onAppear` and `onDisappear` in it run once only?
-- U5. When the view is removed (`if`): does the closure run again, and is a custom schedule's iterator still advanced? When it is
-  put back, is `entries` asked again with a new start date, and which date comes first?
-- U6. Does it keep updating while covered by a sheet or by a pushed screen, or under `hidden()`?
-- U7. With a custom schedule that records its calls: how often is `entries` called, with what start date and mode, and does a
-  re-evaluation of the parent with an equal or a different schedule call it again? Is the sequence read lazily (an unbounded one)?
-- U8. How late after an entry's time does the update run? Are entries that have all passed by then skipped to the latest (D8)?
+- O1 (U1). The view takes the size of fixed content and of flexible content. Two views in the closure stand one above the other,
+  8 points apart, centered, inside one box (`view_size_and_arrangement`).
+- O2 (U3). A write of state that the content reads runs the closure again with the date that was shown (`state_change_between_entries`).
+- O3 (U4). `@State` in the content survives the updates and its `onAppear` runs once (`content_state_survives_updates`).
+- O4 (U5). After removal the closure does not run and the iterator is not advanced (`removed_view_stops_iterating`). A view put
+  back asks for `entries` again and shows a new date (`reinserted_view_asks_again`).
+- O5 (U6). The dates stop advancing under a pushed screen (`covered_by_pushed_screen_updates`) and go on under a sheet
+  (`covered_by_sheet_updates`) and under `hidden()` (`hidden_view_updates`).
+- O6 (U7). `entries` is called once at mount, in normal mode with the current date. A re-evaluation with an equal schedule does not
+  call it again, one with a different schedule does. An unbounded sequence is read lazily: three dates after the second has
+  arrived (`custom_schedule_calls`).
+
+Which date is shown:
+
+- O7. The first entry is shown at once, even when it is still to come (`explicit_all_future`, `periodic_update_lateness`: an
+  update is early by the time to that entry).
+- O8. After it, an entry that has arrived is shown only when another entry follows it, so the last entry of a finite schedule is
+  never shown unless it is the first. All past: the second to last (`explicit_all_past`, `explicit_unordered_past`); all future:
+  the first only (`explicit_all_future`); mixed: the latest past one, then each later one but the last
+  (`explicit_past_and_future`, `explicit_unordered_future`). This contradicts D5 and D16.
+- O9 (U8). Of the entries 0.3, 0.3002 and 0.3004 s ahead the second is shown and the first is not (`explicit_simultaneous_entries`).
+  Updates for `periodic` come less than 0.1 s after their dates (`periodic_update_lateness`).
+- O10 (U17). An empty sequence shows the current date (`explicit_empty_sequence`). `entries` gives the dates unsorted and repeated,
+  as they were made (`explicit_entries_unchanged`).
+- O11 (U2). A `periodic` start in the future: a current date before the start, then the start and the next boundary
+  (`periodic_future_start_mount`). A start in the past: the boundaries in turn (`periodic_past_start_cadence_of_dates`).
 
 Cadence:
 
-- U9. Which cadence does each schedule give: `animation` with `nil`, 0.5, 1 and 60; `animation` paused; `periodic` with 0.5, 1,
-  30, 60 and 3600; `everyMinute`; `explicit` with dates 0.5 s apart and minutes apart? Does it change between entries?
+- O12 (U9). `context.cadence` of the current initializer is `minutes` for every schedule, so `cadence <= .seconds` is false
+  (`cadence_of_animation_schedules`, `cadence_of_periodic_schedules`, `cadence_of_minute_and_explicit`).
 
 Schedules:
 
-- U10. `animation` with `nil`: the spacing of the dates (1/60 s, 1/120 s or other), and whether a date is the start plus a multiple
-  of the interval or the time of the frame.
-- U11. `animation` with an interval: are the dates exactly the interval apart, and what is the first date? Is an interval below a
-  frame, or zero, raised to the frame's?
-- U12. `animation` paused from the start: does the closure run once, and with which date? Do its direct `entries` hold no date or one?
-- U13. Changing `paused` from false to true and back through state: which date is shown while paused, and which comes first on
-  resume?
-- U14. Direct `entries` of `periodic`: for a date before the schedule's start, is the first entry the start or an earlier boundary?
-  Is a date on a boundary its own first entry? Does a later entry equal `start + n * interval` bit for bit?
-- U15. Direct `entries` of `everyMinute`: a fraction just below a whole minute, a date before 2001, and the step between entries.
-- U16. Direct `entries` of `animation`: the first dates from a given start, for `nil` and for an interval.
-- U17. `explicit` with an empty sequence: does the content appear, and with which date? With dates out of order or repeated?
-- U18. `periodic` with a zero or negative interval (degenerate; one review round only).
+- O13 (U16, U11). `animation` entries begin at the date passed and are 1/120 s apart with no interval, and the interval apart with
+  one, also 0.001 and 0, which repeats the date (`animation_entries_from_start`, `animation_entries_tiny_interval`). In a view an
+  interval of 0.15 s gives dates whose spacing rounds to 0.1 s: each is the one before plus the interval
+  (`animation_interval_spacing`).
+- O14 (U12, U13). A paused schedule has no entries (`animation_entries_paused`) and a paused view runs once with the current date
+  (`animation_paused_mount`). Pausing does not advance the date; resuming shows a new one (`animation_pause_and_resume`).
+- O15 (U14). `periodic` begins at `start + n * interval`, with `n` the quotient rounded toward zero, so a date before the start
+  gets the boundary after it (`periodic_entries_before_start`, `periodic_entries_between_boundaries`). Each later date is the one
+  before plus the interval (`periodic_entries_exact_dates`).
+- O16 (U18). A zero interval gives dates that are not numbers, a negative one gives descending dates
+  (`periodic_entries_degenerate_interval`).
+- O17 (U15). `everyMinute` begins at the whole minute at or before the date, also before 2001, and steps by 60 s
+  (`every_minute_entries_rounding`, `every_minute_mounted_date`).
+
+## Not probed
+
+The target takes the choice that assumes the least.
+
+- The cadence of the deprecated initializer (the target: `minutes`, as O12).
+- U10, the spacing of a view's `animation` dates with no interval (`animation_frame_spacing` is quarantined): the target draws
+  the entries of 1/120 s, and raises a smaller interval of a view to it.
+- How updates closer than a frame are joined: the target updates 1/120 s after a date, which gives O9.
+- A view of a `periodic` schedule with a zero or negative interval, and dates that are not finite: the target ends the updates at
+  a date that is not finite, and works through endless past dates 65536 at a time.
+- A finite schedule of one date: the target shows it (O7).
 
 ## Target notes
 
 The goal is that updates follow the virtual clock: an entry's time comes when the clock reaches it, and a view that has left the
-screen leaves no timer behind that would keep the app from settling. An `animation` schedule that is not paused never comes to
-rest, so waiting for the app to settle must not wait for it. This is Nashi's own requirement, not an oracle answer.
+screen leaves no timer behind that would keep the app from settling. The target times updates with run-loop timers, which move to
+the virtual clock with `Date()`. An `animation` schedule that is not paused never comes to rest, so waiting for the app to settle
+must not wait for it. This is Nashi's own requirement, not an oracle answer.

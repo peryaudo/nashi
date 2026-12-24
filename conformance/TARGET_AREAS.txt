@@ -230,3 +230,4 @@ NashiHost/Orientation
 SwiftUI/CustomFonts
 SwiftUI/AccessibilityModifiers
 SwiftUI/AssetImages
+SwiftUI/TimelineView
