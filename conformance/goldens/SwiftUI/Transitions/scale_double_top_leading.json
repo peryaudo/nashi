@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/Transitions/scale_double_top_leading",
+  "records": [
+    {
+      "key": "beforeRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt0Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 160.0, 80.5]
+    },
+    {
+      "key": "comeAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt50Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 120.0, 60.5]
+    },
+    {
+      "key": "comeAt50RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt100Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeEndedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "goAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt50Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 120.0, 60.5]
+    },
+    {
+      "key": "goAt50RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt100Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 160.0, 80.5]
+    },
+    {
+      "key": "goAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goEndedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "askedCome",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "askedGo",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a9ce80eff5f2c0f87b82647e63f304e5d04d8d143fd6b08d93f137d492385f2"
+}

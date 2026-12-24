@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/Transitions/animation_by_transaction",
+  "records": [
+    {
+      "key": "comeAt0Red",
+      "kind": "geometry",
+      "value": [60.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt50Red",
+      "kind": "geometry",
+      "value": [100.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeAt50RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeEndedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "goAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt50Red",
+      "kind": "geometry",
+      "value": [100.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "goAt50RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goEndedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherAsked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "675c74c2cbb7a9b40cac69721125572f873368ffb0ed6f7826e562693663f6b4"
+}

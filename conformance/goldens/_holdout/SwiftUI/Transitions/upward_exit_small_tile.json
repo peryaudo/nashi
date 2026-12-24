@@ -1,0 +1,198 @@
+{
+  "probe": "SwiftUI/Transitions/upward_exit_small_tile",
+  "records": [
+    {
+      "key": "beforeRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeBlue",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt0Red",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt0Blue",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt25Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.0, 70.0]
+    },
+    {
+      "key": "comeAt25RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "comeAt25Blue",
+      "kind": "geometry",
+      "value": [220.0, 140.0, 70.0, 50.0]
+    },
+    {
+      "key": "comeAt25BlueColor",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt75Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 70.5]
+    },
+    {
+      "key": "comeAt75RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.25098, 0.25098, 1.0]
+    },
+    {
+      "key": "comeAt75Blue",
+      "kind": "geometry",
+      "value": [219.5, 140.0, 70.5, 50.5]
+    },
+    {
+      "key": "comeAt75BlueColor",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt100Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 70.5]
+    },
+    {
+      "key": "comeAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt100Blue",
+      "kind": "geometry",
+      "value": [219.5, 140.0, 70.5, 50.5]
+    },
+    {
+      "key": "comeAt100BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeEndedRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 70.5]
+    },
+    {
+      "key": "comeEndedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedBlue",
+      "kind": "geometry",
+      "value": [219.5, 140.0, 70.5, 50.5]
+    },
+    {
+      "key": "comeEndedBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt0Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 70.5]
+    },
+    {
+      "key": "goAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Blue",
+      "kind": "geometry",
+      "value": [219.5, 140.0, 70.5, 50.5]
+    },
+    {
+      "key": "goAt0BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt25Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 70.5]
+    },
+    {
+      "key": "goAt25RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.25098, 0.25098, 1.0]
+    },
+    {
+      "key": "goAt25Blue",
+      "kind": "geometry",
+      "value": [219.5, 140.0, 70.5, 50.5]
+    },
+    {
+      "key": "goAt25BlueColor",
+      "kind": "sample",
+      "value": [0.25098, 0.25098, 1.0, 1.0]
+    },
+    {
+      "key": "goAt75Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.0, 70.0]
+    },
+    {
+      "key": "goAt75RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "goAt75Blue",
+      "kind": "geometry",
+      "value": [220.0, 140.0, 70.0, 50.0]
+    },
+    {
+      "key": "goAt75BlueColor",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 1.0, 1.0]
+    },
+    {
+      "key": "goAt100Red",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goAt100Blue",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goEndedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goEndedBlue",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "askedCome",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "askedGo",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7844723abd0dd941acaf310f46928de99e5b32ac280a0c2c30dfd16d38d8b91f"
+}

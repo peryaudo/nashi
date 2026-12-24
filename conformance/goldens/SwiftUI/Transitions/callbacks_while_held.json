@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/Transitions/callbacks_while_held",
+  "records": [
+    {
+      "key": "comeHalfRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "comeHalfRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.498039, 0.498039, 1.0]
+    },
+    {
+      "key": "comeHalfLog",
+      "kind": "value",
+      "value": ["appear", "change"]
+    },
+    {
+      "key": "comeEndedRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeEndedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedLog",
+      "kind": "value",
+      "value": ["appear", "change"]
+    },
+    {
+      "key": "goHalfRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "goHalfRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.498039, 0.498039, 1.0]
+    },
+    {
+      "key": "goHalfLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goEndedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goEndedLog",
+      "kind": "value",
+      "value": ["disappear"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bcb67ae1684a040fb636e8caacdc30b2e939108c8dae703826fa42143b06cde"
+}

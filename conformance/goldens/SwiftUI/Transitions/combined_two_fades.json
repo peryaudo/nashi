@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/Transitions/combined_two_fades",
+  "records": [
+    {
+      "key": "beforeRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt0Red",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt25Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.0]
+    },
+    {
+      "key": "comeAt25RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.937255, 0.937255, 1.0]
+    },
+    {
+      "key": "comeAt50Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.0]
+    },
+    {
+      "key": "comeAt50RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "comeAt75Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "comeAt75RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.439216, 0.439216, 1.0]
+    },
+    {
+      "key": "comeAt100Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeEndedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "goAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt25Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "goAt25RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.439216, 0.439216, 1.0]
+    },
+    {
+      "key": "goAt50Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.0]
+    },
+    {
+      "key": "goAt50RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "goAt75Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.0]
+    },
+    {
+      "key": "goAt75RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.937255, 0.937255, 1.0]
+    },
+    {
+      "key": "goAt100Red",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goEndedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "askedCome",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "askedGo",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d15fd4bac8b4091f6470908fb07df742521956494d1d103f06aaa111c4eb1593"
+}

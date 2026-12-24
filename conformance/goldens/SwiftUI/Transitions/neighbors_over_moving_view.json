@@ -1,0 +1,403 @@
+{
+  "probe": "SwiftUI/Transitions/neighbors_over_moving_view",
+  "records": [
+    {
+      "key": "beforeRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeGreen",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "beforeGreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "beforeBlue",
+      "kind": "geometry",
+      "value": [180.0, 130.0, 40.5, 40.5]
+    },
+    {
+      "key": "beforeBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "beforePoint0",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "beforePoint1",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "beforePoint2",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt0Red",
+      "kind": "geometry",
+      "value": [100.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "comeAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt0Green",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt0Blue",
+      "kind": "geometry",
+      "value": [180.0, 130.0, 40.5, 40.5]
+    },
+    {
+      "key": "comeAt0BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt0Point0",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt0Point1",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt0Point2",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt50Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "comeAt50RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt50Green",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt50Blue",
+      "kind": "geometry",
+      "value": [220.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "comeAt50BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt50Point0",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt50Point1",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt50Point2",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt100Red",
+      "kind": "geometry",
+      "value": [180.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "comeAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt100Green",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "comeAt100GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt100Blue",
+      "kind": "geometry",
+      "value": [260.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "comeAt100BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt100Point0",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt100Point1",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt100Point2",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedRed",
+      "kind": "geometry",
+      "value": [180.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "comeEndedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedGreen",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "comeEndedGreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedBlue",
+      "kind": "geometry",
+      "value": [260.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "comeEndedBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeEndedPoint0",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedPoint1",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedPoint2",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Red",
+      "kind": "geometry",
+      "value": [180.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "goAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Green",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "goAt0GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Blue",
+      "kind": "geometry",
+      "value": [260.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "goAt0BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt0Point0",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Point1",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Point2",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt50Red",
+      "kind": "geometry",
+      "value": [180.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "goAt50RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt50Green",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "goAt50GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt50Blue",
+      "kind": "geometry",
+      "value": [220.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "goAt50BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt50Point0",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt50Point1",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt50Point2",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt100Red",
+      "kind": "geometry",
+      "value": [100.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "goAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt100Green",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "goAt100GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt100Blue",
+      "kind": "geometry",
+      "value": [180.0, 130.0, 40.5, 40.5]
+    },
+    {
+      "key": "goAt100BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt100Point0",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt100Point1",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt100Point2",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "goEndedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goEndedGreen",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 40.0, 40.5]
+    },
+    {
+      "key": "goEndedGreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goEndedBlue",
+      "kind": "geometry",
+      "value": [180.0, 130.0, 40.5, 40.5]
+    },
+    {
+      "key": "goEndedBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goEndedPoint0",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goEndedPoint1",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goEndedPoint2",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "askedCome",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "askedGo",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4c09a637d2528d1db0193def6210750e01dcc0295fa7214643aee0ac4fa1233"
+}

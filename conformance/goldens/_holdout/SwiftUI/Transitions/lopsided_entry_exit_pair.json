@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/Transitions/lopsided_entry_exit_pair",
+  "records": [
+    {
+      "key": "beforeRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt0Red",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt25Red",
+      "kind": "geometry",
+      "value": [207.0, 130.0, 90.5, 45.0]
+    },
+    {
+      "key": "comeAt25RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "comeAt75Red",
+      "kind": "geometry",
+      "value": [162.0, 130.0, 91.0, 45.5]
+    },
+    {
+      "key": "comeAt75RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.25098, 0.25098, 1.0]
+    },
+    {
+      "key": "comeAt100Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 90.5, 45.5]
+    },
+    {
+      "key": "comeAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 90.5, 45.5]
+    },
+    {
+      "key": "comeEndedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 90.5, 45.5]
+    },
+    {
+      "key": "goAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt25Red",
+      "kind": "geometry",
+      "value": [145.5, 130.0, 79.0, 39.5]
+    },
+    {
+      "key": "goAt25RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt75Red",
+      "kind": "geometry",
+      "value": [156.5, 130.0, 57.0, 28.5]
+    },
+    {
+      "key": "goAt75RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt100Red",
+      "kind": "geometry",
+      "value": [162.0, 130.0, 46.0, 23.0]
+    },
+    {
+      "key": "goAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goEndedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "askedCome",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "askedGo",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4d68b06cddd742b923a7395f422ce91f0277474b221b651d64533fd2fe52768"
+}

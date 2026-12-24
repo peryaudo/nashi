@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Transitions/interrupt_removal_while_coming",
+  "records": [
+    {
+      "key": "beforeRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "halfRed",
+      "kind": "geometry",
+      "value": [100.0, 130.0, 100.5, 40.5]
+    },
+    {
+      "key": "halfRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "turnedAt0Red",
+      "kind": "geometry",
+      "value": [100.0, 130.0, 100.5, 40.5]
+    },
+    {
+      "key": "turnedAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "turnedAt50Red",
+      "kind": "geometry",
+      "value": [70.0, 130.0, 100.5, 40.5]
+    },
+    {
+      "key": "turnedAt50RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "turnedAt100Red",
+      "kind": "geometry",
+      "value": [40.0, 130.0, 100.5, 40.5]
+    },
+    {
+      "key": "turnedAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "heldLog",
+      "kind": "value",
+      "value": ["appear 1"]
+    },
+    {
+      "key": "endedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "endedLog",
+      "kind": "value",
+      "value": ["appear 1", "disappear 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29f60a5f39599ad18ee7359d42444137cc8e7b1e8dcbab23008129398c3c07b0"
+}

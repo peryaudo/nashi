@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Transitions/at_first_mounting",
+  "records": [
+    {
+      "key": "mountedRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "mountedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "mountedBlue",
+      "kind": "geometry",
+      "value": [100.0, 200.0, 80.5, 40.5]
+    },
+    {
+      "key": "mountedBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "presentAsked",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "appearedAsked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "endedRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "endedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "endedBlue",
+      "kind": "geometry",
+      "value": [140.0, 200.0, 80.5, 40.5]
+    },
+    {
+      "key": "endedBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcdebd34f8618b3ff16e2a119614fb95cc54c80f251c01943425b39c947737fb"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Transitions/reversing_midway_before_arrival",
+  "records": [
+    {
+      "key": "beforeRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "quarterRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 100.0, 50.0]
+    },
+    {
+      "key": "quarterRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "turnedAt0Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 100.0, 50.0]
+    },
+    {
+      "key": "turnedAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "turnedAt75Red",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 100.0, 50.0]
+    },
+    {
+      "key": "turnedAt75RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.937255, 0.937255, 1.0]
+    },
+    {
+      "key": "heldLog",
+      "kind": "value",
+      "value": ["appear"]
+    },
+    {
+      "key": "endedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "endedLog",
+      "kind": "value",
+      "value": ["appear", "disappear"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4ccc5a641184b3b75334a9b228d3aa9a87c6cd0a507de713f183a6ba86bdd38"
+}

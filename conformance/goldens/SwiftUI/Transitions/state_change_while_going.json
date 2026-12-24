@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Transitions/state_change_while_going",
+  "records": [
+    {
+      "key": "halfRed",
+      "kind": "geometry",
+      "value": [100.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "halfRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "halfBlue",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tintedRed",
+      "kind": "geometry",
+      "value": [100.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "tintedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "tintedBlue",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "endedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "endedBlue",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "648e96ab23e13f01dbf683f18ae91e8738d64a2d147bad06614d89d892d4c32c"
+}

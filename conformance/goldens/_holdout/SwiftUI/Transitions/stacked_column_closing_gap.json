@@ -1,0 +1,338 @@
+{
+  "probe": "SwiftUI/Transitions/stacked_column_closing_gap",
+  "records": [
+    {
+      "key": "beforeRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeGreen",
+      "kind": "geometry",
+      "value": [140.0, 162.0, 70.5, 24.5]
+    },
+    {
+      "key": "beforeGreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "beforeBlue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "beforeBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt0Red",
+      "kind": "geometry",
+      "value": [40.0, 162.0, 100.5, 56.5]
+    },
+    {
+      "key": "comeAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt0Green",
+      "kind": "geometry",
+      "value": [140.0, 162.0, 70.5, 24.5]
+    },
+    {
+      "key": "comeAt0GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt0Blue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "comeAt0BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt25Red",
+      "kind": "geometry",
+      "value": [65.0, 162.0, 100.5, 56.5]
+    },
+    {
+      "key": "comeAt25RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt25Green",
+      "kind": "geometry",
+      "value": [140.0, 178.0, 70.5, 24.5]
+    },
+    {
+      "key": "comeAt25GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt25Blue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "comeAt25BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt75Red",
+      "kind": "geometry",
+      "value": [115.0, 162.0, 100.5, 56.5]
+    },
+    {
+      "key": "comeAt75RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt75Green",
+      "kind": "geometry",
+      "value": [140.0, 210.0, 70.5, 24.5]
+    },
+    {
+      "key": "comeAt75GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt75Blue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "comeAt75BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt100Red",
+      "kind": "geometry",
+      "value": [140.0, 162.0, 100.0, 56.5]
+    },
+    {
+      "key": "comeAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt100Green",
+      "kind": "geometry",
+      "value": [140.0, 226.0, 70.5, 24.5]
+    },
+    {
+      "key": "comeAt100GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeAt100Blue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "comeAt100BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeEndedRed",
+      "kind": "geometry",
+      "value": [140.0, 162.0, 100.0, 56.5]
+    },
+    {
+      "key": "comeEndedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedGreen",
+      "kind": "geometry",
+      "value": [140.0, 226.0, 70.5, 24.5]
+    },
+    {
+      "key": "comeEndedGreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedBlue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "comeEndedBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt0Red",
+      "kind": "geometry",
+      "value": [140.0, 162.0, 100.0, 56.5]
+    },
+    {
+      "key": "goAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Green",
+      "kind": "geometry",
+      "value": [140.0, 226.0, 70.5, 24.5]
+    },
+    {
+      "key": "goAt0GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Blue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "goAt0BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt25Red",
+      "kind": "geometry",
+      "value": [115.0, 162.0, 100.5, 56.5]
+    },
+    {
+      "key": "goAt25RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt25Green",
+      "kind": "geometry",
+      "value": [140.0, 210.0, 70.5, 24.5]
+    },
+    {
+      "key": "goAt25GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt25Blue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "goAt25BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt75Red",
+      "kind": "geometry",
+      "value": [65.0, 162.0, 100.5, 56.5]
+    },
+    {
+      "key": "goAt75RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt75Green",
+      "kind": "geometry",
+      "value": [140.0, 178.0, 70.5, 24.5]
+    },
+    {
+      "key": "goAt75GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt75Blue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "goAt75BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goAt100Red",
+      "kind": "geometry",
+      "value": [40.0, 162.0, 100.5, 56.5]
+    },
+    {
+      "key": "goAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt100Green",
+      "kind": "geometry",
+      "value": [140.0, 162.0, 70.5, 24.5]
+    },
+    {
+      "key": "goAt100GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt100Blue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "goAt100BlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goEndedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goEndedGreen",
+      "kind": "geometry",
+      "value": [140.0, 162.0, 70.5, 24.5]
+    },
+    {
+      "key": "goEndedGreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goEndedBlue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 24.5]
+    },
+    {
+      "key": "goEndedBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "askedCome",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "askedGo",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afb067b18e67e6cf5267d5b73a30d722e8db899bb2fc6fbee6749ce491e8dd6f"
+}

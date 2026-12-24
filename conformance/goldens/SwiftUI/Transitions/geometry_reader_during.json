@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/Transitions/geometry_reader_during",
+  "records": [
+    {
+      "key": "comeHalfRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "comeHalfRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.498039, 0.498039, 1.0]
+    },
+    {
+      "key": "comeHalfBlue",
+      "kind": "geometry",
+      "value": [140.0, 200.0, 80.0, 40.5]
+    },
+    {
+      "key": "comeHalfBlueColor",
+      "kind": "sample",
+      "value": [0.498039, 0.498039, 1.0, 1.0]
+    },
+    {
+      "key": "comeMoved",
+      "kind": "value",
+      "value": [140.0, 130.0, 80.0, 40.0]
+    },
+    {
+      "key": "comeScaled",
+      "kind": "value",
+      "value": [140.0, 200.0, 80.0, 40.0]
+    },
+    {
+      "key": "comeEndedRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeEndedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedBlue",
+      "kind": "geometry",
+      "value": [140.0, 200.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeEndedBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goHalfRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "goHalfRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.498039, 0.498039, 1.0]
+    },
+    {
+      "key": "goHalfBlue",
+      "kind": "geometry",
+      "value": [140.0, 200.0, 80.0, 40.5]
+    },
+    {
+      "key": "goHalfBlueColor",
+      "kind": "sample",
+      "value": [0.498039, 0.498039, 1.0, 1.0]
+    },
+    {
+      "key": "goMoved",
+      "kind": "value",
+      "value": [140.0, 130.0, 80.0, 40.0]
+    },
+    {
+      "key": "goScaled",
+      "kind": "value",
+      "value": [140.0, 200.0, 80.0, 40.0]
+    },
+    {
+      "key": "goEndedRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goEndedBlue",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b57eb7f6955ccb6f571c30f790acba64d429e3c1a53d69ad82303bed6d9d3832"
+}

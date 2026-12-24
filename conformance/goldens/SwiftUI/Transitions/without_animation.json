@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Transitions/without_animation",
+  "records": [
+    {
+      "key": "comeSoonRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeSoonRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeSoonLog",
+      "kind": "value",
+      "value": ["body 1", "appear"]
+    },
+    {
+      "key": "comeLaterRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeLaterRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goSoonRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goSoonLog",
+      "kind": "value",
+      "value": ["body 0", "disappear"]
+    },
+    {
+      "key": "goLaterRed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdd66afe91e02b769dfdb30c2e56641eea3988278db57b7608c3948a22aba268"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/Transitions/replaced_in_stack",
+  "records": [
+    {
+      "key": "beforePoint0",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt0Point0",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeAt50Point0",
+      "kind": "sample",
+      "value": [0.74902, 0.247059, 0.498039, 1.0]
+    },
+    {
+      "key": "comeAt100Point0",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedPoint0",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Point0",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt50Point0",
+      "kind": "sample",
+      "value": [0.498039, 0.247059, 0.74902, 1.0]
+    },
+    {
+      "key": "goAt100Point0",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goEndedPoint0",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "askedCome",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "askedGo",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a67833c59d7d37aa6b69bcec4d1439cda83dba94bee34eaff01834ad65634886"
+}

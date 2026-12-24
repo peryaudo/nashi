@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/Transitions/with_disabled_animations",
+  "records": [
+    {
+      "key": "comeSoonRed",
+      "kind": "geometry",
+      "value": [100.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "comeSoonRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.498039, 0.498039, 1.0]
+    },
+    {
+      "key": "comeSoonLog",
+      "kind": "value",
+      "value": ["body 1", "appear"]
+    },
+    {
+      "key": "comeLaterRed",
+      "kind": "geometry",
+      "value": [100.0, 130.0, 80.0, 40.5]
+    },
+    {
+      "key": "comeLaterRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.498039, 0.498039, 1.0]
+    },
+    {
+      "key": "goSoonRed",
+      "kind": "geometry",
+      "value": [80.0, 130.0, 80.0, 40.0]
+    },
+    {
+      "key": "goSoonRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "goSoonLog",
+      "kind": "value",
+      "value": ["body 0"]
+    },
+    {
+      "key": "goLaterRed",
+      "kind": "geometry",
+      "value": [80.0, 130.0, 80.0, 40.0]
+    },
+    {
+      "key": "goLaterRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f91d6efb65fb39d6077c2a46aadb7885860ab40643ef0eda9acac9c9710c3290"
+}

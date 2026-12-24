@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Transitions/measured_bounds_while_sliding",
+  "records": [
+    {
+      "key": "quarterRed",
+      "kind": "geometry",
+      "value": [72.0, 130.0, 91.0, 50.5]
+    },
+    {
+      "key": "quarterRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "reported",
+      "kind": "value",
+      "value": [140.0, 130.0, 90.0, 50.0]
+    },
+    {
+      "key": "endedRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 90.5, 50.5]
+    },
+    {
+      "key": "endedRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a41e5f085af65ceb79a415526fca042b39ad033c596710c8b9f4238c33b8a100"
+}

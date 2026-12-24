@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Transitions/compile_transitions",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d1ebedeb65553e3c98c31d56a7926704eddc808d09cc6a7c6a65a462c1e8304"
+}

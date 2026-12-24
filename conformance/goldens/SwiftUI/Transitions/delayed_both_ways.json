@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Transitions/delayed_both_ways",
+  "records": [
+    {
+      "key": "comeRed",
+      "kind": "geometry",
+      "value": [60.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "comeRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "thereRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "thereRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "goRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 80.5, 40.5]
+    },
+    {
+      "key": "goRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebb28e9c01f8aa74dfe654114e968f20a1851a02d2075bfb754026740c105826"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "SwiftUI/Transitions/faint_green_tile_arriving",
+  "records": [
+    {
+      "key": "beforeGreen",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt0Green",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "comeAt25Green",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 110.0, 60.0]
+    },
+    {
+      "key": "comeAt25GreenColor",
+      "kind": "sample",
+      "value": [0.74902, 1.0, 0.74902, 1.0]
+    },
+    {
+      "key": "comeAt75Green",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 110.0, 60.5]
+    },
+    {
+      "key": "comeAt75GreenColor",
+      "kind": "sample",
+      "value": [0.25098, 1.0, 0.25098, 1.0]
+    },
+    {
+      "key": "comeAt100Green",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 110.0, 60.5]
+    },
+    {
+      "key": "comeAt100GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeEndedGreen",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 110.0, 60.5]
+    },
+    {
+      "key": "comeEndedGreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt0Green",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 110.0, 60.5]
+    },
+    {
+      "key": "goAt0GreenColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "goAt25Green",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 110.0, 60.5]
+    },
+    {
+      "key": "goAt25GreenColor",
+      "kind": "sample",
+      "value": [0.25098, 1.0, 0.25098, 1.0]
+    },
+    {
+      "key": "goAt75Green",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 110.0, 60.0]
+    },
+    {
+      "key": "goAt75GreenColor",
+      "kind": "sample",
+      "value": [0.74902, 1.0, 0.74902, 1.0]
+    },
+    {
+      "key": "goAt100Green",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goEndedGreen",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "askedCome",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "askedGo",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb277b9707560dc680de2dd5e1ad541d9ebc0dae5c64db4c83b479df80d6155f"
+}

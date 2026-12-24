@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/Transitions/abrupt_swap_without_motion",
+  "records": [
+    {
+      "key": "beforeRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 90.5, 50.5]
+    },
+    {
+      "key": "beforeRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "beforeBlue",
+      "kind": "geometry",
+      "value": [140.0, 180.0, 50.5, 20.5]
+    },
+    {
+      "key": "beforeBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goSoonRed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "goSoonBlue",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 50.5, 20.5]
+    },
+    {
+      "key": "goSoonBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "goLog",
+      "kind": "value",
+      "value": ["disappear"]
+    },
+    {
+      "key": "comeSoonRed",
+      "kind": "geometry",
+      "value": [140.0, 130.0, 90.5, 50.5]
+    },
+    {
+      "key": "comeSoonRedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "comeSoonBlue",
+      "kind": "geometry",
+      "value": [140.0, 180.0, 50.5, 20.5]
+    },
+    {
+      "key": "comeSoonBlueColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "comeLog",
+      "kind": "value",
+      "value": ["appear"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "836aa7a208d510a195a047d659fce85d41927c71e5f993cfe04779e9b32391bf"
+}
