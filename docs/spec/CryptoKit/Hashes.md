@@ -102,8 +102,10 @@ The answers to what the documentation leaves open, each with the public probe th
 - U7. A digest or code equals the same bytes alone: not one changed byte, a prefix, a longer or an empty value
   (`digest_equality_same_type`, `digest_equality_with_bytes`, `code_equality_with_code_and_bytes`).
 - U8. Equal digests and equal codes are one member of a `Set` (`equal_values_in_set`).
-- U9. `HMAC` takes keys of every probed length, the empty one too, as RFC 2104 says (`hmac_sha256_key_lengths`,
-  `hmac_sha512_key_lengths`, `hmac_sha1_key_lengths`, `hmac_sha384_md5_codes`, `hmac_empty_key`).
+- U9. `HMAC` takes keys of every length recorded so far, the empty one too, as RFC 2104 says
+  (`hmac_sha256_key_lengths`, `hmac_sha512_key_lengths`, `hmac_sha1_key_lengths`, `hmac_sha384_md5_codes`,
+  `hmac_empty_key`). `hmac_sha384_key_lengths` and `hmac_md5_key_lengths` ask the lengths around and over the
+  block for the other two functions.
 - U10. Bit counts 8 and 16 are accepted (`key_size_of_eight_bits`, `key_size_of_sixteen_bits`); see "Ended the
   process".
 - U11. A random key has the size's `bitCount`, and two differ (`random_key_of_size`, `key_size_constants`).
@@ -113,7 +115,7 @@ The answers to what the documentation leaves open, each with the public probe th
 
 ## Probes
 
-The probes are under `conformance/probes/CryptoKit/Hashes/`: 9 compile probes and 39 others. The holdout covers
+The probes are under `conformance/probes/CryptoKit/Hashes/`: 9 compile probes and 41 others. The holdout covers
 behaviors of the public set with other inputs.
 
 | Item | Public probes |
@@ -128,7 +130,7 @@ behaviors of the public set with other inputs.
 | U6 | `empty_parts`, `parts_across_block_sha256`, `parts_across_block_sha384_sha512`, `parts_across_block_insecure`, `input_container_kinds`, `hmac_parts_match_one_call` |
 | U7 | `digest_equality_same_type`, `digest_equality_with_bytes`, `code_equality_with_code_and_bytes` |
 | U8 | `equal_values_in_set` |
-| U9 | `hmac_sha256_key_lengths`, `hmac_sha512_key_lengths`, `hmac_sha1_key_lengths`, `hmac_sha384_md5_codes`, `hmac_empty_key` |
+| U9 | `hmac_sha256_key_lengths`, `hmac_sha512_key_lengths`, `hmac_sha1_key_lengths`, `hmac_sha384_key_lengths`, `hmac_md5_key_lengths`, `hmac_sha384_md5_codes`, `hmac_empty_key` |
 | U10 | `key_size_of_eight_bits`, `key_size_of_sixteen_bits` |
 | U11 | `random_key_of_size`, `key_size_constants` |
 | U12 | `validate_code_value`, `validate_code_over_raw_buffer`, `validate_code_as_bytes` |
