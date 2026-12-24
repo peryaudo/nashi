@@ -8,8 +8,7 @@ final class NashiBuildTests: XCTestCase {
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         let test = Process()
         test.executableURL = URL(fileURLWithPath: "/usr/bin/env")
-        test.arguments = ["python3", "-B", "-m", "unittest", "discover",
-                          "-s", "Tests/NashiBuildTests", "-v"]
+        test.arguments = ["python3", "-B", "Tests/NashiBuildTests/run_tests.py"]
         test.currentDirectoryURL = repository
         try test.run()
         test.waitUntilExit()

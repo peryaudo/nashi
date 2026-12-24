@@ -21,6 +21,7 @@ PROBES = rf"tools/conform(?:{SMOKE}| --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})
 FUZZ = rf"tools/conform --fuzz {MODULE} --check"
 CHANGED_PROBES = re.compile(rf"tools/conform --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})?(?: --area {MODULE}/{MODULE})?")
 AREA = re.compile(rf"{MODULE}/{MODULE}")
+TEST_ID = re.compile(r"test_\w+\.\w+\.\w+")
 
 
 class Unavailable(Exception):
@@ -86,7 +87,8 @@ def validate(commands, check):
         if key in check:
             fixed.add(check[key])
     for command, lines in commands.items():
-        if isinstance(lines, dict) and not CHANGED_PROBES.fullmatch(command):
+        if isinstance(lines, dict) and not (command == check["SUITES"] if "tests" in lines
+                                            else CHANGED_PROBES.fullmatch(command)):
             raise UnknownCommand("unknown check command")
         if command in fixed or re.fullmatch(PROBES, command) or re.fullmatch(FUZZ, command) or script_lint(command, lines):
             continue
@@ -111,6 +113,36 @@ def replay_areas(command, areas, tree, env, check):
         listed.flush()
         _, code, output = check["step"](f"tools/conform --smoke .build/{Path(listed.name).name}", tree, env)
     return command, code, output
+
+
+def replay_tests(command, request, tree, env, check):
+    """Run the named Python tests by themselves and, when asked, the whole command for its other units
+    (check-signature.md, "Python tests of testSwiftPMBuildCommand")."""
+    from check_details import details, PYTHON_ACCOUNT, PYTHON_COMPLETE, PYTHON_FAILED, PYTHON_RUNNER
+
+    if not (tree / PYTHON_RUNNER).is_file():
+        return check["step"](command, tree, env)
+    args = shlex.join(["python3", "-B", PYTHON_RUNNER, "--only", *request["tests"]])
+    # What tools/build gives the test runner that runs these tests in the check.
+    alone_env = dict(env, NO_COLOR="1", LD_LIBRARY_PATH=str(tree / ".build/debug"))
+    _, code, output = check["step"](args, tree, alone_env)
+    lines = output.split("\n")
+    if code not in (0, 1) or code == 1 and not any(PYTHON_COMPLETE.match(line) for line in lines):
+        raise Unavailable(f"command replay exited {code}")
+    names = [line[len(PYTHON_FAILED):] for line in lines if line.startswith(PYTHON_FAILED)]
+    if request["whole"]:
+        _, whole_code, whole = check["step"](command, tree, env)
+        if whole_code not in (0, 1):
+            return command, whole_code, whole
+        if whole_code:
+            named = details(command, whole.split("\n"), False)
+            if not named:
+                return command, whole_code, whole
+            # The requested tests are judged by their own run alone.
+            names += sorted(name for name in named
+                            if not any(name.endswith(f"({test})") for test in request["tests"]))
+    report = [PYTHON_ACCOUNT, *(f"check-suites: failed test case {name}" for name in names)]
+    return command, int(bool(names)), "".join(line + "\n" for line in report) if names else ""
 
 
 def replay(commands, check, main=False):
@@ -144,7 +176,9 @@ def replay(commands, check, main=False):
                         continue
             results.append((command, 0, ""))
             continue
-        if isinstance(lines, dict):
+        if isinstance(lines, dict) and "tests" in lines:
+            result = replay_tests(command, lines, tree, env, check)
+        elif isinstance(lines, dict):
             result = replay_areas(command, lines["areas"], tree, env, check)
         else:
             result = check["step"](command, tree, env)
@@ -160,9 +194,15 @@ def replay(commands, check, main=False):
 
 
 def replay_request(value):
-    """The diagnostic lines of a command, or the areas that stand in for its probe run."""
+    """The diagnostic lines of a command, the areas that stand in for its probe run, or the Python
+    tests to run alone."""
     if isinstance(value, list):
         return all(isinstance(line, str) for line in value)
+    if isinstance(value, dict) and set(value) == {"tests", "whole"}:
+        tests = value["tests"]
+        return (type(value["whole"]) is bool and isinstance(tests, list) and bool(tests)
+                and all(isinstance(test, str) and TEST_ID.fullmatch(test) for test in tests)
+                and len(set(tests)) == len(tests))
     return (isinstance(value, dict) and set(value) == {"areas"} and isinstance(value["areas"], list)
             and bool(value["areas"]) and all(isinstance(area, str) and AREA.fullmatch(area) for area in value["areas"])
             and len(set(value["areas"])) == len(value["areas"]))

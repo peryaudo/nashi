@@ -4,6 +4,12 @@ Format: number, date, purpose, situation, decision, rationale, rejected alternat
 
 Numbers are not reused. This file holds the decisions in force that nothing else states. The planner's daily review deletes an ADR that is no longer needed (PROMPT.md §4.6, ADR-0147): one that nothing outside this file cites, one whose rule is a tool with tests, one that records a single incident or a settled rule; an ADR that sources, the harness, `PROMPT.md` or `CLAUDE.md` cite by number goes only after the citation is rewritten, and an ADR that stays is reworded to read without the deleted one. The text of a deleted ADR is in git's history (those deleted on 2026-12-07 with the machinery the overhaul of ADR-0064 removed, cycles, shards, the merge queue, the build daemon and usage records, are on `backup/main-before-rewrite`). The order of the backlog and the reason an item waits are written in its line and its commit message, and an incident in the commit that answers it, not in an ADR. Where a kept ADR names a cycle, a shard or the queue, that is how the decision was reached then; the rules themselves are in `PROMPT.md` and the role prompts now, where an agent definition under `.claude/agents/` states each rule an ADR cites as R<n>.
 
+## ADR-0328 — A flaky Python test of the Swift case that runs them is listed by its own id
+
+- Purpose: let one varying Python test of `Tests/NashiBuildTests` be quarantined and repaired without excusing the others (item `harness/flaky-python-cases`; `harness/check-signature.md`, "Python tests of testSwiftPMBuildCommand").
+- Decision (1): the XCTest case runs `Tests/NashiBuildTests/run_tests.py`, which names the failed tests; `check-suites` lets them stand for the case only for a run that ended normally with every failure named. Rejected: reading unittest's report, whose lines do not say that the run ended or that each failure is a test; one XCTest case for each Python test, which would be a second list of them.
+- Decision (2): `harness/land` records the landing of a flaky repair, and sync removes the entries that were on main before it. Rejected: reading the backlog's close commit, which follows the landing and which the planner can also write.
+
 ## ADR-0001 — Execution approach: Linux-native with an ObjC runtime
 
 - Purpose: one execution approach is fixed, so that later work varies only the means of realizing it and never reopens the approach (source: this ADR's own sentence and PROMPT.md §6.1, §6.2, which it names).

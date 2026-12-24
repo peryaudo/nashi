@@ -13,10 +13,10 @@ import tempfile
 import time
 
 sys.dont_write_bytecode = True
-from check_details import AREA
+from check_details import AREA, CHECK_SUITES, PYTHON_ID, SWIFT_CASE
 from check_worker import unique_fields
 from flaky_observations import eligible, history
-from flaky_tests import CASE_ID, LIST, parse
+from flaky_tests import CASE_ID, ITEM_ID, LIST, parse
 
 ROOT = Path(__file__).resolve().parent.parent
 BACKLOG = "BACKLOG.md"
@@ -36,6 +36,10 @@ def blob(tip, path):
 
 def test_scope(command, case):
     args = shlex.split(command)
+    if command.startswith(CHECK_SUITES) and (python := PYTHON_ID.fullmatch(case)):
+        # The Python tests build and run apps with what these paths hold.
+        return python[2].split(".")[-2], ["Tests/NashiBuildTests", "Sources", "ThirdParty", "toolchain",
+                                          "tools", "nashi", "Package.swift"]
     if args[0] == "conformance/ProbeKit/check-suites" and args[1:] != ["--self-test"]:
         suite = case.rsplit(".", 1)[0].rsplit(".", 1)[-1]
         if suite.startswith("ApiUsage"):
@@ -80,6 +84,38 @@ def qualifies(rows, paths):
     )
 
 
+def landed_repairs(tip):
+    """The commits that record each flaky repair's landing (failure-origin.md, "Flaky repair records")."""
+    landed = defaultdict(list)
+    trailer = "%(trailers:key=Flaky-Repair-Record,valueonly)"
+    log = git("log", "--first-parent", "--grep=^Flaky-Repair-Record: ", "-z", f"--format=%H%n{trailer}", tip, "--")
+    for entry in filter(None, log.decode().split("\0")):
+        commit, *values = [line for line in entry.split("\n") if line]
+        if len(values) != 1:
+            raise ValueError(f"{commit}: expected one Flaky-Repair-Record")
+        record = json.loads(values[0], object_pairs_hook=unique_fields)
+        if (not isinstance(record, dict) or set(record) != {"landed", "commit"}
+                or not all(isinstance(value, str) for value in record.values())
+                or not ITEM_ID.fullmatch(record["landed"])):
+            raise ValueError(f"{commit}: invalid Flaky-Repair-Record")
+        landed[record["landed"]].append(commit)
+    return landed
+
+
+def outlived(tip, entries):
+    """The entries that were on main when their repair item landed."""
+    landed = landed_repairs(tip)
+    result = set()
+    for command, case, repair in entries:
+        if repair not in landed:
+            continue
+        added = git("log", "--first-parent", "-1", "--format=%H", "-S",
+                    f"{command}\t{case}\t{repair}\n", tip, "--", LIST).decode().strip()
+        if any(commit != added and ancestor(added, commit) for commit in landed[repair]):
+            result.add((command, case, repair))
+    return result
+
+
 def line_for(repair, tests, evidence):
     descriptions = []
     for command, case in sorted(tests):
@@ -106,13 +142,18 @@ def sync(tip, raw_list, entries, commands, observations, deferred, seen):
         if "command" in row:
             evidence[row["command"], row["case"]].append(row)
     repairs = defaultdict(set)
-    for command, case, repair in entries:
+    removed_entries = outlived(tip, entries)
+    for command, case, repair in entries - removed_entries:
         repairs[repair].add((command, case))
+    removed_lines = {f"{command}\t{case}\t{repair}\n".encode() for command, case, repair in removed_entries}
+    raw_list = b"".join(line for line in raw_list.splitlines(keepends=True) if line not in removed_lines)
     now = time.time_ns()
     added = defaultdict(list)
     existing = {(command, case) for command, case, _ in entries}
     for (command, case), rows in sorted(evidence.items()):
-        if command not in commands or (command, case) in existing:
+        # The case that runs the Python tests is never listed, nor what stands in for a module or class.
+        if (command not in commands or (command, case) in existing or SWIFT_CASE.fullmatch(case)
+                or command.startswith(CHECK_SUITES) and " (" in case and not PYTHON_ID.fullmatch(case)):
             continue
         recent = [row for row in rows if now - WINDOW <= row["time_ns"] <= now]
         if len(recent) < 2:
@@ -127,7 +168,9 @@ def sync(tip, raw_list, entries, commands, observations, deferred, seen):
         removed = git("log", "--first-parent", "-1", "--format=%H", "-S",
                       f"{command}\t{case}\t", tip, "--", LIST).decode().strip()
         if removed:
-            recent = [row for row in recent if ancestor(removed, row["main"])]
+            # Only a run of a tree that holds the removal, and with it the repair, counts.
+            recent = [row for row in recent
+                      if ancestor(removed, row["main"]) and ancestor(removed, row["branch"])]
         if qualifies(recent, paths):
             evidence[command, case] = recent
             added[repair].append(dict(command=command, case=case))
@@ -160,13 +203,13 @@ def sync(tip, raw_list, entries, commands, observations, deferred, seen):
         for index in sorted((positions[repair] for repair in replaced), reverse=True):
             del lines[index]
         backlog = "\n".join(lines).encode()
-    if added or missing or probe_missing:
+    if added or missing or probe_missing or removed_entries:
         with tempfile.TemporaryDirectory(prefix="nashi-flaky-") as parent:
             staged = Path(parent)
             (staged / BACKLOG).write_bytes(backlog)
             paths = [BACKLOG]
             message = "[M4][harness] Queue flaky probe repairs\n\nKeep repairs queued for varying and quarantined probes."
-            if added or missing:
+            if added or missing or removed_entries:
                 (staged / "flaky-tests.txt").write_bytes(raw_list)
                 paths.insert(0, LIST)
                 message = MESSAGE

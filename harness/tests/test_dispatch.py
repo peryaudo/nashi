@@ -4147,6 +4147,43 @@ if {trigger} and not listing.exists():
         self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
                          [self.command, self.build, self.command])
 
+    def test_a_failed_python_test_is_replayed_alone_and_observed_under_its_id(self):
+        suites = self.load_script("tools/check").SUITES
+        case = "test_x (test_build.BuildTests.test_x)"
+        runner = "Tests/NashiBuildTests/run_tests.py"
+        write(self.path / runner, """import os, sys
+with open(os.environ["REPLAYS"], "a") as log:
+    log.write(" ".join(sys.argv) + "\\n")
+if os.path.basename(os.path.dirname(os.getcwd())) == ".worktrees" and os.environ["ITEM_FAILURES"]:
+    print("nashi-python-tests: failed test_x (test_build.BuildTests.test_x)")
+    print("nashi-python-tests: complete: 1 failed, each named")
+    sys.exit(1)
+""")
+        write(self.path / suites.split()[0], '#!/bin/sh\necho whole >> "$REPLAYS"\n', 0o755)
+        git(self.root, "add", "--", runner, suites.split()[0])
+        git(self.root, "commit", "-qm", "stand-ins for the Python tests")
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        ledger = self.path / "harness/state/flaky/observations.jsonl"
+        alone = f"{runner} --only test_build.BuildTests.test_x"
+        # The last landing follows one that called the test varying, so the whole command runs.
+        for failing, expected, run in (("x", "item", alone), ("", "varying", alone), ("", "varying", "whole")):
+            with self.subTest(failing=failing, run=run):
+                self.log.unlink(missing_ok=True)
+                write(self.wt / ".build/check.out",
+                      CheckSignatureTest.check([(suites, "check-suites: failed test case " + case)]))
+                env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", ITEM_FAILURES=failing,
+                           MAIN_FAILURES="")
+                ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+                                     text=True, env=env, timeout=HANG_LIMIT)
+                self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+                answer = json.loads(ran.stdout)
+                self.assertEqual({key: answer[key] for key in ("item", "main", "varying")},
+                                 dict(dict(item=[], main=[], varying=[]), **{expected: [[suites, case]]}))
+                replays = [line.split("|")[-1] for line in self.log.read_text().splitlines()]
+                self.assertEqual(replays, [run, self.build, run])
+        rows = [json.loads(line) for line in ledger.read_text().splitlines()]
+        self.assertEqual([(row["command"], row["case"]) for row in rows], [(suites, case)] * 2)
+
     def test_each_failed_landing_records_eligible_varying_cases_without_parameters(self):
         command = "python3 harness/tests/test_long_run.py"
         case = "test_example (__main__.Runner)"

@@ -19,6 +19,11 @@ COMMAND = "python3 harness/tests/test_long_run.py"
 CASE = "test_a (__main__.Example.test_a)"
 OTHER = "test_b (__main__.Example.test_b)"
 REPAIR = "harness/repair-a"
+PY_CASE = "test_x (test_build.BuildTests.test_x)"
+PY_OTHER = "test_y (test_build.BuildTests.test_y)"
+SWIFT_CASE = "NashiBuildTests.testSwiftPMBuildCommand"
+ACCOUNT = f"check-suites: python tests account for {SWIFT_CASE}"
+RUNNER = "Tests/NashiBuildTests/run_tests.py"
 ENTRY = f"{COMMAND}\t{CASE}\t{REPAIR}\n"
 
 
@@ -144,6 +149,143 @@ class FlakyCheckTest(unittest.TestCase):
                                      command=command)
         self.assertEqual(status, 1)
         self.assertIn(f"make check: FAILED (status 1): {command}", report.splitlines())
+
+    def test_listed_python_failure_passes_but_not_beside_an_unlisted_one(self):
+        command = self.suites()
+        self.list.write_text(f"{command}\t{PY_CASE}\t{REPAIR}\n")
+        # The shown log also names the Swift case that the Python tests explain.
+        shown = f"/w/N.swift:16: error: {SWIFT_CASE} : XCTAssertEqual failed\n"
+        listed = f"{ACCOUNT}\ncheck-suites: failed test case {PY_CASE}\n{shown}"
+        status, report = self.report(listed, command=command)
+        self.assertEqual(status, 0)
+        self.assertIn(f"make check: QUARANTINED (flaky): {command}: {PY_CASE}", report.splitlines())
+        status, report = self.report(listed + f"check-suites: failed test case {PY_OTHER}\n", command=command)
+        self.assertEqual(status, 1)
+        self.assertNotIn("QUARANTINED", report)
+        (self.root / "report").write_text(report)
+        signature = self.invoke("harness/check-signature", "report")
+        self.assertEqual(json.loads(signature.stdout), {"units": [[command, PY_CASE], [command, PY_OTHER]]})
+
+    def test_listed_python_failure_does_not_excuse_an_unexplained_run(self):
+        command = self.suites()
+        self.list.write_text(f"{command}\t{PY_CASE}\t{REPAIR}\n")
+        for more in (f"check-suites: failed test case {SWIFT_CASE}\n",
+                     "check-suites: the suite BuildTests did not pass (log test.log)\n",
+                     "check-suites: the build log shows no result for the suite OtherTests; is it there? (log t)\n"):
+            with self.subTest(more=more):
+                status, report = self.report(f"check-suites: failed test case {PY_CASE}\n{more}", command=command)
+                self.assertEqual(status, 1)
+                self.assertIn(f"make check: FAILED (status 1): {command}", report.splitlines())
+
+    def test_swift_case_that_runs_the_python_tests_cannot_be_listed(self):
+        for case in (SWIFT_CASE, "NashiRuntimeTests." + SWIFT_CASE):
+            self.list.write_text(f"{self.suites()}\t{case}\t{REPAIR}\n")
+            ran = self.invoke("tools/check", "--validate-flaky-list")
+            self.assertEqual(ran.returncode, 1, ran.stderr)
+            self.assertIn(f"flaky-tests: harness/flaky-tests.txt:1: the case that runs the Python tests "
+                          f"cannot be quarantined: {case}", ran.stdout.splitlines())
+
+    def runner(self, files, *args):
+        directory = self.root / "suite"
+        shutil.rmtree(directory, ignore_errors=True)
+        (directory / "Tests/NashiBuildTests").mkdir(parents=True)
+        (directory / "harness").mkdir()
+        shutil.copy2(ROOT / RUNNER, directory / RUNNER)
+        shutil.copy2(ROOT / "harness/check_details.py", directory / "harness/check_details.py")
+        for name, body in files.items():
+            (directory / "Tests/NashiBuildTests" / name).write_text("import os, signal, unittest\n" + body)
+        done = subprocess.run([sys.executable, "-B", RUNNER, *args], cwd=directory,
+                              capture_output=True, text=True, timeout=60)
+        verdict = [line for line in done.stderr.splitlines() if line.startswith("nashi-python-tests: ")]
+        return done.returncode, verdict
+
+    def test_runner_names_each_failed_test_and_runs_all(self):
+        files = {"test_a.py": "class A(unittest.TestCase):\n"
+                              "    def test_fail(self): self.fail('x')\n"
+                              "    def test_timeout(self): raise TimeoutError\n"
+                              "    def test_sub(self):\n"
+                              "        for n in (1, 2):\n"
+                              "            with self.subTest('m', n=n): self.fail('y')\n"
+                              "    def test_ok(self): pass\n",
+                 "test_b.py": "class B(unittest.TestCase):\n"
+                              "    def test_error(self): raise OSError\n"}
+        failed = [f"nashi-python-tests: failed {name} ({test})" for name, test in (
+            ("test_error", "test_b.B.test_error"), ("test_fail", "test_a.A.test_fail"),
+            ("test_sub", "test_a.A.test_sub"), ("test_timeout", "test_a.A.test_timeout"))]
+        self.assertEqual(self.runner(files), (1, failed + ["nashi-python-tests: complete: 4 failed, each named"]))
+        self.assertEqual(self.runner({"test_a.py": "class A(unittest.TestCase):\n    def test_ok(self): pass\n"}),
+                         (0, []))
+
+    def test_runner_names_nothing_for_a_run_it_cannot_account_for(self):
+        passing = "class A(unittest.TestCase):\n    def test_fail(self): self.fail('x')\n"
+        for name, files in (
+            ("import error", {"test_a.py": passing, "test_b.py": "import absent_module\n"}),
+            ("class setup", {"test_a.py": passing + "class B(unittest.TestCase):\n"
+                                          "    @classmethod\n"
+                                          "    def setUpClass(cls): raise OSError\n"
+                                          "    def test_b(self): pass\n"}),
+            ("no test", {}),
+        ):
+            with self.subTest(name=name):
+                self.assertEqual(self.runner(files), (2, []))
+        status, verdict = self.runner({"test_a.py": passing + "    def test_z(self): os.kill(os.getpid(), "
+                                                              "signal.SIGKILL)\n"})
+        self.assertEqual((status, verdict), (-9, []))
+
+    def test_runner_runs_only_the_requested_tests(self):
+        files = {"test_a.py": "class A(unittest.TestCase):\n"
+                              "    def test_fail(self): self.fail('x')\n"
+                              "    def test_other(self): self.fail('y')\n",
+                 "test_b.py": "import absent_module\n"}
+        named = "nashi-python-tests: failed test_fail (test_a.A.test_fail)"
+        self.assertEqual(self.runner(files, "--only", "test_a.A.test_fail"),
+                         (1, [named, "nashi-python-tests: complete: 1 failed, each named"]))
+        self.assertEqual(self.runner(files, "--only", "test_a.A.test_new"), (0, []))
+        self.assertEqual(self.runner(files, "--only", "test_b.B.test_b"), (2, []))
+
+    def replay(self, request, outputs):
+        """The worker's answer and the commands it ran, with stand-ins for the runner and the check."""
+        command = self.suites()
+        (self.root / "harness/env.sh").touch()
+        limited = self.root / "harness/limited"
+        limited.write_text('#!/bin/sh\nexec "$@"\n')
+        limited.chmod(0o755)
+        log = self.root / "ran"
+        log.unlink(missing_ok=True)
+        for path, (status, said) in zip((RUNNER, command.split()[0]), outputs):
+            script = self.root / path
+            script.parent.mkdir(parents=True, exist_ok=True)
+            script.write_text(f"#!/usr/bin/env python3\nimport sys\nopen('ran', 'a').write(' '.join(sys.argv) + '\\n')\n"
+                              f"print({said!r}, end='')\nsys.exit({status})\n")
+            script.chmod(0o755)
+        done = subprocess.run([sys.executable, "-I", "-S", "-B", "harness/check_worker.py", "item"], cwd=self.root,
+                              input=json.dumps({command: request}), capture_output=True, text=True, timeout=60)
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        answer = json.loads(done.stdout)
+        self.assertTrue(log.exists(), answer)
+        return answer, log.read_text().splitlines()
+
+    def test_replay_runs_a_python_test_alone(self):
+        self.list.write_text("")
+        said = f"nashi-python-tests: failed {PY_CASE}\nnashi-python-tests: complete: 1 failed, each named\n"
+        answer, ran = self.replay(dict(tests=["test_build.BuildTests.test_x"], whole=False), [(1, said), (0, "")])
+        self.assertEqual(ran, [f"{RUNNER} --only test_build.BuildTests.test_x"])
+        self.assertEqual(answer["results"], [[self.suites(), 1,
+                                              f"{ACCOUNT}\ncheck-suites: failed test case {PY_CASE}\n"]])
+        answer, _ = self.replay(dict(tests=["test_build.BuildTests.test_x"], whole=False), [(0, ""), (0, "")])
+        self.assertEqual(answer["results"], [[self.suites(), 0, ""]])
+        for outputs in ([(2, ""), (0, "")], [(1, "Traceback\n"), (0, "")]):
+            answer, _ = self.replay(dict(tests=["test_build.BuildTests.test_x"], whole=False), outputs)
+            self.assertEqual(answer["status"], "error", answer)
+
+    def test_replay_of_other_units_leaves_the_python_test_to_its_own_run(self):
+        self.list.write_text("")
+        whole = (f"{ACCOUNT}\ncheck-suites: failed test case {PY_CASE}\n"
+                 "check-suites: failed test case ExampleTests.testA\n")
+        answer, ran = self.replay(dict(tests=["test_build.BuildTests.test_x"], whole=True), [(0, ""), (1, whole)])
+        self.assertEqual(len(ran), 2)
+        self.assertEqual(answer["results"], [[self.suites(), 1,
+                                              f"{ACCOUNT}\ncheck-suites: failed test case ExampleTests.testA\n"]])
 
     def test_missing_or_nonregular_list_refused(self):
         self.list.unlink()

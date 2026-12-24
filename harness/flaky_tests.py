@@ -6,7 +6,7 @@ import re
 import stat
 import subprocess
 
-from check_details import CHECKED_SUITE, details, SUITE_FAILURE
+from check_details import CHECKED_SUITE, details, SUITE_FAILURE, SWIFT_CASE
 
 LIST = "harness/flaky-tests.txt"
 VALIDATE = "tools/check --validate-flaky-list"
@@ -32,6 +32,8 @@ def parse(raw, eligible, label=LIST):
             raise ValueError(f"{where}: invalid repair item id: {repair!r}")
         if command not in eligible:
             raise ValueError(f"{where}: command cannot be quarantined: {command}")
+        if SWIFT_CASE.fullmatch(case):
+            raise ValueError(f"{where}: the case that runs the Python tests cannot be quarantined: {case}")
         if (command, case) in seen:
             raise ValueError(f"{where}: duplicate command and test id: {command}: {case}")
         seen.add((command, case))
@@ -86,6 +88,6 @@ def quarantined(command, status, output, entries):
     # So do failed suites that do not identify a failing case of their own.
     suites = {match[1] for line in lines if (match := SUITE_FAILURE.match(line))}
     if cases <= listed and all(any(case.rsplit(".", 1)[0].split(".")[-1] == suite
-                                  for case in cases) for suite in suites):
+                                  for case in cases if " (" not in case) for suite in suites):
         return cases
     return set()

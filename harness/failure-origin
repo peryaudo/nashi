@@ -10,7 +10,8 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from check_details import AREA, CUT, HOLDOUT_RATCHET, REDACTED_PROBE, details
+from check_details import (AREA, CHECK_SUITES, CUT, HOLDOUT_RATCHET, PYTHON_ID, PYTHON_RUNNER,
+                           REDACTED_PROBE, details)
 from check_worker import CHANGED_PROBES, Unavailable, unique_fields, worker
 from flaky_observations import append as record, landing_rows, regular as regular_stream
 from flaky_tests import ITEM_ID
@@ -197,6 +198,19 @@ def classify(item):
         previous, memory_error = None, str(error)
     requests, narrowed = dict(commands), set()
     for command, lines in commands.items():
+        # The Python tests that failed run by themselves, on trees that have their runner. One that
+        # was called varying last time runs with the whole command, as a probe's area does.
+        if command.startswith(CHECK_SUITES) and previous is not None and all(
+                (tree / PYTHON_RUNNER).is_file() for tree in (wt, ROOT)):
+            units_of = signature["failure_units"]({command: lines}, False, held)
+            alone = sorted(match[2] for unit in units_of
+                           if len(unit) == 2 and (match := PYTHON_ID.fullmatch(unit[1])) and unit[1] not in previous)
+            if alone:
+                requests[command] = {"tests": alone,
+                                     "whole": any(len(unit) == 1 or not (match := PYTHON_ID.fullmatch(unit[1]))
+                                                  or match[2] not in alone for unit in units_of)}
+                narrowed.add(held.safe(command))
+                continue
         areas = narrow_areas(command, lines, text)
         if (areas is None or previous is None
                 or not all((wt / "conformance/probes" / area).is_dir()

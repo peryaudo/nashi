@@ -298,6 +298,21 @@ def rebase(root, wt, item, *, continuing=False):
         return "error", fields
 
 
+def listed_repairs(root):
+    """The repair items main's flaky test list names (failure-origin.md, "Flaky repair records")."""
+    path = "harness/flaky-tests.txt"
+    entry = git(root, "ls-tree", "refs/heads/main", "--", path).stdout
+    if not entry:
+        return set()
+    if not entry.startswith(("100644 blob ", "100755 blob ")):
+        sys.exit(f"land: {path}: expected a committed regular file")
+    rows = [line.split("\t") for line in git(root, "cat-file", "blob", f"refs/heads/main:{path}").stdout.split("\n")
+            if line and not line.startswith("#")]
+    if any(len(row) != 3 for row in rows):
+        sys.exit(f"land: {path}: malformed entry")
+    return {row[2] for row in rows}
+
+
 def main():
     if len(sys.argv) != 2 and not (len(sys.argv) == 4 and sys.argv[2] == "--command" and sys.argv[3]):
         sys.exit("usage: harness/land <id> [--command <shell-command>]")
@@ -393,7 +408,13 @@ def main():
                     continue
                 if not git(root, "status", "--porcelain").stdout.strip():
                     target = branch
-                    if command is None and re.fullmatch(
+                    if item in listed_repairs(root):
+                        commit = git(root, "rev-parse", branch).stdout.strip()
+                        record = json.dumps(dict(landed=item, commit=commit))
+                        target = git(root, "commit-tree", f"{commit}^{{tree}}", "-p", commit,
+                                     "-m", "[M4][harness] Record flaky repair landing",
+                                     "-m", f"Flaky-Repair-Record: {record}").stdout.strip()
+                    elif command is None and re.fullmatch(
                             r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*(?:Quarantined|Varying)", item):
                         commit = git(root, "rev-parse", branch).stdout.strip()
                         definition = rf"^- \[.\] [^ ]+ {item}( |$)"

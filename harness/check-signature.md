@@ -198,6 +198,43 @@ XCTest suite failure that summarizes a named failing case of that suite
 does not count as an additional case. Missing, empty or fully skipped
 suites remain failures.
 
+### Python tests of testSwiftPMBuildCommand
+
+The XCTest case `NashiBuildTests.testSwiftPMBuildCommand` runs
+`Tests/NashiBuildTests/run_tests.py`, which runs every Python test of that
+directory. It ends with status 0 if all pass. If every failure or error is a
+test method, it writes one line per failed test and a completion line with
+their number to standard error and ends with status 1.
+
+```text
+nashi-python-tests: failed test_x (test_build.BuildTests.test_x)
+nashi-python-tests: complete: 1 failed, each named
+```
+
+A failed subtest counts as its method. A module that cannot be imported, a
+failed class or module setup, or a full run of no test gives status 2 and no
+such lines. `--only <module.Class.method>...` runs those tests alone, with the
+same lines; a requested test that does not exist is not run.
+
+`check-suites` lets these tests stand for the Swift case only when the log
+holds one completion line that agrees with the failed lines, the case has
+exactly one assertion failure, that of status 1, and every test runner that
+`tools/build` reports as failed ran its XCTest tests to the end and ended
+with status 1. It then prints the marker and each test ID, and omits the Swift
+case and the line saying its suite did not pass:
+
+```text
+check-suites: python tests account for NashiBuildTests.testSwiftPMBuildCommand
+check-suites: failed test case test_x (test_build.BuildTests.test_x)
+```
+
+With the marker, only the `check-suites: ` lines of the output name units, so
+the log's diagnostics and tail add none, and the marker is kept when the output
+is truncated. A crash, a run that was killed or an unnamed failure gives no
+marker, and the Swift case is a unit of the failure. That case cannot be
+listed as flaky, so an unnamed failure is never excused. The repair item of a
+listed Python test is `harness/flaky-<Class>`.
+
 ## Run record
 
 After validating the signature, the flow copies its JSON line verbatim

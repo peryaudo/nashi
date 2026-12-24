@@ -55,7 +55,8 @@ import unittest.mock
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(ROOT, "harness"))
-from check_details import XCTEST
+from check_details import (CHECK_SUITES, details, PYTHON_ACCOUNT, PYTHON_COMPLETE, PYTHON_FAILED,
+                           PYTHON_ID, PYTHON_SWIFT_CASE, XCTEST)
 
 GATEWAY = os.path.join(ROOT, "tools", "build")
 MAX_LOG_BYTES = 64 * 1024 * 1024
@@ -64,6 +65,10 @@ START_LINE = re.compile(r"Test Suite '([A-Za-z_][A-Za-z0-9_]*)' started at ")
 RESULT_LINE = re.compile(r"Test Suite '([^']*)' (passed|failed) at [^\n]*\Z")
 COUNT_LINE = re.compile(r"\t Executed ([0-9]+) tests?, with (?:([0-9]+) tests? skipped and )?([0-9]+) failures? \(([0-9]+) unexpected\) in [^\n]*\Z")
 OK, FAILED, USAGE, BUILD_FAILED, NO_ANSWER, CANNOT_CHECK = 0, 1, 2, 3, 4, 5
+# The assertion testSwiftPMBuildCommand fails when its Python run ends with status 1.
+PYTHON_STATUS = 'XCTAssertEqual failed: ("1") is not equal to ("0")'
+RUNNER_FAILED = re.compile(r"tools/build: error: (.+) ended with status (-?[0-9]+)$")
+ALL_FAILED = re.compile(r"Test Suite 'All tests' failed at ")
 
 
 class CannotCheck(Exception):
@@ -141,6 +146,33 @@ def missing_suites(results, suites):
     return problems, executed, skips
 
 
+def runners_accounted(lines):
+    """Whether every test runner that failed ran its XCTest tests to the end and exited 1."""
+    failed = [(index, match) for index, line in enumerate(lines) if (match := RUNNER_FAILED.match(line))]
+    for index, match in failed:
+        command, status = match.groups()
+        starts = [at for at in range(index) if lines[at] == "$ " + command]
+        if (status != "1" or "--testing-library" in command or not starts
+                or not any(ALL_FAILED.match(line) for line in lines[starts[-1]:index])):
+            return False
+    return bool(failed)
+
+
+def python_failures(lines):
+    """The Python tests that alone explain the failure of their Swift case, or None
+    (check-signature.md, "Python tests of testSwiftPMBuildCommand")."""
+    complete = [match for line in lines if (match := PYTHON_COMPLETE.match(line))]
+    names = [line[len(PYTHON_FAILED):] for line in lines if line.startswith(PYTHON_FAILED)]
+    marker = ": error: %s : " % PYTHON_SWIFT_CASE
+    errors = [line.split(marker, 1)[1] for line in lines if marker in line]
+    if (len(complete) != 1 or int(complete[0][1]) != len(names) or len(set(names)) != len(names)
+            or not all(PYTHON_ID.fullmatch(name) for name in names)
+            or len(errors) != 1 or not errors[0].startswith(PYTHON_STATUS)
+            or not runners_accounted(lines)):
+        return None
+    return names
+
+
 def ask_gateway(gateway):
     """Run the gateway; its exit status and, unless the daemon did not answer, its result object."""
     try:
@@ -208,6 +240,11 @@ def check_log(result, suites, status):
     lines = read_log(result["log"])
     cases = dict.fromkeys(match[1] for line in lines if line.startswith("Test Case ") or ": error: " in line
                           for pattern in XCTEST if (match := pattern.match(line)))
+    python = python_failures(lines) if status == FAILED and PYTHON_SWIFT_CASE in cases else None
+    if python:
+        del cases[PYTHON_SWIFT_CASE]
+        sys.stderr.write(PYTHON_ACCOUNT + "\n")
+        cases.update(dict.fromkeys(python))
     for case in cases:
         say("failed test case " + case)
     results = suite_results(lines)
@@ -216,6 +253,10 @@ def check_log(result, suites, status):
         started = [m[1] for line in lines if (m := START_LINE.match(line))]
         suites = list(dict.fromkeys([*suites, *started, *filter(SUITE_NAME.match, results)]))
     problems, executed, skips = missing_suites(results, suites)
+    swift_suite = PYTHON_SWIFT_CASE.split(".")[0]
+    if python and not any(" (" not in case and case.split(".")[-2:][0] == swift_suite for case in cases):
+        # Its only failed case is the one the Python tests explain.
+        problems = [p for p in problems if p != "the suite %s did not pass" % swift_suite]
     for problem in problems:
         say("%s (log %s)" % (problem, result["log"]))
     if status == FAILED or cases or problems:
@@ -337,6 +378,72 @@ class SelfTest(unittest.TestCase):
         with open(self.arguments, encoding="utf-8") as f:
             self.assertEqual(f.read(), "['--test', '--json']")
         self.expect(OK, "check-suites: OK 1 suites, 1 tests (log %s)\n" % self.log, "", "HostRunTests")
+
+    # Python tests run by one Swift case (check-signature.md, "Python tests of testSwiftPMBuildCommand").
+    CASE = "test_x (test_build.BuildTests.test_x)"
+    OTHER = "test_y (test_audio.AudioDeviceTests.test_y)"
+    ERROR = ('/w/Tests/NashiRuntimeTests/NashiBuildTests.swift:16: error: NashiBuildTests.testSwiftPMBuildCommand : '
+             'XCTAssertEqual failed: ("%s") is not equal to ("0") - \n')
+
+    def python_log(self, names=(CASE,), count=None, error=None, runner_status=1, end=True):
+        said = "".join("nashi-python-tests: failed %s\n" % name for name in names)
+        said += "nashi-python-tests: complete: %d failed, each named\n" % (len(names) if count is None else count)
+        said = ("Test Suite 'All tests' started at 2026-11-23 20:07:33.649\n"
+                "Test Suite 'NashiBuildTests' started at 2026-11-23 20:07:34.000\n"
+                "Test Case 'NashiBuildTests.testSwiftPMBuildCommand' started at 2026-11-23 20:07:34.000\n"
+                + said + (self.ERROR % 1 if error is None else error)
+                + "Test Case 'NashiBuildTests.testSwiftPMBuildCommand' failed (1.0 seconds)\n"
+                "Test Suite 'NashiBuildTests' failed at 2026-11-23 20:07:35.000\n"
+                "\t Executed 1 test, with 1 failure (0 unexpected) in 1.0 (1.0) seconds\n")
+        if end:
+            said += ("Test Suite 'All tests' failed at 2026-11-23 20:07:35.000\n"
+                     "\t Executed 1 test, with 1 failure (0 unexpected) in 1.0 (1.0) seconds\n")
+        return (self.LOG + "$ /w/.build/debug/NashiRuntimeTests-test-runner\n" + said
+                + "tools/build: error: /w/.build/debug/NashiRuntimeTests-test-runner ended with status %d\n"
+                % runner_status)
+
+    def failed_run(self, text):
+        self.write_log(text)
+        self.answer(1, self.result(tests_ok=False, ok=False, tail=text))
+        result = self.run_tool("RegistryTests", "HostRunTests")
+        self.assertEqual(result.returncode, FAILED, result.stderr)
+        return result.stderr.splitlines(), result.stdout
+
+    def units(self, text):
+        said, shown = self.failed_run(text)
+        return details(CHECK_SUITES + "RegistryTests", said + shown.split("\n"), False)
+
+    def test_named_python_failures_stand_for_their_swift_case(self):
+        text = self.python_log((self.CASE, self.OTHER))
+        said, _ = self.failed_run(text)
+        self.assertEqual(said[:4], [said[0], PYTHON_ACCOUNT, "check-suites: failed test case " + self.CASE,
+                                    "check-suites: failed test case " + self.OTHER])
+        self.assertEqual(said[4:], [])
+        # The shown tail names the Swift case too.
+        self.assertEqual(self.units(text), {self.CASE, self.OTHER})
+
+    def test_an_unexplained_python_run_stays_its_swift_cases(self):
+        crash = self.ERROR % 1 + self.ERROR % 11
+        for text in (self.python_log(count=2),
+                     self.python_log(()),
+                     self.python_log(("test_build (unittest.loader._FailedTest.test_build)",)),
+                     self.python_log(("setUpClass (test_build.BuildTests)",)),
+                     self.python_log((self.CASE, self.CASE)),
+                     self.python_log(error=""),
+                     self.python_log(error=self.ERROR % 2),
+                     self.python_log(error=crash),
+                     self.python_log(runner_status=139),
+                     self.python_log(end=False),
+                     self.python_log().replace("nashi-python-tests: complete", "unfinished"),
+                     self.python_log() + "tools/build: error: /w/other-test-runner ended with status 1\n"):
+            with self.subTest(text=text[len(self.LOG):]):
+                self.assertIn("NashiBuildTests.testSwiftPMBuildCommand", self.units(text))
+
+    def test_another_failed_case_is_kept_beside_the_python_tests(self):
+        text = self.python_log().replace(
+            "Test Suite 'All tests' failed", "Test Case 'RegistryTests.testOne' failed (0.1 seconds)\n"
+            "Test Suite 'All tests' failed")
+        self.assertEqual(self.units(text), {self.CASE, "RegistryTests.testOne"})
 
     def test_a_suite_that_is_not_in_the_log_fails(self):
         self.write_log(self.LOG.replace("'RegistryTests'", "'RegistryTestsOld'"))

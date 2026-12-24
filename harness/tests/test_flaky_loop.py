@@ -23,6 +23,9 @@ CASE = "test_wait (__main__.Runner)"
 OTHER = "test_start (__main__.Runner)"
 REPAIR = "harness/flaky-test_long_run"
 LEDGER = "harness/state/flaky/observations.jsonl"
+PY_CASE = "test_x (test_build.BuildTests.test_x)"
+PY_OTHER = "test_y (test_build.BuildTests.test_y)"
+PY_REPAIR = "harness/flaky-BuildTests"
 LIST = "harness/flaky-tests.txt"
 
 
@@ -38,12 +41,12 @@ class FlakySyncTest(dispatch_tests.Scratch):
     def git(self, *command):
         return dispatch_tests.git(self.root, *command)
 
-    def observe(self, item=dispatch_tests.ITEM, case=CASE, branch=None, stamp=None):
+    def observe(self, item=dispatch_tests.ITEM, case=CASE, branch=None, stamp=None, command=COMMAND, main=None):
         with self.observation.open("a") as stream:
             self.now += 1
             stream.write(json.dumps(dict(time_ns=stamp if stamp is not None else self.now,
-                                         item=item, branch=branch or self.tip, main=self.tip,
-                                         command=COMMAND, case=case)) + "\n")
+                                         item=item, branch=branch or self.tip, main=main or self.tip,
+                                         command=command, case=case)) + "\n")
 
     def two_items(self, case=CASE):
         self.observe(case=case)
@@ -240,6 +243,95 @@ class FlakySyncTest(dispatch_tests.Scratch):
         self.assertEqual(events[0]["tests"], [dict(command=COMMAND, case=CASE)])
         self.assertEqual(events[0]["repair"], REPAIR)
         self.assertEqual(events[1]["error"], "refused")
+
+    # Python tests of the Swift case (check-signature.md, "Python tests of testSwiftPMBuildCommand").
+    def suites(self):
+        return self.load_script("tools/check").SUITES
+
+    def fail_python(self, case, items=(dispatch_tests.ITEM, "Foundation/Other"), at=None):
+        for item in items:
+            self.observe(item, case, command=self.suites(), main=at, branch=at)
+
+    def listed(self):
+        return [line.split("\t")[1:] for line in (self.path / LIST).read_text().splitlines() if "\t" in line]
+
+    def test_two_different_python_tests_in_two_items_list_nothing(self):
+        self.fail_python(PY_CASE, [dispatch_tests.ITEM])
+        self.fail_python(PY_OTHER, ["Foundation/Other"])
+        self.assertEqual(self.sync(), [])
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.tip)
+
+    def test_python_test_failing_twice_is_listed_alone_and_repaired_by_class(self):
+        self.fail_python(PY_CASE)
+        self.fail_python(PY_OTHER, [dispatch_tests.ITEM])
+        self.assertEqual(self.sync(), [dict(repair=PY_REPAIR, tests=[dict(command=self.suites(), case=PY_CASE)])])
+        self.assertEqual(self.listed(), [[PY_CASE, PY_REPAIR]])
+        self.assertIn(f"fix {PY_REPAIR} -- ", self.backlog())
+
+    def test_swift_case_and_module_stand_ins_are_never_listed(self):
+        self.fail_python("NashiBuildTests.testSwiftPMBuildCommand")
+        self.fail_python("test_build (unittest.loader._FailedTest.test_build)")
+        self.fail_python("setUpClass (test_build.BuildTests)")
+        self.assertEqual(self.sync(), [])
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.tip)
+
+    def land_python_repair(self, during=None):
+        """Starts the queued repair, lets `during` move main, lands it and closes its line."""
+        worktree = subprocess.run(["harness/item", "start", PY_REPAIR], cwd=self.root, check=True,
+                                  env=dispatch_tests.scratch_env(), capture_output=True, text=True,
+                                  timeout=HANG_LIMIT).stdout.strip()
+        if during:
+            during()
+        dispatch_tests.write(Path(worktree, "docs/repaired.md"), "The test waits for its event now.\n")
+        dispatch_tests.git(worktree, "add", "--", "docs/repaired.md")
+        dispatch_tests.git(worktree, "commit", "-qm", "Repair the test", "--", "docs/repaired.md")
+        landed = subprocess.run(["harness/land", PY_REPAIR], cwd=self.root, env=dispatch_tests.scratch_env(),
+                                capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertEqual(json.loads(landed.stdout)["status"], "merged", landed.stdout + landed.stderr)
+        self.assertIn("Flaky-Repair-Record: ", self.git("log", "-1", "--format=%B"))
+        subprocess.run(["tools/next-work", "--done", PY_REPAIR], cwd=self.root, check=True,
+                       env=dispatch_tests.scratch_env(), capture_output=True, timeout=HANG_LIMIT)
+
+    def test_entry_that_outlives_its_repair_is_removed_and_not_queued_again(self):
+        self.fail_python(PY_CASE)
+        self.sync()
+
+        def listed_meanwhile():
+            self.fail_python(PY_OTHER)
+            self.sync()
+            self.assertEqual(self.listed(), [[PY_CASE, PY_REPAIR], [PY_OTHER, PY_REPAIR]])
+
+        self.land_python_repair(listed_meanwhile)
+        repaired = self.git("rev-parse", "HEAD").strip()
+        self.assertEqual(self.sync(), [])
+        self.assertEqual(self.listed(), [])
+        self.assertNotIn(PY_REPAIR, self.backlog())
+        removed = self.git("rev-parse", "HEAD").strip()
+        self.assertNotEqual(removed, repaired)
+        # Runs of a main, or of an item branch, without the repair list nothing.
+        for case in (PY_CASE, PY_OTHER):
+            self.fail_python(case)
+            for item in (dispatch_tests.ITEM, "Foundation/Other"):
+                self.observe(item, case, command=self.suites(), main=removed, branch=self.tip)
+        self.assertEqual(self.sync(), [])
+        self.assertEqual(self.git("rev-parse", "HEAD").strip(), removed)
+        self.fail_python(PY_CASE, at=removed)
+        self.assertEqual(self.sync(), [dict(repair=PY_REPAIR, tests=[dict(command=self.suites(), case=PY_CASE)])])
+        # The earlier landing is no reason to remove the new entry.
+        head = self.git("rev-parse", "HEAD")
+        self.assertEqual(self.sync(), [])
+        self.assertEqual(self.git("rev-parse", "HEAD"), head)
+        self.assertEqual(self.listed(), [[PY_CASE, PY_REPAIR]])
+
+    def test_entry_left_by_a_repair_that_did_not_land_stays(self):
+        self.fail_python(PY_CASE)
+        self.sync()
+        line, = [line for line in self.backlog().splitlines() if PY_REPAIR in line]
+        (self.path / "BACKLOG.md").write_text(self.backlog().replace(line + "\n", ""))
+        self.commit_backlog()
+        self.assertEqual(self.sync(), [])
+        self.assertEqual(self.listed(), [[PY_CASE, PY_REPAIR]])
+        self.assertIn(line, self.backlog().splitlines())
 
 
 AREA = dispatch_tests.ITEM

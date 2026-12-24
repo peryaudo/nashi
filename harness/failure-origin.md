@@ -76,6 +76,18 @@ run whole, is replaced, and is reported in `record_error` with the prefix
 `replay record: `, as is a failure to write it, which also removes the
 older file.
 
+## Narrow replay of Python tests
+
+The units of a `check-suites` command that are Python test IDs
+([check signature](check-signature.md#python-tests-of-testswiftpmbuildcommand))
+are replayed by themselves, with `run_tests.py --only` on each tree, when both
+the item and the root checkout have the runner. The whole command also runs if
+it has other units, and then its result for the named tests is ignored. A test
+that a narrow replay called varying at the item's previous landing runs with
+the whole command instead, as for a probe's area. A replay run that ends
+with a status other than 0 or 1, or with 1 and no completion line, is
+unavailable.
+
 ## Classification
 
 - `varying` means the unit disappeared on the unchanged item, regardless
@@ -166,8 +178,20 @@ of one item confirm it when both observed branches leave the test and
 the command's identifiable code scope unchanged since their merge base
 with the observed main. After a repair removes a case, it takes new
 observations on main at or after that repair to confirm it again.
+The case that runs the Python tests is never listed.
 Older records can still supply dates and item IDs when restoring a
 listed test's repair line.
+
+### Flaky repair records
+
+When the item it lands is named as a repair item by main's test list,
+`harness/land` adds an empty commit with one `Flaky-Repair-Record` Git trailer,
+`{"landed":"<repair id>","commit":"<full commit id>"}`, and fast-forwards
+through it. An entry that was on main before such a commit of its repair item
+has outlived the repair. Sync removes it, does not queue the item again for it,
+and, as after any removal, lists the test again only from observations whose
+item branch and main both hold the removal. An entry added after the landing is
+unaffected, and an item that ended without landing leaves no record.
 
 Sync commits the quarantine list and the repair queue together. On
 success it prints a JSON array of new listings grouped by repair,

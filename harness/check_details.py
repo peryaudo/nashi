@@ -32,6 +32,15 @@ UNITTEST = re.compile(r"(?:FAIL|ERROR): (\w+ \([\w.]+\))(?: \(.*\))?$")
 SUITE_FAILURE = re.compile(r"check-suites: the suite (\w+) did not pass \(log .+\)$")
 CHECKED_CASE = re.compile(r"check-suites: failed test case (.+)$")
 CHECKED_SUITE = re.compile(r"check-suites: .*?the suite (\w+)")
+# The Python tests of one Swift case (check-signature.md, "Python tests of testSwiftPMBuildCommand").
+PYTHON_RUNNER = "Tests/NashiBuildTests/run_tests.py"
+PYTHON_SWIFT_CASE = "NashiBuildTests.testSwiftPMBuildCommand"
+SWIFT_CASE = re.compile(r"(?:\w+\.)*" + re.escape(PYTHON_SWIFT_CASE))
+PYTHON_ID = re.compile(r"(\w+) \((test_\w+\.\w+\.\1)\)")
+PYTHON_FAILED = "nashi-python-tests: failed "
+PYTHON_COMPLETE = re.compile(r"nashi-python-tests: complete: ([1-9][0-9]*) failed, each named$")
+PYTHON_ACCOUNT = f"check-suites: python tests account for {PYTHON_SWIFT_CASE}"
+CHECK_SUITES = "conformance/ProbeKit/check-suites "
 CASES = [
     re.compile(r"FAIL regression ([A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_][A-Za-z0-9_.-]*)$"),
     UNITTEST,
@@ -274,6 +283,9 @@ def details(command, lines, preland):
                 and not line.startswith(("thirdparty-similarity: code of another project belongs in ",
                                          "harness/limited: "))
                 and not re.match(r"(?:hook-test: \d+ cases, \d+ failures$|holdout-names-check: \d+ of the \d+ files )", line)}
+    if command.startswith(CHECK_SUITES) and PYTHON_ACCOUNT in lines:
+        # check-suites listed every case; the log it shows also names the Swift case they explain.
+        lines = [line for line in lines if line.startswith("check-suites: ")]
     names = set()
     areas = set()
     covered = set()
@@ -292,7 +304,7 @@ def details(command, lines, preland):
         for pattern in (PROBE, *CASES):
             if match := pattern.match(line):
                 (suites if pattern is CHECKED_SUITE else names).add(match[1])
-                if pattern is CHECKED_CASE or pattern in XCTEST:
+                if (pattern is CHECKED_CASE or pattern in XCTEST) and " (" not in match[1]:
                     named_suites.add(match[1].split(".")[-2:][0])
                 break
         if match := AREA_FAILED.match(line):
@@ -345,7 +357,7 @@ def kept_lines(command, lines, head):
     traced = chosen is not None and chosen == last_exception(lines)
     prefix = []
     for line in head:
-        if details(command, [line], False) or (traced and line == TRACEBACK):
+        if details(command, [line], False) or line == PYTHON_ACCOUNT or (traced and line == TRACEBACK):
             prefix.append(line)
         elif line.strip() == chosen:
             prefix.append(line)
