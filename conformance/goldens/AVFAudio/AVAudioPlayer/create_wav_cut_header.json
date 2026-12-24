@@ -20,6 +20,33 @@
       }
     },
     {
+      "key": "formatCutAt20",
+      "kind": "value",
+      "value": {
+        "channels": 0,
+        "created": true,
+        "duration": 0.0
+      }
+    },
+    {
+      "key": "formatCutAt24",
+      "kind": "value",
+      "value": {
+        "channels": 0,
+        "created": true,
+        "duration": 0.0
+      }
+    },
+    {
+      "key": "formatCutAt27",
+      "kind": "value",
+      "value": {
+        "channels": 0,
+        "created": true,
+        "duration": 0.0
+      }
+    },
+    {
       "key": "formatWithoutData",
       "kind": "value",
       "value": {
@@ -104,5 +131,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fc56ce4af11a1970101f88691f0f3a344d30cca4c60022ddbf602afdba994893"
+  "source_sha256": "9c8eb43f64d8cc8acdb12ba49f457186734bd02a74249b5b9f9998abe3ed0740"
 }
