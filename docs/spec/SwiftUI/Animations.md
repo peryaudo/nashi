@@ -209,6 +209,9 @@ The inputs named would settle each.
 - A change of an `ObservableObject` after a `withAnimation` closure has returned: a view follows one through `ObservedObject`, `StateObject` or `EnvironmentObject`, which
   the target does not declare ([ViewCore gaps](../../known-gaps/SwiftUI/ViewCore.md)), so such a probe would not build. The settling input is the `@Observable` mounting of
   `held_nil_nested_after_write` with a `@Published` property read through `ObservedObject`.
+- A persistent spring of a short response and a heavy or very strong damping, where h² ω² + 4 h ζ ω is 4 or more (step h = 1/300, ω = 2π / response, ζ the damping
+  fraction; as `spring(duration: 0.2, bounce: -0.9)`): the fitted integration grows without bound there, so the target traps. Record the values of `animate` for that
+  input.
 - The end of a persistent spring whose value is far below 0.01. Where between 1 and 1.01 s the long gap begins: the target takes more than 1 s.
 - Whether a spring takes over one that is delayed or speeded: record the values `animate` returns after a `shouldMerge` of the two.
 - A spring that follows a curve that has begun to move; a custom animation under a repetition.

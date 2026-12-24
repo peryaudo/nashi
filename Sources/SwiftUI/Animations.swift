@@ -219,6 +219,10 @@ private extension Animation.Curve {
         }
         let natural = 2 * Double.pi / response
         let stiffness = natural * natural, damping = 2 * fraction * natural
+        // The integration below grows without bound from here on.
+        guard springStep * springStep * stiffness + 2 * springStep * damping < 4 else {
+            nashiUnimplemented("Animation.spring with a response this short for its damping")
+        }
         var state = context.state.slots[depth] as? SpringState<V> ?? SpringState<V>()
         if time < state.time { state = SpringState() }
         func acceleration() -> V { (value - state.position).scaled(stiffness) - state.velocity.scaled(damping) }

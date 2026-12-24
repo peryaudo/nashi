@@ -32,6 +32,7 @@ None: all 80 public probes of the area pass.
 - A scale that is not 1 traps over UIKit content (controls, lists, navigation, drag and search regions) or a shaped tap area.
 - A frame modifier inside a moving one animates the sizes it declares and takes its place from the outer one; with a view between the two it keeps the corner its
   layout gives it.
+- A persistent spring whose step of 1/300 s would diverge (a short response with heavy or very strong damping, as `spring(duration: 0.2, bounce: -0.9)`) traps.
 - There is no virtual clock for the whole process: the run loop waits in real time, and only the animation clock can be held and advanced.
 
 ## Beyond the bound of the item

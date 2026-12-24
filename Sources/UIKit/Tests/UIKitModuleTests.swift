@@ -4121,6 +4121,56 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertEqual(ended.status, 0, ended.everything)
     }
 
+    func testHostedSpringTheStepCannotFollowEndsOrTraps() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            @_silgen_name("_NashiHoldAnimationClock") @MainActor func holdClock(_ held: Bool)
+            @_silgen_name("_NashiAdvanceAnimationClock") @MainActor func advanceClock(_ seconds: TimeInterval)
+            @MainActor final class Driver { var fade = {} }
+            struct Root: View {
+                let driver: Driver
+                let bounce: Double
+                @State private var faded = false
+                var body: some View {
+                    driver.fade = { withAnimation(.spring(duration: 0.2, bounce: bounce)) { faded = true } }
+                    return Color(UIColor.red).frame(width: 40, height: 40).opacity(faded ? 0.2 : 1)
+                }
+            }
+            @MainActor func verify() {
+                holdClock(true)
+                let driver = Driver()
+                let host = UIHostingController(rootView: Root(driver: driver, bounce: Double(CommandLine.arguments[1])!))
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                driver.fade()
+                window.layoutIfNeeded()
+                func opacity() -> Float { host.view.layer.sublayers!.map(\\.opacity).min()! }
+                for _ in 0..<600 {
+                    advanceClock(1.0 / 60)
+                    precondition(opacity() >= 0.199 && opacity() <= 1.001, "out of the change: \\(opacity())")
+                }
+                precondition(abs(opacity() - 0.2) < 0.001, "not ended: \\(opacity())")
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-animation-spring-limit", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        // At a duration of 0.2 s the step follows a bounce down to about -0.895.
+        let followed = try execute([program.path, "-0.89"])
+        XCTAssertEqual(followed.status, 0, followed.everything)
+        let refused = try execute([program.path, "-0.9"])
+        XCTAssertNotEqual(refused.status, 0, refused.everything)
+        XCTAssertTrue(refused.everything.contains("Animation.spring with a response this short for its damping"), refused.everything)
+    }
+
     func testHostedSwitchWrittenInOnAppearShowsNoChange() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
