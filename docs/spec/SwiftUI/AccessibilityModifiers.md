@@ -5,8 +5,8 @@ Spec memo for `accessibilityIdentifier`, `accessibilityLabel`, `accessibilityVal
 `accessibilityAddTraits`, `accessibilityRemoveTraits`, `accessibilityHidden` and `accessibilityElement(children:)`,
 with `AccessibilityTraits`, `AccessibilityChildBehavior` and `AccessibilityAttachmentModifier`.
 
-No golden of this area exists yet. "Documented behavior" holds own-words summaries of the cited pages; everything the
-pages do not say is under "Unspecified".
+The public goldens answer the area in a host window without an accessibility client ("Host-window answers"); no
+recording under a client exists yet. "Documented behavior" holds own-words summaries of the cited pages.
 
 ## Sources
 
@@ -114,6 +114,31 @@ app recorded by the scenario runner).
   element), and whether one written on a stack reaches the children.
 - **U12, frames.** The frame of an element that is not a view, under padding, offset and in a scroll view.
 - **U13, updates.** A label, value, trait or hidden flag that depends on `@State`: the tree after the state changes.
+
+## Host-window answers
+
+Without an accessibility client:
+
+- A written label, value, hint, trait, identifier, hidden flag or element behavior reaches no view: the views under the
+  hosting view read as they do unmodified (`carrier_toggle`, `carrier_slider`, `single_property_on_toggle`,
+  `element_ignore`, `element_contain`, `hidden_leaf_and_stack`). A `UIViewRepresentable`'s view keeps the properties
+  it set itself (`representable_written_properties`, `representable_trait_bits`,
+  `representable_hidden_and_elements`), and hosted controls read no identifier or hint
+  (`identifier_and_hint_read_back`). This answers U2, and U1 and U3 to U13 for this setting only.
+- The seventeen trait constants are distinct, none empty or containing another (`trait_constants_relations`), and
+  `union`, `intersection`, `symmetricDifference`, `subtracting` and `contains` behave as on a set
+  (`trait_set_operations`). `ignore`, `combine` and `contain` are three distinct values (`child_behavior_equality`).
+- `trait_set_mutations` records that `remove(_:)` of a trait that is not a member does not answer nil, that removing a
+  member does not answer that member, and that later comparisons with literals are all false. The answers do not say
+  what `remove(_:)` returns or leaves behind.
+
+## Not probed
+
+- `AccessibilityTraits.remove(_:)`: its returned value and the set it leaves, read member by member with `contains`,
+  `isEmpty` and `==`, for an absent member, a present member and a multi-member argument. Until then it traps.
+- Everything under an accessibility client: `Tests/AccessibilityModifiersApp` records it (U1 and U3 to U13). Until
+  its recording is in, a modified view under a client traps.
+- `insert(_:)` and `update(with:)` with an argument that overlaps the set in part: they answer as on a bit set.
 
 ## Probe coverage
 

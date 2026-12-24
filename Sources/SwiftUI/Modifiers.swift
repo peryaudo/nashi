@@ -48,6 +48,7 @@ extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifie
             }
             return resolve(environmental)
         }
+        if let attached = modifier as? AccessibilityAttachmentModifier { return attached.layout(content, engine: engine, node: node, environment: environment, revision: revision) }
         // A modifier whose body is the content placeholder has no separate body to evaluate.
         if Modifier.Body.self == Modifier.Content.self {
             return engine.build(content, node: node.child(0), environment: environment, revision: revision)

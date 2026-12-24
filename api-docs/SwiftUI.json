@@ -22560,7 +22560,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilityattachmentmodifier",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_attachment_modifier"
     },
     {
       "name": "AccessibilityAttachmentModifier:ViewModifier",
@@ -22578,7 +22578,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilityattachmentmodifier",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_attachment_modifier"
     },
     {
       "name": "AccessibilityAttachmentModifier.Body",
@@ -22596,7 +22596,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewmodifier/body-swift.associatedtype",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_attachment_modifier",
       "requirementOf": "ViewModifier",
       "note": "The member has no page under the type; the page is that of the ViewModifier requirement, and Never is what lets body(content:) come from the documented extension for Body == Never. Availability is that of the type."
     },
@@ -22616,7 +22616,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_child_behavior"
     },
     {
       "name": "AccessibilityChildBehavior:Equatable",
@@ -22634,7 +22634,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_child_behavior"
     },
     {
       "name": "AccessibilityChildBehavior:Hashable",
@@ -22652,7 +22652,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_child_behavior"
     },
     {
       "name": "AccessibilityChildBehavior.ignore",
@@ -22670,7 +22670,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/ignore",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_child_behavior"
     },
     {
       "name": "AccessibilityChildBehavior.combine",
@@ -22688,7 +22688,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/combine",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_child_behavior"
     },
     {
       "name": "AccessibilityChildBehavior.contain",
@@ -22706,7 +22706,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/contain",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_child_behavior"
     },
     {
       "name": "AccessibilityChildBehavior.==(_:_:)",
@@ -22724,7 +22724,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_child_behavior",
       "requirementOf": "Equatable",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -22744,7 +22744,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_child_behavior",
       "requirementOf": "Hashable",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -22764,7 +22764,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_child_behavior",
       "requirementOf": "Hashable",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -22784,7 +22784,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra"
     },
     {
       "name": "AccessibilityTraits:Equatable",
@@ -22802,7 +22802,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra"
     },
     {
       "name": "AccessibilityTraits:ExpressibleByArrayLiteral",
@@ -22820,7 +22820,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra"
     },
     {
       "name": "AccessibilityTraits:Sendable",
@@ -22838,7 +22838,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra"
     },
     {
       "name": "AccessibilityTraits:SendableMetatype",
@@ -22856,7 +22856,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra"
     },
     {
       "name": "AccessibilityTraits:SetAlgebra",
@@ -22874,7 +22874,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra"
     },
     {
       "name": "AccessibilityTraits.allowsDirectInteraction",
@@ -22892,7 +22892,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/allowsdirectinteraction",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.causesPageTurn",
@@ -22910,7 +22910,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/causespageturn",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isButton",
@@ -22928,7 +22928,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/isbutton",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isHeader",
@@ -22946,7 +22946,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/isheader",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isImage",
@@ -22964,7 +22964,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/isimage",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isKeyboardKey",
@@ -22982,7 +22982,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/iskeyboardkey",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isLink",
@@ -23000,7 +23000,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/islink",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isModal",
@@ -23018,7 +23018,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/ismodal",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isSearchField",
@@ -23036,7 +23036,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/issearchfield",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isSelected",
@@ -23054,7 +23054,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/isselected",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isStaticText",
@@ -23072,7 +23072,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/isstatictext",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isSummaryElement",
@@ -23090,7 +23090,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/issummaryelement",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isToggle",
@@ -23108,7 +23108,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/istoggle",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.playsSound",
@@ -23126,7 +23126,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/playssound",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.startsMediaSession",
@@ -23144,7 +23144,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/startsmediasession",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.updatesFrequently",
@@ -23162,7 +23162,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/updatesfrequently",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.isTabBar",
@@ -23180,7 +23180,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/istabbar",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_constants"
     },
     {
       "name": "AccessibilityTraits.Element",
@@ -23198,7 +23198,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/element",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23218,7 +23218,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23238,7 +23238,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/contains(_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23258,7 +23258,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/insert(_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23278,7 +23278,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/remove(_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23298,7 +23298,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/update(with:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23318,7 +23318,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/union(_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23338,7 +23338,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/intersection(_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23358,7 +23358,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/symmetricdifference(_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23378,7 +23378,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/formunion(_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23398,7 +23398,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/formintersection(_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23418,7 +23418,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/setalgebra/formsymmetricdifference(_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "SetAlgebra",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23438,7 +23438,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_trait_set_algebra",
       "requirementOf": "Equatable",
       "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
     },
@@ -23745,8 +23745,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityidentifier(_:)",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23764,8 +23764,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilitylabel(_:)-4hfls",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23783,8 +23783,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilitylabel(_:)-2gu84",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23802,8 +23802,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilitylabel(_:)-13e9w",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23821,8 +23821,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilitylabel(_:)",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23840,8 +23840,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityvalue(_:)-6n7us",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23859,8 +23859,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityvalue(_:)-1esu1",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23878,8 +23878,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityvalue(_:)-cz8b",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23897,8 +23897,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityvalue(_:)",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23916,8 +23916,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityhint(_:)-9youc",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23935,8 +23935,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityhint(_:)-cuvd",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23954,8 +23954,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityhint(_:)-xrn9",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23973,8 +23973,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityhint(_:)",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -23992,8 +23992,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityaddtraits(_:)",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -24011,8 +24011,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityremovetraits(_:)",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {
@@ -24030,8 +24030,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityhidden(_:)",
-      "area": "SwiftUI/AccessibilityModifiers",
-      "compileProbe": null,
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_modified_content_modifiers",
       "where": "Modifier == AccessibilityAttachmentModifier"
     },
     {

@@ -228,3 +228,4 @@ SwiftUI/TabView
 SwiftUI/ObservableEnvironment
 NashiHost/Orientation
 SwiftUI/CustomFonts
+SwiftUI/AccessibilityModifiers

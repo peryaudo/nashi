@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "project": "AccessibilityModifiers.xcodeproj",
+  "target": "AccessibilityModifiers",
+  "fixtures": [],
+  "logPrefix": "NASHI_AX: ",
+  "steps": [
+    {
+      "id": "page1",
+      "action": "launch",
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": false
+        }
+      }
+    },
+    {
+      "id": "page2",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page3",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page4",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page5",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page6",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page7",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page8",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page9",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page10",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page11",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page12",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page13",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page14",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page15",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page16",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page17",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page18",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page19",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page20",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page21",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    }
+  ]
+}

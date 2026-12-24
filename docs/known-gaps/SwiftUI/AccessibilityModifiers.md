@@ -28,3 +28,10 @@ Public probes that wait for a type the target does not declare:
 - `representable_written_properties`, `representable_trait_bits`, `representable_hidden_and_elements` and
   `representable_string_values`: `UIViewRepresentable`, of SwiftUI. The last also concatenates two `Text` values.
 - `identifier_and_hint_read_back`: `UIAccessibilityIdentification`, of UIKit; it also reads `UIView.accessibilityHint`.
+
+Public probe that traps:
+
+- `trait_set_mutations`: `AccessibilityTraits.remove(_:)`, whose behavior no golden establishes (the memo, "Not probed").
+
+Under an accessibility client, a view with any of the area's modifiers traps until the oracle's recording of
+`Tests/AccessibilityModifiersApp` settles what the tree holds.
