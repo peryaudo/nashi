@@ -407,7 +407,7 @@ Screenshots — neither the Mac-side ones nor the Linux-side ones — are not us
 
 ### 7.4 Holdout
 - About 20% of the probes are placed in `conformance/holdout/`, their goldens in `conformance/goldens/_holdout/`. Implementers read neither.
-- The holdout is run only by `make check` (inside `harness/land`, a command of the flow) and the nightly, never by an implementer. If the difference between the public and holdout pass rates of the item's area exceeds 10 points, it is deemed overfitting and the check fails. The only thing conveyed to the implementer is the names of the failed areas; everything that names or quotes a holdout probe is written only under a path the hook keeps implementers from reading.
+- The holdout is run only by `make check` (inside `harness/land`, a command of the flow) and the nightly, never by an implementer. If the difference between the public and holdout pass rates of the item's area exceeds 10 points, it is deemed overfitting and the check fails. The difference is also taken without the public probes that do not pass and that the area's gaps file names (§7.6); the check fails only when both exceed 10 points, and which of them did is written only in the sealed output (ADR-0339). The only thing conveyed to the implementer is the names of the failed areas; everything that names or quotes a holdout probe is written only under a path the hook keeps implementers from reading.
 
 ### 7.5 Understanding the public API (without using the SDK)
 1. **Transcribe from the documentation:** Read the official documentation pages of the target module and, for each symbol, record the name, kind, declaration signature, availability, and whether it is deprecated in `api-docs/<Module>.json`. Do not record the descriptive text.
