@@ -122,10 +122,9 @@ Schedules:
   interval of 0.15 s gives dates whose spacing rounds to 0.1 s: each is the one before plus the interval
   (`animation_interval_spacing`).
 - O14 (U12, U13). A paused schedule has no entries (`animation_entries_paused`) and a paused view runs once with the current date
-  (`animation_paused_mount`). After a pause the date
-  shown is no more than 0.02 s later than the write of `paused` and does not advance; resuming shows a new one
-  (`animation_pause_and_resume`). Whether it is the very date shown before the write is recorded by the same probe and not
-  yet answered.
+  (`animation_paused_mount`). A view that is
+  paused while it runs keeps the very date it showed before the write of `paused`, and that date does not advance; resuming
+  shows a new one (`animation_pause_and_resume`).
 - O15 (U14). `periodic` begins at `start + n * interval`, with `n` the quotient rounded toward zero, so a date before the start
   gets the boundary after it (`periodic_entries_before_start`, `periodic_entries_between_boundaries`). Each later date is the one
   before plus the interval (`periodic_entries_exact_dates`).
@@ -136,10 +135,11 @@ Schedules:
 - O18 (U10, U11). In a view, the dates of `animation` with no interval and of `periodic` by 0.001 s ascend, at least 10 of them in
   about 0.3 s (`cadence_of_animation_schedules`, `periodic_mounted_millisecond_interval`).
 
-## Not yet answered
+Scrolled out of view:
 
-- U19. Does a view in a `List` row that is scrolled out of view go on updating, and which date does it show when scrolled back?
-  Recorded by `reinserted_view_asks_again`.
+- O19 (U19). A `periodic` view in a row of a `List` that is scrolled out of view does not advance while it is away. Scrolled
+  back, it shows a current date: with a period of 0.05 s, one no more than 0.06 s before the scroll back
+  (`reinserted_view_asks_again`).
 
 ## Not probed
 
@@ -148,20 +148,24 @@ The target takes the choice that assumes the least.
 - U10, the exact spacing of a view's `animation` dates with no interval: the target draws the entries of 1/120 s, and raises a
   smaller interval of a view to it.
 - How updates closer than a frame are joined: the target updates 1/120 s after a date, which gives O9.
-- A `TimelineView` in a row of a `List` that is scrolled out of view: the target stops it and, when the row comes back, shows
-  the latest date that has arrived. The content of such a row is a single row, stacked as in O1.
+- Whether a row of a `List` that is scrolled back asks for `entries` again, and whether a view that other containers scroll out
+  of view goes on updating.
+- Several views in the closure of a timeline that is a row of a `List`: the target keeps them in one row, stacked as in O1.
 - A schedule without entries that replaces another one, other than a paused `animation`: the target keeps the shown date, as in
   O14.
+- A schedule other than `animation` with no date to come, under a pushed screen or scrolled away and back: which date the view
+  shows on return.
 - Dates that are not finite, and endless past dates of an app's own schedule: the target ends the updates at a date that is not
   finite, and works through past dates 65536 at a time.
 
 ## Target notes
 
-The goal is that updates follow the virtual clock: an entry's time comes when the clock reaches it, and a view that has left the
-screen leaves no timer behind that would keep the app from settling. The target has no virtual clock yet, so the first half is
-not met: the dates come from `Date()` and the updates from run-loop timers, and both follow the machine's clock. They are one
-scale (`RunLoopClock`), which is what a virtual clock replaces. An `animation` schedule that is not paused never comes to rest, so waiting for the app to settle
-must not wait for it. This is Nashi's own requirement, not an oracle answer.
+These are Nashi's own requirements, not oracle answers.
+
+- The time comes from `Date()` and from the run loop's timers and from nothing else, so that a timeline follows whatever clock
+  those two read. Which clock that is belongs to the item `NashiHost/VirtualClock`, not to this area.
+- A view that has left the screen leaves no timer behind.
+- An `animation` schedule that is not paused never comes to rest, so waiting for an app to settle must not wait for it.
 
 ## Ended the process
 
