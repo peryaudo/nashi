@@ -1,0 +1,107 @@
+{
+  "probe": "SwiftUI/ShapeKinds/column_rows_stroked_circle",
+  "records": [
+    {
+      "key": "insets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "viewHeight",
+      "kind": "value",
+      "value": 874.0
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "wholeFiller",
+      "kind": "value",
+      "value": 598.0
+    },
+    {
+      "key": "wholeFrames",
+      "kind": "value",
+      "value": {
+        "column": [161.0, 102.0, 80.0, 698.0],
+        "stroked": [161.0, 102.0, 80.0, 80.0]
+      }
+    },
+    {
+      "key": "wholeRows_stroked",
+      "kind": "value",
+      "value": [291, 560]
+    },
+    {
+      "key": "wholeColors_stroked",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "halfFiller",
+      "kind": "value",
+      "value": 597.666667
+    },
+    {
+      "key": "halfFrames",
+      "kind": "value",
+      "value": {
+        "column": [161.0, 102.166667, 80.0, 697.666667],
+        "stroked": [161.0, 102.166667, 80.0, 80.0]
+      }
+    },
+    {
+      "key": "halfRows_stroked",
+      "kind": "value",
+      "value": [292, 561]
+    },
+    {
+      "key": "halfColors_stroked",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "thirdFiller",
+      "kind": "value",
+      "value": 597.777778
+    },
+    {
+      "key": "thirdFrames",
+      "kind": "value",
+      "value": {
+        "column": [161.0, 102.111111, 80.0, 697.777778],
+        "stroked": [161.0, 102.111111, 80.0, 80.0]
+      }
+    },
+    {
+      "key": "thirdRows_stroked",
+      "kind": "value",
+      "value": [291, 560]
+    },
+    {
+      "key": "thirdColors_stroked",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c3c4b01a77e7c2f7668a5cd669d136134c7cd53f38070965f7e20989952bb90"
+}

@@ -1,0 +1,107 @@
+{
+  "probe": "SwiftUI/ShapeKinds/column_rows_gradient_circle",
+  "records": [
+    {
+      "key": "insets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "viewHeight",
+      "kind": "value",
+      "value": 874.0
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "wholeFiller",
+      "kind": "value",
+      "value": 558.0
+    },
+    {
+      "key": "wholeFrames",
+      "kind": "value",
+      "value": {
+        "column": [141.0, 102.0, 120.0, 698.0],
+        "gradient": [141.0, 102.0, 120.0, 120.0]
+      }
+    },
+    {
+      "key": "wholeRows_gradient",
+      "kind": "value",
+      "value": [306, 665]
+    },
+    {
+      "key": "wholeColors_gradient",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.007843, 0.6, 1.0],
+        [0.0, 0.015686, 0.6, 1.0],
+        [0.0, 0.015686, 0.592157, 1.0],
+        [0.0, 0.003922, 0.6, 1.0]
+      ]
+    },
+    {
+      "key": "halfFiller",
+      "kind": "value",
+      "value": 557.666667
+    },
+    {
+      "key": "halfFrames",
+      "kind": "value",
+      "value": {
+        "column": [141.0, 102.166667, 120.0, 697.666667],
+        "gradient": [141.0, 102.166667, 120.0, 120.0]
+      }
+    },
+    {
+      "key": "halfRows_gradient",
+      "kind": "value",
+      "value": [307, 666]
+    },
+    {
+      "key": "halfColors_gradient",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.007843, 0.603922, 1.0],
+        [0.0, 0.011765, 0.596078, 1.0],
+        [0.0, 0.011765, 0.596078, 1.0],
+        [0.0, 0.003922, 0.6, 1.0]
+      ]
+    },
+    {
+      "key": "thirdFiller",
+      "kind": "value",
+      "value": 557.777778
+    },
+    {
+      "key": "thirdFrames",
+      "kind": "value",
+      "value": {
+        "column": [141.0, 102.111111, 120.0, 697.777778],
+        "gradient": [141.0, 102.111111, 120.0, 120.0]
+      }
+    },
+    {
+      "key": "thirdRows_gradient",
+      "kind": "value",
+      "value": [306, 665]
+    },
+    {
+      "key": "thirdColors_gradient",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.007843, 0.6, 1.0],
+        [0.0, 0.015686, 0.6, 1.0],
+        [0.0, 0.015686, 0.592157, 1.0],
+        [0.0, 0.003922, 0.6, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8544472bf0168c08432886913174fba339bb440d8ee16c4e0aec1672c9087b2"
+}

@@ -1,0 +1,203 @@
+{
+  "probe": "SwiftUI/ShapeKinds/column_rows_three_circles",
+  "records": [
+    {
+      "key": "insets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "viewHeight",
+      "kind": "value",
+      "value": 874.0
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "wholeFiller",
+      "kind": "value",
+      "value": 348.0
+    },
+    {
+      "key": "wholeFrames",
+      "kind": "value",
+      "value": {
+        "column": [141.0, 102.0, 120.0, 698.0],
+        "filled": [156.0, 102.0, 90.0, 90.0],
+        "gradient": [141.0, 312.0, 120.0, 120.0],
+        "stroked": [161.0, 212.0, 80.0, 80.0]
+      }
+    },
+    {
+      "key": "wholeRows_filled",
+      "kind": "value",
+      "value": [306, 575]
+    },
+    {
+      "key": "wholeColors_filled",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "wholeRows_stroked",
+      "kind": "value",
+      "value": [621, 890]
+    },
+    {
+      "key": "wholeColors_stroked",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "wholeRows_gradient",
+      "kind": "value",
+      "value": [936, 1295]
+    },
+    {
+      "key": "wholeColors_gradient",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.007843, 0.596078, 1.0],
+        [0.0, 0.011765, 0.596078, 1.0],
+        [0.0, 0.011765, 0.596078, 1.0],
+        [0.0, 0.007843, 0.6, 1.0]
+      ]
+    },
+    {
+      "key": "halfFiller",
+      "kind": "value",
+      "value": 347.666667
+    },
+    {
+      "key": "halfFrames",
+      "kind": "value",
+      "value": {
+        "column": [141.0, 102.166667, 120.0, 697.666667],
+        "filled": [156.0, 102.166667, 90.0, 90.0],
+        "gradient": [141.0, 312.166667, 120.0, 120.0],
+        "stroked": [161.0, 212.166667, 80.0, 80.0]
+      }
+    },
+    {
+      "key": "halfRows_filled",
+      "kind": "value",
+      "value": [307, 576]
+    },
+    {
+      "key": "halfColors_filled",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "halfRows_stroked",
+      "kind": "value",
+      "value": [622, 891]
+    },
+    {
+      "key": "halfColors_stroked",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "halfRows_gradient",
+      "kind": "value",
+      "value": [937, 1296]
+    },
+    {
+      "key": "halfColors_gradient",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.003922, 0.6, 1.0],
+        [0.0, 0.015686, 0.6, 1.0],
+        [0.0, 0.015686, 0.596078, 1.0],
+        [0.0, 0.007843, 0.6, 1.0]
+      ]
+    },
+    {
+      "key": "thirdFiller",
+      "kind": "value",
+      "value": 347.777778
+    },
+    {
+      "key": "thirdFrames",
+      "kind": "value",
+      "value": {
+        "column": [141.0, 102.111111, 120.0, 697.777778],
+        "filled": [156.0, 102.111111, 90.0, 90.0],
+        "gradient": [141.0, 312.111111, 120.0, 120.0],
+        "stroked": [161.0, 212.111111, 80.0, 80.0]
+      }
+    },
+    {
+      "key": "thirdRows_filled",
+      "kind": "value",
+      "value": [306, 575]
+    },
+    {
+      "key": "thirdColors_filled",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "thirdRows_stroked",
+      "kind": "value",
+      "value": [621, 890]
+    },
+    {
+      "key": "thirdColors_stroked",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "thirdRows_gradient",
+      "kind": "value",
+      "value": [936, 1295]
+    },
+    {
+      "key": "thirdColors_gradient",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.007843, 0.596078, 1.0],
+        [0.0, 0.011765, 0.596078, 1.0],
+        [0.0, 0.011765, 0.596078, 1.0],
+        [0.0, 0.007843, 0.6, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24bbaf79007a411f38c31ace4b2144af51d4351e82f787ed5f2ab6fa94b9b347"
+}
