@@ -85,6 +85,7 @@ open class UINavigationBar: UIView {
         label.text = title
         label.font = font
         label.isUserInteractionEnabled = false
+        label.drawsInScreenPicture = true
         container.addSubview(label)
         backButton.addSubview(container)
         backTitleContainer = container

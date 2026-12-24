@@ -39,7 +39,8 @@ An entry named here has no specified behavior: it is inventory. "Traps" means `n
 ## Back indicator
 
 - A back button without a text has the views the oracle records (memo, N36). A button that shows a back title has no image view: no
-  observation places the indicator beside a text, so none is drawn there either.
+  observation places the indicator beside a text, so none is drawn there either. Its title is drawn in the picture of a session only;
+  `drawHierarchy` and `CALayer.render(in:)` do not show it, and its color on iOS is not recorded (the label's text color is used).
 - Behind a back button without a text is a circle of 44 points in the light appearance
   ([memo](../../spec/SwiftUI/NavigationStack.md#the-shape-behind-the-back-button)); its fill is compared at four points by `SwiftUI/SystemFont/return_circle_fill_points`.
 - The chevron is an icon of Material Symbols (PROMPT.md §2.2 item 10), not Apple's symbol; its shape is compared with no observation.

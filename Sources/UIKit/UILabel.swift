@@ -39,6 +39,8 @@ open class UILabel: UIView {
         }
     }
     internal var isNavigationTitle = false
+    // Its layer holds no text outside the picture of the screen (a back button's title).
+    internal var drawsInScreenPicture = false
     internal override var accessibilityDefaults: AccessibilityDefaults {
         return AccessibilityDefaults(isElement: text?.isEmpty == false, label: text,
                                      traits: isNavigationTitle ? .header : .staticText)
@@ -81,6 +83,10 @@ open class UILabel: UIView {
     internal override func layoutBackingContents() {
         guard let drawingColor else { return }
         layer.contents = nil
+        drawText(in: drawingColor)
+    }
+
+    private func drawText(in color: UIColor) {
         guard let text, !text.isEmpty, !bounds.isEmpty, font.pointSize.isFinite, font.pointSize > 0 else { return }
         let scale = window?.screen.scale ?? UIScreen.main.scale
         guard let width = Int(exactly: ceil(bounds.width * scale)),
@@ -90,13 +96,29 @@ open class UILabel: UIView {
                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
         let line = String(text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).first ?? "")
         context.scaleBy(x: scale, y: scale)
-        context.setFillColor(drawingColor.resolvedColor(with: styleTraits).cgColor)
+        context.setFillColor(color.resolvedColor(with: styleTraits).cgColor)
         context.translateBy(x: 0, y: (bounds.height - font.ascender - font.descender) / 2)
         // A label with a character no face has draws the font's own glyphs, missing ones included.
         nashiFillText(line, font: font, in: context, member: "UILabel text drawing")
         layer.contentsScale = scale
         layer.contents = context.makeImage()
     }
+
+    internal override func setScreenPictureContents(_ shows: Bool) {
+        if drawsInScreenPicture {
+            layer.contents = nil
+            if shows { drawText(in: textColor) }
+        }
+        super.setScreenPictureContents(shows)
+    }
+}
+
+// A label that its owner draws, as the tab bar's titles and badges: its text color is the one drawn.
+@_silgen_name("_NashiMakeDrawnLabel")
+@usableFromInline
+@MainActor
+internal func nashiMakeDrawnLabel(_ frame: CGRect) -> UILabel {
+    UILabel(navigationFrame: frame, drawingColor: .label)
 }
 
 // Nashi-owned Swift ABI entry point for the hosted navigation bar in SwiftUI.

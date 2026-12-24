@@ -1627,6 +1627,7 @@ final class Delegate: UIResponder, UIApplicationDelegate {
         target.accessibilityFrame = CGRect(x: 7.5, y: 12, width: 80, height: 30)
         target.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(deactivate)))
         controller.view.addSubview(target)
+        controller.view.backgroundColor = .white
         let plain = UIView(frame: CGRect(x: 20, y: 150, width: 100, height: 50))
         controller.view.addSubview(plain)
         label.text = "Account"
@@ -1723,6 +1724,15 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 self.assertEqual(len(back), 1)
                 self.assertEqual(back[0]["accessibility"]["label"], "Back source")
                 self.assertEqual(back[0]["accessibility"]["traits"], 64)
+                # The back button's title shows in the picture, dark on the light ground.
+                image = Path(scratch) / "back-title.png"
+                command("screenshot", "--session", session, "-o", str(image))
+                pixel = png_pixels(image.read_bytes())
+                x, y, width, height = back[0]["rootFrame"]
+                colors = [pixel(column, row) for row in range(round(y * 3), round((y + height) * 3))
+                          for column in range(round(x * 3), round((x + width) * 3))]
+                self.assertGreater(sum(max(color) < 60 for color in colors), 20)
+                self.assertGreater(sum(min(color) > 230 for color in colors), len(colors) // 2)
                 title = find_nodes(tree, lambda node: node.get("text", {}).get("string") == "Library")
                 self.assertEqual(len(title), 1)
                 self.assertEqual(title[0]["accessibility"], {
@@ -3016,6 +3026,78 @@ precondition(germanSize.width > englishSize.width)
                     trapped = run(case)
                     self.assertLess(trapped.returncode, 0, trapped.stderr)
                     self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr)
+
+    def test_swiftui_tab_bar_in_the_picture_of_a_session(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-tab-bar-picture-") as scratch:
+            executable = Path(scratch) / "tab-bar-picture"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITabBarPicture.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def nodes(node):
+                yield node
+                for child in node["children"]:
+                    yield from nodes(child)
+
+            def inside(pixel, frame, inset=0):
+                x, y, width, height = frame
+                return [pixel(column, row)
+                        for row in range(round((y + inset) * 3), round((y + height - inset) * 3))
+                        for column in range(round(x * 3), round((x + width) * 3))]
+
+            def close(color, expected):
+                return all(abs(a - b) <= 24 for a, b in zip(color, expected))
+
+            command("install", "tab-bar-picture", executable)
+            for style, title, tinted, plate in (("light", (0, 0, 0), (0, 136, 255), (251, 251, 255)),
+                                                ("dark", (255, 255, 255), (0, 145, 255), (25, 25, 25))):
+                with self.subTest(style):
+                    session = command("run", "tab-bar-picture", "--appearance", style).strip()
+                    pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+                    try:
+                        time.sleep(2)
+                        tree = list(nodes(json.loads(command("tree"))))
+                        image = Path(scratch) / f"{style}.png"
+                        command("screenshot", "-o", str(image))
+                    finally:
+                        os.kill(pid, signal.SIGKILL)
+                    pixel = png_pixels(image.read_bytes())
+                    frames = {}
+                    for node in tree:
+                        if node.get("text"):
+                            frames.setdefault(node["text"]["string"], []).append(node["rootFrame"])
+                    self.assertEqual(sorted(frames), ["3", "Home", "Profile", "Saved", "Search"])
+                    for name in ("Home", "Search", "Saved", "Profile"):
+                        colors = inside(pixel, frames[name][0])
+                        expected, other = (tinted, title) if name == "Home" else (title, tinted)
+                        self.assertGreater(sum(close(color, expected) for color in colors), 8, name)
+                        self.assertEqual(sum(close(color, other) for color in colors), 0, name)
+                    # The badge's text is white, on the red of its shape; the corners lie outside that shape.
+                    digit = inside(pixel, frames["3"][0], inset=4)
+                    self.assertGreater(sum(close(color, (255, 255, 255)) for color in digit), 8)
+                    self.assertGreater(sum(color[0] > 200 and color[1] < 100 for color in digit), 8)
+                    # A title's label stands 39 points below the top of the bar, which is 62 high.
+                    top = frames["Home"][0][1] - 39
+                    for y in (top + 3, top + 59):
+                        self.assertTrue(close(pixel(201 * 3, round(y * 3)), plate), pixel(201 * 3, round(y * 3)))
+                        self.assertLessEqual(max(abs(a - b) for a, b in zip(pixel(201 * 3, round(y * 3)), plate)), 2)
+                    # Above the bar the white content is darkened, softly, and farther up it is not.
+                    near, farther, clear = (pixel(201 * 3, round((top - above) * 3))[0] for above in (3, 20, 60))
+                    self.assertTrue(225 < near < farther < 255, (near, farther, clear))
+                    self.assertEqual(clear, 255)
 
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:

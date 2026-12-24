@@ -31,6 +31,10 @@ internal import NashiRuntime
     var imageSize: CGSize { symbol.map { SymbolBox($0).size } ?? picture?.size ?? .zero }
 }
 
+// Internal Swift ABI entry point defined in UIKit/UILabel.swift.
+@_silgen_name("_NashiMakeDrawnLabel")
+@MainActor private func nashiMakeDrawnLabel(_ frame: CGRect) -> UILabel
+
 /// The box a symbol's image view takes in the bar (memo, "The bar's geometry").
 private struct SymbolBox {
     let size: CGSize
@@ -159,7 +163,11 @@ private struct SymbolBox {
         guard count > 0 else { return [] }
 
         let dark = environment.colorScheme == .dark
-        let ground = plate(CGRect(origin: .zero, size: bar.size), color: UIColor(white: dark ? 0.14 : 0.96, alpha: 0.96))
+        // The fill, shadow and rim of the shapes of a navigation bar; no glass (ADR-0301).
+        let groundFill = dark ? UIColor(white: 25.0 / 255, alpha: 1)
+            : UIColor(red: 251 / 255, green: 251 / 255, blue: 1, alpha: 1)
+        let ground = plate(CGRect(origin: .zero, size: bar.size), color: groundFill)
+        nashiSetLayerMaterialEdge(ground.layer)
         view.addSubview(ground)
         let frames = zip(centers, widths).map { CGRect(x: rect.midX + $0 - $1 / 2, y: top, width: $1, height: Self.height) }
         let scale = UIScreen.main.scale
@@ -220,7 +228,7 @@ private struct SymbolBox {
     }
 
     private func label(_ text: String, font: UIFont, color: UIColor) -> UILabel {
-        let label = UILabel(frame: .zero)
+        let label = nashiMakeDrawnLabel(.zero)
         label.text = text
         label.font = font
         label.textColor = color
@@ -265,7 +273,7 @@ private struct SymbolBox {
             parent.addSubview(view)
         }
         guard let title = item.title else { return }
-        let text = label(title, font: Self.titleFont, color: color)
+        let text = label(title, font: Self.titleFont, color: resolved)
         let width = (textWidth(text) * scale).rounded(.up) / scale
         text.frame = CGRect(x: pixel(origin + center - width / 2) - origin, y: 39, width: width, height: 12)
         parent.addSubview(text)

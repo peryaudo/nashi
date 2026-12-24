@@ -108,6 +108,10 @@ The view-content `init(content:)` has `SelectionValue == Int`: its page shows no
 
 The bar is drawn plausibly; sample points can record its background and the colors of the selected and unselected items in the light and the dark style. These serve as a guide and need no exact match (ADR-0301).
 
+The target's look, none of it recorded for this bar: a plate of one color with the fill, shadow and rim of a navigation bar's shapes
+([NavigationStack, "The shadow and the rim"](NavigationStack.md#the-shadow-and-the-rim)), (251, 251, 255) in the light style and (25, 25, 25)
+in the dark one; no glass material. Titles and the badge's text are drawn in the frames of their labels.
+
 ## Oracle answers
 
 Named probes are public ones of `conformance/probes/SwiftUI/TabView/`.

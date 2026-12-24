@@ -1172,6 +1172,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         return true
     }
     // UIImageView Q36: rendering a layer shows its model values, not the frames on screen.
+    // Held for one picture of the screen, then taken back.
+    internal func setScreenPictureContents(_ shows: Bool) {
+        for child in subviews { child.setScreenPictureContents(shows) }
+    }
     internal func requireStillImages() {
         guard !isHidden else { return }
         if let image = self as? UIImageView, image.showsAnimationFrames {

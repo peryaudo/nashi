@@ -15,7 +15,8 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
   - A recording could settle it that gives every title and image center, and every title label's width, for four items whose symbols all draw, and for titles of several lengths and images of several widths at two and five items.
 - A label of a tab may hold `Text`, `Image` and containers of them; any other view traps as `View.tabItem(_:)`.
 - A `tint` on the tab view traps as `View.tint(_:)`.
-- The bar has no glass material, shadow or animation; content does not scroll under it.
+- The bar has no glass material: its plate is one color with the shadow and rim of a navigation bar's shapes (ADR-0301), and no recording places
+  that shadow for this bar. It has no animation, and content does not scroll under it.
 
 ## Not declared
 
