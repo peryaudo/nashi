@@ -1,0 +1,125 @@
+{
+  "probe": "UIKit/ElevatedLevel/swiftui_cover_dark",
+  "records": [
+    {
+      "key": "unfilledPresenter",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "unfilledControllers",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "unfilledControllerViews",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "unfilledWindow",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "unfilledFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "unfilledInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "unfilledAbove",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "filledPresenter",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "filledControllers",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "filledControllerViews",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "filledWindow",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "filledFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "filledInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "filledAbove",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markedPresenter",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "markedControllers",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "markedControllerViews",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "markedWindow",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "markedFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "markedInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "markedAbove",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ce099f2c09bdd09a8130d523ccaec02aa59f9ccaeb8b697ee1b351c6e336b0b"
+}

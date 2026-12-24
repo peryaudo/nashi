@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/ElevatedLevel/override_elevated_on_root",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": {
+        "root": 1,
+        "rootChild": 1,
+        "rootChildView": 1,
+        "rootView": 1,
+        "window": 0
+      }
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": {
+        "presented": 0,
+        "presentedChild": 0,
+        "presentedChildView": 0,
+        "presentedView": 0,
+        "root": 1,
+        "rootView": 1,
+        "window": 0
+      }
+    },
+    {
+      "key": "resolved",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "nextCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "next",
+      "kind": "value",
+      "value": {
+        "next": 1,
+        "nextView": 1,
+        "presented": 0,
+        "presentedView": 0,
+        "window": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d89c74b658d246e07559802fe468ebab55721df54e9bf9f4355be6e04c870984"
+}

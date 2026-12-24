@@ -1,0 +1,122 @@
+{
+  "probe": "UIKit/ElevatedLevel/full_screen_over_sheet_levels",
+  "records": [
+    {
+      "key": "lightLowerCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightOne",
+      "kind": "value",
+      "value": {
+        "lower": 1,
+        "lowerView": 1,
+        "root": 0,
+        "rootView": 0,
+        "window": 0
+      }
+    },
+    {
+      "key": "lightUpperCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightTwo",
+      "kind": "value",
+      "value": {
+        "lower": 1,
+        "lowerView": 1,
+        "root": 0,
+        "rootView": 0,
+        "upper": 0,
+        "upperView": 0,
+        "window": 0
+      }
+    },
+    {
+      "key": "lightUpperResolved",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightLowerResolved",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightTopDismissed",
+      "kind": "value",
+      "value": {
+        "lower": 1,
+        "lowerView": 1,
+        "root": 0,
+        "rootView": 0,
+        "upper": 0,
+        "upperView": 0,
+        "window": 0
+      }
+    },
+    {
+      "key": "darkLowerCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "darkOne",
+      "kind": "value",
+      "value": {
+        "lower": 1,
+        "lowerView": 1,
+        "root": 0,
+        "rootView": 0,
+        "window": 0
+      }
+    },
+    {
+      "key": "darkUpperCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "darkTwo",
+      "kind": "value",
+      "value": {
+        "lower": 1,
+        "lowerView": 1,
+        "root": 0,
+        "rootView": 0,
+        "upper": 0,
+        "upperView": 0,
+        "window": 0
+      }
+    },
+    {
+      "key": "darkUpperResolved",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkLowerResolved",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "darkTopDismissed",
+      "kind": "value",
+      "value": {
+        "lower": 1,
+        "lowerView": 1,
+        "root": 0,
+        "rootView": 0,
+        "upper": 0,
+        "upperView": 0,
+        "window": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5da6ec6c147fcbc29fc0fbda1cbc62e37062fe7f37133458356c6f19961da27"
+}

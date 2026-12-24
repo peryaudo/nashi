@@ -1,0 +1,122 @@
+{
+  "probe": "UIKit/ElevatedLevel/page_sheet_levels",
+  "records": [
+    {
+      "key": "lightCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lightPresented",
+      "kind": "value",
+      "value": {
+        "presented": 1,
+        "presentedView": 1,
+        "presenter": 0,
+        "presenterView": 0,
+        "subview": 1,
+        "window": 0
+      }
+    },
+    {
+      "key": "lightCallbacks",
+      "kind": "value",
+      "value": {
+        "draw": [
+          [1, 1]
+        ],
+        "layoutSubviews": [
+          [1, 1]
+        ],
+        "viewDidLoad": [
+          [1, 0]
+        ],
+        "viewWillAppear": [
+          [1, 0]
+        ]
+      }
+    },
+    {
+      "key": "lightResolved",
+      "kind": "color",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightDismissed",
+      "kind": "value",
+      "value": {
+        "dismissed": 1,
+        "dismissedView": 1,
+        "presenter": 0,
+        "presenterView": 0,
+        "subview": 1,
+        "window": 0
+      }
+    },
+    {
+      "key": "darkCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "darkStyle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "darkPresented",
+      "kind": "value",
+      "value": {
+        "presented": 1,
+        "presentedView": 1,
+        "presenter": 0,
+        "presenterView": 0,
+        "subview": 1,
+        "window": 0
+      }
+    },
+    {
+      "key": "darkCallbacks",
+      "kind": "value",
+      "value": {
+        "draw": [
+          [1, 1]
+        ],
+        "layoutSubviews": [
+          [1, 1]
+        ],
+        "viewDidLoad": [
+          [1, 0]
+        ],
+        "viewWillAppear": [
+          [1, 0]
+        ]
+      }
+    },
+    {
+      "key": "darkResolved",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "darkDismissed",
+      "kind": "value",
+      "value": {
+        "dismissed": 1,
+        "dismissedView": 1,
+        "presenter": 0,
+        "presenterView": 0,
+        "subview": 1,
+        "window": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed79ecf5f3c9f26d458676cfb8bf1fec2760431e5ea6cc68a50255b0a47c2474"
+}

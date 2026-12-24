@@ -1,0 +1,47 @@
+{
+  "probe": "UIKit/ElevatedLevel/saffron_kettle_prairie",
+  "records": [
+    {
+      "key": "secondPresenter",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "secondControllers",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "secondControllerViews",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "secondWindow",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "secondFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "secondInside",
+      "kind": "sample",
+      "value": [
+        [0.94902, 0.94902, 0.968627, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "secondAbove",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdc78d5f5fe29cedc8d64181a9bd4db5868dd41baa9d95f7c043666648ce6db6"
+}

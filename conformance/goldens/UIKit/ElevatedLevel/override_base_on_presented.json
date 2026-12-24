@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/ElevatedLevel/override_base_on_presented",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": {
+        "root": 0,
+        "rootChild": 0,
+        "rootChildView": 0,
+        "rootView": 0,
+        "window": 0
+      }
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": {
+        "presented": 0,
+        "presentedChild": 0,
+        "presentedChildView": 0,
+        "presentedView": 0,
+        "root": 0,
+        "rootView": 0,
+        "window": 0
+      }
+    },
+    {
+      "key": "resolved",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "nextCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "next",
+      "kind": "value",
+      "value": {
+        "next": 1,
+        "nextView": 1,
+        "presented": 0,
+        "presentedView": 0,
+        "window": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f536af8e70d6a4802a4df54f3f57d5f5cbc88ae70ca40a97c0169a2f04d0dece"
+}

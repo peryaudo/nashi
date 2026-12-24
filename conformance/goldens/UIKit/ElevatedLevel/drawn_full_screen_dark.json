@@ -1,0 +1,105 @@
+{
+  "probe": "UIKit/ElevatedLevel/drawn_full_screen_dark",
+  "records": [
+    {
+      "key": "plainLevel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "plainHasBackground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainBackground",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "plainFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "plainInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "plainAbove",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "groupedLevel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "groupedHasBackground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupedBackground",
+      "kind": "color",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "groupedFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "groupedInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "groupedAbove",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unsetLevel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "unsetHasBackground",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unsetFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "unsetInside",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "unsetAbove",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f223a0965ce4c7059ea38f35f1b335c511b494aab05500b911cbeddda75ab490"
+}

@@ -1,0 +1,105 @@
+{
+  "probe": "UIKit/ElevatedLevel/drawn_stacked_sheets_dark",
+  "records": [
+    {
+      "key": "plainLevel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainHasBackground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainBackground",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "plainFrame",
+      "kind": "geometry",
+      "value": [0.0, 72.0, 402.0, 802.0]
+    },
+    {
+      "key": "plainInside",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "plainAbove",
+      "kind": "sample",
+      "value": [0.078431, 0.078431, 0.082353, 1.0]
+    },
+    {
+      "key": "groupedLevel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "groupedHasBackground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupedBackground",
+      "kind": "color",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "groupedFrame",
+      "kind": "geometry",
+      "value": [0.0, 72.0, 402.0, 802.0]
+    },
+    {
+      "key": "groupedInside",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "groupedAbove",
+      "kind": "sample",
+      "value": [0.078431, 0.078431, 0.082353, 1.0]
+    },
+    {
+      "key": "unsetLevel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unsetHasBackground",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unsetFrame",
+      "kind": "geometry",
+      "value": [0.0, 72.0, 402.0, 802.0]
+    },
+    {
+      "key": "unsetInside",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "unsetAbove",
+      "kind": "sample",
+      "value": [0.078431, 0.078431, 0.082353, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfe57af8796d79c1251e3816ef5d78502d91fb8ed944c183a74284b6461eedd3"
+}

@@ -1,0 +1,56 @@
+{
+  "probe": "UIKit/ElevatedLevel/child_and_late_view_in_sheet",
+  "records": [
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeAdding",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "atOnce",
+      "kind": "value",
+      "value": {
+        "child": 1,
+        "childView": 1,
+        "late": 1,
+        "window": 0
+      }
+    },
+    {
+      "key": "afterLayout",
+      "kind": "value",
+      "value": {
+        "child": 1,
+        "childView": 1,
+        "late": 1,
+        "presented": 1,
+        "presentedView": 1,
+        "window": 0
+      }
+    },
+    {
+      "key": "movedToPresenter",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dismissed",
+      "kind": "value",
+      "value": {
+        "child": 1,
+        "childView": 1,
+        "presented": 1,
+        "presentedView": 1,
+        "window": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6cb7c417cfc6f5c048d4f289134d43306f3d88e62206d3e570d79dff3b38cc2"
+}
