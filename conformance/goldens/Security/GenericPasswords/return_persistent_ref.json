@@ -127,9 +127,393 @@
         },
         "status": 0
       }
+    },
+    {
+      "key": "set_none",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_none",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_data",
+      "kind": "value",
+      "value": {
+        "result": "data",
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_data",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_attributes",
+      "kind": "value",
+      "value": {
+        "result": {
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_attributes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_data_attributes",
+      "kind": "value",
+      "value": {
+        "result": {
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_data_attributes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_ref",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_ref",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_data_ref",
+      "kind": "value",
+      "value": {
+        "result": {
+          "UUID": "string",
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "class": "string",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_data_ref",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_attributes_ref",
+      "kind": "value",
+      "value": {
+        "result": {
+          "UUID": "string",
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "class": "string",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_attributes_ref",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_data_attributes_ref",
+      "kind": "value",
+      "value": {
+        "result": {
+          "UUID": "string",
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "class": "string",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_data_attributes_ref",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_persistent",
+      "kind": "value",
+      "value": {
+        "result": "data",
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_persistent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_data_persistent",
+      "kind": "value",
+      "value": {
+        "result": {
+          "accc": "data",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data",
+          "v_PersistentRef": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_data_persistent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_attributes_persistent",
+      "kind": "value",
+      "value": {
+        "result": {
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_PersistentRef": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_attributes_persistent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_data_attributes_persistent",
+      "kind": "value",
+      "value": {
+        "result": {
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data",
+          "v_PersistentRef": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_data_attributes_persistent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_ref_persistent",
+      "kind": "value",
+      "value": {
+        "result": {
+          "UUID": "string",
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "class": "string",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "persistref": "data",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data",
+          "v_PersistentRef": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_ref_persistent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_data_ref_persistent",
+      "kind": "value",
+      "value": {
+        "result": {
+          "UUID": "string",
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "class": "string",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data",
+          "v_PersistentRef": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_data_ref_persistent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_attributes_ref_persistent",
+      "kind": "value",
+      "value": {
+        "result": {
+          "UUID": "string",
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "class": "string",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data",
+          "v_PersistentRef": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_attributes_ref_persistent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_data_attributes_ref_persistent",
+      "kind": "value",
+      "value": {
+        "result": {
+          "UUID": "string",
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "class": "string",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data",
+          "v_PersistentRef": "data"
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "nil_set_data_attributes_ref_persistent",
+      "kind": "value",
+      "value": 0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d106f4c7eaf58c4ecb888191138e7bc1a11692bbfd0e68be2dfa4e2eaa1709f0"
+  "source_sha256": "772bc371801d29ce0dde0ce31fb79f1abaeefe87ca6e2ce0e8008c69a36f4c94"
 }
