@@ -574,7 +574,7 @@
       "url": "https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum",
       "area": "SwiftData/DeleteRules",
       "compileProbe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "Schema.Relationship.DeleteRule.nullify",
@@ -593,6 +593,60 @@
       "url": "https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum/nullify",
       "area": "SwiftData/DeleteRules",
       "compileProbe": "SwiftData/FirstAppInventory/compile_default_argument_values"
+    },
+    {
+      "name": "Schema.Relationship.DeleteRule.cascade",
+      "kind": "case",
+      "declaration": "case cascade",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum/cascade",
+      "area": "SwiftData/DeleteRules",
+      "compileProbe": "SwiftData/Store/batch_delete_cascade_saved"
+    },
+    {
+      "name": "Schema.Relationship.DeleteRule.deny",
+      "kind": "case",
+      "declaration": "case deny",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum/deny",
+      "area": "SwiftData/DeleteRules",
+      "compileProbe": "SwiftData/Store/batch_delete_deny_saved"
+    },
+    {
+      "name": "Schema.Relationship.DeleteRule.noAction",
+      "kind": "case",
+      "declaration": "case noAction",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum/noaction",
+      "area": "SwiftData/DeleteRules",
+      "compileProbe": "SwiftData/Store/batch_delete_no_action_saved"
     },
     {
       "name": "SchemaMigrationPlan",

@@ -185,7 +185,21 @@ listed nowhere yet (`DECISIONS.md`, 2026-12-14, the decision on which area owns 
 predicate, or every model of the type when there is none, from persistent storage at the next save
 (https://developer.apple.com/documentation/swiftdata/modelcontext/delete(model:where:includesubclasses:),
 read 2026-12-23). The target does what `delete(_:)` on each result of a default fetch with that
-predicate does. No probe confirms it.
+predicate does. No golden confirms it.
+
+The delete rules `cascade`, `deny` and `noAction` delete related models, refuse the deletion while
+references remain, and leave related models unchanged
+(https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum, read
+2026-12-23). How a batch delete applies them is for the probes below.
+
+| Public probes (`batch_delete_` + name) | What they record |
+|---|---|
+| `predicate_save`, `all_save`, `predicate_rollback`, `all_rollback`, `no_match`, `empty_store` | fetches, counts and pending state before and after a save or rollback, in two contexts |
+| `pending_insert_match`, `changed_into_match`, `changed_out_of_match`, `other_context_insert`, `autosave_off_reader` | unsaved and concurrently saved changes |
+| `query_listing` | what a `@Query` view lists |
+| `to_many_parents`, `to_many_children`, `to_one_pair`, `required_reference`, `unpaired_reference` | relationships under `nullify` |
+| `cascade_saved`, `cascade_pending`, `deny_saved`, `deny_pending`, `no_action_saved`, `no_action_pending` | the other delete rules, batch beside `delete(_:)` |
+| `subclass_flag` | `includeSubclasses` true and false on a schema without subclasses |
 
 ## Unspecified: confirm with a probe
 
@@ -294,13 +308,7 @@ only type-check them, within closures that are never called.
 
 ## Not probed
 
-Batch delete: no golden records any of it. Each input below would settle one point, with two or three
-models of which the predicate selects some.
-
-- With and without a predicate: fetches in the calling context, `deletedModelsArray`, `hasChanges`
-  and `isDeleted` before a save, a second context's fetch before it, and both after it.
-- With a pending insert that matches, and a saved model changed so that it starts or stops matching.
-- Models with to-one and to-many relationships under `nullify` and the other delete rules.
+Batch delete: `includeSubclasses` on a schema with model inheritance, which the target lacks.
 
 - Negative fetchLimit and fetchOffset with pending changes, and with fetchCount:
   observe each separately on a bounded data set, including the error domain and
