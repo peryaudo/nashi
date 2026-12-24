@@ -250,3 +250,4 @@ SwiftUI/Toolbars
 SwiftData/ContainersAndQueries
 SwiftUI/SafeAreaInsets
 SwiftUI/ViewEffects
+SwiftUI/Buttons

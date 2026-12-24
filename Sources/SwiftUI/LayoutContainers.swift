@@ -171,6 +171,8 @@ internal enum dividerAxis {
         var offer = rect.size
         if axis == true, proposal.height < offer.height { offer.height = proposal.height }
         if axis == false, proposal.width < offer.width { offer.width = proposal.width }
+        // Views of equal flexibility share a smaller offer differently than the one they answered.
+        if proposal != offer, sizes(proposal).2 == rect.size { offer = proposal }
         let (answers, offers, _) = stackAnswers(sizes, offer: offer, rect: rect, proposal: proposal, horizontal: axis == true)
         return drawStacked(children, in: frames(answers, in: rect), proposals: offers)
     }).withStackBaselines(of: children) { frames(sizes($0).0, in: CGRect(origin: .zero, size: $0)) }

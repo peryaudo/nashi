@@ -95,6 +95,7 @@ internal struct SafeArea {
         let action: TapAction
         var masks: [HitMask] = []
         var toLocal = CGAffineTransform.identity
+        var press: ((Bool) -> Void)? = nil
         func contains(_ point: CGPoint) -> Bool {
             rect.contains(point.applying(toLocal)) && masks.allSatisfy { $0.contains(point) }
         }
@@ -336,7 +337,7 @@ internal struct SafeArea {
                 let environment = rootEnvironment()
                 let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
                 drawRemainingDepartures()
-                let preferences = layout.render(in: placed(layout.size(currentFrame.size), in: currentFrame, alignment: .center, environment: environment))
+                let preferences = layout.render(in: placed(layout.size(currentFrame.size), in: currentFrame, alignment: .center, environment: environment), proposal: currentFrame.size)
                 // Those of content built while drawing, as a geometry reader's, have no layout around.
                 drawRemainingDepartures()
                 return preferences
@@ -651,13 +652,14 @@ internal struct SafeArea {
         colorLayers.append(layer)
     }
 
-    func drawImage(_ image: UIImage, in rect: CGRect, scheme: ColorScheme? = nil) {
+    func drawImage(_ image: UIImage, in rect: CGRect, scheme: ColorScheme? = nil, template: UIColor? = nil) {
         guard !HiddenLayout.active, let host else { return }
         // A SwiftUI template takes the foreground style, which this view does not carry.
-        guard !image.nashiIsTemplate else { nashiUnimplemented("Image(uiImage:) template rendering") }
+        guard template != nil || !image.nashiIsTemplate else { nashiUnimplemented("Image(uiImage:) template rendering") }
         // Only the layer is kept: the view is gone before the layer joins the hierarchy.
         let layer = {
-            let view = UIImageView(image: image)
+            let tinted = image.nashiIsTemplate ? template.map { image.withTintColor($0, renderingMode: .alwaysOriginal) } : nil
+            let view = UIImageView(image: tinted ?? image)
             // Outside the hierarchy the view has to be told the scheme of the content.
             if let scheme { view.overrideUserInterfaceStyle = scheme == .dark ? .dark : .light }
             return view.layer
@@ -858,11 +860,16 @@ private final class UnresolvedBlurLayer: CALayer {
         dragging = engine.dragRegions.first { $0.thumb.contains(point) }
         if let dragging { dragging.editing(true); return }
         pressed = engine.tapRegions.first { $0.contains(point) }
+        pressed?.press?(true)
     }
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
         if let dragging, let touch = touches.first { dragging.move(touch.location(in: window)) }
+        if let pressed, let touch = touches.first {
+            pressed.press?(engine.tapRegions.contains { $0.node == pressed.node && $0.contains(touch.location(in: window)) })
+        }
     }
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        pressed?.press?(false)
         pressed = nil
         let previous = dragging
         dragging = nil
@@ -876,6 +883,7 @@ private final class UnresolvedBlurLayer: CALayer {
             return
         }
         let previous = pressed
+        previous?.press?(false)
         pressed = nil
         guard let touch = touches.first, let previous,
               let region = engine.tapRegions.first(where: { $0.node == previous.node && $0.contains(touch.location(in: window)) }) else { return }

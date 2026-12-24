@@ -65,6 +65,7 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "composition": composition()
         case "wide-curves": wideCurves()
         case "buttons": buttons()
+        case "tinted-text": tintedText()
         case "styles": styles()
         case "semantic": semantic()
         case "updates": updates()
@@ -206,6 +207,16 @@ private let clear: Pixel = [0, 0, 0, 0]
             expect(pixel("outer", 20, 30), ink, "the inner tint wins over nil outside it")
             expect(pixel("reset", 20, 30), [0, 136, 255, 255], "nil inside restores the accent")
             expect(pixel("plain", 20, 30), [0, 0, 0, 255], "a tint leaves a plain shape")
+        }
+    }
+
+    /// A button's title takes the button's tint (SwiftUI/Buttons/bordered_tinted).
+    private static func tintedText() {
+        let tile = Button(action: {}) { Text("MMM") }.tint(Color(red)).tile("t")
+        mounted(tile) { pixel, _ in
+            let inked = (0..<60).flatMap { y in (0..<100).map { x in pixel("t", x, y) } }.filter { $0[3] > 0 }
+            precondition(inked.count > 8, "the title is drawn: \(inked.count)")
+            precondition(inked.allSatisfy { $0[0] > 0 && $0[1] == 0 && $0[2] == 0 }, "the title takes the tint")
         }
     }
 

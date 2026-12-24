@@ -3,6 +3,8 @@
 // SwiftUI/Buttons (docs/spec/SwiftUI/Buttons.md): button roles, styles, border shapes and control sizes.
 
 import Foundation
+import CoreGraphics
+import UIKit
 internal import NashiRuntime
 
 private func nashiUnimplemented<Result>(_ api: String, returning: Result.Type, file: String = #fileID, line: UInt = #line) -> Result {
@@ -11,23 +13,26 @@ private func nashiUnimplemented<Result>(_ api: String, returning: Result.Type, f
 
 public struct ButtonRole: Equatable, Sendable {
     private let identifier: Int
-    public static var cancel: ButtonRole { nashiUnimplemented("ButtonRole.cancel") }
-    public static var destructive: ButtonRole { nashiUnimplemented("ButtonRole.destructive") }
+    public static var cancel: ButtonRole { ButtonRole(identifier: 0) }
+    public static var destructive: ButtonRole { ButtonRole(identifier: 1) }
     public static var close: ButtonRole { nashiUnimplemented("ButtonRole.close") }
     public static var confirm: ButtonRole { nashiUnimplemented("ButtonRole.confirm") }
 }
 
 public struct ButtonBorderShape: Equatable, Sendable {
-    private let identifier: Int
-    public static var automatic: ButtonBorderShape { nashiUnimplemented("ButtonBorderShape.automatic") }
-    public static var capsule: ButtonBorderShape { nashiUnimplemented("ButtonBorderShape.capsule") }
-    public static var circle: ButtonBorderShape { nashiUnimplemented("ButtonBorderShape.circle") }
-    public static var roundedRectangle: ButtonBorderShape { nashiUnimplemented("ButtonBorderShape.roundedRectangle") }
-    public static func roundedRectangle(radius: CGFloat) -> ButtonBorderShape { nashiUnimplemented("ButtonBorderShape.roundedRectangle(radius:)") }
+    fileprivate enum Kind: Equatable, Sendable {
+        case automatic, capsule, circle, roundedRectangle, radius(CGFloat)
+    }
+    fileprivate let kind: Kind
+    public static var automatic: ButtonBorderShape { ButtonBorderShape(kind: .automatic) }
+    public static var capsule: ButtonBorderShape { ButtonBorderShape(kind: .capsule) }
+    public static var circle: ButtonBorderShape { ButtonBorderShape(kind: .circle) }
+    public static var roundedRectangle: ButtonBorderShape { ButtonBorderShape(kind: .roundedRectangle) }
+    public static func roundedRectangle(radius: CGFloat) -> ButtonBorderShape { ButtonBorderShape(kind: .radius(radius)) }
 }
 
 public enum ControlSize: CaseIterable, Comparable, Hashable, Sendable {
-    public static var allCases: [ControlSize] { nashiUnimplemented("ControlSize.allCases") }
+    public static var allCases: [ControlSize] { [.mini, .small, .regular, .large, .extraLarge] }
     case mini
     case small
     case regular
@@ -35,10 +40,66 @@ public enum ControlSize: CaseIterable, Comparable, Hashable, Sendable {
     case extraLarge
 }
 
+private enum ControlSizeKey: EnvironmentKey { static let defaultValue = ControlSize.regular }
+private enum ButtonBorderShapeKey: EnvironmentKey { static let defaultValue = ButtonBorderShape.automatic }
+private enum ButtonStylesKey: EnvironmentKey { static var defaultValue: ButtonStyleStack { ButtonStyleStack(styles: []) } }
+private enum ButtonContentKey: EnvironmentKey { static let defaultValue: ButtonContent? = nil }
+/// Set for the items of a navigation bar, whose titles keep the bar's color.
+internal enum BarItemKey: EnvironmentKey { static let defaultValue = false }
+
+/// A custom style as one of the `buttonStyle` modifiers around a view applied it.
+private enum AppliedButtonStyle {
+    case interactive(any ButtonStyle)
+    case primitive(any PrimitiveButtonStyle)
+
+    var style: Any {
+        switch self {
+        case .interactive(let style): style
+        case .primitive(let style): style
+        }
+    }
+}
+
+/// The styles around a view, the innermost last. Equal stacks keep a style's body from running again.
+private struct ButtonStyleStack: Equatable {
+    var styles: [AppliedButtonStyle]
+
+    static func == (lhs: ButtonStyleStack, rhs: ButtonStyleStack) -> Bool {
+        lhs.styles.count == rhs.styles.count
+            && zip(lhs.styles, rhs.styles).allSatisfy { equal($0.style, $1.style, structural: true) }
+    }
+}
+
+/// What content without a foreground style of its own takes in the label of a button.
+internal struct ButtonContent: Equatable {
+    let color: UIColor
+    /// False in a navigation bar, where only shapes and images take the color.
+    let tintsText: Bool
+}
+
 public extension EnvironmentValues {
     var controlSize: ControlSize {
-        get { nashiUnimplemented("EnvironmentValues.controlSize") }
-        set { nashiUnimplemented("EnvironmentValues.controlSize") }
+        get { self[ControlSizeKey.self] }
+        set { self[ControlSizeKey.self] = newValue }
+    }
+}
+
+extension EnvironmentValues {
+    fileprivate var buttonBorderShape: ButtonBorderShape {
+        get { self[ButtonBorderShapeKey.self] }
+        set { self[ButtonBorderShapeKey.self] = newValue }
+    }
+    fileprivate var buttonStyles: ButtonStyleStack {
+        get { self[ButtonStylesKey.self] }
+        set { self[ButtonStylesKey.self] = newValue }
+    }
+    /// The color of a template image in a button's label; nil elsewhere.
+    @MainActor internal var buttonTemplateColor: UIColor? {
+        buttonContent.map { foregroundPaint == nil ? $0.color : foregroundColor() }
+    }
+    internal var buttonContent: ButtonContent? {
+        get { self[ButtonContentKey.self] }
+        set { self[ButtonContentKey.self] = newValue }
     }
 }
 
@@ -50,6 +111,7 @@ public extension EnvironmentValues {
 
 public struct ButtonStyleConfiguration {
     @MainActor @preconcurrency public struct Label: View {
+        fileprivate let content: any View
         public var body: some View { nashiUnimplemented("ButtonStyleConfiguration.Label.body", returning: EmptyView.self) }
     }
     public let label: ButtonStyleConfiguration.Label
@@ -65,76 +127,347 @@ public struct ButtonStyleConfiguration {
 
 public struct PrimitiveButtonStyleConfiguration {
     @MainActor @preconcurrency public struct Label: View {
+        fileprivate let content: any View
         public var body: some View { nashiUnimplemented("PrimitiveButtonStyleConfiguration.Label.body", returning: EmptyView.self) }
     }
     public let label: PrimitiveButtonStyleConfiguration.Label
     public let role: ButtonRole?
-    public func trigger() { nashiUnimplemented("PrimitiveButtonStyleConfiguration.trigger()") }
+    fileprivate let action: @MainActor () -> Void
+    public func trigger() { MainActor.assumeIsolated { action() } }
 }
 
 public nonisolated struct DefaultButtonStyle: PrimitiveButtonStyle {
-    public nonisolated init() { nashiUnimplemented("DefaultButtonStyle.init()") }
-    public nonisolated func makeBody(configuration: DefaultButtonStyle.Configuration) -> some View { nashiUnimplemented("DefaultButtonStyle.makeBody(configuration:)", returning: EmptyView.self) }
+    public nonisolated init() {}
+    public nonisolated func makeBody(configuration: DefaultButtonStyle.Configuration) -> some View { Button(configuration).buttonStyle(DefaultButtonStyle()) }
 }
 
 public nonisolated struct PlainButtonStyle: PrimitiveButtonStyle {
-    public nonisolated init() { nashiUnimplemented("PlainButtonStyle.init()") }
-    public nonisolated func makeBody(configuration: PlainButtonStyle.Configuration) -> some View { nashiUnimplemented("PlainButtonStyle.makeBody(configuration:)", returning: EmptyView.self) }
+    public nonisolated init() {}
+    public nonisolated func makeBody(configuration: PlainButtonStyle.Configuration) -> some View { Button(configuration).buttonStyle(PlainButtonStyle()) }
 }
 
 public nonisolated struct BorderlessButtonStyle: PrimitiveButtonStyle {
-    public nonisolated init() { nashiUnimplemented("BorderlessButtonStyle.init()") }
-    public nonisolated func makeBody(configuration: BorderlessButtonStyle.Configuration) -> some View { nashiUnimplemented("BorderlessButtonStyle.makeBody(configuration:)", returning: EmptyView.self) }
+    public nonisolated init() {}
+    public nonisolated func makeBody(configuration: BorderlessButtonStyle.Configuration) -> some View { Button(configuration).buttonStyle(BorderlessButtonStyle()) }
 }
 
 public nonisolated struct BorderedButtonStyle: PrimitiveButtonStyle {
-    public nonisolated init() { nashiUnimplemented("BorderedButtonStyle.init()") }
-    public nonisolated func makeBody(configuration: BorderedButtonStyle.Configuration) -> some View { nashiUnimplemented("BorderedButtonStyle.makeBody(configuration:)", returning: EmptyView.self) }
+    public nonisolated init() {}
+    public nonisolated func makeBody(configuration: BorderedButtonStyle.Configuration) -> some View { Button(configuration).buttonStyle(BorderedButtonStyle()) }
 }
 
 public nonisolated struct BorderedProminentButtonStyle: PrimitiveButtonStyle {
-    public nonisolated init() { nashiUnimplemented("BorderedProminentButtonStyle.init()") }
-    public nonisolated func makeBody(configuration: BorderedProminentButtonStyle.Configuration) -> some View { nashiUnimplemented("BorderedProminentButtonStyle.makeBody(configuration:)", returning: EmptyView.self) }
+    public nonisolated init() {}
+    public nonisolated func makeBody(configuration: BorderedProminentButtonStyle.Configuration) -> some View { Button(configuration).buttonStyle(BorderedProminentButtonStyle()) }
 }
 
 public extension PrimitiveButtonStyle where Self == DefaultButtonStyle {
-    nonisolated static var automatic: DefaultButtonStyle { nashiUnimplemented("PrimitiveButtonStyle.automatic") }
+    nonisolated static var automatic: DefaultButtonStyle { DefaultButtonStyle() }
 }
 
 public extension PrimitiveButtonStyle where Self == PlainButtonStyle {
-    @MainActor @preconcurrency static var plain: PlainButtonStyle { nashiUnimplemented("PrimitiveButtonStyle.plain") }
+    @MainActor @preconcurrency static var plain: PlainButtonStyle { PlainButtonStyle() }
 }
 
 public extension PrimitiveButtonStyle where Self == BorderlessButtonStyle {
-    nonisolated static var borderless: BorderlessButtonStyle { nashiUnimplemented("PrimitiveButtonStyle.borderless") }
+    nonisolated static var borderless: BorderlessButtonStyle { BorderlessButtonStyle() }
 }
 
 public extension PrimitiveButtonStyle where Self == BorderedButtonStyle {
-    nonisolated static var bordered: BorderedButtonStyle { nashiUnimplemented("PrimitiveButtonStyle.bordered") }
+    nonisolated static var bordered: BorderedButtonStyle { BorderedButtonStyle() }
 }
 
 public extension PrimitiveButtonStyle where Self == BorderedProminentButtonStyle {
-    nonisolated static var borderedProminent: BorderedProminentButtonStyle { nashiUnimplemented("PrimitiveButtonStyle.borderedProminent") }
+    nonisolated static var borderedProminent: BorderedProminentButtonStyle { BorderedProminentButtonStyle() }
 }
 
 public extension Button {
-    @preconcurrency nonisolated init(role: ButtonRole?, action: @escaping @MainActor () -> Void, @ViewBuilder label: () -> Label) { nashiUnimplemented("Button.init(role:action:label:)") }
+    @preconcurrency nonisolated init(role: ButtonRole?, action: @escaping @MainActor () -> Void, @ViewBuilder label: () -> Label) {
+        self.init(action: action, label: label)
+        self.role = role
+    }
 }
 
 public extension Button where Label == Text {
-    @preconcurrency nonisolated init(_ titleKey: LocalizedStringKey, action: @escaping @MainActor () -> Void) { nashiUnimplemented("Button.init(_:action:)") }
-    @_disfavoredOverload @preconcurrency nonisolated init<S>(_ title: S, action: @escaping @MainActor () -> Void) where S : StringProtocol { nashiUnimplemented("Button.init(_:action:)") }
-    @preconcurrency nonisolated init(_ titleKey: LocalizedStringKey, role: ButtonRole?, action: @escaping @MainActor () -> Void) { nashiUnimplemented("Button.init(_:role:action:)") }
-    @_disfavoredOverload @preconcurrency nonisolated init<S>(_ title: S, role: ButtonRole?, action: @escaping @MainActor () -> Void) where S : StringProtocol { nashiUnimplemented("Button.init(_:role:action:)") }
+    @preconcurrency nonisolated init(_ titleKey: LocalizedStringKey, action: @escaping @MainActor () -> Void) {
+        self.init(action: action) { Text(titleKey) }
+    }
+    @_disfavoredOverload @preconcurrency nonisolated init<S>(_ title: S, action: @escaping @MainActor () -> Void) where S : StringProtocol {
+        let text = Text(title)
+        self.init(action: action) { text }
+    }
+    @preconcurrency nonisolated init(_ titleKey: LocalizedStringKey, role: ButtonRole?, action: @escaping @MainActor () -> Void) {
+        self.init(role: role, action: action) { Text(titleKey) }
+    }
+    @_disfavoredOverload @preconcurrency nonisolated init<S>(_ title: S, role: ButtonRole?, action: @escaping @MainActor () -> Void) where S : StringProtocol {
+        let text = Text(title)
+        self.init(role: role, action: action) { text }
+    }
 }
 
 public extension Button where Label == PrimitiveButtonStyleConfiguration.Label {
-    nonisolated init(_ configuration: PrimitiveButtonStyleConfiguration) { nashiUnimplemented("Button.init(_:)") }
+    nonisolated init(_ configuration: PrimitiveButtonStyleConfiguration) {
+        self.init(role: configuration.role, action: { configuration.trigger() }) { configuration.label }
+    }
 }
 
 public extension View {
-    nonisolated func buttonStyle<S>(_ style: S) -> some View where S : ButtonStyle { nashiUnimplemented("View.buttonStyle(_:)", returning: Self.self) }
-    nonisolated func buttonStyle<S>(_ style: S) -> some View where S : PrimitiveButtonStyle { nashiUnimplemented("View.buttonStyle(_:)", returning: Self.self) }
-    nonisolated func buttonBorderShape(_ shape: ButtonBorderShape) -> some View { nashiUnimplemented("View.buttonBorderShape(_:)", returning: Self.self) }
-    nonisolated func controlSize(_ controlSize: ControlSize) -> some View { nashiUnimplemented("View.controlSize(_:)", returning: Self.self) }
+    nonisolated func buttonStyle<S>(_ style: S) -> some View where S : ButtonStyle {
+        transformEnvironment(\.buttonStyles) { $0.styles.append(.interactive(style)) }
+    }
+    nonisolated func buttonStyle<S>(_ style: S) -> some View where S : PrimitiveButtonStyle {
+        // A built-in style is not run as a body, so it replaces whatever style stands around it.
+        transformEnvironment(\.buttonStyles) { $0.styles.append(.primitive(style)) }
+    }
+    nonisolated func buttonBorderShape(_ shape: ButtonBorderShape) -> some View { environment(\.buttonBorderShape, shape) }
+    nonisolated func controlSize(_ controlSize: ControlSize) -> some View { environment(\.controlSize, controlSize) }
+}
+
+// MARK: - Layout
+
+private enum BuiltinButtonLook {
+    case borderless, plain, bordered, prominent
+
+    init?(_ style: any PrimitiveButtonStyle) {
+        switch style {
+        case is DefaultButtonStyle, is BorderlessButtonStyle: self = .borderless
+        case is PlainButtonStyle: self = .plain
+        case is BorderedButtonStyle: self = .bordered
+        case is BorderedProminentButtonStyle: self = .prominent
+        default: return nil
+        }
+    }
+
+    var hasPlatter: Bool { self == .bordered || self == .prominent }
+
+    /// The colors of SwiftUI/Buttons `title_colors_*`, `builtin_plain_*`, `*_content_*` and
+    /// `list_row_title_colors`.
+    @MainActor func content(role: ButtonRole?, environment: EnvironmentValues, inList: Bool) -> UIColor {
+        let accent = environment.tint?.uiColor ?? .systemBlue
+        let label = environment.resolved(.label)
+        if !environment.isEnabled {
+            switch self {
+            case .borderless: return inList ? label.withAlphaComponent(0.25) : environment.resolved(.tertiaryLabel)
+            case .plain: return label.withAlphaComponent(0.5)
+            case .bordered, .prominent: return environment.resolved(.tertiaryLabel).withAlphaComponent(57.0 / 255)
+            }
+        }
+        switch self {
+        case .plain: return label
+        case .prominent: return .white
+        case .borderless, .bordered: return environment.resolved(role == .destructive ? .systemRed : accent)
+        }
+    }
+
+    /// The fill behind the label of a bordered button (`*_platter_*`, `bordered_tinted`).
+    @MainActor func platter(role: ButtonRole?, environment: EnvironmentValues) -> UIColor {
+        guard environment.isEnabled else { return environment.resolved(.secondarySystemFill) }
+        let tint = environment.tint?.uiColor
+        if self == .prominent {
+            return environment.resolved(role == .destructive ? .systemRed : tint ?? .systemBlue)
+        }
+        guard let tint else { return environment.resolved(.secondarySystemFill) }
+        return environment.resolved(tint).withAlphaComponent(0.18)
+    }
+}
+
+extension ButtonBorderShape {
+    /// The outline in a button of `size` (`shape_*`); the radius of the default rounded rectangle is
+    /// bounded by those probes, not fixed by them (SwiftUI/Buttons memo, "Not probed").
+    fileprivate func path(in size: CGSize, controlSize: ControlSize) -> Path {
+        var bounds = CGRect(origin: .zero, size: size)
+        let half = min(size.width, size.height) / 2
+        var style = RoundedCornerStyle.circular
+        let radius: CGFloat
+        switch kind {
+        case .automatic, .capsule:
+            (radius, style) = (half, .continuous)
+        case .circle:
+            bounds = bounds.insetBy(dx: size.width / 2 - half, dy: size.height / 2 - half)
+            radius = half
+        case .roundedRectangle:
+            radius = controlSize < .large ? 8 : 14
+        case .radius(let given):
+            guard !given.isNaN else { nashiUnimplemented("ButtonBorderShape.roundedRectangle(radius:)") }
+            radius = min(max(0, given), half)
+        }
+        return Path { $0.addRoundedRect(in: bounds, cornerSize: CGSize(width: radius, height: radius), style: style) }
+    }
+}
+
+/// The space between a label and the edge of its platter (`control_size_*`, `bordered_*_frames`).
+private func platterInsets(_ size: ControlSize) -> (horizontal: CGFloat, vertical: CGFloat) {
+    switch size {
+    case .mini, .small: (10, 5)
+    case .regular: (12, 7)
+    case .large, .extraLarge: (20, 15)
+    }
+}
+
+/// How much of a built-in button's look remains while a finger is on it: a choice of the target.
+private let pressedOpacity = 0.5
+
+/// The label of a button under a built-in style, with its platter and its pressed state.
+internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
+    let content: Content
+    fileprivate let look: BuiltinButtonLook
+    let role: ButtonRole?
+    let isPressed: Bool
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        var inner = environment
+        inner.buttonContent = ButtonContent(color: look.content(role: role, environment: environment, inList: engine.isBuildingList),
+                                            tintsText: !environment[BarItemKey.self])
+        var child = engine.build(content, node: node.child(0), environment: inner, revision: revision)
+        guard look.hasPlatter else {
+            guard isPressed else { return child }
+            let draw = child.draw
+            child.draw = { rect, proposal in engine.withOpacity(pressedOpacity) { draw(rect, proposal) } }
+            return child
+        }
+        if let members = child.members {
+            child = stackLayout(members, axis: true, spacing: nil, alignment: .center, environment: inner)
+        }
+        let label = child
+        let (horizontal, vertical) = platterInsets(environment.controlSize)
+        let color = look.platter(role: role, environment: environment)
+        func inset(_ rect: CGRect) -> CGRect {
+            CGRect(x: rect.minX + horizontal, y: rect.minY + vertical,
+                   width: max(0, rect.width - 2 * horizontal), height: max(0, rect.height - 2 * vertical))
+        }
+        // An unspecified dimension, a NaN, stays unspecified.
+        func offered(_ offer: CGSize) -> CGSize {
+            CGSize(width: offer.width.isNaN ? .nan : max(0, offer.width - 2 * horizontal),
+                   height: offer.height.isNaN ? .nan : max(0, offer.height - 2 * vertical))
+        }
+        return ViewLayout(isImage: label.isImage, count: 1, sizing: { offer in
+            let size = label.size(offered(offer))
+            return CGSize(width: size.width + 2 * horizontal, height: size.height + 2 * vertical)
+        }, draw: { rect, proposal in
+            engine.withOpacity(isPressed ? pressedOpacity : 1) {
+                let path = environment.buttonBorderShape.path(in: rect.size, controlSize: environment.controlSize)
+                if !rect.isEmpty && !HiddenLayout.active {
+                    engine.drawShape(path, paint: ShapePaint(operation: .fill(FillStyle()), color: color), at: rect.origin)
+                }
+                return label.render(in: inset(rect), proposal: offered(proposal))
+            }
+        }).withBaselines(of: label) { inset(CGRect(origin: .zero, size: $0)) }
+    }
+}
+
+/// `configuration.label`: several views of a button's label stand in a row.
+@MainActor private func configurationLabel(_ content: any View, engine: ViewEngine, node: ViewNode,
+                                           environment: EnvironmentValues, revision: Int) -> ViewLayout {
+    var child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+    if let members = child.members {
+        child = stackLayout(members, axis: true, spacing: nil, alignment: .center, environment: environment)
+    }
+    return child
+}
+
+extension ButtonStyleConfiguration.Label: LayoutView {
+    func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        configurationLabel(content, engine: engine, node: node, environment: environment, revision: revision)
+    }
+}
+
+extension PrimitiveButtonStyleConfiguration.Label: LayoutView {
+    func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        configurationLabel(content, engine: engine, node: node, environment: environment, revision: revision)
+    }
+}
+
+// The label is held by its own type, so that equal inputs are seen to be equal.
+private nonisolated struct ButtonStyleBody<Style: ButtonStyle, Content: View>: View {
+    let style: Style
+    let label: Content
+    let isPressed: Bool
+    let role: ButtonRole?
+    @MainActor var body: some View {
+        style.makeBody(configuration: ButtonStyleConfiguration(label: .init(content: label), isPressed: isPressed, role: role))
+    }
+}
+
+private nonisolated struct PrimitiveButtonStyleBody<Style: PrimitiveButtonStyle>: View {
+    let style: Style
+    let configuration: PrimitiveButtonStyleConfiguration
+    @MainActor var body: some View { style.makeBody(configuration: configuration) }
+}
+
+/// The revision under which to build a style's body on `node`: its last one while the style, the
+/// configuration and the environment stay equal, so that `makeBody` is not run again
+/// (`body_counts_on_state`).
+@MainActor private func styleRevision(_ input: Any, node: ViewNode, engine: ViewEngine, environment: EnvironmentValues) -> Int {
+    let same = node.previous.map { equal($0, input, structural: true) } == true
+        && node.environmentInput?.sameAssignments(as: environment, structural: true) == true
+    node.environmentInput = environment
+    if same { return node.inputRevision }
+    node.dirty = true
+    return engine.nextRevision()
+}
+
+/// Whether a finger is on a button, kept on the button's node from one pass to the next. A view
+/// around the label would hide the label from a bar, which re-evaluates the first view it finds.
+@MainActor private final class ButtonPress {
+    var isPressed = false
+}
+
+/// The body of `Button`.
+internal nonisolated struct ButtonLayout<Label: View>: View, LayoutView {
+    let label: Label
+    let role: ButtonRole?
+    let action: @MainActor () -> Void
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let state = node.updateValue as? ButtonPress ?? ButtonPress()
+        node.updateValue = state
+        let isPressed = state.isPressed
+        let press = { [weak engine] (pressed: Bool) in
+            guard state.isPressed != pressed else { return }
+            state.isPressed = pressed
+            engine?.changePending = true
+            engine?.invalidate()
+        }
+        var outer = environment
+        let style = outer.buttonStyles.styles.popLast()
+        func builtin(_ look: BuiltinButtonLook) -> ViewLayout {
+            TapLayoutView(content: ButtonFace(content: label, look: look, role: role, isPressed: isPressed),
+                          count: 1, action: .button(action), isButton: true, tintsShapes: true, press: press)
+                .layout(engine: engine, node: node, environment: environment, revision: revision)
+        }
+        outer.buttonContent = nil
+        switch style {
+        case nil:
+            return builtin(.borderless)
+        case .primitive(let style):
+            if let look = BuiltinButtonLook(style) { return builtin(look) }
+            let configuration = PrimitiveButtonStyleConfiguration(label: .init(content: label), role: role, action: action)
+            func build<S: PrimitiveButtonStyle>(_ style: S) -> ViewLayout {
+                // A `makeBody` whose type is the label's own is not run (SwiftUI/Buttons `primitive_reads_role`).
+                if S.Body.self == PrimitiveButtonStyleConfiguration.Label.self {
+                    return engine.build(configuration.label, node: node.child(0), environment: outer, revision: revision)
+                }
+                let body = PrimitiveButtonStyleBody(style: style, configuration: configuration)
+                let bodyNode = node.child(0)
+                return engine.build(body, node: bodyNode, environment: outer,
+                                    revision: styleRevision(body, node: bodyNode, engine: engine, environment: outer))
+            }
+            return build(style)
+        case .interactive(let style):
+            let plain = ButtonStyleConfiguration.Label(content: label)
+            func wrap<V: View>(_ content: V, revision: Int) -> ViewLayout {
+                TapLayoutView(content: content, count: 1, action: .button(action), isButton: true, press: press)
+                    .layout(engine: engine, node: node, environment: outer, revision: revision)
+            }
+            func build<S: ButtonStyle>(_ style: S) -> ViewLayout {
+                // As for a primitive style, above (`custom_reads_role`, `pressed_at_rest`).
+                if S.Body.self == ButtonStyleConfiguration.Label.self { return wrap(plain, revision: revision) }
+                let body = ButtonStyleBody(style: style, label: label, isPressed: isPressed, role: role)
+                return wrap(body, revision: styleRevision(body, node: node.child(0), engine: engine, environment: outer))
+            }
+            return build(style)
+        }
+    }
 }

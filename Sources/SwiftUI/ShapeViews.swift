@@ -38,9 +38,13 @@ internal struct ShapePaint {
 }
 
 /// A shape without a fill or a stroke takes the foreground color (Shapes D13), which in the label of
-/// an enabled button is the tint (Shapes `pixels_button_foreground`), unless a style names another.
+/// a button is its style's (Shapes `pixels_button_foreground`, SwiftUI/Buttons), unless a style
+/// names another.
 @MainActor internal func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
     if let painted = gradientForegroundPaint(environment) { return painted }
+    if environment.foregroundPaint == nil, let content = environment.buttonContent {
+        return ShapePaint(operation: .fill(FillStyle()), color: content.color)
+    }
     return ShapePaint(operation: .fill(FillStyle()), color: disabledLabelColor(environment) ?? environment.shapeColor())
 }
 

@@ -81,63 +81,81 @@ Suggested compile probes, which the `api-docs` entries name: `compile_types`, `c
 declarations, role and title forms with a literal and with a `String` value), `compile_custom_styles` (a `ButtonStyle` and a `PrimitiveButtonStyle`
 of the probe's own reading every configuration member, and `Button(configuration)`).
 
-## Unspecified: confirm with a probe
+## Recorded answers
 
-Title, role and label forms
+The goldens of iOS 26.2 under `conformance/goldens/SwiftUI/Buttons`; each name below is a probe. The oracle settled U1 to U20 as follows.
 
-- U1. `Button("T")` against `Text("T")` in the same font: same size, or larger. Likewise with `role: nil`, `.cancel`, `.destructive`: same size and font, or a
-  heavier font for `cancel`. A `String` value holding Markdown marks: shown verbatim.
-- U2. Color of the title under the automatic style, each role and none, enabled and disabled: accent, red (which red), or another color.
-- U3. A `foregroundStyle` around the button or on the label, with a destructive role: whether the role's color or the given one wins.
-- U4. Each role value: `cancel == destructive`, `ButtonRole?` of no role; what a custom style gets for each initializer.
+Forms, roles and titles
+- A title is as large as the same `Text` with or without a role, in the same font (`title_literal_frames`, `title_role_frames`). Roles are
+  distinct values and no role is `nil` (`role_value_equality`). A custom style reads the role of each initializer (`custom_reads_role` and
+  `primitive_reads_role` record nothing, see below).
+- Under the automatic and borderless styles a title and an unfilled shape are the accent, (0, 136, 255), dark (0, 145, 255); destructive is the
+  system red, cancel is the accent (`title_colors_by_role`, `title_colors_dark`, `role_label_shape_colors`). Disabled they are the tertiary
+  label whatever the role (`title_colors_disabled`). A `foregroundStyle` around the button or on its label wins over the role's color
+  (`role_against_foreground`).
+- A `LocalizedStringKey` title styles its Markdown, a `String` value shows its marks (`title_markdown_marks`; the target does not style a key's
+  Markdown, see the gaps file).
 
-Custom styles
+Styles
+- A custom style's label is drawn as content outside a button: title and shape are the primary color, also when disabled, and nothing is dimmed
+  (`custom_echo_colors`, `custom_echo_disabled`, `primitive_echo_style`). The button's frame is the body's (`custom_padded_background`,
+  `custom_flexible_offer`, `custom_label_twice`, `custom_label_omitted`).
+- `makeBody` of a style whose body is `configuration.label` itself leaves no trace of having run: what it writes is not recorded
+  (`custom_reads_role`, `primitive_reads_role`, `pressed_at_rest`). The target does not run a `makeBody` whose type is the label's own.
+  With another body type it runs once on mount and again only when the style or configuration changes (`body_counts_on_state`).
+- The innermost `buttonStyle` applies, whether it is a `ButtonStyle` or a `PrimitiveButtonStyle`; `Button(configuration)` takes the style
+  around the one being built (`nested_same_kind_styles`, `nested_mixed_kind_styles`, `style_on_button_itself`,
+  `configuration_button_under_styles`, `configuration_button_restyled`).
+- `trigger()` runs the action once per call, also under `disabled(true)` (`trigger_runs_action`, `trigger_while_disabled`).
+  `isEnabled` in a style's body and label follows `disabled` (`custom_enabled_environment`, `primitive_enabled_environment`).
+- Plain: title and shape primary, destructive too; disabled at half opacity (`builtin_plain_colors`, `builtin_plain_disabled`). Plain,
+  borderless and automatic frames equal the label (`builtin_fixed_label_frames`, `builtin_text_frames`).
 
-- U5. A `ButtonStyle` whose body is the label alone, against no style: frames; color of an unfilled shape and of a title (accent or primary); dimmed or not
-  when disabled. The same for a `PrimitiveButtonStyle`.
-- U6. A style body that adds padding and a background: the button's frame is the body's. A flexible `configuration.label`: takes what the style offers.
-- U7. `configuration.label` shown twice, or not at all: both shown; the button's size without it.
-- U8. Styles nested: the inner `buttonStyle` wins, or both apply. A `buttonStyle` on the button itself against one on a container. A `ButtonStyle` outside and
-  a primitive style inside, and the reverse. `Button(configuration)` under an outer style: the outer style's look, or the default.
-- U9. `trigger()`: the action runs once per call; under `disabled(true)` outside the button: runs or not. `isPressed` at rest: false.
-- U10. How often `makeBody` runs on mount and on a state change the style reads or does not read.
-- U11. `disabled` on a custom style: `\.isEnabled` seen by the style's body and by the label.
+Bordered styles
+- The platter is the label plus 10 by 5 points per side for `mini` and `small`, 12 by 7 for `regular`, 20 by 15 for `large` and `extraLarge`,
+  with no minimum size; a narrow or flexible label takes the offer less the padding (`bordered_fixed_label_frames`,
+  `bordered_tiny_label_frames`, `bordered_flexible_label`, `bordered_narrow_title`, `control_size_fixed_frames`, `control_size_text_frames`).
+- Bordered: the fill is the secondary system fill for every role (dark (38, 38, 41)), content the accent, red when destructive; with a tint
+  the fill is the tint at about 0.18 opacity (`bordered_platter_fills`, `bordered_content_colors`, `bordered_dark_scheme`,
+  `bordered_over_ground`, `bordered_tinted`). Prominent: fill the accent or tint, red when destructive, content white
+  (`prominent_platter_fills`, `prominent_content_colors`). Disabled, both fill with the secondary system fill and draw content (194, 194, 197)
+  over it (`bordered_platter_disabled`, `prominent_platter_disabled`, `bordered_content_disabled`).
+- A template image takes the content color, an original or automatic one its own (`image_label_by_style`).
+- Between bordered buttons and views the default stack spacing is 8; a text's spacing to a neighbor is the text's own
+  (`bordered_row_spacing`, `bordered_column_spacing`).
 
-Built-in styles
+Shapes and control sizes
+- `automatic` and `capsule` are capsules at every size; `circle` leaves the frame and draws a circle of the smaller side in its middle; a
+  given radius is limited to half the smaller side; the innermost shape wins; plain and borderless have no platter
+  (`shape_automatic_by_size`, `shape_capsule_corners`, `shape_circle_frames`, `shape_given_radius`, `shape_nearest_wins`,
+  `shape_without_platter`). Shapes of different kinds or radii are unequal (`shape_value_equality`).
+- `controlSize` is `regular` by default, the innermost wins, labels read no other font, and the cases are ordered as declared;
+  `extraLarge` stays itself in the environment (`control_size_environment`, `control_size_label_fonts`, `control_size_case_order`).
+- In a `List` row a title is the accent, destructive red, and disabled (191, 191, 191) over white: the label color at a quarter
+  (`list_row_title_colors`).
 
-- U12. `plain`, `borderless`, `automatic`: frames against the label (equal is expected) and color of title and unfilled shape, enabled and disabled
-  (`plain` expected primary, not accent).
-- U13. `bordered`, `borderedProminent`: frame around a fixed label and around a text label: padding per axis, minimum width and height (44 is a candidate
-  for the large size). A flexible label in a bounded offer: fills the offer less padding or not. A narrow offer: title wraps or truncates.
-- U14. Fill of the platter and color of title and unfilled shape, per style and role (none, cancel, destructive), enabled and disabled, over white. Whether
-  the fill is translucent (sample over a colored background). Effect of `tint`. One dark-scheme case.
-- U15. Spacing of bordered buttons to each other and to a text in `HStack` and `VStack` with default spacing: 8 or another distance.
+## Not probed
 
-Border shape and control size
-
-- U16. `automatic` shape per control size: capsule or rounded rectangle, with which radius. Corner samples for `capsule`, `roundedRectangle`,
-  `roundedRectangle(radius:)` with a small and a large radius, and `circle` (frame of a wide label under `circle`: square of the larger side, or other).
-- U17. A border shape under `plain` or `borderless`: no effect expected. Equality of `roundedRectangle(radius:)` values, and against `roundedRectangle`.
-- U18. Frames of a bordered and a borderless text button for each of the five sizes; the font a label reads under each; whether `extraLarge` equals `large`.
-- U19. `\.controlSize` by default, under the modifier, nested (inner wins expected); `ControlSize.allCases` order and `<` between cases.
-
-In a container
-
-- U20. A title button in a `List` row, plain and destructive: its color and frame. The row's layout itself belongs to [List](List.md).
+- The radius of `roundedRectangle` without one: `shape_rounded_default` bounds it at regular size to between 5 and 12 points and at large size
+  to between 12 and 19. The target takes 8 up to regular and 14 from large. Samples at finer offsets would fix it.
+- The corner curve of each shape (the target: continuous capsule, circular circle, continuous rounded rectangle).
+- A given radius that is negative (the target: zero) or NaN (the target traps with the member's name).
+- Dark scheme: the tinted bordered fill and the disabled bordered content (the target keeps the light opacities). A destructive role under a
+  tint (the target: red content and prominent fill, tinted bordered fill). A disabled plain shape with its own color.
 
 ## Not probed: the pressed state
 
-No probe can hold a finger down, and the app scenario runner taps only. So the following are choices of the target, held by unit tests with touches
-injected into a session, and named in the gaps file as not verified:
+No probe can hold a finger down, and the app scenario runner taps only. So the following are choices of the target, held by
+`Tests/NashiBuildTests/test_button_picture.py` with touches injected into a session, and named in the gaps file as not verified:
 
 - `isPressed` is true from the touch down on the button until the touch ends or is cancelled, and false while the finger is away from the button; a
   change evaluates the style's body again (D5 says only that it is true during the press).
 - The action runs on a lift on the button, never for a disabled one.
-- The built-in styles show the press by a dimmed label, and the bordered ones also by a dimmed platter (D9 says only that an effect may show).
+- The built-in styles show the press at half opacity, the bordered ones their platter too (D9 says only that an effect may show).
 - A primitive style's button gets no press or tap handling of its own; only what the style adds acts.
 
 ## Declarations
 
-In `Sources/SwiftUI/Buttons.swift`, each trapping. `Button(action:label:)` stays where it was. `ButtonStyleConfiguration.Label` and
+In `Sources/SwiftUI/Buttons.swift`; `ButtonRole.close` and `.confirm` trap. `Button(action:label:)` stays where it was. `ButtonStyleConfiguration.Label` and
 `PrimitiveButtonStyleConfiguration.Label` are nested types of their own. `ButtonBorderShape` is declared `Equatable` and `Sendable` only.
 The entries are under `SwiftUI/Buttons`; `Button` itself and `Button(action:label:)` keep their entries under `SwiftUI/Button`.

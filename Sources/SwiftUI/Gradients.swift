@@ -135,13 +135,6 @@ extension EnvironmentValues {
     environment.foregroundGradient().map { ShapePaint(operation: .fill(FillStyle()), color: nil, gradient: $0) }
 }
 
-/// An unfilled shape in a disabled button's label, without a foreground style of its own
-/// (SwiftUI/Gradients/button_label_foreground); nil elsewhere.
-@MainActor internal func disabledLabelColor(_ environment: EnvironmentValues) -> UIColor? {
-    guard environment.isButtonLabel, !environment.isEnabled, environment.foregroundPaint == nil else { return nil }
-    return environment.resolved(.tertiaryLabel)
-}
-
 /// How a shape paints a style; nil for a style that has no drawing.
 @MainActor internal func shapePaint(_ style: some ShapeStyle, operation: ShapeOperation, environment: EnvironmentValues) -> ShapePaint? {
     let erased = style as? AnyShapeStyle

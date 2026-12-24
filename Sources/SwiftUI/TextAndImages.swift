@@ -51,7 +51,11 @@ extension Image: LayoutView {
             return CGSize(width: dimension(offer.width, ideal: intrinsic.width), height: dimension(offer.height, ideal: intrinsic.height))
         }, draw: { rect, _ in
             engine.accessibility.image(in: rect)
-            self.draw(rendered, of: image, in: rect, engine: engine, node: node, environment: environment)
+            if let template = environment.buttonTemplateColor {
+                engine.drawImage(rendered, in: rect, scheme: environment.colorScheme, template: template)
+            } else {
+                self.draw(rendered, of: image, in: rect, engine: engine, node: node, environment: environment)
+            }
             return [:]
         }).textless()
     }

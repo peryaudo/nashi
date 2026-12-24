@@ -52,6 +52,7 @@ extension ReceiveView: ListRowWrapper { typealias WrappedRow = Content }
 extension TapLayoutView: ListRowWrapper { typealias WrappedRow = Content }
 extension BlurLayoutView: ListRowWrapper { typealias WrappedRow = Content }
 extension ListTraitView: ListRowWrapper { typealias WrappedRow = Content }
+extension ButtonLayout: ListRowWrapper { typealias WrappedRow = Label }
 
 @MainActor internal func singleListRow<V: View>(_ view: V) -> Bool {
     singleListRowType(V.self)

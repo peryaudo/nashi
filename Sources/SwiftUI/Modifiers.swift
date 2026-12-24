@@ -437,11 +437,11 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
     let action: TapAction
     let isButton: Bool
     var tintsShapes = false
+    var press: ((Bool) -> Void)? = nil
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var labelEnvironment = environment
         if isButton { labelEnvironment.multilineTextAlignment = .center }
-        if tintsShapes { labelEnvironment.isButtonLabel = true }
         var child = engine.build(content, node: node.child(0), environment: labelEnvironment, revision: revision)
         if isButton, let members = child.members {
             child = stackLayout(members, axis: true, spacing: nil, alignment: .center, environment: labelEnvironment)
@@ -455,7 +455,7 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
                     let masks = layout.hitShape.map {
                         [ViewEngine.HitMask(rect: area, path: $0(area), evenOdd: layout.hitEvenOdd)]
                     } ?? []
-                    engine.tapRegions.append(layout.traits.drawn(.init(node: ObjectIdentifier(node), rect: area, count: count, action: action, masks: masks), in: rect))
+                    engine.tapRegions.append(layout.traits.drawn(.init(node: ObjectIdentifier(node), rect: area, count: count, action: action, masks: masks, press: press), in: rect))
                 }
                 return preferences
             }
@@ -463,7 +463,7 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
         }
         if isButton {
             // Only `Button` tints the shapes of its label; a navigation link does not.
-            let button = tintsShapes ? BarButton(isText: Content.self == Text.self, isImage: child.isImage) : nil
+            let button = tintsShapes ? BarButton(isText: Content.self == ButtonFace<Text>.self, isImage: child.isImage) : nil
             if child.count == 0 {
                 return ViewLayout(barButton: button, count: 1, sizing: { _ in .zero }, zeroSpacingEdges: .all).textless()
             }

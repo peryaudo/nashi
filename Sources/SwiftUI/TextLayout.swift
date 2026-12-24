@@ -29,6 +29,7 @@ extension EnvironmentValues {
         case .gradient: nashiUnimplemented("View.foregroundStyle(_:)")
         case let .faded(color, level): return faded(foregroundColor(own: color), level: level)
         case let .level(level):
+            if level == 0, outer == nil, own == nil, let content = buttonContent, content.tintsText { return content.color }
             // A list's header starts one label level below other content.
             // A dark bar's label is a little short of white (SwiftUI/SystemFont/dark_navigation_bar_points).
             let label = self[DarkBarItemKey.self] ? UIColor(white: 243.0 / 255, alpha: 1) : .label
