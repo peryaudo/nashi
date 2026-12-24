@@ -173,11 +173,11 @@ func probe_SwiftUI_OverlaysAndBackgrounds_default_background_safe_edges(_ r: Rec
             Color.clear.frame(height: 40).background(ignoresSafeAreaEdges: edges).measured("a")
             Spacer(minLength: 0)
         }
-        .background(red), absolute: [(201, 10), (201, 61), (201, 63), (201, 101), (201, 103), (201, 841)])
+        .background(red), absolute: [(201, 10), (201, 56), (201, 68), (201, 96), (201, 108), (201, 848)])
     }
     observe(r, "white", VStack(spacing: 0) {
         Color.clear.frame(height: 40).background(Color(UIColor.white)).measured("a")
         Spacer(minLength: 0)
     }
-    .background(red), absolute: [(201, 10), (201, 61), (201, 63), (201, 101), (201, 103), (201, 841)])
+    .background(red), absolute: [(201, 10), (201, 56), (201, 68), (201, 96), (201, 108), (201, 848)])
 }

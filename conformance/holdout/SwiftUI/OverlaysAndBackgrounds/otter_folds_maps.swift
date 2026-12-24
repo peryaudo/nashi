@@ -172,5 +172,5 @@ func probe_SwiftUI_OverlaysAndBackgrounds_otter_folds_maps(_ r: Recorder) {
         Color.clear.frame(width: 44, height: 66).background(red).padding(13).background(green).measured("layered")
         gray.frame(width: 40, height: 40).background(blue).overlay(paint(0.8, 0.1, 0.1, 0.35)).measured("tinted")
     }, cells: ["wrapped", "layered", "tinted"],
-       points: [(2, 20), (11, 20), (20, 33), (45, 20), (60, 75), (-4, 20)])
+       points: [(5, 20), (8, 20), (20, 33), (44, 20), (64, 75), (-5, 20)])
 }

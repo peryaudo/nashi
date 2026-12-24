@@ -178,5 +178,5 @@ func probe_SwiftUI_OverlaysAndBackgrounds_shape_given_bounds(_ r: Recorder) {
         Color.clear.frame(width: 80, height: 40).background(green, in: LeftHalf()).measured("background")
         Color.clear.frame(width: 80, height: 40).padding(10).background(blue, in: LeftHalf()).measured("padded")
     }, cells: ["overlay", "background", "padded"],
-       points: [(2, 20), (37, 20), (45, 20), (52, 20), (20, -3), (20, 38), (20, 45)])
+       points: [(5, 20), (20, 20), (34, 20), (46, 20), (56, 20), (20, -6), (20, 6), (20, 34), (20, 46), (20, 54)])
 }

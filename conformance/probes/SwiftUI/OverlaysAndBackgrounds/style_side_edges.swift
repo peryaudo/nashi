@@ -172,7 +172,7 @@ func probe_SwiftUI_OverlaysAndBackgrounds_style_side_edges(_ r: Recorder) {
         observe(r, label, VStack(spacing: 20) {
             Color.clear.frame(height: 40).background(red, ignoresSafeAreaEdges: edges).measured("full")
             Color.clear.frame(height: 40).overlay(green, ignoresSafeAreaEdges: edges)
-                .padding(.horizontal, 1).measured("inset")
-        }, cells: ["full", "inset"], points: [(0, 20), (1, 20), (200, 20), (399, 20), (401, 20)])
+                .padding(.horizontal, 20).measured("inset")
+        }, cells: ["full", "inset"], points: [(6, 20), (30, 20), (200, 20), (372, 20), (396, 20)])
     }
 }

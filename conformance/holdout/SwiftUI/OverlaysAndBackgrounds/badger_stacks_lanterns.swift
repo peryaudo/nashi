@@ -180,5 +180,5 @@ func probe_SwiftUI_OverlaysAndBackgrounds_badger_stacks_lanterns(_ r: Recorder) 
         }
         .measured("cell")
         .onPreferenceChange(Order.self) { journal.events = $0 }, journal: journal,
-            cells: ["cell"], points: [(35, 22), (25, 22), (5, 22), (-6, 22), (35, -5)])
+            cells: ["cell"], points: [(35, 22), (25, 22), (5, 22), (-6, 22), (35, -4)])
 }

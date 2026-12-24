@@ -172,6 +172,6 @@ func probe_SwiftUI_OverlaysAndBackgrounds_style_overlay_top_edges(_ r: Recorder)
         observe(r, label, VStack(spacing: 0) {
             Color.clear.frame(height: 40).overlay(red, ignoresSafeAreaEdges: edges).measured("a")
             Spacer(minLength: 0)
-        }, absolute: [(201, 10), (201, 61), (201, 63), (201, 101), (201, 103), (201, 799), (201, 801), (201, 839), (201, 841), (201, 870)])
+        }, absolute: [(201, 10), (201, 56), (201, 68), (201, 96), (201, 108), (201, 794), (201, 806), (201, 834), (201, 846), (201, 866)])
     }
 }

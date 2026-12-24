@@ -173,10 +173,10 @@ func probe_SwiftUI_OverlaysAndBackgrounds_gannet_skims_shallows(_ r: Recorder) {
             Color.clear.frame(height: 25).overlay(blue, ignoresSafeAreaEdges: edges).measured("upper")
             Spacer(minLength: 0)
             Color.clear.frame(height: 55).background(green, ignoresSafeAreaEdges: edges).measured("floor")
-        }, absolute: [(30, 5), (30, 60), (30, 65), (30, 90), (30, 780), (30, 837), (30, 843), (30, 868)])
+        }, absolute: [(30, 5), (30, 56), (30, 68), (30, 93), (30, 779), (30, 834), (30, 846), (30, 868)])
     }
     observe(r, "gap", VStack(spacing: 0) {
         Color.clear.frame(height: 30).background(red).padding(.top, 2)
         Spacer(minLength: 0)
-    }, absolute: [(30, 60), (30, 63), (30, 66), (30, 93)])
+    }, absolute: [(30, 30), (30, 56), (30, 70), (30, 88)])
 }

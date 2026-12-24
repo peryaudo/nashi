@@ -170,14 +170,14 @@ func probe_SwiftUI_OverlaysAndBackgrounds_shape_safe_area_top(_ r: Recorder) {
     observe(r, "background", VStack(spacing: 0) {
         Color.clear.frame(height: 40).background(red, in: Rectangle()).measured("a")
         Spacer(minLength: 0)
-    }, absolute: [(201, 10), (201, 61), (201, 63), (201, 101), (201, 103), (201, 839), (201, 841)])
+    }, absolute: [(201, 10), (201, 56), (201, 68), (201, 96), (201, 108), (201, 834), (201, 848)])
     observe(r, "overlay", VStack(spacing: 0) {
         Color.clear.frame(height: 40).overlay(green, in: Rectangle()).measured("a")
         Spacer(minLength: 0)
-    }, absolute: [(201, 10), (201, 61), (201, 63), (201, 101), (201, 103), (201, 839), (201, 841)])
+    }, absolute: [(201, 10), (201, 56), (201, 68), (201, 96), (201, 108), (201, 834), (201, 848)])
     observe(r, "defaultStyle", VStack(spacing: 0) {
         Color.clear.frame(height: 40).background(in: Rectangle()).measured("a")
         Spacer(minLength: 0)
     }
-    .background(blue), absolute: [(201, 10), (201, 61), (201, 63), (201, 101), (201, 103), (201, 839), (201, 841)])
+    .background(blue), absolute: [(201, 10), (201, 56), (201, 68), (201, 96), (201, 108), (201, 834), (201, 848)])
 }

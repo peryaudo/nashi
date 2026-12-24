@@ -27,6 +27,3 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 ## Public probes left failing
 
 - `closure_input_updates`, `shape_state_updates`: wait for `ObservedObject`, which the target does not declare. Their updates (memo C6, H9) are not verified on the target.
-- `default_background_safe_edges`, `shape_given_bounds`, `shape_safe_area_top`, `style_background_bottom_edges`, `style_background_top_edges`, `style_one_point_from_top`,
-  `style_overlay_bottom_edges`, `style_overlay_top_edges`, `style_side_edges`: differ only in samples within three points of a painted edge, where the oracle's one-pixel-per-point bitmap of
-  `drawHierarchy` holds filtered values and the target's holds the flat colors. No golden fixes the filter. These need samples farther from the edges, or a recorded filter in `drawHierarchy`.

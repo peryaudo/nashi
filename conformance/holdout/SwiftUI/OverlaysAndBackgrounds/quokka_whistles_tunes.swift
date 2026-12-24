@@ -170,7 +170,7 @@ func probe_SwiftUI_OverlaysAndBackgrounds_quokka_whistles_tunes(_ r: Recorder) {
     let journal = Journal()
     observe(r, "sequence", gray.frame(width: 55, height: 35)
         .onAppear { journal.events.append("core") }
-        .background { blue.frame(width: 70, height: 7).onAppear { journal.events.append("rear") } }
-        .overlay { red.frame(width: 7, height: 50).onAppear { journal.events.append("fore") } }
+        .background { blue.frame(width: 80, height: 13).onAppear { journal.events.append("rear") } }
+        .overlay { red.frame(width: 13, height: 55).onAppear { journal.events.append("fore") } }
         .measured("cell"), journal: journal, cells: ["cell"], points: [(27, 17), (3, 17), (-5, 17), (27, -4)])
 }

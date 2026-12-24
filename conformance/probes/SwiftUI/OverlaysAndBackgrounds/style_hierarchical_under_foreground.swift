@@ -165,13 +165,37 @@ private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, journal
     }
 }
 
+private let levels = ["primary", "secondary", "backPrimary", "backSecondary"]
+
+@MainActor
+private func swatches(_ prefix: String) -> some View {
+    HStack(spacing: 20) {
+        Color.clear.frame(width: 40, height: 40).overlay(.primary).measured(prefix + "primary")
+        Color.clear.frame(width: 40, height: 40).overlay(.secondary).measured(prefix + "secondary")
+        Color.clear.frame(width: 40, height: 40).background(.primary).measured(prefix + "backPrimary")
+        Color.clear.frame(width: 40, height: 40).background(.secondary).measured(prefix + "backSecondary")
+    }
+}
+
 @MainActor
 func probe_SwiftUI_OverlaysAndBackgrounds_style_hierarchical_under_foreground(_ r: Recorder) {
-    observe(r, "foreground", HStack(spacing: 20) {
-        Color.clear.frame(width: 40, height: 40).overlay(.primary).measured("primary")
-        Color.clear.frame(width: 40, height: 40).overlay(.secondary).measured("secondary")
-        Color.clear.frame(width: 40, height: 40).background(.primary).measured("backPrimary")
-        Color.clear.frame(width: 40, height: 40).background(.secondary).measured("backSecondary")
+    let schemes: [(String, UIUserInterfaceStyle)] = [("light", .light), ("dark", .dark)]
+    for (name, scheme) in schemes {
+        observe(r, name + "Foreground", VStack(spacing: 20) {
+            swatches("opaque_").foregroundStyle(red)
+            swatches("translucent_").foregroundStyle(paint(0.1, 0.2, 0.8, 0.5))
+            swatches("system_").foregroundStyle(Color.red)
+            swatches("level_").foregroundStyle(.secondary)
+        }, cells: ["opaque_", "translucent_", "system_", "level_"].flatMap { prefix in levels.map { prefix + $0 } },
+            points: [(20, 20)], scheme: scheme)
+        observe(r, name + "Button", Button(action: {}) { swatches("") },
+                cells: levels, points: [(20, 20)], scheme: scheme)
+        observe(r, name + "Header", List {
+            Section {
+                Color.clear.frame(height: 40)
+            } header: {
+                swatches("")
+            }
+        }, cells: levels, points: [(20, 20)], scheme: scheme)
     }
-    .foregroundStyle(red), cells: ["primary", "secondary", "backPrimary", "backSecondary"], points: [(20, 20)])
 }

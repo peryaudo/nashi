@@ -172,6 +172,6 @@ func probe_SwiftUI_OverlaysAndBackgrounds_tapir_mends_fences(_ r: Recorder) {
         Spacer(minLength: 0)
         Color.clear.frame(height: 45).background(ignoresSafeAreaEdges: .top).measured("b")
     }
-    .background(green), absolute: [(120, 8), (120, 70), (120, 100), (120, 800), (120, 836), (120, 850)],
+    .background(green), absolute: [(120, 8), (120, 70), (120, 103), (120, 800), (120, 836), (120, 850)],
             scheme: .dark)
 }

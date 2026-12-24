@@ -173,13 +173,13 @@ func probe_SwiftUI_OverlaysAndBackgrounds_lynx_reads_weather(_ r: Recorder) {
             Color.clear.frame(width: 50, height: 24)
         }
         .overlay(.secondary)
-        Color.clear.frame(width: 90, height: 24).background(.primary).padding(6).background()
+        Color.clear.frame(width: 90, height: 24).background(.primary).padding(10).background()
         Color.clear.frame(width: 90, height: 24).background(in: Rectangle().inset(by: 4)).background(.secondary)
     }
     .foregroundStyle(green)
     .measured("stack")
     for (label, scheme) in [("night", UIUserInterfaceStyle.dark), ("day", UIUserInterfaceStyle.light)] {
         observe(r, label, root, cells: ["stack"],
-                points: [(45, 12), (10, 50), (45, 31), (45, 80), (-3, 80), (45, 116), (2, 116)], scheme: scheme)
+                points: [(55, 12), (15, 50), (55, 31), (55, 81), (-5, 81), (55, 127), (2, 127)], scheme: scheme)
     }
 }

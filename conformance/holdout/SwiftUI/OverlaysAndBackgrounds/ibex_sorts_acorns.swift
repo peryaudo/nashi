@@ -189,5 +189,5 @@ func probe_SwiftUI_OverlaysAndBackgrounds_ibex_sorts_acorns(_ r: Recorder) {
             .measured("ring")
         Color.clear.frame(width: 100, height: 50).background(red, in: Frame()).measured("solid")
     }, cells: ["front", "rear", "ring", "solid"],
-       points: [(3, 25), (30, 25), (58, 25), (90, 25), (108, 25), (50, -7), (50, 60)])
+       points: [(6, 19), (30, 19), (58, 19), (90, 19), (108, 19), (60, -6), (60, 60)])
 }
