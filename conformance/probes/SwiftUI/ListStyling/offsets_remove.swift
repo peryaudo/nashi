@@ -14,9 +14,9 @@ func probe_SwiftUI_ListStyling_offsets_remove(_ r: Recorder) {
         values.remove(atOffsets: offsets)
         r.record(name, values)
     }
-    var text = "abcdef"
-    text.remove(atOffsets: [0, 2])
-    r.record("text", text)
+    var contiguous: ContiguousArray<String> = ["a", "b", "c", "d"]
+    contiguous.remove(atOffsets: [0, 2])
+    r.record("contiguous", Array(contiguous))
     var slice = [0, 1, 2, 3, 4, 5][2...]
     slice.remove(atOffsets: [1])
     r.record("slice", Array(slice))

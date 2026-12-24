@@ -82,7 +82,8 @@ The pages describe a later SDK than the pinned oracle (iOS 26.2); they write `Co
   action [swipe]. That the synthesized action behaves as these is not said.
 - D18. `move(fromOffsets:toOffset:)` moves the elements at the offsets before the element at the destination, which lies in
   `0...count`, keeping their order; a single element moved to its own offset or the next one stays [offsets].
-- D19. `remove(atOffsets:)` removes the elements at the offsets [offsets].
+- D19. `remove(atOffsets:)` removes the elements at the offsets [offsets]. SwiftUI's method requires the collection to be a
+  `MutableCollection` as well: the oracle's build rejects the call on a `String`.
 
 ## Declarations
 
