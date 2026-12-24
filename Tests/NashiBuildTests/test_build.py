@@ -3215,7 +3215,9 @@ precondition(germanSize.width > englishSize.width)
             for case in ("system-design", "font-weight"):
                 checked = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(checked.returncode, 0, f"{case}: {checked.stderr}")
-            for case, member in (("system-size", "Font.system(size:weight:design:)"),):
+            for case, member in (("system-size", "Font.system(size:weight:design:)"),
+                                 ("custom-weight", "Font.Weight.heavy"),
+                                 ("label-segment", "Picker segment other than Text")):
                 trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertLess(trapped.returncode, 0, case)
                 self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)

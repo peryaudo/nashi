@@ -24,6 +24,8 @@ private func nashiConfigureHostedSheet(_ controller: UIViewController)
     func inherit(_ environment: EnvironmentValues) {
         var environment = environment
         if fromScreen { environment.dropAccessibilityWrite() }
+        // A sheet attached to a bar item is no part of the bar.
+        environment[BarItemKey.self] = false
         engine.inheritedEnvironment = environment.outsideTabContent
     }
 

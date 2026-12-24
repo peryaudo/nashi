@@ -76,9 +76,14 @@ name.
 
 ## Members outside the area
 
+Declared and partly done:
+
+- `Image(systemName:variableValue:)` draws the symbol without regard to the value: a `wifi` or
+  `speaker` symbol at 0.3 draws full. It does not trap.
+- A segmented `Picker` traps for a segment that is not a `Text`, a `Label` or a symbol among them.
+
 Declared, trapping with their names:
 
-- `Image(systemName:variableValue:)`.
 - `Label(title:icon:)`, `Label(_:image:)` with a string name.
 
 In api-docs, not declared, since the types of their signatures do not exist in the target:

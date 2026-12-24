@@ -31,18 +31,20 @@ extension Image {
     }
 }
 
+/// The scale a view asks for; nil where none does, which is medium and in a navigation bar large.
 private enum ImageScaleKey: EnvironmentKey {
-    static let defaultValue = Image.Scale.medium
+    static let defaultValue: Image.Scale? = nil
 }
 
-/// Set for the items of a navigation bar, where a label shows its icon alone, at the large scale.
+/// Set for the items of a navigation bar, whose symbols have their own defaults and whose labels show
+/// the icon alone.
 internal enum BarItemKey: EnvironmentKey {
     static let defaultValue = false
 }
 
 extension EnvironmentValues {
     public var imageScale: Image.Scale {
-        get { self[ImageScaleKey.self] }
+        get { self[ImageScaleKey.self] ?? .medium }
         set { self[ImageScaleKey.self] = newValue }
     }
 }
@@ -57,6 +59,8 @@ extension EnvironmentValues {
     fileprivate var symbolColor: UIColor {
         guard foregroundPaint == nil, isButtonLabel else { return foregroundColor() }
         guard isEnabled else { return resolved(.tertiaryLabel) }
+        // A bar's content keeps the label color under any tint.
+        if self[BarItemKey.self] { return foregroundColor() }
         // A tint without a value is a color that has no resolution yet.
         return resolved(tint.map { $0.color ?? .systemRed } ?? .systemBlue)
     }
@@ -66,9 +70,11 @@ extension Image {
     @MainActor internal func symbolLayout(_ symbol: SystemSymbol, engine: ViewEngine,
                                           environment: EnvironmentValues) -> ViewLayout {
         let font = environment.font ?? (environment[ListHeaderKey.self] ? .headline : .body)
-        let (pointSize, weight) = font.symbolAttributes(environment.sizeCategory)
+        var (pointSize, weight) = font.symbolAttributes(environment.sizeCategory)
+        let inBar = environment[BarItemKey.self]
+        if inBar && environment.font == nil { weight = .medium }
         let scale: UIImage.SymbolScale
-        switch environment.imageScale {
+        switch environment[ImageScaleKey.self] ?? (inBar ? .large : .medium) {
         case .small: scale = .small
         case .medium: scale = .medium
         case .large: scale = .large
@@ -133,7 +139,10 @@ extension Label: LayoutView {
         let inBar = environment[BarItemKey.self]
         let inList = !inBar && engine.isBuildingList && !environment[ListHeaderKey.self]
         var iconEnvironment = environment
-        if inBar { iconEnvironment.imageScale = .large }
+        // The icon of a label in a light bar is a little short of black.
+        if inBar && environment.foregroundPaint == nil && environment.isEnabled && environment.colorScheme == .light {
+            iconEnvironment.foregroundPaint = .fixed(UIColor(white: 25.0 / 255, alpha: 1))
+        }
         if inList && environment.foregroundPaint == nil && !environment.isButtonLabel && environment.isEnabled {
             iconEnvironment.foregroundPaint = .fixed(environment.tint.map { $0.color ?? .systemRed } ?? .systemBlue)
         }

@@ -123,12 +123,18 @@ Read 2026-12-23 on developer.apple.com, at most one page per second, in their JS
 - A resizable symbol's drawing is the plain symbol's stretched over the frame.
 - Outside the closed domain the natural size follows the size rule of `UIKit/SymbolLookup`.
 
-## A symbol in a navigation bar item: asked, not yet recorded
+## A symbol in a navigation bar item
 
-A plain `Image` in a toolbar `Button`: its size as the system leaves it and under an explicit medium
-scale (`toolbar_button_image_size`, `toolbar_button_image_explicit_scale`), and its color by the
-darkest point (`toolbar_button_image_color`). The color of a toolbar `Label`'s icon
+A plain `Image` in a toolbar `Button` is trash-sized 24.333333 by 28 and under an explicit medium
+scale 19.333333 by 21.666667 (`toolbar_button_image_size`, `_explicit_scale`): the recorded UIKit
+sizes at 17 points and medium weight, large and medium scale. So a bar item's symbol has medium
+weight and, without an `imageScale`, the large scale. Its darkest point is black
+(`toolbar_button_image_color`), that of a toolbar `Label`'s icon (25, 25, 25)
 (`toolbar_label_icon_color`). Its place in the bar belongs to `SwiftUI/NavigationStack`.
+
+Nashi's choices, not recorded: a font set in the bar replaces the medium weight; a tint leaves the
+color alone; in the dark style the label's icon has the image's color; a sheet attached to a bar item
+has none of the bar's defaults.
 
 ## Not probed
 

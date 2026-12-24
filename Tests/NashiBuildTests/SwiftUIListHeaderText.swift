@@ -60,6 +60,10 @@ private struct Screen {
         case "system-size": _ = Font.system(size: .nan)
         case "system-design": systemDesigns()
         case "font-weight": mediumWeight()
+        case "custom-weight": _ = screen(Text("Marsh").font(.custom("LiberationSans", fixedSize: 17).weight(.heavy)))
+        case "label-segment":
+            _ = screen(Picker("", selection: .constant(0)) { Label("Marsh", systemImage: "trash").tag(0) }
+                .pickerStyle(.segmented))
         case nil: checks()
         default: preconditionFailure("unknown case")
         }

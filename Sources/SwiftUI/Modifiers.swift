@@ -236,7 +236,7 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                        height: vertical ? .greatestFiniteMagnitude : offer.height)
             }
             return applyToMembers { child in
-                ViewLayout(count: child.count, sizing: { child.size(proposed($0)) }, spacer: child.spacer,
+                ViewLayout(count: child.count, options: child.options, sizing: { child.size(proposed($0)) }, spacer: child.spacer,
                            zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing,
                            firstBaseline: child.firstBaseline, draw: { rect, proposal in
                     child.render(in: rect, proposal: proposed(proposal))

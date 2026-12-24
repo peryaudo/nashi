@@ -281,7 +281,12 @@ extension Slider: LayoutView {
 extension Picker: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         guard environment[SegmentedPickerStyleKey.self] else { nashiUnimplemented("Picker.body") }
-        let options = engine.build(content, node: node.child(0), environment: environment.outsideTabContent, revision: revision).options
+        let built = engine.build(content, node: node.child(0), environment: environment.outsideTabContent, revision: revision)
+        // A view without a title, a label or a symbol among them, would be left out of the segments.
+        guard (built.members ?? [built]).allSatisfy({ $0.count == 0 || !$0.options.isEmpty }) else {
+            nashiUnimplemented("Picker segment other than Text")
+        }
+        let options = built.options
         let selectedValue = EvaluationContext.evaluate(on: node) { selection.wrappedValue }
         let tags = options.map { option -> SelectionValue? in
             guard let tag = option.tag else { return nil }
