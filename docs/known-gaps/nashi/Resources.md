@@ -11,3 +11,5 @@
   files of an Xcode target, `.bundle` directories) and suffixes not in `COPIED_SUFFIXES` of `nashi`
   stop the build with a diagnostic. A SwiftPM `.process` declaration still takes only `.xcassets`,
   `.xcstrings` and `.png`.
+- Review finding open, not verified against the oracle: `nashi`:1598: A `.png` file of an Xcode target lying in an `.lproj` directory, alone or under one name in several languages: the target writes it at the bundle's root, not in the language's directory.
+- Review finding open, not verified against the oracle: `nashi`:1583: A `.plist` resource written in the old-style (OpenStep) text form: the target stops the build as malformed; what Xcode puts into the bundle is not recorded.
