@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ListStyling/offsets_remove",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    },
+    {
+      "key": "several",
+      "kind": "value",
+      "value": [0, 2, 5]
+    },
+    {
+      "key": "every",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contiguous",
+      "kind": "value",
+      "value": ["b", "d"]
+    },
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": [2, 4, 5]
+    },
+    {
+      "key": "sliceStart",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85da046ad6a50107962d56e589af6f01b528a67ec05581d45146fb7a253020d0"
+}
