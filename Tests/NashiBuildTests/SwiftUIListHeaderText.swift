@@ -55,12 +55,12 @@ private struct Screen {
 
 @main @MainActor struct ListHeaderText {
     static func main() {
-        // Each of these ends the process; the Python test runs them one at a time.
+        // The Python test runs these one at a time: the trapping ones end the process.
         switch CommandLine.arguments.dropFirst().first {
         case "system-size": _ = Font.system(size: .nan)
-        case "system-design": _ = Font.system(size: 17, design: .serif)
+        case "system-design": systemDesigns()
         case "secondary-of-color": _ = screen(VStack { Text("Marsh").foregroundStyle(.secondary) }.foregroundStyle(.red))
-        case "font-weight": _ = Font.Weight.medium
+        case "font-weight": mediumWeight()
         case nil: checks()
         default: preconditionFailure("unknown case")
         }
@@ -446,6 +446,44 @@ private struct Screen {
         precondition(fonts.frames["system"]!.size == fonts.frames["headline"]!.size, "A semibold system font of 17 points")
         precondition(fonts.frames["regular"]!.size == fonts.frames["body"]!.size, "A system font is regular by default")
         precondition(fonts.frames["large"]!.height > 1.8 * fonts.frames["body"]!.height, "The system font has the size asked for")
+    }
+
+    /// The setting has no serif or rounded face, so those designs take the default's
+    /// (docs/spec/SwiftUI/CustomFonts.md, R3).
+    private static func systemDesigns() {
+        let plain = Font.system(size: 17)
+        for design in [Font.Design.default, .serif, .rounded, .monospaced] {
+            precondition(Font.system(size: 17, design: design) != plain, "A design that was asked for is kept")
+        }
+        func text(_ string: String, _ design: Font.Design?) -> some View {
+            Text(verbatim: string).font(.system(size: 17, design: design))
+        }
+        let result = screen(VStack {
+            text("Marsh Quail", nil).measured("omitted")
+            text("Marsh Quail", .serif).measured("serif")
+            text("Marsh Quail", .rounded).measured("rounded")
+        })
+        let omitted = result.frames["omitted"]!.size
+        precondition(omitted.width > 0 && result.frames["serif"]!.size == omitted, "Serif takes the default face")
+        precondition(result.frames["rounded"]!.size == omitted, "Rounded takes the default face")
+    }
+
+    /// Medium is a weight of its own value, drawn with the setting's regular face.
+    private static func mediumWeight() {
+        precondition(Font.Weight.medium != .regular && Font.Weight.medium != .semibold, "Medium is its own weight")
+        precondition(Font.system(size: 17, weight: .medium) != .system(size: 17, weight: .regular),
+                     "A medium font is not the regular one")
+        func text(_ weight: Font.Weight) -> some View {
+            Text(verbatim: "Marsh Quail").font(.system(size: 17, weight: weight))
+        }
+        let result = screen(VStack {
+            text(.regular).measured("regular")
+            text(.medium).measured("medium")
+            text(.semibold).measured("semibold")
+        })
+        let medium = result.frames["medium"]!.size
+        precondition(medium.width > 0 && medium == result.frames["regular"]!.size, "Medium takes the regular face")
+        precondition(medium.width != result.frames["semibold"]!.width, "Semibold takes the bold face")
     }
 
     private static func outsideList() {

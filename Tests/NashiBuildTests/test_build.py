@@ -3070,10 +3070,11 @@ precondition(germanSize.width > englishSize.width)
                                NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
+            for case in ("system-design", "font-weight"):
+                checked = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(checked.returncode, 0, f"{case}: {checked.stderr}")
             for case, member in (("system-size", "Font.system(size:weight:design:)"),
-                                 ("system-design", "Font.system(size:weight:design:)"),
-                                 ("secondary-of-color", "ShapeStyle.secondary of a color"),
-                                 ("font-weight", "Font.Weight.medium")):
+                                 ("secondary-of-color", "ShapeStyle.secondary of a color")):
                 trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertLess(trapped.returncode, 0, case)
                 self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)
