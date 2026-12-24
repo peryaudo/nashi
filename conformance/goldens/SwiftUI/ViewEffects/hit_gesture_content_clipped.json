@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_gesture_content_clipped",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["ground", "ground", "ground"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cd8d4f1d9a9b2727ace960b241b0b05ab4c44de96b5f8436c0244b0aa8c21a1"
+}

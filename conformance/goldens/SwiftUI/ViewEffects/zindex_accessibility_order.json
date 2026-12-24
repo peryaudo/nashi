@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewEffects/zindex_accessibility_order",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e560cc9a9af6a35e9629b6b23e004b9b853cae2d0c4b21e96b1fec7dec0ef60"
+}

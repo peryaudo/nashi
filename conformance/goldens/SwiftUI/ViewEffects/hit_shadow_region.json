@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_shadow_region",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["card", "unnamed", "unnamed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "839014042be46bc81ff1ff8f94f45301369efe2dca86886b8b8fa156e765114e"
+}

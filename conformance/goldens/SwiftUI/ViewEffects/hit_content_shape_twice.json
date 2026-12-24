@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_content_shape_twice",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["ground", "ground", "ground", "ground"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ce15b4ee5fae8622b4a3a49fe1fc1e9a7a5765100cf6efb28cb763d1146382e"
+}

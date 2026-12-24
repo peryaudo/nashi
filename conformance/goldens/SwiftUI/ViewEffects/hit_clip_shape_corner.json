@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_clip_shape_corner",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["round", "round", "round", "round", "round"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "932f479fc1b10807551f2d680a77bb9348cb017ed297e52feaeca01bc8d6b942"
+}

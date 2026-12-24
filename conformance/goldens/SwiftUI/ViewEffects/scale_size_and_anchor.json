@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/ViewEffects/scale_size_and_anchor",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.6, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db54376b1a624bd907e52d3664bb10fc678b3819c6c7613e56886be62f0f7a90"
+}

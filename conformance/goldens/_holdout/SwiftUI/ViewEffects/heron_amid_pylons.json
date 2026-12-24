@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewEffects/heron_amid_pylons",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c153cd33e2b4abd9c56664433e6f8090ed0a4441bd957a065554ddfe64e99fcc"
+}

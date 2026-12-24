@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/ViewEffects/shadow_text_and_negative_offset",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "card": [80.0, 150.333333, 60.0, 40.0, 60.0, 40.0],
+        "text": [85.833333, 100.0, 48.333333, 20.333333, 48.333333, 20.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b716586c0cd6ea3f9238f9653789827dca86af84a1fc13a9b9586eb869d16da"
+}

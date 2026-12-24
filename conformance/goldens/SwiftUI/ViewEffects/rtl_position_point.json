@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/ViewEffects/rtl_position_point",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "child": [352.0, 10.0, 40.0, 20.0, 40.0, 20.0],
+        "container": [202.0, 0.0, 200.0, 60.0, 200.0, 60.0],
+        "result": [202.0, 0.0, 200.0, 60.0, 200.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64bc6da76b1567f64a040a83e0ac361b52eed0d3ec39ace2719b0959952c5c02"
+}

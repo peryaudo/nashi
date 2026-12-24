@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/ViewEffects/position_point_outside",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "child": [45.0, 180.5, 40.0, 20.0, 40.0, 20.0],
+        "container": [80.0, 100.0, 100.0, 60.0, 100.0, 60.0],
+        "result": [80.0, 100.0, 100.0, 60.0, 100.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [1.0, 0.219608, 0.235294, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cde62ae22b162dd2effa32ffc9aadb609e28dfaeeff1bf4ea5add48b8f19b00"
+}

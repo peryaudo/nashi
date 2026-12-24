@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/ViewEffects/clip_circle_oblong",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "card": [100.0, 100.0, 120.0, 60.0, 120.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5909267c0c22d8b7c38fe53f53d313599f16f694a028eecb3763aea02efbb37a"
+}

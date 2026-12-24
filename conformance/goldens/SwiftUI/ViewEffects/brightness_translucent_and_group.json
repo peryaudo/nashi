@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/ViewEffects/brightness_translucent_and_group",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "row": [0.0, 0.0, 80.0, 40.0, 80.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.847059, 0.745098, 0.996078, 1.0],
+        [0.701961, 0.501961, 1.0, 1.0],
+        [0.552941, 0.65098, 0.796078, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bb90bd5e9669ff00bf70233cdd7873b79d6e51f6ea9269e718ec664cbdb44e2"
+}

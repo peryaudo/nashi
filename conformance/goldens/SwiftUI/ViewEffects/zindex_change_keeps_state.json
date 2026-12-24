@@ -1,0 +1,104 @@
+{
+  "probe": "SwiftUI/ViewEffects/zindex_change_keeps_state",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [60.0, 100.0, 60.0, 60.0, 60.0, 60.0],
+        "second": [60.0, 100.0, 60.0, 60.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "first": 2,
+        "owner": 1,
+        "second": 2
+      }
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": {
+        "firstAppear": 1,
+        "secondAppear": 1
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.098039, 0.501961, 1.0]
+      ]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [60.0, 100.0, 60.0, 60.0, 60.0, 60.0],
+        "second": [60.0, 100.0, 60.0, 60.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "first": 3,
+        "owner": 2,
+        "second": 3
+      }
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": {
+        "firstAppear": 1,
+        "secondAppear": 1
+      }
+    },
+    {
+      "key": "step1Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0]
+      ]
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [60.0, 100.0, 60.0, 60.0, 60.0, 60.0],
+        "second": [60.0, 100.0, 60.0, 60.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "first": 3,
+        "owner": 3,
+        "second": 3
+      }
+    },
+    {
+      "key": "step2Events",
+      "kind": "value",
+      "value": {
+        "firstAppear": 1,
+        "secondAppear": 1
+      }
+    },
+    {
+      "key": "step2Samples",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.098039, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48b471cbeb3dad447f9f9d20f06a3afaaea27a6546b8cb3cd29bb23c6a44ee7f"
+}

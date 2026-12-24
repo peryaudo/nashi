@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewEffects/stoat_through_gate",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "card": [90.0, 160.0, 110.0, 70.0, 110.0, 70.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.701961, 0.501961, 0.2, 1.0],
+        [0.701961, 0.501961, 0.2, 1.0],
+        [0.701961, 0.501961, 0.2, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fd2a07b389b261ae41b52fe8c73ac84cbe4c6008e21cd410f56eab958961562"
+}

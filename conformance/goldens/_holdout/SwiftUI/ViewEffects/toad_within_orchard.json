@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/ViewEffects/toad_within_orchard",
+  "records": [
+    {
+      "key": "degrees",
+      "kind": "value",
+      "value": [30.0, -180.0, 720.0, 14.323945, 0.0]
+    },
+    {
+      "key": "radians",
+      "kind": "value",
+      "value": [0.523599, -3.141593, 12.566371, 0.25, 0.0]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": 4.712389
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "places",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0],
+        [0.5, 1.0],
+        [3.0, -1.25],
+        [0.0, 0.5]
+      ]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "kinds",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36389e038b924a98592de31d4bcf8ffe8de6a9be6d2a9f73105ba3d0f4c220b3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_under_position_and_offset",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["placed", "unnamed", "unnamed", "unnamed", "moved"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ca729bfc2f5bfa53eb6113254ea6c10dccc96c37d5db16bddf1c8c4e68e453c"
+}

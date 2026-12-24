@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewEffects/compile_color_white",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5b25b4776e2c9cba3237c18e6f54f211ac8ad26e0aecd3607f086b844eed113"
+}

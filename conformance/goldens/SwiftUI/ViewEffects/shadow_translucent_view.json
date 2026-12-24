@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewEffects/shadow_translucent_view",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "faded": [60.0, 200.0, 60.0, 40.0, 60.0, 40.0],
+        "faint": [60.0, 100.0, 60.0, 40.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.678431, 0.839216, 0.760784, 1.0],
+        [0.439216, 0.6, 0.521569, 1.0],
+        [0.6, 0.6, 0.6, 1.0],
+        [0.8, 0.898039, 0.85098, 1.0],
+        [0.8, 0.898039, 0.85098, 1.0],
+        [0.74902, 0.74902, 0.74902, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8328f0b07e783b9e406ba0d0132e6f3b40cfe73e7b330c07f1da726a242b1f3d"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewEffects/clip_shape_outside_its_rect",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "card": [100.0, 100.0, 60.0, 60.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.6, 0.098039, 0.501961, 1.0],
+        [0.6, 0.098039, 0.501961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a177b2cc984016a0c73cd49aa270d49300d6f7b3ca6fa5de9a72e29d57842e94"
+}

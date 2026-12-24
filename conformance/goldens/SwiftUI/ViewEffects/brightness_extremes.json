@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/ViewEffects/brightness_extremes",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "row": [0.0, 0.0, 160.0, 40.0, 160.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.192157, 0.0, 0.584314, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43b94261642e20d60cad21bcd4a7e1df3b4eccc948bc42dba21c3bec7d21cd89"
+}

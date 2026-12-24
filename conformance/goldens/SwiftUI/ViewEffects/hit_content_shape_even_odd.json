@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_content_shape_even_odd",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["ground", "ground", "ground"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c58167b44a21b4a19e3736981513c97f6997cf20aa401620aba068a76dd1cf45"
+}

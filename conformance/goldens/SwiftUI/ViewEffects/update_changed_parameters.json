@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/ViewEffects/update_changed_parameters",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 0.0, 200.0, 120.0, 200.0, 120.0],
+        "leaf": [40.0, 50.0, 40.0, 20.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 0.0, 200.0, 120.0, 200.0, 120.0],
+        "leaf": [36.355265, 45.657081, 53.289471, 28.685838, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "owner": 2
+      }
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 0.0, 200.0, 120.0, 200.0, 120.0],
+        "leaf": [32.502844, 40.742739, 66.994312, 38.514522, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "owner": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0024f05bdb97543150b892417192ac96fe2269348ef6cd0471ba6eca8621e7a"
+}

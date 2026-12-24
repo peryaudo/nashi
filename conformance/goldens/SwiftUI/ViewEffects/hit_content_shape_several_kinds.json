@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_content_shape_several_kinds",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["ground", "ground", "unnamed", "ground", "ground"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "034ba46cb23af356f80fc871f9555a67b100891685a35981cded2c4e84ac5f14"
+}

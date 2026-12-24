@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/ViewEffects/saturation_negative",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "row": [0.0, 0.0, 120.0, 40.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.462745, 0.462745, 0.462745, 1.0],
+        [0.462745, 0.462745, 0.462745, 1.0],
+        [0.784314, 0.392157, 0.196078, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d3c92c582ce250784086c62e16fbd879a5d92cafcaca2bf128d0f4f71d70707"
+}

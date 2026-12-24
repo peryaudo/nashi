@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/ViewEffects/zindex_ties_and_negative",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.098039, 0.501961, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "602fa09569002291ce4348050121b396d8a2b842d923656766968d8ef8f7896a"
+}

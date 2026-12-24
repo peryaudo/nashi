@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/mole_below_terrace",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["unnamed", "bar", "bar", "bar", "unnamed", "unnamed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7df9387cec59a0480b70389a02106934514fd2756bf6ee18af1b802e35535651"
+}

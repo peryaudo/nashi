@@ -1,0 +1,15 @@
+{
+  "probe": "SwiftUI/ViewEffects/geometry_inside_rotation",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "inner": [70.717968, 65.358984, 89.282032, 74.641016, 80.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6fc6a39d4ab95f1edffe041777d9f47d1f50ceb65d775d2c3100d74a558afaa"
+}

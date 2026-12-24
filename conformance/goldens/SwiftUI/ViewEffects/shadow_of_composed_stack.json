@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/ViewEffects/shadow_of_composed_stack",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "group": [80.0, 120.0, 90.0, 90.0, 90.0, 90.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.098039, 0.501961, 1.0],
+        [0.6, 0.101961, 0.498039, 1.0],
+        [0.6, 0.098039, 0.498039, 1.0],
+        [0.6, 0.101961, 0.498039, 1.0],
+        [0.898039, 0.6, 0.098039, 1.0],
+        [0.443137, 0.298039, 0.458824, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b798d0752305017ffd7dd6d678d334f31cda7e5525e68b3f21197d6a0f9836f8"
+}

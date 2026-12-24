@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewEffects/clip_fill_style_even_odd",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "evenOdd": [60.0, 220.0, 100.0, 100.0, 100.0, 100.0],
+        "nonzero": [60.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45a1b413d45a14bca9b74742fe81d52d443d71b6c3bd9dc927efd9078b932f67"
+}

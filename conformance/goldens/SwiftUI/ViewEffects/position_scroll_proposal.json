@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/ViewEffects/position_scroll_proposal",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [85.0, 10.0, 30.0, 12.0, 30.0, 12.0],
+        "child": [-70.0, 39.0, 200.0, 10.0, 200.0, 10.0],
+        "result": [0.0, 0.0, 200.0, 10.0, 200.0, 10.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1547b957ac7ce5c2460f2a5664109803291a9672f38ab7f6aa4cf3099070209e"
+}

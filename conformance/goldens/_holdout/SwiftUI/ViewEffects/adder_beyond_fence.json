@@ -1,0 +1,72 @@
+{
+  "probe": "SwiftUI/ViewEffects/adder_beyond_fence",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 0.0, 200.0, 120.0, 200.0, 120.0],
+        "leaf": [40.0, 50.0, 40.0, 20.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 0.0, 200.0, 120.0, 200.0, 120.0],
+        "leaf": [33.806823, 42.442407, 62.386354, 35.115186, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "owner": 2
+      }
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 0.0, 200.0, 120.0, 200.0, 120.0],
+        "leaf": [40.0, 50.0, 40.0, 20.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "owner": 3
+      }
+    },
+    {
+      "key": "step3Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 0.0, 200.0, 120.0, 200.0, 120.0],
+        "leaf": [33.806823, 42.442407, 62.386354, 35.115186, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step3Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "owner": 4
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "381f2e2e925d8814d66d0b37a8d39522c65a97c7b3aa0871be08f492c1d01641"
+}

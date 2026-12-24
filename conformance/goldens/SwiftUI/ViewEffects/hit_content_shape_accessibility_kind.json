@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_content_shape_accessibility_kind",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["ground", "ground", "unnamed", "ground", "ground"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "032bd312ee4c3acd6388ee38d812969b07f52941f4f25c03f71d8debdadb8d20"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/ViewEffects/saturation_half_and_double",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "row": [0.0, 0.0, 120.0, 40.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.623529, 0.427451, 0.329412, 1.0],
+        [1.0, 0.321569, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bc27ac8bc74eb54f9453674c5b7f5985dc9f4d1923b4b184043eaa0faf76c37"
+}

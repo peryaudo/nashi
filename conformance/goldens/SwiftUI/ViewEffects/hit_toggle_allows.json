@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_toggle_allows",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "owner": 1
+      }
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["unnamed"]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "owner": 2
+      }
+    },
+    {
+      "key": "step1Reached",
+      "kind": "value",
+      "value": ["child"]
+    },
+    {
+      "key": "step2Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "owner": 3
+      }
+    },
+    {
+      "key": "step2Reached",
+      "kind": "value",
+      "value": ["unnamed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66ac4f04a0deeebe1fb6552b6d32b57c54780fc9ef26144abcafe3d6aa5783ae"
+}

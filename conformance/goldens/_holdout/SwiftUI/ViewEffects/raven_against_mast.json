@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/raven_against_mast",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["ground", "ground", "ground", "ground", "ground", "ground", "ground", "ground"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16ac006ba00da1146861d54508535e3ee8488b87aebf5ff6bead13e9ff1a976b"
+}

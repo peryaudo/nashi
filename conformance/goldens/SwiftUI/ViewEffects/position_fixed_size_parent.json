@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/ViewEffects/position_fixed_size_parent",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "child": [55.0, 39.0, 10.0, 10.0, 10.0, 10.0],
+        "fixedParent": [30.0, 0.0, 10.0, 10.0, 10.0, 10.0],
+        "result": [30.0, 0.0, 10.0, 10.0, 10.0, 10.0],
+        "sized": [-30.0, 10.5, 70.0, 25.0, 70.0, 25.0],
+        "sizedParent": [0.0, 18.0, 70.0, 25.0, 70.0, 25.0],
+        "sizedResult": [0.0, 18.0, 70.0, 25.0, 70.0, 25.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f71d5041fc810c7a0854887aceb0857f54771e7598f744619c5f6ef796d98f2"
+}

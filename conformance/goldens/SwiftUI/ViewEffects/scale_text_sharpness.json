@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewEffects/scale_text_sharpness",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stemInked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stemSharp",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32213ccad0b7a0e54c94a31f3f5601f32952cee2eb2cfe5dc56bea5aa60b2e9a"
+}

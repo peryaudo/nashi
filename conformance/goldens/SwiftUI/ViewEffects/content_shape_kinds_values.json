@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewEffects/content_shape_kinds_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [1, 2, 4, 8, 64]
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [true, false, false, false, true]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rawMade",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b402604a7eb1996b459a1290c6afa47cf9853e5450bc3c8dff1575fef11e9a3"
+}

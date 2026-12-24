@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/ViewEffects/bison_across_ford",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.701961, 0.501961, 0.2, 1.0],
+        [0.701961, 0.501961, 0.2, 1.0],
+        [0.098039, 0.098039, 0.6, 1.0],
+        [0.701961, 0.501961, 0.2, 1.0],
+        [0.701961, 0.501961, 0.2, 1.0],
+        [0.098039, 0.098039, 0.6, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f03a9919f54b18b099240d3a0fabdc15164d94fb5e5e1692e79ab4e010d56e23"
+}

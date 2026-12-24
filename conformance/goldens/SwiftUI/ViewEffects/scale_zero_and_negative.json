@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/ViewEffects/scale_zero_and_negative",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "mirrored": [100.0, 200.0, 60.0, 40.0, 60.0, 40.0],
+        "turned": [100.0, 100.0, 60.0, 40.0, 60.0, 40.0],
+        "zero": [100.0, 300.0, 60.0, 40.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.6, 0.098039, 0.501961, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.6, 0.098039, 0.501961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cacf2ffd11c943de51fa82cc59961484aebbccd8367c0f0942034e24b9e28aae"
+}

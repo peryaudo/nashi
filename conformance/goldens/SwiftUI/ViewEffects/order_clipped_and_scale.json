@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/ViewEffects/order_clipped_and_scale",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47c0d9d812e95f3b2462c3f1b1d9cd9e60fc49e1165fe53ad357431b60e2bb6e"
+}

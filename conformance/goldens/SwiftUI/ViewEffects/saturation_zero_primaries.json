@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/ViewEffects/saturation_zero_primaries",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "row": [0.0, 0.0, 200.0, 40.0, 200.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.211765, 0.211765, 1.0],
+        [0.713725, 0.713725, 0.713725, 1.0],
+        [0.070588, 0.070588, 0.070588, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.4, 0.2, 0.701961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c59b2b3f9794147563a05e1735edcc35547d06c991886a338ed3a3a86638303e"
+}

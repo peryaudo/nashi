@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/ViewEffects/color_white_pixels",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.4, 0.4, 1.0],
+        [0.666667, 0.666667, 0.666667, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [0.6, 0.6, 0.6, 1.0],
+        [0.670588, 0.670588, 0.670588, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "459c8c5882318dbc44add356ae84d394e87001d74da5d165a74fda36ecc64b92"
+}

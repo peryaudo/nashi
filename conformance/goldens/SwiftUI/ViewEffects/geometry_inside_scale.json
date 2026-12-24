@@ -1,0 +1,15 @@
+{
+  "probe": "SwiftUI/ViewEffects/geometry_inside_scale",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "inner": [60.0, 100.0, 120.0, 60.0, 80.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7df02e4fb344c6be72342a5d3e9d306838e6b6424dbf1c5a1cfbfbc84f37786"
+}

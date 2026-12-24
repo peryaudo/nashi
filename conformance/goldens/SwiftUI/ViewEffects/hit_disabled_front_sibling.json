@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_disabled_front_sibling",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["behind", "behind", "unnamed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0285dee27b83e2d8fd8b8f8102143541f361b0a0adcb2baca44157187fb2c4d"
+}

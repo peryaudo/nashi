@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/ViewEffects/zindex_applied_twice",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.6, 0.098039, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91e30d4a8dd759f0d493fc57f725e8888d2647e9e89be8bca6ec8693405247c3"
+}

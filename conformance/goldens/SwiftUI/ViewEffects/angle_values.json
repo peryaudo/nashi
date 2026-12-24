@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewEffects/angle_values",
+  "records": [
+    {
+      "key": "degrees",
+      "kind": "value",
+      "value": [0.0, 0.0, 180.0, 90.0, -450.0, 572.957795]
+    },
+    {
+      "key": "radians",
+      "kind": "value",
+      "value": [0.0, 0.0, 3.141593, 1.570796, -7.853982, 10.0]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": 180.0
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5063784fb0b8ced32831ab8f51303a2f9dae3b3f67aef00e8be0a963414d30c7"
+}

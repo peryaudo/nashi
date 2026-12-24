@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/ViewEffects/position_defaults",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "none": [-20.0, -10.0, 40.0, 20.0, 40.0, 20.0],
+        "noneBox": [0.0, 0.0, 100.0, 60.0, 100.0, 60.0],
+        "onlyX": [50.0, 50.0, 40.0, 20.0, 40.0, 20.0],
+        "onlyXBox": [0.0, 60.0, 100.0, 60.0, 100.0, 60.0],
+        "onlyY": [-20.0, 160.0, 40.0, 20.0, 40.0, 20.0],
+        "onlyYBox": [0.0, 120.0, 100.0, 60.0, 100.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07c71ad898ef05ef0064691d14cfd37abe5dfd5f50f75340a587d2a64bba0184"
+}

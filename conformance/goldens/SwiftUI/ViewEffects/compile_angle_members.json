@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewEffects/compile_angle_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d28ced8f4e93f5440d76df9034e4e4f30ae6f8b9cc32a396716a5ebb99d898b"
+}

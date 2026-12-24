@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/ViewEffects/shadow_default_color",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "card": [60.0, 100.0, 60.0, 60.0, 60.0, 60.0],
+        "plain": [60.0, 320.0, 60.0, 60.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.403922, 0.066667, 1.0],
+        [0.898039, 0.6, 0.098039, 1.0],
+        [0.670588, 0.670588, 0.670588, 1.0],
+        [0.898039, 0.6, 0.098039, 1.0],
+        [0.2, 0.6, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2f31f1aea39027b5f970372fda61e6f9d4182480818af0e4d70e26a208ff51d"
+}

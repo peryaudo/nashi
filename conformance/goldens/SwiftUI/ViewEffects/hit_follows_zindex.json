@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_follows_zindex",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["second", "first", "first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4355b465eedfaf80ffa4a2455c08954252a97b7499020924609750e59ec5de6"
+}

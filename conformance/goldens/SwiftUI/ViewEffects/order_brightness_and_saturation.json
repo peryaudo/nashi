@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewEffects/order_brightness_and_saturation",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "row": [0.0, 0.0, 80.0, 40.0, 80.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.713725, 0.654902, 0.831373, 1.0],
+        [0.713725, 0.654902, 0.831373, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6769df9d6237f7f2011ba29d2ddfda6ca9f9cd5bcb9c08e123640d180fbd6f90"
+}

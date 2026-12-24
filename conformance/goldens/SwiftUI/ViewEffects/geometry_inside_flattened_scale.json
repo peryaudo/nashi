@@ -1,0 +1,15 @@
+{
+  "probe": "SwiftUI/ViewEffects/geometry_inside_flattened_scale",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "inner": [180.0, 100.0, 160.0, 0.0, 80.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd3f45de536e5a84cd05fdd0546b0991566cacd8b9d85ce3e21a74ddcfd4bc53"
+}

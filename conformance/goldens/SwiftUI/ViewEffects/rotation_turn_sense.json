@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/ViewEffects/rotation_turn_sense",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "quarter": [100.0, 100.0, 60.0, 60.0, 60.0, 60.0],
+        "tilted": [100.0, 300.0, 100.0, 20.0, 100.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.6, 0.098039, 0.501961, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.6, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "961fdb8c083d64e59f0afe1ae75a5969b125eb65db2c214585dd9676f430fbd6"
+}

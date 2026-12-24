@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_gesture_content_disallowed",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["ground", "ground", "ground"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d355af51ebac61b0057829d1c413243220c78d9092579cd94a125df464f78f1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/skink_toward_kiln",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["pill", "pill", "pill", "pill", "pill", "pill"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b8c54059595042e53cd5f7ebc087949d2291e201b436bfe179b303c41cdc155"
+}

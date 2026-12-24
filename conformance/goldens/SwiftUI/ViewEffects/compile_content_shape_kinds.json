@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewEffects/compile_content_shape_kinds",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef074e444b2a809f0996743d2cb4f54e03b5815a99802e8a58794df10586de1d"
+}

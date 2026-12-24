@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_under_rotation",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["bar", "unnamed", "unnamed", "bar", "bar"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "462497b0b1982e7da44c82923e5581570ff9779f4541ca2728b00f401963abe5"
+}

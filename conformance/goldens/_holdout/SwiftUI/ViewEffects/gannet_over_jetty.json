@@ -1,0 +1,15 @@
+{
+  "probe": "SwiftUI/ViewEffects/gannet_over_jetty",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "inner": [51.36039, 208.912428, 197.989899, 49.497475, 50.0, 90.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a730d3367f5821a539c6ae487fcf9c08427da8ce1267258efc95d1bfae530a2"
+}

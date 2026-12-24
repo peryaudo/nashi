@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/ViewEffects/brightness_positive_mid_color",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "row": [0.0, 0.0, 120.0, 40.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.592157, 0.396078, 0.984314, 1.0],
+        [0.392157, 0.196078, 0.784314, 1.0],
+        [0.992157, 0.796078, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8892fce0191340d52d5403564f9556d8a6892dd4f64471dbabd646813b4a9e26"
+}

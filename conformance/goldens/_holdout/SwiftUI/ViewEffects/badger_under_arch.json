@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/ViewEffects/badger_under_arch",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "a": [56.125, 242.75, 10.75, 14.25, 43.0, 57.0],
+        "neighbor": [196.0, 200.0, 43.0, 57.0, 43.0, 57.0],
+        "shrunk": [40.0, 200.0, 43.0, 57.0, 43.0, 57.0],
+        "stack": [40.0, 200.0, 199.0, 57.0, 199.0, 57.0],
+        "stretched": [92.0, 200.0, 43.0, 57.0, 43.0, 57.0],
+        "turned": [144.0, 200.0, 43.0, 57.0, 43.0, 57.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a65b93a3bbcfcb0ad26850aa552e8994ef90921bb4b54fa484f8a9d3090285d"
+}

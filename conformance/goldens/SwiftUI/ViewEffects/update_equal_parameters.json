@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/ViewEffects/update_equal_parameters",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 0.0, 200.0, 120.0, 200.0, 120.0],
+        "leaf": [35.091616, 44.080922, 57.816768, 31.838156, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 0.0, 200.0, 120.0, 200.0, 120.0],
+        "leaf": [35.091616, 44.080922, 57.816768, 31.838156, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "owner": 2
+      }
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "container": [0.0, 0.0, 200.0, 120.0, 200.0, 120.0],
+        "leaf": [35.091616, 44.080922, 57.816768, 31.838156, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "owner": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5dfd496da4118455432113d768950c5a527e249ff2e927014213e594bda8aed"
+}

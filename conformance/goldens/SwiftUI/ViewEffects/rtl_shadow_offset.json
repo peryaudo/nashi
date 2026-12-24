@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewEffects/rtl_shadow_offset",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "card": [282.0, 100.0, 60.0, 40.0, 60.0, 40.0],
+        "padded": [282.0, 0.0, 120.0, 140.0, 120.0, 140.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.6, 0.098039, 0.498039, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4ca11e7e458dd2b7d283f6e961d0ace32096e7e71bf2ee1f2034c08b4f60e69"
+}

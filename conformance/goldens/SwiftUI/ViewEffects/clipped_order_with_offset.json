@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewEffects/clipped_order_with_offset",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [60.0, 100.0, 60.0, 40.0, 60.0, 40.0],
+        "before": [60.0, 220.0, 60.0, 40.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.6, 0.098039, 0.501961, 1.0],
+        [0.6, 0.098039, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c941cee278f9d13ef1bf0609c2dbc032495158f300da08ac17a090e754b7b0e6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewEffects/compile_view_effect_modifiers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92f24a82bc3730ff618c98843aec4628ba7d5085db14e552e2bdfbf447f15b99"
+}

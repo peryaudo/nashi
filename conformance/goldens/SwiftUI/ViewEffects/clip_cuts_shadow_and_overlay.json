@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/ViewEffects/clip_cuts_shadow_and_overlay",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "inside": [60.0, 100.0, 60.0, 40.0, 60.0, 40.0],
+        "outside": [60.0, 220.0, 60.0, 40.0, 60.0, 40.0],
+        "shaped": [60.0, 340.0, 60.0, 40.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.6, 0.101961, 0.501961, 1.0],
+        [0.898039, 0.6, 0.098039, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.6, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "468e70f1d3bc20d826165172898472ef3990998b681c20e10b66bb6e3c13f2e4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/puffin_outside_harbor",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["behind", "behind", "unnamed", "unnamed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1ed887743674af3c1fee79b79faa59944f55dca1a35b133cdef88da9a2bb209"
+}

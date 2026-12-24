@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/ViewEffects/zindex_through_custom_view_and_padding",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12f48c4ecd58e295dde89beaa1b9d82d094f40ea494d6a3dcab158560d3209b1"
+}

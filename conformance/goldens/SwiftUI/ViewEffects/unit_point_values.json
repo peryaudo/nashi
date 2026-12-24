@@ -1,0 +1,36 @@
+{
+  "probe": "SwiftUI/ViewEffects/unit_point_values",
+  "records": [
+    {
+      "key": "points",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0],
+        [0.5, 0.5],
+        [0.0, 0.5],
+        [1.0, 0.5],
+        [0.5, 0.0],
+        [0.5, 1.0],
+        [0.0, 0.0],
+        [1.0, 0.0],
+        [0.0, 1.0],
+        [1.0, 1.0],
+        [-0.5, 2.0]
+      ]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56364033675fc5b1d4ed1e5027d0b9b61f4fabcf78f4e5c09672ae3a9d99870b"
+}

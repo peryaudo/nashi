@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/ViewEffects/weasel_along_hedge",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "before": [30.0, 132.0, 22.0, 36.0, 22.0, 36.0],
+        "child": [108.0, 43.0, 10.0, 120.0, 10.0, 120.0],
+        "result": [56.0, 90.0, 10.0, 120.0, 10.0, 120.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44e736080c53f06aaaaafa81e700cb0c86447b65e585f2c5b57ddae0eca29bae"
+}

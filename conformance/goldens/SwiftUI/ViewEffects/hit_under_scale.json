@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_under_scale",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["grown", "grown", "grown", "unnamed", "shrunk", "unnamed", "unnamed"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d545805a8e0e804b530f5a372899bd3b10ae313d034942611dc1b319deb9b6a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewEffects/hit_clipped_overflow",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Reached",
+      "kind": "value",
+      "value": ["clipped", "clipped", "clipped", "clipped", "loose", "loose"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fdb6baaef8abef46e2a01a855181be10ae65caf030d983c3a7c9887cd0d46f0"
+}
