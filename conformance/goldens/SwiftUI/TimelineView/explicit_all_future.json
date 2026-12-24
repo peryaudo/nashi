@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/explicit_all_future",
+  "records": [
+    {
+      "key": "at mount",
+      "kind": "value",
+      "value": ["0.35"]
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["0.35"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a34b4ba1667845cb244239e4def2257b9a85e2f3a3002f4703a7cc4dad26594"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/periodic_entries_degenerate_interval",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN"]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": [20.0, 10.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63af7f74b996158967c48016e7b0fc5f787fa6e983c789f54502425e0f0435bd"
+}

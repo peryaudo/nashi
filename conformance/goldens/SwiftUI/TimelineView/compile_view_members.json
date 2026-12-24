@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TimelineView/compile_view_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1818c6d4fd4ca59abc917140d58b36e265613a60b9642647b8580a21f1ddf5d1"
+}

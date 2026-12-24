@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/upcoming_moments_wait_with_current",
+  "records": [
+    {
+      "key": "at mount",
+      "kind": "value",
+      "value": ["0.4"]
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["0.4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f77ba102b24bd01f43d6d621d23f7090ec0f392311065ac93cf6b78ba645a33f"
+}

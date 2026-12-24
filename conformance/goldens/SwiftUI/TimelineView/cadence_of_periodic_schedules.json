@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TimelineView/cadence_of_periodic_schedules",
+  "records": [
+    {
+      "key": "half",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "thirty",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": ["minutes false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b0805b1ef875645c610de8e92f990233284e4879f2fc6b227daffd9144cd817"
+}

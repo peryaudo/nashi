@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TimelineView/custom_schedule_calls",
+  "records": [
+    {
+      "key": "calls at mount",
+      "kind": "value",
+      "value": ["entries normal current"]
+    },
+    {
+      "key": "pulls are few",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pulls at mount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "calls after equal schedule",
+      "kind": "value",
+      "value": ["entries normal current"]
+    },
+    {
+      "key": "calls after different schedule",
+      "kind": "value",
+      "value": ["entries normal current", "entries normal current"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b793d6c64b7f534683d8e5e3de7b559a4b9bfe3927744055bcdc399f5424893"
+}

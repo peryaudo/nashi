@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/animation_entries_tiny_interval",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "millisecond",
+      "kind": "value",
+      "value": [0.0, 0.001, 0.002, 0.003]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11f8bba945459c4950427fd287d04cbb28b7ddbaeeb3b435518fe64f24214139"
+}

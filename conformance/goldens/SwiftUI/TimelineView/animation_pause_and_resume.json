@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TimelineView/animation_pause_and_resume",
+  "records": [
+    {
+      "key": "advanced while paused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shown date after pause write",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "advanced after resume",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first resumed date is new",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "724550cff03d556fb2293e7d54af18f6cb53620f345e0ed4fc164de856b4e1f5"
+}

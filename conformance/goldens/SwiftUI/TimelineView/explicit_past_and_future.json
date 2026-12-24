@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/explicit_past_and_future",
+  "records": [
+    {
+      "key": "at mount",
+      "kind": "value",
+      "value": ["-10.0"]
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["-10.0", "0.35"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f09e6bc3d7c07c7e3685e66671540d3d06a210e23551b950c268c735de33c1ff"
+}

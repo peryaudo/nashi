@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/explicit_entries_unchanged",
+  "records": [
+    {
+      "key": "normal",
+      "kind": "value",
+      "value": [30.0, -10.0, 20.0, 20.0, 5.0]
+    },
+    {
+      "key": "late start",
+      "kind": "value",
+      "value": [30.0, -10.0, 20.0, 20.0, 5.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d16589e2bc4a2fb7d20c83ad5cdb857ac3d225d7a0b44ca1368ac8912aba1cce"
+}

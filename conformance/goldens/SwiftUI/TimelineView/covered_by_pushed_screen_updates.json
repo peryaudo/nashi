@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/covered_by_pushed_screen_updates",
+  "records": [
+    {
+      "key": "advanced while covered",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pushed screen appeared",
+      "kind": "value",
+      "value": ["destination"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0c04ece722fbe275914d52c8fb042b6a4e3d337f03ed3a7d7399d722d1a2a2f"
+}

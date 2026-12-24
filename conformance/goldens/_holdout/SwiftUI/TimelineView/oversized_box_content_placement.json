@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/oversized_box_content_placement",
+  "records": [
+    {
+      "key": "content size",
+      "kind": "geometry",
+      "value": [64.0, 36.0]
+    },
+    {
+      "key": "two children size",
+      "kind": "geometry",
+      "value": [64.0, 92.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21a95bd70f92111eeb32f92b6b684bdc4202cd5f2bc458fef61335a12fa27e83"
+}

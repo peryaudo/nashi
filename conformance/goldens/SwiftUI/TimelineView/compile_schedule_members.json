@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TimelineView/compile_schedule_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51e296c56e12d26d053ad6f182c71d3e718c13b191c5c911e7e701f921181b8e"
+}

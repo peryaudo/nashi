@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/animation_paused_mount",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["current"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b5f6be0577a551320bba43d404c214b495d8e6e7c817800ffd1d3d7537f4e86"
+}

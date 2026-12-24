@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/earlier_moments_show_newest_one",
+  "records": [
+    {
+      "key": "at mount",
+      "kind": "value",
+      "value": ["-45.0"]
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["-45.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f28b8cc81498c3889b79a6ee5be8419b8ddf96e6be926bc8df0998c0c7e8d863"
+}

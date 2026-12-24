@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/periodic_entries_before_start",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [-30.0, -20.0, -10.0, 0.0]
+    },
+    {
+      "key": "earlier boundary",
+      "kind": "value",
+      "value": [-30.0, -20.0, -10.0, 0.0]
+    },
+    {
+      "key": "later boundary",
+      "kind": "value",
+      "value": [30.0, 40.0, 50.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76539b0e056489e1b56587b457d2928def227ec719e90e971522f86c27ee3919"
+}

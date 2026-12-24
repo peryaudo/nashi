@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/covered_by_sheet_updates",
+  "records": [
+    {
+      "key": "sheet presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "advanced while covered",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24957cb0cacd49cdd75c768a15947f57d697f523d3b9f33c293f62bd88f74542"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/anchored_grid_lookup_between_marks",
+  "records": [
+    {
+      "key": "ahead",
+      "kind": "value",
+      "value": [49.0, 56.0, 63.0, 70.0]
+    },
+    {
+      "key": "behind",
+      "kind": "value",
+      "value": [-49.0, -42.0, -35.0, -28.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4018b7cdf1ddb21ae141a29ead872a51fbc4991fdad5b6cdb7e4ade162c6564"
+}

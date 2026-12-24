@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/periodic_update_lateness",
+  "records": [
+    {
+      "key": "some",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "not early",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "within a tenth",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4c5337b51ca2bbdcbed8e2cb044fa46543167fe712189048c0d62173d751b53"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/animation_entries_from_start",
+  "records": [
+    {
+      "key": "no interval",
+      "kind": "value",
+      "value": [0.0, 0.008333, 0.016667, 0.025, 0.033333]
+    },
+    {
+      "key": "half second",
+      "kind": "value",
+      "value": [0.0, 0.5, 1.0, 1.5, 2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a177dafd98df8c9739d28c298115cd1c15bd388df7f23d1d3e10052f439f45af"
+}

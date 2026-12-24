@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/explicit_unordered_past",
+  "records": [
+    {
+      "key": "at mount",
+      "kind": "value",
+      "value": ["-20.0"]
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["-20.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17671971d59e4711cc0d3d1a46cfaff166d33c692967e5d9d4eb4eb5d5c9ff13"
+}

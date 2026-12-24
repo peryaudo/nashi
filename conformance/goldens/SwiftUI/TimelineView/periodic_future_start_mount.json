@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/periodic_future_start_mount",
+  "records": [
+    {
+      "key": "before start",
+      "kind": "value",
+      "value": ["current"]
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["current", "0.4", "0.6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc78ab12d273ad6c3f6dd4aaf380750bd610428d261f00d061426b660d9b941f"
+}

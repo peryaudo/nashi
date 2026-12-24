@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TimelineView/every_minute_entries_rounding",
+  "records": [
+    {
+      "key": "case 0",
+      "kind": "value",
+      "value": [600000000.0, 600000060.0, 600000120.0]
+    },
+    {
+      "key": "case 1",
+      "kind": "value",
+      "value": [600000000.0, 600000060.0, 600000120.0]
+    },
+    {
+      "key": "case 2",
+      "kind": "value",
+      "value": [600000000.0, 600000060.0, 600000120.0]
+    },
+    {
+      "key": "case 3",
+      "kind": "value",
+      "value": [-120.0, -60.0, 0.0]
+    },
+    {
+      "key": "case 4",
+      "kind": "value",
+      "value": [-120.0, -60.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7044d7e07c580d5e16c69b8ed0aed35dfbed48856d8dc8f1f10824daa708d384"
+}

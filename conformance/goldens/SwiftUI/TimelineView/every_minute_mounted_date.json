@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/every_minute_mounted_date",
+  "records": [
+    {
+      "key": "whole minute",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "within the last minute",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae2884112a21b661f68099881d88b0208f21fe78a6b0810a1c041346618cfdab"
+}

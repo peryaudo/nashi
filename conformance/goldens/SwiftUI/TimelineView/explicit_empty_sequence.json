@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/explicit_empty_sequence",
+  "records": [
+    {
+      "key": "at mount",
+      "kind": "value",
+      "value": ["current"]
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["current"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb398ac2c5badd091fe428cd8b22aa31f7d19428b22d91fe35c686dc69b898fe"
+}

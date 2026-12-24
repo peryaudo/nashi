@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/frozen_motion_single_draw",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["current"]
+    },
+    {
+      "key": "cadences",
+      "kind": "value",
+      "value": ["minutes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63adc3412f68b0b6e8eab0994218a872e4522a8c77c5a212e82877d94471a915"
+}

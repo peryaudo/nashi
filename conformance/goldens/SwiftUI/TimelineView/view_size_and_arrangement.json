@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TimelineView/view_size_and_arrangement",
+  "records": [
+    {
+      "key": "fixed content size",
+      "kind": "geometry",
+      "value": [40.0, 20.0]
+    },
+    {
+      "key": "flexible content size",
+      "kind": "geometry",
+      "value": [300.0, 200.0]
+    },
+    {
+      "key": "timeline",
+      "kind": "geometry",
+      "value": [80.0, 31.0, 40.0, 38.0]
+    },
+    {
+      "key": "first",
+      "kind": "geometry",
+      "value": [80.0, 31.0, 40.0, 20.0]
+    },
+    {
+      "key": "second",
+      "kind": "geometry",
+      "value": [85.0, 59.0, 30.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6953b00ae4c5494d7c3de1aea26814eb1ba01b47e6396150121238ac6b35061f"
+}

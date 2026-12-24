@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/hidden_view_updates",
+  "records": [
+    {
+      "key": "ran at mount",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "advanced while hidden",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86f4862d34350ea5faf53847160076c975cf56ea8e116522476333875309bf18"
+}

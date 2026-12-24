@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/periodic_entries_exact_dates",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1001
+    },
+    {
+      "key": "equals multiple",
+      "kind": "value",
+      "value": [true, false, false, false, false, false]
+    },
+    {
+      "key": "equals running sum",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4efda61826ac173a4b3f451f3d847531d4a3510bd09a7d2359b0d7900c3e6274"
+}

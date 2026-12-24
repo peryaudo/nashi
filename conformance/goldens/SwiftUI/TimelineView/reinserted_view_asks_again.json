@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/reinserted_view_asks_again",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["entries normal current", "entries normal current"]
+    },
+    {
+      "key": "first date is new",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48166b5393b704be4eb4f8228b232911dcc50370fcd9b77d704f7f72a6629dd2"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/stepped_motion_dates_from_anchor",
+  "records": [
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": [0.0, 0.25, 0.5, 0.75, 1.0]
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": [0.0, 3.0, 6.0, 9.0, 12.0]
+    },
+    {
+      "key": "tiny",
+      "kind": "value",
+      "value": [0.0, 0.004, 0.008, 0.012, 0.016]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdbe2b1a1c3043433ba7da3e064969b4767a68f9313663d8a21731ee42be4509"
+}

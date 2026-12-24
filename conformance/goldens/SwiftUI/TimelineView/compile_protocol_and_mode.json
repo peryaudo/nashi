@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TimelineView/compile_protocol_and_mode",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1895d91f68fd25875e4bb03da15d01c0b8c86845e840385e6cc8b866e02155ac"
+}

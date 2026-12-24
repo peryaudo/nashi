@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/explicit_simultaneous_entries",
+  "records": [
+    {
+      "key": "at mount",
+      "kind": "value",
+      "value": ["-10.0"]
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["-10.0", "0.3002"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b162a376b970971fca81c38bf2084a351163718cb7f829906539c44f485ed83"
+}

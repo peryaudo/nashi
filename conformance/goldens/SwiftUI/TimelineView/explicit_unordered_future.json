@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/explicit_unordered_future",
+  "records": [
+    {
+      "key": "at mount",
+      "kind": "value",
+      "value": ["0.5"]
+    },
+    {
+      "key": "dates",
+      "kind": "value",
+      "value": ["0.5", "0.3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b4e91fbfeb4b02f8afac7e4031ce86ac8a9c3ac716234df82ea04807c6c5197"
+}

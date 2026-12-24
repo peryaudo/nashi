@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/state_change_between_entries",
+  "records": [
+    {
+      "key": "ran again",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dates after write",
+      "kind": "value",
+      "value": ["-5.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d9daf9d4ea0dbd09f4d33d2b217cac66a233a6976b5579340f681ddbfeacc4f"
+}

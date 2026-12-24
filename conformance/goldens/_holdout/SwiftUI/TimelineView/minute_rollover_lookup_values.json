@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/minute_rollover_lookup_values",
+  "records": [
+    {
+      "key": "case 0",
+      "kind": "value",
+      "value": [720000120.0, 720000180.0, 720000240.0, 720000300.0]
+    },
+    {
+      "key": "case 1",
+      "kind": "value",
+      "value": [720000180.0, 720000240.0, 720000300.0, 720000360.0]
+    },
+    {
+      "key": "case 2",
+      "kind": "value",
+      "value": [-31622460.0, -31622400.0, -31622340.0, -31622280.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63ff51d8d5335de23d69c3e0eb8280fb237c754722cf24dea809d38d218aa00f"
+}

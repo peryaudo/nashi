@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/removed_view_stops_iterating",
+  "records": [
+    {
+      "key": "ticked while shown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "content runs after removal",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "iterator pulls after removal",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd669ddff97a7a7e7822710f60567b6e9b3841bd247ebc619133ea7d6acad692"
+}

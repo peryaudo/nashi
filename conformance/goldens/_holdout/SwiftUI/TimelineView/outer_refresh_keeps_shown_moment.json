@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/outer_refresh_keeps_shown_moment",
+  "records": [
+    {
+      "key": "content ran again",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same moment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cadences",
+      "kind": "value",
+      "value": ["minutes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afe1031e5658a86db526bc1759419097128fa618b722ae4bef9fd168372de3c2"
+}

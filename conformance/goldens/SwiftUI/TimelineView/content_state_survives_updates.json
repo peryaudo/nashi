@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/content_state_survives_updates",
+  "records": [
+    {
+      "key": "state values",
+      "kind": "value",
+      "value": ["0", "7"]
+    },
+    {
+      "key": "lifecycle",
+      "kind": "value",
+      "value": ["appear"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5959ce8a3a8d5fbdef04feed0f46d96632abe4fc9d2498557c040ecbbd3699f7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/animation_entries_paused",
+  "records": [
+    {
+      "key": "no interval",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc138aee40a2d1bbee4af44797dfecbf42ac40372c24ccd4f64a3659db549e10"
+}

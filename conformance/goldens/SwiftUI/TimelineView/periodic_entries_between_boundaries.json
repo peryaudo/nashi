@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/periodic_entries_between_boundaries",
+  "records": [
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [30.0, 40.0, 50.0, 60.0]
+    },
+    {
+      "key": "at start",
+      "kind": "value",
+      "value": [0.0, 10.0, 20.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "358aa16b8dc5f814f27e2053f4d7b3ee0e67fe6bf80722e18bc3ab77e9d9d103"
+}
