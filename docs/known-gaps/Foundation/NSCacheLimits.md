@@ -5,6 +5,7 @@
 declared, so a cache tells no object to discard its content. The cache does not respond to
 memory pressure.
 
-Open, not verified against the oracle: the probes of the area have no goldens yet, and have not
-been built. The rules they are to decide are listed under "Unspecified" in
-`docs/spec/Foundation/NSCacheLimits.md`.
+Open, not verified against the oracle: `compile_members`, `delegate_during_eviction` and
+`delegate_during_removal` have no golden yet. Reading the cache from inside
+`cache(_:willEvictObject:)` ended the simulator's process ("Ended the process" in
+`docs/spec/Foundation/NSCacheLimits.md`), so no probe records what it answers.

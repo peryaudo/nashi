@@ -3,7 +3,7 @@
 import Foundation
 import ProbeKit
 
-private func bind(_ cache: NSCache<NSString, NSString>, _ key: NSString,
+private func useEveryMember(_ cache: NSCache<NSString, NSString>, _ key: NSString,
                   _ delegate: any NSCacheDelegate) {
     let _: NSCache<NSString, NSString> = NSCache()
     let _: String = cache.name
@@ -25,6 +25,6 @@ private func bind(_ cache: NSCache<NSString, NSString>, _ key: NSString,
 }
 
 func probe_Foundation_NSCacheLimits_compile_members(_ r: Recorder) {
-    _ = bind
+    _ = useEveryMember
     r.record("compiled", true)
 }

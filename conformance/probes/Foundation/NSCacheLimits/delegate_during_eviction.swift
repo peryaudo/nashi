@@ -12,13 +12,10 @@ private final class Look: NSObject, NSCacheDelegate {
     var mine: NSCache<NSString, Item>?
     var same: [Bool] = []
     var names: [String] = []
-    var answers: [String] = []
     func cache(_ cache: NSCache<AnyObject, AnyObject>, willEvictObject obj: Any) {
-        guard let item = obj as? Item else { return }
+        guard obj is Item else { return }
         same.append((cache as AnyObject) === mine)
         names.append(cache.name)
-        let held = cache.object(forKey: item.label as NSString) as? Item
-        answers.append(held?.label ?? "nil")
     }
 }
 
@@ -33,7 +30,6 @@ func probe_Foundation_NSCacheLimits_delegate_during_eviction(_ r: Recorder) {
     cache.setObject(Item("b"), forKey: "b")
     r.record("same_cache", look.same)
     r.record("name", look.names)
-    r.record("answer", look.answers)
     look.mine = nil
     withExtendedLifetime(look) {}
 }
