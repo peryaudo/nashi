@@ -59,6 +59,8 @@ style and by 0.286 in the dark one (`drawn_stacked_sheets_*`, `swiftui_sheet_ove
 ## In the target
 
 - The level is that of the nearest presented controller's view or sheet at or above a view, else base. A controller that becomes a window's root or another's child drops the level of an earlier presentation; no probe asks what iOS does there.
+- A SwiftUI view that a full-screen cover takes out of the window goes on following its state, so that the cover is updated and closed from there; no probe asks what such a view evaluates on iOS.
+- A child of the root that defines a context, or has such an ancestor below the root, traps when it asks for a current-context presentation.
 - `currentContext` and `overCurrentContext` are presented from the window's root alone, where the root is the context whatever `definesPresentationContext` holds: they then cover as `fullScreen` and `overFullScreen` do. From a presented controller they trap.
 
 ## How to observe

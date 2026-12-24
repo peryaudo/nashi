@@ -168,7 +168,9 @@ internal struct SafeArea {
             MainActor.assumeIsolated {
                 guard let self else { return }
                 self.layoutScheduled = false
-                self.host?.window?.layoutIfNeeded()
+                guard let host = self.host else { return }
+                if let window = host.window { window.layoutIfNeeded() }
+                else if nashiIsUnderCover(host) { host.layoutIfNeeded() }
             }
         }
     }
@@ -930,14 +932,22 @@ private final class UnresolvedBlurLayer: CALayer {
         setNeedsLayout()
         engine.environmentActions.moved(engine)
     }
+    // Where the content was last laid out in the window, kept for the time a cover lies over it.
+    private var windowRect: CGRect?
     override func layoutSubviews() {
-        guard let window else { return }
+        // A covered view goes on following its state: the cover is closed and updated from here.
+        guard let window else {
+            if let windowRect, nashiIsUnderCover(self) { engine.render(root, in: windowRect) }
+            return
+        }
         let safe = safeAreaInsets
         let bottom = max(safe.bottom, engine.keyboardOverlap(convert(bounds, to: window)))
         let rect = CGRect(x: safe.left, y: safe.top,
                           width: max(0, bounds.width - safe.left - safe.right),
                           height: max(0, bounds.height - safe.top - bottom))
-        engine.render(root, in: convert(rect, to: window))
+        let placed = convert(rect, to: window)
+        windowRect = placed
+        engine.render(root, in: placed)
     }
 }
 
@@ -948,6 +958,10 @@ private func nashiAccessibilityClientArrived() -> Bool
 @_silgen_name("_NashiKeepDirection")
 @MainActor
 private func nashiKeepDirection(_ view: UIView)
+
+@_silgen_name("_NashiIsUnderCover")
+@MainActor
+private func nashiIsUnderCover(_ view: UIView) -> Bool
 
 @_silgen_name("_NashiIsElevated")
 @MainActor

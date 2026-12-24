@@ -171,7 +171,8 @@ extension ViewNode {
     var sheetContentChanged: Bool { observedReads.changed(at: "sheet") }
 
     func sheetContent<Content: View>(_ content: () -> Content) -> AnyView {
-        AnyView(observing("sheet", content))
+        // The state the closure reads is the presenter's, so that a change of it reaches the content.
+        AnyView(EvaluationContext.evaluate(on: self) { observing("sheet", content) })
     }
 
     func destinationChanged(_ key: AnyHashable) -> Bool { observedReads.changed(at: key) }

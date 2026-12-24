@@ -175,6 +175,11 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         let target = viewControllerToPresent
         precondition(self !== target && target.parent == nil, "Invalid presentation hierarchy")
         if let parent {
+            // Below the root, a controller that defines a context would be covered alone.
+            let style = target.modalPresentationStyle
+            if definesPresentationContext && (style == .currentContext || style == .overCurrentContext) {
+                nashiUnimplemented("UIViewController.present(_:animated:completion:)")
+            }
             parent.present(target, animated: flag, completion: completion)
             return
         }

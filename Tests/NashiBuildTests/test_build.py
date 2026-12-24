@@ -4657,6 +4657,25 @@ precondition(germanSize.width > englishSize.width)
             finally:
                 os.kill(pid, signal.SIGKILL)
 
+    def test_cover_closes_and_updates_and_a_child_context_traps(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-elevated-cover-") as scratch:
+            executable = Path(scratch) / "elevated-cover"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "ElevatedLevelCover.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            for style in ("current", "over"):
+                with self.subTest(style):
+                    trapped = subprocess.run([executable, style], capture_output=True, text=True, timeout=HANG_LIMIT)
+                    self.assertLess(trapped.returncode, 0, trapped.stderr)
+                    self.assertIn("unimplemented API reached: UIViewController.present(_:animated:completion:) "
+                                  "(declared at", trapped.stderr)
+
     def test_presented_content_in_the_picture_of_a_session(self):
         with tempfile.TemporaryDirectory(prefix="nashi-elevated-picture-") as scratch:
             executable = Path(scratch) / "elevated-picture"
