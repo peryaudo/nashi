@@ -30376,6 +30376,1331 @@
       "area": "SwiftUI/TextFields",
       "compileProbe": "SwiftUI/TextFields/trigger_and_axis_values",
       "note": "The member has no page under SubmitTriggers; the page is that of the RawRepresentable requirement. The oracle records Int as the raw type."
+    },
+    {
+      "name": "View.listRowInsets(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func listRowInsets(_ insets: EdgeInsets?) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/listrowinsets(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.listRowInsets(_:_:)",
+      "kind": "method",
+      "declaration": "nonisolated func listRowInsets(_ edges: Edge.Set = .all, _ length: CGFloat?) -> some View",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/listrowinsets(_:_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.listRowBackground(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func listRowBackground<V>(_ view: V?) -> some View where V : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/listrowbackground(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.listRowSeparator(_:edges:)",
+      "kind": "method",
+      "declaration": "nonisolated func listRowSeparator(_ visibility: Visibility, edges: VerticalEdge.Set = .all) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/listrowseparator(_:edges:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.listRowSeparatorTint(_:edges:)",
+      "kind": "method",
+      "declaration": "nonisolated func listRowSeparatorTint(_ color: Color?, edges: VerticalEdge.Set = .all) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/listrowseparatortint(_:edges:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.scrollContentBackground(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func scrollContentBackground(_ visibility: Visibility) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scrollcontentbackground(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.contentMargins(_:for:)",
+      "kind": "method",
+      "declaration": "nonisolated func contentMargins(_ length: CGFloat, for placement: ContentMarginPlacement = .automatic) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/contentmargins(_:for:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.contentMargins(_:_:for:)",
+      "kind": "method",
+      "declaration": "nonisolated func contentMargins(_ edges: Edge.Set = .all, _ insets: EdgeInsets, for placement: ContentMarginPlacement = .automatic) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/contentmargins(_:_:for:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.contentMargins(_:_:for:)",
+      "kind": "method",
+      "declaration": "nonisolated func contentMargins(_ edges: Edge.Set = .all, _ length: CGFloat?, for placement: ContentMarginPlacement = .automatic) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/contentmargins(_:_:for:)-1lt8b",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "DynamicViewContent",
+      "kind": "protocol",
+      "declaration": "protocol DynamicViewContent<Data> : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent",
+      "area": "SwiftUI/DynamicViewContent",
+      "compileProbe": null,
+      "membersTranscribed": false
+    },
+    {
+      "name": "DynamicViewContent.Data",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Data : Collection",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent/data-swift.associatedtype",
+      "area": "SwiftUI/DynamicViewContent",
+      "compileProbe": null
+    },
+    {
+      "name": "DynamicViewContent.data",
+      "kind": "property",
+      "declaration": "var data: Self.Data { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent/data-swift.property",
+      "area": "SwiftUI/DynamicViewContent",
+      "compileProbe": null
+    },
+    {
+      "name": "DynamicViewContent.onDelete(perform:)",
+      "kind": "method",
+      "declaration": "nonisolated func onDelete(perform action: Optional<(IndexSet) -> Void>) -> some DynamicViewContent",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent/ondelete(perform:)",
+      "area": "SwiftUI/DynamicViewContent",
+      "compileProbe": null
+    },
+    {
+      "name": "DynamicViewContent.onMove(perform:)",
+      "kind": "method",
+      "declaration": "nonisolated func onMove(perform action: Optional<(IndexSet, Int) -> Void>) -> some DynamicViewContent",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent/onmove(perform:)",
+      "area": "SwiftUI/DynamicViewContent",
+      "compileProbe": null
+    },
+    {
+      "name": "ForEach:DynamicViewContent",
+      "kind": "conformance",
+      "declaration": "extension ForEach : DynamicViewContent",
+      "where": "Data : RandomAccessCollection, ID : Hashable, Content : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/foreach",
+      "area": "SwiftUI/ForEach",
+      "compileProbe": null
+    },
+    {
+      "name": "ModifiedContent:DynamicViewContent",
+      "kind": "conformance",
+      "declaration": "extension ModifiedContent : DynamicViewContent",
+      "where": "Content : DynamicViewContent, Modifier : ViewModifier",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent",
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": null
+    },
+    {
+      "name": "ModifiedContent.data",
+      "kind": "property",
+      "declaration": "var data: Content.Data { get }",
+      "where": "Content : DynamicViewContent, Modifier : ViewModifier",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent/data-swift.property",
+      "area": "SwiftUI/ModifiedContent",
+      "compileProbe": null,
+      "requirementOf": "DynamicViewContent"
+    },
+    {
+      "name": "Section.init(content:footer:)",
+      "kind": "init",
+      "declaration": "init(@ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer)",
+      "where": "Parent == EmptyView, Content : View, Footer : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/section/init(content:footer:)",
+      "area": "SwiftUI/Section",
+      "compileProbe": null
+    },
+    {
+      "name": "Section.init(content:header:footer:)",
+      "kind": "init",
+      "declaration": "init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent, @ViewBuilder footer: () -> Footer)",
+      "where": "Parent : View, Content : View, Footer : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/section/init(content:header:footer:)",
+      "area": "SwiftUI/Section",
+      "compileProbe": null
+    },
+    {
+      "name": "Section.init(header:footer:content:)",
+      "kind": "init",
+      "declaration": "init(header: Parent, footer: Footer, @ViewBuilder content: () -> Content)",
+      "where": "Parent : View, Content : View, Footer : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/section/init(header:footer:content:)",
+      "area": "SwiftUI/Section",
+      "compileProbe": null
+    },
+    {
+      "name": "Section.init(footer:content:)",
+      "kind": "init",
+      "declaration": "init(footer: Footer, @ViewBuilder content: () -> Content)",
+      "where": "Parent == EmptyView, Content : View, Footer : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/section/init(footer:content:)",
+      "area": "SwiftUI/Section",
+      "compileProbe": null
+    },
+    {
+      "name": "MutableCollection.move(fromOffsets:toOffset:)",
+      "kind": "method",
+      "declaration": "mutating func move(fromOffsets source: IndexSet, toOffset destination: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/mutablecollection/move(fromoffsets:tooffset:)",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "RangeReplaceableCollection.remove(atOffsets:)",
+      "kind": "method",
+      "declaration": "mutating func remove(atOffsets offsets: IndexSet)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rangereplaceablecollection/remove(atoffsets:)",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge",
+      "kind": "enum",
+      "declaration": "@frozen enum VerticalEdge",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "VerticalEdge.top",
+      "kind": "case",
+      "declaration": "case top",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/top",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.bottom",
+      "kind": "case",
+      "declaration": "case bottom",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/bottom",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.RawValue",
+      "kind": "typealias",
+      "declaration": "typealias RawValue = Int8",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable",
+      "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
+    },
+    {
+      "name": "VerticalEdge.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int8 { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable",
+      "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
+    },
+    {
+      "name": "VerticalEdge.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int8)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable",
+      "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
+    },
+    {
+      "name": "VerticalEdge.AllCases",
+      "kind": "typealias",
+      "declaration": "typealias AllCases = [VerticalEdge]",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "requirementOf": "CaseIterable"
+    },
+    {
+      "name": "VerticalEdge.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: [VerticalEdge] { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "requirementOf": "CaseIterable"
+    },
+    {
+      "name": "VerticalEdge:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge:CaseIterable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge : CaseIterable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge:Decodable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge : Decodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge:Encodable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge : Encodable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge:Equatable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge:Hashable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge:Sendable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set",
+      "kind": "struct",
+      "declaration": "@frozen struct Set",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "VerticalEdge.Set.top",
+      "kind": "property",
+      "declaration": "static let top: VerticalEdge.Set",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set/top",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set.bottom",
+      "kind": "property",
+      "declaration": "static let bottom: VerticalEdge.Set",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set/bottom",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set.all",
+      "kind": "property",
+      "declaration": "static let all: VerticalEdge.Set",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set/all",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ e: VerticalEdge)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set/init(_:)",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set.RawValue",
+      "kind": "typealias",
+      "declaration": "typealias RawValue = Int8",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable",
+      "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
+    },
+    {
+      "name": "VerticalEdge.Set.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int8 { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable",
+      "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
+    },
+    {
+      "name": "VerticalEdge.Set.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int8)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "requirementOf": "OptionSet",
+      "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
+    },
+    {
+      "name": "VerticalEdge.Set:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge.Set : BitwiseCopyable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set:Equatable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge.Set : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge.Set : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge.Set : OptionSet",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge.Set : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set:Sendable",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge.Set : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge.Set : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalEdge.Set:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension VerticalEdge.Set : SetAlgebra",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "ContentMarginPlacement",
+      "kind": "struct",
+      "declaration": "struct ContentMarginPlacement",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentmarginplacement",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "ContentMarginPlacement.automatic",
+      "kind": "property",
+      "declaration": "static var automatic: ContentMarginPlacement { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentmarginplacement/automatic",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "ContentMarginPlacement.scrollContent",
+      "kind": "property",
+      "declaration": "static var scrollContent: ContentMarginPlacement { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentmarginplacement/scrollcontent",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "ContentMarginPlacement.scrollIndicators",
+      "kind": "property",
+      "declaration": "static var scrollIndicators: ContentMarginPlacement { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentmarginplacement/scrollindicators",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "DefaultListStyle",
+      "kind": "struct",
+      "declaration": "struct DefaultListStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/defaultliststyle",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "DefaultListStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/defaultliststyle/init()",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "DefaultListStyle:ListStyle",
+      "kind": "conformance",
+      "declaration": "extension DefaultListStyle : ListStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/defaultliststyle",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "ListStyle.automatic",
+      "kind": "property",
+      "declaration": "static var automatic: DefaultListStyle { get }",
+      "where": "Self == DefaultListStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/liststyle/automatic",
+      "area": "SwiftUI/ListStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "InsetListStyle",
+      "kind": "struct",
+      "declaration": "struct InsetListStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insetliststyle",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "InsetListStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insetliststyle/init()",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "InsetListStyle:ListStyle",
+      "kind": "conformance",
+      "declaration": "extension InsetListStyle : ListStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insetliststyle",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "ListStyle.inset",
+      "kind": "property",
+      "declaration": "static var inset: InsetListStyle { get }",
+      "where": "Self == InsetListStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/liststyle/inset",
+      "area": "SwiftUI/ListStyle",
+      "compileProbe": null
+    },
+    {
+      "name": "SidebarListStyle",
+      "kind": "struct",
+      "declaration": "struct SidebarListStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "10.15",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/sidebarliststyle",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "SidebarListStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "10.15",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/sidebarliststyle/init()",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "SidebarListStyle:ListStyle",
+      "kind": "conformance",
+      "declaration": "extension SidebarListStyle : ListStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "10.15",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/sidebarliststyle",
+      "area": "SwiftUI/ListStyling",
+      "compileProbe": null
+    },
+    {
+      "name": "ListStyle.sidebar",
+      "kind": "property",
+      "declaration": "static var sidebar: SidebarListStyle { get }",
+      "where": "Self == SidebarListStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "10.15",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/liststyle/sidebar",
+      "area": "SwiftUI/ListStyle",
+      "compileProbe": null
     }
   ]
 }

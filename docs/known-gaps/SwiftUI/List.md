@@ -5,6 +5,9 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/List.md). The 
 declaration on the target. "Declared" here means that it traps when used. Pages read 2026-12-20: those in the memo's table, under
 https://developer.apple.com/documentation/swiftui, whose topic lists name the rest.
 
+Footers, row insets, background and separators, the other styles, `onDelete` and `onMove` are since declared by
+[ListStyling](ListStyling.md), which supersedes what is said of them below.
+
 ## Left out by the item's goal
 
 - Selection: the `List` initializers with `selection:`, `selectionDisabled(_:)`, the look of a selected row.
