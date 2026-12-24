@@ -220,6 +220,10 @@ open class UITextField: UIControl, UIKeyInput {
     open weak var delegate: (any UITextFieldDelegate)?
     private var storedText = ""
     private var cursor = 0
+    internal var hosting: HostedTextHosting?
+    internal var storedKeyboardType = UIKeyboardType.default
+    internal var storedReturnKeyType = UIReturnKeyType.default
+    internal var storedAutocapitalizationType = UITextAutocapitalizationType.sentences
 
     private func singleLine(_ text: String) -> String {
         String(text.map { character in
@@ -250,6 +254,7 @@ open class UITextField: UIControl, UIKeyInput {
     }
     internal override func didAcquireFocus() {
         cursor = storedText.count
+        hosting?.gainedFocus()
     }
     open var hasText: Bool { !storedText.isEmpty }
     open func insertText(_ text: String) {
@@ -259,6 +264,7 @@ open class UITextField: UIControl, UIKeyInput {
         storedText = prefix + storedText[index...]
         cursor = min(prefix.count, storedText.count)
         setNeedsLayout()
+        hosting?.textWasEdited()
     }
     open func deleteBackward() {
         guard cursor > 0 else { return }
@@ -266,9 +272,13 @@ open class UITextField: UIControl, UIKeyInput {
         storedText.remove(at: storedText.index(before: index))
         cursor = min(cursor - 1, storedText.count)
         setNeedsLayout()
+        hosting?.textWasEdited()
     }
 
-    internal override func focusDidChange() { setNeedsLayout() }
+    internal override func focusDidChange() {
+        setNeedsLayout()
+        if window?.focusedResponder !== self { hosting?.lostFocus() }
+    }
     internal override func tintDidChange() { setNeedsLayout() }
     internal override func userInterfaceStyleDidChange() {
         super.userInterfaceStyleDidChange()
@@ -331,6 +341,8 @@ public protocol UITextFieldDelegate: NSObjectProtocol {
 @objc(UITextView)
 open class UITextView: UIScrollView, UIKeyInput {
     public override init(frame: CGRect) { nashiUnimplemented("UITextView.init(frame:)") }
+    // For the views of a subclass in this module that carries its own text.
+    internal init(hostedFrame: CGRect) { super.init(frame: hostedFrame) }
     public required init?(coder: NSCoder) { nashiUnimplemented("UITextView.init(coder:)") }
 
     open var text: String! {

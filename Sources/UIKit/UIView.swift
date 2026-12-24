@@ -672,7 +672,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private func relinquishFocusForRemoval() {
         if let responder = window?.focusedResponder,
            let focusedView = (responder as? UIView) ?? (responder as? UIViewController)?.viewIfLoaded,
-           focusedView.isDescendant(of: self) {
+           focusedView.isDescendant(of: self),
+           (responder as? any HostedTextInput)?.hosting?.holdsFocus != true {
             if !responder.resignFirstResponder(), responder.isFirstResponder {
                 _ = responder.resignFirstResponder()
             }

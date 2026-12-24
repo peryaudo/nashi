@@ -88,7 +88,7 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         return .success([])
     case .type(let text):
         guard let input = focusedInput() else { return .failure("session has no text input provider") }
-        input.insertText(text)
+        deliverSessionText(text, to: input)
         return .success([])
     case .focus(let x, let y):
         guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
@@ -232,6 +232,8 @@ private func snapshot(_ view: UIView, in window: UIWindow, forInput: Bool) throw
         name = "UIImageView"
     } else if type(of: view) == UILabel.self {
         name = "UILabel"
+    } else if type(of: view) == UITextField.self {
+        name = "UITextField"
     } else if type(of: view) == UISwitch.self {
         name = "UISwitch"
     } else if type(of: view) == UISlider.self {

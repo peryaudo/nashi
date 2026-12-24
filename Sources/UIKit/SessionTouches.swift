@@ -20,7 +20,7 @@ internal final class SessionTouches {
         case let .key(down, key):
             guard down, !application.isAway, let target = focusedInput() else { return }
             switch key {
-            case .text(let text): target.insertText(text)
+            case .text(let text): deliverSessionText(text, to: target)
             case .deleteBackward: target.deleteBackward()
             }
         case let .touch(finger, phase, x, y):

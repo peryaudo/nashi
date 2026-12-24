@@ -10,7 +10,7 @@ internal import NashiRuntime
 
 internal struct HostedElement {
     // A container is a List or a navigation stack, listed as one entry.
-    enum Kind { case text, image, shape, button, toggle, slider, progress, picker, group, container }
+    enum Kind { case text, image, shape, button, toggle, slider, progress, picker, field, group, container }
     var kind: Kind
     var frame: CGRect
     var label: String?
@@ -29,7 +29,7 @@ internal struct HostedElement {
 @MainActor internal final class AccessibilityElements {
     private var elements: [HostedElement] = []
     private var active = false
-    private var modified = false
+    var modified = false
     // Whether a write changes what a tree holds; neither a hint nor an identifier does.
     private var changed = false
     // Content whose elements are not known. It matters only where a write changes the list.
@@ -48,13 +48,13 @@ internal struct HostedElement {
         screens.removeAll()
     }
 
-    private var collecting: Bool { active && !HiddenLayout.active }
+    var collecting: Bool { active && !HiddenLayout.active }
 
     func unsupported(_ content: String) {
         if collecting { unknown = content }
     }
 
-    private func add(_ element: HostedElement) {
+    func add(_ element: HostedElement) {
         if collecting { elements.append(element) }
     }
 
@@ -120,7 +120,7 @@ internal struct HostedElement {
         if listed.count > 1 && (isHeader || listed.contains(where: { $0.kind != .text })) {
             unsupported("a list row of several elements")
         }
-        if listed.contains(where: { [.image, .shape, .progress, .picker, .container].contains($0.kind) }) {
+        if listed.contains(where: { [.image, .shape, .progress, .picker, .field, .container].contains($0.kind) }) {
             unsupported("a list row holding an image, shape, indicator, picker or container")
         }
         if isHeader && listed.contains(where: { $0.kind != .text }) { unsupported("a list section header of no text") }

@@ -50,6 +50,7 @@ internal struct SafeArea {
     private var indicatorViews: [IndicatorContainer] = []
     var listContainers: [UIView] = []
     let accessibility = AccessibilityElements()
+    let textEntry = TextEntry()
     /// Tells the list drawn under `point` of the window of a touch; its rows are drawn outside its scroll view.
     func touchList(at point: CGPoint) {
         for container in listContainers {
@@ -312,6 +313,7 @@ internal struct SafeArea {
             listContainers.removeAll()
             for view in formViews { view.removeFromSuperview() }
             formViews.removeAll()
+            textEntry.beginPass()
             tapRegions.removeAll()
             searchInputRegions.removeAll()
             dragRegions.removeAll()
@@ -322,6 +324,7 @@ internal struct SafeArea {
             }
             animation.endPass(of: self)
             finish(root)
+            textEntry.endPass()
             systemParts = SystemPartsPreference { rendered[$0]?.value }
             if let host { accessibility.publish(to: host) }
             let actions = preferenceActions
@@ -508,12 +511,14 @@ internal struct SafeArea {
 
     func withOpacity(_ opacity: Double, _ draw: () -> Preferences) -> Preferences {
         let start = colorLayers.count, controlStart = formViews.count, indicatorStart = indicatorViews.count
+        let fieldStart = textEntry.drawnCount
         let preferences = draw()
         let alpha = Float(opacity.isNaN ? 0 : min(1, max(0, opacity)))
         for layer in colorLayers.dropFirst(start) { layer.opacity *= alpha }
         // Views fade through their containers, so a control keeps its own alpha.
         for view in formViews.dropFirst(controlStart) { view.alpha *= CGFloat(alpha) }
         for view in indicatorViews.dropFirst(indicatorStart) { view.alpha *= CGFloat(alpha) }
+        for view in textEntry.drawn.dropFirst(fieldStart) { view.alpha *= CGFloat(alpha) }
         return preferences
     }
 

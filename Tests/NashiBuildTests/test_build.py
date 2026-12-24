@@ -3212,6 +3212,126 @@ precondition(germanSize.width > englishSize.width)
                     self.assertTrue(225 < near < farther < 255, (near, farther, clear))
                     self.assertEqual(clear, 255)
 
+    def test_swiftui_text_fields_in_the_picture_of_a_session(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-text-fields-") as scratch:
+            executable = Path(scratch) / "text-fields"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITextFieldPicture.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def nodes(node):
+                yield node
+                for child in node["children"]:
+                    yield from nodes(child)
+
+            def read():
+                time.sleep(0.5)
+                tree = list(nodes(json.loads(command("tree"))))
+                fields = [node for node in tree if node["class"] == "UITextField"]
+                elements = [element for node in tree for element in node.get("accessibilityElements", [])]
+                labels = [element["label"] for element in elements if element["label"]]
+                return fields, elements, labels
+
+            def shot(name):
+                time.sleep(0.5)
+                image = Path(scratch) / f"{name}.png"
+                command("screenshot", "-o", str(image))
+                return png_pixels(image.read_bytes())
+
+            def inked(pixel, frame, level, inset=0):
+                x, y, width, height = frame
+                return sum(max(pixel(column, row)[:3]) < level
+                           for row in range(round((y + inset) * 3), round((y + height - inset) * 3))
+                           for column in range(round((x + inset) * 3), round((x + width - inset) * 3)))
+
+            def center(frame):
+                return f"{frame[0] + frame[2] / 2},{frame[1] + frame[3] / 2}"
+
+            command("install", "text-fields", executable)
+            # Hidden text first, in a session of its own with no accessibility client: what one
+            # reads of such text is not implemented. One reading of the tree brings none.
+            session = command("run", "text-fields").strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                time.sleep(2)
+                tree = list(nodes(json.loads(command("tree"))))
+                secret = [node["rootFrame"] for node in tree if node["class"] == "UITextField"][2]
+                command("tap", center(secret))
+                command("type", "pw")
+                pixel = shot("secret")
+                self.assertGreater(inked(pixel, secret, 100), 30)
+                # Two dots: far less ink than the letters' width would take across the field.
+                self.assertEqual(inked(pixel, [secret[0] + 60, secret[1], secret[2] - 60, secret[3]], 100), 0)
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
+            session = command("run", "text-fields").strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                time.sleep(2)
+                # A second reading of an unchanged screen brings the accessibility client.
+                command("tree")
+                command("tree")
+                fields, elements, labels = read()
+                self.assertEqual(len(fields), 3)
+                name, mail, secret = [node["rootFrame"] for node in fields]
+                self.assertEqual([frame[0] for frame in (name, mail, secret)], [20, 20, 20])
+                self.assertEqual([frame[2] for frame in (name, mail, secret)], [362, 362, 362])
+                self.assertEqual(mail[3], 34)
+                entries = [(element["value"], element["traits"]) for element in elements
+                           if element["traits"] in (262144, 2359296)]
+                self.assertEqual(entries, [("Name", 262144), ("you@example.org", 262144),
+                                           ("first\nsecond", 262144), ("Password", 262144)])
+                self.assertIn("focus none", labels)
+                pixel = shot("rest")
+                # Placeholders are gray, typed text darker; the vertical field has two lines.
+                for frame in (name, mail, secret):
+                    self.assertGreater(inked(pixel, frame, 230, inset=2), 30)
+                    self.assertEqual(inked(pixel, frame, 100, inset=2), 0)
+                notes = next(element["frame"] for element in elements if element["value"] == "first\nsecond")
+                half = notes[3] / 2
+                for top in (notes[1], notes[1] + half):
+                    self.assertGreater(inked(pixel, [notes[0], top, notes[2], half], 100), 30)
+                # The rounded border: a line along the top of the second field and of no other.
+                middle = round((mail[0] + mail[2] / 2) * 3)
+                self.assertLess(pixel(middle, round(mail[1] * 3))[0], 240)
+                self.assertEqual(pixel(middle, round(name[1] * 3))[0], 255)
+                keys = pixel(201 * 3, 700 * 3)[:3]
+
+                command("tap", center(name))
+                fields, elements, labels = read()
+                self.assertIn("focus name", labels)
+                self.assertEqual([element["traits"] for element in elements if element["value"] == "Name"], [2359296])
+                command("type", "Ada")
+                fields, elements, labels = read()
+                self.assertIn("submits 0 Ada ", labels)
+                self.assertEqual([element["value"] for element in elements if element["traits"] == 2359296], ["Ada"])
+                pixel = shot("typed")
+                self.assertGreater(inked(pixel, fields[0]["rootFrame"], 100), 30)
+                self.assertNotEqual(pixel(201 * 3, 700 * 3)[:3], keys, "no keyboard")
+
+                command("tap", center(mail))
+                command("type", "x\n")
+                fields, elements, labels = read()
+                self.assertIn("focus mail", labels)
+                self.assertIn("submits 1 Ada x", labels)
+
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:
             executable = Path(scratch) / "shape-drawing"

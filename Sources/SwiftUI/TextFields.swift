@@ -4,173 +4,661 @@
 
 import Foundation
 import UIKit
+internal import NashiFontBackend
 internal import NashiRuntime
 
-public struct TextField<Label>: View where Label : View {
+public nonisolated struct TextField<Label>: View where Label : View {
+    internal let text: Binding<String>
+    internal let prompt: Text?
+    internal let axis: Axis?
+    internal let label: Label
     public var body: Never { nashiUnimplemented("TextField.body") }
 }
 
 extension TextField {
     public nonisolated init(text: Binding<String>, prompt: Text? = nil, @ViewBuilder label: () -> Label) {
-        nashiUnimplemented("TextField.init(text:prompt:label:)")
+        self.text = text
+        self.prompt = prompt
+        self.axis = nil
+        self.label = label()
     }
     public nonisolated init(text: Binding<String>, prompt: Text? = nil, axis: Axis, @ViewBuilder label: () -> Label) {
-        nashiUnimplemented("TextField.init(text:prompt:axis:label:)")
+        self.text = text
+        self.prompt = prompt
+        self.axis = axis
+        self.label = label()
     }
 }
 
 extension TextField where Label == Text {
     public nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>) {
-        nashiUnimplemented("TextField.init(_:text:)")
+        self.init(text: text, prompt: nil) { Text(titleKey) }
     }
     @_disfavoredOverload public nonisolated init<S>(_ title: S, text: Binding<String>) where S : StringProtocol {
-        nashiUnimplemented("TextField.init(_:text:)")
+        self.init(text: text, prompt: nil) { Text(title) }
     }
     public nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>, prompt: Text?) {
-        nashiUnimplemented("TextField.init(_:text:prompt:)")
+        self.init(text: text, prompt: prompt) { Text(titleKey) }
     }
     @_disfavoredOverload public nonisolated init<S>(_ title: S, text: Binding<String>, prompt: Text?) where S : StringProtocol {
-        nashiUnimplemented("TextField.init(_:text:prompt:)")
+        self.init(text: text, prompt: prompt) { Text(title) }
     }
     public nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>, axis: Axis) {
-        nashiUnimplemented("TextField.init(_:text:axis:)")
+        self.init(text: text, prompt: nil, axis: axis) { Text(titleKey) }
     }
     @_disfavoredOverload public nonisolated init<S>(_ title: S, text: Binding<String>, axis: Axis) where S : StringProtocol {
-        nashiUnimplemented("TextField.init(_:text:axis:)")
+        self.init(text: text, prompt: nil, axis: axis) { Text(title) }
     }
     public nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>, prompt: Text?, axis: Axis) {
-        nashiUnimplemented("TextField.init(_:text:prompt:axis:)")
+        self.init(text: text, prompt: prompt, axis: axis) { Text(titleKey) }
     }
     @_disfavoredOverload public nonisolated init<S>(_ title: S, text: Binding<String>, prompt: Text?, axis: Axis) where S : StringProtocol {
-        nashiUnimplemented("TextField.init(_:text:prompt:axis:)")
+        self.init(text: text, prompt: prompt, axis: axis) { Text(title) }
     }
 }
 
-public struct SecureField<Label>: View where Label : View {
+public nonisolated struct SecureField<Label>: View where Label : View {
+    internal let text: Binding<String>
+    internal let prompt: Text?
+    internal let label: Label
     public var body: Never { nashiUnimplemented("SecureField.body") }
 }
 
 extension SecureField {
     public nonisolated init(text: Binding<String>, prompt: Text? = nil, @ViewBuilder label: () -> Label) {
-        nashiUnimplemented("SecureField.init(text:prompt:label:)")
+        self.text = text
+        self.prompt = prompt
+        self.label = label()
     }
 }
 
 extension SecureField where Label == Text {
     public nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>) {
-        nashiUnimplemented("SecureField.init(_:text:)")
+        self.init(text: text, prompt: nil) { Text(titleKey) }
     }
     @_disfavoredOverload public nonisolated init<S>(_ title: S, text: Binding<String>) where S : StringProtocol {
-        nashiUnimplemented("SecureField.init(_:text:)")
+        self.init(text: text, prompt: nil) { Text(title) }
     }
     public nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>, prompt: Text?) {
-        nashiUnimplemented("SecureField.init(_:text:prompt:)")
+        self.init(text: text, prompt: prompt) { Text(titleKey) }
     }
     @_disfavoredOverload public nonisolated init<S>(_ title: S, text: Binding<String>, prompt: Text?) where S : StringProtocol {
-        nashiUnimplemented("SecureField.init(_:text:prompt:)")
+        self.init(text: text, prompt: prompt) { Text(title) }
     }
 }
 
 @frozen public enum Axis: Hashable, CaseIterable, Sendable, BitwiseCopyable, CustomStringConvertible {
     case horizontal, vertical
 
-    public var description: String { nashiUnimplemented("Axis.description") }
+    public var description: String {
+        switch self {
+        case .horizontal: "horizontal"
+        case .vertical: "vertical"
+        }
+    }
 }
 
 public protocol TextFieldStyle {}
 
 public struct DefaultTextFieldStyle: TextFieldStyle {
-    public init() { nashiUnimplemented("DefaultTextFieldStyle.init()") }
+    public init() {}
 }
 
 public struct PlainTextFieldStyle: TextFieldStyle {
-    public init() { nashiUnimplemented("PlainTextFieldStyle.init()") }
+    public init() {}
 }
 
 public struct RoundedBorderTextFieldStyle: TextFieldStyle {
-    public init() { nashiUnimplemented("RoundedBorderTextFieldStyle.init()") }
+    public init() {}
 }
 
 extension TextFieldStyle where Self == DefaultTextFieldStyle {
-    public static var automatic: DefaultTextFieldStyle { nashiUnimplemented("TextFieldStyle.automatic") }
+    public static var automatic: DefaultTextFieldStyle { DefaultTextFieldStyle() }
 }
 
 extension TextFieldStyle where Self == PlainTextFieldStyle {
-    public static var plain: PlainTextFieldStyle { nashiUnimplemented("TextFieldStyle.plain") }
+    public static var plain: PlainTextFieldStyle { PlainTextFieldStyle() }
 }
 
 extension TextFieldStyle where Self == RoundedBorderTextFieldStyle {
-    public static var roundedBorder: RoundedBorderTextFieldStyle { nashiUnimplemented("TextFieldStyle.roundedBorder") }
+    public static var roundedBorder: RoundedBorderTextFieldStyle { RoundedBorderTextFieldStyle() }
 }
 
 public struct SubmitLabel: Sendable {
-    public static var `continue`: SubmitLabel { nashiUnimplemented("SubmitLabel.continue") }
-    public static var done: SubmitLabel { nashiUnimplemented("SubmitLabel.done") }
-    public static var go: SubmitLabel { nashiUnimplemented("SubmitLabel.go") }
-    public static var join: SubmitLabel { nashiUnimplemented("SubmitLabel.join") }
-    public static var next: SubmitLabel { nashiUnimplemented("SubmitLabel.next") }
-    public static var `return`: SubmitLabel { nashiUnimplemented("SubmitLabel.return") }
-    public static var route: SubmitLabel { nashiUnimplemented("SubmitLabel.route") }
-    public static var search: SubmitLabel { nashiUnimplemented("SubmitLabel.search") }
-    public static var send: SubmitLabel { nashiUnimplemented("SubmitLabel.send") }
+    fileprivate let returnKey: UIReturnKeyType
+    public static var `continue`: SubmitLabel { SubmitLabel(returnKey: .`continue`) }
+    public static var done: SubmitLabel { SubmitLabel(returnKey: .done) }
+    public static var go: SubmitLabel { SubmitLabel(returnKey: .go) }
+    public static var join: SubmitLabel { SubmitLabel(returnKey: .join) }
+    public static var next: SubmitLabel { SubmitLabel(returnKey: .next) }
+    public static var `return`: SubmitLabel { SubmitLabel(returnKey: .`default`) }
+    public static var route: SubmitLabel { SubmitLabel(returnKey: .route) }
+    public static var search: SubmitLabel { SubmitLabel(returnKey: .search) }
+    public static var send: SubmitLabel { SubmitLabel(returnKey: .send) }
 }
 
 public struct SubmitTriggers: OptionSet, Sendable {
     public let rawValue: Int
-    public init(rawValue: Int) { nashiUnimplemented("SubmitTriggers.init(rawValue:)") }
+    public init(rawValue: Int) { self.rawValue = rawValue }
 
-    public static let text: SubmitTriggers = { nashiUnimplemented("SubmitTriggers.text") }()
-    public static let search: SubmitTriggers = { nashiUnimplemented("SubmitTriggers.search") }()
+    public static let text = SubmitTriggers(rawValue: 1 << 0)
+    public static let search = SubmitTriggers(rawValue: 1 << 2)
 }
 
 public struct TextInputAutocapitalization: Sendable {
-    public static var never: TextInputAutocapitalization { nashiUnimplemented("TextInputAutocapitalization.never") }
-    public static var words: TextInputAutocapitalization { nashiUnimplemented("TextInputAutocapitalization.words") }
-    public static var sentences: TextInputAutocapitalization { nashiUnimplemented("TextInputAutocapitalization.sentences") }
-    public static var characters: TextInputAutocapitalization { nashiUnimplemented("TextInputAutocapitalization.characters") }
+    fileprivate let type: UITextAutocapitalizationType
+    public static var never: TextInputAutocapitalization { TextInputAutocapitalization(type: .none) }
+    public static var words: TextInputAutocapitalization { TextInputAutocapitalization(type: .words) }
+    public static var sentences: TextInputAutocapitalization { TextInputAutocapitalization(type: .sentences) }
+    public static var characters: TextInputAutocapitalization { TextInputAutocapitalization(type: .allCharacters) }
 
-    public init?(_ type: UITextAutocapitalizationType) { nashiUnimplemented("TextInputAutocapitalization.init(_:)") }
+    private init(type: UITextAutocapitalizationType) { self.type = type }
+    public init?(_ type: UITextAutocapitalizationType) { self.type = type }
 }
 
 @frozen @propertyWrapper public struct FocusState<Value>: DynamicProperty where Value : Hashable {
     @frozen @propertyWrapper public struct Binding {
+        @usableFromInline internal let box: FocusBox<Value>
+        internal init(box: FocusBox<Value>) { self.box = box }
         public var wrappedValue: Value {
-            get { nashiUnimplemented("FocusState.Binding.wrappedValue") }
-            nonmutating set { nashiUnimplemented("FocusState.Binding.wrappedValue") }
+            get { box.storage.read() }
+            nonmutating set { box.request(newValue) }
         }
-        public var projectedValue: FocusState<Value>.Binding { nashiUnimplemented("FocusState.Binding.projectedValue") }
+        public var projectedValue: FocusState<Value>.Binding { self }
     }
+
+    @usableFromInline internal var box: FocusBox<Value>
 
     public var wrappedValue: Value {
-        get { nashiUnimplemented("FocusState.wrappedValue") }
-        nonmutating set { nashiUnimplemented("FocusState.wrappedValue") }
+        get { box.storage.read() }
+        nonmutating set { box.request(newValue) }
     }
-    public var projectedValue: FocusState<Value>.Binding { nashiUnimplemented("FocusState.projectedValue") }
+    public var projectedValue: FocusState<Value>.Binding { Binding(box: box) }
 
-    public init() where Value == Bool { nashiUnimplemented("FocusState.init()") }
-    public init<T>() where Value == T?, T : Hashable { nashiUnimplemented("FocusState.init()") }
+    public init() where Value == Bool { box = FocusBox(false) }
+    public init<T>() where Value == T?, T : Hashable { box = FocusBox(nil) }
+}
+
+extension FocusState: MountProperty {
+    internal func sameInput(as other: Any) -> Bool {
+        (other as? FocusState<Value>)?.box === box
+    }
+    @MainActor internal mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
+        if let existing = node.states[slot] as? FocusBox<Value> {
+            box = existing
+        } else {
+            let mounted = FocusBox(box.storage.initial)
+            mounted.storage.attach(to: node)
+            mounted.engine = node.engine
+            node.states[slot] = mounted
+            box = mounted
+        }
+    }
 }
 
 public extension View {
     nonisolated func textFieldStyle<S>(_ style: S) -> some View where S : TextFieldStyle {
-        nashiUnimplemented("View.textFieldStyle(_:)")
+        let border: UITextField.BorderStyle? = switch style {
+        case is DefaultTextFieldStyle, is PlainTextFieldStyle: UITextField.BorderStyle.none
+        case is RoundedBorderTextFieldStyle: .roundedRect
+        default: nil
+        }
+        guard let border else { nashiUnimplemented("View.textFieldStyle(_:)") }
+        return environment(\.textFieldBorder, border)
     }
     nonisolated func submitLabel(_ submitLabel: SubmitLabel) -> some View {
-        nashiUnimplemented("View.submitLabel(_:)")
+        environment(\.textFieldReturnKey, submitLabel.returnKey)
     }
     nonisolated func onSubmit(of triggers: SubmitTriggers = .text, _ action: @escaping () -> Void) -> some View {
-        nashiUnimplemented("View.onSubmit(of:_:)")
+        transformEnvironment(\.submitActions) { $0.append(SubmitAction(triggers: triggers, run: action)) }
     }
     nonisolated func keyboardType(_ type: UIKeyboardType) -> some View {
-        nashiUnimplemented("View.keyboardType(_:)")
+        environment(\.textFieldKeyboard, type)
     }
     nonisolated func textInputAutocapitalization(_ autocapitalization: TextInputAutocapitalization?) -> some View {
-        nashiUnimplemented("View.textInputAutocapitalization(_:)")
+        transformEnvironment(\.textFieldCapitalization) { if let autocapitalization { $0 = autocapitalization.type } }
     }
     nonisolated func focused(_ condition: FocusState<Bool>.Binding) -> some View {
-        nashiUnimplemented("View.focused(_:)")
+        FocusedView(content: self, box: condition.box, value: true)
     }
     nonisolated func focused<Value>(_ binding: FocusState<Value>.Binding, equals value: Value) -> some View where Value : Hashable {
-        nashiUnimplemented("View.focused(_:equals:)")
+        FocusedView(content: self, box: binding.box, value: value)
     }
 }
+
+// MARK: - Environment
+
+internal struct SubmitAction {
+    let triggers: SubmitTriggers
+    let run: () -> Void
+}
+
+private enum TextFieldBorderKey: EnvironmentKey {
+    static var defaultValue: UITextField.BorderStyle { UITextField.BorderStyle.none }
+}
+private enum TextFieldReturnKeyKey: EnvironmentKey {
+    static var defaultValue: UIReturnKeyType { .default }
+}
+private enum TextFieldKeyboardKey: EnvironmentKey {
+    static var defaultValue: UIKeyboardType { .default }
+}
+private enum TextFieldCapitalizationKey: EnvironmentKey {
+    static var defaultValue: UITextAutocapitalizationType { .sentences }
+}
+private enum SubmitActionsKey: EnvironmentKey {
+    static var defaultValue: [SubmitAction] { [] }
+}
+
+private extension EnvironmentValues {
+    var textFieldBorder: UITextField.BorderStyle {
+        get { self[TextFieldBorderKey.self] }
+        set { self[TextFieldBorderKey.self] = newValue }
+    }
+    var textFieldReturnKey: UIReturnKeyType {
+        get { self[TextFieldReturnKeyKey.self] }
+        set { self[TextFieldReturnKeyKey.self] = newValue }
+    }
+    var textFieldKeyboard: UIKeyboardType {
+        get { self[TextFieldKeyboardKey.self] }
+        set { self[TextFieldKeyboardKey.self] = newValue }
+    }
+    var textFieldCapitalization: UITextAutocapitalizationType {
+        get { self[TextFieldCapitalizationKey.self] }
+        set { self[TextFieldCapitalizationKey.self] = newValue }
+    }
+    var submitActions: [SubmitAction] {
+        get { self[SubmitActionsKey.self] }
+        set { self[SubmitActionsKey.self] = newValue }
+    }
+}
+
+// MARK: - Focus
+
+@MainActor internal protocol FocusFollowing: AnyObject {
+    func follow(_ registrations: [TextEntry.Registration], focused: UIView?)
+}
+
+// The value of one focus state. It reads what has the focus, so a write only asks for it.
+@usableFromInline internal final class FocusBox<Value: Hashable>: @unchecked Sendable {
+    let storage: StateStorage<Value>
+    weak var engine: ViewEngine?
+    init(_ value: Value) { storage = StateStorage(value) }
+
+    func request(_ value: Value) {
+        nonisolated(unsafe) let value = value
+        RunLoop.main.perform { [weak self] in
+            MainActor.assumeIsolated { self?.move(to: value) }
+        }
+    }
+
+    @MainActor private func move(to value: Value) {
+        guard let engine else { return }
+        engine.host?.window?.layoutIfNeeded()
+        let registrations = engine.textEntry.registrations.filter { $0.box === self }
+        if value == storage.initial {
+            guard let focused = engine.textEntry.focused,
+                  registrations.contains(where: { $0.fields.contains(focused) }) else { return }
+            _ = focused.resignFirstResponder()
+            return
+        }
+        // Views that share a value: the last takes the focus, and of the fields one view holds the first.
+        guard let target = registrations.last(where: { $0.value == AnyHashable(value) && !$0.fields.isEmpty }),
+              !target.fields.contains(where: \.isFirstResponder) else { return }
+        _ = target.fields[0].becomeFirstResponder()
+    }
+}
+
+extension FocusBox: FocusFollowing {
+    @MainActor func follow(_ registrations: [TextEntry.Registration], focused: UIView?) {
+        let found = registrations.first { registration in
+            registration.box === self && focused.map(registration.fields.contains) == true
+        }
+        storage.write(found?.value.base as? Value ?? storage.initial)
+    }
+}
+
+// The fields and focus modifiers of one hosting view's picture.
+@MainActor internal final class TextEntry {
+    struct Registration {
+        let box: any FocusFollowing
+        let value: AnyHashable
+        let fields: [UIView]
+    }
+    private final class Follower {
+        weak var box: (any FocusFollowing)?
+        init(_ box: any FocusFollowing) { self.box = box }
+    }
+    private(set) var drawn: [UIView] = []
+    private(set) var registrations: [Registration] = []
+    private var previous: [UIView] = []
+    private var followers: [ObjectIdentifier: Follower] = [:]
+    private var inPass = false
+
+    var focused: UIView? { drawn.first { $0.isFirstResponder } }
+    var drawnCount: Int { drawn.count }
+
+    func draw(_ view: UIView) { drawn.append(view) }
+
+    func register(_ box: any FocusFollowing, value: AnyHashable, from start: Int) {
+        registrations.append(Registration(box: box, value: value, fields: Array(drawn[start...])))
+        followers[ObjectIdentifier(box)] = Follower(box)
+    }
+
+    func beginPass() {
+        inPass = true
+        previous = drawn
+        for view in previous { nashiHoldHostedFocus(view, true) }
+        drawn = []
+        registrations = []
+    }
+
+    func endPass() {
+        for view in previous {
+            nashiHoldHostedFocus(view, false)
+            if !drawn.contains(view) {
+                _ = view.resignFirstResponder()
+                view.superview?.removeFromSuperview()
+            }
+        }
+        previous = []
+        inPass = false
+        focusChanged()
+    }
+
+    func focusChanged() {
+        guard !inPass else { return }
+        followers = followers.filter { $0.value.box != nil }
+        let focused = focused
+        for follower in followers.values { follower.box?.follow(registrations, focused: focused) }
+    }
+}
+
+private nonisolated struct FocusedView<Content: View, Value: Hashable>: View, LayoutView {
+    let content: Content
+    let box: FocusBox<Value>
+    let value: Value
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let layout = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        func registering(_ layout: ViewLayout) -> ViewLayout {
+            var result = layout
+            let draw = layout.draw
+            result.draw = { rect, proposal in
+                let start = engine.textEntry.drawnCount
+                let preferences = draw(rect, proposal)
+                if !HiddenLayout.active { engine.textEntry.register(box, value: AnyHashable(value), from: start) }
+                return preferences
+            }
+            return result
+        }
+        var result = registering(layout)
+        result.members = layout.members.map { $0.map(registering) }
+        return result
+    }
+}
+
+// MARK: - Accessibility
+
+extension AccessibilityElements {
+    // No label, the text or placeholder as value, and a trait without a public constant, with another
+    // while the field is edited.
+    func textField(_ view: UIView, value: String?, in rect: CGRect) {
+        guard collecting else { return }
+        view.isAccessibilityElement = true
+        view.accessibilityValue = value
+        view.accessibilityTraits = UIAccessibilityTraits(rawValue: view.isFirstResponder ? 1 << 18 | 1 << 21 : 1 << 18)
+        modified = true
+        add(HostedElement(kind: .field, frame: rect, view: view))
+    }
+}
+
+// MARK: - Fields
+
+// What one field keeps from pass to pass: its view and the value it last took from the binding.
+@MainActor private final class FieldMount {
+    let view: UIView
+    // The recorded field stands at the origin of a view of its own.
+    let holder = UIView(frame: .zero)
+    var binding: Binding<String>
+    var submitActions: [SubmitAction] = []
+    var seen: String
+    weak var engine: ViewEngine?
+
+    init(view: UIView, binding: Binding<String>) {
+        self.view = view
+        self.binding = binding
+        seen = binding.wrappedValue
+        holder.addSubview(view)
+        text = seen
+    }
+
+    var text: String {
+        get { (view as? UITextField)?.text ?? (view as? UITextView)?.text ?? "" }
+        set {
+            if let field = view as? UITextField { field.text = newValue } else { (view as? UITextView)?.text = newValue }
+        }
+    }
+
+    // SwiftUI/TextFields/typing_writes_binding: the focus and each edit write the field's text twice.
+    func write() {
+        let typed = text
+        binding.wrappedValue = typed
+        binding.wrappedValue = typed
+        seen = binding.wrappedValue
+    }
+
+    func focusChanged(_ focused: Bool) {
+        if focused {
+            write()
+        } else {
+            // What the binding would not take is given up with the focus (binding_rejects_typed).
+            seen = binding.wrappedValue
+            text = seen
+        }
+        engine?.textEntry.focusChanged()
+        engine?.invalidate()
+    }
+
+    func submit() {
+        for action in submitActions.reversed() where action.triggers.contains(.text) { action.run() }
+    }
+}
+
+// The first text of a label, which a field without a prompt takes as its placeholder.
+@MainActor private func labelText(_ view: any View) -> Text? {
+    if let text = view as? Text { return text }
+    if let container = view as? any ContainerView { return container.children().lazy.compactMap { labelText($0.view) }.first }
+    if let stack = view as? any LabelStack { return labelText(stack.stacked) }
+    if view is Color || view is EmptyView { return nil }
+    if let modified = view as? any FramedLabel { return labelText(modified.framed) }
+    nashiUnimplemented("a text field label of \(type(of: view))")
+}
+
+@MainActor private protocol LabelStack { var stacked: any View { get } }
+extension HStack: LabelStack { fileprivate var stacked: any View { content } }
+extension VStack: LabelStack { fileprivate var stacked: any View { content } }
+extension ZStack: LabelStack { fileprivate var stacked: any View { content } }
+@MainActor private protocol FramedLabel { var framed: any View { get } }
+extension LayoutModifierView: FramedLabel { fileprivate var framed: any View { content } }
+
+private struct FieldContent {
+    let text: Binding<String>
+    let prompt: Text?
+    let label: any View
+    let axis: Axis?
+    let secure: Bool
+}
+
+// docs/spec/SwiftUI/TextFields.md, "Target behavior".
+@MainActor private func fieldLayout(_ content: FieldContent, engine: ViewEngine, node: ViewNode,
+                                    environment: EnvironmentValues) -> ViewLayout {
+    let value = EvaluationContext.evaluate(on: node) { content.text.wrappedValue }
+    let shownPrompt = content.prompt ?? labelText(content.label)
+    let placeholder = shownPrompt?.resolvedContent(in: environment) ?? ""
+    let font = Text("").resolvedFont(in: environment).font
+    let placeholderFont = shownPrompt?.resolvedFont(in: environment).font ?? font
+    let vertical = content.axis == .vertical
+    let border = environment.textFieldBorder
+
+    let mount: FieldMount
+    if let existing = node.updateValue as? FieldMount, (existing.view is UITextView) == vertical {
+        mount = existing
+    } else {
+        mount = FieldMount(view: vertical ? nashiMakeHostedTextView() : UITextField(frame: .zero), binding: content.text)
+        node.updateValue = mount
+        nashiHostTextInput(mount.view, { [weak mount] in
+            mount?.write()
+        }, { [weak mount] focused in
+            mount?.focusChanged(focused)
+        }, { [weak mount] in
+            mount?.submit()
+        })
+    }
+    mount.engine = engine
+    mount.binding = content.text
+    mount.submitActions = environment.submitActions
+    if value != mount.seen {
+        mount.seen = value
+        mount.text = value
+    }
+
+    let color = environment.foregroundPaint == nil ? UIColor.label : environment.foregroundColor()
+    let alignment: NSTextAlignment = switch environment.multilineTextAlignment {
+    case .leading: .natural
+    case .center: .center
+    case .trailing: environment.layoutDirection == .rightToLeft ? .left : .right
+    }
+    if let field = mount.view as? UITextField {
+        field.placeholder = placeholder.isEmpty ? nil : placeholder
+        field.isSecureTextEntry = content.secure
+        field.font = font
+        field.textColor = color
+        field.textAlignment = alignment
+        field.borderStyle = border
+        field.isEnabled = environment.isEnabled
+        field.keyboardType = environment.textFieldKeyboard
+        field.returnKeyType = environment.textFieldReturnKey
+        field.autocapitalizationType = environment.textFieldCapitalization
+        field.tintColor = environment.tint.map { environment.resolved($0.uiColor) }
+    } else if let area = mount.view as? UITextView {
+        guard border == UITextField.BorderStyle.none else { nashiUnimplemented("a bordered TextField with a vertical axis") }
+        nashiSetHostedTextViewLook(area, placeholder, font, color, alignment, environment.isEnabled)
+    }
+    nashiSetHostedPlaceholderLook(mount.view, placeholderFont,
+                                  shownPrompt?.foreground.map { environment.foregroundColor(own: $0) })
+
+    let scale = UIScreen.main.scale
+    func upToPixel(_ length: CGFloat) -> CGFloat { ((length * scale) - 0.001).rounded(.up) / scale }
+    typealias Face = (font: UIFont, face: FontFace)
+    func measured(_ text: String, _ set: Face, width: CGFloat = .nan) -> (size: CGSize, lines: [(String, CGRect)]) {
+        Text.layout(text, font: set.font, face: set.face, proposal: CGSize(width: width, height: .nan),
+                    alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
+    }
+    // The height a line of text in the font takes.
+    func line(_ set: Face) -> CGFloat { measured("X", set).size.height }
+    let ordinary = Text("").resolvedFont(in: environment)
+    let prompted = shownPrompt?.resolvedFont(in: environment) ?? ordinary
+    let system = Font.system(size: 17).resolved(environment.sizeCategory)
+    func size(_ offer: CGSize) -> CGSize {
+        let typed = mount.text
+        let shown = typed.isEmpty ? placeholder : typed
+        let shownSet = typed.isEmpty ? prompted : ordinary
+        let bounded = !offer.width.isNaN && offer.width != .greatestFiniteMagnitude
+        let inset: CGFloat = border == .roundedRect ? 14 : 0
+        let width = bounded ? max(0, offer.width)
+            : (shown.isEmpty ? 0 : measured(shown, shownSet).size.width) + inset
+        var height: CGFloat
+        if vertical {
+            let count = shown.isEmpty ? 1 : max(1, measured(shown, shownSet, width: bounded ? width : .nan).lines.count)
+            // The default font's line is 22 points high in a field (axis_vertical_placeholder_tree).
+            height = upToPixel(CGFloat(count) * line(shownSet) + (environment.font == nil ? 5.0 / 3 : 0))
+            if !offer.height.isNaN { height = min(height, max(0, offer.height)) }
+        } else if content.secure {
+            height = max(line(ordinary), typed.isEmpty && !placeholder.isEmpty ? line(prompted) : 0)
+        } else {
+            // A field that never held text nor the focus is as high as one of the system font.
+            let held = !typed.isEmpty || nashiHostedTextWasUsed(mount.view)
+            height = upToPixel((held ? line(ordinary) : line(system)) + 5.0 / 3)
+            if typed.isEmpty && !placeholder.isEmpty { height = max(height, line(prompted)) }
+        }
+        if border == .roundedRect { height = max(22, height) + 12 }
+        return CGSize(width: width, height: height)
+    }
+
+    return ViewLayout(count: 1, sizing: size, draw: { rect, _ in
+        guard let host = engine.host else { return [:] }
+        let taken = size(rect.size)
+        let slot = CGRect(x: rect.minX, y: rect.midY - taken.height / 2, width: rect.width, height: taken.height)
+        // Layout D2: a view's corners are rounded to the nearest pixel.
+        func pixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
+        let minX = pixel(slot.minX), minY = pixel(slot.minY)
+        let snapped = CGRect(x: minX, y: minY, width: pixel(slot.maxX) - minX, height: pixel(slot.maxY) - minY)
+        let destination = engine.drawingView ?? host
+        mount.holder.frame = destination.convert(snapped, from: host.window)
+        mount.view.frame = mount.holder.bounds
+        mount.view.isHidden = HiddenLayout.active
+        mount.view.alpha = 1
+        destination.addSubview(mount.holder)
+        engine.textEntry.draw(mount.view)
+        if !HiddenLayout.active {
+            let text = mount.text
+            let shown: String?
+            if text.isEmpty {
+                shown = placeholder.isEmpty ? nil : placeholder
+            } else if content.secure {
+                // What a session reads of hidden text has no recording yet.
+                if nashiClientArrived() { nashiUnimplemented("SecureField accessibility value") }
+                shown = nil
+            } else {
+                shown = text
+            }
+            engine.accessibility.textField(mount.view, value: shown, in: snapped)
+        }
+        return [:]
+    })
+}
+
+extension TextField: LayoutView {
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        fieldLayout(FieldContent(text: text, prompt: prompt, label: label, axis: axis, secure: false),
+                    engine: engine, node: node, environment: environment)
+    }
+}
+
+extension SecureField: LayoutView {
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        fieldLayout(FieldContent(text: text, prompt: prompt, label: label, axis: nil, secure: true),
+                    engine: engine, node: node, environment: environment)
+    }
+}
+
+@_silgen_name("_NashiHostTextInput")
+@MainActor
+private func nashiHostTextInput(_ view: UIView, _ edited: @escaping () -> Void,
+                                _ focusChanged: @escaping (Bool) -> Void, _ submit: @escaping () -> Void)
+
+@_silgen_name("_NashiHoldHostedFocus")
+@MainActor
+private func nashiHoldHostedFocus(_ view: UIView, _ hold: Bool)
+
+@_silgen_name("_NashiHostedTextWasUsed")
+@MainActor
+private func nashiHostedTextWasUsed(_ view: UIView) -> Bool
+
+@_silgen_name("_NashiSetHostedPlaceholderLook")
+@MainActor
+private func nashiSetHostedPlaceholderLook(_ view: UIView, _ font: UIFont?, _ color: UIColor?)
+
+@_silgen_name("_NashiMakeHostedTextView")
+@MainActor
+private func nashiMakeHostedTextView() -> UITextView
+
+@_silgen_name("_NashiSetHostedTextViewLook")
+@MainActor
+private func nashiSetHostedTextViewLook(_ view: UITextView, _ placeholder: String, _ font: UIFont,
+                                        _ color: UIColor, _ alignment: NSTextAlignment, _ enabled: Bool)
+
+@_silgen_name("_NashiAccessibilityClientArrived")
+@MainActor
+private func nashiClientArrived() -> Bool

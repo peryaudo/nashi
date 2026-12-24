@@ -9,9 +9,8 @@ the safe area under the keyboard in [KeyboardSafeArea](KeyboardSafeArea.md), and
 requests in [SessionRequests](../NashiHost/SessionRequests.md). What is left out is in
 [the gaps file](../../known-gaps/SwiftUI/TextFields.md).
 
-"Documented behavior" comes from documentation. No golden of this area exists yet, so nothing here is stated as an
-oracle answer of a SwiftUI field; goldens under `conformance/goldens/SwiftUI/TextFields/` will decide where they differ.
-The set is bounded to 70 public probes.
+"Documented behavior" comes from documentation. "Oracle answers" are what the public probes under
+`conformance/probes/SwiftUI/TextFields/` record; each names its probe. The set is bounded to 70 public probes.
 
 ## Sources
 
@@ -103,70 +102,90 @@ session it reads its placeholder as value, no label, bit 18 of the traits, and b
 ([AccessibilityBasics](../UIKit/AccessibilityBasics.md), at D3, and its
 [gaps file](../../known-gaps/UIKit/AccessibilityBasics.md), "Text fields").
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-How to reach the field: host the view in a visible window of the screen's size, walk the views with `as?` for
-`UITextField` and `UITextView` by public API, and read class, frame, `text`, `placeholder`, `isSecureTextEntry`,
-`isFirstResponder`, `borderStyle`, `font`, `textColor`, `textAlignment`, `keyboardType`, `returnKeyType` and
-`autocapitalizationType`, with the structural snapshot. Text the probe places itself takes a test font; the field's own
-text in the system font is probed with the whole snapshot.
-
-No public call delivers a touch or a key in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)). Focus is
-therefore driven by the state and by `becomeFirstResponder()`, and typing by `insertText(_:)` and `deleteBackward()` on
-the field found. A tap and a real return key can only be seen in a recorded app session.
+Probe names are those under `conformance/probes/SwiftUI/TextFields/`.
 
 Layout and drawing:
 
-- U1. Size of each field offered more and less than it needs, for each style and for empty, short and long text: fills
-  the width or hugs the text; the height; whether `plain`, `automatic` and `roundedBorder` differ in frame, and which
-  `borderStyle` each gives. Record `automatic` beside `plain` in a stack, a `Form` and a `List`.
-- U2. The placeholder when a prompt and a title are both given (prompt or title), when the prompt is `nil`, and when the
-  title is empty; whether a `Text` prompt's font or color modifiers reach it; whether a `label:` view that is not a
-  `Text` gives any placeholder.
-- U3. Which view backs a field with `axis: .vertical` (`UITextField`, `UITextView` or neither), its height for one line,
-  several lines and more than fit, and under `lineLimit`; whether `axis: .horizontal` equals no axis.
-- U4. Font, color and alignment inherited from `font`, `foregroundStyle`, `multilineTextAlignment`, `tint` and
-  `disabled` on a field.
+- A field is as wide as its offer and as high as it needs, whatever height it is offered (`layout_widths`,
+  `layout_cramped`). `automatic` and `plain` are one frame with border style none, in a stack and in a `List`;
+  `roundedBorder` is 34 points high with the rounded border (`styles_in_stack`, `styles_in_list`). A style applies from
+  a container and an inner one wins (`style_from_container`).
+- Heights with the 17 point test face: a field that holds text is 18.667; one that never held text nor had the focus is
+  22, and 18.667 afterwards (`layout_widths`, `keyboard_safe_area_under_field`); a secure field is 17 (`placeholder_secure`,
+  `style_secure_fields`). A prompt with a 30 point font makes it 34.667, a 28 point field with text is 34
+  (`placeholder_styled_prompt`, `inherit_font`).
+- The placeholder is the prompt when one is given, even an empty one (which leaves none); otherwise the label's first
+  text, and none for a label without text (`placeholder_prompt_over_title`, `placeholder_empty_title`,
+  `placeholder_label_views`, `placeholder_secure`). A styled prompt leaves `textColor` alone (`placeholder_styled_prompt`).
+- A vertical field is a text view, as high as its lines (17 each in the test face, 22 for an empty one in the default
+  font) and no higher than offered; `axis: .horizontal` is as no axis (`axis_vertical_one_line`,
+  `axis_vertical_many_lines`, `axis_vertical_placeholder_tree`, `axis_horizontal_like_none`).
+- The field takes the font, `foregroundStyle` as `textColor`, the tint, the alignment (leading reads `natural`) and
+  `disabled`, under which it keeps the label color and refuses the focus (`inherit_font`, `inherit_color_and_tint`,
+  `inherit_alignment`, `inherit_disabled`).
 
 Binding and submission:
 
-- U5. Whether `insertText` and `deleteBackward` on the found field write the binding, how many writes one call with two
-  characters makes, and whether an equal value writes. The same for a secure field, and what its `text` reads.
-- U6. A binding set by the app while the field is focused and not: the field's `text` afterwards, and a binding setter
-  that rejects or rewrites what was typed.
-- U7. Whether `onSubmit` runs for `textFieldShouldReturn` called on the field's `delegate`, for
-  `sendActions(for: .editingDidEndOnExit)` or for `insertText("\n")`; the order of nested actions; whether `.search`
-  alone runs for a field; and whether focus and the keyboard remain after a submit, for one-line and vertical fields
-  (a vertical one may take the newline as text).
-- U8. The return key type each `submitLabel` gives, without one, without and with `onSubmit`, and whether the nearest of
-  nested labels wins. `UIReturnKeyType`'s numbers are not documented; compare with its cases.
-- U9. The `keyboardType` and `autocapitalizationType` the field reads for each modifier, without one, for nested ones
-  and for `nil` (D14: the outer value, or `sentences`), and for `SecureField` without a modifier. Whether `insertText`
-  applies capitalization to what is typed (`abc` stays or becomes `Abc`).
+- Taking the focus writes the field's text to the binding twice, and each `insertText` or `deleteBackward`, an empty
+  insertion too, writes it twice (`typing_writes_binding`, `typing_secure`, `typing_vertical_writes`).
+- While focused the field keeps what was typed when the binding rejects or rewrites it, and takes a value the app sets;
+  on losing the focus it shows the binding's value (`binding_rejects_typed`, `binding_rewrites_typed`,
+  `binding_set_by_app`).
+- The field has a delegate whose `textFieldShouldReturn` answers true. Neither that call nor a newline within inserted
+  text runs `onSubmit`; a one-line field turns the newline into a space, a vertical one keeps it
+  (`submit_delegate_return`, `submit_newline_text`, `submit_vertical_newline`, `submit_nested_actions`,
+  `submit_secure_field`, `submit_search_trigger_only`). So no probe shows what a submit does.
+- `submitLabel` sets the return key type, `return` being `default`; `onSubmit` alone changes none
+  (`submit_label_values`, `submit_label_nested`, `submit_label_without_and_with_action`).
+- `keyboardType` sets the field's, the nearest one winning; capitalization is `sentences` unless set, `nil` keeps the
+  outer one, and `insertText` applies none (`keyboard_type_all`, `keyboard_type_nested`, `capitalization_nil_nested`,
+  `capitalization_typed_text`). `TextInputAutocapitalization` is made from every UIKit type (`capitalization_from_uikit`).
+- `SubmitTriggers` has an `Int` raw value, `text` 1 and `search` 4; `Axis.description` is the case's name
+  (`trigger_and_axis_values`).
 
 Focus:
 
-- U10. A state set in `onAppear`, in a task, in `body`'s owner before mount and after: whether the field becomes first
-  responder at once, in a later turn or not at all; the body counts.
-- U11. A state after `becomeFirstResponder()` and `resignFirstResponder()` on the found field; after the field is
-  removed, hidden or disabled; set to a value no view carries (stays or returns to `nil`); and moved from one field to
-  another (whether `nil` is seen between).
-- U12. Two fields with one value (D17), two bindings on one field, and `focused(_:)` on a stack around two fields.
-- U13. Keyboard notifications, and the safe area under a field focused by the state.
+- A state set in `onAppear` or after mounting reads its old value at once and moves the focus by the next turn, without
+  evaluating a body that does not read it (`focus_set_at_appear`, `focus_set_after_mount`).
+- The state follows the first responder; a removed or disabled field resets it, a field made transparent keeps it
+  (`focus_follows_responder`, `focus_field_removed`, `focus_field_hidden_or_disabled`). A value no view carries is
+  ignored (`focus_value_without_view`).
+- Of two views with one value the last takes the focus, against D17's "first"; a container's state focuses its first
+  field and is set while any field in it has the focus (`focus_two_views_one_value`, `focus_on_container`,
+  `focus_two_bindings_one_field`).
+- The keyboard's will and did show notifications (height 335) come with each focus, also when it moves from one field to
+  another, and the hide ones when it goes (`keyboard_arrives_for_state`, `focus_moves_between_fields`,
+  `focus_cleared_by_state`).
 
-Accessibility and construction:
+Accessibility:
 
-- U14. Label, value, traits and frame of the element of each field, empty, with text and secure, at rest and focused,
-  with and without a prompt and a `label:` view, read as `SwiftUI/AccessibilityModifiers` probes read elements. The
-  value of a secure field with text, above all, is open.
-- U15. `SubmitTriggers.RawValue` (declared `Int` here), the raw values of `text` and `search`, and whether
-  `Axis.description` is the case's name.
-- U16. `TextInputAutocapitalization(_:)` for each `UITextAutocapitalizationType`: `nil` or not.
+- Without a client, a walk of the hosting view's UIKit elements finds no field (`element_*`). Under a session, the
+  app recording of `Tests/KeyboardSafeAreaApp` reads a field as no label, the placeholder as value, traits 262144 and
+  2359296 while focused.
+
+## Target behavior
+
+- A field is a `UITextField`, or for a vertical axis a text view, at the origin of a view of its own, kept from pass to
+  pass; focus, typing and the keyboard are UIKit's. A field that a pass does not draw leaves the screen and the focus.
+- Rounded height is the plain height, at least 22, and 12 points more. A line's height is that of `Text` in the font,
+  and the single-line field adds 5/3 points to it.
+- A newline that a session types into a one-line field is the keyboard's return key: it runs the `onSubmit` actions of
+  `.text`, inner ones first, and leaves the focus. A tap focuses a field.
+- Under a session a field with text reads the text as value; a secure field with text traps.
+
+## Not probed
+
+- Whether the return key keeps the focus, and what it runs: the app recording of `Tests/TextFieldsApp` shows both.
+- A secure field with text under a client (the same recording).
+- A field's width with no width offered, and the rounded height for fonts above the default.
+- A field in a `Form`, a vertical field under `lineLimit` or with more than one line in the default font.
 
 ## Declarations
 
-In `Sources/SwiftUI/TextFields.swift`, and the three trait properties in `Sources/UIKit/UITextField+Traits.swift`; every
-body that does anything is a trap until implemented.
+In `Sources/SwiftUI/TextFields.swift`, and the three trait properties in `Sources/UIKit/UITextField+Traits.swift`; implemented in the same file and in
+`Sources/UIKit/HostedTextInput.swift`.
 
 - `TextField`: the `String` initializers with a `LocalizedStringKey` or `StringProtocol` title, with and without
   `prompt` and `axis`, and the two `label:` ones. `SecureField`: the same without `axis`.

@@ -1,8 +1,28 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftUI/TextFields
 
-What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields.md). Nothing here is declared, so code
-that uses it does not build.
+What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields.md).
+
+## Failing probes
+
+- `field_system_font`: its snapshot records the `text` of a `UITextField` node. The target's probe host
+  (`conformance/ProbeKit/Sources/UIKitSnapshot.swift`, under `NASHI_TARGET_PROBE_HOST`) records text for labels only.
+- `inherit_font`, `placeholder_styled_prompt`: they use `Font.custom("LiberationSans-Bold", ...)` without registering the
+  face, which the oracle's host has and the target's does not, so the target falls back to the system font: 35.333 and 36
+  points high where the recordings have 34 and 34.667.
+
+## Behavior
+
+- A field with a vertical axis takes no border style, no submit label and no keyboard traits; its `UITextView` is one
+  only for text, focus and typing. `SecureField` does not clear on editing again.
+- A field in a row of a `List` that is scrolled out of sight loses the focus.
+- A label of a field without a prompt is read through `Text`, the stacks, groups and layout modifiers; another view
+  around the text traps. A gradient foreground on a field traps.
+- Under a session, a secure field that holds text traps, as does a list row holding a field where a modifier writes.
+
+## Not declared
+
+Nothing below is declared, so code that uses it does not build.
 
 ## Initializers
 

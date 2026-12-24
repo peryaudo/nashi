@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "project": "MinimalApp.xcodeproj",
+  "target": "MinimalApp",
+  "fixtures": [],
+  "steps": [
+    {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "tap-name", "action": "tap", "point": [0.5, 0.0938],
+      "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+    {"id": "type-name", "action": "type", "point": [0.5, 0.0938], "text": "Ada",
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "return-name", "action": "type", "point": [0.5, 0.0938], "text": "\n",
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "type-secret", "action": "type", "point": [0.5, 0.151], "text": "pw",
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "type-mail", "action": "type", "point": [0.5, 0.2082], "text": "a@b.co",
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "return-mail", "action": "type", "point": [0.5, 0.2082], "text": "\n",
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "type-notes", "action": "type", "point": [0.5, 0.2654], "text": "ab\ncd",
+      "wait": {"snapshot": {"fixtures": [], "changed": false}}}
+  ]
+}

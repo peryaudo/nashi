@@ -9,7 +9,8 @@ reported 190/190 PASS, including the compile probes of the declarations. No publ
 
 ## Left to `UIKit/TextInput`
 
-- The target posts none of the six notifications: its keyboard is only drawn in the picture of the screen
+- Apart from the four show and hide notifications of SwiftUI's text fields
+  ([SwiftUI/TextFields](../../spec/SwiftUI/TextFields.md)), the target posts none of the six notifications: its keyboard is only drawn in the picture of the screen
   ([KeyboardLook](KeyboardLook.md)), so an observer is called only for what the app posts itself. Open with it: which of the six are posted when a text input gains and loses focus, their order, their
   object, and the frames, duration, curve and locality in their user info.
 

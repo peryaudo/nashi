@@ -42,7 +42,7 @@ extension UITextField {
         }
         if let font, font.pointSize.isFinite, font.pointSize > 0 {
             // One line, centered in the rectangle; an overlong one starts at its left edge.
-            func draw(_ line: String, in rect: CGRect, color: UIColor, caret: Int?) {
+            func draw(_ line: String, in rect: CGRect, font: UIFont, color: UIColor, caret: Int?) {
                 let area = flipped(rect)
                 let width = drawnWidth(line, font: font)
                 let spare = max(0, area.width - width)
@@ -72,10 +72,11 @@ extension UITextField {
                 context.restoreGState()
             }
             if showsPlaceholder, usable(placeholderArea) {
-                draw(placeholder, in: placeholderArea, color: .placeholderText, caret: nil)
+                draw(placeholder, in: placeholderArea, font: hosting?.placeholderFont ?? font,
+                     color: hosting?.placeholderColor ?? .placeholderText, caret: nil)
             }
             if usable(textArea) {
-                draw(shown, in: textArea, color: textColor ?? .label, caret: cursor)
+                draw(shown, in: textArea, font: font, color: textColor ?? .label, caret: cursor)
             }
         }
         guard let image = context.makeImage() else { nashiUnimplemented("UITextField drawing") }

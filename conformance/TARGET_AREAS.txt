@@ -239,3 +239,4 @@ UIKit/SymbolNames
 SwiftUI/SymbolImages
 SwiftUI/ShapeKinds
 CryptoKit/Hashes
+SwiftUI/TextFields
