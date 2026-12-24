@@ -18,7 +18,14 @@ tab, and how often it is written.
   counted in that app. No other literal of the private app is taken from it (PROMPT.md §9.2).
 - A candidate is not yet known to be a name. Only the oracle's answer makes it one.
 
-## Not probed
+## Probes
 
-All candidates, until the probes of this area are recorded: whether `UIImage(systemName:)` gives an
-image for each.
+The public probes `asking_literals_part_one` to `asking_literals_part_ten` ask about every
+candidate, in the order of the file, each about a contiguous tenth of it (1,393 or 1,394 lines).
+Each records `asked`, the number of names it asked, and `with_image`, those of them for which
+`UIImage(systemName:)` gave an image; every other name of its tenth gave `nil`. No size or drawing
+is recorded. Holdout samples ask the same about two further selections of the same lines.
+
+## Not verified
+
+Until the oracle has recorded these probes, whether any candidate is a name.
