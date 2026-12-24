@@ -240,5 +240,8 @@ In `Sources/SwiftUI/TextFields.swift`, and the three trait properties in `Source
 - `UITextField.keyboardType`, `returnKeyType` and `autocapitalizationType`, so that probes can read what the modifiers
   set.
 
+The seven modifiers' `api-docs` entries are filed under `SwiftUI/View` with the other `View` modifiers; their probes,
+behavior and compile, stay in this area.
+
 Compile probes are named in the `api-docs` entries: `compile_field_initializers`, `compile_axis_initializers`,
 `compile_styles`, `compile_submit`, `compile_input_traits` and `compile_focus` under `SwiftUI/TextFields/`.
