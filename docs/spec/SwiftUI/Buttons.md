@@ -143,7 +143,8 @@ Shapes and control sizes
   to between 12 and 19. The target takes 8 up to regular and 14 from large. Samples at finer offsets would fix it.
 - The corner curve of each shape (the target: continuous capsule, circular circle, continuous rounded rectangle).
 - A given radius that is negative (the target: zero) or NaN (the target traps with the member's name).
-- A destructive role under a tint in the automatic and borderless styles (the target: the system red).
+- To be recorded: a destructive role's title and unfilled shape under a tint in the automatic and borderless styles (`bordered_tinted`; the
+  target: the system red).
 
 ## Not probed: the pressed state
 
