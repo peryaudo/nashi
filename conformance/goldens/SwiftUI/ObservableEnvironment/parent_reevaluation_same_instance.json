@@ -5,8 +5,12 @@
       "key": "mounted",
       "kind": "value",
       "value": {
+        "missingReader": ["nil"],
+        "missingSilent": [""],
         "owner": ["0"],
         "reader": ["a"],
+        "required": ["a"],
+        "requiredSilent": [""],
         "silent": [""]
       }
     },
@@ -14,8 +18,12 @@
       "key": "firstTick",
       "kind": "value",
       "value": {
+        "missingReader": ["nil", "nil"],
+        "missingSilent": ["", ""],
         "owner": ["0", "1"],
         "reader": ["a", "a"],
+        "required": ["a", "a"],
+        "requiredSilent": ["", ""],
         "silent": ["", ""]
       }
     },
@@ -23,8 +31,12 @@
       "key": "secondTick",
       "kind": "value",
       "value": {
+        "missingReader": ["nil", "nil"],
+        "missingSilent": ["", ""],
         "owner": ["0", "1", "2"],
         "reader": ["a", "a"],
+        "required": ["a", "a"],
+        "requiredSilent": ["", ""],
         "silent": ["", ""]
       }
     },
@@ -32,13 +44,17 @@
       "key": "thirdTick",
       "kind": "value",
       "value": {
+        "missingReader": ["nil", "nil"],
+        "missingSilent": ["", ""],
         "owner": ["0", "1", "2", "3"],
         "reader": ["a", "a"],
+        "required": ["a", "a"],
+        "requiredSilent": ["", ""],
         "silent": ["", ""]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ca2a7cc31426b6bd07bef504f893afc58b3314b15172718e9daa7e6cfbcdb370"
+  "source_sha256": "806b0df0a6c89d75f908520be84f808a79cc493d38192032d9f187b41ebdc77f"
 }
