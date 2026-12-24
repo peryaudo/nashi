@@ -20,3 +20,5 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 ## Not observed
 
 - A layer under an animation, and a tap on a layer.
+- What `FillStyle(antialiased: false)` changes at an edge: probes sample no anti-aliased edge (R24).
+- A style layer on a view inside a scroll view that touches the safe area (the memo's S4).

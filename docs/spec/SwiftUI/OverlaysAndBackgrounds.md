@@ -87,7 +87,7 @@ The window of these probes is 402 x 874 points with a safe area from y 62 to y 8
 
 - Declared before: `overlay(_:alignment:)`, `overlay(_:ignoresSafeAreaEdges:)`, `background(_:alignment:)`, `background(alignment:content:)` and `background(_:ignoresSafeAreaEdges:)`.
 - Added, trapping, in `Sources/SwiftUI/OverlaysAndBackgrounds.swift`: `overlay(alignment:content:)`, `overlay(_:in:fillStyle:)`, `background(ignoresSafeAreaEdges:)`, `background(_:in:fillStyle:)` twice and
-  `background(in:fillStyle:)` twice. Each has an `api-docs` entry under `SwiftUI/View` with a compile probe `SwiftUI/OverlaysAndBackgrounds/compile_View_...`, still to be written.
+  `background(in:fillStyle:)` twice. Each has an `api-docs` entry under `SwiftUI/View` with a compile probe `SwiftUI/OverlaysAndBackgrounds/compile_View_...`.
 - The availability and `nonisolated` of the entry of `overlay(_:ignoresSafeAreaEdges:)` were filled in from [o.style].
 
 ## How to observe
