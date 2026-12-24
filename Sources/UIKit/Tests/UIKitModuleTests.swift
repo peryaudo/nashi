@@ -502,6 +502,58 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    // docs/spec/UIKit/UIView.md, "Appearance changes".
+    func testStyleChangeOutsideAWindowIsDeliveredOnEntering() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            final class Watched: UIView {
+                var tints = 0, draws: [UIUserInterfaceStyle] = []
+                override func tintColorDidChange() { super.tintColorDidChange(); tints += 1 }
+                override func draw(_ rect: CGRect) { draws.append(traitCollection.userInterfaceStyle) }
+            }
+            @MainActor func check() {
+                let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+                window.makeKeyAndVisible()
+                let view = Watched(frame: CGRect(x: 0, y: 0, width: 10, height: 10))
+                func enter(_ parent: UIView, _ added: UIView, _ expected: UIUserInterfaceStyle, _ message: String) {
+                    view.tints = 0
+                    view.draws = []
+                    parent.addSubview(added)
+                    view.layer.displayIfNeeded()
+                    precondition(view.tints == 1, "\\(message): \\(view.tints) tint calls")
+                    precondition(view.draws.last == expected, "\\(message): drawn \\(view.draws.map(\\.rawValue))")
+                }
+                window.addSubview(view)
+                view.layer.displayIfNeeded()
+                precondition(view.draws.last == .light, "first drawing")
+
+                view.removeFromSuperview()
+                view.overrideUserInterfaceStyle = .dark
+                enter(window, view, .dark, "own override set outside a window")
+
+                view.removeFromSuperview()
+                view.overrideUserInterfaceStyle = .unspecified
+                let container = UIView(frame: window.bounds)
+                container.addSubview(view)
+                enter(window, container, .light, "inside a detached container")
+
+                let dark = UIView(frame: window.bounds)
+                dark.overrideUserInterfaceStyle = .dark
+                window.addSubview(dark)
+                view.removeFromSuperview()
+                enter(dark, view, .dark, "under a dark parent")
+                view.removeFromSuperview()
+                enter(window, view, .light, "back from a dark parent")
+            }
+            MainActor.assumeIsolated { check() }
+            """
+        let compiled = try build.compile(source, name: "style-on-entering", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testTextFieldDrawsItsContentBorderAndInsertionPoint() throws {
         let build = try ModuleBuild.made()
         let source = """

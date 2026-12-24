@@ -585,7 +585,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             view.refreshRetainedSafeAreaInsets()
             if windowChanged { view.didChangeWindow() }
             view.didMoveToSuperview()
-            if view.needsStyleRefresh(from: previousStyle) { view.userInterfaceStyleDidChange() }
+            view.refreshStyle(from: previousStyle)
             view.refreshSafeArea()
             if newWindow != nil {
                 for controller in controllers { controller.childViewDidAttach() }
@@ -690,7 +690,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         parent.markForSubviewChange()
         if hadWindow { didChangeWindow() }
         didMoveToSuperview()
-        if needsStyleRefresh(from: previousStyle) { userInterfaceStyleDidChange() }
+        refreshStyle(from: previousStyle)
     }
     open func convert(_ point: CGPoint, to view: UIView?) -> CGPoint {
         guard let target = view ?? window else { return point }
@@ -1106,8 +1106,18 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // The style the app's methods last ran for, and the device's changes seen by then.
     private var appliedUserInterfaceStyle = DeviceAppearance.style
     private var seenAppearanceChanges = DeviceAppearance.changes
-    private func needsStyleRefresh(from previous: UIUserInterfaceStyle) -> Bool {
-        effectiveUserInterfaceStyle != previous || seenAppearanceChanges != DeviceAppearance.changes
+    // A window has no `window` of its own here.
+    private var takesStyleCalls: Bool { window != nil || self is UIWindow }
+    // After a move: the new superview may bring another style, and a view that enters a window
+    // may hold a change that reached it, or missed it, outside one.
+    private func refreshStyle(from previous: UIUserInterfaceStyle) {
+        let style = effectiveUserInterfaceStyle
+        if style != previous || seenAppearanceChanges != DeviceAppearance.changes
+            || takesStyleCalls && style != appliedUserInterfaceStyle {
+            userInterfaceStyleDidChange()
+        } else if takesStyleCalls {
+            for child in subviews { child.refreshStyle(from: child.effectiveUserInterfaceStyle) }
+        }
     }
     internal var userInterfaceStyleHandler: (() -> Void)?
     internal var styleTraits: UITraitCollection {
@@ -1128,9 +1138,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // The methods a view gets for a changed appearance (docs/spec/UIKit/UIView.md, "Appearance changes").
     private func redrawForStyle() {
         let style = effectiveUserInterfaceStyle
-        guard style != appliedUserInterfaceStyle else { return }
+        // Outside a window the change stays pending.
+        guard takesStyleCalls, style != appliedUserInterfaceStyle else { return }
         appliedUserInterfaceStyle = style
-        guard window != nil else { return }
         if nashiDrawsContent {
             layer.setNeedsDisplay()
             UIView.scheduleDrawing()
