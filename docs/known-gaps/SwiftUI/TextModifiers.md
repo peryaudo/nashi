@@ -26,3 +26,6 @@ declaration on the target unless it says "declared". Pages are under https://dev
 
 The general text gaps are in [Text](Text.md); its entries on truncation, line limits, scaling, fixed size, case, kerning, underline and
 strikethrough are taken up by this area.
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewEngine.swift`:465: `Text.underline(_:color:)` and `strikethrough(_:color:)` with an explicit color on a text whose foreground style is a gradient: the color of the line.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/TextLayout.swift`:193: `underline` and `strikethrough` on right-to-left text whose lines end in a space: where the line starts and ends.
