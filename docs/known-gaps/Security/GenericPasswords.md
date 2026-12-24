@@ -16,7 +16,7 @@ the function and the key.
   `kSecAttrCreationDate`, `kSecAttrModificationDate`, `kSecAttrDescription`, `kSecAttrComment`, `kSecAttrCreator`,
   `kSecAttrType`, `kSecAttrLabel`, `kSecAttrIsInvisible`, `kSecAttrIsNegative`, `kSecAttrGeneric`,
   `kSecAttrSyncViewHint`, `kSecAttrPersistentReference`, `kSecAttrPersistantReference`.
-  Which of them the returned attributes of an item carry anyway is for the oracle (memo, Q6).
+  Some of them are in a result's attributes anyway (below).
 - The deprecated `kSecAttrAccessibleAlways` and `kSecAttrAccessibleAlwaysThisDeviceOnly`.
 
 ## Search and use keys
@@ -28,7 +28,7 @@ the function and the key.
 ## Functions and codes
 
 - `SecCopyErrorMessageString(_:_:)`, and every `errSec…` constant but `errSecSuccess`, `errSecItemNotFound`,
-  `errSecDuplicateItem` and `errSecParam`. No function returns another number.
+  `errSecDuplicateItem` and `errSecParam`. The calls also return -25303 and -25306, whose constants are not declared.
 - The rest of the Security framework (certificates, trust, keys, access control, random bytes, …).
 
 ## Outside this module
@@ -44,53 +44,17 @@ the function and the key.
   stored and returned, nothing more.
 - No sharing between apps.
 
+## Keys of a result that are not members
+
+A result carries `agrp`, `sha1`, `sync`, `musr`, `tomb`, `accc`, `cdat`, `mdat`, and with a reference `UUID`, as the
+simulator's does. Their contents are Nashi's own (the memo, "On the target"), `accc` is an object with no member, and a
+query or second dictionary that names one of them traps.
+
+## Inputs that trap
+
+- An add with `kSecReturnRef` or `kSecReturnPersistentRef` set.
+- `kSecReturnRef` and `kSecReturnPersistentRef` set together in a search.
+
 ## Probes left failing
 
-The first recording was made by a host that may not use the keychain, so it answers nothing about these calls (memo,
-"Oracle run"). They wait for a recording by the host that may. Six also trap on an input of the next section: `delete_several_items`,
-`malformed_unknown_class_or_key` (a class that is none), `return_persistent_ref`, `return_ref`,
-`update_query_with_extras` and `value_data_in_query`.
-
-- `Security/GenericPasswords/accessibility_default`
-- `Security/GenericPasswords/accessibility_mismatch`
-- `Security/GenericPasswords/accessibility_unknown_string`
-- `Security/GenericPasswords/accessibility_values`
-- `Security/GenericPasswords/add_absent_service_or_account`
-- `Security/GenericPasswords/add_class_only`
-- `Security/GenericPasswords/add_empty_data`
-- `Security/GenericPasswords/add_second_same_keys`
-- `Security/GenericPasswords/add_with_return_keys`
-- `Security/GenericPasswords/add_without_data`
-- `Security/GenericPasswords/delete_several_items`
-- `Security/GenericPasswords/letter_case`
-- `Security/GenericPasswords/malformed_limit_or_return_value`
-- `Security/GenericPasswords/malformed_missing_class`
-- `Security/GenericPasswords/malformed_unknown_class_or_key`
-- `Security/GenericPasswords/malformed_value_types`
-- `Security/GenericPasswords/match_all_with_data`
-- `Security/GenericPasswords/match_limit_shapes`
-- `Security/GenericPasswords/match_limit_single_item`
-- `Security/GenericPasswords/match_order_after_update`
-- `Security/GenericPasswords/missing_item`
-- `Security/GenericPasswords/query_breadth`
-- `Security/GenericPasswords/result_after_failure`
-- `Security/GenericPasswords/return_attributes_only`
-- `Security/GenericPasswords/return_data_and_attributes`
-- `Security/GenericPasswords/return_data_only`
-- `Security/GenericPasswords/return_keys_as_numbers`
-- `Security/GenericPasswords/return_no_key`
-- `Security/GenericPasswords/return_persistent_ref`
-- `Security/GenericPasswords/return_ref`
-- `Security/GenericPasswords/search_result_casts`
-- `Security/GenericPasswords/update_item`
-- `Security/GenericPasswords/update_query_with_extras`
-- `Security/GenericPasswords/update_second_dictionary`
-- `Security/GenericPasswords/update_several_items`
-- `Security/GenericPasswords/update_to_taken_pair`
-- `Security/GenericPasswords/value_data_in_query`
-
-## Inputs that trap until recorded
-
-- `kSecReturnRef` or `kSecReturnPersistentRef` set.
-- `kSecValueData` in a search, update or delete query.
-- `kSecMatchLimit` in an update or delete query.
+None.

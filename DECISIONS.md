@@ -1844,3 +1844,8 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Situation: miniaudio resamples, which moves the pitch.
 - Decision: vendor `sonic.c` and `sonic.h` of https://github.com/waywardgeek/sonic (Apache-2.0) at a pinned commit, since the last tag is far behind. By PROMPT.md §2.2 item 6: widely used for speech speed (Android and espeak-ng ship it), maintained, plain C for x86_64 and arm64, no network. `nashi_audio_stretch` makes the whole clip at the new speed; the mixer reads it. Rejected: SoundTouch (LGPL as a part the rate needs); Rubber Band (GPL); a stretcher of our own (§2.2.2); the system package (one more thing to install for two files).
 - Consequence: a change of rate on a long file costs one pass over it on the caller's thread. Speeds outside 0.05...20 trap by name; speed 0 is silence.
+
+## ADR-0322 — The keychain takes SHA-1 from the system's libcrypto, loaded at run time
+
+- Purpose: give a search of `Sources/Security` the order the simulator records, which is that of the SHA-1 of the account and service (`apple-oss-distributions/Security`, `keychain/securityd/SecItemSchema.c`), with a library and no hash of our own (PROMPT.md §2.2 item 2).
+- Decision: `dlopen("libcrypto.so.3")` and its `SHA1`, a one-call interface of OpenSSL 3 (Apache-2.0, already listed for libcurl). A system without it ends the process with a message that names it. Rejected: a system library target, since the item may not change `Package.swift`; CryptoKit's `Insecure.SHA1`, which the module does not declare yet.

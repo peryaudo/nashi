@@ -2,8 +2,8 @@
 # Security/GenericPasswords
 
 Spec memo for `SecItemAdd`, `SecItemCopyMatching`, `SecItemUpdate` and `SecItemDelete` on items of the class generic
-password. The oracle has answered the constants and no keychain call (see "Oracle run"); the rest is what the
-documentation says and the choices under "Not probed".
+password. What the documentation says is below, what the simulator answers is under "Oracle run", and the choices
+where neither decides are under "Not probed". Where the two disagree, the simulator holds.
 
 ## Sources
 
@@ -96,14 +96,28 @@ accessibility (five values that are not deprecated), match limit and the four re
 - D15. Every function returns a result code; `errSecParam` is for parameters that are not valid [codes] and the page of
   the constant.
 
+## Apple's published source
+
+`apple-oss-distributions/Security` (https://github.com/apple-oss-distributions/Security, `main`, read 2026-12-23):
+
+- `keychain/securityd/SecItemSchema.c`: in the generic password table, account and service are part of the primary key,
+  and the database holds the SHA-1 of their values.
+- `keychain/securityd/SecDbItem.c`: both take a string, data or a number. What is hashed is
+  the UTF-8 of a string, the data itself, and the four bytes of a number's `SInt32` value; the value is given back with
+  the type it came with.
+- `OSX/sec/Security/SecItemConstants.c`: the strings of the classes, attributes and keys the area does not declare.
+
 ## On the target
 
-- The store lives in the app's own data directory, below `Library` in `NSHomeDirectory()`, in a form of Nashi's own.
-  It outlives the process: an item added by one launch is found by the next, and two apps do not see each other's items.
+- The store lives in the app's own data directory, `Library/Nashi/Keychain.plist` below `NSHomeDirectory()`, in a form
+  of Nashi's own. It outlives the process, and apps with data directories of their own do not see each other's items
+  (`Sources/UIKit/Tests/KeychainStoreTests.swift`).
 - Calls from several threads are safe.
-- A class, key or value of a documented feature that the area lacks traps with the function and the key. What counts as
-  a malformed query returns the code the oracle records; no other input succeeds silently.
-- Accessibility has no effect beyond being stored, filtered and returned as the oracle records.
+- A class, attribute or search key that Apple's source names and the area lacks traps with the function and the key.
+- Accessibility has no effect beyond being stored, filtered and returned.
+- Creation and modification dates are those of `Date()`; only their type is recorded.
+- What `sha1`, `accc`, `agrp` and `UUID` hold, and the bytes of a persistent reference, are Nashi's own: the oracle
+  records their types alone. `agrp` is the bundle identifier, the app's own access group.
 
 ## Notes for the probes
 
@@ -160,34 +174,63 @@ At most 40 public probes for the area; one probe can record several of these.
 
 ## Oracle run
 
-- Q1 is answered by `Security/GenericPasswords/constant_values`: `class`, `genp`, `svce`, `acct`, `v_Data`, `pdmn`;
-  the accessibility values `ak`, `ck`, `aku`, `cku`, `akpu`; `m_Limit`, `m_LimitOne`, `m_LimitAll`; `r_Data`,
-  `r_Attributes`, `r_Ref`, `r_PersistentRef`; `errSecSuccess` 0, `errSecItemNotFound` -25300,
-  `errSecDuplicateItem` -25299, `errSecParam` -50.
-- Q2–Q16 have no answer. The first recording was made by a host that may not use the keychain; nothing it gave for
-  a keychain call is an answer of the area, and nothing here rests on it. All the probes are to be recorded again by
-  the host variant of "Notes for the probes", before the rules of the target are settled. Until then every rule under
-  "Not probed" is a choice, and a golden that contradicts it wins.
+Recorded by the host variant of "Notes for the probes". The probe names are those of `Security/GenericPasswords`.
+
+- Q1 `constant_values`: `class`, `genp`, `svce`, `acct`, `v_Data`, `pdmn`; the accessibility values `ak`, `ck`, `aku`,
+  `cku`, `akpu`; `m_Limit`, `m_LimitOne`, `m_LimitAll`; `r_Data`, `r_Attributes`, `r_Ref`, `r_PersistentRef`;
+  `errSecSuccess` 0, `errSecItemNotFound` -25300, `errSecDuplicateItem` -25299, `errSecParam` -50.
+- Q2 `missing_item`, `add_second_same_keys`: search, update and delete of nothing give -25300; a second add of the same
+  service and account gives -25299 and leaves the old data.
+- Q3 `add_class_only`, `add_absent_service_or_account`: an absent service or account is the empty string.
+- Q4 `letter_case`: letter case distinguishes.
+- Q5 `add_without_data`, `add_empty_data`: without data, a search for data succeeds with no result, and a returned
+  dictionary has no `v_Data`; empty data is kept as empty data.
+- Q6 `return_attributes_only`, `return_data_and_attributes`, `add_with_return_keys`: a search gives `accc`, `acct`,
+  `agrp`, `cdat`, `mdat`, `musr` (empty data), `pdmn`, `sha1` (data), `svce`, `sync` 0 and `tomb` 0, without the class;
+  an add gives the same without `accc`, `musr` and `tomb`. `return_no_key`: no return key, or `false`, gives no result.
+- Q7 `return_ref`: a reference alone gives no result (the documentation, D9, says a reference comes back); with data or
+  attributes it gives the search's attributes with `class`, `UUID` and `v_Data`. `return_persistent_ref`: alone, data;
+  with data, every attribute, `v_Data` and `v_PersistentRef`, `accc` being data; with attributes, the attributes and
+  `v_PersistentRef`.
+- Q8 `result_after_failure`, `add_with_return_keys`: `result` is untouched after a failure and after a success with
+  nothing to give; a `nil` pointer is taken; an add with no return key gives nothing.
+- Q9 `match_limit_shapes`, `match_limit_single_item`, `match_order_after_update`: no limit, one and 1 give one item,
+  all and larger numbers an array, also of one. The order is not that of adding or changing; every recorded order is
+  that of the SHA-1 of the account, as the schema's index gives it. `match_all_with_data`: all with return data works,
+  which D8 says it does not; all with no return key gives an empty array.
+- Q10 `query_breadth`, `value_data_in_query`: a query matches on what it names; `v_Data` in a search, update or delete
+  query has no effect, which D2's narrowing does not hold for.
+- Q11 `accessibility_default`, `accessibility_values`, `accessibility_mismatch`, `accessibility_unknown_string`: `ak`
+  when none is given; all five are stored and returned; it is no part of the key; a query narrows by it; another string
+  gives -50.
+- Q12 `update_item`, `update_to_taken_pair`, `update_several_items`, `update_second_dictionary`,
+  `update_query_with_extras`: a taken pair gives -25299, renaming to itself 0; with several matches the items are changed
+  one by one, and those before the duplicate keep the change (D10 says all are modified); an empty second dictionary
+  gives 0; the class, a return key or a limit in it -25303; a return key or a limit in the query -50.
+- Q13 `delete_several_items`: all matches go; a limit gives -50; a return key is ignored, which D12 says does not belong.
+- Q14 `malformed_missing_class`, `malformed_unknown_class_or_key`, `malformed_value_types`,
+  `malformed_limit_or_return_value`: no class -50; a string that is no class -25306; a key that is no key -50, in an
+  update's second dictionary -25303; data that is no data -50. Account and service may be numbers or data (D2 says
+  strings), and data matches a string of the same bytes. A limit of 0 finds nothing (-25300), a negative one all, another
+  string -50; a delete with limit 0 -50; a return key that is a string -50.
+- Q15 `return_keys_as_numbers`: a number is no return key: 1, 0 and 2 give -50.
+- Q16 `search_result_casts`: the three casts work.
 
 ## Not probed
 
 Each choice below holds until the named inputs are recorded.
 
-- Persistence across two launches of one app and separation of two apps: D14 gives both; a probe runs in one process.
+- Persistence and separation of apps (D14) are held by a test on the target; a probe runs in one process.
 - Locked devices and passcodes.
-- Status of malformed input (Q12, Q14): `errSecParam` for no class, a value of a wrong type, a match limit that is
-  not a positive whole number or one of the two strings, a return key that is not `true`, `false`, 1 or 0, an
-  accessibility string that is none of the five, a match limit in an add, `kSecReturnData` with
-  `kSecMatchLimitAll`, a return key in an update or delete query, and an empty second dictionary of an update or
-  one with the class, a return key or a limit.
-- A class other than generic password, a key the area lacks, `kSecReturnRef` and `kSecReturnPersistentRef` set
-  (Q7), `kSecValueData` in a search, update or delete query (Q10), and a match limit in an update or delete query
-  (Q12, Q13): they trap, naming the function and the key.
-- An absent service or account is not the empty string (Q3); a returned dictionary leaves it out, and also
-  `kSecClass` (Q6). Accessibility is `ak` when none was given (D13).
-- Strings are compared byte for byte, so letter case distinguishes (Q4). Query attributes, accessibility among
-  them, narrow the match (Q11).
-- An item added without data stores none: a search for its data succeeds and writes no result (Q5).
-- `result` is left as it was after a failure and after a success with nothing to give (Q8).
-- Several items are given in the order they were added (Q9).
-- An update that would give two items one primary key gives `errSecDuplicateItem` and changes nothing (Q12).
+- `errSecParam` for: an add with a match limit; a match limit that is not a whole number (NaN and infinity among them);
+  an account or service that is a boolean or a number that is no `SInt32`; `false` as a return key of an update query.
+- An empty second dictionary for an item that does not exist gives -25300, and it changes no date.
+- Order among items of one account: by the SHA-1 of the service, the index's next column. Inputs: the same account under
+  several services, searched by account.
+- A persistent reference with data and attributes: the attributes, `v_Data` and `v_PersistentRef`, `accc` not data.
+- Return keys with a limit above 1: each element is shaped as the single result; items with nothing to give are left out.
+- A dictionary with several faults: the class is checked first, then the keys in the order of their strings; an
+  update's query before its second dictionary.
+- An add that returns a reference or a persistent reference, both kinds of reference at once, the classes `inet`,
+  `apls`, `cert`, `keys` and `idnt`, the deprecated accessibility values, and every attribute or `m_`, `u_` or `v_` key
+  that the area does not declare: they trap, naming the function and the key.
