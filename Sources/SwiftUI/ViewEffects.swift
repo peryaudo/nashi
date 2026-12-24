@@ -45,17 +45,6 @@ public struct ContentShapeKinds: OptionSet, Sendable {
     public static var accessibility: ContentShapeKinds { nashiUnimplemented("ContentShapeKinds.accessibility") }
 }
 
-public extension Color {
-    enum RGBColorSpace: Hashable, Sendable {
-        case sRGB
-        case sRGBLinear
-        case displayP3
-    }
-    init(_ colorSpace: RGBColorSpace = .sRGB, white: Double, opacity: Double = 1) {
-        nashiUnimplemented("Color.init(_:white:opacity:)")
-    }
-}
-
 public extension View {
     nonisolated func clipped(antialiased: Bool = false) -> some View { nashiUnimplemented("View.clipped(antialiased:)") }
     nonisolated func clipShape<S>(_ shape: S, style: FillStyle = FillStyle()) -> some View where S : Shape { nashiUnimplemented("View.clipShape(_:style:)") }

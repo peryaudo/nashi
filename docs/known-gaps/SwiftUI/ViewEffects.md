@@ -16,8 +16,7 @@ Declared means that it traps when used.
 - The shape modifiers `rotation`, `scale`, `offset` and `transform` of `Shape`, and `ShapeStyle.shadow` with `ShadowStyle`.
 - `ContentShapeKinds.focusEffect`, not listed for iOS; what `dragPreview`, `contextMenuPreview` and `hoverEffect` change (previews and pointer effects); `onHover`.
 - `Angle.init(_:)` from `Angle2D`; the `Codable` and `Animatable` conformances of `Angle` and `UnitPoint`; the other uses of `UnitPoint`, gradients among them.
-- `Color.black`, `Color.primary`, `Color.opacity(_:)` and the rest of `Color`, which the examples of these pages use and which belong to the area of `Color`.
-  Declared for the default shadow color only: `Color.RGBColorSpace` and `Color.init(_:white:opacity:)`.
+- `Color`, which the default shadow color and the examples of these pages use: it belongs to the area of `Color`, and this area declares none of it.
 
 ## Not verified against the oracle
 
