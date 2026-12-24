@@ -63,7 +63,11 @@ private struct Touched: View {
             // A control under an effect in a row stays in its row.
             List {
                 Toggle(isOn: .constant(true)) { Text("On") }.brightness(0)
-            }.frame(height: 200).at(0, 660)
+            }.frame(height: 100).at(0, 660)
+            // So does one under an effect around the whole list.
+            List {
+                Toggle(isOn: .constant(true)) { Text("On") }
+            }.frame(height: 100).allowsHitTesting(false).at(0, 770)
         }
     }
 }

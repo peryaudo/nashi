@@ -552,7 +552,7 @@ internal struct SafeArea {
     func drawControl(_ control: UIView, in rect: CGRect, overhang: CGSize = .zero) {
         guard !HiddenLayout.active, let host else { return }
         let snapped = pixelAligned(rect)
-        let destination = (drawingView as? EffectGroupView) ?? host
+        let destination = viewUnderEffect ?? host
         let container = FormControlContainer(frame: destination.convert(snapped, from: host.window))
         control.frame = CGRect(x: 0, y: 0, width: snapped.width + overhang.width, height: snapped.height + overhang.height)
         control.isUserInteractionEnabled = false

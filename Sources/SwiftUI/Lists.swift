@@ -406,7 +406,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             scroll.refreshAction = environment[RefreshHandlerKey.self]
             scroll.updating = true
             defer { scroll.updating = false }
-            let destination = engine.navigationRegion == nil && !(engine.drawingView is EffectGroupView) ? host : engine.drawingView ?? host
+            let destination = engine.navigationRegion == nil && engine.viewUnderEffect == nil ? host : engine.drawingView ?? host
             let wrapper = ListDecoration(frame: destination.convert(viewport, from: host.window))
             destination.addSubview(wrapper)
             engine.listContainers.append(wrapper)

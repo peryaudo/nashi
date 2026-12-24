@@ -4205,6 +4205,7 @@ precondition(germanSize.width > englishSize.width)
                 # Left of the frame the text has without the scale.
                 self.assertTrue(inked(black, 232, 280, 26, 64), "scaled text")
                 self.assertTrue(inked((52, 199, 89), 300, 690, 70, 60), "control under an effect in a list row")
+                self.assertTrue(inked((52, 199, 89), 300, 800, 70, 60), "control in a list under an effect")
                 for point in ("70,450", "165,405", "275,405", "60,550", "220,550", "330,550",
                               "50,620", "110,620", "170,620"):
                     command("tap", point)

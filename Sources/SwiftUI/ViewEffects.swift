@@ -120,6 +120,14 @@ extension ViewEngine {
         return t.a * t.d - t.b * t.c == 0 ? window.bounds : window.bounds.applying(t.inverted())
     }
 
+    /// The drawing view, if an effect holds it: a list row under an effect draws into its own view,
+    /// and what it puts there has to stay there.
+    var viewUnderEffect: UIView? {
+        var view = drawingView
+        while let current = view, !(current is EffectGroupView) { view = current.superview }
+        return view == nil ? nil : drawingView
+    }
+
     /// Draws into a view of its own, which `configure` then clips, transforms or filters.
     func drawGroup(_ api: String, _ draw: () -> Preferences,
                    configure: (EffectGroupView, UIView) -> Void) -> Preferences {
