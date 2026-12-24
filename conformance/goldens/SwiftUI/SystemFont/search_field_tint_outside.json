@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/SystemFont/search_field_tint_outside",
+  "records": [
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "tint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    },
+    {
+      "key": "caret",
+      "kind": "sample",
+      "value": [0.8, 0.2, 0.501961, 1.0]
+    },
+    {
+      "key": "magnifier",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa98c8d19ffa17bc549fc6687da2533326bddc5d2f2f68477983ce45fdc6014f"
+}

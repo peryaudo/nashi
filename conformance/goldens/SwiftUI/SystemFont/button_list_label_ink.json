@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SystemFont/button_list_label_ink",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "tinted",
+      "kind": "sample",
+      "value": [0.8, 0.2, 0.501961, 1.0]
+    },
+    {
+      "key": "disabled",
+      "kind": "sample",
+      "value": [0.74902, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "own",
+      "kind": "sample",
+      "value": [0.098039, 0.54902, 0.2, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cf65286ebfd7eb295ee859f691adcd7c8273500b22c6273701ce6b9401542fa"
+}

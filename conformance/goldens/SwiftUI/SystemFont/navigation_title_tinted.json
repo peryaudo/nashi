@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/SystemFont/navigation_title_tinted",
+  "records": [
+    {
+      "key": "lightBarFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 106.0]
+    },
+    {
+      "key": "lightLeadingExtreme",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightLeadingVivid",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightTrailingExtreme",
+      "kind": "sample",
+      "value": [0.8, 0.2, 0.501961, 1.0]
+    },
+    {
+      "key": "lightTrailingVivid",
+      "kind": "sample",
+      "value": [0.8, 0.2, 0.501961, 1.0]
+    },
+    {
+      "key": "lightTitleExtreme",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "lightTitleVivid",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightBarTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    },
+    {
+      "key": "darkBarFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 106.0]
+    },
+    {
+      "key": "darkLeadingExtreme",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkLeadingVivid",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkTrailingExtreme",
+      "kind": "sample",
+      "value": [0.8, 0.2, 0.501961, 1.0]
+    },
+    {
+      "key": "darkTrailingVivid",
+      "kind": "sample",
+      "value": [0.8, 0.2, 0.501961, 1.0]
+    },
+    {
+      "key": "darkTitleExtreme",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "darkTitleVivid",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "darkBarTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dfea16f843f4fd1fd9db4541790d3d82a9931a05e35861be0e6a7be645e23ba"
+}

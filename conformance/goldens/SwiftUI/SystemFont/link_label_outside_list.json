@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SystemFont/link_label_outside_list",
+  "records": [
+    {
+      "key": "plainText",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "plainShape",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "tintedText",
+      "kind": "sample",
+      "value": [0.8, 0.2, 0.501961, 1.0]
+    },
+    {
+      "key": "tintedShape",
+      "kind": "sample",
+      "value": [0.8, 0.2, 0.501961, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13f750a55d2b854a9cbee3e36e7da59200d003cb0ec2df8c14d07fb6107b2eb9"
+}

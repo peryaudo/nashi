@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/SystemFont/link_label_in_list",
+  "records": [
+    {
+      "key": "plainText",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "plainTextMark",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "plainShape",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "plainShapeMark",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "tintedText",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "tintedTextMark",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "tintedShape",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "tintedShapeMark",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edb5c3ea0fbb57c43c97cac363b76e11772164ae296e9108b136c9f3ff8be8bd"
+}

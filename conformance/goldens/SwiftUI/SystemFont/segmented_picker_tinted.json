@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/SystemFont/segmented_picker_tinted",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "plainFrame",
+      "kind": "geometry",
+      "value": [20.0, 400.0, 362.0, 32.0]
+    },
+    {
+      "key": "plainSelectedFill",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "plainSelectedInk",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "plainUnselectedFill",
+      "kind": "sample",
+      "value": [0.933333, 0.933333, 0.937255, 1.0]
+    },
+    {
+      "key": "plainUnselectedInk",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "plainTint",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "tintedFrame",
+      "kind": "geometry",
+      "value": [20.0, 471.0, 362.0, 32.0]
+    },
+    {
+      "key": "tintedSelectedFill",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tintedSelectedInk",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "tintedUnselectedFill",
+      "kind": "sample",
+      "value": [0.933333, 0.933333, 0.937255, 1.0]
+    },
+    {
+      "key": "tintedUnselectedInk",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "tintedTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ab2d3287c4b8a635940de7ce641696f9a6b3a26400d3bbcd3b7e5e714aad6b9"
+}

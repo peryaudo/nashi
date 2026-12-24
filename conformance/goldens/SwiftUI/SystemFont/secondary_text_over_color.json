@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/SystemFont/secondary_text_over_color",
+  "records": [
+    {
+      "key": "lightmagentaWhite",
+      "kind": "sample",
+      "value": [0.898039, 0.6, 0.74902, 1.0]
+    },
+    {
+      "key": "lightmagentaBlack",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lightgreenWhite",
+      "kind": "sample",
+      "value": [0.54902, 0.772549, 0.6, 1.0]
+    },
+    {
+      "key": "lightgreenBlack",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "lighthalfWhite",
+      "kind": "sample",
+      "value": [0.8, 0.85098, 0.976471, 1.0]
+    },
+    {
+      "key": "lighthalfBlack",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "darkmagentaWhite",
+      "kind": "sample",
+      "value": [0.898039, 0.6, 0.74902, 1.0]
+    },
+    {
+      "key": "darkmagentaBlack",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "darkgreenWhite",
+      "kind": "sample",
+      "value": [0.54902, 0.772549, 0.6, 1.0]
+    },
+    {
+      "key": "darkgreenBlack",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "darkhalfWhite",
+      "kind": "sample",
+      "value": [0.8, 0.85098, 0.976471, 1.0]
+    },
+    {
+      "key": "darkhalfBlack",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "056bb346f0fb5eb17f0d3cc4484c328c533d2046261e2056dcbbf1093021b7c2"
+}
