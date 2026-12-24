@@ -50,3 +50,17 @@ A file is compared by its status and not its contents: rewriting it with the sam
 
 No oracle recording applies. Not inputs: environment variables a `Package.swift` or the compiler
 reads by itself, system libraries the app links, and files a manifest reads outside its package.
+
+## Launch time when nothing changed
+
+`nashi run` to its return on an up-to-date app, a `project.yml` project with a local package,
+2026-12-24, 51 launches each of `main` (9c29dd89f5) and this command, alternating, on a 32-core
+x86_64 machine under load (load average 70 to 84), so the minimum says more than the median:
+
+| App | `main` median, min | with the check: median, min |
+|---|---|---|
+| 1 source | 197 ms, 114 ms | 219 ms, 138 ms |
+| 301 sources and 20 MiB of resources | 410 ms, 156 ms | 429 ms, 175 ms |
+
+The check adds about 20 ms, nearly all of it for the target's modules and libraries, and does not
+read the project's files.

@@ -351,6 +351,52 @@ class RunUpToDateTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertIn(f"{record} must be a regular file", result.stderr)
 
+    def assert_malformed_plist_fails_the_build(self, plist):
+        original = plist.read_text()
+        sessions = set((self.scratch / ".nashi/sessions").iterdir())
+        for name, content in (("mismatched tag", "<plist><dict><key>a</dict></plist>"),
+                              ("bad date", "<plist><date>yesterday</date></plist>")):
+            with self.subTest(name=name):
+                plist.write_text(content)
+                for command in (["run", str(self.package)], ["run", str(self.package), "--json"]):
+                    result = self.nashi(*command)
+                    self.assertEqual(result.returncode, 3, result.stderr)
+                    self.assertEqual(result.stdout, "")
+                    self.assertIn(f"{plist}: malformed property list: ", result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+                    self.assertNotIn("App", self.programs)
+                self.assertEqual(set((self.scratch / ".nashi/sessions").iterdir()), sessions)
+        plist.write_text(original)
+
+    def test_a_malformed_property_list_of_a_package_fails_the_build(self):
+        self.make_swiftpm()
+        output = f"line one {len(PIXEL)} swift6 sweet one file"
+        self.assert_new_app(output)
+        self.assert_malformed_plist_fails_the_build(self.package / "Info.plist")
+        self.assert_new_app(output)
+
+    def test_a_wrongly_shaped_asset_catalog_of_a_package_fails_the_build(self):
+        self.make_swiftpm()
+        self.assert_new_app(f"line one {len(PIXEL)} swift6 sweet one file")
+        replace(self.package / "Package.swift", '.process("pic.png")',
+                '.process("pic.png"), .process("Media.xcassets")')
+        write(self.package / "Sources/App/Media.xcassets/Contents.json", '{"info": 5}')
+        result = self.nashi("run", str(self.package))
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertNotIn("App", self.programs)
+
+    def test_a_malformed_property_list_of_a_project_fails_the_build(self):
+        self.make_project("xcodeproj")
+        replace(self.package / "App.xcodeproj/project.pbxproj", "CURRENT_PROJECT_VERSION = 1;",
+                "CURRENT_PROJECT_VERSION = 1; INFOPLIST_FILE = Info.plist;")
+        write(self.package / "Info.plist", plistlib.dumps({}))
+        output = "line one first note plain 1.0 hello one file"
+        self.assert_new_app(output)
+        self.assert_malformed_plist_fails_the_build(self.package / "Info.plist")
+        self.assert_new_app(output)
+
     def test_an_edit_made_during_a_build_is_a_change(self):
         self.make_swiftpm()
         size = len(PIXEL)
