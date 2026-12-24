@@ -1,0 +1,47 @@
+{
+  "probe": "Security/GenericPasswords/delete_several_items",
+  "records": [
+    {
+      "key": "no_limit",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "after_no_limit",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "limit_one",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "after_limit_one",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "return_key",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "after_return_key",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c60a65e37709f10eebd2466349364d042d957e8c30af96837249cefc5410156"
+}

@@ -1,0 +1,37 @@
+{
+  "probe": "Security/GenericPasswords/return_persistent_ref",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "alone",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "with_data",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "with_attributes",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adba6d76e947a73f2a4b96f4c4da0c6bf1202e56f1bc036bafc54203bcc87eea"
+}

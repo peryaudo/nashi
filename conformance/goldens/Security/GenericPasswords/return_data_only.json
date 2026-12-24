@@ -1,0 +1,21 @@
+{
+  "probe": "Security/GenericPasswords/return_data_only",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa596e2a0bb854351eeaab8f5c53f0b2e4f4f296ce6d42c3b9787b51e6a199a3"
+}

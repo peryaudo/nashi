@@ -1,0 +1,62 @@
+{
+  "probe": "Security/GenericPasswords/add_absent_service_or_account",
+  "records": [
+    {
+      "key": "no_service",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "no_service_again",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "empty_service",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "no_service_attributes",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "no_account",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "no_account_again",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "empty_account",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "no_account_attributes",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "empty_account_search",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aac06ddbb9802cb535e63e2083a72e87e17a0bd5d83f8f71d33c68b73ea86035"
+}

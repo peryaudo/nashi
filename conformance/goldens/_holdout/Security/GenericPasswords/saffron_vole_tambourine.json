@@ -1,0 +1,34 @@
+{
+  "probe": "Security/GenericPasswords/saffron_vole_tambourine",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "search_wrong_data",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "delete_other_accessibility",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b45c116af94e63afa748e4174191d014c40d68236012040990bc92e1af418803"
+}

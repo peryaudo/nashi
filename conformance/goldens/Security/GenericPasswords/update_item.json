@@ -1,0 +1,57 @@
+{
+  "probe": "Security/GenericPasswords/update_item",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "account",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "old_account",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "service",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "accessibility",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "moved_attributes",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50ebf4fca64fee4848b165dd577a433721c6cd4f95540c6d41f30f46f83e5c47"
+}

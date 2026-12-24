@@ -1,0 +1,45 @@
+{
+  "probe": "Security/GenericPasswords/match_limit_single_item",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "number_2",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "data_number_2",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "data_number_1",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bebde028c1cb0dd2ea130fb3437edb817ea66d1b1eeebfaceda349164cf738e4"
+}

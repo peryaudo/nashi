@@ -1,0 +1,47 @@
+{
+  "probe": "Security/GenericPasswords/linden_stoat_beacon",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "number_account",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "string_data",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "no_class_search",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "limit_word",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "negative_limit",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c7a2315bcd0d249fc247750a673c93c34f11be874439b7424b34c14369a969e"
+}

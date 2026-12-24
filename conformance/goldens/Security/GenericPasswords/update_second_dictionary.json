@@ -1,0 +1,41 @@
+{
+  "probe": "Security/GenericPasswords/update_second_dictionary",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "return_key",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "match_limit",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a5cb42091f1802c31846f60813f80e407978518088457b443d58e41ebc842dc"
+}

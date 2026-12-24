@@ -1,0 +1,71 @@
+{
+  "probe": "Security/GenericPasswords/match_limit_shapes",
+  "records": [
+    {
+      "key": "add_n1",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_n2",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_n3",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "no_limit",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "number_1",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "number_2",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "number_10",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc40d1e3c2c2feecbcf18f7d9c56e2bd0fe6efe7f6e4ae633a93f702372f027c"
+}

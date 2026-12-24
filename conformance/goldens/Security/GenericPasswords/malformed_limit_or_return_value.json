@@ -1,0 +1,63 @@
+{
+  "probe": "Security/GenericPasswords/malformed_limit_or_return_value",
+  "records": [
+    {
+      "key": "add_1",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_2",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "unknown_string",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "return_string",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "delete_zero",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e9537b7824aa8f1d1982a8c8cb071ed723dd87780efe90e4499893f125cd77f"
+}

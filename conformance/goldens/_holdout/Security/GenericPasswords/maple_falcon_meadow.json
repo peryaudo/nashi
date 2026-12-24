@@ -1,0 +1,34 @@
+{
+  "probe": "Security/GenericPasswords/maple_falcon_meadow",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "accessibility",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b2b0e50cfc41becdbdbec3a08a01fa9e80fa91ac4c3dcbb19a15bf02b104b73"
+}

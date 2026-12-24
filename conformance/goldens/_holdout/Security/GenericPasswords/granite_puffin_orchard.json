@@ -1,0 +1,60 @@
+{
+  "probe": "Security/GenericPasswords/granite_puffin_orchard",
+  "records": [
+    {
+      "key": "add_k4",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_k2",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_k3",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_k1",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "number_3",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "number_4",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "data_one",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "data_all",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd9ade2bc2988782c24f9bafabaa2173058ebb0940ec3d0c815f97537c3350d0"
+}

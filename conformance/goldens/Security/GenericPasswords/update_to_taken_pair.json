@@ -1,0 +1,44 @@
+{
+  "probe": "Security/GenericPasswords/update_to_taken_pair",
+  "records": [
+    {
+      "key": "add_sam",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_tess",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "rename",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "sam",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "tess",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "rename_to_itself",
+      "kind": "value",
+      "value": -34018
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3988315b039df80d321bd00de11e7ae99290ec248e303184f410217af0364320"
+}

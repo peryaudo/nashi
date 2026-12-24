@@ -1,0 +1,45 @@
+{
+  "probe": "Security/GenericPasswords/add_with_return_keys",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "nil_pointer",
+      "kind": "value",
+      "value": -34018
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12eeebcbd7919fccc546d444de6a7249c48425ada970e22e71627f6c96ce6451"
+}

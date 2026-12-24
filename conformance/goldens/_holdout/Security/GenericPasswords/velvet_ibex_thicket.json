@@ -1,0 +1,34 @@
+{
+  "probe": "Security/GenericPasswords/velvet_ibex_thicket",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": {
+        "result": {
+          "string": "kept"
+        },
+        "status": -34018
+      }
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ce14f3d976c72dc485bcc254cfba3b9b6ae8eb8f4c8e0080f49644f85748cb0"
+}

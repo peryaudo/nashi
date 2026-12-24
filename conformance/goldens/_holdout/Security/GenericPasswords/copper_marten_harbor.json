@@ -1,0 +1,62 @@
+{
+  "probe": "Security/GenericPasswords/copper_marten_harbor",
+  "records": [
+    {
+      "key": "add_one",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_two",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "collide",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "rename",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "delete",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "873b77da1a94d025032277f125a5de8b7ea6036d68e35240ff506f4918330d59"
+}

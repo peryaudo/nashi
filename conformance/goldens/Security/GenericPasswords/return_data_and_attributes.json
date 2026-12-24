@@ -1,0 +1,21 @@
+{
+  "probe": "Security/GenericPasswords/return_data_and_attributes",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e6d717367834aed1d5681c12a1a25374467d0560e67dd97942deb4267f2dae7"
+}

@@ -1,0 +1,49 @@
+{
+  "probe": "Security/GenericPasswords/missing_item",
+  "records": [
+    {
+      "key": "search",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "update",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "delete",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "delete_present",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "delete_again",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "search_after",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a62c699db77a0aa29abe896118425a815958406576532e689d4554dd95bfe5cf"
+}

@@ -1,0 +1,50 @@
+{
+  "probe": "Security/GenericPasswords/match_all_with_data",
+  "records": [
+    {
+      "key": "add_x",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_y",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "data_and_attributes",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "no_return_key",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "data_number_2",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "856ba6c7fec5eaaad7e251e094fef3d3519100b52fde976aa8766effee2df82e"
+}

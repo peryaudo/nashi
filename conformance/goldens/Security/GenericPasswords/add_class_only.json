@@ -1,0 +1,44 @@
+{
+  "probe": "Security/GenericPasswords/add_class_only",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "empty_strings",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "delete",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af2d58991b65468b162cd569662b7ad734ded4e627dad0a6cc319de3ccd3a3d7"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Security/GenericPasswords/accessibility_unknown_string",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "search_unknown",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fe6a96800c0298943f7ebe76cc9c936fabe793b2aae9dfe3b84a22bc41275cf"
+}

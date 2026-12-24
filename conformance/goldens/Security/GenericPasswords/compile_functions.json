@@ -1,0 +1,13 @@
+{
+  "probe": "Security/GenericPasswords/compile_functions",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec720b66db2e43e44684311ac0a80c12a3d1f16b9224c895d96023e26d495487"
+}

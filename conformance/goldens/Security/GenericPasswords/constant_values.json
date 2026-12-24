@@ -1,0 +1,118 @@
+{
+  "probe": "Security/GenericPasswords/constant_values",
+  "records": [
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "class"
+    },
+    {
+      "key": "class_generic",
+      "kind": "value",
+      "value": "genp"
+    },
+    {
+      "key": "service",
+      "kind": "value",
+      "value": "svce"
+    },
+    {
+      "key": "account",
+      "kind": "value",
+      "value": "acct"
+    },
+    {
+      "key": "value_data",
+      "kind": "value",
+      "value": "v_Data"
+    },
+    {
+      "key": "accessible",
+      "kind": "value",
+      "value": "pdmn"
+    },
+    {
+      "key": "when_unlocked",
+      "kind": "value",
+      "value": "ak"
+    },
+    {
+      "key": "after_first_unlock",
+      "kind": "value",
+      "value": "ck"
+    },
+    {
+      "key": "when_unlocked_this_device",
+      "kind": "value",
+      "value": "aku"
+    },
+    {
+      "key": "after_first_unlock_this_device",
+      "kind": "value",
+      "value": "cku"
+    },
+    {
+      "key": "when_passcode_set",
+      "kind": "value",
+      "value": "akpu"
+    },
+    {
+      "key": "match_limit",
+      "kind": "value",
+      "value": "m_Limit"
+    },
+    {
+      "key": "match_limit_one",
+      "kind": "value",
+      "value": "m_LimitOne"
+    },
+    {
+      "key": "match_limit_all",
+      "kind": "value",
+      "value": "m_LimitAll"
+    },
+    {
+      "key": "return_data",
+      "kind": "value",
+      "value": "r_Data"
+    },
+    {
+      "key": "return_attributes",
+      "kind": "value",
+      "value": "r_Attributes"
+    },
+    {
+      "key": "return_ref",
+      "kind": "value",
+      "value": "r_Ref"
+    },
+    {
+      "key": "return_persistent_ref",
+      "kind": "value",
+      "value": "r_PersistentRef"
+    },
+    {
+      "key": "errSecSuccess",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "item_not_found",
+      "kind": "value",
+      "value": -25300
+    },
+    {
+      "key": "duplicate_item",
+      "kind": "value",
+      "value": -25299
+    },
+    {
+      "key": "param",
+      "kind": "value",
+      "value": -50
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9605802e08da382480cc011ef52e4beefe5b27f793f751e34dd6fd26abc05c0"
+}

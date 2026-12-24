@@ -1,0 +1,52 @@
+{
+  "probe": "Security/GenericPasswords/accessibility_mismatch",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_other_accessibility",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "update",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "after_update",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "delete",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "after_delete",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10a5d55d471b383bdc8c47859f7ee21b69bcff9123d8d014299d9d116a095fa9"
+}

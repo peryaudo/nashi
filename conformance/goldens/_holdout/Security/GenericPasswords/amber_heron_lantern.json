@@ -1,0 +1,31 @@
+{
+  "probe": "Security/GenericPasswords/amber_heron_lantern",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19ee0fe17081b787e6e5718428b79b88a196fae570541b9a724a8795f2e3e9ec"
+}

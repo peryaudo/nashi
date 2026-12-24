@@ -1,0 +1,52 @@
+{
+  "probe": "Security/GenericPasswords/update_several_items",
+  "records": [
+    {
+      "key": "add_u",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_v",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "u",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "v",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "account",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "after_account",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8812b75b9a2b5d91ebbcf6171cdb7e57cd30f13caef4d93dc2f0afedebb82fe"
+}

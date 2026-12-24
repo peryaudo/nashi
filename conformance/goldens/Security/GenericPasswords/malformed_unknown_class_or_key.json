@@ -1,0 +1,64 @@
+{
+  "probe": "Security/GenericPasswords/malformed_unknown_class_or_key",
+  "records": [
+    {
+      "key": "add_item",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_class",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "search_class",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "update_class",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "delete_class",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_key",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "search_key",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "update_key_in_query",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "update_key_in_changes",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "delete_key",
+      "kind": "value",
+      "value": -34018
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "662ed03143b2bdfb804bc75fbc91f93e75b00f765c99e7358f00daf4704fce4a"
+}

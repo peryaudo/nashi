@@ -1,0 +1,36 @@
+{
+  "probe": "Security/GenericPasswords/cedar_otter_compass",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "delete",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "update",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "delete_again",
+      "kind": "value",
+      "value": -34018
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ebd452e372b32ffee4eb66c332e82e074aa0f965ebebe80e6a871dcb6c07954"
+}

@@ -1,0 +1,67 @@
+{
+  "probe": "Security/GenericPasswords/malformed_value_types",
+  "records": [
+    {
+      "key": "add_item",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_number_account",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_string_data",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_number_data",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "search_number_service",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "search_data_account",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "update_string_data",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "update_number_account",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "delete_number_account",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "351218b7feeebb04e32c32e7e3b11f80067658ec9d09e5e164aadb17b90cff7f"
+}

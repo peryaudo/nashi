@@ -1,0 +1,73 @@
+{
+  "probe": "Security/GenericPasswords/accessibility_values",
+  "records": [
+    {
+      "key": "add_when_unlocked",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "read_when_unlocked",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "add_after_first_unlock",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "read_after_first_unlock",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "add_when_unlocked_this_device",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "read_when_unlocked_this_device",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "add_after_first_unlock_this_device",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "read_after_first_unlock_this_device",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "add_when_passcode_set",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "read_when_passcode_set",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "411567c31cc9b16cf41d5b5cfa7510fc9bbfbe99cfc0942c79a23248a707d98f"
+}

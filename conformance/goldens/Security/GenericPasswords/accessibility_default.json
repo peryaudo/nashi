@@ -1,0 +1,29 @@
+{
+  "probe": "Security/GenericPasswords/accessibility_default",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "matches_when_unlocked",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b99faad19f90e1299c2b6e91ddbd0fddb5bbc6f7bccb6c9641c885f9f00e06e2"
+}

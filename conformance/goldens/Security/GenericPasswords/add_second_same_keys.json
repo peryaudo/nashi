@@ -1,0 +1,36 @@
+{
+  "probe": "Security/GenericPasswords/add_second_same_keys",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "same_data",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "other_data",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "other_account",
+      "kind": "value",
+      "value": -34018
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2f3512bda63510c588b6479afa389055e04202e13f9f2ffc205d43bff779e39"
+}

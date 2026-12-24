@@ -1,0 +1,43 @@
+{
+  "probe": "Security/GenericPasswords/search_result_casts",
+  "records": [
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "data_as_data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "data_as_dictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attributes_account",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attributes_as_data",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array_count",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "array_account",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de51a4d72b1d241457c91aee32d998cbdc8d1c5e12bdb0fa6c30cc688e03ee8b"
+}

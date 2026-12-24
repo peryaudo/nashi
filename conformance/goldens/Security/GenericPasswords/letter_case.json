@@ -1,0 +1,47 @@
+{
+  "probe": "Security/GenericPasswords/letter_case",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "other_account_case",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "other_service_case",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "add_account_case",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_service_case",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0f317b5bd23fd82df297fa8be40c480733fd5a1fa53560f2ca6484aafb43c25"
+}

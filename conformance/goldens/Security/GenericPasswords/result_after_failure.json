@@ -1,0 +1,63 @@
+{
+  "probe": "Security/GenericPasswords/result_after_failure",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": {
+        "result": {
+          "string": "marker"
+        },
+        "status": -34018
+      }
+    },
+    {
+      "key": "malformed",
+      "kind": "value",
+      "value": {
+        "result": {
+          "string": "marker"
+        },
+        "status": -34018
+      }
+    },
+    {
+      "key": "add",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "success_without_return",
+      "kind": "value",
+      "value": {
+        "result": {
+          "string": "marker"
+        },
+        "status": -34018
+      }
+    },
+    {
+      "key": "nil_pointer_data",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "nil_pointer_plain",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "duplicate_add",
+      "kind": "value",
+      "value": {
+        "result": {
+          "string": "marker"
+        },
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9567324562adb63c79d663a0608cc8520030fefbe1d842498289d866ece338e8"
+}

@@ -1,0 +1,44 @@
+{
+  "probe": "Security/GenericPasswords/match_order_after_update",
+  "records": [
+    {
+      "key": "add_c",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_a",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_b",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "update_a",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86e506ae6e64ac03f118d2f0601d9fa7b0ba7d5b7e4a84fc4222fcd388218fc1"
+}

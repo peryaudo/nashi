@@ -1,0 +1,47 @@
+{
+  "probe": "Security/GenericPasswords/query_breadth",
+  "records": [
+    {
+      "key": "add_1",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_2",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "add_3",
+      "kind": "value",
+      "value": -34018
+    },
+    {
+      "key": "service_only",
+      "kind": "value",
+      "value": {
+        "items": [],
+        "status": -34018
+      }
+    },
+    {
+      "key": "account_only",
+      "kind": "value",
+      "value": {
+        "items": [],
+        "status": -34018
+      }
+    },
+    {
+      "key": "class_only",
+      "kind": "value",
+      "value": {
+        "items": [],
+        "status": -34018
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82e036749be91ed3a5696441d7140808ab1a29e40976f56bc7ea0fbb8ee3b319"
+}
