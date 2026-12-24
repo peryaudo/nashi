@@ -1,0 +1,43 @@
+{
+  "probe": "UserNotifications/LocalNotifications/add_past_repeating_calendar_date",
+  "records": [
+    {
+      "key": "nextIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": ["elapsed"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "delivered",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "961befac91bd073819ad78481bff3904ee6a99cf8c65ffbcbbc0474b27ac4ca8"
+}
