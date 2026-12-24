@@ -444,9 +444,29 @@
         ],
         "empty": false
       }
+    },
+    {
+      "key": "nullContinuous",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true
+      }
+    },
+    {
+      "key": "nullCircular",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9192450643cb09e5a070b3a394909c1f399196e35d85c82590d6b6f491afdebb"
+  "source_sha256": "21dc9ef6338e41e0776f9e93beea47063345c16241ddeaaa1634c257fc3c9346"
 }

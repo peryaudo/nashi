@@ -260,9 +260,29 @@
         ],
         "empty": false
       }
+    },
+    {
+      "key": "nullCircle",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true
+      }
+    },
+    {
+      "key": "nullEllipse",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bf88b05bb68dffe83ec651fe1297d63a60023594f7fe70811a5fbb403c113ef7"
+  "source_sha256": "794cc82773aaadb243f552401ac2ae470005e6fcdcf882414e00be7bce7e382f"
 }

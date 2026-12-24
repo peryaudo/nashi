@@ -30,9 +30,39 @@
       "key": "wedgeEvenOdd",
       "kind": "value",
       "value": [false, false, false, false]
+    },
+    {
+      "key": "rectWinding",
+      "kind": "value",
+      "value": [true, true, false, true, true, false, false, false, false, false, false]
+    },
+    {
+      "key": "rectEvenOdd",
+      "kind": "value",
+      "value": [true, true, false, true, true, false, false, false, false, false, false]
+    },
+    {
+      "key": "roundedWinding",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, true, true, false, true, true]
+    },
+    {
+      "key": "roundedEvenOdd",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, true, true, false, true, true]
+    },
+    {
+      "key": "continuousWinding",
+      "kind": "value",
+      "value": [true, true, false, false, false, false, false, true, false, true, true]
+    },
+    {
+      "key": "continuousEvenOdd",
+      "kind": "value",
+      "value": [true, true, false, false, false, false, false, true, false, true, true]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f050530bd12739e574d4fa2e8b109b02169aae603f64e16e5f13b5d40ccc6d1c"
+  "source_sha256": "57b66d1b73fa496fe5501fe0deff664a94c79e2d6e15dbd24b097eea4817540c"
 }

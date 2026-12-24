@@ -24,9 +24,67 @@
         "outer": [164.5, 414.5, 73.0, 73.0],
         "shape": [164.5, 414.5, 73.0, 73.0]
       }
+    },
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "textWrapFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [136.0, 441.0, 130.0, 20.0],
+        "text": [141.0, 421.0, 120.0, 60.0]
+      }
+    },
+    {
+      "key": "textLineFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [156.0, 426.0, 90.0, 50.0],
+        "text": [51.0, 441.0, 300.0, 20.0]
+      }
+    },
+    {
+      "key": "textColumnFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [141.0, 361.0, 120.0, 60.0],
+        "rest": [136.0, 447.697266, 130.0, 93.302734],
+        "second": [181.0, 421.0, 40.0, 20.0],
+        "stack": [136.0, 361.0, 130.0, 180.0]
+      }
+    },
+    {
+      "key": "textRowFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [117.0, 441.0, 100.0, 20.0],
+        "second": [225.0, 431.0, 60.0, 40.0],
+        "stack": [117.0, 431.0, 168.0, 40.0]
+      }
+    },
+    {
+      "key": "groupFrames",
+      "kind": "geometry",
+      "value": {
+        "block": [196.0, 458.5, 10.0, 10.0],
+        "stack": [51.0, 433.5, 300.0, 35.0],
+        "text": [51.0, 433.5, 300.0, 20.0]
+      }
+    },
+    {
+      "key": "groupVerticalFrames",
+      "kind": "geometry",
+      "value": {
+        "round": [194.0, 405.0, 92.0, 92.0],
+        "stack": [116.0, 401.0, 170.0, 100.0],
+        "text": [116.0, 401.0, 70.0, 100.0]
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "db90c1fbdb52c10130b2c91c10794f8330b2b7b6e8068d4a98f532104b61b48f"
+  "source_sha256": "41fb8131e54c92902a52a8cf29b9744318351223148d081c1c7b7253fdf4cea0"
 }
