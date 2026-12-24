@@ -196,7 +196,7 @@ static inline void nashi_jpeg_quality(struct jpeg_compress_struct *jpeg, double 
         jpeg_add_quant_table(jpeg, t, table, 100, TRUE); /* 100 percent: as given */
     }
     /* A CMYK file numbers its components 1 to 4, and the last three take the second table
-     * (conformance/goldens/ImageIO/ImageDestination/jpeg_tables_cmyk_and_thumbnail.json). */
+     * (docs/spec/ImageIO/ImageDestination.md, "JPEG quality"). */
     if (cmyk)
         for (int c = 0; c < 4; ++c) {
             jpeg->comp_info[c].component_id = c + 1;
