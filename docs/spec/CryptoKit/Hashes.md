@@ -80,42 +80,36 @@ The digests come from the system's libcrypto through `Sources/CryptoKit/Crypto/s
 - D13. `SymmetricKeySize` has `bits128`, `bits192`, `bits256`, `bitCount` and `init(bitCount:)`, which the page
   offers for lengths beside the three [key]. In swift-crypto it requires a positive multiple of 8 [o-key].
 
-## Unspecified: confirm with a probe
+## Observed
 
-Each names the answers to tell apart.
+The answers to what the documentation leaves open, each with the public probe that shows it.
 
-- U1. `description` of each of the five digests (also as `String(describing:)` and in interpolation): the prefix,
-  its spacing, the hex case, grouping and leading zeros. swift-crypto writes the type name `SHA256Digest`, a colon,
-  a space and lower-case hex [o-digest]; a form such as `SHA256 digest: ...` would be another answer. Use an input
-  whose digest has a byte below 0x10.
-- U2. `description` of a code for several `H`: swift-crypto writes `HMAC with SHA256: <hex>` [o-code] [o-hmac];
-  the alternatives are the type name (`HashedAuthenticationCode<SHA256>: ...`) or a form without the function. For
-  `Insecure.SHA1` and `Insecure.MD5` record whether `Insecure.` appears.
-- U3. The values of `byteCount` and `blockByteCount` of the five functions, the digests' `byteCount`, and the
-  code's `byteCount`.
-- U4. A hasher used on after `finalize()`: `update("a")`, `finalize()`, `update("b")`, `finalize()` compared with
-  the digests of `a`, `ab` and `b`. Answers: it goes on from the state, it starts anew, or the process ends.
-  `finalize()` twice in a row: equal or not. The same for `HMAC`.
-- U5. Value semantics: copy a hasher (and an `HMAC`) after some input, feed the two different blocks, finalize
-  both. Answers: independent, or one sees the other's input.
-- U6. Parts: no update at all, an empty update and an empty raw buffer (`UnsafeRawBufferPointer(start: nil,
-  count: 0)`) against `hash(data: Data())`; several updates across the block length (lengths block-1, block,
-  block+1) against one call; `[UInt8]`, `Data` and a `Data` slice as input.
-- U7. `digest == bytes` and `code == bytes` for the equal bytes, one byte changed, a prefix, a longer value and an
-  empty value. Expected true only for the first.
-- U8. Two equal digests (and codes) in a `Set`: count 1. The hash values themselves change between runs and are not
-  to be recorded.
-- U9. `HMAC` keys of 0 bytes, fewer than the block, the block, and block+1 and more, for SHA-256, SHA-512 and one
-  `Insecure` function: the code, or the process ending for the empty key.
-- U10. `SymmetricKeySize(bitCount:)` with 0, -8 and 12: a value (and which `bitCount`), or the process ending.
-  A size that ends the process is recorded as that only, with its bounding case 8.
-- U11. `SymmetricKey(size:)`: the key's `bitCount` and byte count; two keys of one size differ. The bytes are
-  random and are not to be recorded.
-- U12. `isValidAuthenticationCode` with each overload for the right code, a wrong key, changed data, and (for the
-  `ContiguousBytes` one) a truncated, a longer and an empty code.
-- U13. `SymmetricKey ==` for equal bytes, for bytes that differ in the last one, and for a prefix.
-- U14. Whether `import CryptoKit` alone gives `Data` to the file, or `import Foundation` is needed: a compile
-  diagnostic of a file that imports only CryptoKit and names `Data`.
+- U1. A digest's `description`, also as `String(describing:)` and in interpolation, is `<name> digest: <hex>`,
+  with the names `SHA256`, `SHA384`, `SHA512`, `SHA1` and `MD5` and two lower-case hex digits for each byte
+  (`sha256_digest_description`, `sha384_sha512_digest_description`, `insecure_digest_description`). swift-crypto
+  writes the digest type's name instead [o-digest].
+- U2. A code's is `HMAC with <name>: <hex>`, with `SHA1` and `MD5` for the `Insecure` functions
+  (`sha2_code_description`, `insecure_code_description`).
+- U3. `byteCount` and `blockByteCount`: SHA-256 32 and 64, SHA-384 48 and 128, SHA-512 64 and 128, SHA-1 20 and
+  64, MD5 16 and 64. A digest's and a code's counts are the function's `byteCount` (`byte_counts`).
+- U4. After `finalize()` a hasher and an `HMAC` go on from their state; finalizing twice gives the same
+  (`hasher_used_after_finalize`, `hmac_used_after_finalize`).
+- U5. Copies are independent (`copied_hasher_state`, `copied_hmac_state`).
+- U6. No update, an empty one and an empty raw buffer give the digest of no bytes; input by parts and every kind
+  of container give the one of the whole input (`empty_parts`, `parts_across_block_sha256`,
+  `parts_across_block_sha384_sha512`, `parts_across_block_insecure`, `input_container_kinds`,
+  `hmac_parts_match_one_call`).
+- U7. A digest or code equals the same bytes alone: not one changed byte, a prefix, a longer or an empty value
+  (`digest_equality_same_type`, `digest_equality_with_bytes`, `code_equality_with_code_and_bytes`).
+- U8. Equal digests and equal codes are one member of a `Set` (`equal_values_in_set`).
+- U9. `HMAC` takes keys of every probed length, the empty one too, as RFC 2104 says (`hmac_sha256_key_lengths`,
+  `hmac_sha512_key_lengths`, `hmac_sha1_key_lengths`, `hmac_sha384_md5_codes`, `hmac_empty_key`).
+- U10. Bit counts 8 and 16 are accepted (`key_size_of_eight_bits`, `key_size_of_sixteen_bits`); see "Ended the
+  process".
+- U11. A random key has the size's `bitCount`, and two differ (`random_key_of_size`, `key_size_constants`).
+- U12. `isValidAuthenticationCode` is true for the code of that key and data alone (`validate_code_value`,
+  `validate_code_over_raw_buffer`, `validate_code_as_bytes`).
+- U13. Keys of the same bytes are equal, but two empty keys are not (`key_equality`, `key_from_bytes`).
 
 ## Probes
 
@@ -145,6 +139,10 @@ Foundation does not make `DispatchData` conform to `DataProtocol`.
 
 ## Not probed
 
+- The `description` of a `Digest` type an app declares: it traps. A digest of each of the five types, iterated or
+  compared, would not settle it; a probe that declares its own conforming type and records its `description` would.
+- `HMAC` over a `HashFunction` an app declares whose digest is longer than its block: Nashi pads nothing and
+  computes RFC 2104 with the digest as the key. A probe with such a type would settle it.
 - U14: the question is a compile diagnostic, and a probe that does not build would leave the area without an
   oracle answer. Every probe imports Foundation.
 - U10 with a bit count of -8: not probed, since the refused sizes that were probed end the process.
@@ -160,7 +158,8 @@ made the call and then read `bitCount`; both are discarded.
 | `SymmetricKeySize(bitCount:)` | an initializer, no state | 12 | the same |
 
 The precondition is the one swift-crypto states [o-key]; the two crashes and the recorded sizes agree with it.
-`key_size_of_eight_bits` and `key_size_of_sixteen_bits` record the accepted sizes nearest to 0 and 12.
+`key_size_of_eight_bits` and `key_size_of_sixteen_bits` record the accepted sizes nearest to 0 and 12. Nashi traps
+on every bit count that is not a positive multiple of 8 (`CryptoKitKeySizeTests`).
 
 ## Compile probes
 

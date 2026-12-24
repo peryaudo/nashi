@@ -238,3 +238,4 @@ SwiftUI/Animations
 UIKit/SymbolNames
 SwiftUI/SymbolImages
 SwiftUI/ShapeKinds
+CryptoKit/Hashes
