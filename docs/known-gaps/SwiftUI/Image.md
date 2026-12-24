@@ -117,6 +117,9 @@ Waiting on recordings:
   (under another weight or scale), which the size approximation misses by one to five pixels. The
   natural size of a resizable symbol is approximated the same way there.
 
+- `toolbar_button_image_color_dark_tinted`, `toolbar_label_icon_color_dark_tinted`: how a dark
+  navigation bar brightens a tint, recorded for green alone.
+
 Waiting on another area:
 
 - `label_title_markdown_key`: `Text` of a localized key shows its Markdown literally.

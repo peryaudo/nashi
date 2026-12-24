@@ -132,16 +132,17 @@ weight and, without an `imageScale`, the large scale. Its darkest point is black
 (`toolbar_button_image_color`), that of a toolbar `Label`'s icon (25, 25, 25)
 (`toolbar_label_icon_color`). Its place in the bar belongs to `SwiftUI/NavigationStack`.
 
-Nashi's choices, not recorded: a font set in the bar replaces the medium weight; a tint leaves the
-color alone; in the dark style the label's icon has the image's color; a sheet attached to a bar item
-has none of the bar's defaults.
+In the dark style both have (243, 243, 243) as their brightest point
+(`toolbar_button_image_color_dark`, `toolbar_label_icon_color_dark`). Under `.tint(.green)` on the
+button both take the tint: (51, 198, 88) in light and (57, 219, 97) in dark
+(`toolbar_button_image_color_tinted`, `_dark_tinted`, `toolbar_label_icon_color_tinted`,
+`_dark_tinted`).
 
-## A symbol in a navigation bar item under a tint and in the dark style: asked, not yet recorded
+Nashi paints a tinted symbol in the tint's color for the style, which in dark is short of the recorded
+ink by about 10 of 255: one tint does not say how the bar brightens a color.
 
-A toolbar `Button` of an `Image` and one of a `Label`, each by the pixel that differs most from the
-bar (darkest in light, lightest in dark): with `.tint(.green)` on the button
-(`toolbar_button_image_color_tinted`, `toolbar_label_icon_color_tinted`), in the dark style
-(`_dark`) and with both (`_dark_tinted`).
+Nashi's choices, not recorded: a font set in the bar replaces the medium weight; a sheet attached to a
+bar item has none of the bar's defaults.
 
 ## Not probed
 

@@ -59,8 +59,8 @@ extension EnvironmentValues {
     fileprivate var symbolColor: UIColor {
         guard foregroundPaint == nil, isButtonLabel else { return foregroundColor() }
         guard isEnabled else { return resolved(.tertiaryLabel) }
-        // A bar's content keeps the label color under any tint.
-        if self[BarItemKey.self] { return foregroundColor() }
+        // A bar's content takes a tint that is set, and otherwise the label color.
+        if self[BarItemKey.self] && tint == nil { return foregroundColor() }
         // A tint without a value is a color that has no resolution yet.
         return resolved(tint.map { $0.color ?? .systemRed } ?? .systemBlue)
     }
@@ -140,7 +140,8 @@ extension Label: LayoutView {
         let inList = !inBar && engine.isBuildingList && !environment[ListHeaderKey.self]
         var iconEnvironment = environment
         // The icon of a label in a light bar is a little short of black.
-        if inBar && environment.foregroundPaint == nil && environment.isEnabled && environment.colorScheme == .light {
+        if inBar && environment.foregroundPaint == nil && environment.tint == nil && environment.isEnabled
+            && environment.colorScheme == .light {
             iconEnvironment.foregroundPaint = .fixed(UIColor(white: 25.0 / 255, alpha: 1))
         }
         if inList && environment.foregroundPaint == nil && !environment.isButtonLabel && environment.isEnabled {
