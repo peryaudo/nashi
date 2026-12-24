@@ -65,9 +65,3 @@ recorded tree. The work that added them may add no probe (PROMPT.md, "Bound of t
 The initial local layout judge reported 81/154 PASS and 73 FAIL, all Linux compile errors. The affected probes have since been repaired by constructing the colors with `Color(UIColor.blue)` or `Color(UIColor.green)` and giving the mixed ratio arrays an explicit `[CGFloat]` type. The fresh oracle recordings are in place. The current public Layout judge reports 157/157 PASS, including the repaired `overlay_group_modifiers` probe.
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/SwiftUI.swift`:1286: View.fixedSize() and fixedSize(horizontal:vertical:) on views other than a resizable symbol, such as Text, stacks and flexible frames, in a narrow proposal.
-
-## Probes left failing
-
-- `ignored_safe_area_low_window` (`frames36`, `frames60`): in windows 36 and 60 points high the oracle puts a frame of the window's height, under `ignoresSafeArea()`,
-  at y = 44 and y = -2; the target puts it at y = 0. No rule found gives these two beside the recorded y = 0 of a window 64 points high. Frames of the same content at
-  more heights below 96, with the safe area insets the hosting view reports there, could settle it.

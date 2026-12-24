@@ -290,7 +290,14 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                     ? rect.midX : expanded.midX
                 let y = stays(size.height, resting.height, safe: bounds.height - safe.top - safe.bottom, larger: expanded.height)
                     ? rect.midY : expanded.midY
-                return child.render(in: CGRect(x: x - size.width / 2, y: y - size.height / 2, width: size.width, height: size.height))
+                var frame = CGRect(x: x - size.width / 2, y: y - size.height / 2, width: size.width, height: size.height)
+                // In a window lower than its top inset, content resting below the window stays there, and a
+                // view as high as the window ends up the inset above the window's bottom (the same probe).
+                if container, edges.contains(.top), bounds.height < safe.top {
+                    if rect.minY >= bounds.maxY { return child.render(in: rect, proposal: proposal) }
+                    if size.height == bounds.height { frame.origin.y = bounds.maxY - safe.top }
+                }
+                return child.render(in: frame)
             }).withBaselines(of: child).keepingListTraits(of: child)
         }
     }

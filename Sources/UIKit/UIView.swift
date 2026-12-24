@@ -882,7 +882,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             let screen = host.screen.bounds
             let excluded = InterfaceGeometry.screenExclusion
             let top = frame.maxY > screen.maxY ? excluded.top : screen.minY + excluded.top - frame.minY
-            insets.top = max(0, min(bounds.height, excluded.top, top))
+            // A window lower than the inset still reports all of it (SwiftUI/Layout/ignored_safe_area_low_window).
+            insets.top = max(0, min(excluded.top, top))
             insets.bottom = max(0, min(bounds.height, excluded.bottom, insets.bottom))
         } else if enclosingScrollView == nil, let parent = superview {
             let safe = parent.safeAreaInsets
