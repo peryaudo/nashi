@@ -337,6 +337,7 @@ libcurl (system library, linked by the Linux target Foundation):
   form, with OpenSSL 3, Copyright the OpenSSL Project Authors,
   Apache License, version 2.0. The libraries the system's build of
   libcurl loads in turn are those the distribution built it with.
+  The Security module loads that OpenSSL's libcrypto at run time.
 
 libcrypto of OpenSSL 3 (system library, linked by the Linux target CryptoKit):
   Copyright the OpenSSL Project Authors, Apache License, version 2.0,
