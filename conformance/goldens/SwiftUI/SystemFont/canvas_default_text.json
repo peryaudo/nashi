@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/SystemFont/canvas_default_text",
+  "records": [
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "light_measured",
+      "kind": "value",
+      "value": [34.0, 20.333333]
+    },
+    {
+      "key": "light_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "lightSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "dark_measured",
+      "kind": "value",
+      "value": [34.0, 20.333333]
+    },
+    {
+      "key": "dark_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "darkSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12029347e4f5a27ddf1ffae65d5c3d0f305bbf0fe6979eeee33671cca8330d7a"
+}
