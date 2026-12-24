@@ -21,8 +21,7 @@
   `@unknown default:`, which Apple's enumerations accept, does not compile.
 - `AVAudioSessionDeactivationOptions` and the two `Int` flag constants are not declared: Swift on iOS 26.2 does not have
   them.
-- Unrecorded, and trapping: `recordPermission`, `requestRecordPermission(_:)`, setting `audioProcessing`, unknown option
-  bits and enumeration values passed to a setter, non-finite numbers, `setMode(_:)` under a long-form policy with a mode
-  it excludes, a preferred input other than the built-in microphone, and `ioBufferDuration` after a new sample rate that
-  no buffer duration followed.
-- A change of category changes `currentRoute` without a key-value notification; only the initial delivery is recorded.
+- Unrecorded, and trapping: `requestRecordPermission(_:)`, setting `audioProcessing`, unknown option bits and
+  enumeration values passed to a setter, non-finite numbers, `farFieldInput` with any option but `allowBluetoothHFP`
+  alone, and a preferred input other than the built-in microphone.
+- What puts the `farFieldInput` bit into `categoryOptions` is assumed, not recorded (the memo's "Not probed").

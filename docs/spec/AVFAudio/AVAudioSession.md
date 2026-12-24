@@ -198,24 +198,14 @@ what it does not mention is still open.
   hardware or system event, which no probe waits for. Their names, keys and raw values are covered by the domains above.
 - `requestRecordPermission(_:)` and `prepareRouteSelectionForPlayback` with a long-form video policy may show a system
   prompt that no run answers.
-
-## Asked after the first implementation, not yet answered
-
-The oracle has not answered these; what Nashi does meanwhile is an assumption.
-
-- What sets and clears the far-field bit. Assumed: a successful setting under the default policy with a mode other than
-  `default` or with options, or a speaker override, sets it; a long-form setting clears it. `a_fresh_route` reads
-  `categoryOptions` after each such call and after each way of going back. Only its first call is made on an
-  unconfigured session, since the probes of a request share one process.
-- The granted sample rate and buffer. Assumed: a rate between 8000 and 96000 is granted as asked, and the buffer takes
-  the largest power of two of frames, at most 4096 and at least 32, that the duration holds
-  (`preferred_rate_and_buffer`).
-- `recordPermission` of a fresh app (`a_fresh_preferences`).
-- The options read back under `record`, `playAndRecord` and `multiRoute`, the far-field bit left out
-  (`option_outcome_with_input`).
-- Whether a category change that changes the route reaches an observer of `currentRoute`
-  (`observation_initial_delivery`).
-- `spokenAudio` with a long-form policy, and `setMode(_:)` while one is in force (`long_form_policy`).
+- What puts the far-field bit into `categoryOptions`. In a session never activated no call of `a_fresh_route` sets it,
+  while goldens recorded after activations read it. Assumed: once the session has been activated, a successful setting
+  under the default policy with a mode other than `default` or with options, or a speaker override, sets it; a long-form
+  setting clears it. Settled by the steps of `a_fresh_route` after `setActive(true)` and after deactivation.
+- Sample rates no golden shows, such as 12000, 16000 and 24000. Assumed: a request gets the largest of 8000, 11025, 22050,
+  32000, 44100, 48000 and 96000 that it reaches, and 8000 below that. Settled by each rate set alone.
+- `farFieldInput` with options other than `allowBluetoothHFP` alone, and on `soloAmbient` whether the rest of a refused
+  request is applied (taken as under the other output categories).
 
 ## Probing a shared object
 
@@ -252,25 +242,31 @@ Answers, iOS 26.2 (the probe that records each is named):
   (`custom_category_mode_rejected`, `partial_setters_keep`, `set_mode_alone`), and not in others
   (`category_each_readback`, `activation_playback`, `long_form_policy`).
 - U5, contradicting D7: every option but `farFieldInput` is accepted in every category, and
-  `bluetoothHighQualityRecording` is not read back in output categories. `farFieldInput` alone throws -50 in
-  `NSOSStatusErrorDomain` after the category is applied; with `allowBluetoothHFP` nothing changes
+  `bluetoothHighQualityRecording` is never read back. `farFieldInput` throws -50 in `NSOSStatusErrorDomain`. Alone it
+  applies the category first under `ambient`, `playback` and `playAndRecord` but not `record` or `multiRoute`; with
+  `allowBluetoothHFP` it applies the category and that option under `playAndRecord` and `multiRoute` only
   (`options_accepted_output_categories`, `option_outcome_with_input`).
 - U6, contradicting D6: every mode is accepted in every category and reads back (`mode_outcome_with_input`,
   `mode_outcome_without_input`). `gameChat` is missing from `availableModes`.
 - U7: `setCategory(_:)` and `setCategory(_:options:)` keep the mode; `setMode(_:)` keeps the options
   (`partial_setters_keep`, `set_mode_alone`).
 - U8: a name that is no category or mode throws -50 and changes nothing (`custom_category_mode_rejected`).
-- U9: long-form policies take `playback` with `default` or `moviePlayback` and no option (`long_form_policy`).
+- U9: long-form policies take `playback` with `default`, `moviePlayback` or `spokenAudio` and no option, but
+  `setMode(_:)` under one also takes `measurement` and `voiceChat` (`long_form_policy`).
 - U10: every activation and deactivation succeeds (`activation_playback`, `activation_input`, `activation_options_passed`).
 - U11, U12, contradicting D16: the built-in microphone is an available input in every category
   (`available_inputs_by_category`, `a_fresh_route`, `route_types_by_category`, `a_fresh_hardware`).
 - U13, contradicting D14 and D20: channel counts and input gains out of range are kept without an error, a negative output
-  count reading as unsigned 32-bit; the output override succeeds under `playback`. The granted sample rate is held to
-  8000 through 96000, and the buffer to a power of two of frames
-  (`preferred_channels_active`, `input_gain_range`, `output_override`, `preferred_rate_and_buffer`).
+  count reading as unsigned 32-bit; the output override succeeds under `playback`
+  (`preferred_channels_active`, `input_gain_range`, `output_override`).
+- The granted rate is one of the hardware's: 44000 gets 32000 and 88200 gets 48000. The buffer is 480 frames until a
+  duration is set, then the largest power of two of frames from 32 to 4096 that the duration holds at the rate then
+  granted; a later rate keeps the frames (`preferred_rate_and_buffer`).
+- A fresh `recordPermission` is `undetermined` (`a_fresh_preferences`).
 - U15, U16: no notification follows a configuration or activation call (`route_change_on_category`,
   `route_change_on_activation_and_override`, `interruption_and_media_absent`).
-- U18: `outputVolume` and `currentRoute` deliver an initial observation (`observation_initial_delivery`).
+- U18: `outputVolume` and `currentRoute` deliver an initial observation, and a category change that changes the route
+  reaches no observer of `currentRoute` (`observation_initial_delivery`).
 
 ## Ended the process
 

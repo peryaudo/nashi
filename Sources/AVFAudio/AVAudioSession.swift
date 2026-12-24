@@ -16,11 +16,12 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
         var policy = RouteSharingPolicy.default
         var options: CategoryOptions = []
         // "Oracle findings": once set, the far-field bit reads in every later configuration.
+        var hasBeenActive = false
         var farFieldBit: CategoryOptions = []
         var sampleRate = 48000.0
         var preferredSampleRate = 0.0
         var preferredIOBufferDuration = 0.02
-        var buffer = Buffer.untouched
+        var bufferFrames = 480.0
         var preferredInputChannels = 1
         var preferredOutputChannels = 2
         var inputGain: Float = 1
@@ -34,9 +35,6 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
         var echoCancellation = false
         var outputMuted = false
     }
-
-    // What the actual buffer duration follows. No golden records it after a new sample rate.
-    private enum Buffer { case untouched, asked(Double), unrecorded }
 
     private static let shared = AVAudioSession(fresh: ())
     private let lock = NSLock()
@@ -110,9 +108,17 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
             let newMode = mode ?? read { $0.mode }
             guard category == .playback, Self.longFormModes.contains(newMode), options.isEmpty else { throw Self.badParameter }
         }
-        // A far-field input is refused; with the hands-free option nothing changes, alone the rest is applied.
+        // A far-field input is refused; which categories take the rest of the request first is per option set.
         let farField = options.contains(.farFieldInput)
-        if farField && options.contains(.allowBluetoothHFP) { throw Self.badParameter }
+        if farField {
+            let applying: [Category]
+            switch options {
+            case [.farFieldInput]: applying = [.ambient, .soloAmbient, .playback, .playAndRecord]
+            case [.farFieldInput, .allowBluetoothHFP]: applying = [.playAndRecord, .multiRoute]
+            default: nashiUnimplemented(member)
+            }
+            guard applying.contains(category) else { throw Self.badParameter }
+        }
         var stored = options.subtracting([.farFieldInput, .bluetoothHighQualityRecording])
         if stored.contains(.duckOthers) { stored.insert(.mixWithOthers) }
         write {
@@ -122,7 +128,7 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
             $0.options = stored
             if longForm {
                 $0.farFieldBit = []
-            } else if !options.isEmpty || (mode != nil && mode != .default) {
+            } else if $0.hasBeenActive && (!options.isEmpty || (mode != nil && mode != .default)) {
                 $0.farFieldBit = .farFieldInput
             }
         }
@@ -138,18 +144,17 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     public func setMode(_ mode: AVAudioSession.Mode) throws {
         guard isKnown(mode) else { throw Self.badParameter }
         write {
-            if $0.policy != .default && !Self.longFormModes.contains(mode) {
-                nashiUnimplemented("AVAudioSession.setMode(_:)")
-            }
             $0.mode = mode
-            if mode != .default && $0.policy == .default { $0.farFieldBit = .farFieldInput }
+            if $0.hasBeenActive && $0.policy == .default && mode != .default { $0.farFieldBit = .farFieldInput }
         }
     }
 
     // MARK: Activation
 
     // Without another app or a sound device every activation and deactivation succeeds.
-    public func setActive(_ active: Bool, options: AVAudioSession.SetActiveOptions = []) throws {}
+    public func setActive(_ active: Bool, options: AVAudioSession.SetActiveOptions = []) throws {
+        if active { write { $0.hasBeenActive = true } }
+    }
 
     // The speaker is already the only output, so the route stays.
     public func overrideOutputAudioPort(_ portOverride: AVAudioSession.PortOverride) throws {
@@ -157,7 +162,7 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
             nashiUnimplemented("AVAudioSession.overrideOutputAudioPort(_:)")
         }
         if portOverride == .speaker {
-            write { $0.farFieldBit = .farFieldInput }
+            write { if $0.hasBeenActive { $0.farFieldBit = .farFieldInput } }
         }
     }
 
@@ -218,17 +223,7 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     public var isMicrophoneInjectionAvailable: Bool { false }
     public var promptStyle: AVAudioSession.PromptStyle { .normal }
 
-    // A whole power of two of frames, from 32 to 4096.
-    public var ioBufferDuration: TimeInterval {
-        let (buffer, rate) = read { ($0.buffer, $0.sampleRate) }
-        switch buffer {
-        case .untouched: return 0.01
-        case .asked(let duration):
-            let frames = min(max(duration * rate, 32), 4096)
-            return Double(sign: .plus, exponent: frames.exponent, significand: 1) / rate
-        case .unrecorded: nashiUnimplemented("AVAudioSession.ioBufferDuration")
-        }
-    }
+    public var ioBufferDuration: TimeInterval { read { $0.bufferFrames / $0.sampleRate } }
 
     // MARK: Preferences
 
@@ -245,12 +240,14 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     public var prefersEchoCancelledInput: Bool { read { $0.echoCancellation } }
     public var isOutputMuted: Bool { read { $0.outputMuted } }
 
+    // The rates a golden shows granted, ascending: a request gets the last one it reaches.
+    private static let grantedRates: [Double] = [8000, 11025, 22050, 32000, 44100, 48000, 96000]
+
     public func setPreferredSampleRate(_ sampleRate: Double) throws {
         guard sampleRate.isFinite else { nashiUnimplemented("AVAudioSession.setPreferredSampleRate(_:)") }
         write {
             $0.preferredSampleRate = sampleRate
-            $0.sampleRate = min(max(sampleRate, 8000), 96000)
-            $0.buffer = .unrecorded
+            $0.sampleRate = Self.grantedRates.last { $0 <= sampleRate } ?? Self.grantedRates[0]
         }
     }
 
@@ -258,7 +255,9 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
         guard duration.isFinite else { nashiUnimplemented("AVAudioSession.setPreferredIOBufferDuration(_:)") }
         write {
             $0.preferredIOBufferDuration = duration
-            $0.buffer = .asked(duration)
+            // A whole power of two of frames from 32 to 4096, which a later sample rate keeps.
+            let frames = min(max(duration * $0.sampleRate, 32), 4096)
+            $0.bufferFrames = Double(sign: .plus, exponent: frames.exponent, significand: 1)
         }
     }
 
@@ -328,11 +327,10 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
         write { $0.outputMuted = muted }
     }
 
-    // MARK: Not recorded
+    // MARK: Permission and route selection
 
-    public var recordPermission: AVAudioSession.RecordPermission {
-        nashiUnimplemented("AVAudioSession.recordPermission")
-    }
+    // Nothing asks the person, so the answer stays open.
+    public var recordPermission: AVAudioSession.RecordPermission { .undetermined }
 
     public func requestRecordPermission(_ response: @escaping (Bool) -> Void) {
         nashiUnimplemented("AVAudioSession.requestRecordPermission(_:)")
