@@ -62,9 +62,134 @@
       "key": "mountedShapeFills",
       "kind": "value",
       "value": ["other"]
+    },
+    {
+      "key": "reversedFrames",
+      "kind": "geometry",
+      "value": {
+        "automatic": [144.0, 74.0, 24.0, 20.0],
+        "confirmation": [296.0, 74.0, 32.0, 20.0],
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "destructive": [350.0, 74.0, 28.0, 20.0],
+        "primary": [242.0, 74.0, 36.0, 20.0],
+        "trailing": [198.0, 74.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "reversedOrder",
+      "kind": "value",
+      "value": ["automatic", "trailing", "primary", "confirmation", "destructive"]
+    },
+    {
+      "key": "reversedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "reversedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "reversedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "reversedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "doubledFirstFrames",
+      "kind": "geometry",
+      "value": {
+        "automaticOne": [93.5, 74.0, 21.0, 20.0],
+        "automaticTwo": [142.5, 74.0, 27.0, 20.0],
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "primaryOne": [301.0, 74.0, 22.0, 20.0],
+        "primaryTwo": [350.0, 74.0, 28.0, 20.0],
+        "trailingOne": [198.0, 74.0, 20.0, 20.0],
+        "trailingTwo": [247.0, 74.0, 26.0, 20.0]
+      }
+    },
+    {
+      "key": "doubledFirstOrder",
+      "kind": "value",
+      "value": ["automaticOne", "automaticTwo", "trailingOne", "trailingTwo", "primaryOne", "primaryTwo"]
+    },
+    {
+      "key": "doubledFirstContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "doubledFirstBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "doubledFirstBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "doubledFirstNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "doubledSecondFrames",
+      "kind": "geometry",
+      "value": {
+        "confirmationOne": [249.5, 74.0, 21.0, 20.0],
+        "confirmationTwo": [298.5, 74.0, 27.0, 20.0],
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "destructiveOne": [198.0, 74.0, 20.0, 20.0],
+        "destructiveTwo": [351.0, 74.0, 26.0, 20.0],
+        "primaryOne": [93.0, 74.0, 22.0, 20.0],
+        "primaryTwo": [142.0, 74.0, 28.0, 20.0]
+      }
+    },
+    {
+      "key": "doubledSecondOrder",
+      "kind": "value",
+      "value": ["primaryOne", "primaryTwo", "destructiveOne", "confirmationOne", "confirmationTwo", "destructiveTwo"]
+    },
+    {
+      "key": "doubledSecondContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "doubledSecondBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "doubledSecondBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "doubledSecondNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7289c56f960025d9a418aa495c9519a684a3730b55d032655d4ddc4fc5007d40"
+  "source_sha256": "28ff8c7ce9e84ea82ff14183f0c20c2974283c5a5c3b37f78de5e3c786bc25f2"
 }

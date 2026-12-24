@@ -60,9 +60,73 @@
       "key": "mountedShapeFills",
       "kind": "value",
       "value": ["other"]
+    },
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "imageBesideTextFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "image": [289.0, 73.0, 22.0, 22.0],
+        "text": [341.0, 75.5, 34.0, 17.0]
+      }
+    },
+    {
+      "key": "imageBesideTextOrder",
+      "kind": "value",
+      "value": ["image", "text"]
+    },
+    {
+      "key": "imageBesideTextContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "imageBesideTextBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "imageBesideTextBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "imageBesideTextNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "imageBesideTextShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [278.0, 385.0]
+      ]
+    },
+    {
+      "key": "imageBesideTextShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [62.0, 105.0]
+        ]
+      ]
+    },
+    {
+      "key": "imageBesideTextShapeFills",
+      "kind": "value",
+      "value": ["other"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0492aa743c0988c10d31cca03eea00fbbba76e77b7ece3dfab402f7cebc1a9fa"
+  "source_sha256": "b3c68ba9139acb203611f93c82e7e5fbbe19d3486006e464334fbeff3f3b6b53"
 }

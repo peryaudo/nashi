@@ -1,0 +1,182 @@
+{
+  "probe": "SwiftUI/Toolbars/bottom_button_shapes",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "textFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 726.0],
+        "text": [184.0, 813.5, 34.0, 17.0]
+      }
+    },
+    {
+      "key": "textOrder",
+      "kind": "value",
+      "value": ["text"]
+    },
+    {
+      "key": "textContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 86.0, 0.0]
+      }
+    },
+    {
+      "key": "textBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "textBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "textNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "textShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [169.0, 232.0]
+      ]
+    },
+    {
+      "key": "textShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [798.0, 845.0]
+        ]
+      ]
+    },
+    {
+      "key": "textShapeFills",
+      "kind": "value",
+      "value": ["other"]
+    },
+    {
+      "key": "imageFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 726.0],
+        "image": [190.0, 811.0, 22.0, 22.0]
+      }
+    },
+    {
+      "key": "imageOrder",
+      "kind": "value",
+      "value": ["image"]
+    },
+    {
+      "key": "imageContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 86.0, 0.0]
+      }
+    },
+    {
+      "key": "imageBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "imageBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "imageNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "imageShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [178.0, 223.0]
+      ]
+    },
+    {
+      "key": "imageShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [798.0, 845.0]
+        ]
+      ]
+    },
+    {
+      "key": "imageShapeFills",
+      "kind": "value",
+      "value": ["other"]
+    },
+    {
+      "key": "groupFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 726.0],
+        "image": [158.0, 811.0, 22.0, 22.0],
+        "text": [210.0, 813.5, 34.0, 17.0]
+      }
+    },
+    {
+      "key": "groupOrder",
+      "kind": "value",
+      "value": ["image", "text"]
+    },
+    {
+      "key": "groupContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 86.0, 0.0]
+      }
+    },
+    {
+      "key": "groupBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "groupBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "groupNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "groupShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [146.0, 255.0]
+      ]
+    },
+    {
+      "key": "groupShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [798.0, 845.0]
+        ]
+      ]
+    },
+    {
+      "key": "groupShapeFills",
+      "kind": "value",
+      "value": ["other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff5cb83d075f225796d0493002ae752abcc19df27d31821ecb2382dc992eab50"
+}
