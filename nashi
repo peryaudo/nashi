@@ -378,11 +378,899 @@ class XcodeProject:
                 "targets": targets}
 
 
+PROJECT_DESCRIPTION = "project.yml"
+# What the reader follows and leaves out: docs/spec/nashi/XcodeGenProject.md.
+SOURCE_SUFFIXES = (".swift", ".m", ".mm", ".c", ".cc", ".cpp")
+UNIT_SUFFIXES = (".xcassets", ".lproj", ".bundle", ".xcdatamodeld")
+OTHER_DESTINATIONS = ("tvOS", "macOS", "macCatalyst", "visionOS", "watchOS")
+SCHEME_ACTIONS = ("run", "test", "profile", "analyze", "archive")
+
+
+def description_warning(message):
+    print(f"nashi: warning: {message}", file=sys.stderr)
+
+
+def yaml_document(path):
+    try:
+        import yaml
+    except ImportError as error:
+        raise ValueError(f"reading {path.name} needs PyYAML: install the package python3-yaml") from error
+
+    class Loader(yaml.SafeLoader):
+        pass
+
+    def mapping(loader, node):
+        seen = set()
+        for key_node, _ in node.value:
+            if key_node.tag != "tag:yaml.org,2002:merge":
+                key = loader.construct_object(key_node, deep=True)
+                if key in seen:
+                    raise ValueError(f"{path}: duplicate key {key}")
+                seen.add(key)
+        loader.flatten_mapping(node)
+        return loader.construct_mapping(node, deep=True)
+
+    def number(kind, construct):
+        def constructor(loader, node):
+            # Build settings take a number as it is written: 6.0 and 3.10 keep their digits.
+            written = type("Written" + kind.__name__, (kind,), {})(construct(loader, node))
+            written.text = node.value
+            return written
+        return constructor
+
+    Loader.add_constructor("tag:yaml.org,2002:map", mapping)
+    Loader.add_constructor("tag:yaml.org,2002:int", number(int, yaml.SafeLoader.construct_yaml_int))
+    Loader.add_constructor("tag:yaml.org,2002:float", number(float, yaml.SafeLoader.construct_yaml_float))
+    try:
+        document = yaml.load(regular_file(path).read_text(encoding="utf-8"), Loader=Loader)
+    except yaml.YAMLError as error:
+        raise ValueError(f"{path}: {error}") from error
+    if not isinstance(document, dict):
+        raise ValueError(f"{path}: expected a mapping")
+    return document
+
+
+def as_mapping(value, where):
+    if value is None:
+        return {}
+    if not isinstance(value, dict):
+        raise ValueError(f"{where}: expected a mapping")
+    return value
+
+
+def as_list(value, where):
+    if value is None:
+        return []
+    if not isinstance(value, list):
+        raise ValueError(f"{where}: expected a list")
+    return value
+
+
+def as_string(value, where):
+    if not isinstance(value, str) or not value:
+        raise ValueError(f"{where}: expected a string")
+    return value
+
+
+def check_keys(mapping, where, known, unsupported=()):
+    for key, value in mapping.items():
+        if key in unsupported:
+            if value not in (None, False, [], {}, ""):
+                raise ValueError(f"unsupported key {key} in {where}: it changes what is built")
+        elif key not in known and not str(key).startswith("x-"):
+            description_warning(f"unknown key {key} in {where} is ignored")
+
+
+def setting_value(value, where):
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return "YES" if value else "NO"
+    if isinstance(value, (int, float)):
+        return getattr(value, "text", str(value))
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return [setting_value(item, where) for item in value]
+    raise ValueError(f"{where}: unsupported build setting value")
+
+
+def plain_value(value, where):
+    if isinstance(value, dict):
+        return {str(key): plain_value(item, where) for key, item in value.items()}
+    if isinstance(value, list):
+        return [plain_value(item, where) for item in value]
+    for kind in (bool, str, int, float):
+        if isinstance(value, kind):
+            if kind is int and not -2 ** 63 <= value < 2 ** 64:
+                raise ValueError(f"{where}: integer out of a property list's range")
+            return kind(value)
+    raise ValueError(f"{where}: unsupported property value {value!r}")
+
+
+def merge_specs(base, addition):
+    result = dict(base)
+    for key, value in addition.items():
+        replace = str(key).endswith(":REPLACE")
+        name = str(key)[:-len(":REPLACE")] if replace else key
+        old = result.get(name)
+        if not replace and isinstance(value, dict) and isinstance(old, dict):
+            result[name] = merge_specs(old, value)
+        elif not replace and isinstance(value, list) and isinstance(old, list):
+            result[name] = old + value
+        else:
+            result[name] = merge_specs({}, value) if isinstance(value, dict) else value
+    return result
+
+
+def substitute_names(value, names):
+    if isinstance(value, str):
+        return re.sub(r"\$\{(\w+)\}", lambda match: names.get(match.group(1), match.group()), value)
+    if isinstance(value, list):
+        return [substitute_names(item, names) for item in value]
+    if isinstance(value, dict):
+        return {substitute_names(key, names): substitute_names(item, names) for key, item in value.items()}
+    return value
+
+
+def rebase_paths(spec, prefix):
+    """Makes the paths of an included spec relative to the root spec's directory."""
+    def path(value):
+        return os.path.join(prefix, value) if isinstance(value, str) and not os.path.isabs(value) else value
+
+    def entries(value, key):
+        if isinstance(value, str):
+            return path(value)
+        if isinstance(value, list):
+            return [entries(item, key) for item in value]
+        if isinstance(value, dict) and key in value:
+            return {**value, key: path(value[key])}
+        return value
+
+    def files(owner):
+        owner = dict(owner)
+        for key in list(owner):
+            name = str(key).removesuffix(":REPLACE")
+            if name == "sources":
+                owner[key] = entries(owner[key], "path")
+            elif name == "configFiles" and isinstance(owner[key], dict):
+                owner[key] = {config: path(value) for config, value in owner[key].items()}
+            elif name in ("info", "entitlements") and isinstance(owner[key], dict):
+                owner[key] = entries(owner[key], "path")
+        return owner
+
+    spec = files(spec)
+    for key in list(spec):
+        name = str(key).removesuffix(":REPLACE")
+        if name in ("targets", "targetTemplates") and isinstance(spec[key], dict):
+            spec[key] = {target: files(value) if isinstance(value, dict) else value
+                         for target, value in spec[key].items()}
+        elif name in ("packages", "projectReferences") and isinstance(spec[key], dict):
+            spec[key] = {package: entries(value, "path") if isinstance(value, dict) else value
+                         for package, value in spec[key].items()}
+        elif name in ("localPackages", "fileGroups"):
+            spec[key] = entries(spec[key], "path")
+    return spec
+
+
+def glob_regex(pattern):
+    if "{" in pattern:
+        raise ValueError(f"unsupported brace in the file pattern {pattern}")
+    result, index = [], 0
+    while index < len(pattern):
+        character = pattern[index]
+        if pattern.startswith("**", index) and (index == 0 or pattern[index - 1] == "/") \
+                and pattern[index + 2:index + 3] in ("", "/"):
+            result.append("(?:[^/]*/)*" if pattern[index + 2:index + 3] else ".*")
+            index += 3
+            continue
+        end = pattern.find("]", index + 2) if character == "[" else -1
+        if end >= 0:
+            members = pattern[index + 1:end]
+            negated = members[0] in "!^"
+            members = members[negated:].replace("\\", "\\\\").replace("[", "\\[")
+            result.append("[" + ("^/" if negated else "") + members + "]")
+            index = end + 1
+            continue
+        result.append("[^/]*" if character == "*" else "[^/]" if character == "?" else re.escape(character))
+        index += 1
+    return re.compile("".join(result), re.S)
+
+
+def path_matches(relative, patterns):
+    parts = relative.split("/")
+    return any(pattern.fullmatch("/".join(parts[:count]))
+               for pattern in patterns for count in range(1, len(parts) + 1))
+
+
+def parse_xcconfig(path, ancestors=()):
+    """The assignments of a build configuration file and its includes, in order."""
+    path = path.resolve(strict=True)
+    if path in ancestors:
+        raise ValueError(f"{path}: cyclic #include")
+    result = []
+    for number, line in enumerate(regular_file(path).read_text(encoding="utf-8").splitlines(), 1):
+        line = line.split("//", 1)[0].strip()
+        if not line:
+            continue
+        include = re.fullmatch(r'#include(\?)?\s*"([^"]+)"', line)
+        if include:
+            included = path.parent / include.group(2)
+            if os.path.lexists(included):
+                result += parse_xcconfig(included, (*ancestors, path))
+            elif not include.group(1):
+                description_warning(f"{path}:{number}: included file {include.group(2)} does not exist")
+            continue
+        assignment = re.fullmatch(r"([A-Za-z_]\w*(?:\[[^\]]*\])*)\s*=\s*(.*)", line)
+        if not assignment:
+            raise ValueError(f"{path}:{number}: expected a build setting assignment or #include")
+        result.append((assignment.group(1), assignment.group(2)))
+    return result
+
+
+def condition_holds(kind, pattern, configuration, key):
+    # Nashi stands in for the iOS simulator, whose SDKs are named iphonesimulator<version>.
+    value = {"config": configuration, "sdk": "iphonesimulator"}.get(kind)
+    if value is None:
+        raise ValueError(f"unsupported build setting condition {key}")
+    matched = re.compile(".*".join(map(re.escape, pattern.split("*"))))
+    if kind == "sdk" and re.fullmatch(r"iphonesimulator[\d.]+", pattern):
+        raise ValueError(f"unsupported SDK version condition {key}")
+    return matched.fullmatch(value) is not None
+
+
+def settings_level(assignments, configuration):
+    """One level of build settings. A conditional assignment that holds wins over an unconditional one."""
+    plain, conditional = {}, {}
+    for key, value in assignments:
+        name, bracket, rest = key.partition("[")
+        if not bracket:
+            plain[name] = value
+            continue
+        conditions = re.findall(r"\[(\w+)=([^\]]*)\]", bracket + rest)
+        if "".join(f"[{kind}={pattern}]" for kind, pattern in conditions) != bracket + rest:
+            raise ValueError(f"unsupported build setting condition {key}")
+        if all(condition_holds(kind, pattern, configuration, key) for kind, pattern in conditions):
+            conditional[name] = value
+    return {**plain, **conditional}
+
+
+def flatten_settings(levels):
+    result = {}
+    for level in levels:
+        for key, value in level.items():
+            value = " ".join(value) if isinstance(value, list) else value
+            result[key] = re.sub(r"\$\(inherited\)|\$\{inherited\}", lambda _: result.get(key, ""), value)
+    return result
+
+
+class XcodeGenProject:
+    TARGET_KEYS = ("type", "platform", "supportedDestinations", "deploymentTarget", "sources", "configFiles",
+                   "settings", "dependencies", "info", "entitlements", "templates", "templateAttributes",
+                   "transitivelyLinkDependencies", "directlyEmbedCarthageDependencies", "requiresObjCLinking",
+                   "onlyCopyFilesOnInstall", "scheme", "attributes", "putResourcesBeforeSourcesBuildPhase",
+                   "platformSuffix", "platformPrefix", "name")
+    TARGET_UNSUPPORTED = ("buildToolPlugins", "preBuildScripts", "postCompileScripts", "postBuildScripts",
+                          "buildRules", "legacy")
+    PROJECT_KEYS = ("name", "include", "options", "attributes", "breakpoints", "configs", "configFiles",
+                    "settings", "settingGroups", "targets", "fileGroups", "schemes", "schemeTemplates",
+                    "targetTemplates", "packages", "localPackages", "projectReferences")
+    OPTION_KEYS = ("minimumXcodeGenVersion", "carthageBuildPath", "carthageExecutablePath",
+                   "createIntermediateGroups", "bundleIdPrefix", "settingPresets", "developmentLanguage",
+                   "usesTabs", "indentWidth", "tabWidth", "xcodeVersion", "projectFormat", "projectFileFormat",
+                   "deploymentTarget", "disabledValidations", "defaultConfig", "groupSortPosition",
+                   "groupOrdering", "transitivelyLinkDependencies", "generateEmptyDirectories",
+                   "findCarthageFrameworks", "localPackagesGroup", "fileTypes", "useBaseInternationalization",
+                   "schemePathPrefix", "defaultSourceDirectoryType")
+
+    def __init__(self, path):
+        self.path = path
+        self.root = path.parent
+        spec = self.load(path, ())
+        check_keys(spec, "the project", self.PROJECT_KEYS, ("aggregateTargets",))
+        self.name = as_string(spec.get("name"), "name")
+        self.options = as_mapping(spec.get("options"), "options")
+        check_keys(self.options, "options", self.OPTION_KEYS, ("preGenCommand", "postGenCommand"))
+        self.spec = self.environment(spec)
+        self.options = as_mapping(self.spec.get("options"), "options")
+        configs = as_mapping(self.spec.get("configs"), "configs") or {"Debug": "debug", "Release": "release"}
+        self.configs = {str(name): str(kind).lower() for name, kind in configs.items()}
+        self.disabled = as_list(self.options.get("disabledValidations"), "disabledValidations")
+
+    def load(self, path, ancestors):
+        identity = path.resolve(strict=True)
+        if identity in ancestors:
+            raise ValueError(f"{path}: cyclic include")
+        document = yaml_document(path)
+        includes = document.pop("include", None)
+        if isinstance(includes, (str, dict)):
+            includes = [includes]
+        merged = {}
+        for entry in as_list(includes, "include"):
+            entry = {"path": entry} if isinstance(entry, str) else as_mapping(entry, "include")
+            check_keys(entry, "include", ("path", "relativePaths", "enable"))
+            enable = os.path.expandvars(str(entry.get("enable", True))).lower()
+            if enable not in ("true", "yes", "1"):
+                continue
+            included = path.parent / os.path.expandvars(as_string(entry.get("path"), "include path"))
+            spec = self.load(included, (*ancestors, identity))
+            if entry.get("relativePaths", True):
+                spec = rebase_paths(spec, os.path.relpath(included.parent, path.parent))
+            merged = merge_specs(merged, spec)
+        return merge_specs(merged, document)
+
+    def environment(self, value):
+        # ${NAME} stands for the environment variable when it is set.
+        return substitute_names(value, dict(os.environ))
+
+    def templated(self, name, value, templates, kind, ancestors=()):
+        merged, attributes = {}, {}
+        for reference in as_list(value.get("templates"), f"{name} templates"):
+            if reference in ancestors:
+                raise ValueError(f"cyclic {kind} template {reference}")
+            if reference not in templates:
+                raise ValueError(f"{name}: unknown {kind} template {reference}")
+            template = self.templated(name, as_mapping(templates[reference], reference), templates, kind,
+                                      (*ancestors, reference))
+            merged = merge_specs(merged, template)
+        merged = merge_specs(merged, {key: item for key, item in value.items() if key != "templates"})
+        if not ancestors:
+            attributes = {str(key): setting_value(item, "templateAttributes") for key, item in
+                          as_mapping(merged.pop("templateAttributes", None), f"{name} templateAttributes").items()}
+            merged = substitute_names(merged, {**attributes, f"{kind}_name": name})
+        return merged
+
+    def target_specs(self):
+        result = []
+        templates = as_mapping(self.spec.get("targetTemplates"), "targetTemplates")
+        for key, value in as_mapping(self.spec.get("targets"), "targets").items():
+            spec = self.templated(str(key), as_mapping(value, f"target {key}"), templates, "target")
+            name = str(spec.get("name", key))
+            platform = spec.get("platform", "auto" if "supportedDestinations" in spec else None)
+            if isinstance(platform, list):
+                for one in platform:
+                    one = as_string(one, f"{name} platform")
+                    expanded = substitute_names(spec, {"platform": one})
+                    if "platformPrefix" in expanded or "platformSuffix" in expanded:
+                        full = f"{expanded.get('platformPrefix', '')}{name}{expanded.get('platformSuffix', '')}"
+                    else:
+                        full = f"{name}_{one}"
+                    result.append((full, name, one, expanded))
+            else:
+                platform = as_string(platform, f"{name} platform")
+                result.append((name, name, platform, substitute_names(spec, {"platform": platform})))
+        if len({name for name, *_ in result}) != len(result):
+            raise ValueError("duplicate project target name")
+        return result
+
+    def settings(self, value, configuration, ancestors=()):
+        value = as_mapping(value, "settings")
+        if not {"groups", "base", "configs"} & set(value):
+            return [(str(key), setting_value(item, key)) for key, item in value.items()]
+        check_keys(value, "settings", ("groups", "base", "configs"))
+        groups = as_mapping(self.spec.get("settingGroups"), "settingGroups")
+        result = []
+        for name in as_list(value.get("groups"), "settings groups"):
+            if name in ancestors:
+                raise ValueError(f"cyclic setting group {name}")
+            if name not in groups:
+                raise ValueError(f"unknown setting group {name}")
+            result += self.settings(groups[name], configuration, (*ancestors, name))
+        result += [(str(key), setting_value(item, key))
+                   for key, item in as_mapping(value.get("base"), "settings base").items()]
+        for key, item in as_mapping(value.get("configs"), "settings configs").items():
+            exact = [name for name in self.configs if name.lower() == str(key).lower()]
+            if (configuration in exact) if exact else str(key).lower() in configuration.lower():
+                result += self.settings(item, configuration, ancestors)
+        return result
+
+    def config_file(self, owner, configuration, where):
+        files = as_mapping(owner.get("configFiles"), f"{where} configFiles")
+        unknown = set(map(str, files)) - set(self.configs)
+        if unknown and "missingConfigs" not in self.disabled:
+            raise ValueError(f"{where} configFiles name unknown configurations: {', '.join(sorted(unknown))}")
+        if configuration not in files:
+            return []
+        path = self.root / as_string(files[configuration], f"{where} configFiles")
+        if not os.path.lexists(path):
+            if "missingConfigFiles" in self.disabled:
+                return []
+            raise ValueError(f"missing configuration file {path}")
+        return parse_xcconfig(path)
+
+    def packages(self):
+        result = {}
+        for value in as_list(self.spec.get("localPackages"), "localPackages"):
+            result[Path(as_string(value, "localPackages")).resolve().name] = {"path": value}
+        for name, value in as_mapping(self.spec.get("packages"), "packages").items():
+            where = f"package {name}"
+            value = as_mapping(value, where)
+            versions = ("majorVersion", "from", "minorVersion", "exactVersion", "version", "minVersion",
+                        "maxVersion", "branch", "revision")
+            check_keys(value, where, ("path", "url", "github", "group", "excludeFromProject", *versions),
+                       ("traits",))
+            if "path" in value:
+                result[str(name)] = {"path": as_string(value["path"], where)}
+                continue
+            url = value.get("url") or (f"https://github.com/{value['github']}" if "github" in value else None)
+            given = [key for key in versions if key in value]
+            kinds = {"majorVersion": "upToNextMajorVersion", "from": "upToNextMajorVersion",
+                     "minorVersion": "upToNextMinorVersion", "exactVersion": "exactVersion",
+                     "version": "exactVersion", "branch": "branch", "revision": "revision"}
+            if given == ["minVersion", "maxVersion"]:
+                requirement = {"kind": "versionRange",
+                               "minimumVersion": setting_value(value["minVersion"], where),
+                               "maximumVersion": setting_value(value["maxVersion"], where)}
+            elif len(given) == 1 and given[0] in kinds:
+                kind = kinds[given[0]]
+                field = {"branch": "branch", "revision": "revision", "exactVersion": "version"}.get(
+                    kind, "minimumVersion")
+                requirement = {"kind": kind, field: setting_value(value[given[0]], where)}
+            else:
+                raise ValueError(f"{where}: expected one version requirement")
+            result[str(name)] = {"repository": as_string(url, where), "requirement": requirement}
+        return result
+
+    def dependencies(self, name, spec, packages):
+        targets, products = [], []
+        kinds = ("target", "framework", "carthage", "sdk", "package", "bundle")
+        for entry in as_list(spec.get("dependencies"), f"{name} dependencies"):
+            entry = as_mapping(entry, f"{name} dependency")
+            found = [kind for kind in kinds if kind in entry]
+            if len(found) != 1:
+                raise ValueError(f"unsupported dependency of {name}: {', '.join(map(str, entry))}")
+            kind = found[0]
+            check_keys(entry, f"{name} dependency", (kind, "embed", "link", "codeSign", "removeHeaders", "weak",
+                       "platformFilter", "destinationFilters", "platforms", "implicit", "findFrameworks",
+                       "linkType", "root", "product", "products", "copy"))
+            if ("iOS" not in as_list(entry.get("platforms", ["iOS"]), "platforms")
+                    or "iOS" not in as_list(entry.get("destinationFilters", ["iOS"]), "destinationFilters")
+                    or entry.get("platformFilter", "all") == "macOS"):
+                continue
+            value = as_string(entry[kind], f"{name} dependency {kind}")
+            if "copy" in entry or entry.get("link") is False:
+                raise ValueError(f"unsupported dependency option of {name}: {'copy' if 'copy' in entry else 'link'}")
+            if kind == "target" and "/" not in value:
+                targets.append(value)
+            elif kind == "package":
+                if value not in packages:
+                    raise ValueError(f"{name} depends on the unknown package {value}")
+                wanted = as_list(entry["products"], "products") if "products" in entry \
+                    else [entry.get("product", value)]
+                products += [{"product": as_string(product, "product"), **packages[value]} for product in wanted]
+            elif kind == "sdk":
+                description_warning(f"the SDK dependency {value} of {name} is not linked separately")
+            else:
+                raise ValueError(f"unsupported dependency of {name}: {kind} {value}")
+        return targets, products
+
+    def build_phase(self, value, where):
+        if value in ("sources", "resources", "headers", "none"):
+            return value
+        if isinstance(value, dict) and set(value) == {"copyFiles"}:
+            copy = as_mapping(value["copyFiles"], where)
+            check_keys(copy, f"{where} copyFiles", ("destination", "subpath"))
+            destination = copy.get("destination")
+            # An iOS bundle is flat: its wrapper and its resources folder are the bundle's root.
+            if destination not in ("resources", "wrapper"):
+                raise ValueError(f"unsupported copy files destination {destination} in {where}")
+            return ("copyFiles", destination, str(copy.get("subpath") or ""))
+        raise ValueError(f"unsupported build phase {value} in {where}")
+
+    def sources(self, name, spec, excluded_files):
+        """Maps each file of the target's sources to its build phase."""
+        file_types = {}
+        for suffix, value in as_mapping(self.options.get("fileTypes"), "fileTypes").items():
+            where = f"fileTypes {suffix}"
+            value = as_mapping(value, where)
+            check_keys(value, where, ("file", "buildPhase", "resourceTags"), ("attributes", "compilerFlags"))
+            file_types["." + str(suffix)] = value
+        entries = spec.get("sources")
+        if isinstance(entries, (str, dict)):
+            entries = [entries]
+        result, named, empty_catalogs = {}, set(), []
+        for entry in as_list(entries, f"{name} sources"):
+            entry = {"path": entry} if isinstance(entry, str) else as_mapping(entry, f"{name} source")
+            relative = as_string(entry.get("path"), f"{name} source path")
+            where = f"{name} source {relative}"
+            check_keys(entry, where, ("path", "name", "group", "excludes", "includes", "explicitFolders",
+                       "destinationFilters", "inferDestinationFiltersByPath", "createIntermediateGroups",
+                       "optional", "buildPhase", "type", "headerVisibility", "resourceTags"),
+                       ("compilerFlags", "attributes"))
+            if "iOS" not in as_list(entry.get("destinationFilters", ["iOS"]), where):
+                continue
+            path = Path(os.path.normpath(self.root / relative))
+            if not os.path.lexists(path):
+                if entry.get("optional"):
+                    continue
+                raise ValueError(f"missing source path {path}")
+            infer = entry.get("inferDestinationFiltersByPath") and "destinationFilters" not in entry
+            phase = self.build_phase(entry["buildPhase"], where) if "buildPhase" in entry else None
+            excludes, includes, folders = (
+                [glob_regex(as_string(pattern, where)) for pattern in as_list(entry.get(key), where)]
+                for key in ("excludes", "includes", "explicitFolders"))
+            kind = entry.get("type")
+            if kind not in (None, "file", "group", "folder", "syncedFolder"):
+                raise ValueError(f"unsupported source type {kind} in {where}")
+            directory = stat.S_ISDIR(path.lstat().st_mode)
+            if kind is None:
+                if not directory or path.suffix and file_types.get(path.suffix, {}).get("file", True):
+                    kind = "file"
+                else:
+                    kind = self.options.get("defaultSourceDirectoryType", "group")
+            if kind != "file" and not directory:
+                raise ValueError(f"{path} must be a directory")
+
+            def add(file, unit):
+                if file.name == "Info.plist" or file in excluded_files:
+                    return
+                chosen = phase or file_types.get(file.suffix, {}).get("buildPhase")
+                if chosen is None:
+                    if unit:
+                        chosen = "resources"
+                    elif file.suffix in SOURCE_SUFFIXES:
+                        chosen = "sources"
+                    elif file.suffix in (".h", ".hpp"):
+                        chosen = "headers"
+                    elif file.suffix in (".entitlements", ".xcconfig", ".xctestplan", ".docc"):
+                        chosen = "none"
+                    else:
+                        chosen = "resources"
+                else:
+                    chosen = self.build_phase(chosen, where) if isinstance(chosen, (str, dict)) else chosen
+                if "resourceTags" in entry or "resourceTags" in file_types.get(file.suffix, {}):
+                    description_warning(f"{file}: on-demand resource tags are ignored")
+                if file == path:
+                    named.add(file)
+                    result[file] = chosen
+                elif file not in named:
+                    result.setdefault(file, chosen)
+
+            def unit_directory(directory):
+                # A catalog with only its root metadata has no asset to process.
+                if directory.suffix == ".xcassets":
+                    children = [child for child in directory.iterdir() if not child.name.startswith(".")]
+                    if children == [directory / "Contents.json"]:
+                        regular_file(children[0])
+                        empty_catalogs.append(directory)
+                        return
+                add(directory, True)
+
+            def walk(directory):
+                for child in sorted(directory_entry(directory).iterdir()):
+                    inside = child.relative_to(path).as_posix()
+                    if child.name.startswith(".") or path_matches(inside, excludes):
+                        continue
+                    if infer and (set(inside.split("/")[:-1]) & set(OTHER_DESTINATIONS)
+                                  or child.name.endswith(tuple(f"_{d}.swift" for d in OTHER_DESTINATIONS))):
+                        continue
+                    mode = child.lstat().st_mode
+                    if stat.S_ISDIR(mode):
+                        if child.suffix in SOURCE_SUFFIXES:
+                            raise ValueError(f"{child} must be a regular file")
+                        unit = (child.suffix in UNIT_SUFFIXES or path_matches(inside, folders)
+                                or file_types.get(child.suffix, {}).get("file") is True)
+                        if not unit:
+                            walk(child)
+                        elif not includes or path_matches(inside, includes):
+                            unit_directory(child)
+                    elif not stat.S_ISREG(mode):
+                        raise ValueError(f"unsupported filesystem entry {child}")
+                    elif not includes or path_matches(inside, includes):
+                        add(child, False)
+
+            if not directory:
+                regular_file(path)
+                add(path, False)
+            elif kind == "folder":
+                add(path, True)
+            elif kind == "file":
+                if path.suffix in SOURCE_SUFFIXES:
+                    raise ValueError(f"{path} must be a regular file")
+                unit_directory(path)
+            else:
+                walk(path)
+        return result, empty_catalogs
+
+    def info_properties(self, name, spec, product_type, settings):
+        info = as_mapping(spec.get("info"), f"{name} info")
+        properties = {"CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+                      "CFBundleInfoDictionaryVersion": "6.0", "CFBundleName": "$(PRODUCT_NAME)",
+                      "CFBundleDevelopmentRegion": "$(DEVELOPMENT_LANGUAGE)",
+                      "CFBundleShortVersionString": "1.0", "CFBundleVersion": "1"}
+        if not product_type.startswith("bundle"):
+            properties["CFBundleExecutable"] = "$(EXECUTABLE_NAME)"
+        if product_type.startswith("application"):
+            properties["CFBundlePackageType"] = "APPL"
+        elif product_type.startswith("bundle"):
+            properties["CFBundlePackageType"] = "BNDL"
+        elif product_type.startswith("framework"):
+            properties["CFBundlePackageType"] = "FMWK"
+        properties.update(plain_value(as_mapping(info.get("properties"), f"{name} info properties"),
+                                      f"{name} info"))
+        return properties
+
+    def target(self, full_name, product_name, platform, spec, configuration, project_levels, packages):
+        check_keys(spec, f"target {full_name}", self.TARGET_KEYS, self.TARGET_UNSUPPORTED)
+        product_type = str(spec.get("type") or "")
+        if not product_type:
+            raise ValueError(f"target {full_name} has no type")
+        presets = self.options.get("settingPresets", "all")
+        own = {}
+        if presets in ("all", "targets"):
+            own["PRODUCT_NAME"] = "$(TARGET_NAME)"
+        if product_name != full_name:
+            own["PRODUCT_NAME"] = product_name
+        deployment = spec.get("deploymentTarget")
+        if isinstance(deployment, dict):
+            deployment = deployment.get(platform)
+        if deployment is not None and platform == "iOS":
+            own["IPHONEOS_DEPLOYMENT_TARGET"] = setting_value(deployment, "deploymentTarget")
+        written = self.settings(spec.get("settings"), configuration)
+        xcconfig = settings_level(self.config_file(spec, configuration, full_name), configuration)
+        targets, products = self.dependencies(full_name, spec, packages)
+        if product_type == "bundle.ui-testing" and targets:
+            own["TEST_TARGET_NAME"] = targets[0]
+        own.update(settings_level(written, configuration))
+        flat = flatten_settings([*project_levels, xcconfig, own])
+        prefix = self.options.get("bundleIdPrefix")
+        if prefix and "PRODUCT_BUNDLE_IDENTIFIER" not in flat:
+            stripped = re.sub(r"[^A-Za-z0-9.-]", "", full_name.replace("_", "-"))
+            own["PRODUCT_BUNDLE_IDENTIFIER"] = flat["PRODUCT_BUNDLE_IDENTIFIER"] = f"{prefix}.{stripped}"
+
+        plists = {}
+        for key in ("info", "entitlements"):
+            if key in spec:
+                value = as_mapping(spec[key], f"{full_name} {key}")
+                check_keys(value, f"{full_name} {key}", ("path", "properties"))
+                plists[key] = as_string(value.get("path"), f"{full_name} {key} path")
+        generated = {Path(os.path.normpath(self.root / path)) for path in plists.values()}
+        files, empty_catalogs = self.sources(full_name, spec, generated)
+        info = None
+        in_settings = {key.partition("[")[0] for key, _ in
+                       [*self.settings(self.spec.get("settings"), configuration), *written]}
+        if "info" in plists and "INFOPLIST_FILE" not in in_settings:
+            flat["INFOPLIST_FILE"] = plists["info"]
+            info = self.info_properties(full_name, spec, product_type, flat)
+        elif "INFOPLIST_FILE" not in flat:
+            found = self.find_info_plist(spec)
+            if found:
+                flat["INFOPLIST_FILE"] = found
+        if "entitlements" in plists:
+            flat["CODE_SIGN_ENTITLEMENTS"] = plists["entitlements"]
+
+        def names(phase):
+            return self.file_list([path for path, chosen in files.items() if chosen == phase])
+
+        result = {
+            "name": full_name, "product_type": "com.apple.product-type." + product_type, "platform": platform,
+            "sources": names("sources"), "resources": names("resources"),
+            "copy_files": sorted(({"path": os.path.relpath(path, self.root), "destination": phase[1],
+                                   "subpath": phase[2]} for path, phase in files.items()
+                                  if isinstance(phase, tuple)), key=lambda item: item["path"]),
+            "empty_asset_catalogs": self.file_list(set(empty_catalogs)),
+            "target_dependencies": targets, "package_dependencies": products,
+            "build_settings": flat, "target_build_settings": own, "file_build_settings": [],
+        }
+        if info is not None:
+            result["info_properties"] = info
+        return result
+
+    def find_info_plist(self, spec):
+        entries = spec.get("sources")
+        for entry in [entries] if isinstance(entries, (str, dict)) else entries or []:
+            path = self.root / (entry if isinstance(entry, str) else entry["path"])
+            if path.is_dir():
+                found = sorted(path.rglob("Info.plist"))
+            else:
+                found = [path] if path.name == "Info.plist" and path.exists() else []
+            if found:
+                return os.path.relpath(found[0], self.root)
+        return None
+
+    def file_list(self, paths):
+        return sorted(os.path.relpath(path, self.root) for path in paths)
+
+    def default_config(self, kind):
+        matches = sorted(name for name, value in self.configs.items() if value == kind)
+        preferred = kind.capitalize()
+        return preferred if preferred in matches else matches[0] if matches else None
+
+    def plan(self, configuration):
+        name = self.default_config(configuration)
+        if name is None:
+            raise ValueError(f"the project has no {configuration} configuration")
+        presets = self.options.get("settingPresets", "all")
+        if presets not in ("all", "project", "targets", "none"):
+            raise ValueError(f"unsupported settingPresets {presets}")
+        defaults = {"SWIFT_VERSION": "5.0", "CONFIGURATION": name, "PROJECT_NAME": self.name,
+                    "DEVELOPMENT_LANGUAGE": str(self.options.get("developmentLanguage", "en"))}
+        own = {}
+        if presets in ("all", "project"):
+            if self.configs[name] == "debug":
+                own = {"SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) DEBUG",
+                       "SWIFT_OPTIMIZATION_LEVEL": "-Onone"}
+            elif self.configs[name] == "release":
+                own = {"SWIFT_OPTIMIZATION_LEVEL": "-O"}
+        deployment = as_mapping(self.options.get("deploymentTarget"), "deploymentTarget")
+        if "iOS" in deployment:
+            own["IPHONEOS_DEPLOYMENT_TARGET"] = setting_value(deployment["iOS"], "deploymentTarget")
+        own.update(settings_level(self.settings(self.spec.get("settings"), name), name))
+        xcconfig = settings_level(self.config_file(self.spec, name, "project"), name)
+        levels = [defaults, xcconfig, own]
+        packages = self.packages()
+        targets = [self.target(*target, name, levels, packages) for target in self.target_specs()]
+        known = {target["name"] for target in targets}
+        for target in targets:
+            missing = set(target["target_dependencies"]) - known
+            if missing:
+                raise ValueError(f"{target['name']} depends on the unknown target {', '.join(sorted(missing))}")
+        return {"project": str(self.path), "source_root": str(self.root), "configuration": name,
+                "project_build_settings": flatten_settings(levels),
+                "package_dependencies": list(packages.values()), "targets": targets,
+                "schemes": self.schemes(targets)}
+
+    def test_target(self, value):
+        if isinstance(value, str):
+            project, slash, name = value.partition("/")
+            return {"target": {"project": value} if slash else {"local": value}}
+        value = dict(as_mapping(value, "test target"))
+        check_keys(value, "test target", ("name", "target", "local", "package", "project", "parallelizable",
+                   "randomExecutionOrder", "location", "skipped", "skippedTests", "selectedTests"))
+        references = [key for key in ("name", "target", "local", "package", "project") if key in value]
+        if len(references) != 1:
+            raise ValueError("expected one target in a test target entry")
+        key = references[0]
+        reference = value.pop(key)
+        if key == "name":
+            reference = self.test_target(as_string(reference, "test target"))["target"]
+        elif key == "target":
+            reference = self.test_target(reference)["target"]
+        else:
+            reference = {key: as_string(reference, "test target")}
+        return {"target": reference, **value}
+
+    def build_types(self, value):
+        aliases = {"run": "run", "running": "run", "test": "test", "testing": "test", "profile": "profile",
+                   "profiling": "profile", "analyze": "analyze", "analyzing": "analyze",
+                   "archive": "archive", "archiving": "archive"}
+        if value in ("all", True):
+            return list(SCHEME_ACTIONS)
+        if value in ("none", False):
+            return []
+        if value == "testing":
+            return ["test", "analyze"]
+        if value == "indexing":
+            return ["test", "analyze", "archive"]
+        values = value if isinstance(value, list) else [value]
+        if any(item not in aliases for item in values):
+            raise ValueError(f"unsupported scheme build types {value}")
+        return [action for action in SCHEME_ACTIONS if action in {aliases[item] for item in values}]
+
+    def scheme(self, name, value, targets):
+        check_keys(value, f"scheme {name}", ("build", *SCHEME_ACTIONS, "management"))
+        build = dict(as_mapping(value.get("build"), f"scheme {name} build"))
+        check_keys(build, f"scheme {name} build", ("targets", "parallelizeBuild", "buildImplicitDependencies",
+                   "runPostActionsOnFailure", "buildArchitectures", "preActions", "postActions"))
+        built = as_mapping(build.get("targets"), f"scheme {name} build targets")
+        if not built:
+            raise ValueError(f"scheme {name} builds no target")
+        build["targets"] = {str(target): self.build_types(types) for target, types in built.items()}
+        result = {"name": name, "build": build}
+        if "management" in value:
+            result["management"] = as_mapping(value["management"], f"scheme {name} management")
+        for action in SCHEME_ACTIONS:
+            options = dict(as_mapping(value.get(action), f"scheme {name} {action}"))
+            check_keys(options, f"scheme {name} {action}", (
+                "config", "commandLineArguments", "preActions", "postActions", "environmentVariables",
+                "enableGPUFrameCaptureMode", "enableGPUValidationMode", "disableMainThreadChecker",
+                "stopOnEveryMainThreadCheckerIssue", "disableThreadPerformanceChecker", "language", "region",
+                "debugEnabled", "simulateLocation", "askForAppToLaunch", "launchAutomaticallySubstyle",
+                "storeKitConfiguration", "macroExpansion", "executable", "customLLDBInit",
+                "customWorkingDirectory", "gatherCoverageData", "coverageTargets", "targets",
+                "captureScreenshotsAutomatically", "deleteScreenshotsWhenEachTestSucceeds", "testPlans",
+                "preferredScreenCaptureFormat", "customArchiveName", "revealArchiveInOrganizer"))
+            options.setdefault("config", self.default_config(
+                "release" if action in ("profile", "archive") else "debug"))
+            if "environmentVariables" in options:
+                options["environmentVariables"] = self.environment_variables(options["environmentVariables"])
+            if action == "test":
+                options["targets"] = [self.test_target(item) for item in
+                                      as_list(options.get("targets"), f"scheme {name} test targets")]
+                if "coverageTargets" in options:
+                    options["coverageTargets"] = [self.test_target(item)["target"] for item in
+                                                  as_list(options["coverageTargets"], "coverageTargets")]
+            if action == "run" and "executable" not in options:
+                runnable = [target["name"] for target in targets if target["name"] in build["targets"]
+                            and target["product_type"].startswith("com.apple.product-type.application")]
+                options["executable"] = (runnable or list(build["targets"]))[0]
+            result[action] = options
+        return result
+
+    def environment_variables(self, value):
+        if isinstance(value, dict):
+            return [{"variable": str(key), "value": setting_value(item, key), "isEnabled": True}
+                    for key, item in value.items()]
+        result = []
+        for entry in as_list(value, "environmentVariables"):
+            entry = as_mapping(entry, "environment variable")
+            result.append({"variable": as_string(entry.get("variable"), "variable"),
+                           "value": setting_value(entry.get("value"), "value"),
+                           "isEnabled": entry.get("isEnabled", True)})
+        return result
+
+    def target_schemes(self, name, value, targets):
+        where = f"{name} scheme"
+        value = as_mapping(value, where)
+        shared = ("commandLineArguments", "environmentVariables", "language", "region",
+                  "disableMainThreadChecker", "stopOnEveryMainThreadCheckerIssue")
+        check_keys(value, where, (*shared, "configVariants", "testTargets", "gatherCoverageData",
+                   "coverageTargets", "disableThreadPerformanceChecker", "buildImplicitDependencies",
+                   "buildArchitectures", "testPlans", "preActions", "postActions", "management",
+                   "storeKitConfiguration"))
+        result = []
+        for variant in as_list(value.get("configVariants"), where) or [None]:
+            configs = {}
+            for kind in ("debug", "release"):
+                if variant is None:
+                    configs[kind] = self.default_config(kind)
+                    continue
+                matches = sorted(config for config, one in self.configs.items()
+                                 if one == kind and str(variant).lower() in config.lower())
+                if not matches:
+                    raise ValueError(f"{where}: no {kind} configuration for the variant {variant}")
+                configs[kind] = matches[0]
+            tests = [self.test_target(item) for item in as_list(value.get("testTargets"), where)]
+            built = {name: "all"}
+            for test in tests:
+                local = test["target"].get("local")
+                if local:
+                    built[local] = ["test"]
+            actions = {action: {"config": configs["release" if action in ("profile", "archive") else "debug"]}
+                       for action in SCHEME_ACTIONS}
+            for action in ("run", "test", "profile"):
+                actions[action].update({key: value[key] for key in shared[:2] if key in value})
+            for action in ("run", "test"):
+                actions[action].update({key: value[key] for key in shared[2:] if key in value})
+            actions["test"]["targets"] = tests
+            for key in ("gatherCoverageData", "coverageTargets", "testPlans"):
+                if key in value:
+                    actions["test"][key] = value[key]
+            for key in ("disableThreadPerformanceChecker", "storeKitConfiguration"):
+                if key in value:
+                    actions["run"][key] = value[key]
+            build = {"targets": built, **{key: value[key] for key in
+                     ("buildImplicitDependencies", "buildArchitectures", "preActions", "postActions")
+                     if key in value}}
+            scheme = {"build": build, **actions}
+            if "management" in value:
+                scheme["management"] = value["management"]
+            result.append(self.scheme(name if variant is None else f"{name} {variant}", scheme, targets))
+        return result
+
+    def schemes(self, targets):
+        result = []
+        for full_name, _, _, spec in self.target_specs():
+            if "scheme" in spec:
+                result += self.target_schemes(full_name, spec["scheme"], targets)
+        templates = as_mapping(self.spec.get("schemeTemplates"), "schemeTemplates")
+        for name, value in as_mapping(self.spec.get("schemes"), "schemes").items():
+            value = self.templated(str(name), as_mapping(value, f"scheme {name}"), templates, "scheme")
+            result.append(self.scheme(str(name), value, targets))
+        if len({scheme["name"] for scheme in result}) != len(result):
+            raise ValueError("duplicate scheme name")
+        return result
+
+
+def project_reader(path):
+    return XcodeGenProject(path) if path.suffix in (".yml", ".yaml") else XcodeProject(path)
+
+
 def print_xcode_plan(args):
     try:
-        plan = XcodeProject(args.path.absolute()).plan(args.configuration)
+        plan = project_reader(args.path.absolute()).plan(args.configuration)
     except (KeyError, TypeError, AttributeError, RecursionError, IndexError) as error:
-        raise ValueError(f"malformed Xcode project: {error}") from error
+        raise ValueError(f"malformed project: {error}") from error
     print(json.dumps(plan, indent=None if args.json or os.environ.get("NASHI_OUTPUT") == "json" else 2,
                      sort_keys=True))
     return 0
@@ -697,6 +1585,8 @@ def target_flags():
 def build_app(args, *, quiet=False):
     package = args.path.resolve(strict=True)
     projects = sorted(package.glob("*.xcodeproj"))
+    if not projects and os.path.lexists(package / PROJECT_DESCRIPTION):
+        projects = [package / PROJECT_DESCRIPTION]
     if projects:
         if len(projects) != 1:
             raise ValueError("expected one Xcode project in the app directory")
@@ -854,10 +1744,14 @@ def pinned_package(source_root, dependency):
 
 
 def compile_package(source_root, dependency, scratch, flags, configuration):
-    checkout = pinned_package(source_root, dependency)
+    local = "path" in dependency
+    checkout = (directory_entry(source_root / dependency["path"]) if local
+                else pinned_package(source_root, dependency))
     cache = scratch / "manifest"
     swiftpm = ["swift", "package", "--cache-path", str(cache / "cache"),
                "--config-path", str(cache / "config"), "--security-path", str(cache / "security")]
+    if local:
+        swiftpm += ["--scratch-path", str(cache / "scratch")]
     manifest = json.loads(subprocess.check_output([*swiftpm, "dump-package"], cwd=checkout))
     description = json.loads(subprocess.check_output([*swiftpm, "describe", "--type", "json"], cwd=checkout))
     products = [product for product in description["products"] if product["name"] == dependency["product"]]
@@ -907,7 +1801,9 @@ def generated_info_settings(settings, info):
 def expand_build_settings(value, settings, ancestors=()):
     if isinstance(value, str):
         def substitute(match):
-            key = match.group(1) or match.group(2)
+            key = match.group(1) if match.group(1) is not None else match.group(2)
+            if not key:
+                return ""
             if key not in settings:
                 raise ValueError(f"undefined build setting {key}")
             if key in ancestors:
@@ -916,7 +1812,7 @@ def expand_build_settings(value, settings, ancestors=()):
                 raise ValueError(f"expected string build setting {key}")
             return expand_build_settings(settings[key], settings, (*ancestors, key))
 
-        return re.sub(r"\$\(([^)]+)\)|\$\{([^}]+)\}", substitute, value)
+        return re.sub(r"\$\(([^)]*)\)|\$\{([^}]*)\}", substitute, value)
     if isinstance(value, list):
         return [expand_build_settings(item, settings, ancestors) for item in value]
     if isinstance(value, dict):
@@ -931,12 +1827,16 @@ class UniquePlistDictionary(dict):
         super().__setitem__(key, value)
 
 
-def application_info(package, settings, name):
+def application_info(package, settings, name, properties=None):
     generate = settings.get("GENERATE_INFOPLIST_FILE") == "YES"
     info = {}
-    if settings.get("INFOPLIST_FILE"):
-        path = regular_file(package / expand_build_settings(settings["INFOPLIST_FILE"], settings))
-        info = plistlib.loads(path.read_bytes(), dict_type=UniquePlistDictionary)
+    if properties is not None or settings.get("INFOPLIST_FILE"):
+        if properties is not None:
+            # A project description's properties take the place of the file it would generate.
+            path, info = "the Info.plist properties", properties
+        else:
+            path = regular_file(package / expand_build_settings(settings["INFOPLIST_FILE"], settings))
+            info = plistlib.loads(path.read_bytes(), dict_type=UniquePlistDictionary)
         if not isinstance(info, dict):
             raise ValueError(f"{path}: expected an Info.plist dictionary")
         info = expand_build_settings(info, settings)
@@ -968,10 +1868,27 @@ def compilation_conditions(plan, target, settings):
     return expand_build_settings(settings.get(key, ""), {**settings, "inherited": inherited}).split()
 
 
+def copy_files(package, entries, settings, bundle):
+    for entry in entries:
+        subpath = Path(expand_build_settings(entry["subpath"], settings))
+        if subpath.is_absolute() or ".." in subpath.parts:
+            raise ValueError(f"copy files subpath {subpath} leaves the bundle")
+        destination = bundle / subpath
+        destination.mkdir(parents=True, exist_ok=True)
+        source = package / entry["path"]
+        if source.name.casefold() in {child.name.casefold() for child in destination.iterdir()} | {"info.plist"}:
+            raise ValueError(f"{source}: another file has the bundle path {subpath / source.name}")
+        if stat.S_ISDIR(source.lstat().st_mode):
+            copy_folder(source, destination / source.name)
+        else:
+            shutil.copyfile(regular_file(source), destination / source.name)
+
+
 def build_xcode_app(args, project, *, quiet=False):
-    plan = XcodeProject(project).plan(args.configuration)
+    plan = project_reader(project).plan(args.configuration)
     package = Path(plan["source_root"])
-    targets = [target for target in plan["targets"] if target["product_type"] == "com.apple.product-type.application"]
+    targets = [target for target in plan["targets"] if target["product_type"] == "com.apple.product-type.application"
+               and target.get("platform", "iOS") in ("iOS", "auto")]
     if len(targets) != 1:
         raise ValueError("expected one application target")
     target = targets[0]
@@ -979,6 +1896,9 @@ def build_xcode_app(args, project, *, quiet=False):
         raise ValueError("unsupported application target dependencies or per-file settings")
     settings = {**target["build_settings"], "TARGET_NAME": target["name"],
                 "SRCROOT": str(package), "SOURCE_ROOT": str(package), "PROJECT_DIR": str(project.parent)}
+    for required in ("PRODUCT_NAME", "SWIFT_VERSION"):
+        if required not in settings:
+            raise ValueError(f"undefined build setting {required}")
     name = expand_build_settings(settings["PRODUCT_NAME"], settings)
     if Path(name).name != name or name in ("", ".", ".."):
         raise ValueError("invalid application product name")
@@ -987,7 +1907,7 @@ def build_xcode_app(args, project, *, quiet=False):
         raise ValueError("expected Swift application sources")
     resources = [package / resource for resource in target["resources"]]
     settings.update(PRODUCT_NAME=name, EXECUTABLE_NAME=name)
-    info = application_info(package, settings, name)
+    info = application_info(package, settings, name, target.get("info_properties"))
     conditions = compilation_conditions(plan, target, settings)
     flags = target_flags()
     directory = package / ".build" / "nashi" / args.configuration
@@ -998,6 +1918,7 @@ def build_xcode_app(args, project, *, quiet=False):
         staged = scratch / bundle.name
         staged.mkdir()
         compile_resources(resources, staged, info)
+        copy_files(package, target.get("copy_files", []), settings, staged)
         if name.casefold() in {entry.name.casefold() for entry in staged.iterdir()}:
             raise ValueError(f"a resource has the bundle path of the executable {name}")
         objects = [compile_package(package, dep, scratch, flags, args.configuration)
@@ -1099,12 +2020,13 @@ def published_executable(products):
 def run_app(root, args):
     # A package manifest or an Xcode project distinguishes a project path from an installed app ID.
     if args.path is not None and not (os.path.lexists(Path(args.path) / "Package.swift")
+                                      or os.path.lexists(Path(args.path) / PROJECT_DESCRIPTION)
                                       or any(Path(args.path).glob("*.xcodeproj"))):
         if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", args.path):
             if os.path.lexists(root / "apps" / args.path):
                 return launch(root, args, args.path)
     package = Path(args.path or ".").resolve(strict=True)
-    if not any(package.glob("*.xcodeproj")):
+    if not any(package.glob("*.xcodeproj")) and not os.path.lexists(package / PROJECT_DESCRIPTION):
         regular_file(package / "Package.swift")
     executable = built_executable(package)
     if executable is None:
@@ -1393,9 +2315,9 @@ def input_session(root, args):
 def main():
     parser = argparse.ArgumentParser(description="Build, install and launch Nashi apps.")
     commands = parser.add_subparsers(dest="command", required=True)
-    build = commands.add_parser("build", help="build a SwiftPM app or print an Xcode project build plan")
+    build = commands.add_parser("build", help="build an app or print its project's build plan")
     build.add_argument("path", type=Path, nargs="?", default=Path("."))
-    build.add_argument("--plan", action="store_true", help="print an Xcode project build plan")
+    build.add_argument("--plan", action="store_true", help="print the build plan of a project or project.yml")
     build.add_argument("--configuration", choices=("debug", "release"), default="debug")
     install = commands.add_parser("install", help="register a prebuilt executable under an app ID")
     install.add_argument("app", type=app_id)
@@ -1440,10 +2362,14 @@ def main():
     try:
         root = Path.cwd() / ".nashi"
         if args.command == "build":
-            if args.path.suffix == ".xcodeproj":
+            if args.path.suffix in (".xcodeproj", ".yml", ".yaml"):
                 return print_xcode_plan(args)
             if args.plan:
-                raise ValueError("--plan requires an .xcodeproj path")
+                description = args.path / PROJECT_DESCRIPTION
+                if any(args.path.glob("*.xcodeproj")) or not os.path.lexists(description):
+                    raise ValueError("--plan requires an .xcodeproj path or a project description")
+                args.path = description
+                return print_xcode_plan(args)
             return build_app(args)
         elif args.command in ("tree", "screenshot"):
             observe_session(root, args)

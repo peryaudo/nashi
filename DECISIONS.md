@@ -1800,3 +1800,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (1): each has a directory under `Sources/` and a line in `harness/target_modules.py`, which `tools/build` and the judges read, as `CoreText` and `SwiftUI` do. `Package.swift` only says so in a comment. Rejected: package targets built by the official toolchain, which would stop building as soon as a module declares an `@objc` class over Nashi's Foundation, in a file no area item may edit.
 - Decision (2): `Symbols` and `CoreImage` are built after the frameworks and before `QuartzCore` and `UIKit`, because `UIImageView` and `UIImage` name their types. The other six are built after `UIKit`.
 - Consequence: an area of one of these modules is judged on the target once it is listed in `conformance/TARGET_AREAS.txt`.
+
+## ADR-0319 — XcodeGen descriptions are read by the `nashi` script with the system's PyYAML
+
+- Purpose: build an app that a `project.yml` describes (item `nashi/ProjectDescription`; ADR-0313). Source: XcodeGen's published project specification; the PyYAML package's copyright file.
+- Decision (1): the reader is part of `nashi` and fills the Xcode reader's plan; it follows the documentation alone (`docs/spec/nashi/XcodeGenProject.md`). Rejected: running XcodeGen, which would add a tool to build and write a project and plists into the app's tree.
+- Decision (2): YAML is read by the system's PyYAML (`python3-yaml`, MIT), imported only when a description is read. By §2.2.6: widely used, maintained, on x86_64 and arm64, no network. Rejected: a parser of our own (§2.2.2); a vendored copy.
+- Consequence: without the package only a description cannot be read, and the message names it.

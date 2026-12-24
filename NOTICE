@@ -378,3 +378,6 @@ FoundationMacros is built for the host from the vendored swift-foundation
 sources with the official Swift toolchain and its SwiftSyntax libraries, and
 loaded by the official host plugin server (ADR-0265). It shares the license
 and notices of swift-foundation above.
+
+PyYAML, MIT License, copyright Ingy döt Net and Kirill Simonov, https://pyyaml.org/.
+Used from the system installation by the `nashi` script (ADR-0319); not vendored.

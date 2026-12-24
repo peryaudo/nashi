@@ -476,3 +476,8 @@ libffi, MIT (Expat), https://github.com/libffi/libffi.
 The Linux target build discovers the system installation through pkg-config and
 links it into Foundation to call Objective-C methods with object arguments
 (ADR-0212).
+
+PyYAML (the system package `python3-yaml`; 6.0.1 on the development host), MIT, copyright
+2017-2019 Ingy döt Net and 2006-2016 Kirill Simonov; https://pyyaml.org/, license text in
+/usr/share/doc/python3-yaml/copyright. The `nashi` script imports it to read an XcodeGen
+project description (ADR-0319). Nothing of it is vendored.

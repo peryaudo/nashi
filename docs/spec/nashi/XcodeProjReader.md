@@ -53,11 +53,12 @@ package manifest, and launches what was built.
 
 
 `nashi build <directory>` selects the single Xcode project in the directory when
-present. It compiles the application target with the target compiler, using its
+present, and otherwise a `project.yml` ([XcodeGenProject](XcodeGenProject.md)). It compiles the application target with the target compiler, using its
 Swift language mode, optimization setting and compilation conditions. It processes
 the application target's resources and generates its bundle metadata. Remote
 package products are selected from the pinned app's package checkouts according
-to `apps/PINS.json` (schema described in `tools/clone-apps`). A single Swift library
+to `apps/PINS.json` (schema described in `tools/clone-apps`). A local package is read from its
+path. A single Swift library
 target without further dependencies, settings, plugins or resources is supported.
 The package's manifest determines its sources and language mode. Compilation and
 linking occur in a staging directory, and publication uses the same bundle
