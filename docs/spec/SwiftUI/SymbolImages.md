@@ -144,6 +144,15 @@ ink by about 10 of 255: one tint does not say how the bar brightens a color.
 Nashi's choices, not recorded: a font set in the bar replaces the medium weight; a sheet attached to a
 bar item has none of the bar's defaults.
 
+## How a navigation bar draws a tint: asked, not yet recorded
+
+The dark bar records `.tint(.green)` brighter than the dark green, the light bar nearly the light
+one, so the rule is open. `toolbar_tint_*_dark` ask a symbol in a toolbar `Button` under red, blue,
+mid gray, black, white and a color of three different channels in the dark style, and
+`toolbar_tint_custom_light` that color in light: the pixel at the symbol's middle and the one that
+differs most from the bar. Red, green and blue channels at, between and near the ends of the range
+tell an added amount from a blend toward white and from a scale.
+
 ## Not probed
 
 - Spacing beside a symbol in a `VStack` when the text comes first, and with a bitmap image.
