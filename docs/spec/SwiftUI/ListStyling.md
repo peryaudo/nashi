@@ -213,4 +213,5 @@ In `api-docs/SwiftUI.json` the types transcribed whole and the two collection me
 
 ## Not probed
 
-Nothing has been probed.
+The probes are under `conformance/probes/SwiftUI/ListStyling/` and the holdout set. Not probed: a swipe, the delete button and a drag
+(E4 to E6 beyond the accessibility action, which is asked for), an offset out of range in E3, and body counts in E1 and E5.

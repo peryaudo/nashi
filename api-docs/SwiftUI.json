@@ -30393,7 +30393,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/listrowinsets(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_row_insets"
     },
     {
       "name": "View.listRowInsets(_:_:)",
@@ -30411,7 +30411,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/listrowinsets(_:_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_row_insets"
     },
     {
       "name": "View.listRowBackground(_:)",
@@ -30429,7 +30429,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/listrowbackground(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_row_background"
     },
     {
       "name": "View.listRowSeparator(_:edges:)",
@@ -30445,7 +30445,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/listrowseparator(_:edges:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_row_separators"
     },
     {
       "name": "View.listRowSeparatorTint(_:edges:)",
@@ -30461,7 +30461,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/listrowseparatortint(_:edges:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_row_separators"
     },
     {
       "name": "View.scrollContentBackground(_:)",
@@ -30478,7 +30478,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/scrollcontentbackground(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_scroll_background"
     },
     {
       "name": "View.contentMargins(_:for:)",
@@ -30496,7 +30496,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/contentmargins(_:for:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_content_margins"
     },
     {
       "name": "View.contentMargins(_:_:for:)",
@@ -30514,7 +30514,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/contentmargins(_:_:for:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_content_margins"
     },
     {
       "name": "View.contentMargins(_:_:for:)",
@@ -30532,7 +30532,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/contentmargins(_:_:for:)-1lt8b",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_content_margins"
     },
     {
       "name": "DynamicViewContent",
@@ -30550,7 +30550,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent",
       "area": "SwiftUI/DynamicViewContent",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_dynamic_content",
       "membersTranscribed": false
     },
     {
@@ -30569,7 +30569,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent/data-swift.associatedtype",
       "area": "SwiftUI/DynamicViewContent",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_dynamic_content"
     },
     {
       "name": "DynamicViewContent.data",
@@ -30587,7 +30587,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent/data-swift.property",
       "area": "SwiftUI/DynamicViewContent",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_dynamic_content"
     },
     {
       "name": "DynamicViewContent.onDelete(perform:)",
@@ -30605,7 +30605,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent/ondelete(perform:)",
       "area": "SwiftUI/DynamicViewContent",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_dynamic_content"
     },
     {
       "name": "DynamicViewContent.onMove(perform:)",
@@ -30623,7 +30623,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent/onmove(perform:)",
       "area": "SwiftUI/DynamicViewContent",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_dynamic_content"
     },
     {
       "name": "ForEach:DynamicViewContent",
@@ -30642,7 +30642,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/foreach",
       "area": "SwiftUI/ForEach",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_dynamic_content"
     },
     {
       "name": "ModifiedContent:DynamicViewContent",
@@ -30661,7 +30661,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent",
       "area": "SwiftUI/ModifiedContent",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_dynamic_content"
     },
     {
       "name": "ModifiedContent.data",
@@ -30680,7 +30680,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/dynamicviewcontent/data-swift.property",
       "area": "SwiftUI/ModifiedContent",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_dynamic_content",
       "requirementOf": "DynamicViewContent"
     },
     {
@@ -30700,7 +30700,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/section/init(content:footer:)",
       "area": "SwiftUI/Section",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_section_footers"
     },
     {
       "name": "Section.init(content:header:footer:)",
@@ -30719,7 +30719,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/section/init(content:header:footer:)",
       "area": "SwiftUI/Section",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_section_footers"
     },
     {
       "name": "Section.init(header:footer:content:)",
@@ -30747,7 +30747,7 @@
       },
       "url": "https://developer.apple.com/documentation/swiftui/section/init(header:footer:content:)",
       "area": "SwiftUI/Section",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_section_footers"
     },
     {
       "name": "Section.init(footer:content:)",
@@ -30775,7 +30775,7 @@
       },
       "url": "https://developer.apple.com/documentation/swiftui/section/init(footer:content:)",
       "area": "SwiftUI/Section",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_section_footers"
     },
     {
       "name": "MutableCollection.move(fromOffsets:toOffset:)",
@@ -30793,7 +30793,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/mutablecollection/move(fromoffsets:tooffset:)",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_offset_methods"
     },
     {
       "name": "RangeReplaceableCollection.remove(atOffsets:)",
@@ -30811,7 +30811,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rangereplaceablecollection/remove(atoffsets:)",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_offset_methods"
     },
     {
       "name": "VerticalEdge",
@@ -30829,7 +30829,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge",
       "membersTranscribed": true
     },
     {
@@ -30848,7 +30848,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/top",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge.bottom",
@@ -30866,7 +30866,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/bottom",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge.RawValue",
@@ -30884,7 +30884,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge",
       "requirementOf": "RawRepresentable",
       "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
     },
@@ -30904,7 +30904,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge",
       "requirementOf": "RawRepresentable",
       "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
     },
@@ -30924,7 +30924,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge",
       "requirementOf": "RawRepresentable",
       "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
     },
@@ -30944,7 +30944,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/caseiterable",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge",
       "requirementOf": "CaseIterable"
     },
     {
@@ -30963,7 +30963,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge",
       "requirementOf": "CaseIterable"
     },
     {
@@ -30982,7 +30982,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge:CaseIterable",
@@ -31000,7 +31000,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge:Decodable",
@@ -31018,7 +31018,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge:Encodable",
@@ -31036,7 +31036,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge:Equatable",
@@ -31054,7 +31054,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge:Hashable",
@@ -31072,7 +31072,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge:RawRepresentable",
@@ -31090,7 +31090,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge:Sendable",
@@ -31108,7 +31108,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge:SendableMetatype",
@@ -31126,7 +31126,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge"
     },
     {
       "name": "VerticalEdge.Set",
@@ -31144,7 +31144,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set",
       "membersTranscribed": true
     },
     {
@@ -31163,7 +31163,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set/top",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set.bottom",
@@ -31181,7 +31181,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set/bottom",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set.all",
@@ -31199,7 +31199,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set/all",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set.init(_:)",
@@ -31217,7 +31217,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set/init(_:)",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set.RawValue",
@@ -31235,7 +31235,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set",
       "requirementOf": "RawRepresentable",
       "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
     },
@@ -31255,7 +31255,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set",
       "requirementOf": "RawRepresentable",
       "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
     },
@@ -31275,7 +31275,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set",
       "requirementOf": "OptionSet",
       "note": "The page of VerticalEdge names the conformance and not the raw type; Int8 follows Edge and is for a compile probe to confirm."
     },
@@ -31295,7 +31295,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set:Equatable",
@@ -31313,7 +31313,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set:ExpressibleByArrayLiteral",
@@ -31331,7 +31331,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set:OptionSet",
@@ -31349,7 +31349,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set:RawRepresentable",
@@ -31367,7 +31367,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set:Sendable",
@@ -31385,7 +31385,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set:SendableMetatype",
@@ -31403,7 +31403,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "VerticalEdge.Set:SetAlgebra",
@@ -31421,7 +31421,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticaledge/set",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_vertical_edge_set"
     },
     {
       "name": "ContentMarginPlacement",
@@ -31439,7 +31439,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentmarginplacement",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_content_margins",
       "membersTranscribed": true
     },
     {
@@ -31458,7 +31458,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentmarginplacement/automatic",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_content_margins"
     },
     {
       "name": "ContentMarginPlacement.scrollContent",
@@ -31476,7 +31476,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentmarginplacement/scrollcontent",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_content_margins"
     },
     {
       "name": "ContentMarginPlacement.scrollIndicators",
@@ -31494,7 +31494,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/contentmarginplacement/scrollindicators",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_content_margins"
     },
     {
       "name": "DefaultListStyle",
@@ -31512,7 +31512,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/defaultliststyle",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles",
       "membersTranscribed": true
     },
     {
@@ -31531,7 +31531,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/defaultliststyle/init()",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles"
     },
     {
       "name": "DefaultListStyle:ListStyle",
@@ -31549,7 +31549,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/defaultliststyle",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles"
     },
     {
       "name": "ListStyle.automatic",
@@ -31568,7 +31568,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/liststyle/automatic",
       "area": "SwiftUI/ListStyle",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles"
     },
     {
       "name": "InsetListStyle",
@@ -31584,7 +31584,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/insetliststyle",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles",
       "membersTranscribed": true
     },
     {
@@ -31601,7 +31601,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/insetliststyle/init()",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles"
     },
     {
       "name": "InsetListStyle:ListStyle",
@@ -31617,7 +31617,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/insetliststyle",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles"
     },
     {
       "name": "ListStyle.inset",
@@ -31634,7 +31634,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/liststyle/inset",
       "area": "SwiftUI/ListStyle",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles"
     },
     {
       "name": "SidebarListStyle",
@@ -31650,7 +31650,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/sidebarliststyle",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles",
       "membersTranscribed": true
     },
     {
@@ -31667,7 +31667,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/sidebarliststyle/init()",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles"
     },
     {
       "name": "SidebarListStyle:ListStyle",
@@ -31683,7 +31683,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/sidebarliststyle",
       "area": "SwiftUI/ListStyling",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles"
     },
     {
       "name": "ListStyle.sidebar",
@@ -31700,7 +31700,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/liststyle/sidebar",
       "area": "SwiftUI/ListStyle",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ListStyling/compile_list_styles"
     }
   ]
 }
