@@ -1,0 +1,13 @@
+{
+  "probe": "CryptoKit/Hashes/compile_SHA384",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82c5459c830bcfb4e7cd4e644ac73df4db4e31e040a58ed5ab5aafad0e6cf145"
+}

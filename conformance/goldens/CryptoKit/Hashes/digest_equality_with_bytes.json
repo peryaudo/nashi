@@ -1,0 +1,38 @@
+{
+  "probe": "CryptoKit/Hashes/digest_equality_with_bytes",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneByteChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "longer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64832b6b411df2baef2a4bb1587e49aed03f511a81392d746397948e2e5d628d"
+}

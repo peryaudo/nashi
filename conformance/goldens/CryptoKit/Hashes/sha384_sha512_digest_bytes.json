@@ -1,0 +1,28 @@
+{
+  "probe": "CryptoKit/Hashes/sha384_sha512_digest_bytes",
+  "records": [
+    {
+      "key": "sha384Empty",
+      "kind": "value",
+      "value": "38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b"
+    },
+    {
+      "key": "sha384Long",
+      "kind": "value",
+      "value": "a02b7ed5eb01c7daa257bb1d8455d1b3528ac3f10c1c949abcb5580e4dfa10d5cdb384cd1eb55fc82a8ce87e8b3e9044"
+    },
+    {
+      "key": "sha512Empty",
+      "kind": "value",
+      "value": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+    },
+    {
+      "key": "sha512Long",
+      "kind": "value",
+      "value": "585b7a26bf81872d575ee2d071374956d4fa3570e31e244231d14410f824a73a64ac870479a54ab425473726b529392e274683daa521d9b89d8b2bf80c0c831f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4949d3592cc81da6b1e401674a47f2dacd68b044663436ece8c4e10bd5c50119"
+}

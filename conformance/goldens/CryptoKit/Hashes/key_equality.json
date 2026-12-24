@@ -1,0 +1,28 @@
+{
+  "probe": "CryptoKit/Hashes/key_equality",
+  "records": [
+    {
+      "key": "sameBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lastByteDiffers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyKeys",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9a95d13423d3c1e422db571ad31f2d3979befef4a7785b573f758540310bccc"
+}

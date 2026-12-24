@@ -1,0 +1,23 @@
+{
+  "probe": "CryptoKit/Hashes/sha256_digest_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "SHA256 digest: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "SHA256 digest: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "<SHA256 digest: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da359ad232a3a65816e383cfed11d53bee9f6f799664f15dff1d7a96aa6cea23"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CryptoKit/Hashes/empty_parts",
+  "records": [
+    {
+      "key": "sha256",
+      "kind": "value",
+      "value": ["e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"]
+    },
+    {
+      "key": "md5",
+      "kind": "value",
+      "value": ["d41d8cd98f00b204e9800998ecf8427e", "d41d8cd98f00b204e9800998ecf8427e", "d41d8cd98f00b204e9800998ecf8427e", "d41d8cd98f00b204e9800998ecf8427e", "900150983cd24fb0d6963f7d28e17f72"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "681306c5c077ef429bb427cef291390d7e0ab1f23260e8329ae02c4ced425730"
+}

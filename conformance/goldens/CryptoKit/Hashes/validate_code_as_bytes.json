@@ -1,0 +1,43 @@
+{
+  "probe": "CryptoKit/Hashes/validate_code_as_bytes",
+  "records": [
+    {
+      "key": "right",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rightData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wrongKey",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changedData",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "truncated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "longer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7213de453aaa5f790a95deb9f4e727d4e1e368bfacd48b66801723eef1ced26d"
+}

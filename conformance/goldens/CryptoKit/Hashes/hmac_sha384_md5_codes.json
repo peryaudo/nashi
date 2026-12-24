@@ -1,0 +1,28 @@
+{
+  "probe": "CryptoKit/Hashes/hmac_sha384_md5_codes",
+  "records": [
+    {
+      "key": "sha384",
+      "kind": "value",
+      "value": "af45d2e376484031617f78d2b58a6b1b9c7ef464f5a01b47e42ec3736322445e8e2240ca5e69e2c78b3239ecfab21649"
+    },
+    {
+      "key": "md5",
+      "kind": "value",
+      "value": "750c783e6ab0b503eaa86e310a5db738"
+    },
+    {
+      "key": "sha384EmptyMessage",
+      "kind": "value",
+      "value": "99e07b65e0bfdedd41f44a433e51475a027ef03fe6c9bb6ecf67a700d375dae3863d8b5c3ff63c693d942a291add2e78"
+    },
+    {
+      "key": "md5EmptyMessage",
+      "kind": "value",
+      "value": "60b57da4237ed7c91b475eddf0e798d3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebd362950c5dfec3aeaa12f464230f4d90ae55012550305ea8343ff081341d42"
+}

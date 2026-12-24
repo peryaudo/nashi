@@ -1,0 +1,33 @@
+{
+  "probe": "CryptoKit/Hashes/resumed_stream_after_reading",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "dc4b41de51dff1b83e0435346cf8dd4d"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "d92e8f93188afc50db2a0934f93bb7a7"
+    },
+    {
+      "key": "codeNone",
+      "kind": "value",
+      "value": "6b3b19cc08e085e70a1f64f4fbaa947134cd3d11f2838e6e4ddcdbd6980c82953dbee095d7a7a6b3afdf66635513150c40235ca45769b6096f67aa7e2bd37d5e"
+    },
+    {
+      "key": "codeLate",
+      "kind": "value",
+      "value": "82d47fe602f5bf5515b7d393b41349139e2e7319e9be15cb4a2b56631fba25c5acb062d82e99b39df4c12a0c4d3b4037e924418fccfa66166b1e16f348bdea64"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7662a482653854a8a1e3067341c9e5d297d745562c093a5ce7e8f5879e55cee7"
+}

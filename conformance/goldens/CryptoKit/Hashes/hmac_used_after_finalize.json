@@ -1,0 +1,33 @@
+{
+  "probe": "CryptoKit/Hashes/hmac_used_after_finalize",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "780c3db4ce3de5b9e55816fba98f590631d96c075271b26976238d5f4444219b"
+    },
+    {
+      "key": "finalizedTwice",
+      "kind": "value",
+      "value": "780c3db4ce3de5b9e55816fba98f590631d96c075271b26976238d5f4444219b"
+    },
+    {
+      "key": "afterMore",
+      "kind": "value",
+      "value": "5c1c0c948cbef5ad7d191e46e5901fa0395f85f694fa4633f665a1a637017b65"
+    },
+    {
+      "key": "codeOfAB",
+      "kind": "value",
+      "value": "5c1c0c948cbef5ad7d191e46e5901fa0395f85f694fa4633f665a1a637017b65"
+    },
+    {
+      "key": "codeOfB",
+      "kind": "value",
+      "value": "bd934b8ba107eecc0221dc529b4ef01c223d5be757cf2b7c1674dc0faa5e533f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99181f0fc6f2cbbd4db3499f25463087aa93e92012cdc53fa1ca350f14504d4b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CryptoKit/Hashes/scattered_region_input_digest",
+  "records": [
+    {
+      "key": "sha512",
+      "kind": "value",
+      "value": "6ff18c6c1919af38313fd722a3898f4e74f5b64f86524156dde846efee6a3ad55974385ba3bc2ba78b2cf28777e59e19a2d2b89e4a7b577f1cbe697f43daee37"
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": "c12cb024a2e5551cca0e08fce8f1c5e314555cc3fef6329ee994a3db752166ae"
+    },
+    {
+      "key": "sha1",
+      "kind": "value",
+      "value": "3579620fe82b236d3ff92efe4858e65b5d6e9d4a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70ea10f2b7632eada542688a502b4234848740622c692ca6b076f8ce8198a13d"
+}

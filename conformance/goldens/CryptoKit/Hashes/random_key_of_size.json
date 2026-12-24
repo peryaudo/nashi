@@ -1,0 +1,68 @@
+{
+  "probe": "CryptoKit/Hashes/random_key_of_size",
+  "records": [
+    {
+      "key": "size128",
+      "kind": "value",
+      "value": [128, 16]
+    },
+    {
+      "key": "same128",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restored128",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size192",
+      "kind": "value",
+      "value": [192, 24]
+    },
+    {
+      "key": "same192",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restored192",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size256",
+      "kind": "value",
+      "value": [256, 32]
+    },
+    {
+      "key": "same256",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restored256",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size512",
+      "kind": "value",
+      "value": [512, 64]
+    },
+    {
+      "key": "same512",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restored512",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9a64b3a799fd54800eef7ef74d8ddfc6764c2fc8e1ac6129ae0e76cc3f14cd5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CryptoKit/Hashes/output_widths_by_algorithm",
+  "records": [
+    {
+      "key": "widths",
+      "kind": "value",
+      "value": [64, 16, 48, 20]
+    },
+    {
+      "key": "chunks",
+      "kind": "value",
+      "value": [128, 64]
+    },
+    {
+      "key": "codeWidth",
+      "kind": "value",
+      "value": 20
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "784ce2cb1936dc7fb9f9bfc1340b994256ae514bdfecbf3e9f4945945b99e9c3"
+}

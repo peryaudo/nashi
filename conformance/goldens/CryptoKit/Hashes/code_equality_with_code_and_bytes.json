@@ -1,0 +1,48 @@
+{
+  "probe": "CryptoKit/Hashes/code_equality_with_code_and_bytes",
+  "records": [
+    {
+      "key": "equalCode",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherCode",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneByteChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "longer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afe620ab83bab708ef65e960db871f74fb7e9507dacc895f268b7e41b53f3cfd"
+}

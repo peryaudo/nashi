@@ -1,0 +1,23 @@
+{
+  "probe": "CryptoKit/Hashes/key_size_constants",
+  "records": [
+    {
+      "key": "bits128",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "bits192",
+      "kind": "value",
+      "value": 192
+    },
+    {
+      "key": "bits256",
+      "kind": "value",
+      "value": 256
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e5f88236667632d6c993049d4369b31bfb8b550fa0f09e5c49b9f5699ad14ca"
+}

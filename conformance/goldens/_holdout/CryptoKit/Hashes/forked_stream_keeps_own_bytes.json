@@ -1,0 +1,33 @@
+{
+  "probe": "CryptoKit/Hashes/forked_stream_keeps_own_bytes",
+  "records": [
+    {
+      "key": "copyEarly",
+      "kind": "value",
+      "value": "2c17dbf67b683e093f56c108f71f260fa25ea81950eefc5decc6cb871ea59b121e7bca618b1e5f14ea1a0925534c37baec50466ea4230b63f7326cfdf23d2268"
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "a81fb6b0fd554f8748eda74c509cecadaa885b5b88de466edbaee2a427300a18aa99dc010ffed4dda4fdfb05d65825ab46631a5ccc1702be2600a634e36140b4"
+    },
+    {
+      "key": "copyLater",
+      "kind": "value",
+      "value": "29db9bca0fcabef9a466ac1e80c7e205dcda2e3d088009ec162165b627af367584042b2ef730bb56074f6bfa3ea4d257b722d520f807974955478138f8ecbf19"
+    },
+    {
+      "key": "codeOriginal",
+      "kind": "value",
+      "value": "5461351e3abbfeaab310213724d9ab52df59a369"
+    },
+    {
+      "key": "codeFork",
+      "kind": "value",
+      "value": "3f51784d01e5b2617b49a980e1d21023f703e43c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d6af14c98a3d8bb7384864f27a2e2c1c3a80037b01e29a1a6c34819b6ba17a3"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "CryptoKit/Hashes/parts_across_block_insecure",
+  "records": [
+    {
+      "key": "sha1",
+      "kind": "value",
+      "value": [
+        ["4f0b3e85f62f69e08f3dd6a2272a9d2c32a9ffa7", "4f0b3e85f62f69e08f3dd6a2272a9d2c32a9ffa7", "4f0b3e85f62f69e08f3dd6a2272a9d2c32a9ffa7"],
+        ["0a1d410f25f3840e4498a2ad922fea55bb4b79da", "0a1d410f25f3840e4498a2ad922fea55bb4b79da", "0a1d410f25f3840e4498a2ad922fea55bb4b79da"],
+        ["3c9f81382e6ddaa83d45c2dbc769dec2b61a38ed", "3c9f81382e6ddaa83d45c2dbc769dec2b61a38ed", "3c9f81382e6ddaa83d45c2dbc769dec2b61a38ed"]
+      ]
+    },
+    {
+      "key": "md5",
+      "kind": "value",
+      "value": [
+        ["93e73171afd7ecee2f20856599cd349d", "93e73171afd7ecee2f20856599cd349d", "93e73171afd7ecee2f20856599cd349d"],
+        ["087b965e51e4b1200ebfd13e9761caa5", "087b965e51e4b1200ebfd13e9761caa5", "087b965e51e4b1200ebfd13e9761caa5"],
+        ["687e9eab65f65d97573e9244412f858a", "687e9eab65f65d97573e9244412f858a", "687e9eab65f65d97573e9244412f858a"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c52accf5ea9a0c7fc937a25e18f4f641f8484b08827be22a839fd0b48467d19"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CryptoKit/Hashes/compile_MD5",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46a9fea1c828fa4d147690e18b68d601d12634f5504919cad439bb98bb38aebe"
+}

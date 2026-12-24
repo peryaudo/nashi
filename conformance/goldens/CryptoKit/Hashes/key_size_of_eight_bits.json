@@ -1,0 +1,18 @@
+{
+  "probe": "CryptoKit/Hashes/key_size_of_eight_bits",
+  "records": [
+    {
+      "key": "bitCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "keyBytes",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19a42c8da0ff2e10d37513ae893d0274bed73b21b738d5300688e6c1b9fc763c"
+}

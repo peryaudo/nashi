@@ -1,0 +1,38 @@
+{
+  "probe": "CryptoKit/Hashes/hmac_sha256_key_lengths",
+  "records": [
+    {
+      "key": "key1",
+      "kind": "value",
+      "value": "8673513f1ac20aefc3f1f004b2dadcef140d2c1cb0d0fc232906f691efb262a2"
+    },
+    {
+      "key": "key20",
+      "kind": "value",
+      "value": "8193c3b6a2615484f8a22ca00a2d67a246cd70ea06f4ad5a72ea739f0506f858"
+    },
+    {
+      "key": "key63",
+      "kind": "value",
+      "value": "19e1b5255b265fea2eeafd85c0c4ab3b66b258ac5ed28459ad04d547df9f579a"
+    },
+    {
+      "key": "key64",
+      "kind": "value",
+      "value": "05ee8fe49957066dc6dd71228bce4169f58e7ec0b018b7c545a9024be749d02a"
+    },
+    {
+      "key": "key65",
+      "kind": "value",
+      "value": "0efddf66d9f79ad63b472f2e7198e1adbe15d60f6deb4517bd3926f9c35feb10"
+    },
+    {
+      "key": "key200",
+      "kind": "value",
+      "value": "5bd78ab6e31d3a0dcf236d21b590a62a2ad86d9f03c61fc9bc10ca0b69afd0b1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6ae26745fa08ad05eff9c0119ae13af5df8550f29b5bc14022a9f4de972e4ca"
+}

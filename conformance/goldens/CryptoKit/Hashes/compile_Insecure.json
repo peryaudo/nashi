@@ -1,0 +1,13 @@
+{
+  "probe": "CryptoKit/Hashes/compile_Insecure",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a0de2d0527a44fdcde9f5d74c1fdc30fbcc7af5826bf1ae2172c8eda82b1d31"
+}

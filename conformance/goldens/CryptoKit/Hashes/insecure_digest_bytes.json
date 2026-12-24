@@ -1,0 +1,28 @@
+{
+  "probe": "CryptoKit/Hashes/insecure_digest_bytes",
+  "records": [
+    {
+      "key": "sha1Empty",
+      "kind": "value",
+      "value": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    },
+    {
+      "key": "sha1Long",
+      "kind": "value",
+      "value": "576418509284cbe426fa53fa4aa8da5fee1ab095"
+    },
+    {
+      "key": "md5Empty",
+      "kind": "value",
+      "value": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "key": "md5Long",
+      "kind": "value",
+      "value": "c90582fbbeb1275142915b85da61ade9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "107ef5dc2da2e69ad978dbe53f7559f076589650be7a4c671ac7fe7c1b2a317f"
+}

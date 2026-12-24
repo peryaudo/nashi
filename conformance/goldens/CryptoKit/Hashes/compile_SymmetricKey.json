@@ -1,0 +1,13 @@
+{
+  "probe": "CryptoKit/Hashes/compile_SymmetricKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1d0084b385eb5f80a461f7f3d444ecda268cd85e72047e95199c549ed24d887"
+}

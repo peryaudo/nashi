@@ -1,0 +1,18 @@
+{
+  "probe": "CryptoKit/Hashes/insecure_code_description",
+  "records": [
+    {
+      "key": "sha1",
+      "kind": "value",
+      "value": "HMAC with SHA1: 4fd0b215276ef12f2b3e4c8ecac2811498b656fc"
+    },
+    {
+      "key": "md5",
+      "kind": "value",
+      "value": "HMAC with MD5: d2fe98063f876b03193afb49b4979591"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84053cfe60b7328c89273c2ee6450240e7c4ef134a6d34d9331fbada73869f4f"
+}

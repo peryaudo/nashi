@@ -1,0 +1,33 @@
+{
+  "probe": "CryptoKit/Hashes/hasher_used_after_finalize",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+    },
+    {
+      "key": "finalizedTwice",
+      "kind": "value",
+      "value": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+    },
+    {
+      "key": "afterMore",
+      "kind": "value",
+      "value": "fb8e20fc2e4c3f248c60c39bd652f3c1347298bb977b8b4d5903b85055620603"
+    },
+    {
+      "key": "digestOfAB",
+      "kind": "value",
+      "value": "fb8e20fc2e4c3f248c60c39bd652f3c1347298bb977b8b4d5903b85055620603"
+    },
+    {
+      "key": "digestOfB",
+      "kind": "value",
+      "value": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2ccbd0ee96b290764c4ff4ef87f770345a818bc4661c5fe99a405b26f748991"
+}

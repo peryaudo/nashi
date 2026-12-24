@@ -1,0 +1,28 @@
+{
+  "probe": "CryptoKit/Hashes/copied_hmac_state",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "f235ed5095c8ec7f275c222651286a038b7a83759bb1bb025e34a6988bb1b15f"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "3df21d1a32bfdfa441af48fadbfe2a714d04ff3cd2c05ebdee32faa3ce9897f9"
+    },
+    {
+      "key": "sharedLeft",
+      "kind": "value",
+      "value": "f235ed5095c8ec7f275c222651286a038b7a83759bb1bb025e34a6988bb1b15f"
+    },
+    {
+      "key": "sharedRight",
+      "kind": "value",
+      "value": "3df21d1a32bfdfa441af48fadbfe2a714d04ff3cd2c05ebdee32faa3ce9897f9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80de15f6717e8c78659342a44a219693039ee0f91811137c2d63c75a76d67a3a"
+}

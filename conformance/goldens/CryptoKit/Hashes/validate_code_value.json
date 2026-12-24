@@ -1,0 +1,23 @@
+{
+  "probe": "CryptoKit/Hashes/validate_code_value",
+  "records": [
+    {
+      "key": "right",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wrongKey",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changedData",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3abfb268a7b3ef94911622373812f53adcd212673b4656172e2311fdd9b96ecb"
+}

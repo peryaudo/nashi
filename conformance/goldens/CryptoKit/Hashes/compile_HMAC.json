@@ -1,0 +1,13 @@
+{
+  "probe": "CryptoKit/Hashes/compile_HMAC",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c096e953911ddfeebb48da7bf3002f9406f5022988c4cc5a84c7fb1f1683e95"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CryptoKit/Hashes/sha256_digest_bytes",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "key": "abc",
+      "kind": "value",
+      "value": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    {
+      "key": "long",
+      "kind": "value",
+      "value": "a9425c416f534025a4e2422bd14adba4ec3d4a68d10c3329be8df612964d2b6e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "951eec21fdcbdb7b4be7a2e9647e80960bdfb333de331217007b685d7cb7d7b8"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "CryptoKit/Hashes/input_container_kinds",
+  "records": [
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "36628527a35608a5a64051565d8de6bb5e8479ee75207b074b6ecfb0c6861cf6"
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": "36628527a35608a5a64051565d8de6bb5e8479ee75207b074b6ecfb0c6861cf6"
+    },
+    {
+      "key": "dataSlice",
+      "kind": "value",
+      "value": "36628527a35608a5a64051565d8de6bb5e8479ee75207b074b6ecfb0c6861cf6"
+    },
+    {
+      "key": "arraySlice",
+      "kind": "value",
+      "value": "36628527a35608a5a64051565d8de6bb5e8479ee75207b074b6ecfb0c6861cf6"
+    },
+    {
+      "key": "regions",
+      "kind": "value",
+      "value": "36628527a35608a5a64051565d8de6bb5e8479ee75207b074b6ecfb0c6861cf6"
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": "d876885b7f40eae70bd1f5247a9854914fa5812ce63998e2d894a68e187967cb"
+    },
+    {
+      "key": "regionsUpdated",
+      "kind": "value",
+      "value": "36628527a35608a5a64051565d8de6bb5e8479ee75207b074b6ecfb0c6861cf6"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4d1f5980e16a19ab8a0f0178ef574703f560d70dc68c919d4e8eed37371a3ad"
+}

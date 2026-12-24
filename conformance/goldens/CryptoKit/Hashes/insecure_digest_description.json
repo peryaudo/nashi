@@ -1,0 +1,18 @@
+{
+  "probe": "CryptoKit/Hashes/insecure_digest_description",
+  "records": [
+    {
+      "key": "sha1",
+      "kind": "value",
+      "value": "SHA1 digest: a9993e364706816aba3e25717850c26c9cd0d89d"
+    },
+    {
+      "key": "md5",
+      "kind": "value",
+      "value": "MD5 digest: 900150983cd24fb0d6963f7d28e17f72"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eab78c003c37aee8d6d25a507c2398838bb18d33e93bc3676c930743e0df7f72"
+}

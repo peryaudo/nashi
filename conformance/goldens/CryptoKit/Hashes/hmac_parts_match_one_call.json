@@ -1,0 +1,33 @@
+{
+  "probe": "CryptoKit/Hashes/hmac_parts_match_one_call",
+  "records": [
+    {
+      "key": "noUpdate",
+      "kind": "value",
+      "value": "feffb2318c2191c4f11e1fc0ee3d808697d6073ae8a1c30be5f1a169ceff13e6"
+    },
+    {
+      "key": "emptyUpdate",
+      "kind": "value",
+      "value": "feffb2318c2191c4f11e1fc0ee3d808697d6073ae8a1c30be5f1a169ceff13e6"
+    },
+    {
+      "key": "emptyOneCall",
+      "kind": "value",
+      "value": "feffb2318c2191c4f11e1fc0ee3d808697d6073ae8a1c30be5f1a169ceff13e6"
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": "086a7532bcabb80a2b716b8b70b6cce2aa643cd868c6afdf2c5bb2b94240d83b"
+    },
+    {
+      "key": "oneCall",
+      "kind": "value",
+      "value": "086a7532bcabb80a2b716b8b70b6cce2aa643cd868c6afdf2c5bb2b94240d83b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38c9bed05b6a518e70a53e78b4a5554ae60a9a1edd31c86a630a394fbffaa363"
+}

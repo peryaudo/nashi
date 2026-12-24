@@ -1,0 +1,48 @@
+{
+  "probe": "CryptoKit/Hashes/tampered_tag_is_checked",
+  "records": [
+    {
+      "key": "tagBytes",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acceptedBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flipped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shortData",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsBytes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsFlipped",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d54d34f482f348f32dbf102215c582daa6ecc33311436133e0ae5ffc443d00fb"
+}

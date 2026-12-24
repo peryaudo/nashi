@@ -1,0 +1,23 @@
+{
+  "probe": "CryptoKit/Hashes/digest_equality_same_type",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fa72c1fe8a91a0f0e21d540089d8cf83020d857c34fbcef6ab2f680f61a3e2e"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CryptoKit/Hashes/copied_hasher_state",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "921abc681c6bebbb0a576d064bcd17296785ce64c2f79429efe3c3fd0e303a6c"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "915a12239c42127db872aeff52930ff1e6f44e5dd0bb75b1b52b73f0f574fcd5"
+    },
+    {
+      "key": "sharedLeft",
+      "kind": "value",
+      "value": "921abc681c6bebbb0a576d064bcd17296785ce64c2f79429efe3c3fd0e303a6c"
+    },
+    {
+      "key": "sharedRight",
+      "kind": "value",
+      "value": "915a12239c42127db872aeff52930ff1e6f44e5dd0bb75b1b52b73f0f574fcd5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ba34616276d591acc8caabd0c78393ed5247f500a5d1671670f711c21ddf3b8"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CryptoKit/Hashes/equal_values_in_set",
+  "records": [
+    {
+      "key": "equalDigests",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "twoDigests",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "containsAgain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalCodes",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95979c41385472a41272cf06c995532811b41e898248ccef195ba6fb89a474cf"
+}

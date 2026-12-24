@@ -1,0 +1,43 @@
+{
+  "probe": "CryptoKit/Hashes/byte_counts",
+  "records": [
+    {
+      "key": "functionByteCounts",
+      "kind": "value",
+      "value": [32, 48, 64, 20, 16]
+    },
+    {
+      "key": "blockByteCounts",
+      "kind": "value",
+      "value": [64, 128, 128, 64, 64]
+    },
+    {
+      "key": "sha256",
+      "kind": "value",
+      "value": [64, 32, 32, 32]
+    },
+    {
+      "key": "sha384",
+      "kind": "value",
+      "value": [128, 48, 48, 48]
+    },
+    {
+      "key": "sha512",
+      "kind": "value",
+      "value": [128, 64, 64, 64]
+    },
+    {
+      "key": "sha1",
+      "kind": "value",
+      "value": [64, 20, 20, 20]
+    },
+    {
+      "key": "md5",
+      "kind": "value",
+      "value": [64, 16, 16, 16]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54cc755d977907c68d9825d68cec323bd52340ba461ad7ac8ac8cdbb8659062a"
+}

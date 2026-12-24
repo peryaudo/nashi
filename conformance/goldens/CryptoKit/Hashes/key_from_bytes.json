@@ -1,0 +1,28 @@
+{
+  "probe": "CryptoKit/Hashes/key_from_bytes",
+  "records": [
+    {
+      "key": "array",
+      "kind": "value",
+      "value": ["128", "030a11181f262d343b424950575e656c"]
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": ["24", "030a11"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ["0", ""]
+    },
+    {
+      "key": "digest",
+      "kind": "value",
+      "value": ["256", "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cd926c560c351b277d3178d283d55dff79ec8d8d055e5ae9acf3650beb6c930"
+}

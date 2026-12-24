@@ -1,0 +1,33 @@
+{
+  "probe": "CryptoKit/Hashes/quiet_harbor_printed_digests",
+  "records": [
+    {
+      "key": "sha256",
+      "kind": "value",
+      "value": "SHA256 digest: aaa638a9816a7d5b21417d493a78d8c8a415e518c43594c47f3b761126384c0f"
+    },
+    {
+      "key": "sha512",
+      "kind": "value",
+      "value": "SHA512 digest: cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"
+    },
+    {
+      "key": "md5",
+      "kind": "value",
+      "value": "MD5 digest: d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "key": "code384",
+      "kind": "value",
+      "value": "HMAC with SHA384: f378eaf6e423f7091a577fd7c7abf770d8bb2479d0fa987ecd0627882f8f31d50ddfece88dad2e4a2113bbd356c2c33b"
+    },
+    {
+      "key": "codeSha1",
+      "kind": "value",
+      "value": "HMAC with SHA1: 4bb6b89155ed4a0aa6a555cb1dadc7ea480b311a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a249bad191bf697883d9df7154f4a592080f210ebcd1921a450d6cebed2a5da"
+}

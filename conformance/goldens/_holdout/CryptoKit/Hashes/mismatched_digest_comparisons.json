@@ -1,0 +1,48 @@
+{
+  "probe": "CryptoKit/Hashes/mismatched_digest_comparisons",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shorter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "doubled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "againSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherSame",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "walked",
+      "kind": "value",
+      "value": [108, 173, 112, 152, 252, 108, 66, 163, 43, 95, 230, 83, 111, 21, 127, 245, 112, 119, 44, 208]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e9e80c1508bf6e4c4ded22c3a07e1689642b43da8589cf4777fadc5e2bedd38"
+}
