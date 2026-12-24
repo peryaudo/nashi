@@ -61,6 +61,13 @@ Request bytes 12 and 13 (`nashi network offline|online`) carry no payload and su
 with a request server answers them ([PathMonitor](../Network/PathMonitor.md), N1 to N4). The answer is sent once the
 path monitors' handlers that the change calls have returned, so a command whose handler never runs times out.
 
+## Orientation requests
+
+Request bytes 15 and 16 (`nashi set orientation portrait|landscape`) carry no payload and succeed with an empty
+one, whether or not the interface can follow ([Orientation](Orientation.md#nashis-own)). The turn is made before
+the answer. They fail before the launch has finished and while the app is off the screen, and an explicit host
+server answers them with an error.
+
 ## Running UIKit apps
 
 UIApplicationMain installs a request source on the main queue when the launcher

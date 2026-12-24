@@ -623,7 +623,8 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         let screen = screens.last!
         let hasBack = screens.count > 1
         let hasTitle = !(screen.title ?? "").isEmpty
-        let largeTitle = screen.defersRootBar || (hasTitle && !(screens[0].title ?? "").isEmpty)
+        let compactHeight = engine.host?.traitCollection.verticalSizeClass == .compact
+        let largeTitle = !compactHeight && (screen.defersRootBar || (hasTitle && !(screens[0].title ?? "").isEmpty))
         // A presented search hides the bar and lifts the field above the keyboard.
         let presentsSearch = screen.search?.session.active == true
         let barHeight: CGFloat = presentsSearch ? 0 : largeTitle ? 106 : (hasTitle || hasBack || !screen.toolbar.isEmpty || screen.search != nil ? 54 : 0)
@@ -644,16 +645,20 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let contentBottom = max(contentTop, min(rect.maxY, safeBottom))
             let top = contentTop - frameTop
             let bottom = frameBottom - contentBottom
-            let frame = CGRect(x: rect.minX, y: frameTop, width: rect.width, height: frameBottom - frameTop)
+            let span = horizontalSpan(rect, host: hostFrame, safe: safe)
+            let frame = CGRect(x: span.frame.lowerBound, y: frameTop,
+                               width: span.frame.upperBound - span.frame.lowerBound, height: frameBottom - frameTop)
             let contentHeight = contentBottom - contentTop
-            let clearance = barHeight > 0 ? min(contentHeight, max(0, (engine.inheritedEnvironment == nil ? 10 : 16) - top)) : 0
-            let barFrame = CGRect(x: rect.minX, y: contentTop + clearance, width: rect.width, height: min(contentHeight - clearance, barHeight))
+            let minimumTop: CGFloat = compactHeight ? 24 : engine.inheritedEnvironment == nil ? 10 : 16
+            let clearance = barHeight > 0 ? min(contentHeight, max(0, minimumTop - top)) : 0
+            let barFrame = CGRect(x: frame.minX, y: contentTop + clearance, width: frame.width, height: min(contentHeight - clearance, barHeight))
             var searchInset = screen.search == nil ? 0 : NavigationSearchView.additionalInset
             if presentsSearch, let window = engine.host?.window {
                 let fieldTop = window.bounds.maxY - nashiKeyboardFrame().height - NavigationSearchView.presentedSpan
                 searchInset = max(searchInset, contentBottom - (fieldTop - NavigationSearchView.topMargin))
             }
-            let region = CGRect(x: rect.minX, y: barFrame.maxY, width: rect.width, height: max(0, contentBottom - barFrame.maxY - searchInset))
+            let region = CGRect(x: span.content.lowerBound, y: barFrame.maxY, width: span.content.upperBound - span.content.lowerBound,
+                                height: max(0, contentBottom - barFrame.maxY - searchInset))
             let oldDrawingView = engine.drawingView
             let oldRegion = engine.navigationRegion
             let oldMount = engine.navigationMount
@@ -663,7 +668,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let scrollingTitle = largeTitle && !presentsSearch && layout.isScrollingList ? screen.title : nil
             let priorRegion = mount.screenGeometry[screenKeys.last!]?.safeRegion
             let replacesNonScrollingTitle = scrollingTitle != nil && priorRegion?.hasLargeTitle == true && priorRegion?.title == nil
-            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack)
+            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: span.content.lowerBound - frame.minX, bottom: bottom + searchInset, right: frame.maxX - span.content.upperBound), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 let staysOnScreen = mount.visibleScreen == screenKeys.last

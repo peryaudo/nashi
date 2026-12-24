@@ -31,7 +31,7 @@ private func noteSessionReading(_ window: UIWindow) throws {
 internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionResponse {
     let application = UIApplication.shared
     switch request {
-    case .tap, .focus, .type:
+    case .tap, .focus, .type, .orientation:
         if application.isAway { return .failure("app is not in the foreground") }
     default:
         break
@@ -39,6 +39,10 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
     switch request {
     case .appearance(let dark):
         DeviceAppearance.change(to: dark ? .dark : .light)
+        return .success([])
+    case .orientation(let landscape):
+        guard application.hasLaunched else { return .failure("app has not finished launching") }
+        InterfaceGeometry.turnDevice(landscape: landscape)
         return .success([])
     case .background, .foreground, .terminate:
         guard application.hasLaunched else { return .failure("app has not finished launching") }

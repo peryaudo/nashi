@@ -503,6 +503,9 @@ public protocol UIApplicationDelegate: NSObjectProtocol {
     @objc(applicationDidBecomeActive:)
     optional func applicationDidBecomeActive(_ application: UIApplication)
 
+    @objc(application:supportedInterfaceOrientationsForWindow:)
+    optional func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask
+
     @objc(application:configurationForConnectingSceneSession:options:)
     optional func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration
 

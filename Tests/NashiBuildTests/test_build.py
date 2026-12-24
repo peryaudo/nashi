@@ -797,6 +797,66 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             self.assertEqual(log.read_text(), "background\nforeground\nterminate\n")
             command("tree", status=1)
 
+    def test_orientation_command_turns_a_running_app(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-orientation-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").write_text("""import UIKit
+
+class UprightController: UIViewController {
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { upright ? .portrait : .all }
+    var upright = false
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(toggle)))
+    }
+    @objc func toggle() {
+        upright.toggle()
+        setNeedsUpdateOfSupportedInterfaceOrientations()
+    }
+}
+
+class TurningDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UprightController()
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(TurningDelegate.self))
+""")
+
+            def command(*arguments, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=package,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, status, result.stderr)
+                return result.stdout
+
+            def size():
+                return json.loads(command("tree"))["frame"][2:]
+
+            command("build")
+            command("run")
+            self.assertEqual(size(), [402, 874])
+            command("set", "orientation", "landscape")
+            self.assertEqual(size(), [874, 402])
+            picture = Path(scratch) / "landscape.png"
+            command("screenshot", "-o", str(picture))
+            self.assertEqual(struct.unpack(">II", picture.read_bytes()[16:24]), (2622, 1206))
+            # A controller that stops supporting the shown orientation turns it back, and keeps
+            # the device's turn until it supports it again.
+            command("tap", "100,100")
+            self.assertEqual(size(), [402, 874])
+            command("set", "orientation", "landscape")
+            self.assertEqual(size(), [402, 874])
+            command("tap", "100,100")
+            self.assertEqual(size(), [874, 402])
+            command("set", "orientation", "portrait")
+            self.assertEqual(size(), [402, 874])
+            command("lifecycle", "terminate")
+
     def test_network_command_changes_what_path_monitors_report(self):
         # docs/spec/Network/PathMonitor.md, N1-N4: no golden can show an offline path.
         with tempfile.TemporaryDirectory(prefix="nashi-app-path-") as scratch:

@@ -52,15 +52,15 @@ internal func drawSystemChrome(in context: CGContext, over window: UIWindow) {
     context.saveGState()
     defer { context.restoreGState() }
     func capsule(_ rect: CGRect, _ fill: CGColor) {
-        context.addPath(CGPath(roundedRect: rect, cornerWidth: rect.height / 2, cornerHeight: rect.height / 2,
-                               transform: nil))
+        let radius = min(rect.width, rect.height) / 2
+        context.addPath(CGPath(roundedRect: rect, cornerWidth: radius, cornerHeight: radius, transform: nil))
         context.setFillColor(fill)
         context.fillPath()
     }
-    // 376 by 110 pixels, 42 below the top, in the simulator's pictures.
-    capsule(CGRect(x: screen.midX - 376 / 6, y: 14, width: 376 / 3, height: 110 / 3),
-            CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1))
-    capsule(CGRect(x: screen.midX - 70, y: screen.maxY - 13, width: 140, height: 5), color)
+    capsule(deviceCutout(in: screen), CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1))
+    let parts = systemParts(over: window)
+    if parts.homeIndicator { capsule(CGRect(x: screen.midX - 70, y: screen.maxY - 13, width: 140, height: 5), color) }
+    guard parts.statusBar else { return }
 
     context.setFillColor(color)
     for (name, centre) in [("cellularbars", 104.0), ("wifi", 78.0), ("battery.100percent", 50.0)] {

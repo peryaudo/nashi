@@ -131,7 +131,12 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         set { nashiUnimplemented("UIViewController.extendedLayoutIncludesOpaqueBars") }
     }
     open func updateViewConstraints() { nashiUnimplemented("UIViewController.updateViewConstraints()") }
-    open func setNeedsUpdateOfSupportedInterfaceOrientations() { nashiUnimplemented("UIViewController.setNeedsUpdateOfSupportedInterfaceOrientations()") }
+    open func setNeedsUpdateOfSupportedInterfaceOrientations() { InterfaceGeometry.setNeedsUpdate() }
+    open var supportedInterfaceOrientations: UIInterfaceOrientationMask { .all }
+    open var preferredInterfaceOrientationForPresentation: UIInterfaceOrientation { InterfaceGeometry.orientation }
+    open func viewWillTransition(to size: CGSize, with coordinator: any UIViewControllerTransitionCoordinator) {
+        forwardTransition(to: size, with: coordinator)
+    }
     open var prefersInterfaceOrientationLocked: Bool { nashiUnimplemented("UIViewController.prefersInterfaceOrientationLocked") }
     open func setNeedsUpdateOfPrefersInterfaceOrientationLocked() { nashiUnimplemented("UIViewController.setNeedsUpdateOfPrefersInterfaceOrientationLocked()") }
     open var childForInterfaceOrientationLock: UIViewController? { nashiUnimplemented("UIViewController.childForInterfaceOrientationLock") }
@@ -243,11 +248,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     target.forwardWillAppear(flag, whileCurrent: current)
                     guard current() else { return }
                 }
-                var frame = window.bounds
-                if isSheet {
-                    frame.origin.y += window.safeAreaInsets.top
-                    frame.size.height -= window.safeAreaInsets.top
-                }
+                let frame = isSheet ? InterfaceGeometry.sheetFrame(in: window) : window.bounds
                 let hostingSheet = isSheet && target.usesHostingSheetContainer
                 let wrapper = WindowPresentationView(frame: hostingSheet ? window.bounds : frame)
                 target.modalContainer = wrapper
@@ -319,6 +320,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     target.hasCompletedPresentation = true
                     target.presenting = false
                     target.presentationInProgress = false
+                    InterfaceGeometry.setNeedsUpdate()
                     completion?()
                 }
                 if !window.deferDisplacedPresentation(root, completion: finishPresentation) { finishPresentation() }
@@ -466,6 +468,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         }
         if !targetWasInterrupted { finish(target) }
         restoreTint(of: dimmed)
+        InterfaceGeometry.setNeedsUpdate()
     }
     private var presentationStyle: UIModalPresentationStyle = .automatic
     open var modalPresentationStyle: UIModalPresentationStyle {
@@ -892,9 +895,9 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open var extensionContext: NSExtensionContext? { nashiUnimplemented("UIViewController.extensionContext") }
     open var childForScreenEdgesDeferringSystemGestures: UIViewController? { nashiUnimplemented("UIViewController.childForScreenEdgesDeferringSystemGestures") }
     open func setNeedsUpdateOfScreenEdgesDeferringSystemGestures() { nashiUnimplemented("UIViewController.setNeedsUpdateOfScreenEdgesDeferringSystemGestures()") }
-    open var prefersHomeIndicatorAutoHidden: Bool { nashiUnimplemented("UIViewController.prefersHomeIndicatorAutoHidden") }
-    open var childForHomeIndicatorAutoHidden: UIViewController? { nashiUnimplemented("UIViewController.childForHomeIndicatorAutoHidden") }
-    open func setNeedsUpdateOfHomeIndicatorAutoHidden() { nashiUnimplemented("UIViewController.setNeedsUpdateOfHomeIndicatorAutoHidden()") }
+    open var prefersHomeIndicatorAutoHidden: Bool { /* https://developer.apple.com/documentation/uikit/uiviewcontroller/prefershomeindicatorautohidden */ false }
+    open var childForHomeIndicatorAutoHidden: UIViewController? { /* https://developer.apple.com/documentation/uikit/uiviewcontroller/childforhomeindicatorautohidden */ nil }
+    open func setNeedsUpdateOfHomeIndicatorAutoHidden() { /* https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateofhomeindicatorautohidden(): it is read when drawn. */ }
     open var focusGroupIdentifier: String? {
         get { nashiUnimplemented("UIViewController.focusGroupIdentifier") }
         set { nashiUnimplemented("UIViewController.focusGroupIdentifier") }
@@ -902,14 +905,14 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open var prefersPointerLocked: Bool { nashiUnimplemented("UIViewController.prefersPointerLocked") }
     open func setNeedsUpdateOfPrefersPointerLocked() { nashiUnimplemented("UIViewController.setNeedsUpdateOfPrefersPointerLocked()") }
     open var childViewControllerForPointerLock: UIViewController? { nashiUnimplemented("UIViewController.childViewControllerForPointerLock") }
-    open var prefersStatusBarHidden: Bool { nashiUnimplemented("UIViewController.prefersStatusBarHidden") }
-    open var childForStatusBarHidden: UIViewController? { nashiUnimplemented("UIViewController.childForStatusBarHidden") }
+    open var prefersStatusBarHidden: Bool { traitCollection.verticalSizeClass == .compact }
+    open var childForStatusBarHidden: UIViewController? { /* https://developer.apple.com/documentation/uikit/uiviewcontroller/childforstatusbarhidden */ nil }
     open var childForStatusBarStyle: UIViewController? { nashiUnimplemented("UIViewController.childForStatusBarStyle") }
     open var modalPresentationCapturesStatusBarAppearance: Bool {
         get { nashiUnimplemented("UIViewController.modalPresentationCapturesStatusBarAppearance") }
         set { nashiUnimplemented("UIViewController.modalPresentationCapturesStatusBarAppearance") }
     }
-    open func setNeedsStatusBarAppearanceUpdate() { nashiUnimplemented("UIViewController.setNeedsStatusBarAppearanceUpdate()") }
+    open func setNeedsStatusBarAppearanceUpdate() { /* https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsstatusbarappearanceupdate(): it is read when asked. */ }
     open var performsActionsWhilePresentingModally: Bool { nashiUnimplemented("UIViewController.performsActionsWhilePresentingModally") }
     open var isEditing: Bool {
         get { nashiUnimplemented("UIViewController.isEditing") }

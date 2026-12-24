@@ -20397,6 +20397,132 @@
       "url": "https://developer.apple.com/documentation/swiftui/bindable",
       "area": "SwiftUI/ObservableEnvironment",
       "compileProbe": "SwiftUI/ObservableEnvironment/compile_conformances_Bindable"
+    },
+    {
+      "name": "Visibility",
+      "kind": "enum",
+      "declaration": "@frozen enum Visibility",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/visibility",
+      "area": "SwiftUI/Orientation",
+      "compileProbe": "NashiHost/Orientation/swiftui_system_overlays_hidden",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Visibility.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/visibility/automatic",
+      "area": "SwiftUI/Orientation",
+      "compileProbe": "NashiHost/Orientation/swiftui_system_overlays_hidden"
+    },
+    {
+      "name": "Visibility.visible",
+      "kind": "case",
+      "declaration": "case visible",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/visibility/visible",
+      "area": "SwiftUI/Orientation",
+      "compileProbe": "NashiHost/Orientation/swiftui_system_overlays_hidden"
+    },
+    {
+      "name": "Visibility.hidden",
+      "kind": "case",
+      "declaration": "case hidden",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/visibility/hidden",
+      "area": "SwiftUI/Orientation",
+      "compileProbe": "NashiHost/Orientation/swiftui_system_overlays_hidden"
+    },
+    {
+      "name": "View.statusBarHidden(_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) nonisolated func statusBarHidden(_ hidden: Bool = true) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/statusbarhidden(_:)",
+      "area": "SwiftUI/Orientation",
+      "compileProbe": "NashiHost/Orientation/swiftui_status_bar_hidden"
+    },
+    {
+      "name": "View.persistentSystemOverlays(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func persistentSystemOverlays(_ visibility: Visibility) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/persistentsystemoverlays(_:)",
+      "area": "SwiftUI/Orientation",
+      "compileProbe": "NashiHost/Orientation/swiftui_system_overlays_hidden"
+    },
+    {
+      "name": "UIHostingController.prefersStatusBarHidden",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency override dynamic var prefersStatusBarHidden: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/prefersstatusbarhidden",
+      "area": "SwiftUI/Orientation",
+      "compileProbe": "NashiHost/Orientation/swiftui_status_bar_hidden"
+    },
+    {
+      "name": "UIHostingController.prefersHomeIndicatorAutoHidden",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency override dynamic var prefersHomeIndicatorAutoHidden: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/prefershomeindicatorautohidden",
+      "area": "SwiftUI/Orientation",
+      "compileProbe": "NashiHost/Orientation/swiftui_system_overlays_hidden"
     }
   ]
 }

@@ -161,7 +161,7 @@ open class UINavigationBar: UIView {
     open var backItem: UINavigationItem? { stack.dropLast().last }
     open var prefersLargeTitles = false { didSet { itemChanged() } }
     internal var usesLargeTitle: Bool {
-        guard prefersLargeTitles else { return false }
+        guard prefersLargeTitles, traitCollection.verticalSizeClass != .compact else { return false }
         var large = true
         for (index, item) in stack.enumerated() {
             switch item.largeTitleDisplayMode {

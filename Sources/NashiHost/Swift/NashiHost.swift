@@ -53,6 +53,8 @@ public final class SessionRequestServer {
                 return .failure("session provides no life cycle")
             case .appearance:
                 return .failure("session provides no appearance")
+            case .orientation:
+                return .failure("session provides no orientation")
             @unknown default:
                 return .failure("unknown session request")
             }

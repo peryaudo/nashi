@@ -34,6 +34,7 @@ internal struct SafeArea {
 @MainActor internal final class ViewEngine {
     weak var host: HostingView?
     weak var controller: UIViewController?
+    var systemParts = SystemPartsPreference()
     var navigationMount: NavigationMount?
     var navigationScreen: NavigationScreen?
     var navigationRegion: NavigationRegion?
@@ -307,12 +308,13 @@ internal struct SafeArea {
             tapRegions.removeAll()
             searchInputRegions.removeAll()
             dragRegions.removeAll()
-            _ = EvaluationContext.atRoot {
+            let rendered = EvaluationContext.atRoot {
                 let environment = rootEnvironment()
                 let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
                 return layout.render(in: placed(layout.size(currentFrame.size), in: currentFrame, alignment: .center, environment: environment))
             }
             finish(root)
+            systemParts = SystemPartsPreference { rendered[$0]?.value }
             let actions = preferenceActions
             preferenceActions.removeAll()
             for action in actions { action() }

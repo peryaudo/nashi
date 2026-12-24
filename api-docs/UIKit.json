@@ -65172,6 +65172,427 @@
       "area": "UIKit/AccessibilityBasics",
       "compileProbe": "SwiftUI/TabView/activate_second_item",
       "note": "Documented on NSObject; declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1. The page does not say what a view that activates nothing returns; the target returns false."
+    },
+    {
+      "name": "UIInterfaceOrientationMask",
+      "kind": "struct",
+      "declaration": "struct UIInterfaceOrientationMask",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientationmask",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIInterfaceOrientationMask.init(rawValue:)",
+      "kind": "initializer",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientationmask/init(rawvalue:)",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientationMask.portrait",
+      "kind": "property",
+      "declaration": "static var portrait: UIInterfaceOrientationMask { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientationmask/portrait",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientationMask.portraitUpsideDown",
+      "kind": "property",
+      "declaration": "static var portraitUpsideDown: UIInterfaceOrientationMask { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientationmask/portraitupsidedown",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientationMask.landscapeRight",
+      "kind": "property",
+      "declaration": "static var landscapeRight: UIInterfaceOrientationMask { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientationmask/landscaperight",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientationMask.landscapeLeft",
+      "kind": "property",
+      "declaration": "static var landscapeLeft: UIInterfaceOrientationMask { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientationmask/landscapeleft",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientationMask.landscape",
+      "kind": "property",
+      "declaration": "static var landscape: UIInterfaceOrientationMask { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientationmask/landscape",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientationMask.all",
+      "kind": "property",
+      "declaration": "static var all: UIInterfaceOrientationMask { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientationmask/all",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientationMask.allButUpsideDown",
+      "kind": "property",
+      "declaration": "static var allButUpsideDown: UIInterfaceOrientationMask { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientationmask/allbutupsidedown",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientation",
+      "kind": "enum",
+      "declaration": "enum UIInterfaceOrientation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientation",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIInterfaceOrientation.unknown",
+      "kind": "case",
+      "declaration": "case unknown",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientation/unknown",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientation.portrait",
+      "kind": "case",
+      "declaration": "case portrait",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientation/portrait",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientation.portraitUpsideDown",
+      "kind": "case",
+      "declaration": "case portraitUpsideDown",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientation/portraitupsidedown",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientation.landscapeRight",
+      "kind": "case",
+      "declaration": "case landscapeRight",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientation/landscaperight",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIInterfaceOrientation.landscapeLeft",
+      "kind": "case",
+      "declaration": "case landscapeLeft",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientation/landscapeleft",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIViewControllerTransitionCoordinatorContext",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UIViewControllerTransitionCoordinatorContext : NSObjectProtocol",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioncoordinatorcontext",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/transition_size_per_controller",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIViewControllerTransitionCoordinator",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UIViewControllerTransitionCoordinator : UIViewControllerTransitionCoordinatorContext",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioncoordinator",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/transition_size_per_controller",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIViewControllerTransitionCoordinator.animate(alongsideTransition:completion:)",
+      "kind": "method",
+      "declaration": "func animate(alongsideTransition animation: ((any UIViewControllerTransitionCoordinatorContext) -> Void)?, completion: ((any UIViewControllerTransitionCoordinatorContext) -> Void)? = nil) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioncoordinator/animate(alongsidetransition:completion:)",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/transition_size_per_controller"
+    },
+    {
+      "name": "UIViewController.viewWillTransition(to:with:)",
+      "kind": "method",
+      "declaration": "func viewWillTransition(to size: CGSize, with coordinator: any UIViewControllerTransitionCoordinator)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontentcontainer/viewwilltransition(to:with:)",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/transition_size_per_controller"
+    },
+    {
+      "name": "UIViewController.traitCollection",
+      "kind": "property",
+      "declaration": "var traitCollection: UITraitCollection { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollection",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/landscape_right_insets"
+    },
+    {
+      "name": "UIStatusBarManager",
+      "kind": "class",
+      "declaration": "@MainActor class UIStatusBarManager",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uistatusbarmanager",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/status_bar_hidden_portrait",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIStatusBarManager.isStatusBarHidden",
+      "kind": "property",
+      "declaration": "var isStatusBarHidden: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uistatusbarmanager/isstatusbarhidden",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/status_bar_hidden_portrait"
+    },
+    {
+      "name": "UIWindowScene.Geometry",
+      "kind": "class",
+      "declaration": "class Geometry",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscene/geometry",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/request_landscape_right",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIWindowScene.Geometry.interfaceOrientation",
+      "kind": "property",
+      "declaration": "var interfaceOrientation: UIInterfaceOrientation { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscene/geometry/interfaceorientation",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/request_landscape_right"
+    },
+    {
+      "name": "UIWindowScene.GeometryPreferences",
+      "kind": "class",
+      "declaration": "class GeometryPreferences",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscene/geometrypreferences",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/request_landscape_right",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIWindowScene.GeometryPreferences.iOS",
+      "kind": "class",
+      "declaration": "class iOS",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscene/geometrypreferences/ios",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/request_landscape_right",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIWindowScene.GeometryPreferences.iOS.interfaceOrientations",
+      "kind": "property",
+      "declaration": "var interfaceOrientations: UIInterfaceOrientationMask? { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscene/geometrypreferences/ios/interfaceorientations",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/preferred_presentation_orientation"
+    },
+    {
+      "name": "UIWindowScene.GeometryPreferences.iOS.init()",
+      "kind": "initializer",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscene/geometrypreferences/ios/init()",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/preferred_presentation_orientation"
+    },
+    {
+      "name": "UIWindowScene.GeometryPreferences.iOS.init(interfaceOrientations:)",
+      "kind": "initializer",
+      "declaration": "convenience init(interfaceOrientations: UIInterfaceOrientationMask)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscene/geometrypreferences/ios/init(interfaceorientations:)",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/request_landscape_right"
+    },
+    {
+      "name": "UIWindowScene.effectiveGeometry",
+      "kind": "property",
+      "declaration": "var effectiveGeometry: UIWindowScene.Geometry { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscene/effectivegeometry",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/request_landscape_right"
+    },
+    {
+      "name": "UIWindowScene.statusBarManager",
+      "kind": "property",
+      "declaration": "var statusBarManager: UIStatusBarManager? { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscene/statusbarmanager",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/status_bar_hidden_portrait"
+    },
+    {
+      "name": "UIWindowScene.requestGeometryUpdate(_:errorHandler:)",
+      "kind": "method",
+      "declaration": "func requestGeometryUpdate(_ geometryPreferences: UIWindowScene.GeometryPreferences, errorHandler: ((any Error) -> Void)? = nil)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscene/requestgeometryupdate(_:errorhandler:)",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/request_landscape_right"
+    },
+    {
+      "name": "UIInterfaceOrientationMask.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiinterfaceorientationmask",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/mask_raw_values"
+    },
+    {
+      "name": "UIViewControllerTransitionCoordinator.animate(alongsideTransition:)",
+      "kind": "method",
+      "declaration": "func animate(alongsideTransition animation: ((any UIViewControllerTransitionCoordinatorContext) -> Void)?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioncoordinator/animate(alongsidetransition:completion:)",
+      "area": "UIKit/Orientation",
+      "compileProbe": "NashiHost/Orientation/transition_size_per_controller"
     }
   ]
 }

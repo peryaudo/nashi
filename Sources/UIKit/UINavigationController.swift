@@ -228,7 +228,7 @@ open class UINavigationController: UIViewController {
     internal func layoutNavigation() {
         guard let root = viewIfLoaded else { return }
         let height: CGFloat = root.window == nil ? 44 : 54
-        let top = max(root.safeAreaInsets.top, 10)
+        let top = InterfaceGeometry.navigationBarTop(safeTop: root.safeAreaInsets.top)
         if !hostPlacesBar || bar.frame.isEmpty {
             bar.frame = CGRect(x: 0, y: top, width: root.bounds.width, height: height + (bar.usesLargeTitle ? 52 : 0))
         }

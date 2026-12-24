@@ -216,6 +216,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             retainedSafeAreaFrame = nil
             let sizeChanged = previousSize != layer.bounds.size
             retainSafeAreaInsets(viewportSizeChanged: sizeChanged)
+            if sizeChanged { autoresizeSubviews(from: previousSize) }
             // view_layout_resizing_bounds_repeat: a layout's own resize asks for no other.
             if sizeChanged && !backingLayer.nashiIsLayingOut { setNeedsLayout() }
         }
@@ -229,6 +230,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
                 retainedSafeAreaFrame = nil
                 let sizeChanged = previous.size != layer.bounds.size
                 retainSafeAreaInsets(viewportSizeChanged: sizeChanged)
+                if sizeChanged { autoresizeSubviews(from: previous.size) }
                 // view_layout_moving_origin_repeat, view_layout_resizing_bounds_repeat.
                 if !backingLayer.nashiIsLayingOut { setNeedsLayout() }
             }
@@ -493,6 +495,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
                 changed = retainScrollContentInsets(in: scroll)
             } else {
                 // The pinned screen's inset, limited by the host's excluded regions.
+                let indicator = InterfaceGeometry.indicatorExclusion
                 let screenFrame = host.screen.bounds
                 let rect: CGRect
                 if self === host {
@@ -503,8 +506,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
                     rect = convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
                 }
                 changed = establishInsets(for: rect, in: screenFrame,
-                    excluded: UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0),
-                    indicatorTopExclusion: 62, indicatorBottomExclusion: 62)
+                    excluded: InterfaceGeometry.screenExclusion,
+                    indicatorTopExclusion: indicator.top, indicatorBottomExclusion: indicator.bottom)
             }
         } else if host == nil, enclosingController?.participatesInLayout == true {
             geometricSafeAreaInsets = .zero
@@ -871,9 +874,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let host = (self as? UIWindow) ?? window
         if let host, self === host, host.rootViewController != nil {
             let screen = host.screen.bounds
-            let top = frame.maxY > screen.maxY ? 62 : screen.minY + 62 - frame.minY
-            insets.top = max(0, min(bounds.height, 62, top))
-            insets.bottom = max(0, min(bounds.height, 34, insets.bottom))
+            let excluded = InterfaceGeometry.screenExclusion
+            let top = frame.maxY > screen.maxY ? excluded.top : screen.minY + excluded.top - frame.minY
+            insets.top = max(0, min(bounds.height, excluded.top, top))
+            insets.bottom = max(0, min(bounds.height, excluded.bottom, insets.bottom))
         } else if enclosingScrollView == nil, let parent = superview {
             let safe = parent.safeAreaInsets
             let base = parent.geometricSafeAreaInsets
@@ -906,7 +910,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             if let rootSafeArea, rootSafeArea.size == bounds.size {
                 insets = rootSafeArea.insets
             } else {
-                if bounds.height >= 480 { insets.top = 62 }
+                if bounds.height >= 480 { insets.top = InterfaceGeometry.screenExclusion.top }
                 rootSafeArea = (bounds.size, insets)
             }
         } else {
@@ -1008,12 +1012,13 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // The default controller view has a recorded initial mask (AppLaunch Q14).
     // General autoresizing awaits its own implementation.
     internal var initialAutoresizingMask: UIView.AutoresizingMask?
+    internal var assignedAutoresizingMask: UIView.AutoresizingMask = []
     open var autoresizingMask: UIView.AutoresizingMask {
         get {
             guard let initialAutoresizingMask else { nashiUnimplemented("UIView.autoresizingMask") }
             return initialAutoresizingMask
         }
-        set { nashiUnimplemented("UIView.autoresizingMask") }
+        set { assignAutoresizingMask(newValue) }
     }
     // Default without constraints: https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()
     open func layoutSubviews() {}
@@ -1124,6 +1129,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         // The device's traits, with the one content size setting (docs/spec/UIKit/UIFontMetrics.md U7).
         var values = TraitValues.device
         values.userInterfaceStyle = effectiveUserInterfaceStyle
+        InterfaceGeometry.apply(&values)
         return UITraitCollection(values: values)
     }
     open var traitCollection: UITraitCollection { styleTraits }
@@ -1607,6 +1613,7 @@ open class UIWindow: UIView {
         get { controller }
         set {
             guard controller !== newValue else { return }
+            InterfaceGeometry.window(self, willTake: newValue)
             let previous = presentedController
             // Q17: replacing the root during its initial superview attachment
             // leaves the attachment and its appearance in progress.
@@ -1950,6 +1957,7 @@ open class UIWindow: UIView {
     open func makeKeyAndVisible() {
         isHidden = false
         makeKey()
+        InterfaceGeometry.setNeedsUpdate()
     }
     open func makeKey() {
         guard canBecomeKey, !isKeyWindow else { return }
@@ -2283,6 +2291,7 @@ internal func nashiKeepDirection(_ view: UIView) { view.keepsDirectionUnderRight
 @MainActor
 func nashiKeyboardFrame() -> CGRect {
     let screen = UIScreen.main.bounds
+    guard screen.width < screen.height else { nashiUnimplemented("UIKeyboard frame in landscape") }
     return CGRect(x: screen.minX, y: screen.maxY - 335, width: screen.width, height: 335)
 }
 

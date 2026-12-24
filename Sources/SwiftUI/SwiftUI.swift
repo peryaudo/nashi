@@ -1157,6 +1157,8 @@ public struct ToolbarItemPlacement {
         engine.refreshRoot?()
         return engine.sizeThatFits(rootView, proposal: size)
     }
+    @MainActor @preconcurrency open override var prefersStatusBarHidden: Bool { engine.systemParts.statusBarHidden || super.prefersStatusBarHidden }
+    @MainActor @preconcurrency open override var prefersHomeIndicatorAutoHidden: Bool { engine.systemParts.overlaysHidden }
     @MainActor @preconcurrency open override func loadView() {
         engine.controller = self
         view = HostingView(root: rootView, engine: engine)

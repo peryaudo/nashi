@@ -2374,6 +2374,15 @@ def set_session(root, args):
         print(f"{args.setting}: {args.value}")
 
 
+def orientation_session(root, args):
+    # Wire format: docs/spec/NashiHost/SessionRequests.md.
+    request = {"portrait": 17, "landscape": 18}[args.orientation]
+    if session_request(session_directory(root, args.session), request, "orientation"):
+        raise ValueError("invalid orientation response")
+    if args.json or os.environ.get("NASHI_OUTPUT") == "json":
+        print(json.dumps({"ok": True}))
+
+
 def positive_integer(value):
     number = int(value)
     if number <= 0:
@@ -2467,7 +2476,9 @@ def main():
     settings = setting.add_subparsers(dest="setting", required=True)
     appearance = settings.add_parser("appearance", help="change the device's appearance")
     appearance.add_argument("value", choices=("light", "dark"))
-    for command in (tree, screenshot, tap, type_text, lifecycle, network, appearance):
+    orientation = settings.add_parser("orientation", help="hold the device upright or on its side")
+    orientation.add_argument("orientation", choices=("portrait", "landscape"))
+    for command in (tree, screenshot, tap, type_text, lifecycle, network, appearance, orientation):
         command.add_argument("--session", type=session_id)
     fs = commands.add_parser("fs")
     paths = fs.add_subparsers(dest="operation", required=True)
@@ -2475,7 +2486,8 @@ def main():
     selection = path.add_mutually_exclusive_group()
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
-    for command in (build, install, run, path, tree, screenshot, tap, type_text, lifecycle, network, appearance):
+    for command in (build, install, run, path, tree, screenshot, tap, type_text, lifecycle, network, appearance,
+                    orientation):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -2502,7 +2514,7 @@ def main():
         elif args.command == "network":
             network_session(root, args)
         elif args.command == "set":
-            set_session(root, args)
+            {"appearance": set_session, "orientation": orientation_session}[args.setting](root, args)
         elif args.command == "fs":
             name = args.app or app_for_session(root, args.session)
             _, container = installed_app(private_directory(root), name)

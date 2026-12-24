@@ -20,6 +20,7 @@ public enum SessionRequest {
     case type(String)
     case background, foreground, terminate
     case appearance(dark: Bool)
+    case orientation(landscape: Bool)
 }
 
 // Wire format: docs/spec/NashiHost/SessionRequests.md.
@@ -108,6 +109,8 @@ public final class SessionTransport {
         case 11: decoded = .terminate
         case 15, 16: decoded = .appearance(dark: request == 16)
         case 12, 13: SessionNetwork.shared.answer(dup(client), online: request == 13); return true
+        case 17: decoded = .orientation(landscape: false)
+        case 18: decoded = .orientation(landscape: true)
         case 14:
             guard let live else {
                 sendResponse(client, status: 1, bytes: Array("session provides no live stream".utf8))
