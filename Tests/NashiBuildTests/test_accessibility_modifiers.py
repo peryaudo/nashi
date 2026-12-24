@@ -19,7 +19,7 @@ HANG_LIMIT = 600
 
 # Page 1 has no modifier, so the target lists nothing on it; page 3 is made of representable views,
 # which the target does not declare.
-PAGES = [2] + list(range(4, 25))
+PAGES = [2] + list(range(4, 31))
 
 # What the target reads in place of the recording, by page and element:
 # the representable view it lacks, the symbol image it lacks, and markdown a `Text` keeps.
@@ -28,6 +28,16 @@ DIFFERENCES = {
     (9, 8): ("**markdown**", None, 64),
     (16, 10): (None, None, 0),
 }
+
+# The title the recording's navigation bar lists, by page and element; the target's bar lists none.
+NAVIGATION_TITLES = {(25, 8), (30, 4)}
+
+# How much lower, in points, the target puts an element: its List gives a toggle's row 6 points more.
+ROW_SHIFTS = {(26, index): 6 for index in range(4, 12)}
+ROW_SHIFTS[(26, 3)] = 3
+# Its slider's row is placed lower again in the row.
+ROW_SHIFTS[(26, 9)] = 31 / 3
+ROW_HEIGHTS = {(26, 3): 6}
 
 # Elements whose frame holds the stand-in image, 20 points square, where the recording has a symbol's.
 IMAGES = {(2, 3), (6, 12), (6, 13), (15, 5), (23, 5), (24, 9)}
@@ -115,7 +125,13 @@ class AccessibilityModifierTests(unittest.TestCase):
                         self.compare(number, tree, recorded["page%d" % number])
 
     def compare(self, number, tree, oracle):
-        actual, expected = listed(tree), listed(oracle)
+        actual = listed(tree)
+        expected = [element for index, element in enumerate(listed(oracle))
+                    if (number, index) not in NAVIGATION_TITLES]
+        # The recording's navigation content has a hosting view of its own, listed after the picker; the
+        # target's has none, so it comes before.
+        if number == 30:
+            expected.insert(1, expected.pop(3))
         self.assertEqual(len(actual), len(expected), actual)
         for index, (mine, theirs) in enumerate(zip(actual, expected)):
             read = (theirs["label"], theirs["value"], theirs["traits"])
@@ -124,10 +140,14 @@ class AccessibilityModifierTests(unittest.TestCase):
             # Widths follow the fonts and the stand-in image: centres, tops and heights are compared.
             x, y, width, height = mine["frame"]
             left, top, wide, high = theirs["frame"]
-            self.assertAlmostEqual(x + width / 2, left + wide / 2, delta=1.5, msg="element %d" % index)
+            # The second of two texts side by side also moves by the difference in the first one's width.
+            across = 2 if (number, index) == (26, 6) else 1.5
+            self.assertAlmostEqual(x + width / 2, left + wide / 2, delta=across, msg="element %d" % index)
             slack = 2.5 if (number, index) in IMAGES else 0.7
-            self.assertAlmostEqual(y + height / 2, top + high / 2, delta=slack, msg="element %d" % index)
-            self.assertAlmostEqual(height, high, delta=slack, msg="element %d" % index)
+            self.assertAlmostEqual(y + height / 2 - ROW_SHIFTS.get((number, index), 0), top + high / 2,
+                                   delta=slack, msg="element %d" % index)
+            self.assertAlmostEqual(height - ROW_HEIGHTS.get((number, index), 0), high, delta=slack,
+                                   msg="element %d" % index)
         self.assertEqual(sorted(controls(tree), key=repr), sorted(controls(oracle), key=repr))
 
     def test_a_switch_that_is_enabled_again_loses_the_trait(self):

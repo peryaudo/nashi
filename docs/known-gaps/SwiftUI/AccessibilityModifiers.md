@@ -32,13 +32,13 @@ Public probes that wait for a type the target does not declare:
 Under an accessibility client (the memo, "Under an accessibility client" and "Not probed"):
 
 - The hosting view lists elements only when its content has one of the area's modifiers.
-- No recording answers these yet, and they end the process: a modifier that changes the list (any but
-  `accessibilityIdentifier` and `accessibilityHint`) in content with a `NavigationStack`, `NavigationView`,
-  `NavigationLink`, `Picker` or `ProgressView`, on a `List`, or in content with a list row of several elements, a
-  control, image, shape or section header; a disabled `Text`; a button labelled by an image or by several elements; a
-  toggle label of several elements; `combine` of several sliders or of a modal element; several modal elements; a
-  modifier on a color or shape beside other content; `accessibilityElement(children:)` on a `Group`
-  or on nothing; and `accessibilityHidden(false)` around a hidden view.
+- The cases under "Not probed" in the memo end the process: among them a `Picker` or `ProgressView` in content with a
+  modifier that changes the list and no modal element, and a modifier on a `List`, `NavigationStack` or
+  `NavigationView`.
+- A navigation container's content has no hosting view of its own, so its elements are listed by the outer view, and
+  the navigation bar lists no title.
+- A list row holding a toggle is taller than on the oracle and a slider sits lower in its row, so the elements from
+  there on lie lower.
 - A label from a `LocalizedStringKey` with markdown keeps the markup, as `Text` does on the target; the oracle reads it
   without.
 - Text frames follow the target's fonts.

@@ -405,7 +405,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             destination.addSubview(wrapper)
             engine.listContainers.append(wrapper)
             wrapper.addSubview(scroll)
-            engine.accessibility.list(in: viewport)
+            engine.accessibility.container(in: viewport)
             scroll.frame = wrapper.bounds
             let presentsSearch = engine.navigationScreen?.search?.session.active == true
             // A list at its top stays there when presenting or ending search moves the top inset.

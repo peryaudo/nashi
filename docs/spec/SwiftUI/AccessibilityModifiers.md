@@ -150,17 +150,23 @@ hints and identifiers, which a tree does not.
 - **Nothing.** A color or shape is no element until any modifier reaches it, an empty label, `hidden(false)` or a
   removed trait among them (page 4).
 - **Groups.** A modifier on a stack reaches each element in it (page 5). The outer of two writes wins, and an empty
-  string stays empty (page 8).
+  string stays empty (page 8). Colors and shapes among what a modifier reaches add no element of their own: beside a
+  text or button they join it and widen its frame to the union (background, overlay, stack), and several shapes alone
+  are one element over their union (page 29).
 - **Traits.** The bit each constant adds: `allowsDirectInteraction` 8192, `causesPageTurn` 16384, `isButton` 1,
   `isHeader` 65536, `isImage` 4, `isKeyboardKey` 32, `isLink` 2, `isModal` none, `isSearchField` 1024, `isSelected` 8,
   `isStaticText` 64, `isSummaryElement` 128, `isToggle` 2^53, `playsSound` 16, `startsMediaSession` 2048,
   `updatesFrequently` 512, `isTabBar` 32768; added and removed in the order written (pages 6, 10 to 12, 22, 24). An
   element with the toggle bit and no value reads `"0"` (pages 10, 11). A slider drops an added trait (pages 2, 7). A
-  modal element is listed without its siblings (pages 10, 11, 22).
-- **Disabled.** A button, toggle or slider adds 256; a toggle's switch and a slider's view read it too (page 24).
+  modal element is listed without its siblings, and several modal elements are all listed (pages 10, 11, 22, 28).
+- **Disabled.** A text, button, toggle or slider adds 256; a toggle's switch and a slider's view read it too (pages 24,
+  27).
+- **Labels of several parts.** A button or toggle joins its texts with `", "`. A button's frame is the union of its
+  texts and images; an image adds no label (page 27).
 - **Images.** An image made from a `UIImage` has no label and the trait `image` (page 24).
 - **Hidden.** The element leaves the list, the outer write winning; a hidden slider's view is no element, a hidden
-  toggle's switch stays one (page 13).
+  toggle's switch stays one (page 13). `hidden(false)` written around a view hidden further in lists it again
+  (page 29).
 - **`ignore`, `contain`.** One element over the union of the children's frames with no label, value or trait; later
   writes reach it. `contain` drops an added trait and keeps what was written to a view among the children, `ignore`
   drops both (pages 14, 17).
@@ -168,36 +174,48 @@ hints and identifiers, which a tree does not.
   content join with `", "`; a button or toggle beside labelled content gives up its label, which becomes a custom action,
   and without such content the first control gives the label and, among controls alone, the value. Otherwise the values
   join. With a button or toggle and no slider the traits are the controls'; with a slider they are the slider's, with
-  `button` added if there is a control; else those of the content (pages 15, 16, 23). The frame covers hidden children
-  too.
+  `button` added if there is a control; else those of the content (pages 15, 16, 23). Beside a control, a header among
+  the other content leaves `header` alone, without `button`, `staticText` or 256 (page 27). Several sliders join their
+  values and give the first one's traits (page 27). A modal child makes the result modal (page 30). The frame covers
+  hidden children too.
 
 - **Lists.** The hosting view has one entry for a whole `List`, with no label, value or trait and the list's frame. A
   row lists its element on its cell's content view; a text, and what `combine` or `contain` makes, in a row take the
-  cell's frame (page 18).
+  cell's frame, while a slider, what `contain` makes and texts side by side keep their own (pages 18, 26). A button,
+  toggle or link in a row takes the cell's frame; a section header's text adds `header`; a hidden row lists an empty
+  list (page 26).
+- **Navigation.** The hosting view has one entry for a `NavigationStack`, as for a `List`; its content's elements are
+  listed by a hosting view of their own (page 25). A modal element hides only the siblings of its own hosting view
+  (page 30). A `NavigationLink` outside a stack is a disabled button (page 26). The target has no hosting view for the
+  content: its elements follow the others on the outer view, each set filtered for modals apart. The navigation bar's
+  list of its title is UIKit's and is not on the target.
+- **Picker and ProgressView.** A label written on a segmented `Picker` or a `ProgressView` reaches neither the segments
+  nor the indicator's view (page 30). What the hosting view lists for them is hidden there by a modal element.
 
 The target lists these elements only on a hosting view whose content has one of the modifiers; every other SwiftUI
-screen lists none, as before. `Tests/NashiBuildTests/test_accessibility_modifiers.py` drives pages 2 and 4 to 24 of the
+screen lists none, as before. `Tests/NashiBuildTests/test_accessibility_modifiers.py` drives pages 2 and 4 to 30 of the
 app on the target under a client and compares the trees with the recording. It also drives a disabled switch that is
 enabled again, which loses bit 256.
 
 ## Not probed
 
-Each case below ends the process under a client on the target, except as said. Pages 25 to 30 of the app hold these
-cases for a recording.
+Each case below ends the process under a client on the target, except as said. Page 29 of the app asks the oracle for
+the first three; the target leaves them out until they are recorded.
 
-- Content that holds a `NavigationStack`, `NavigationView`, `NavigationLink`, `Picker` or `ProgressView`, or a list row
-  of several elements, of a control, image or shape, or a section header with an element, together with a modifier
-  other than `accessibilityIdentifier` or `accessibilityHint`. With only those two the hosting view lists nothing, as
-  it does without them.
-- Any modifier other than those two that reaches a `List`.
-- Any of the modifiers reaching a color or shape together with other elements (a background or overlay, a stack).
-- `accessibilityHidden(false)` around a view that is hidden further in.
-- `combine` of two or more sliders, or of a modal element. What a header or another written trait on the other content
-  does beside a control is not probed either: the target drops it.
-- A disabled `Text` that is listed. A disabled control inside `combine` is not probed: the target keeps bit 256.
-- Several modal elements in one hosting view.
-- A button labelled by an image or by several elements, a toggle label of several elements, and
-  `accessibilityElement(children:)` on a `Group` of views or on nothing.
+- What the hosting view lists for a `Picker` or `ProgressView`: content that holds one, with a modifier other than
+  `accessibilityIdentifier` or `accessibilityHint` and no modal element listed. With only those two the hosting view
+  lists nothing, as it does without them.
+- `accessibilityElement(children:)` around a color or shape beside other content.
+- A modifier reaching a color or shape beside two or more other elements, or beside an image, toggle or slider, or an
+  empty text beside other content.
+- Any modifier other than those two that reaches a `List`, `NavigationStack` or `NavigationView`.
+- A list row of several elements other than texts, of an image or shape, or a section header of other than texts.
+- A button labelled by a control. An image or shape in a toggle's label is not probed: it adds no label.
+- `combine` of a written trait other than `isHeader` on content beside a control, or of a header and a slider. A
+  disabled control inside `combine` without such a header keeps bit 256.
+- `accessibilityElement(children:)` on a `Group` of views or on nothing.
+- What the hosting view lists for a `NavigationView`, which page 30 hides: the target lists one entry, as for a
+  `NavigationStack`, without ending the process.
 
 Outside a client, `insert(_:)` with an argument that overlaps the set in part is not probed: it answers as on a bit set.
 

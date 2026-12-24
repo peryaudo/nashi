@@ -880,15 +880,13 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
 // The navigation containers own their mounted layout directly, including erased path values.
 extension NavigationStack: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        engine.accessibility.unsupported("NavigationStack")
-        return NavigationStackView(root: root, path: path, elementType: elementType)
-            .layout(engine: engine, node: node, environment: environment, revision: revision)
+        engine.accessibility.container(NavigationStackView(root: root, path: path, elementType: elementType)
+            .layout(engine: engine, node: node, environment: environment, revision: revision), engine: engine)
     }
 }
 extension NavigationLink: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        engine.accessibility.unsupported("NavigationLink")
-        return NavigationLinkView(label: label, target: target).layout(engine: engine, node: node, environment: environment, revision: revision)
+        NavigationLinkView(label: label, target: target).layout(engine: engine, node: node, environment: environment, revision: revision)
     }
 }
 
@@ -922,9 +920,9 @@ extension TupleView: NavigationColumns {
 extension NavigationView: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let root = (content as? any NavigationColumns)?.firstColumn ?? content
-        engine.accessibility.unsupported("NavigationView")
-        return NavigationStackView(root: AnyView(root), path: nil, elementType: nil, legacy: true,
-                                   automaticStyle: !environment[NavigationStackStyleKey.self])
-            .layout(engine: engine, node: node, environment: environment, revision: revision)
+        return engine.accessibility.container(NavigationStackView(
+            root: AnyView(root), path: nil, elementType: nil, legacy: true,
+            automaticStyle: !environment[NavigationStackStyleKey.self])
+            .layout(engine: engine, node: node, environment: environment, revision: revision), engine: engine)
     }
 }

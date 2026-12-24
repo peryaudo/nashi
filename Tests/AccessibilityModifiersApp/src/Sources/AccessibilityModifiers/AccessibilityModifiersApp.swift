@@ -572,6 +572,7 @@ private func page(_ number: Int) -> AnyView {
             }
             .accessibilityHidden(false)
             Text("y9").accessibilityHidden(true).padding(1).accessibilityHidden(false)
+            unanswered()
         })
     case 30:
         return AnyView(VStack(spacing: 8) {
@@ -595,6 +596,30 @@ private func page(_ number: Int) -> AnyView {
     default:
         return AnyView(EmptyView())
     }
+}
+
+// Cases the target is not asked for until they are recorded.
+@MainActor @ViewBuilder
+private func unanswered() -> some View {
+    #if !canImport(Glibc)
+    Picker("y10", selection: .constant(0)) {
+        Text("y11").tag(0)
+        Text("y12").tag(1)
+    }
+    .pickerStyle(.segmented)
+    .accessibilityLabel("picker label")
+    ProgressView().accessibilityLabel("progress label")
+    ProgressView()
+    NavigationLink("y13") { Text("y14") }.accessibilityLabel("bare link")
+    VStack(spacing: 0) {
+        Text("y15")
+        Text("y16")
+    }
+    .background(Color.red)
+    .accessibilityElement(children: .combine)
+    Text("y17").padding(4).background(Color.red).accessibilityElement(children: .combine)
+    pair("y18", "y19").background(Color.red).accessibilityLabel("two on color")
+    #endif
 }
 
 // Pages 19 to 21 are one view whose writes follow the page.
