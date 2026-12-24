@@ -5,7 +5,7 @@
       "key": "nightFrames",
       "kind": "geometry",
       "value": {
-        "stack": [150.0, 376.0, 102.0, 150.0]
+        "stack": [146.0, 372.0, 110.0, 158.0]
       }
     },
     {
@@ -48,7 +48,7 @@
       "key": "dayFrames",
       "kind": "geometry",
       "value": {
-        "stack": [150.0, 376.0, 102.0, 150.0]
+        "stack": [146.0, 372.0, 110.0, 158.0]
       }
     },
     {
@@ -90,5 +90,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "06f0a83a6aa79561f8d4251b34edf692508f1e7178be9b742f1cb401d13f04e9"
+  "source_sha256": "1c32d31382aafba631b81c1bdc5eedde711fd44d19a4d958b6dc17d97ea78cbf"
 }
