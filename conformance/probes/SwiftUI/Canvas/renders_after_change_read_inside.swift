@@ -3,6 +3,7 @@ import Foundation
 import UIKit
 import SwiftUI
 import Observation
+import CoreText
 import ProbeKit
 
 private struct Frames: PreferenceKey {
@@ -111,7 +112,7 @@ private final class Stage {
 
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.05)
+        ProbeRunLoop.run(for: 0.02)
         window.layoutIfNeeded()
     }
 
@@ -158,12 +159,15 @@ private final class Model {
     var width = 60.0
     var tint = 0.0
     var other = 0.0
+    var dark = false
+    var fontSize = 14.0
 }
 
 @MainActor
 private final class Counts {
     var body = 0
     var renderer = 0
+    var parent = 0
 }
 
 private struct Captured: View {
@@ -197,22 +201,135 @@ private struct Inner: View {
 }
 
 @MainActor
-private func phase(_ r: Recorder, _ label: String, _ stage: Stage, _ counts: Counts, _ change: () -> Void) {
+private func phase(_ r: Recorder, _ label: String, _ stage: Stage, _ counts: Counts, points: [(Int, Int)] = [(10, 10)], _ change: () -> Void) {
     change()
     stage.settle()
     r.record(label + "Body", counts.body)
     r.record(label + "Renderer", counts.renderer)
     report(r, label, stage.journal)
-    capture(r, label, stage.host.view, [(10, 10)])
+    capture(r, label, stage.host.view, points)
+}
+
+@MainActor
+private func withFace(_ r: Recorder, _ body: () -> Void) {
+    let manager = FileManager.default
+    var url = Bundle.main.url(forResource: "LiberationSans-Regular", withExtension: "ttf")
+    if url == nil {
+        var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
+        for _ in 0..<32 {
+            let candidate = directory.appendingPathComponent("conformance/fonts/LiberationSans-Regular.ttf")
+            if manager.fileExists(atPath: candidate.path) { url = candidate; break }
+            let parent = directory.deletingLastPathComponent()
+            if parent == directory { break }
+            directory = parent
+        }
+    }
+    guard let url else { r.record("testFontAvailable", false); return }
+    let added = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+    defer { if added { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) } }
+    guard UIFont(name: "LiberationSans", size: 20)?.fontName == "LiberationSans" else {
+        r.record("testFontAvailable", false); return
+    }
+    r.record("testFontAvailable", true)
+    body()
+}
+
+private func face(_ size: Double) -> Font {
+    .custom("LiberationSans", fixedSize: size)
+}
+
+@MainActor
+private final class Hooks {
+    var change: (() -> Void)?
+}
+
+private struct Owned: View {
+    let hooks: Hooks
+    let counts: Counts
+    @State private var tint = 0.0
+    var body: some View {
+        counts.body += 1
+        return Canvas { context, size in
+            counts.renderer += 1
+            context.fill(box(0, 0, 20, 20), with: ink(tint, 0, 0))
+        }
+        .frame(width: 60, height: 40)
+        .measured("canvas")
+        .onAppear { hooks.change = { tint = 1 } }
+    }
+}
+
+// Its stored values never change: only what it inherits from above does.
+private struct Child: View {
+    let journal: Journal
+    let counts: Counts
+    var body: some View {
+        counts.body += 1
+        return Canvas { context, size in
+            counts.renderer += 1
+            context.fill(box(0, 0, 20, 20), with: .foreground)
+            context.fill(box(20, 0, 20, 20), with: .color(.primary))
+            let measured = context.resolve(Text(verbatim: "Sample")).measure(in: CGSize(width: 500, height: 500))
+            journal.values["measured"] = [Double(measured.width), Double(measured.height)]
+        }
+        .frame(width: 60, height: 40)
+        .measured("canvas")
+    }
+}
+
+private struct Parent: View {
+    let model: Model
+    let journal: Journal
+    let counts: Counts
+    var body: some View {
+        counts.parent += 1
+        let _ = model.other
+        let color = model.tint == 0 ? paint(0, 0.6, 0.2) : paint(0.8, 0.1, 0.5)
+        let scheme: ColorScheme = model.dark ? .dark : .light
+        return Child(journal: journal, counts: counts)
+            .foregroundStyle(color)
+            .font(face(model.fontSize))
+            .environment(\.colorScheme, scheme)
+    }
 }
 
 @MainActor
 func probe_SwiftUI_Canvas_renders_after_change_read_inside(_ r: Recorder) {
-    let model = Model()
-    let counts = Counts()
-    let stage = Stage(Inner(model: model, counts: counts), journal: Journal())
-    defer { stage.close() }
-    phase(r, "first", stage, counts) {}
-    phase(r, "tinted", stage, counts) { model.tint = 1 }
-    phase(r, "unread", stage, counts) { model.other = 1 }
+    withFace(r) {
+        let model = Model()
+        let counts = Counts()
+        let stage = Stage(Inner(model: model, counts: counts), journal: Journal())
+        defer { stage.close() }
+        phase(r, "first", stage, counts) {}
+        phase(r, "tinted", stage, counts) { model.tint = 1 }
+        phase(r, "unread", stage, counts) { model.other = 1 }
+        do {
+            let hooks = Hooks()
+            let counts = Counts()
+            let stage = Stage(Owned(hooks: hooks, counts: counts), journal: Journal())
+            defer { stage.close() }
+            phase(r, "stateFirst", stage, counts) {}
+            r.record("stateHooked", hooks.change != nil)
+            phase(r, "stateChanged", stage, counts) { hooks.change?() }
+            phase(r, "stateSame", stage, counts) { hooks.change?() }
+        }
+        do {
+            let model = Model()
+            let counts = Counts()
+            let journal = Journal()
+            let stage = Stage(Parent(model: model, journal: journal, counts: counts), journal: journal)
+            defer { stage.close() }
+            let changes: [(String, () -> Void)] = [
+                ("environmentFirst", {}),
+                ("environmentUnread", { model.other = 1 }),
+                ("environmentStyle", { model.tint = 1 }),
+                ("environmentFont", { model.fontSize = 24 }),
+                ("environmentScheme", { model.dark = true }),
+            ]
+            for (label, change) in changes {
+                phase(r, label, stage, counts, points: [(10, 10), (30, 10)], change)
+                r.record(label + "Parent", counts.parent)
+            }
+        }
+    }
 }

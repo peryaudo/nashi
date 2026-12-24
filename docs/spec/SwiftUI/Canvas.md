@@ -194,6 +194,8 @@ Each point names what a probe must tell apart. "Sample" means a sample point ins
 - E4. What a sample shows where nothing is drawn (the background behind, or a color), with `opaque` false and true, light and dark.
 - E5. How often the renderer runs: at first appearance, after a state change it captures, after a change of a state it does not read, after a change of size; whether a state read
   only inside the closure invalidates the canvas; the `body` counts.
+  Also whether the canvas redraws, and `body` runs, when a `@State` read only inside the closure changes, and when the environment alone changes (foreground style, font,
+  color scheme set above a view whose stored values stay the same).
 - E6. The color of `.color(...)` with sRGB, sRGBLinear and displayP3 components, of `Color.red` and of a semantic color in light and dark, and of `.foreground` under
   `foregroundStyle` on the canvas, outside and inside a `Canvas` in a button label.
 - E7. `style(_:)` with a `LinearGradient` or `HierarchicalShapeStyle`: whether the gradient's unit points refer to the path's bounding rectangle, the canvas or the clip; samples
