@@ -15,3 +15,4 @@ What the area leaves out. The memo is `docs/spec/DeviceCheck/AppAttest.md`. The 
 - `DCError.Code` is the C enumeration `DCErrorCode` under a type alias; its reflected name is not probed.
 - `init()`, which the two classes inherit from `NSObject`: no page says whether an app may make a second service or
   device object. One made so answers as the shared one does; that is not probed.
+- Review finding open, not verified against the oracle: `docs/known-gaps/DeviceCheck/AppAttest.md`:10: DCAppAttestService.generateKey(completionHandler:), attestKey(_:clientDataHash:completionHandler:), generateAssertion(_:clientDataHash:completionHandler:) and DCDevice.generateToken(completionHandler:): whether the handler, on another thread, can run before the method returns is not probed; Nashi calls it from a global queue.
