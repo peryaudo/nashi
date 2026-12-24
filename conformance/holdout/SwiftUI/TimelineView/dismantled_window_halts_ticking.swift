@@ -63,13 +63,19 @@ private func warmUp() {
     unmount(window)
 }
 
+/// Built outside the main actor: the content closure must not be isolated to it, since SwiftUI may
+/// call it from another thread.
+private func timeline<S: TimelineSchedule>(_ schedule: S, _ journal: Journal, _ key: String) -> TimelineView<S, Color> {
+    TimelineView(schedule) { (context: TimelineViewDefaultContext) in
+        journal.note(key, context.date, "\(context.cadence)")
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TimelineView_dismantled_window_halts_ticking(_ r: Recorder) {
     warmUp()
     let journal = Journal()
-    let (window, _) = mount(TimelineView(.periodic(from: Date(), by: 0.12)) { context in
-        journal.note("a", context.date, "\(context.cadence)")
-    })
+    let (window, _) = mount(timeline(.periodic(from: Date(), by: 0.12), journal, "a"))
     ProbeRunLoop.run(for: 0.3)
     r.record("ticked while shown", journal.dates().count >= 2)
     unmount(window)

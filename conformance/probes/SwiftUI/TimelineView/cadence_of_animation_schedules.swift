@@ -63,27 +63,25 @@ private func warmUp() {
     unmount(window)
 }
 
+/// Built outside the main actor: the content closure must not be isolated to it, since SwiftUI may
+/// call it from another thread.
+private func timeline<S: TimelineSchedule>(_ schedule: S, _ journal: Journal, _ key: String) -> TimelineView<S, Color> {
+    TimelineView(schedule) { (context: TimelineViewDefaultContext) in
+        journal.note(key, context.date, "\(context.cadence) \(context.cadence <= .seconds)")
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TimelineView_cadence_of_animation_schedules(_ r: Recorder) {
     warmUp()
     let journal = Journal()
     let now = Date()
     let (window, _) = mount(VStack {
-        TimelineView(.animation) { context in
-            journal.note("default", context.date, "\(context.cadence) \(context.cadence <= .seconds)")
-        }
-        TimelineView(.animation(minimumInterval: 0.5)) { context in
-            journal.note("half", context.date, "\(context.cadence) \(context.cadence <= .seconds)")
-        }
-        TimelineView(.animation(minimumInterval: 1)) { context in
-            journal.note("one", context.date, "\(context.cadence) \(context.cadence <= .seconds)")
-        }
-        TimelineView(.animation(minimumInterval: 60)) { context in
-            journal.note("sixty", context.date, "\(context.cadence) \(context.cadence <= .seconds)")
-        }
-        TimelineView(.animation(paused: true)) { context in
-            journal.note("paused", context.date, "\(context.cadence) \(context.cadence <= .seconds)")
-        }
+        timeline(.animation, journal, "default")
+        timeline(.animation(minimumInterval: 0.5), journal, "half")
+        timeline(.animation(minimumInterval: 1), journal, "one")
+        timeline(.animation(minimumInterval: 60), journal, "sixty")
+        timeline(.animation(paused: true), journal, "paused")
     })
     defer { unmount(window) }
     ProbeRunLoop.run(for: 0.35)

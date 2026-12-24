@@ -67,14 +67,20 @@ private func gaps(_ dates: [Date]) -> [Double] {
     zip(dates, dates.dropFirst()).map { $1.timeIntervalSince($0) }
 }
 
+/// Built outside the main actor: the content closure must not be isolated to it, since SwiftUI may
+/// call it from another thread.
+private func timeline<S: TimelineSchedule>(_ schedule: S, _ journal: Journal, _ key: String) -> TimelineView<S, Color> {
+    TimelineView(schedule) { (context: TimelineViewDefaultContext) in
+        journal.note(key, context.date, "\(context.cadence)")
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TimelineView_animation_frame_spacing(_ r: Recorder) {
     warmUp()
     let journal = Journal()
     let now = Date()
-    let (window, _) = mount(TimelineView(.animation) { context in
-        journal.note("a", context.date, "\(context.cadence)")
-    })
+    let (window, _) = mount(timeline(.animation, journal, "a"))
     defer { unmount(window) }
     _ = ProbeRunLoop.run(until: { journal.dates().count >= 12 }, timeout: 0.6)
     let dates = Array(journal.dates().dropFirst(2).prefix(9))

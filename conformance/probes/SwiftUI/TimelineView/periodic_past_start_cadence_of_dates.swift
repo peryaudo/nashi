@@ -71,14 +71,20 @@ private func tag(_ date: Date, _ base: Date, _ known: [Double]) -> String {
     return abs(offset) < 0.3 ? "current" : "other"
 }
 
+/// Built outside the main actor: the content closure must not be isolated to it, since SwiftUI may
+/// call it from another thread.
+private func timeline<S: TimelineSchedule>(_ schedule: S, _ journal: Journal, _ key: String) -> TimelineView<S, Color> {
+    TimelineView(schedule) { (context: TimelineViewDefaultContext) in
+        journal.note(key, context.date, "\(context.cadence) \(context.cadence <= .seconds)")
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TimelineView_periodic_past_start_cadence_of_dates(_ r: Recorder) {
     warmUp()
     let journal = Journal()
     let start = Date().addingTimeInterval(-100.5 * 0.4)
-    let (window, _) = mount(TimelineView(.periodic(from: start, by: 0.4)) { context in
-        journal.note("a", context.date, "\(context.cadence)")
-    })
+    let (window, _) = mount(timeline(.periodic(from: start, by: 0.4), journal, "a"))
     defer { unmount(window) }
     _ = ProbeRunLoop.run(until: { journal.dates().count >= 3 }, timeout: 0.9)
     r.record("intervals from start", journal.dates().prefix(3).map {

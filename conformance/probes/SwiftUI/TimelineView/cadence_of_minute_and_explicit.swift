@@ -63,21 +63,23 @@ private func warmUp() {
     unmount(window)
 }
 
+/// Built outside the main actor: the content closure must not be isolated to it, since SwiftUI may
+/// call it from another thread.
+private func timeline<S: TimelineSchedule>(_ schedule: S, _ journal: Journal, _ key: String) -> TimelineView<S, Color> {
+    TimelineView(schedule) { (context: TimelineViewDefaultContext) in
+        journal.note(key, context.date, "\(context.cadence) \(context.cadence <= .seconds)")
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TimelineView_cadence_of_minute_and_explicit(_ r: Recorder) {
     warmUp()
     let journal = Journal()
     let now = Date()
     let (window, _) = mount(VStack {
-        TimelineView(.everyMinute) { context in
-            journal.note("minute", context.date, "\(context.cadence) \(context.cadence <= .seconds)")
-        }
-        TimelineView(.explicit([now, now.addingTimeInterval(0.15), now.addingTimeInterval(0.25)])) { context in
-            journal.note("dense", context.date, "\(context.cadence) \(context.cadence <= .seconds)")
-        }
-        TimelineView(.explicit([now.addingTimeInterval(-600), now.addingTimeInterval(600)])) { context in
-            journal.note("sparse", context.date, "\(context.cadence) \(context.cadence <= .seconds)")
-        }
+        timeline(.everyMinute, journal, "minute")
+        timeline(.explicit([now, now.addingTimeInterval(0.15), now.addingTimeInterval(0.25)]), journal, "dense")
+        timeline(.explicit([now.addingTimeInterval(-600), now.addingTimeInterval(600)]), journal, "sparse")
     })
     defer { unmount(window) }
     ProbeRunLoop.run(for: 0.35)
