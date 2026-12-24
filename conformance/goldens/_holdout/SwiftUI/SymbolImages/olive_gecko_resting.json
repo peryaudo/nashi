@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/olive_gecko_resting",
+  "records": [
+    {
+      "key": "itemGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "itemHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemColor",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.952941, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "541d98e008bbd1933cd851b8ea065505d247ca853c523fce1b041071d99dec98"
+}

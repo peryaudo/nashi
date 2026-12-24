@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/mauve_tapir_listening",
+  "records": [
+    {
+      "key": "itemGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "itemHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemColor",
+      "kind": "sample",
+      "value": [1.0, 0.298039, 0.309804, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3893bd7e8df5856d5636136b524406593f05036e20b8f71ec3ec512c9e3000fd"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/pewter_lynx_wandering",
+  "records": [
+    {
+      "key": "itemGround",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 0.988235, 1.0]
+    },
+    {
+      "key": "itemHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itemColor",
+      "kind": "sample",
+      "value": [0.996078, 0.54902, 0.152941, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba2f5be7600f576cc7cc6840faf42b68ecaa678fd3f0913cb9dd93e008f048c5"
+}
