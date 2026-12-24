@@ -4,6 +4,8 @@
 .nashi/
 apps/*/src/
 apps/*/packages/
+# What is recorded from an app whose repository is private (tools/clone-apps).
+apps/*/private/
 oracle/results/
 oracle/cache/
 harness/state/

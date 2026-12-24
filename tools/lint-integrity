@@ -18,6 +18,8 @@
 14. The harness, tools, .claude and Makefile have no JavaScript files or Node invocations.
 15. An item branch carries no changes to the nightly's varying lists.
 16. A public probe that sets AppleLanguages in the argument domain restores the saved domain (ADR-0227).
+17. git tracks nothing of apps/<name>, for each app that PRIVATE_DIRECTORIES names or apps/PINS.json marks
+    private (tools/clone-apps). Its file names may be the app's, so only their number is said.
 
     tools/lint-integrity                         run the self-test, then check this tree (make check)
     tools/lint-integrity --self-test             run the self-test only
@@ -183,6 +185,8 @@ ENDED = re.compile(r"ended the process", re.I)
 # The two old rule files, in pieces so that this file does not name them.
 OLD_RULE_FILES = ["PROMPT_" + "AMENDMENTS", "RULE" + "BOOK"]
 PROBE_TREES = ["conformance/probes", "conformance/holdout"]
+# The apps whose repositories are private, held here too so that losing a mark in PINS.json frees nothing.
+PRIVATE_DIRECTORIES = ("fizzlemo-ios",)
 HOLDOUT_FILE = re.compile(r"((?:conformance/holdout|conformance/goldens/_holdout)(?:/[^/]+){0,2})/")
 
 
@@ -970,6 +974,25 @@ def check_old_rule_files(errors, root):
         errors.append("%s: names a rule file that is no more; name the section of PROMPT.md or the agent definition that states the rule" % where)
 
 
+def check_private_apps(errors, root):
+    pins = json.loads(regular_text(root, "apps/PINS.json"), object_pairs_hook=unique_fields)
+    entries = pins.get("apps") if isinstance(pins, dict) else None
+    if not isinstance(entries, list) or not all(
+            isinstance(e, dict) and isinstance(e.get("name"), str) and e.get("private", True) is True for e in entries):
+        raise CannotCheck("apps/PINS.json does not list the apps and which are private")
+    tracked = git(root, "ls-files", "-z").split(b"\0")
+    # Names that differ only in case are one directory on a Mac.
+    names = {e["name"].lower(): e["name"] for e in entries if "private" in e}
+    names.update((name.lower(), name) for name in PRIVATE_DIRECTORIES)
+    held = Counter()
+    for path in tracked:
+        parts = os.fsdecode(path).split("/")
+        if len(parts) > 1 and parts[0].lower() == "apps" and parts[1].lower() in names:
+            held[names[parts[1].lower()]] += 1
+    for name, count in sorted(held.items()):
+        errors.append("apps/%s: git tracks %d path%s of a private app; nothing of it enters git" % (name, count, "" if count == 1 else "s"))
+
+
 def check_flaky_tests(root):
     check = runpy.run_path(os.path.join(root, "tools/check"))
     check["flaky_tests"].read(root, check["QUARANTINABLE"])
@@ -992,6 +1015,7 @@ def check_repository(errors):
     check_varying_lists(errors, ROOT)
     check_checkout_loads(errors, ROOT)
     check_probe_process_state(errors, ROOT)
+    check_private_apps(errors, ROOT)
 
 
 def verdict(check):
@@ -1077,6 +1101,41 @@ class SelfTest(unittest.TestCase):
         check_sources(errors, self.root, reports)
         check_public_symbols(errors, self.root, reports)
         return errors
+
+    def test_git_tracks_nothing_of_a_private_app(self):
+        def pins(**marks):
+            self.write("apps/PINS.json", json.dumps({"schema": 1, "apps": [
+                dict({"name": name}, **marks.get(name, {})) for name in ("own", "other", "fizzlemo-ios")]}))
+
+        def errors():
+            found = []
+            check_private_apps(found, self.root)
+            return found
+
+        def said(name, count):
+            return "apps/%s: git tracks %s of a private app; nothing of it enters git" % (name, count)
+
+        subprocess.run(["git", "init", "--quiet", self.root], check=True)
+        pins(own={"private": True})
+        self.write("apps/other/scenario.json", "{}")
+        self.write("apps/own/private/scenario.json", "{}")
+        subprocess.run(["git", "-C", self.root, "add", "apps/PINS.json", "apps/other"], check=True)
+        self.assertEqual(errors(), [])
+        subprocess.run(["git", "-C", self.root, "add", "-f", "apps/own/private/scenario.json"], check=True)
+        self.assertEqual(errors(), [said("own", "1 path")])
+        self.write("apps/Own/notes.txt", "")
+        self.write("apps/fizzlemo-ios/anything", "")
+        subprocess.run(["git", "-C", self.root, "add", "-f", "apps/Own", "apps/fizzlemo-ios"], check=True)
+        self.assertEqual(errors(), [said("fizzlemo-ios", "1 path"), said("own", "2 paths")])
+        pins()
+        self.assertEqual(errors(), [said("fizzlemo-ios", "1 path")])
+        for broken in ('{"apps": [{"name": "own", "private": false}]}', '{"apps": {}}', '{"apps": [], "apps": []}'):
+            self.write("apps/PINS.json", broken)
+            with self.subTest(broken=broken), self.assertRaises((CannotCheck, ValueError)):
+                errors()
+        os.remove(os.path.join(self.root, "apps/PINS.json"))
+        with self.assertRaises((CannotCheck, OSError)):
+            errors()
 
     def test_public_probe_must_restore_its_argument_domain_after_a_language_override(self):
         base = "conformance/probes/Foundation/Defaults/"

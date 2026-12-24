@@ -1196,8 +1196,72 @@ def store_scenario_screenshots(run, report, relative, digests, wanted, scratch):
         upload(body, step["screenshot"], scratch)
 
 
+PRIVATE_RECORDING = "recorded-trees.json"
+PRIVATE_DIAGNOSTIC = "oracle-error.txt"
+
+
+def private_directory(worktree, name):
+    """apps/<name>/private of an app that is marked private, and None for every other job."""
+    run = run_module()
+    if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", name) or not run.private_app(worktree, name):
+        return None
+    directory = worktree
+    for part in ("apps", name, "private"):
+        directory = os.path.join(directory, part)
+        if not stat.S_ISDIR(os.lstat(directory).st_mode):
+            raise ValueError("apps/%s/private must be a directory" % name)
+    return directory
+
+
+def write_private(directory, name, text):
+    handle, temporary = tempfile.mkstemp(dir=directory, prefix=".writing-")
+    with os.fdopen(handle, "w", encoding="utf-8") as stream:
+        stream.write(text)
+    os.replace(temporary, os.path.join(directory, name))
+
+
 def job_app_scenario(job):
-    """App scenario version 1, oracle/README.md."""
+    """App scenario version 1, oracle/README.md. What the Mac says of a private app stays in the
+    app's private directory: the result that leaves it holds no text of the app."""
+    try:
+        worktree = asking_worktree(job)
+        name = job.get("app")
+        directory = private_directory(worktree, name) if "source_directory" not in job and job.get("fixture", False) is False else None
+    except Refused as error:
+        return {"result": 1, "ok": False, "exit": error.status, "error": str(error)}
+    except (ValueError, OSError, UnicodeError) as error:
+        return {"result": 1, "ok": False, "exit": EXIT_FAILED, "error": str(error)}
+    if directory is None:
+        return run_app_scenario(job)
+    where = "apps/%s/private/" % name
+    try:
+        # What an earlier job said does not describe this one. Its recording stays until a new one replaces it.
+        try:
+            os.remove(os.path.join(directory, PRIVATE_DIAGNOSTIC))
+        except FileNotFoundError:
+            pass
+        report = run_app_scenario(job, private=True)
+        if report.get("ok") is True:
+            write_private(directory, PRIVATE_RECORDING,
+                          json.dumps(dict(report, id=job.get("id"), kind=job.get("kind")), indent=1) + "\n")
+            return {"result": 1, "ok": True, "exit": 0, "schema": report["schema"],
+                    "oracle_env_sha256": report["oracle_env_sha256"], "scenario_sha256": report["scenario_sha256"],
+                    "private_recording": where + PRIVATE_RECORDING, "steps": len(report["steps"]),
+                    "unmatched_requests": len(report["unmatched_requests"])}
+        status, detail = report["exit"], report["error"]
+    except Unreachable:
+        raise
+    except Exception as error:
+        status, detail = EXIT_FAILED, "%s: %s" % (type(error).__name__, error)
+    try:
+        write_private(directory, PRIVATE_DIAGNOSTIC, detail + "\n")
+        said = "why is in %s%s" % (where, PRIVATE_DIAGNOSTIC)
+    except (OSError, UnicodeError) as error:
+        said = "its diagnostic cannot be written (%s)" % type(error).__name__
+    return {"result": 1, "ok": False, "exit": status, "error": "the scenario of a private app failed; " + said}
+
+
+def run_app_scenario(job, private=False):
     run = run_module()
     try:
         worktree = asking_worktree(job)
@@ -1220,10 +1284,11 @@ def job_app_scenario(job):
         except ValueError as error:
             raise Refused(EXIT_UNUSABLE, str(error)) from error
         app_option = "--source-directory " + relative if "source_directory" in job else "--app " + name
-        scenario_path = relative + "/scenario.json"
+        data_directory = relative + "/private" if private else relative
+        scenario_path = data_directory + "/scenario.json"
         synced = APP_TREE_SYNCED + ("oracle/OracleHost/app_scenario.py",
                                      "oracle/OracleHost/Sources/AppScenario",
-                                     relative + "/src", scenario_path, relative + "/fixtures")
+                                     relative + "/src", scenario_path, data_directory + "/fixtures")
         with tempfile.TemporaryDirectory(prefix="app-scenario-") as scratch:
             archive_path = os.path.join(scratch, "scenario.tar")
             digests = snapshot(run, worktree, archive_path, synced)
@@ -1250,7 +1315,8 @@ def job_app_scenario(job):
                 raise Refused(EXIT_FAILED, "sending the scenario inputs failed: %s" % err)
             status, out, err = remote_raw(
                 "echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-scenario "
-                "--root tree --work work/app-scenario " + app_option + step_option + fixture_option + screenshot_option,
+                "--root tree --work work/app-scenario " + app_option + step_option + fixture_option + screenshot_option
+                + (" --private" if private else ""),
                 timeout=1800, timeout_fails=True)
             report = run.strict_json(out, "the app-scenario report")
             if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
@@ -1293,6 +1359,10 @@ def job_app_launch(job):
     try:
         worktree = asking_worktree(job)
         relative = run.launch_source_path(job.get("source_dir"))
+        parts = relative.split("/")
+        if parts[0] == "apps" and len(parts) > 1 and run.private_app(worktree, parts[1]):
+            # A launch result holds the app's log and would be kept outside its private directory.
+            raise Refused(EXIT_UNUSABLE, "app-launch does not take a private app")
         if job.get("probes") != [] or "area" in job:
             raise Refused(EXIT_UNUSABLE, "app-launch names no probes or area")
         synced = ("oracle/ORACLE_ENV.json", "oracle/OracleHost/run.py",

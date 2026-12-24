@@ -364,8 +364,11 @@ def take_screenshots(exchange, udid, done):
         index += 1
 
 
-def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_directory=None, screenshots=False):
-    directory = root / run.scenario_directory(app_name, fixture, source_directory)
+def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_directory=None, screenshots=False,
+            private=False):
+    app = root / run.scenario_directory(app_name, fixture, source_directory)
+    # A private app's scenario and fixtures are in its ignored directory, apart from its source.
+    directory = app / "private" if private else app
     doc, data = manifest(directory)
     if limit is not None and (type(limit) is not int or not 1 <= limit <= len(doc["steps"])):
         raise ValueError("invalid scenario step count")
@@ -373,7 +376,7 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
     doc["steps"] = doc["steps"][:limit]
     run.empty_directory(str(work))
     source = work / "src"
-    shutil.copytree(directory / "src", source)
+    shutil.copytree(app / "src", source)
     exchange = work / "exchange"
     exchange.mkdir()
     (exchange / "scenario.json").write_text(json.dumps(doc), encoding="utf-8")
@@ -456,6 +459,7 @@ def main(argv):
     parser.add_argument("--fixture", action="store_true")
     parser.add_argument("--steps", type=int, choices=range(1, 31))
     parser.add_argument("--screenshots", action="store_true")
+    parser.add_argument("--private", action="store_true")
     args = parser.parse_args(argv)
     result = {"result": 1, "ok": False}
     try:
@@ -466,7 +470,7 @@ def main(argv):
         if differences:
             raise run.Stop(run.EXIT_ENVIRONMENT, "\n".join(differences))
         steps, scenario_digest, unmatched = execute(root, work, args.app, pin, args.steps, fixture=args.fixture, source_directory=args.source_directory,
-                                                    screenshots=args.screenshots)
+                                                    screenshots=args.screenshots, private=args.private)
         result.update(ok=True, exit=0, schema=run.RESULT_SCHEMA, oracle_env_sha256=digest,
                       scenario_sha256=scenario_digest, steps=steps, unmatched_requests=unmatched)
     except run.Stop as error:

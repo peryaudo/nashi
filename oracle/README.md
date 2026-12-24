@@ -409,7 +409,25 @@ and `fixtures/` (empty for an app without network requests). The daemon rejects
 symlinks and nonregular files in the transferred inputs.
 The checkout-daemon option uses the same shared lock as app-tree verification.
 
-The scenario at `apps/<name>/scenario.json` is an object with integer
+An app that `apps/PINS.json` marks `private` (tools/clone-apps) keeps
+`scenario.json`, `fixtures/` and `recorded-trees.json` in
+`apps/<name>/private/`, which git ignores, and its source in
+`apps/<name>/src`. The daemon adds `--private` to the Mac runner's command and
+writes a successful report, as any other report is printed, to
+`private/recorded-trees.json`. The result that `harness/oracle-request` prints
+and `oracle/results/` keeps holds only the digests, the schema, the path of the
+recording and the numbers of steps and unmatched requests. Of a failure it
+names `private/oracle-error.txt`, which holds the diagnostic. A later job
+removes that file first. App launch refuses a private app.
+
+`tools/app-scenario` reads the same directory. Its report of a private app
+names a step by its number from 0, the launch, and a node by its class. A
+class without a documentation page and each string of the app are shown as
+numbered stand-ins, equal ones alike, and logs as their line counts. Build
+output, the app's output and every other diagnostic go to
+`private/replay.log`, which each replay writes anew.
+
+A scenario, `apps/<name>/scenario.json` unless the app is private, is an object with integer
 `version: 1`, the Xcode project filename (`project`), its application
 target name (`target`), and two arrays:
 

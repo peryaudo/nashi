@@ -17,6 +17,7 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+APPS_ROOT = ROOT  # where apps/ is; the tests put apps of their own there
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
 import app_scenario
@@ -160,6 +161,49 @@ def structure(tree):
             rounded(tree["alpha"], 100), tuple(structure(c) for c in tree["children"]))
 
 
+# Strings of a snapshot that are not text of an app (conformance/ProbeKit/README.md).
+MARKERS = {"", "<private>", "<unconvertible>", "NaN", "+Infinity", "-Infinity"}
+
+
+class Plain(ValueError):
+    """A failure whose message holds no text of the app."""
+
+
+class Private:
+    """What a report of a private app may say: the step's number, a node's public class and numbers.
+    Everything else goes to replay.log in the app's private directory."""
+
+    def __init__(self, directory, name):
+        self.where = f"apps/{name}/private/replay.log"
+        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_NONBLOCK
+        handle = os.open(directory / "replay.log", flags, 0o600)
+        if not stat.S_ISREG(os.fstat(handle).st_mode):
+            os.close(handle)
+            raise ValueError(f"{self.where}: expected a regular file")
+        self.log = os.fdopen(handle, "w", encoding="utf-8", errors="backslashreplace")
+        self.classes = run.public_class_names(str(ROOT))
+        self.stand_ins = {}
+
+    def keep(self, text):
+        self.log.write(text + "\n")
+        self.log.flush()
+
+    def mask(self, value, key=None):
+        """`value` with each string of the app replaced by a number of its own, so that equal strings stay equal."""
+        if isinstance(value, dict):
+            return {k: self.mask(v, k) for k, v in value.items()}
+        if isinstance(value, list):
+            return [self.mask(v) for v in value]
+        if not isinstance(value, str) or value in MARKERS or key == "class" and value in self.classes:
+            return value
+        kind = "app class" if key == "class" else "text"
+        return self.stand_ins.setdefault((kind, value), f"<{kind} {len(self.stand_ins) + 1}>")
+
+    def log_difference(self, expected, actual):
+        first = next((i for i, (e, a) in enumerate(zip(expected, actual)) if e != a), min(len(expected), len(actual)))
+        return f"logs: expected {len(expected)} lines, got {len(actual)}; first differing at [{first}]"
+
+
 class Client:
     """The session's accessibility client, brought in the order the recording shows: with the first
     reading at which the wait holds if it held at the runner's first reading, else with the first."""
@@ -212,14 +256,23 @@ def capture(command, wait, previous, client=None):
         time.sleep(0.5)
 
 
-def replay_steps(command, steps, recordings, read_logs=None):
+def replay_steps(command, steps, recordings, read_logs=None, private=None):
     pixel = compare.absolute(compare.CONTEXT.divide(compare.Decimal(1), compare.DEFAULT_SCALE))
     tree, previous, passed = None, None, True
     client = Client(recordings[0]["waitHeldAtFirstReading"])
     # The isolated working directory selects only this session for input commands.
-    for step, recorded in zip(steps, recordings):
+    for number, (step, recorded) in enumerate(zip(steps, recordings)):
+        # The id is part of the scenario, which for a private app is not to be shown.
+        label = f"step {number}" if private else step["id"]
+
+        def failed(what, error):
+            if private is None:
+                return ValueError(f"{label}: {error}")
+            private.keep(f"{label}: {error}")
+            return Plain(f"{label}: {what} ({type(error).__name__}); see {private.where}")
+
         if step.get("reactivate"):
-            raise ValueError(f"{step['id']}: launch reactivation is unavailable through nashi")
+            raise Plain(f"{label}: launch reactivation is unavailable through nashi")
         if step["action"] != "launch":
             point = element(tree, step["element"]) if "element" in step else None
             if point is None and "point" in step:
@@ -230,30 +283,38 @@ def replay_steps(command, steps, recordings, read_logs=None):
             if point is None:
                 point = coordinate(tree, step.get("coordinate", []))
             if point is None:
-                raise ValueError(f"{step['id']}: no matching input target")
+                raise Plain(f"{label}: no matching input target")
             try:
                 command("tap", f"{point[0]},{point[1]}")
                 if step["action"] == "type":
                     command("type", "--", step["text"])
             except (OSError, ValueError, subprocess.TimeoutExpired) as error:
-                raise ValueError(f"{step['id']}: {error}") from error
+                raise failed("the input failed", error) from error
         try:
             tree, ready = capture(command, step["wait"], previous, client)
         except (OSError, ValueError, compare.Malformed, subprocess.TimeoutExpired) as error:
-            raise ValueError(f"{step['id']}: {error}") from error
+            raise failed("the reading failed", error) from error
         previous = structure(tree)
         differences = []
-        compare.compare_snapshot(recorded["tree"], tree, "tree", differences, pixel, app_tree=True)
+        expected, actual = recorded["tree"], tree
+        if private:
+            expected, actual = private.mask(expected), private.mask(actual)
+        compare.compare_snapshot(expected, actual, "tree", differences, pixel, app_tree=True,
+                                 name_class=private is not None)
         if read_logs is not None:
             actual_logs = read_logs()
             if actual_logs != recorded["logs"]:
-                differences.append(f"logs: expected {recorded['logs']!r}, got {actual_logs!r}")
+                said = f"logs: expected {recorded['logs']!r}, got {actual_logs!r}"
+                if private:
+                    private.keep(f"{label}: {said}")
+                    said = private.log_difference(recorded["logs"], actual_logs)
+                differences.append(said)
         if differences or not ready:
             for difference in differences or ["wait did not settle"]:
-                print(f"{step['id']}: FAIL: {difference}")
+                print(f"{label}: FAIL: {difference}")
             passed = False
         else:
-            print(f"{step['id']}: PASS")
+            print(f"{label}: PASS")
     return 0 if passed else 1
 
 
@@ -266,7 +327,7 @@ def run_environment(pin):
     return env
 
 
-def app_output(path, limit=4000):
+def app_output(path, limit=4000, private=None):
     """Prints the end of what the app wrote, which names the API it stopped at (nashiUnimplemented)."""
     try:
         with open(path, "rb") as log:
@@ -274,16 +335,22 @@ def app_output(path, limit=4000):
             text = log.read().decode("utf-8", "replace").strip()
     except OSError as error:
         text = f"cannot be read ({error.strerror})"
+    if private:
+        private.keep("the app's output ends with:\n" + text)
+        print(f"app-scenario: the app's output is in {private.where}", file=sys.stderr)
+        return
     print("app-scenario: the app's output ends with:\n" + (text or "(nothing)"), file=sys.stderr)
 
 
-def replay(app, limit, *, nashi=ROOT / "nashi"):
-    manifest, data = app_scenario.manifest(directory(app))
+def replay(app, limit, *, nashi=ROOT / "nashi", private=None):
+    """Replays the app at `app`; a private one keeps its scenario, fixtures and recording in private/."""
+    records = directory(app) / "private" if private else app
+    manifest, data = app_scenario.manifest(directory(records))
     count = len(manifest["steps"]) if limit is None else limit + 1
     if not 1 <= count <= len(manifest["steps"]):
         raise ValueError("--steps must be between 0 and the number of steps after launch")
     pin_data = (ROOT / "oracle/ORACLE_ENV.json").read_bytes()
-    steps = recording(app / "recorded-trees.json", manifest, data, pin_data, count)
+    steps = recording(records / "recorded-trees.json", manifest, data, pin_data, count)
     source = directory(app / "src")
     pin = compare.loads(pin_data.decode())
     locale = pin["locale"]
@@ -293,14 +360,18 @@ def replay(app, limit, *, nashi=ROOT / "nashi"):
     with tempfile.TemporaryDirectory(prefix="nashi-scenario-") as scratch:
         def command(*args):
             env = run_environment(pin) if args[0] == "run" else None
+            # A build's diagnostics quote the source.
+            captured = {"stderr": subprocess.PIPE, "errors": "backslashreplace"} if private else {}
             result = subprocess.run([str(nashi), *map(str, args)], cwd=scratch, env=env,
-                                    stdout=subprocess.PIPE, text=True, timeout=180)
+                                    stdout=subprocess.PIPE, text=True, timeout=180, **captured)
+            if private:
+                private.keep(f"nashi {args[0]}:\n{result.stderr}" + (result.stdout if result.returncode else ""))
             if result.returncode:
                 raise ValueError(f"nashi {args[0]} failed (exit {result.returncode})")
             return result.stdout
 
         command("build", source)
-        session = json.loads(command("run", source, "--fixtures", app / "fixtures", *launch_args, "--json"))["session"]
+        session = json.loads(command("run", source, "--fixtures", records / "fixtures", *launch_args, "--json"))["session"]
         if not isinstance(session, str) or not re.fullmatch(r"[0-9a-f]{32}", session):
             raise ValueError("invalid nashi session ID")
         running = Path(scratch) / ".nashi/sessions" / session
@@ -308,19 +379,20 @@ def replay(app, limit, *, nashi=ROOT / "nashi"):
         try:
             pidfd = os.pidfd_open(pid)
         except ProcessLookupError as error:
-            app_output(running / "output.log")
+            app_output(running / "output.log", private=private)
             raise ValueError("scenario app exited before replay") from error
         status = 1
         try:
             if "logPrefix" in manifest:
                 status = replay_steps(command, manifest["steps"][:count], steps,
-                                      lambda: app_scenario.log_lines(running / "output.log", manifest["logPrefix"]))
+                                      lambda: app_scenario.log_lines(running / "output.log", manifest["logPrefix"]),
+                                      private=private)
             else:
-                status = replay_steps(command, manifest["steps"][:count], steps)
+                status = replay_steps(command, manifest["steps"][:count], steps, private=private)
             return status
         finally:
             if status:
-                app_output(running / "output.log")
+                app_output(running / "output.log", private=private)
             try:
                 signal.pidfd_send_signal(pidfd, signal.SIGTERM)
                 poller = select.poll()
@@ -340,17 +412,34 @@ def main():
     parser.add_argument("--fixture", action="store_true", help="use an app under .build/app-scenarios")
     parser.add_argument("--steps", type=int)
     args = parser.parse_args()
+    private = None
     try:
         relative = run.scenario_directory(args.name, args.fixture, args.source_directory)
         if args.source_directory is not None:
             parent = ROOT
             for part in Path(relative).parts:
                 parent = directory(parent / part)
-        return replay(ROOT / relative, args.steps)
-    except (OSError, ValueError, KeyError, TypeError, compare.Malformed, compare.decimal.DecimalException,
-            subprocess.TimeoutExpired) as error:
-        print(f"app-scenario: {error}", file=sys.stderr)
+        app = APPS_ROOT / relative
+        if args.source_directory is None and not args.fixture and run.private_app(APPS_ROOT, args.name):
+            for part in (APPS_ROOT / "apps", app, app / "private"):
+                directory(part)
+            private = Private(app / "private", args.name)
+            return replay(app, args.steps, private=private)
+        return replay(app, args.steps)
+    except Exception as error:
+        expected = (OSError, ValueError, KeyError, TypeError, compare.Malformed, compare.decimal.DecimalException,
+                    subprocess.TimeoutExpired)
+        if private and not isinstance(error, Plain):
+            private.keep(f"{type(error).__name__}: {error}")
+            print(f"app-scenario: failed ({type(error).__name__}); see {private.where}", file=sys.stderr)
+        elif isinstance(error, expected):
+            print(f"app-scenario: {error}", file=sys.stderr)
+        else:
+            raise
         return 1
+    finally:
+        if private:
+            private.log.close()
 
 
 if __name__ == "__main__":

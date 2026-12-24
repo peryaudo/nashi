@@ -48,6 +48,198 @@ def replay_fixture(app):
     (app / "recorded-trees.json").write_text(json.dumps(report))
 
 
+SECRETS = ("Sunrise Lullaby", "Moonlit March", "MyPlayerView", "hum-along", "Bedtime Waltz")
+
+
+def private_app_of(root, name="own", marked=True):
+    """An app of the test's own below `root`, listed in apps/PINS.json, with a one-step recording."""
+    app = root / "apps" / name
+    (app / "private/fixtures").mkdir(parents=True)
+    (app / "src").mkdir()
+    entry = {"index": 1, "name": name, **({"private": True} if marked else {})}
+    (root / "apps/PINS.json").write_text(json.dumps({"schema": 1, "apps": [entry]}))
+    records = app / "private" if marked else app
+    (records / "fixtures").mkdir(exist_ok=True)
+    manifest = json.dumps({"version": 1, "project": "Own.xcodeproj", "target": "Own", "fixtures": [],
+                           "logPrefix": "Own: ", "steps": [{"id": "hum-along", "action": "launch", "wait": {
+                               "snapshot": {"fixtures": [], "changed": False}}}]}).encode()
+    (records / "scenario.json").write_bytes(manifest)
+    label = snapshot_node("UILabel", [])
+    label["text"] = {"string": "Sunrise Lullaby", "pointSize": 17}
+    label["accessibility"] = {"label": "Sunrise Lullaby", "frame": [0, 0, 100, 40], "traits": 1, "value": None}
+    tree = snapshot_node("UIWindow", [label, snapshot_node("MyPlayerView", [])])
+    report = {"result": 1, "exit": 0, "ok": True, "schema": 1,
+              "scenario_sha256": app_scenario.run.sha256(manifest),
+              "oracle_env_sha256": app_scenario.run.sha256((ROOT / "oracle/ORACLE_ENV.json").read_bytes()),
+              "unmatched_requests": [],
+              "steps": [{"id": "hum-along", "waitHeldAtFirstReading": True, "tree": tree,
+                         "logs": ["Own: Bedtime Waltz"]}]}
+    (records / "recorded-trees.json").write_text(json.dumps(report))
+    return app, report
+
+
+class PrivateAppTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+
+    def replay(self, tree, build="exit 0"):
+        """tools/app-scenario on the app "own" below self.root, with a stand-in for nashi."""
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        (self.root / "actual.json").write_text(json.dumps(tree))
+        nashi = self.root / "nashi"
+        nashi.write_text(f"""#!/bin/sh
+if [ $1 = build ]; then {build}; fi
+if [ $1 = tree ]; then cat '{self.root / "actual.json"}'; fi
+if [ $1 = run ]; then
+  id={'a' * 32}; mkdir -p .nashi/sessions/$id
+  echo "Own: Moonlit March" > .nashi/sessions/$id/output.log
+  sleep {HANG_LIMIT} >/dev/null 2>&1 & echo $! > .nashi/sessions/$id/pid
+  echo "{{\\"session\\": \\"$id\\"}}"
+fi
+""")
+        nashi.chmod(0o755)
+        replay = runner["replay"]
+        with patch.dict(runner["main"].__globals__, {
+                "APPS_ROOT": self.root,
+                "replay": lambda *args, **kwargs: replay(*args, nashi=nashi, **kwargs)}), \
+                patch.object(sys, "argv", ["app-scenario", "own"]), \
+                redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()) as error:
+            status = runner["main"]()
+        return status, out.getvalue(), error.getvalue()
+
+    def assert_no_text_of_the_app(self, *texts):
+        for secret in SECRETS:
+            for text in texts:
+                self.assertNotIn(secret, text)
+
+    def test_a_private_replay_reads_private_and_reports_only_step_class_and_numbers(self):
+        app, report = private_app_of(self.root)
+        status, out, error = self.replay(report["steps"][0]["tree"])
+        self.assertEqual(status, 1, out + error)
+        self.assertEqual(out.splitlines(), ["step 0: FAIL: logs: expected 1 lines, got 1; first differing at [0]"])
+        self.assert_no_text_of_the_app(out, error)
+        actual = copy.deepcopy(report["steps"][0]["tree"])
+        actual["children"][0]["text"]["string"] = actual["children"][0]["accessibility"]["label"] = "Moonlit March"
+        actual["children"][1]["alpha"] = 0.5
+        status, out, error = self.replay(actual)
+        self.assertEqual(status, 1, out + error)
+        self.assertRegex(out, r'step 0: FAIL: tree\[0\] UIWindow\.children\[0\] UILabel\.accessibility\.label: '
+                              r'expected "<text \d+>", got "<text \d+>"\n')
+        self.assertIn("tree[0] UIWindow.children[1] <app class", out)
+        self.assertIn(".alpha: expected 1, got 0.5\n", out)
+        self.assert_no_text_of_the_app(out, error)
+        log = (app / "private/replay.log").read_text()
+        for secret in ("Moonlit March", "Bedtime Waltz"):
+            self.assertIn(secret, log)
+
+    def test_a_private_build_failure_keeps_its_diagnostics_in_private(self):
+        app, report = private_app_of(self.root)
+        status, out, error = self.replay(report["steps"][0]["tree"],
+                                         build="echo 'MyPlayerView.swift: error: Sunrise Lullaby' >&2; exit 3")
+        self.assertEqual((status, out), (1, ""))
+        self.assertEqual(error, "app-scenario: failed (ValueError); see apps/own/private/replay.log\n")
+        self.assertIn("MyPlayerView.swift: error: Sunrise Lullaby", (app / "private/replay.log").read_text())
+
+    def test_an_unmarked_app_is_replayed_as_before(self):
+        app, report = private_app_of(self.root, marked=False)
+        status, out, error = self.replay(report["steps"][0]["tree"])
+        self.assertEqual(status, 1, error)
+        self.assertEqual(out, "hum-along: FAIL: logs: expected ['Own: Bedtime Waltz'], got ['Own: Moonlit March']\n")
+        self.assertFalse((app / "private/replay.log").exists())
+
+    def test_a_link_in_the_place_of_private_files_is_not_followed(self):
+        app, report = private_app_of(self.root)
+        outside = self.root / "outside"
+        outside.write_text("kept")
+        (app / "private/replay.log").symlink_to(outside)
+        status, out, error = self.replay(report["steps"][0]["tree"])
+        self.assertEqual((status, out, outside.read_text()), (1, "", "kept"), error)
+        self.assert_no_text_of_the_app(error)
+        (app / "private").rename(self.root / "elsewhere")
+        (app / "private").symlink_to(self.root / "elsewhere")
+        status, out, error = self.replay(report["steps"][0]["tree"])
+        self.assertEqual((status, out), (1, ""))
+        self.assertIn("private: expected a directory", error)
+        daemon = load("private_link_daemon", ROOT / "harness/oracle-daemon")
+        with patch.object(daemon, "asking_worktree", return_value=str(self.root)), \
+                patch.object(daemon, "remote_raw") as remote:
+            result = daemon.job_app_scenario({"id": "test", "probes": [], "app": "own"})
+        self.assertEqual((result["exit"], result["error"]), (4, "apps/own/private must be a directory"))
+        remote.assert_not_called()
+
+    def job(self, daemon, app, outputs):
+        (app / "src/App.swift").write_text("")
+        synced_paths = []
+
+        def snapshot(run, worktree, archive_path, synced):
+            synced_paths.extend(synced[-3:])
+            path = synced[-2]
+            with tarfile.open(archive_path, "w") as archive:
+                archive.add(self.root / path, arcname=path)
+            return {path: app_scenario.run.sha256((self.root / path).read_bytes()), "oracle/ORACLE_ENV.json": "env"}
+
+        job = {"id": "test", "kind": "app-scenario", "probes": [], "app": "own"}
+        with patch.object(daemon, "asking_worktree", return_value=str(self.root)), \
+                patch.object(daemon, "snapshot", side_effect=snapshot), patch.object(daemon, "reached"), \
+                patch.object(daemon, "remote_raw", side_effect=[(0, b"", ""), (0, b"", ""), outputs]) as remote:
+            result = daemon.job_app_scenario(job)
+        return result, synced_paths, remote.call_args.args[0]
+
+    def test_the_oracle_writes_a_private_recording_and_returns_no_text(self):
+        daemon = load("private_daemon", ROOT / "harness/oracle-daemon")
+        app, report = private_app_of(self.root)
+        report["oracle_env_sha256"] = "env"
+        (app / "private/oracle-error.txt").write_text("an earlier job's")
+        (app / "private/recorded-trees.json").unlink()
+        result, synced, command = self.job(daemon, app, (0, json.dumps(report).encode(), ""))
+        self.assertEqual(synced, ["apps/own/src", "apps/own/private/scenario.json", "apps/own/private/fixtures"])
+        self.assertTrue(command.endswith("--app own --private"), command)
+        self.assertEqual((result["ok"], result["steps"], result["private_recording"]),
+                         (True, 1, "apps/own/private/recorded-trees.json"), result)
+        self.assert_no_text_of_the_app(json.dumps(result))
+        self.assertEqual(json.loads((app / "private/recorded-trees.json").read_text()),
+                         dict(report, id="test", kind="app-scenario"))
+        self.assertFalse((app / "private/oracle-error.txt").exists())
+        self.assertFalse((app / "recorded-trees.json").exists())
+
+    def test_a_private_oracle_failure_keeps_its_diagnostics_in_private(self):
+        daemon = load("private_failure_daemon", ROOT / "harness/oracle-daemon")
+        app, report = private_app_of(self.root)
+        recorded = (app / "private/recorded-trees.json").read_bytes()
+        failure = {"result": 1, "exit": 3, "ok": False, "error": "crash after Sunrise Lullaby"}
+        for outputs, status in (((3, json.dumps(failure).encode(), ""), 3), ((0, b"Moonlit March", ""), 4)):
+            result, _, _ = self.job(daemon, app, outputs)
+            self.assertEqual((result["ok"], result["exit"], result["error"]), (False, status,
+                             "the scenario of a private app failed; why is in apps/own/private/oracle-error.txt"))
+        self.assertEqual((app / "private/recorded-trees.json").read_bytes(), recorded)
+        self.assertIn("the app-scenario report is not JSON", (app / "private/oracle-error.txt").read_text())
+
+    def test_the_mac_reads_a_private_scenario_beside_the_source(self):
+        app, _ = private_app_of(self.root)
+        with patch.object(app_scenario.run, "empty_directory"), \
+                patch.object(app_scenario.shutil, "copytree", side_effect=OSError("stop")) as copy_source, \
+                self.assertRaisesRegex(OSError, "stop"):
+            app_scenario.execute(self.root, self.root / "work", "own", {}, private=True)
+        self.assertEqual(copy_source.call_args.args[0], app / "src")
+        with patch.object(app_scenario, "execute", side_effect=app_scenario.run.Stop(3, "stop")) as execute, \
+                patch.object(app_scenario.run, "load_pin", return_value=({}, "env")), \
+                patch.object(app_scenario.run, "environment_differences", return_value=[]), \
+                redirect_stdout(io.StringIO()):
+            app_scenario.main(["--root", str(self.root), "--work", str(self.root / "work"), "--app", "own", "--private"])
+        self.assertIs(execute.call_args.kwargs["private"], True)
+
+    def test_app_launch_does_not_take_a_private_app(self):
+        daemon = load("private_launch_daemon", ROOT / "harness/oracle-daemon")
+        private_app_of(self.root)
+        with patch.object(daemon, "asking_worktree", return_value=str(self.root)), \
+                patch.object(daemon, "snapshot") as snapshot:
+            result = daemon.job_app_launch({"probes": [], "source_dir": "apps/own/src"})
+        self.assertEqual((result["exit"], result["error"]), (2, "app-launch does not take a private app"))
+        snapshot.assert_not_called()
+
+
 class ScenarioTests(unittest.TestCase):
     def compare_replay(self, expected, actual):
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))

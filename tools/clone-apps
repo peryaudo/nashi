@@ -21,7 +21,10 @@ This docstring is the one statement of the file's format, for this tool and for 
     {"schema": 1, "apps": [<entry>, ... 21 entries, in the order of §9.2]}
 
 Every entry has `index` (1 to 21), `name` (the directory below apps/), `repository` (owner/name
-on github.com), and `status`, and by status:
+on github.com), and `status`, and by status the keys below. An optional `private`, which is true
+where it is stated, marks an app whose repository is private; every app of PRIVATE_APPS states it.
+What is recorded from such an app stays out of git: its scenario, fixtures and recorded trees are in
+the ignored apps/<name>/private/ (oracle/README.md, "App scenario").
 
 - `pinned`: `commit`, the 40 lower-case hexadecimal digits of the commit the app was at when it
   was first cloned. The tool never changes it afterwards. Optional `packages` is a list of
@@ -386,16 +389,18 @@ def kind_of(path):
 class Apps:
     """The apps of one tree: `root` holds apps/, `table` is ((name, repository), ...)."""
 
-    def __init__(self, root, table=None, url_of=None, url_allowed=None):
+    def __init__(self, root, table=None, url_of=None, url_allowed=None, private_apps=PRIVATE_APPS):
         self.root = os.path.abspath(root)
         self.table = TARGET_APPS if table is None else table
+        self.private_apps = private_apps
         self.url_of = github_url if url_of is None else url_of
         self.url_allowed = https_only if url_allowed is None else url_allowed
 
     # --- apps/PINS.json
 
     def blank(self):
-        return [{"index": i + 1, "name": name, "repository": repository, "status": "unpinned"}
+        return [{"index": i + 1, "name": name, "repository": repository, "status": "unpinned",
+                 **({"private": True} if repository in self.private_apps else {})}
                 for i, (name, repository) in enumerate(self.table)]
 
     def read_pins(self, missing_is_blank):
@@ -449,8 +454,12 @@ class Apps:
             status = entry.get("status")
             if not isinstance(status, str) or status not in ("pinned", "removed", "unpinned"):
                 raise bad("%s (%s) has no status of pinned, removed, or unpinned" % (where, name))
+            if "private" in entry and entry["private"] is not True:
+                raise bad("%s (%s) has a private that is not true" % (where, name))
+            if repository in self.private_apps and "private" not in entry:
+                raise bad("%s (%s) has a private repository and must have private true" % (where, name))
             required = {"index", "name", "repository", "status"}
-            optional = set()
+            optional = {"private"}
             if status == "pinned":
                 required.add("commit")
                 optional.update(("packages", "packageDefect"))
@@ -458,10 +467,11 @@ class Apps:
                 required.add("reason")
                 optional.update(("commit", "packages", "packageDefect"))
             keys = set(entry)
+            stated = optional - {"private"}
             if not required <= keys or not keys <= required | optional:
                 raise bad("%s (%s) must have the keys %s%s" % (
                     where, name, ", ".join(sorted(required)),
-                    " and may have " + ", ".join(sorted(optional)) if optional else ""))
+                    " and may have " + ", ".join(sorted(stated)) if stated else ""))
             if "commit" in entry and not (isinstance(entry["commit"], str) and COMMIT.match(entry["commit"])):
                 raise bad("%s (%s) has a commit that is not 40 lower-case hexadecimal digits" % (where, name))
             if status == "removed" and not valid_reason(entry["reason"]):
@@ -491,7 +501,7 @@ class Apps:
         self.validated({"schema": SCHEMA, "apps": entries})
         ordered = []
         for entry in entries:
-            ordered.append({k: entry[k] for k in ("index", "name", "repository", "status", "commit", "reason", "packages", "packageDefect")
+            ordered.append({k: entry[k] for k in ("index", "name", "repository", "status", "private", "commit", "reason", "packages", "packageDefect")
                             if k in entry})
         data = (json.dumps({"schema": SCHEMA, "apps": ordered}, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
         directory = os.path.join(self.root, "apps")
@@ -1321,6 +1331,29 @@ class SelfTest(unittest.TestCase):
         self.assertEqual(github_url("nextcloud/ios"), "https://github.com/nextcloud/ios.git")
         self.assertIs(Apps(self.root).table, TARGET_APPS)
         self.assertIs(Apps(self.root).url_of, github_url)
+
+    def test_a_private_repository_is_marked_private_and_the_mark_is_kept(self):
+        document = self.good_document()
+        document["apps"][1]["private"] = True
+        for private_apps in ((), (self.TABLE[1][1],)):
+            apps = Apps(self.root, table=self.TABLE, private_apps=private_apps)
+            self.assertIs(apps.validated(document)[1]["private"], True)
+        unmarked = self.good_document()
+        name = self.TABLE[1][0]
+        with self.assertRaisesRegex(Failed, r"entry 2 \(%s\) has a private repository and must have private true" % name):
+            apps.validated(unmarked)
+        self.assertIs(apps.blank()[1]["private"], True)
+        self.assertNotIn("private", apps.blank()[0])
+        for bad in (False, 1, "true", None):
+            document["apps"][1]["private"] = bad
+            with self.subTest(bad=bad), self.assertRaisesRegex(Failed, "has a private that is not true"):
+                apps.validated(document)
+        document["apps"][1]["private"] = True
+        apps.write_pins(document["apps"])
+        self.assertIs(self.pins()["apps"][1]["private"], True)
+        with open(os.path.join(ROOT, PINS), encoding="utf-8") as f:
+            marked = [e["name"] for e in json.load(f)["apps"] if e.get("private")]
+        self.assertEqual(marked, ["fizzlemo-ios"])
 
     def test_only_the_url_of_a_private_app_may_use_the_users_credentials(self):
         self.assertEqual(PRIVATE_APPS, ("peryaudo/fizzlemo-ios",))

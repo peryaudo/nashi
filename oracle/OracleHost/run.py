@@ -192,6 +192,19 @@ def scenario_directory(name, fixture=False, source_directory=None):
     return (".build/app-scenarios/" if fixture else "apps/") + name
 
 
+def private_app(root, name):
+    """Whether apps/PINS.json below `root` marks the app `name` as private (tools/clone-apps states the format)."""
+    pins = strict_json(read_regular(os.path.join(str(root), "apps", "PINS.json"), "the app pins"), "the app pins")
+    entries = pins.get("apps") if isinstance(pins, dict) else None
+    if not isinstance(entries, list) or not all(isinstance(e, dict) and isinstance(e.get("name"), str) for e in entries):
+        raise ValueError("apps/PINS.json does not list the apps")
+    found = [e for e in entries if e["name"] == name]
+    # An app may be listed twice (tools/clone-apps, TARGET_APPS); one mark makes it private.
+    if any("private" in e and e["private"] is not True for e in found):
+        raise ValueError("apps/PINS.json: private must be true where it is stated")
+    return any("private" in e for e in found)
+
+
 def scenario_logs_valid(step, prefix):
     if prefix is None:
         return "logs" not in step

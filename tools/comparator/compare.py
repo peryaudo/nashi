@@ -338,7 +338,7 @@ def behind_text(golden, actual, fields):
     return dict(actual, rootFrame=[golden["rootFrame"][0], *actual["rootFrame"][1:]])
 
 
-def compare_nodes(golden, actual, path, out, key_rule, app_tree):
+def compare_nodes(golden, actual, path, out, key_rule, app_tree, name_class=False):
     """Lists of unequal length stop with no node compared. An app's tree instead compares the
     leading nodes whose classes agree, and does so too for child lists of equal length whose class
     sequences differ. Equal-length root lists are compared pair by pair."""
@@ -365,6 +365,8 @@ def compare_nodes(golden, actual, path, out, key_rule, app_tree):
             path_rules["accessibility"] = {"frame": APP_LABEL_FRAME}
             path_rules["layer"] = {"bounds": APP_LABEL_FRAME}
             path_rules["text"] = {"pointSize": absolute(Decimal(0))}
+        elif name_class:
+            here += " " + g["class"]
         products = (g_shown, a_shown)
         if not (product_name(g_shown) == product_name(a_shown) if float in map(type, products)
                 else numbers_match(g_shown, a_shown, GENERIC)):
@@ -377,16 +379,17 @@ def compare_nodes(golden, actual, path, out, key_rule, app_tree):
         below = [field_below(n, f) if app_tree else None for n, f in ((g, g_field), (a, a_field))]
         compare_nodes(effective(g.get("children", []), "golden", app_tree, field=below[0]),
                       effective(a.get("children", []), "result", app_tree, field=below[1]),
-                      here + ".children", out, key_rule, app_tree)
+                      here + ".children", out, key_rule, app_tree, name_class)
 
 
-def compare_snapshot(golden, actual, path, out, pixel, *, app_tree=False):
+def compare_snapshot(golden, actual, path, out, pixel, *, app_tree=False, name_class=False):
     """Appends every difference to `out`. `app_tree` selects the rules of an app's tree
-    (tools/comparator/README.md), which a probe snapshot does not have."""
+    (tools/comparator/README.md), which a probe snapshot does not have. `name_class` puts the class
+    of each compared node into the path of its differences."""
     roots = []
     for value, side in ((golden, "golden"), (actual, "result")):
         roots.append(effective(value if type(value) is list else [value], side, app_tree))
-    compare_nodes(roots[0], roots[1], path, out, snapshot_key_rule(pixel), app_tree)
+    compare_nodes(roots[0], roots[1], path, out, snapshot_key_rule(pixel), app_tree, name_class)
 
 
 def text_lines(value, side):
