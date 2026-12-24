@@ -111,6 +111,23 @@ extension Group: LaunchScene where Content: Scene {
     }
 }
 
+/// A scene modifier of another module that changes the environment of the scene's windows.
+@_spi(NashiImplementation) public struct RootViewScene<Content: Scene>: Scene, LaunchScene {
+    private let content: Content
+    private let transform: @MainActor (any View) -> any View
+
+    public init(_ content: Content, transform: @escaping @MainActor (any View) -> any View) {
+        self.content = content
+        self.transform = transform
+    }
+
+    public var body: Never { nashiUnimplemented("RootViewScene.body") }
+
+    @MainActor func firstContent(in evaluation: SceneEvaluation, node: ViewNode) -> (any View)? {
+        evaluation.content(of: content, parent: node).map(transform)
+    }
+}
+
 @MainActor private final class AppLaunch<Application: App> {
     let app: Application
     private let engine: ViewEngine

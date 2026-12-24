@@ -238,7 +238,8 @@ public struct QueryMacro: AccessorMacro, PeerMacro {
     ) throws -> [DeclSyntax] {
         let (name, array) = try binding(in: declaration)
         let storage = TokenSyntax.identifier("_" + name.text)
-        return ["private var \(storage): SwiftData.Query<\(array.element), \(array)> = .init()"]
+        let arguments = node.arguments?.as(LabeledExprListSyntax.self)?.trimmedDescription ?? ""
+        return ["private var \(storage): SwiftData.Query<\(array.element), \(array)> = .init(\(raw: arguments))"]
     }
 }
 

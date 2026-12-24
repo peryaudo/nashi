@@ -8,7 +8,7 @@ The area covers a store held in memory ([memo](../../spec/SwiftData/Store.md)). 
 - **A store on disk** is the area [SwiftData/StoreOnDisk](StoreOnDisk.md), with the configuration's `url`
   initializer and on-disk `url`. `ModelContainer.erase()`, `deleteAllData()`, group container and
   CloudKit storage trap in both areas.
-- **Migration:** `Schema.init(versionedSchema:)`, constructing a container with a migration plan, `Schema.save(to:)`,
+- **Migration:** constructing a container with a migration plan, `Schema.save(to:)`,
   `load(from:)`, `encodingVersion`, `schemaEncodingVersion`, the coding of the schema types, and
   `originalName` and `hashModifier` beyond being kept. `SchemaMigrationPlan` is declared without its
   requirements `schemas` and `stages`; `MigrationStage` is not declared.

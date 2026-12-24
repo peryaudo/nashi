@@ -75,7 +75,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
     }
 
     public convenience init(versionedSchema: any VersionedSchema.Type) {
-        nashiUnimplemented("Schema.init(versionedSchema:)")
+        self.init(versionedSchema.models, version: versionedSchema.versionIdentifier)
     }
 
     internal var modelTypes: [String: any PersistentModel.Type] = [:]

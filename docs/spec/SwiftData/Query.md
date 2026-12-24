@@ -80,8 +80,7 @@ Read 2026-12-20, at most one page per second. `D` stands for `https://developer.
   public because the language asks that of a public type's witness of a public protocol.
 - Two pairs of initializers share a name and differ only in whether the key path's value is optional. A probe checks that `Query(sort: \Model.name)` with a
   `String` selects without ambiguity.
-- `@Query` is declared without arguments only; see the gaps file for the macros with arguments. A query with a filter or an order is assigned to the stored
-  property in the view's initializer: `_items = Query(filter:sort:)`.
+- `@Query` with arguments is [ContainersAndQueries](ContainersAndQueries.md); its expansion passes them to the initializer of the same labels.
 
 ## How to observe
 

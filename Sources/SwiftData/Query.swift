@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Spec: docs/spec/SwiftData/Query.md.
 import Foundation
-import SwiftUI
+@_spi(NashiImplementation) import SwiftUI
 internal import NashiRuntime
 
 @attached(accessor)
@@ -14,7 +14,6 @@ public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "Que
 
     public init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [],
                 transaction: Transaction? = nil) where Result == [Element] {
-        if transaction != nil { nashiUnimplemented("Query.init(filter:sort:transaction:)") }
         self.mounted = QueryMount(descriptor: FetchDescriptor(predicate: filter, sortBy: descriptors))
         self.empty = []
     }
@@ -52,30 +51,31 @@ public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "Que
     }
 
     public init(_ descriptor: FetchDescriptor<Element>, transaction: Transaction? = nil) where Result == [Element] {
-        if transaction != nil { nashiUnimplemented("Query.init(_:transaction:)") }
         self.mounted = QueryMount(descriptor: descriptor)
         self.empty = []
     }
 
+    // The target draws no animation (`withAnimation` only runs its body), so an
+    // update with an animation or a transaction is the update without one.
     public init(_ descriptor: FetchDescriptor<Element>, animation: Animation) where Result == [Element] {
-        nashiUnimplemented("Query.init(_:animation:)")
+        self.init(descriptor)
     }
 
     public init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [],
                 animation: Animation) where Result == [Element] {
-        nashiUnimplemented("Query.init(filter:sort:animation:)")
+        self.init(filter: filter, sort: descriptors)
     }
 
     public init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>,
                        order: SortOrder = .forward, animation: Animation)
         where Result == [Element], Value: Comparable {
-        nashiUnimplemented("Query.init(filter:sort:order:animation:)")
+        self.init(filter: filter, sort: keyPath, order: order)
     }
 
     public init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>,
                        order: SortOrder = .forward, animation: Animation)
         where Result == [Element], Value: Comparable {
-        nashiUnimplemented("Query.init(filter:sort:order:animation:)")
+        self.init(filter: filter, sort: keyPath, order: order)
     }
 
     public var wrappedValue: Result {
@@ -205,26 +205,9 @@ private final class QueryStorage<Element: PersistentModel>: ExternalMountStorage
     }
 }
 
-extension View {
-    @MainActor @preconcurrency public func modelContainer(_ container: ModelContainer) -> some View {
-        environment(\.modelContext, container.mainContext)
-    }
-}
-
 extension EnvironmentValues {
     public var modelContext: ModelContext {
         get { self[QueryContextKey.self] ?? QueryContextKey.fallback }
         set { self[QueryContextKey.self] = newValue }
     }
-}
-
-extension Scene {
-    @MainActor @preconcurrency public func modelContainer(_ container: ModelContainer) -> some Scene {
-        return nashiUnimplemented("Scene.modelContainer(_:)", returning: WindowGroup<EmptyView>.self)
-    }
-}
-
-private func nashiUnimplemented<Result>(_ api: String, returning: Result.Type,
-                                        file: String = #fileID, line: UInt = #line) -> Result {
-    NashiRuntime.nashiUnimplemented(api, file: file, line: line)
 }

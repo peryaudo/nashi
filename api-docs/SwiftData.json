@@ -7776,6 +7776,272 @@
       "area": "SwiftData/Query",
       "compileProbe": "SwiftData/Query/compile_Query_update",
       "note": "The page of Query lists no update() of its own; the entry is the witness of the documented requirement."
+    },
+    {
+      "name": "Query(filter:sort:transaction:)",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query<Element>(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [], transaction: Transaction? = nil) where Element : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:transaction:)",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Query(filter:sort:order:transaction:)",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query<Value, Element>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>, order: SortOrder = .forward, transaction: Transaction? = nil) where Value : Comparable, Element : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:order:transaction:)-6kkiu",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Query(filter:sort:order:transaction:)",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query<Value, Element>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>, order: SortOrder = .forward, transaction: Transaction? = nil) where Value : Comparable, Element : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:order:transaction:)-8tk8u",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Query(_:transaction:)",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query<Element>(_ descriptor: FetchDescriptor<Element>, transaction: Transaction? = nil) where Element : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query(_:transaction:)",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Query(transaction:)",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query(transaction: Transaction)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query(transaction:)",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Query(filter:sort:animation:)",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query<Element>(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [], animation: Animation) where Element : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:animation:)",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Query(filter:sort:order:animation:)",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query<Value, Element>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>, order: SortOrder = .forward, animation: Animation) where Value : Comparable, Element : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:order:animation:)-80h6f",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Query(filter:sort:order:animation:)",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query<Value, Element>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>, order: SortOrder = .forward, animation: Animation) where Value : Comparable, Element : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:order:animation:)-pb15",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Query(_:animation:)",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query<Element>(_ descriptor: FetchDescriptor<Element>, animation: Animation) where Element : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query(_:animation:)",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Query(animation:)",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query(animation: Animation)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query(animation:)",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "View.modelContainer(for:inMemory:isAutosaveEnabled:isUndoEnabled:onSetup:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func modelContainer(for modelType: any PersistentModel.Type, inMemory: Bool = false, isAutosaveEnabled: Bool = true, isUndoEnabled: Bool = false, onSetup: @escaping (Result<ModelContainer, any Error>) -> Void = { _ in }) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/modelcontainer(for:inmemory:isautosaveenabled:isundoenabled:onsetup:)-18hhy",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "View.modelContainer(for:inMemory:isAutosaveEnabled:isUndoEnabled:onSetup:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func modelContainer(for modelTypes: [any PersistentModel.Type], inMemory: Bool = false, isAutosaveEnabled: Bool = true, isUndoEnabled: Bool = false, onSetup: @escaping (Result<ModelContainer, any Error>) -> Void = { _ in }) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/modelcontainer(for:inmemory:isautosaveenabled:isundoenabled:onsetup:)-8oc48",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "View.modelContext(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func modelContext(_ modelContext: ModelContext) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/modelcontext(_:)",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Scene.modelContainer(for:inMemory:isAutosaveEnabled:isUndoEnabled:onSetup:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func modelContainer(for modelType: any PersistentModel.Type, inMemory: Bool = false, isAutosaveEnabled: Bool = true, isUndoEnabled: Bool = false, onSetup: @escaping (Result<ModelContainer, any Error>) -> Void = { _ in }) -> some Scene",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scene/modelcontainer(for:inmemory:isautosaveenabled:isundoenabled:onsetup:)",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Scene.modelContainer(for:inMemory:isAutosaveEnabled:isUndoEnabled:onSetup:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func modelContainer(for modelTypes: [any PersistentModel.Type], inMemory: Bool = false, isAutosaveEnabled: Bool = true, isUndoEnabled: Bool = false, onSetup: @escaping (Result<ModelContainer, any Error>) -> Void = { _ in }) -> some Scene",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scene/modelcontainer(for:inmemory:isautosaveenabled:isundoenabled:onsetup:)-2ake3",
+      "area": "SwiftData/ContainersAndQueries"
+    },
+    {
+      "name": "Scene.modelContext(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func modelContext(_ modelContext: ModelContext) -> some Scene",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scene/modelcontext(_:)",
+      "area": "SwiftData/ContainersAndQueries"
     }
   ]
 }

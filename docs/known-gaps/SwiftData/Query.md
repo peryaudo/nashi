@@ -3,23 +3,19 @@
 
 The area covers `Query` with a filter and a sort order in a view under `modelContainer(_:)` ([memo](../../spec/SwiftData/Query.md)). What it leaves out:
 
-## Declared, and trapping
+## Animation and dynamic descriptors
 
-- **Animation:** the initializers with `animation`, and a `transaction` other than nil. The effect of either on the update of the view is
-  not covered.
-- **Dynamic descriptors:** `Query.init(_:animation:)` traps. The transaction form uses the store fetch descriptor, but the update behavior for limit, offset, prefetching and pending-changes options is outside the probe coverage. A query built again with another filter or order is covered.
-- `Scene.modelContainer(_:)` traps.
+- `animation` and a non-nil `transaction` change nothing: the target draws no animation
+  ([ContainersAndQueries](ContainersAndQueries.md)).
+- **Dynamic descriptors:** the update behavior for limit, offset, prefetching and pending-changes options is outside the probe
+  coverage. A query built again with another filter or order is covered.
 
 ## Not declared
 
 - **Sections:** `Query.sections`, the sixteen initializers with `sectionBy` and the type `SectionedResults`. They date from iOS 27.0, later than the pinned
   release; the members of `Query` have entries, as the later members of the store do.
-- **The macros `@Query` with arguments** ([index](https://developer.apple.com/documentation/swiftdata/additionalquerymacros)). Ten are not sectioned:
-  `Query(filter:sort:transaction:)`, `Query(filter:sort:order:transaction:)` in two forms, the same three with `animation`, `Query(_:transaction:)`, `Query(_:animation:)`,
-  `Query(transaction:)` and `Query(animation:)`; sixteen more take `sectionBy`. They have no entries. `@Query(sort: \Model.name) var items: [Model]` does not
-  compile on the target; the same query assigned in the view's initializer, `_items = Query(sort: \Model.name)`, is the form that the area covers.
-- `View.modelContainer(for:inMemory:isAutosaveEnabled:isUndoEnabled:onSetup:)` for one model type and for an array of them, `View.modelContext(_:)`, and the
-  equivalents of both on `Scene`. `environment(\.modelContext, context)` sets the same value.
+- **The sectioned macros:** the sixteen `@Query` forms with `sectionBy`. The ten others are
+  [ContainersAndQueries](ContainersAndQueries.md), as are the modifiers that give a container or a context to a view or a scene.
 
 ## Undocumented
 
@@ -42,7 +38,7 @@ The latest area conformance run reported 53 of 57 passes, `actor_insert` among t
 ## Delivery order probes
 
 `delivery_after_actor_flag`, `delivery_after_actor_flag_detached`, `delivery_after_actor_search_list` and
-`delivery_after_actor_search_list_detached` do not build: the target declares neither `View.task` nor `@Query` with a sort argument. The order
+`delivery_after_actor_search_list_detached` do not build: the target does not declare `View.task`. The order
 they record on the oracle is not verified on the target by a probe; the unit test `test_swiftui_launch_order` holds the order of delivery before an
 awaited writer returns.
 
