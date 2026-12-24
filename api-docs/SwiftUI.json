@@ -9618,16 +9618,6 @@
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_overlay_alignment"
     },
     {
-      "name": "View.overlay(_:ignoresSafeAreaEdges:)",
-      "kind": "method",
-      "declaration": "func overlay<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/overlay(_:ignoressafeareaedges:)",
-      "area": "SwiftUI/View",
-      "compileProbe": "SwiftUI/Appearance/compile_View_overlay_style"
-    },
-    {
       "name": "View.padding(_:_:)",
       "kind": "method",
       "declaration": "nonisolated func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View",
@@ -25805,6 +25795,150 @@
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/quinary-swift.type.property",
       "area": "SwiftUI/ShapeStyle",
       "compileProbe": "SwiftUI/Tint/compile_hierarchical_levels"
+    },
+    {
+      "name": "View.overlay(_:ignoresSafeAreaEdges:)",
+      "kind": "method",
+      "declaration": "nonisolated func overlay<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/overlay(_:ignoressafeareaedges:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Appearance/compile_View_overlay_style"
+    },
+    {
+      "name": "View.overlay(alignment:content:)",
+      "kind": "method",
+      "declaration": "nonisolated func overlay<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/overlay(alignment:content:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/OverlaysAndBackgrounds/compile_View_overlay_content"
+    },
+    {
+      "name": "View.overlay(_:in:fillStyle:)",
+      "kind": "method",
+      "declaration": "nonisolated func overlay<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : Shape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/overlay(_:in:fillstyle:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/OverlaysAndBackgrounds/compile_View_overlay_shape"
+    },
+    {
+      "name": "View.background(ignoresSafeAreaEdges:)",
+      "kind": "method",
+      "declaration": "nonisolated func background(ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/background(ignoressafeareaedges:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/OverlaysAndBackgrounds/compile_View_background_default"
+    },
+    {
+      "name": "View.background(_:in:fillStyle:)",
+      "kind": "method",
+      "declaration": "nonisolated func background<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : Shape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/background(_:in:fillstyle:)-89n7j",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/OverlaysAndBackgrounds/compile_View_background_shape"
+    },
+    {
+      "name": "View.background(_:in:fillStyle:)",
+      "kind": "method",
+      "declaration": "nonisolated func background<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : InsettableShape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/background(_:in:fillstyle:)-20tq5",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/OverlaysAndBackgrounds/compile_View_background_insettable_shape"
+    },
+    {
+      "name": "View.background(in:fillStyle:)",
+      "kind": "method",
+      "declaration": "nonisolated func background<S>(in shape: S, fillStyle: FillStyle = FillStyle()) -> some View where S : Shape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/background(in:fillstyle:)-96bda",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/OverlaysAndBackgrounds/compile_View_background_default_shape"
+    },
+    {
+      "name": "View.background(in:fillStyle:)",
+      "kind": "method",
+      "declaration": "nonisolated func background<S>(in shape: S, fillStyle: FillStyle = FillStyle()) -> some View where S : InsettableShape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/background(in:fillstyle:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/OverlaysAndBackgrounds/compile_View_background_default_insettable_shape"
     }
   ]
 }

@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: SwiftUI/OverlaysAndBackgrounds
+
+The behavior this area covers is in [the memo](../../spec/SwiftUI/OverlaysAndBackgrounds.md). The following is not covered. None of these names has a declaration on the target, unless marked "declared".
+Pages read 2026-12-23: those in the memo's table, and their "see also" lists under https://developer.apple.com/documentation/swiftui.
+
+## Members beside the goal
+
+- The default background style and what replaces it: `ShapeStyle.background`, `BackgroundStyle`, `backgroundStyle(_:)`, `EnvironmentValues.backgroundStyle`, `AnyShapeStyle`.
+  The forms of `background` without a style are declared and use that style without naming it.
+- `containerBackground(_:for:)`, `containerBackground(for:alignment:content:)`, `ContainerBackgroundPlacement`, `EnvironmentValues.backgroundMaterial`.
+- `presentationBackground(_:)` and `presentationBackground(alignment:content:)`; `containerShape(_:)`, so a style layer is limited only by the view's bounds; `zIndex(_:)`.
+- The preference forms `overlayPreferenceValue` and `backgroundPreferenceValue` (see [ViewCore](ViewCore.md)); backgrounds of lists, rows, toolbars and scroll contents.
+
+## Styles and shapes
+
+- Materials, gradients, image paints and the other styles than a color, the hierarchical ones and the default background: not part of this area.
+- `Circle`, `Capsule`, `Ellipse` and `stroke(lineWidth:)`, which the pages use in examples (see [Shapes](Shapes.md)).
+
+## Not observed
+
+- A layer under an animation, and a tap on a layer.
