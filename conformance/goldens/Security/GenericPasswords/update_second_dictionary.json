@@ -35,9 +35,64 @@
         },
         "status": 0
       }
+    },
+    {
+      "key": "empty_on_missing",
+      "kind": "value",
+      "value": -25300
+    },
+    {
+      "key": "faulty_on_missing",
+      "kind": "value",
+      "value": -25303
+    },
+    {
+      "key": "data_false_in_query",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attributes_false_in_query",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "stored_after_false",
+      "kind": "value",
+      "value": {
+        "result": {
+          "data": [101]
+        },
+        "status": 0
+      }
+    },
+    {
+      "key": "return_key_and_class",
+      "kind": "value",
+      "value": -50
+    },
+    {
+      "key": "unknown_class_and_return_key",
+      "kind": "value",
+      "value": -25306
+    },
+    {
+      "key": "unknown_key_and_class",
+      "kind": "value",
+      "value": -50
+    },
+    {
+      "key": "no_class_and_class",
+      "kind": "value",
+      "value": -50
+    },
+    {
+      "key": "return_key_and_empty",
+      "kind": "value",
+      "value": -50
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8a5cb42091f1802c31846f60813f80e407978518088457b443d58e41ebc842dc"
+  "source_sha256": "8e7542bd5503df735ba14ef904916eabca8ab3844d5c7ff35744e352a72f19e3"
 }

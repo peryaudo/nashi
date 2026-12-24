@@ -109,9 +109,82 @@
         ],
         "status": 0
       }
+    },
+    {
+      "key": "add_with",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "add_bare",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mixed_data",
+      "kind": "value",
+      "value": {
+        "count": 1,
+        "result": ["data"],
+        "status": 0
+      }
+    },
+    {
+      "key": "mixed_attributes",
+      "kind": "value",
+      "value": {
+        "count": 2,
+        "result": [
+          {
+            "accc": "other",
+            "acct": "string",
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": "string",
+            "sha1": "data",
+            "svce": "string",
+            "sync": "number",
+            "tomb": "number"
+          },
+          {
+            "accc": "other",
+            "acct": "string",
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": "string",
+            "sha1": "data",
+            "svce": "string",
+            "sync": "number",
+            "tomb": "number"
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "mixed_ref",
+      "kind": "value",
+      "value": {
+        "count": 0,
+        "result": [],
+        "status": 0
+      }
+    },
+    {
+      "key": "mixed_persistent",
+      "kind": "value",
+      "value": {
+        "count": 2,
+        "result": ["data", "data"],
+        "status": 0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "856ba6c7fec5eaaad7e251e094fef3d3519100b52fde976aa8766effee2df82e"
+  "source_sha256": "41b940512ef16b00a56e743c2e5347aad9e825186f6a5590031e314bf985731e"
 }

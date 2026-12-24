@@ -128,9 +128,44 @@
         ],
         "status": 0
       }
+    },
+    {
+      "key": "add_probe.order.kilo",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "add_probe.order.alpha",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "add_probe.order.delta",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "add_probe.order.bravo",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "add_probe.order.echo",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "account_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "account_services",
+      "kind": "value",
+      "value": ["probe.order.kilo", "probe.order.alpha", "probe.order.delta", "probe.order.bravo", "probe.order.echo"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "86e506ae6e64ac03f118d2f0601d9fa7b0ba7d5b7e4a84fc4222fcd388218fc1"
+  "source_sha256": "0381f6fd2a92c02ae79f5ece4bba275a7c38eee8563c74cee8d904d2c6851262"
 }

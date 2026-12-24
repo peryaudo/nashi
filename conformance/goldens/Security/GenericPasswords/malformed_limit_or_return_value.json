@@ -149,9 +149,73 @@
         ],
         "status": 0
       }
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -26275
+      }
+    },
+    {
+      "key": "not_a_number",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -26275
+      }
+    },
+    {
+      "key": "boolean",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -50
+      }
+    },
+    {
+      "key": "add_limit_number",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_add_limit_number",
+      "kind": "value",
+      "value": -25300
+    },
+    {
+      "key": "add_limit_one",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_add_limit_one",
+      "kind": "value",
+      "value": -25300
+    },
+    {
+      "key": "add_limit_all",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_add_limit_all",
+      "kind": "value",
+      "value": -25300
+    },
+    {
+      "key": "add_limit_zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_add_limit_zero",
+      "kind": "value",
+      "value": -25300
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7e9537b7824aa8f1d1982a8c8cb071ed723dd87780efe90e4499893f125cd77f"
+  "source_sha256": "fe92d93b45ac07f2c2d43787504ab8821c8f46ad0ae56ef744146c9978628170"
 }

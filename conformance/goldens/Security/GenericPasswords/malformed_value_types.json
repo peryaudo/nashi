@@ -108,9 +108,67 @@
         ],
         "status": 0
       }
+    },
+    {
+      "key": "search_seven_string",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": -25300
+      }
+    },
+    {
+      "key": "search_seven_bytes",
+      "kind": "value",
+      "value": {
+        "result": "nil",
+        "status": 0
+      }
+    },
+    {
+      "key": "add_bool",
+      "kind": "value",
+      "value": -50
+    },
+    {
+      "key": "search_bool",
+      "kind": "value",
+      "value": {
+        "kind": "nil",
+        "number": -1,
+        "status": -50
+      }
+    },
+    {
+      "key": "add_fraction",
+      "kind": "value",
+      "value": -26275
+    },
+    {
+      "key": "search_fraction",
+      "kind": "value",
+      "value": {
+        "kind": "nil",
+        "number": -1,
+        "status": -26275
+      }
+    },
+    {
+      "key": "add_beyond_int32",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "search_beyond_int32",
+      "kind": "value",
+      "value": {
+        "kind": "number",
+        "number": 4294967303.0,
+        "status": 0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "351218b7feeebb04e32c32e7e3b11f80067658ec9d09e5e164aadb17b90cff7f"
+  "source_sha256": "35c67d8eabd2e3a1fa7c4b454d64141bd1b92560f81747538f3bdec3c80a43a4"
 }

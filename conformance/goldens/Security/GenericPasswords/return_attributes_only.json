@@ -35,9 +35,59 @@
         },
         "status": 0
       }
+    },
+    {
+      "key": "add_same_data",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "add_other_data",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sha1_length",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "sha1_length_other_data",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "sha1_equal_for_equal_data",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sha1_equal_for_other_data",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "update_data",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sha1_changed_by_data",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "update_account",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sha1_changed_by_account",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3208ea36d75875fa2bc89b4412c585e8c3056c2f111bfaa09790d6d3dd20a1aa"
+  "source_sha256": "7831b082ffd1cf524a223ee4edf70daa6883da9d9a68798829f6c7f3010f581a"
 }
