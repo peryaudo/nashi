@@ -60,9 +60,24 @@
       "key": "notedEqualPlain",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "plainErrorUserInfoKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "notedErrorUserInfoKeys",
+      "kind": "value",
+      "value": ["note"]
+    },
+    {
+      "key": "notedErrorUserInfoValue",
+      "kind": "value",
+      "value": "first"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "769ab3e6195b08e8a1e5b2ea68cf9504476d2151e7c984b19fe295149b4a6360"
+  "source_sha256": "63c51e0fc386a37734ff6260e4bd4b98a965b40e41d64505de7e2cb38f9828ed"
 }

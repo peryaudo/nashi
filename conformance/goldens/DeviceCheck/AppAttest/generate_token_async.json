@@ -40,9 +40,19 @@
       "key": "description",
       "kind": "value",
       "value": "The operation couldn’t be completed. (com.apple.devicecheck.error error 1.)"
+    },
+    {
+      "key": "catchesFeatureUnsupported",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "catchesInvalidKey",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "622e51eee293e62292606d8f5101fd3edde306f4b982858a625c39c8c85c4664"
+  "source_sha256": "6f11b548a48c02b1a837bd1c17c2eb436b525febd9caa0e53502b138fc6073a9"
 }
