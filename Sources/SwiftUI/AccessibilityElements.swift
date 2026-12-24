@@ -152,18 +152,27 @@ internal struct HostedElement {
         }
         guard behavior == .combine else { return result }
         let parts = children.filter(\.isListed)
-        if parts.contains(where: { $0.kind == .slider }) { nashiUnimplemented("AccessibilityChildBehavior.combine of a slider") }
+        let adjusts = parts.contains { $0.kind == .slider }
+        // Only toggles beside a slider are recorded.
+        if adjusts && parts.contains(where: { $0.kind != .slider && $0.kind != .toggle }) {
+            nashiUnimplemented("AccessibilityChildBehavior.combine of a slider with other content")
+        }
+        if adjusts && !parts.contains(where: { $0.kind == .toggle }) {
+            nashiUnimplemented("AccessibilityChildBehavior.combine of sliders")
+        }
         if parts.contains(where: { $0.kind == .image && $0.label != nil }) {
             nashiUnimplemented("AccessibilityChildBehavior.combine of a labelled image")
         }
         let controls = parts.filter { $0.kind == .button || $0.kind == .toggle }
         let others = parts.filter { $0.kind != .button && $0.kind != .toggle && $0.kind != .image }
         // Beside other content a control gives up its label, which becomes a custom action.
-        let labels = (others.isEmpty ? Array(controls.prefix(1)) : others).compactMap(\.label)
-        let values = parts.compactMap(\.value)
+        let labels = (others.isEmpty ? Array(controls.prefix(1)) : others).compactMap { $0.label ?? $0.view?.accessibilityLabel }
+        let values = parts.compactMap { $0.value ?? $0.view?.accessibilityValue }
         result.label = labels.isEmpty ? nil : labels.joined(separator: ", ")
         result.value = values.isEmpty ? nil : values.joined(separator: ", ")
-        for part in controls.isEmpty ? others : controls { result.traits.formUnion(part.traits) }
+        for part in controls.isEmpty || adjusts ? others : controls { result.traits.formUnion(part.traits) }
+        // Beside a slider a toggle gives only the button trait.
+        if adjusts { result.traits.formUnion(.button) }
         return result
     }
 

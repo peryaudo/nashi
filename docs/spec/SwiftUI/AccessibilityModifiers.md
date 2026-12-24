@@ -161,8 +161,9 @@ hints and identifiers, which a tree does not.
   drops both (pages 14, 17).
 - **`combine`.** The labels and values of the children that are not hidden join with `", "`; an unlabelled image adds
   nothing. Beside other content a button or toggle gives its trait and value, its label becoming a custom action, and
-  `staticText` is dropped; of several controls alone the first gives the label (pages 15, 16). The frame covers hidden
-  children too.
+  `staticText` is dropped; of several controls alone the first gives the label (pages 15, 16). A toggle beside a
+  slider gives only `button` to the slider's `adjustable`, and the slider's label and value are read (page 15). The
+  frame covers hidden children too.
 
 The target lists these elements only on a hosting view whose content has one of the modifiers; every other SwiftUI
 screen lists none, as before.
@@ -174,7 +175,7 @@ The target traps under a client where a case below is reached. Pages 22 to 24 of
 - The trait bits of `isImage`, `isModal`, `isKeyboardKey`, `isSearchField`, `isSummaryElement`, `playsSound`,
   `startsMediaSession`, `updatesFrequently`, `causesPageTurn`, `allowsDirectInteraction` and `isTabBar`; a modal
   element's own entry (page 22; the constants beyond `isImage` and `isModal` are on pages 10 and 11).
-- `combine` with a slider, or with a labelled image (page 23).
+- `combine` of a slider with anything but toggles, of sliders alone, or with a labelled image (page 23).
 - A disabled button or toggle (page 24).
 - An `Image(uiImage:)`, and an image's default label (page 24; a symbol's description is Apple's).
 - A button or toggle label of several elements, and `accessibilityElement(children:)` on a group or on nothing.
