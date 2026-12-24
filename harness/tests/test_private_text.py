@@ -12,6 +12,9 @@ import time
 import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.join(REPO, "harness"))
+from hang_limit import HANG_LIMIT
+
 COPIED = ("harness/git-hooks/commit-msg", "harness/private_text.py")
 
 APP = """struct LanternKeeperView: View {
@@ -87,7 +90,7 @@ class CommitTests(unittest.TestCase):
         self.git(self.work, "add", "--", path)
         head = self.git(self.work, "rev-parse", "HEAD")
         done = subprocess.run(["git", "commit", "-q", "-m", message, "--", path], cwd=self.work,
-                              env=environment(worker), capture_output=True, text=True, timeout=60)
+                              env=environment(worker), capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(self.git(self.work, "rev-parse", "HEAD") != head, done.returncode == 0)
         return done.returncode, done.stderr
 
@@ -260,10 +263,10 @@ class PresentCloneTests(unittest.TestCase):
             started = time.monotonic()
             done = subprocess.run([sys.executable, "-I", os.path.join(REPO, "harness", "private_text.py"),
                                    os.path.join(scratch, "message")], cwd=root, env=environment(False),
-                                  capture_output=True, text=True, timeout=60)
+                                  capture_output=True, text=True, timeout=HANG_LIMIT)
             elapsed = time.monotonic() - started
         self.assertEqual((done.returncode, done.stderr), (0, ""))
-        self.assertLess(elapsed, 2.0)
+        self.assertLess(elapsed, 2.0)  # limit: how fast the check ends is what is asserted
 
 
 if __name__ == "__main__":
