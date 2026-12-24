@@ -557,6 +557,10 @@ private struct FieldContent {
     }
     // A field's line is the font's ascender and descender, without the gap `Text` keeps under them.
     func line(_ set: Face) -> CGFloat { set.font.ascender - set.font.descender }
+    // A placeholder in the system font takes its line in whole points, one in another face in pixels.
+    func promptLine(_ set: Face) -> CGFloat {
+        nashiIsSystemFont(set.font) ? line(set).rounded(.up) : upToPixel(line(set))
+    }
     // A field that holds text adds 5/3 points to its line.
     func holding(_ set: Face) -> CGFloat { upToPixel(line(set) + 5.0 / 3) }
     let ordinary = Text("").resolvedFont(in: environment)
@@ -579,15 +583,15 @@ private struct FieldContent {
         } else {
             // A field that never held text nor the focus is as high as one of the system font.
             let held = !typed.isEmpty || nashiHostedTextWasUsed(mount.view)
-            let prompting = typed.isEmpty && !placeholder.isEmpty ? upToPixel(line(prompted)) : 0
+            let prompting = typed.isEmpty && !placeholder.isEmpty ? promptLine(prompted) : 0
             if content.secure {
                 height = max(upToPixel(line(ordinary)), prompting)
             } else {
                 height = max(holding(held ? ordinary : system), prompting)
             }
             if border == .roundedRect {
-                // The rounded style keeps a placeholder's line in whole points, and is at least 34 high.
-                height = max(34, max(height, prompting.rounded(.up)) + 8)
+                // The rounded style adds 8 points to the field's height, and is at least 34 high.
+                height = max(34, height + 8)
             }
         }
         return CGSize(width: width, height: height)
@@ -641,6 +645,10 @@ extension SecureField: LayoutView {
                     engine: engine, node: node, environment: environment)
     }
 }
+
+@_silgen_name("_NashiIsSystemFont")
+@MainActor
+private func nashiIsSystemFont(_ font: UIFont) -> Bool
 
 @_silgen_name("_NashiHostTextInput")
 @MainActor

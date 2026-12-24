@@ -120,8 +120,11 @@ Layout and drawing:
   never held text nor had the focus takes the system font's line for that (22), or its placeholder's line if higher,
   and is 18.667 once it had the focus (`layout_widths`, `keyboard_safe_area_under_field`). A secure field is its line,
   with no points added (17; `placeholder_secure`, `style_secure_fields`).
-- `roundedBorder` is at least 34 high; in a 34 point system font it is 50.333 with text and 49 with a placeholder only
-  (`field_system_font`).
+- A placeholder in the system font takes its line rounded up to a whole point: an empty field in a 34 point system
+  font is 41 high. One in a registered face takes it up to a pixel (`field_system_font`,
+  `placeholder_styled_prompt`).
+- `roundedBorder` is at least 34 high. In a 34 point system font it is 50.333 with text and 49 with a placeholder
+  only, and 37 where only the prompt has a 24 point system font (`field_system_font`).
 - `UIHostingController.sizeThatFits(in:)` answers a field in whole points: its text's or prompt's width under the
   greatest and infinite offers, 0 under a zero offer, and 22, 19 and 17 high for an empty, a filled and a secure field
   (`layout_widths`).
@@ -178,9 +181,7 @@ Accessibility:
 
 - A field is a `UITextField`, or for a vertical axis a text view, at the origin of a view of its own, kept from pass to
   pass; focus, typing and the keyboard are UIKit's. A field that a pass does not draw leaves the screen and the focus.
-- Rounded height is the text height and 8 points more, at least 34. The text height of a field that never held text is
-  the plain height, or its placeholder's line rounded up to a whole point if higher: the one recording that shows this
-  is the 49 point field of `field_system_font`.
+- Rounded height is the plain height and 8 points more, at least 34.
 - A newline that a session types into a one-line field is the keyboard's return key: it runs the `onSubmit` actions of
   `.text`, inner ones first, and leaves the focus. A tap focuses a field.
 - Under a session a field with text reads the text as value; a secure field with text traps.
@@ -190,8 +191,7 @@ Accessibility:
 - Whether the return key keeps the focus, and what it runs: the app recording of `Tests/TextFieldsApp` shows both.
 - A secure field with text under a client (the same recording).
 - A field's size under a `nil` width proposal (`fixedSize`, which the target lacks).
-- Rounded fields in fonts other than 17 and 34 points, and a plain empty field in a large system font. `field_system_font` now asks for the latter
-  at 34 points and for an empty rounded field whose prompt alone has a 24 point font; both await the oracle.
+- A secure field in the default system font, and a rounded field whose placeholder is in a registered face.
 - A field in a `Form`, and a vertical field under `lineLimit`.
 
 ## Declarations

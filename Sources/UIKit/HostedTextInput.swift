@@ -214,6 +214,11 @@ extension UITextField: HostedTextInput {}
 }
 
 // Nashi-owned Swift ABI entry points for SwiftUI's text fields.
+@_silgen_name("_NashiIsSystemFont")
+@usableFromInline
+@MainActor
+internal func nashiIsSystemFont(_ font: UIFont) -> Bool { font.isSystem }
+
 @_silgen_name("_NashiHostTextInput")
 @usableFromInline
 @MainActor
