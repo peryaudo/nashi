@@ -260,7 +260,7 @@ scrolls ([UIScrollView](../UIKit/UIScrollView.md#dragging)).
 
 A key going down types its text into the key window's focused `UIKeyInput` with `insertText(_:)`, as `nashi type`
 does; the text of the one character U+0008 calls `deleteBackward()` instead. A key going up does nothing, and so does a key while
-nothing is focused. `UIPress` events are not delivered ([gaps](../../known-gaps/NashiHost/LiveSession.md)).
+nothing is focused. In a one-line SwiftUI field a newline is the return key ([TextFields](../SwiftUI/TextFields.md)). `UIPress` events are not delivered ([gaps](../../known-gaps/NashiHost/LiveSession.md)).
 
 ## Input requests (version 1 additive extension)
 

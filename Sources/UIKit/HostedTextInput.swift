@@ -201,16 +201,30 @@ extension UITextField: HostedTextInput {}
     required init?(coder: NSCoder) { nashiUnimplemented("UIView.init(coder:)") }
 }
 
-// Session text: in a hosted single line field a newline is the keyboard's return key.
-@MainActor internal func deliverSessionText(_ text: String, to input: any UIKeyInput) {
-    guard let field = input as? UITextField, let hosting = field.hosting, text.contains(where: \.isNewline) else {
+// Session text: in a hosted single line field a newline is the keyboard's return key, which ends the
+// editing. False where text is left over and no input has the focus to take it.
+@MainActor internal func deliverSessionText(_ text: String, to input: any UIKeyInput) -> Bool {
+    guard let field = input as? UITextField, field.hosting != nil, text.contains(where: \.isNewline) else {
         input.insertText(text)
-        return
+        return true
     }
+    var target: (any UIKeyInput)? = field
     for (index, part) in text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).enumerated() {
-        if index > 0 { hosting.submit() }
-        if !part.isEmpty { field.insertText(String(part)) }
+        if index > 0 {
+            guard let current = target else { return false }
+            if let hosting = (current as? any HostedTextInput)?.hosting, current is UITextField {
+                hosting.submit()
+            } else {
+                current.insertText("\n")
+            }
+            target = focusedInput()
+        }
+        if !part.isEmpty {
+            guard let current = target else { return false }
+            current.insertText(String(part))
+        }
     }
+    return true
 }
 
 // Nashi-owned Swift ABI entry points for SwiftUI's text fields.

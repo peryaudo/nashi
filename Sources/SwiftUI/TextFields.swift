@@ -401,13 +401,16 @@ private nonisolated struct FocusedView<Content: View, Value: Hashable>: View, La
 // MARK: - Accessibility
 
 extension AccessibilityElements {
-    // No label, the text or placeholder as value, and a trait without a public constant, with another
-    // while the field is edited.
-    func textField(_ view: UIView, value: String?, in rect: CGRect) {
+    // No label, the text or placeholder as value, and traits without a public constant: one of a field,
+    // one while it is edited and one of hidden text.
+    func textField(_ view: UIView, value: String?, secure: Bool, in rect: CGRect) {
         guard collecting else { return }
         view.isAccessibilityElement = true
         view.accessibilityValue = value
-        view.accessibilityTraits = UIAccessibilityTraits(rawValue: view.isFirstResponder ? 1 << 18 | 1 << 21 : 1 << 18)
+        var traits: UInt64 = 1 << 18
+        if view.isFirstResponder { traits |= 1 << 21 }
+        if secure { traits |= 1 << 24 }
+        view.accessibilityTraits = UIAccessibilityTraits(rawValue: traits)
         modified = true
         add(HostedElement(kind: .field, frame: rect, view: view))
     }
@@ -415,11 +418,14 @@ extension AccessibilityElements {
 
 // MARK: - Fields
 
+// A view of no public class around a field.
+@MainActor private final class FieldHolder: UIView {}
+
 // What one field keeps from pass to pass: its view and the value it last took from the binding.
 @MainActor private final class FieldMount {
     let view: UIView
     // The recorded field stands at the origin of a view of its own.
-    let holder = UIView(frame: .zero)
+    let holder = FieldHolder(frame: .zero)
     var binding: Binding<String>
     var submitActions: [SubmitAction] = []
     var seen: String
@@ -460,8 +466,10 @@ extension AccessibilityElements {
         engine?.invalidate()
     }
 
+    // The return key runs the actions and ends the editing (Tests/TextFieldsApp's recording).
     func submit() {
         for action in submitActions.reversed() where action.triggers.contains(.text) { action.run() }
+        if view.isFirstResponder { _ = view.resignFirstResponder() }
     }
 }
 
@@ -584,7 +592,7 @@ private struct FieldContent {
             // A field that never held text nor the focus is as high as one of the system font.
             let held = !typed.isEmpty || nashiHostedTextWasUsed(mount.view)
             let prompting = typed.isEmpty && !placeholder.isEmpty ? promptLine(prompted) : 0
-            if content.secure {
+            if content.secure && !mount.view.isFirstResponder {
                 height = max(upToPixel(line(ordinary)), prompting)
             } else {
                 height = max(holding(held ? ordinary : system), prompting)
@@ -617,14 +625,10 @@ private struct FieldContent {
             let shown: String?
             if text.isEmpty {
                 shown = placeholder.isEmpty ? nil : placeholder
-            } else if content.secure {
-                // What a session reads of hidden text has no recording yet.
-                if nashiClientArrived() { nashiUnimplemented("SecureField accessibility value") }
-                shown = nil
             } else {
-                shown = text
+                shown = content.secure ? String(repeating: "\u{2022}", count: text.count) : text
             }
-            engine.accessibility.textField(mount.view, value: shown, in: snapped)
+            engine.accessibility.textField(mount.view, value: shown, secure: content.secure, in: snapped)
         }
         return [:]
     })
@@ -675,7 +679,3 @@ private func nashiMakeHostedTextView() -> UITextView
 @MainActor
 private func nashiSetHostedTextViewLook(_ view: UITextView, _ placeholder: String, _ font: UIFont,
                                         _ color: UIColor, _ alignment: NSTextAlignment, _ enabled: Bool)
-
-@_silgen_name("_NashiAccessibilityClientArrived")
-@MainActor
-private func nashiClientArrived() -> Bool

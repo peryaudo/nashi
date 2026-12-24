@@ -3261,23 +3261,6 @@ precondition(germanSize.width > englishSize.width)
                 return f"{frame[0] + frame[2] / 2},{frame[1] + frame[3] / 2}"
 
             command("install", "text-fields", executable)
-            # Hidden text first, in a session of its own with no accessibility client: what one
-            # reads of such text is not implemented. One reading of the tree brings none.
-            session = command("run", "text-fields").strip()
-            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
-            try:
-                time.sleep(2)
-                tree = list(nodes(json.loads(command("tree"))))
-                secret = [node["rootFrame"] for node in tree if node["class"] == "UITextField"][2]
-                command("tap", center(secret))
-                command("type", "pw")
-                pixel = shot("secret")
-                self.assertGreater(inked(pixel, secret, 100), 30)
-                # Two dots: far less ink than the letters' width would take across the field.
-                self.assertEqual(inked(pixel, [secret[0] + 60, secret[1], secret[2] - 60, secret[3]], 100), 0)
-            finally:
-                os.kill(pid, signal.SIGKILL)
-
             session = command("run", "text-fields").strip()
             pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
             try:
@@ -3292,9 +3275,9 @@ precondition(germanSize.width > englishSize.width)
                 self.assertEqual([frame[2] for frame in (name, mail, secret)], [362, 362, 362])
                 self.assertEqual(mail[3], 34)
                 entries = [(element["value"], element["traits"]) for element in elements
-                           if element["traits"] in (262144, 2359296)]
+                           if element["traits"] in (262144, 2359296, 17039360)]
                 self.assertEqual(entries, [("Name", 262144), ("you@example.org", 262144),
-                                           ("first\nsecond", 262144), ("Password", 262144)])
+                                           ("first\nsecond", 262144), ("Password", 17039360)])
                 self.assertIn("focus none", labels)
                 pixel = shot("rest")
                 # Placeholders are gray, typed text darker; the vertical field has two lines.
@@ -3324,11 +3307,28 @@ precondition(germanSize.width > englishSize.width)
                 self.assertNotEqual(pixel(201 * 3, 700 * 3)[:3], keys, "no keyboard")
 
                 command("tap", center(mail))
-                command("type", "x\n")
                 fields, elements, labels = read()
                 self.assertIn("focus mail", labels)
+                command("type", "x\n")
+                fields, elements, labels = read()
+                # The return key runs the action and takes the focus and the keyboard away.
                 self.assertIn("submits 1 Ada x", labels)
+                self.assertIn("focus none", labels)
+                self.assertEqual([element for element in elements if element["traits"] == 2359296], [])
+                pixel = shot("returned")
+                self.assertEqual(pixel(201 * 3, 700 * 3)[:3], keys, "the keyboard stayed")
 
+                command("tap", center(secret))
+                command("type", "pw")
+                fields, elements, labels = read()
+                self.assertEqual([element["value"] for element in elements if element["traits"] == 19136512],
+                                 ["\u2022\u2022"])
+                secret = fields[2]["rootFrame"]
+                self.assertEqual(secret[3], 22)
+                pixel = shot("secret")
+                self.assertGreater(inked(pixel, secret, 100), 30)
+                # Two dots: nothing is inked farther along the field.
+                self.assertEqual(inked(pixel, [secret[0] + 60, secret[1], secret[2] - 60, secret[3]], 100), 0)
             finally:
                 os.kill(pid, signal.SIGKILL)
 

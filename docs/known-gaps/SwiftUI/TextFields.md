@@ -10,7 +10,17 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
 - A field in a row of a `List` that is scrolled out of sight loses the focus.
 - A label of a field without a prompt is read through `Text`, the stacks, groups and layout modifiers; another view
   around the text traps. A gradient foreground on a field traps.
-- Under a session, a secure field that holds text traps, as does a list row holding a field where a modifier writes.
+- Under a session, a list row holding a field traps where a modifier writes.
+
+## Differences from the app recording
+
+`tools/app-scenario --source-directory Tests/TextFieldsApp` passes the launch and differs afterwards only in these:
+
+- A field that was edited holds no views for the insertion point and the selection, which iOS keeps under it with the
+  public class `UIView` ([UIKit/TextInput](../UIKit/TextInput.md)).
+- A vertical field with more lines than its height neither scrolls to its last line nor shows an insertion point.
+- After the second return key one reading has the unfocused secure field 20 high; the others, and the target, have
+  20.333.
 
 ## Not declared
 

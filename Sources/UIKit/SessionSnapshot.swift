@@ -88,7 +88,7 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         return .success([])
     case .type(let text):
         guard let input = focusedInput() else { return .failure("session has no text input provider") }
-        deliverSessionText(text, to: input)
+        guard deliverSessionText(text, to: input) else { return .failure("session has no text input provider") }
         return .success([])
     case .focus(let x, let y):
         guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
@@ -263,6 +263,8 @@ private func snapshot(_ view: UIView, in window: UIWindow, forInput: Bool) throw
         }
     } else if name == "UILabel", let label = view as? UILabel {
         textField = try "\"text\":{\"string\":\(jsonString(label.text)),\"pointSize\":\(number(Double(label.font.pointSize)))},"
+    } else if name == "UITextField", let field = view as? UITextField, let font = field.font {
+        textField = try "\"text\":{\"string\":\(jsonString(field.text)),\"pointSize\":\(number(Double(font.pointSize)))},"
     }
     var accessibilityFields = ""
     if view.isAccessibilityElement {

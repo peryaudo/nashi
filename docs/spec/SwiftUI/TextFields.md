@@ -174,9 +174,16 @@ Focus:
 
 Accessibility:
 
-- Without a client, a walk of the hosting view's UIKit elements finds no field (`element_*`). Under a session, the
-  app recording of `Tests/KeyboardSafeAreaApp` reads a field as no label, the placeholder as value, traits 262144 and
-  2359296 while focused.
+- Without a client, a walk of the hosting view's UIKit elements finds no field (`element_*`).
+
+The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a session:
+
+- A field's element has no label, the text as value, or the placeholder while it is empty, and traits 262144, with
+  2097152 more while it is focused and 16777216 more for a secure field, whose value is one `•` for each character. A
+  vertical field reads the same. A tap focuses a field and brings the keyboard.
+- Typing the return key into a one-line field runs `onSubmit` and takes the focus and the keyboard away. In a vertical
+  field it is a newline in the text and runs nothing.
+- A focused secure field with text is 22 high, as a plain field; without the focus it is 20.333 (one reading has 20).
 
 ## Target behavior
 
@@ -184,13 +191,13 @@ Accessibility:
   pass; focus, typing and the keyboard are UIKit's. A field that a pass does not draw leaves the screen and the focus.
 - Rounded height is the plain height and 8 points more, at least 34.
 - A newline that a session types into a one-line field is the keyboard's return key: it runs the `onSubmit` actions of
-  `.text`, inner ones first, and leaves the focus. A tap focuses a field.
-- Under a session a field with text reads the text as value; a secure field with text traps.
+  `.text`, inner ones first, and ends the editing. Text after it goes to the input that has the focus then; with none,
+  the request fails.
 
 ## Not probed
 
-- Whether the return key keeps the focus, and what it runs: the app recording of `Tests/TextFieldsApp` shows both.
-- A secure field with text under a client (the same recording).
+- The order of nested `onSubmit` actions, what an action reads of the focus, and a return key on a field without an
+  action (taken to end the editing as with one).
 - A field's size under a `nil` width proposal (`fixedSize`, which the target lacks).
 - A rounded field whose placeholder is in a registered face.
 - A field in a `Form`, and a vertical field under `lineLimit`.
