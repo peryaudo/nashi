@@ -355,8 +355,10 @@ and before each app scenario, launch log and `--keychain` app tree. A keychain t
 emptied ends the run.
 
 `Tests/KeychainApp` is the app whose launch log records that `SecItemAdd`, `SecItemCopyMatching`
-and `SecItemDelete` work, and that an item left by an earlier recording is gone. The live
-app-tree judge records the same calls in an app built as the host variant is linked.
+and `SecItemDelete` work (`Tests/KeychainApp.recorded-launch.json`: each gives 0, and a read before
+the add or after the delete gives -25300). It also leaves an item behind, which a later recording
+must not find. The live app-tree judge records the calls in an app built as the host variant is
+linked.
 
 ## Not here yet
 
