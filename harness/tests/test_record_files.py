@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """harness/record_files.py: the one list of record files, and the check that no build, unit test,
 probe or tools/conform reads one (land-result.md; ADR-0340)."""
+import ast
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -58,6 +60,23 @@ class ReaderTests(unittest.TestCase):
             ("tools/conform", '#!/usr/bin/env python3\nopen("docs/api-usage.md")\n'),
             ("tools/comparator/judge.py", 'open(os.path.join(root, "DECISIONS.md"))\n'),
             ("tools/build", "#!/bin/bash\ncp NOTICE out # the notice\n"),
+            # After a root held in a variable.
+            ("tools/build", '#!/bin/bash\ncat "$root/DECISIONS.md"\n'),
+            ("tools/build-harfbuzz", '#!/bin/bash\ncat "${root}/docs/spec/M/A.md"\n'),
+            ("tools/build", '#!/bin/bash\ncat "$root"/NOTICE\n'),
+            ("tools/build", '#!/bin/bash\nls "$root/docs"\n'),
+            ("Makefile", "check:\n\tcat $(SRCDIR)/THIRD_PARTY_NOTICES.md\n"),
+            ("Tests/T/c.py", 'open(f"{ROOT}/NOTICE")\n'),
+            ("Tests/T/d.py", 'open(ROOT + "/docs/spec/M/A.md")\n'),
+            ("Sources/M/b.swift", 'let path = "\\(root)/docs/api-usage.md"\n'),
+            ("Sources/M/c.swift", 'let path = "\\(root)/./DECISIONS.md"\n'),
+            ("Tests/T/e.py", 'open("Tests/T/../../DECISIONS.md")\n'),
+            # Every tree and harness module that a unit test or tools/conform reads.
+            ("fuzz/M/check.py", 'open("NOTICE")\n'),
+            ("fuzz/minimize/tests/test_a.py", 'open("NOTICE")\n'),
+            ("conformance/verification/verify.py", 'open("NOTICE")\n'),
+            ("harness/flaky_observations.py", 'open("NOTICE")\n'),
+            ("harness/check_details.py", 'open("NOTICE")\n'),
         )
         for path, text in cases:
             with self.subTest(path=path):
@@ -73,10 +92,36 @@ class ReaderTests(unittest.TestCase):
             ("tools/comparator/judge.py", 'GAPS = ("docs", "known-gaps.md")\nopen("docs/known-gaps/M/A.md")\n'),
             ("Sources/M/notes.md", "docs/spec/M/A.md\n"),
             ("harness/land", 'open("DECISIONS.md")\n'),
+            ("Sources/M/b.swift", 'let a = "ThirdParty/objc4/NOTICE", b = "https://developer.apple.com/docs/a"\n'),
+            ("tools/build", '#!/bin/bash\ncat "$root/ThirdParty/objc4/NOTICE" "$root/docs/known-gaps/M/A.md"\n'),
         )
         for path, text in cases:
             with self.subTest(path=path):
                 self.assertEqual(self.readers(path, text), [])
+
+    def test_the_harness_modules_the_readers_import_are_readers(self):
+        listed = subprocess.run(["git", "-C", ROOT, "ls-files", "-z"], check=True, capture_output=True,
+                                text=True, timeout=HANG_LIMIT).stdout.split("\0")[:-1]
+        modules = {path[len("harness/"):-len(".py")]: path for path in listed
+                   if re.fullmatch(r"harness/\w+\.py", path)}
+        imported, queue = set(), [path for path in listed
+                                  if record_files.READERS.match(path) and not record_files.NOT_READERS.match(path)]
+        while queue:
+            path = ROOT / queue.pop()
+            if path.is_symlink() or not path.is_file():
+                continue
+            data = path.read_bytes()
+            if path.suffix != ".py" and not data.startswith(b"#!/usr/bin/env python3"):
+                continue
+            for node in ast.walk(ast.parse(data)):
+                names = ([alias.name for alias in node.names] if isinstance(node, ast.Import)
+                         else [node.module] if isinstance(node, ast.ImportFrom) else [])
+                for name in names:
+                    if name in modules and modules[name] not in imported:
+                        imported.add(modules[name])
+                        queue.append(modules[name])
+        self.assertIn("harness/flaky_observations.py", imported)
+        self.assertEqual([path for path in sorted(imported) if not record_files.READERS.match(path)], [])
 
     def test_a_symbolic_link_to_a_record_file_is_a_reader(self):
         (self.root / "Tests").mkdir()

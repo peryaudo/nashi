@@ -21,12 +21,14 @@ DIRECTORY = "docs/"
 NOT_RECORDS = ("docs/known-gaps/", "docs/known-gaps.md")
 
 # What builds, unit tests, probes and tools/conform read: these trees and files of the repository.
+# Of harness/ these are what they import or run; test_record_files.py holds the imports.
 READERS = re.compile(
-    r"(?:Sources|Tests|ThirdParty|toolchain|conformance/probes|conformance/ProbeKit|oracle/OracleHost"
-    r"|tools/comparator|tools/api-usage|tools/swift-decls|tools/jpeg-flow|apps)/"
+    r"(?:Sources|Tests|ThirdParty|toolchain|conformance/probes|conformance/ProbeKit|conformance/verification"
+    r"|oracle/OracleHost|fuzz|tools/comparator|tools/api-usage|tools/swift-decls|tools/jpeg-flow|apps)/"
     r"|(?:Package\.(?:swift|resolved)|Makefile|nashi|nashi_notifications\.py|dev"
     r"|tools/(?:build|build-harfbuzz|gen-registry|conform|app-scenario)"
-    r"|harness/(?:env\.sh|limited|checkout_env\.py|target_modules\.py))\Z")
+    r"|harness/(?:env\.sh|limited|oracle-request|(?:check_details|check_worker|checkout_env|flaky_observations"
+    r"|flaky_tests|hang_limit|holdout_names|target_modules|xcodegen_project)\.py))\Z")
 # The named exceptions, each a mention by which no build, test or judgment depends on the file's text.
 ALLOWED = {
     # `tools/conform --retract`, which no check runs, asks DECISIONS.md whether the decision that
@@ -38,6 +40,10 @@ ALLOWED = {
     ("tools/swift-decls/Tests/SwiftDeclsTests.swift", "docs/spec/Combine/Sink.md"),
     # The default output of the API usage tally, which its check reads (tools/check, API_USAGE).
     ("tools/api-usage/Sources/ApiUsageCore/Command.swift", "docs/api-usage.md"),
+    # The fuzzers' minimizer leaves the directory out of the tree it copies.
+    ("fuzz/minimize/fuzzlib.py", "docs/"),
+    # A test of the minimizer commits a file of this name in a tree of its own.
+    ("fuzz/minimize/tests/test_fuzz.py", "docs/spec/Model/Area.md"),
     # A domain name, and relative URLs that no file system is asked about.
     ("ThirdParty/effective-tld-names/EffectiveTLDNames.swift", "docs/"),
     ("conformance/probes/UIKit/UIApplication/can_open_relative_path.swift", "docs/readme.txt"),
@@ -50,7 +56,8 @@ NOT_READERS = re.compile(r"tools/api-usage/(?:report|first-app)\Z|tools/(?:compa
 PROSE = re.compile(r"\.(?:md|txt|tsv)\Z|(?:^|/)(?:LICENSE|NOTICE|COPYING)[^/]*\Z")
 
 NAME = re.compile(
-    r"(?<![\w/.-])(?:(?:\.\./|\./)*)(?P<path>docs(?=/)/[\w./-]*|DECISIONS\.md|THIRD_PARTY_NOTICES\.md|NOTICE(?![\w.-]))"
+    r"(?<![\w.-])(?P<path>docs(?=/)/[\w./-]*|(?<=/)docs(?![\w.-])|DECISIONS\.md|THIRD_PARTY_NOTICES\.md"
+    r"|NOTICE(?![\w.-]))"
     r"""|(?P<part>["']docs["'])(?!\s*,\s*["']known-gaps)""")
 # A string, or a comment to take out of a line of a C-like or of a shell-like file.
 C_LIKE = re.compile(r"\.(?:swift|c|h|m|mm|cc|cpp|hh|hpp|hxx|inc|metal|modulemap)\Z")
@@ -93,10 +100,23 @@ def code_lines(path, data):
     return list(enumerate(text.split("\n"), 1))
 
 
+def from_the_root(before):
+    """Whether a name that follows `before` is looked up in the root: nothing but `./` and `../` leads
+    to it there, or a root held in a variable, as in `$root/`, `{root}/`, `\\(root)/` or `+ "/`."""
+    path = re.search(r"[\w./-]*\Z", before)[0]
+    if before[:len(before) - len(path)].endswith("$"):
+        path = path[len(path.split("/")[0]):]
+    return not path or all(part in ("", ".", "..") for part in os.path.normpath(path).split("/"))
+
+
 def mentions(text):
     """The record paths a line of code names."""
     for match in NAME.finditer(text):
         if match["part"]:
+            yield DIRECTORY
+        elif not from_the_root(text[:match.start()]):
+            continue
+        elif match["path"] == "docs":
             yield DIRECTORY
         elif match["path"].startswith(DIRECTORY):
             path = match["path"].rstrip(".")
