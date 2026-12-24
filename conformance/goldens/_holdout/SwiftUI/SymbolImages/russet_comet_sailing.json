@@ -10,8 +10,8 @@
       "key": "frames",
       "kind": "geometry",
       "value": {
-        "gray": [149.166667, 466.0, 103.666667, 93.0],
-        "purple": [146.0, 343.0, 110.0, 93.0]
+        "gray": [148.166667, 461.666667, 105.666667, 101.666667],
+        "purple": [146.0, 338.666667, 110.0, 93.0]
       }
     },
     {
@@ -47,5 +47,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0caf1fe2f14e08ad65a84afd87dbc2552aebbf35f23af39a73b8db4c302b744b"
+  "source_sha256": "0094e2a3dd65524bad12b45e33d5ca0c560696df835750b36a23bc21f4f73168"
 }

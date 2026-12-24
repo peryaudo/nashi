@@ -2,18 +2,6 @@
   "probe": "SwiftUI/SymbolImages/label_color_secondary",
   "records": [
     {
-      "key": "framesCount",
-      "kind": "value",
-      "value": 1
-    },
-    {
-      "key": "frames",
-      "kind": "geometry",
-      "value": {
-        "label": [91.0, 430.666667, 220.0, 40.666667]
-      }
-    },
-    {
       "key": "iconGround",
       "kind": "sample",
       "value": [1.0, 1.0, 1.0, 1.0]
@@ -46,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b460fd2b8b6dd0667c3930bb1407c7c8735c3b6d58b477a4f5e2ac45ede59046"
+  "source_sha256": "b7f0fe501a40b1b28713482a7415c820ca87742a88a3eb8ceadfba042c0fe757"
 }

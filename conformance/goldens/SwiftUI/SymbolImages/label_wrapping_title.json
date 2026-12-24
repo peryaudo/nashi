@@ -2,25 +2,12 @@
   "probe": "SwiftUI/SymbolImages/label_wrapping_title",
   "records": [
     {
-      "key": "testFontAvailable",
+      "key": "iconThirds",
       "kind": "value",
-      "value": true
-    },
-    {
-      "key": "framesCount",
-      "kind": "value",
-      "value": 2
-    },
-    {
-      "key": "frames",
-      "kind": "geometry",
-      "value": {
-        "text": [151.0, 462.106608, 100.0, 112.0],
-        "wrapped": [135.833333, 327.893392, 130.333333, 114.213216]
-      }
+      "value": [true, false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "401c0bf89535608d878d92d12b9c18c5624933d7cc50fe11f4b09e0a723afcce"
+  "source_sha256": "645e45e4ebe5e176d9cc84f038b975eb3dcb9911122b1ed86f5289822dbe9881"
 }

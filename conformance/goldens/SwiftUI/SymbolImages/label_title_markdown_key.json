@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_title_markdown_key",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "key": [166.0, 416.120117, 70.0, 24.879883],
+        "string": [150.5, 461.0, 101.0, 24.879883]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ecd444599a6f1a0030fc253e5f74f54b85accd22c64feb908a7a119e7632470"
+}

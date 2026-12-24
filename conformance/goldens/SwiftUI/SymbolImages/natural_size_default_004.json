@@ -1,0 +1,846 @@
+{
+  "probe": "SwiftUI/SymbolImages/natural_size_default_004",
+  "records": [
+    {
+      "key": "sizeCount",
+      "kind": "value",
+      "value": 119
+    },
+    {
+      "key": "xmark.octagon.fill",
+      "kind": "geometry",
+      "value": [
+        [17.333334, 16.666668]
+      ]
+    },
+    {
+      "key": "1.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "2.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "3.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "arrow.up.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "arrowshape.turn.up.left.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "arrowtriangle.down.fill",
+      "kind": "geometry",
+      "value": [
+        [13.333334, 13.666667]
+      ]
+    },
+    {
+      "key": "arrowtriangle.up.fill",
+      "kind": "geometry",
+      "value": [
+        [13.333334, 13.666667]
+      ]
+    },
+    {
+      "key": "backward.end.fill",
+      "kind": "geometry",
+      "value": [
+        [15.666667, 13.0]
+      ]
+    },
+    {
+      "key": "battery.100",
+      "kind": "geometry",
+      "value": [
+        [24.666668, 11.333334]
+      ]
+    },
+    {
+      "key": "bolt.fill",
+      "kind": "geometry",
+      "value": [
+        [12.0, 19.333334]
+      ]
+    },
+    {
+      "key": "bolt.trianglebadge.exclamationmark.fill",
+      "kind": "geometry",
+      "value": [
+        [17.333334, 20.666668]
+      ]
+    },
+    {
+      "key": "bubble.right.fill",
+      "kind": "geometry",
+      "value": [
+        [18.333334, 17.333334]
+      ]
+    },
+    {
+      "key": "checkmark.rectangle.fill",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "chevron.up.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "circlebadge.fill",
+      "kind": "geometry",
+      "value": [
+        [13.0, 13.0]
+      ]
+    },
+    {
+      "key": "clear.fill",
+      "kind": "geometry",
+      "value": [
+        [15.333334, 15.333334]
+      ]
+    },
+    {
+      "key": "clock.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "doc.text.fill",
+      "kind": "geometry",
+      "value": [
+        [14.0, 18.0]
+      ]
+    },
+    {
+      "key": "dollarsign.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "ellipsis.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "exclamationmark.bubble.fill",
+      "kind": "geometry",
+      "value": [
+        [18.333334, 17.333334]
+      ]
+    },
+    {
+      "key": "exclamationmark.shield.fill",
+      "kind": "geometry",
+      "value": [
+        [13.666667, 16.666668]
+      ]
+    },
+    {
+      "key": "flag.fill",
+      "kind": "geometry",
+      "value": [
+        [15.0, 16.333334]
+      ]
+    },
+    {
+      "key": "flask.fill",
+      "kind": "geometry",
+      "value": [
+        [16.0, 17.666668]
+      ]
+    },
+    {
+      "key": "forward.fill",
+      "kind": "geometry",
+      "value": [
+        [22.666668, 13.0]
+      ]
+    },
+    {
+      "key": "gearshape.fill",
+      "kind": "geometry",
+      "value": [
+        [17.666668, 17.666668]
+      ]
+    },
+    {
+      "key": "globe.americas.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "hand.tap.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 19.0]
+      ]
+    },
+    {
+      "key": "hand.wave.fill",
+      "kind": "geometry",
+      "value": [
+        [16.333334, 16.666668]
+      ]
+    },
+    {
+      "key": "hands.sparkles.fill",
+      "kind": "geometry",
+      "value": [
+        [20.666668, 23.666668]
+      ]
+    },
+    {
+      "key": "hourglass.bottomhalf.fill",
+      "kind": "geometry",
+      "value": [
+        [10.0, 15.333334]
+      ]
+    },
+    {
+      "key": "hourglass.tophalf.fill",
+      "kind": "geometry",
+      "value": [
+        [10.0, 15.333334]
+      ]
+    },
+    {
+      "key": "icloud.and.arrow.up.fill",
+      "kind": "geometry",
+      "value": [
+        [21.0, 18.0]
+      ]
+    },
+    {
+      "key": "key.fill",
+      "kind": "geometry",
+      "value": [
+        [10.666667, 20.666668]
+      ]
+    },
+    {
+      "key": "keyboard.fill",
+      "kind": "geometry",
+      "value": [
+        [21.0, 13.333334]
+      ]
+    },
+    {
+      "key": "lightbulb.max.fill",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 23.0]
+      ]
+    },
+    {
+      "key": "lock.slash.fill",
+      "kind": "geometry",
+      "value": [
+        [18.0, 18.333334]
+      ]
+    },
+    {
+      "key": "minus.square.fill",
+      "kind": "geometry",
+      "value": [
+        [15.333334, 15.333334]
+      ]
+    },
+    {
+      "key": "moon.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "multiply.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "paintpalette.fill",
+      "kind": "geometry",
+      "value": [
+        [20.0, 16.666668]
+      ]
+    },
+    {
+      "key": "person.3.fill",
+      "kind": "geometry",
+      "value": [
+        [31.333334, 16.333334]
+      ]
+    },
+    {
+      "key": "person.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "person.crop.circle.badge.xmark.fill",
+      "kind": "geometry",
+      "value": [
+        [21.333334, 18.333334]
+      ]
+    },
+    {
+      "key": "person.crop.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "person.fill.and.arrow.left.and.arrow.right",
+      "kind": "geometry",
+      "value": [
+        [22.0, 15.0]
+      ]
+    },
+    {
+      "key": "person.fill.checkmark",
+      "kind": "geometry",
+      "value": [
+        [20.333334, 15.0]
+      ]
+    },
+    {
+      "key": "person.fill.viewfinder",
+      "kind": "geometry",
+      "value": [
+        [16.333334, 16.333334]
+      ]
+    },
+    {
+      "key": "photo.badge.exclamationmark.fill",
+      "kind": "geometry",
+      "value": [
+        [24.333334, 18.0]
+      ]
+    },
+    {
+      "key": "photo.stack.fill",
+      "kind": "geometry",
+      "value": [
+        [20.333334, 20.0]
+      ]
+    },
+    {
+      "key": "play.rectangle.fill",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "plus.message.fill",
+      "kind": "geometry",
+      "value": [
+        [19.333334, 16.0]
+      ]
+    },
+    {
+      "key": "plus.square.fill",
+      "kind": "geometry",
+      "value": [
+        [15.333334, 15.333334]
+      ]
+    },
+    {
+      "key": "questionmark.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "quote.bubble.fill",
+      "kind": "geometry",
+      "value": [
+        [18.333334, 17.333334]
+      ]
+    },
+    {
+      "key": "rectangle.grid.2x2.fill",
+      "kind": "geometry",
+      "value": [
+        [18.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "rectangle.stack.badge.person.crop.fill",
+      "kind": "geometry",
+      "value": [
+        [24.333334, 21.0]
+      ]
+    },
+    {
+      "key": "rectangle.stack.fill",
+      "kind": "geometry",
+      "value": [
+        [20.333334, 20.0]
+      ]
+    },
+    {
+      "key": "speaker.slash.fill",
+      "kind": "geometry",
+      "value": [
+        [18.0, 18.0]
+      ]
+    },
+    {
+      "key": "speaker.wave.2.fill",
+      "kind": "geometry",
+      "value": [
+        [18.666668, 14.666667]
+      ]
+    },
+    {
+      "key": "square.and.arrow.down.fill",
+      "kind": "geometry",
+      "value": [
+        [15.0, 18.0]
+      ]
+    },
+    {
+      "key": "square.and.arrow.up.fill",
+      "kind": "geometry",
+      "value": [
+        [15.0, 18.666668]
+      ]
+    },
+    {
+      "key": "square.stack.3d.up.fill",
+      "kind": "geometry",
+      "value": [
+        [21.0, 20.333334]
+      ]
+    },
+    {
+      "key": "square.stack.fill",
+      "kind": "geometry",
+      "value": [
+        [17.333334, 20.666668]
+      ]
+    },
+    {
+      "key": "stop.fill",
+      "kind": "geometry",
+      "value": [
+        [13.666667, 13.666667]
+      ]
+    },
+    {
+      "key": "sun.min.fill",
+      "kind": "geometry",
+      "value": [
+        [16.666668, 16.666668]
+      ]
+    },
+    {
+      "key": "tray.fill",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 14.333334]
+      ]
+    },
+    {
+      "key": "triangle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.666668, 16.0]
+      ]
+    },
+    {
+      "key": "wrench.adjustable.fill",
+      "kind": "geometry",
+      "value": [
+        [20.0, 20.666668]
+      ]
+    },
+    {
+      "key": "wrench.and.screwdriver.fill",
+      "kind": "geometry",
+      "value": [
+        [20.666668, 20.333334]
+      ]
+    },
+    {
+      "key": "xmark.bin.fill",
+      "kind": "geometry",
+      "value": [
+        [20.0, 15.333334]
+      ]
+    },
+    {
+      "key": "battery.100percent",
+      "kind": "geometry",
+      "value": [
+        [24.666668, 11.333334]
+      ]
+    },
+    {
+      "key": "cellularbars",
+      "kind": "geometry",
+      "value": [
+        [21.333334, 14.666667]
+      ]
+    },
+    {
+      "key": "house.fill",
+      "kind": "geometry",
+      "value": [
+        [20.0, 17.666668]
+      ]
+    },
+    {
+      "key": "internaldrive.fill",
+      "kind": "geometry",
+      "value": [
+        [19.333334, 14.0]
+      ]
+    },
+    {
+      "key": "circle.grid.2x2.fill",
+      "kind": "geometry",
+      "value": [
+        [16.0, 16.0]
+      ]
+    },
+    {
+      "key": "doc.on.doc.fill",
+      "kind": "geometry",
+      "value": [
+        [18.333334, 22.333334]
+      ]
+    },
+    {
+      "key": "rectangle.portrait.on.rectangle.portrait.angled.fill",
+      "kind": "geometry",
+      "value": [
+        [19.0, 22.333334]
+      ]
+    },
+    {
+      "key": "archivebox.fill",
+      "kind": "geometry",
+      "value": [
+        [16.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "arrow.down.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "arrow.triangle.2.circlepath.icloud.fill",
+      "kind": "geometry",
+      "value": [
+        [21.0, 14.666667]
+      ]
+    },
+    {
+      "key": "banknote.fill",
+      "kind": "geometry",
+      "value": [
+        [22.0, 14.0]
+      ]
+    },
+    {
+      "key": "bubble.left.fill",
+      "kind": "geometry",
+      "value": [
+        [18.333334, 17.333334]
+      ]
+    },
+    {
+      "key": "chart.pie.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "checkmark.icloud.fill",
+      "kind": "geometry",
+      "value": [
+        [21.0, 14.666667]
+      ]
+    },
+    {
+      "key": "doc.plaintext.fill",
+      "kind": "geometry",
+      "value": [
+        [14.0, 18.0]
+      ]
+    },
+    {
+      "key": "envelope.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "exclamationmark.icloud.fill",
+      "kind": "geometry",
+      "value": [
+        [21.0, 14.666667]
+      ]
+    },
+    {
+      "key": "externaldrive.fill",
+      "kind": "geometry",
+      "value": [
+        [19.333334, 14.0]
+      ]
+    },
+    {
+      "key": "face.smiling.inverse",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "gearshape.2.fill",
+      "kind": "geometry",
+      "value": [
+        [23.0, 18.333334]
+      ]
+    },
+    {
+      "key": "graduationcap.fill",
+      "kind": "geometry",
+      "value": [
+        [22.333334, 20.333334]
+      ]
+    },
+    {
+      "key": "hand.draw.fill",
+      "kind": "geometry",
+      "value": [
+        [20.0, 18.666668]
+      ]
+    },
+    {
+      "key": "hand.point.up.braille.fill",
+      "kind": "geometry",
+      "value": [
+        [13.333334, 19.0]
+      ]
+    },
+    {
+      "key": "hand.point.up.left.fill",
+      "kind": "geometry",
+      "value": [
+        [15.0, 16.0]
+      ]
+    },
+    {
+      "key": "hand.raised.fill",
+      "kind": "geometry",
+      "value": [
+        [13.333334, 18.0]
+      ]
+    },
+    {
+      "key": "hare.fill",
+      "kind": "geometry",
+      "value": [
+        [25.0, 18.0]
+      ]
+    },
+    {
+      "key": "icloud.slash.fill",
+      "kind": "geometry",
+      "value": [
+        [21.0, 18.0]
+      ]
+    },
+    {
+      "key": "inset.filled.leadinghalf.rectangle",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "line.3.horizontal.decrease.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "line.horizontal.3.decrease.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "link.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "list.bullet.rectangle.fill",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "list.clipboard.fill",
+      "kind": "geometry",
+      "value": [
+        [14.0, 21.333334]
+      ]
+    },
+    {
+      "key": "lock.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "moon.zzz.fill",
+      "kind": "geometry",
+      "value": [
+        [16.333334, 19.0]
+      ]
+    },
+    {
+      "key": "person.crop.rectangle.stack.fill",
+      "kind": "geometry",
+      "value": [
+        [20.333334, 20.0]
+      ]
+    },
+    {
+      "key": "photo.badge.plus.fill",
+      "kind": "geometry",
+      "value": [
+        [24.333334, 18.0]
+      ]
+    },
+    {
+      "key": "plusminus.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "repeat.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "square.and.arrow.up.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "square.and.line.vertical.and.square.fill",
+      "kind": "geometry",
+      "value": [
+        [26.0, 17.666668]
+      ]
+    },
+    {
+      "key": "square.grid.3x3.fill",
+      "kind": "geometry",
+      "value": [
+        [16.333334, 16.0]
+      ]
+    },
+    {
+      "key": "square.text.square.fill",
+      "kind": "geometry",
+      "value": [
+        [15.333334, 15.333334]
+      ]
+    },
+    {
+      "key": "text.bubble.fill",
+      "kind": "geometry",
+      "value": [
+        [18.333334, 17.333334]
+      ]
+    },
+    {
+      "key": "text.page.fill",
+      "kind": "geometry",
+      "value": [
+        [14.0, 18.0]
+      ]
+    },
+    {
+      "key": "tree.fill",
+      "kind": "geometry",
+      "value": [
+        [21.666668, 21.666668]
+      ]
+    },
+    {
+      "key": "wallet.fill",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6d79112baffa59bf2bc383c16fa2d6d9fc7573d1e3e057131359241417af822"
+}

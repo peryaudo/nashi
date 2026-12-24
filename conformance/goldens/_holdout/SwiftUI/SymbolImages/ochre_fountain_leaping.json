@@ -2,25 +2,12 @@
   "probe": "SwiftUI/SymbolImages/ochre_fountain_leaping",
   "records": [
     {
-      "key": "testFontAvailable",
+      "key": "iconThirds",
       "kind": "value",
-      "value": true
-    },
-    {
-      "key": "framesCount",
-      "kind": "value",
-      "value": 2
-    },
-    {
-      "key": "frames",
-      "kind": "geometry",
-      "value": {
-        "short": [177.5, 476.666667, 47.0, 17.0],
-        "wrapped": [124.166667, 408.333333, 153.666667, 50.333333]
-      }
+      "value": [true, false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ada0a11a869a3b6bbbc8a095d32c413dfe729a51f05ddf04601f52d2db2a9ce1"
+  "source_sha256": "262bfdc7c29dae530926a1d690d8ee01c83fd992ce62272dbf06b9e7d287c139"
 }

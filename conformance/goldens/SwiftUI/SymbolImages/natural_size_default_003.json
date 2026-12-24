@@ -1,0 +1,909 @@
+{
+  "probe": "SwiftUI/SymbolImages/natural_size_default_003",
+  "records": [
+    {
+      "key": "sizeCount",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "arrow.up.bin",
+      "kind": "geometry",
+      "value": [
+        [20.0, 15.333334]
+      ]
+    },
+    {
+      "key": "arrow.up.document",
+      "kind": "geometry",
+      "value": [
+        [14.0, 18.0]
+      ]
+    },
+    {
+      "key": "arrow.up.forward.square",
+      "kind": "geometry",
+      "value": [
+        [15.333334, 15.333334]
+      ]
+    },
+    {
+      "key": "arrow.up.left.and.down.right.and.arrow.up.right.and.down.left",
+      "kind": "geometry",
+      "value": [
+        [16.333334, 16.333334]
+      ]
+    },
+    {
+      "key": "arrowshape.down",
+      "kind": "geometry",
+      "value": [
+        [15.333334, 18.0]
+      ]
+    },
+    {
+      "key": "arrowshape.turn.up.left.circle",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "birthday.cake",
+      "kind": "geometry",
+      "value": [
+        [19.333334, 19.0]
+      ]
+    },
+    {
+      "key": "briefcase",
+      "kind": "geometry",
+      "value": [
+        [19.333334, 16.333334]
+      ]
+    },
+    {
+      "key": "bubbles.and.sparkles",
+      "kind": "geometry",
+      "value": [
+        [17.666668, 17.0]
+      ]
+    },
+    {
+      "key": "building.2.crop.circle",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "camera.circle",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "camera.macro",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 18.0]
+      ]
+    },
+    {
+      "key": "checkmark.diamond",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 19.666668]
+      ]
+    },
+    {
+      "key": "chevron.down.2",
+      "kind": "geometry",
+      "value": [
+        [14.666667, 15.666667]
+      ]
+    },
+    {
+      "key": "chevron.left.forwardslash.chevron.right",
+      "kind": "geometry",
+      "value": [
+        [23.333334, 16.0]
+      ]
+    },
+    {
+      "key": "circle.hexagongrid",
+      "kind": "geometry",
+      "value": [
+        [18.0, 16.666668]
+      ]
+    },
+    {
+      "key": "clock.badge",
+      "kind": "geometry",
+      "value": [
+        [19.0, 18.333334]
+      ]
+    },
+    {
+      "key": "cloud.bolt",
+      "kind": "geometry",
+      "value": [
+        [19.0, 20.0]
+      ]
+    },
+    {
+      "key": "code.on.square",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "diamond",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 19.666668]
+      ]
+    },
+    {
+      "key": "doc.viewfinder",
+      "kind": "geometry",
+      "value": [
+        [16.333334, 16.333334]
+      ]
+    },
+    {
+      "key": "document.badge.gearshape",
+      "kind": "geometry",
+      "value": [
+        [18.666668, 20.666668]
+      ]
+    },
+    {
+      "key": "ellipsis.bubble",
+      "kind": "geometry",
+      "value": [
+        [18.333334, 17.333334]
+      ]
+    },
+    {
+      "key": "figure.climbing",
+      "kind": "geometry",
+      "value": [
+        [17.666668, 23.666668]
+      ]
+    },
+    {
+      "key": "figure.wave",
+      "kind": "geometry",
+      "value": [
+        [9.0, 18.666668]
+      ]
+    },
+    {
+      "key": "filemenu.and.selection",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "folder.badge.gearshape",
+      "kind": "geometry",
+      "value": [
+        [23.666668, 16.666668]
+      ]
+    },
+    {
+      "key": "gauge.with.dots.needle.bottom.100percent",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "gearshape.arrow.trianglehead.2.clockwise.rotate.90",
+      "kind": "geometry",
+      "value": [
+        [20.666668, 17.0]
+      ]
+    },
+    {
+      "key": "goforward",
+      "kind": "geometry",
+      "value": [
+        [17.0, 19.0]
+      ]
+    },
+    {
+      "key": "hare",
+      "kind": "geometry",
+      "value": [
+        [26.0, 19.0]
+      ]
+    },
+    {
+      "key": "inset.filled.circle",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "italic",
+      "kind": "geometry",
+      "value": [
+        [8.666667, 12.0]
+      ]
+    },
+    {
+      "key": "lightbulb",
+      "kind": "geometry",
+      "value": [
+        [11.333334, 19.333334]
+      ]
+    },
+    {
+      "key": "line.horizontal.3.decrease.circle",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "link.badge.plus",
+      "kind": "geometry",
+      "value": [
+        [21.333334, 19.333334]
+      ]
+    },
+    {
+      "key": "list.bullet.indent",
+      "kind": "geometry",
+      "value": [
+        [21.0, 12.333334]
+      ]
+    },
+    {
+      "key": "list.clipboard",
+      "kind": "geometry",
+      "value": [
+        [14.0, 21.333334]
+      ]
+    },
+    {
+      "key": "mail.stack",
+      "kind": "geometry",
+      "value": [
+        [20.333334, 20.0]
+      ]
+    },
+    {
+      "key": "multiply",
+      "kind": "geometry",
+      "value": [
+        [11.333334, 11.333334]
+      ]
+    },
+    {
+      "key": "multiply.circle",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "music.note",
+      "kind": "geometry",
+      "value": [
+        [10.333334, 17.0]
+      ]
+    },
+    {
+      "key": "paperclip",
+      "kind": "geometry",
+      "value": [
+        [17.0, 19.0]
+      ]
+    },
+    {
+      "key": "person.2.slash",
+      "kind": "geometry",
+      "value": [
+        [24.333334, 21.333334]
+      ]
+    },
+    {
+      "key": "person.2.wave.2",
+      "kind": "geometry",
+      "value": [
+        [28.0, 19.0]
+      ]
+    },
+    {
+      "key": "person.crop.circle.badge.checkmark",
+      "kind": "geometry",
+      "value": [
+        [21.333334, 18.333334]
+      ]
+    },
+    {
+      "key": "person.crop.rectangle.stack",
+      "kind": "geometry",
+      "value": [
+        [20.333334, 20.0]
+      ]
+    },
+    {
+      "key": "person.slash",
+      "kind": "geometry",
+      "value": [
+        [19.0, 19.0]
+      ]
+    },
+    {
+      "key": "plus.square",
+      "kind": "geometry",
+      "value": [
+        [15.333334, 15.333334]
+      ]
+    },
+    {
+      "key": "point.3.filled.connected.trianglepath.dotted",
+      "kind": "geometry",
+      "value": [
+        [18.0, 14.666667]
+      ]
+    },
+    {
+      "key": "rectangle.and.pencil.and.ellipsis",
+      "kind": "geometry",
+      "value": [
+        [26.666668, 18.0]
+      ]
+    },
+    {
+      "key": "rectangle.and.text.magnifyingglass",
+      "kind": "geometry",
+      "value": [
+        [21.666668, 18.333334]
+      ]
+    },
+    {
+      "key": "rectangle.grid.1x2",
+      "kind": "geometry",
+      "value": [
+        [18.0, 15.333334]
+      ]
+    },
+    {
+      "key": "rectangle.leftthird.inset.filled",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "scanner",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "shield.checkered",
+      "kind": "geometry",
+      "value": [
+        [14.0, 17.0]
+      ]
+    },
+    {
+      "key": "shield.lefthalf.filled",
+      "kind": "geometry",
+      "value": [
+        [14.0, 17.0]
+      ]
+    },
+    {
+      "key": "shield.slash",
+      "kind": "geometry",
+      "value": [
+        [19.333334, 19.333334]
+      ]
+    },
+    {
+      "key": "slash.circle",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "stop.circle",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "strikethrough",
+      "kind": "geometry",
+      "value": [
+        [14.0, 12.333334]
+      ]
+    },
+    {
+      "key": "switch.2",
+      "kind": "geometry",
+      "value": [
+        [16.0, 16.0]
+      ]
+    },
+    {
+      "key": "terminal",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "text.append",
+      "kind": "geometry",
+      "value": [
+        [17.0, 14.666667]
+      ]
+    },
+    {
+      "key": "text.below.photo",
+      "kind": "geometry",
+      "value": [
+        [17.333334, 21.333334]
+      ]
+    },
+    {
+      "key": "text.book.closed",
+      "kind": "geometry",
+      "value": [
+        [14.0, 18.0]
+      ]
+    },
+    {
+      "key": "text.cursor",
+      "kind": "geometry",
+      "value": [
+        [16.666668, 17.333334]
+      ]
+    },
+    {
+      "key": "text.magnifyingglass",
+      "kind": "geometry",
+      "value": [
+        [16.333334, 16.666668]
+      ]
+    },
+    {
+      "key": "text.pad.header",
+      "kind": "geometry",
+      "value": [
+        [16.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "text.viewfinder",
+      "kind": "geometry",
+      "value": [
+        [16.333334, 16.333334]
+      ]
+    },
+    {
+      "key": "textformat.subscript",
+      "kind": "geometry",
+      "value": [
+        [15.0, 14.666667]
+      ]
+    },
+    {
+      "key": "textformat.superscript",
+      "kind": "geometry",
+      "value": [
+        [12.666667, 14.0]
+      ]
+    },
+    {
+      "key": "trash.circle",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "trash.slash",
+      "kind": "geometry",
+      "value": [
+        [18.333334, 18.666668]
+      ]
+    },
+    {
+      "key": "xmark.shield",
+      "kind": "geometry",
+      "value": [
+        [14.0, 17.0]
+      ]
+    },
+    {
+      "key": "xmark.square",
+      "kind": "geometry",
+      "value": [
+        [15.333334, 15.333334]
+      ]
+    },
+    {
+      "key": "checkmark.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "exclamationmark.triangle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.666668, 16.0]
+      ]
+    },
+    {
+      "key": "play.fill",
+      "kind": "geometry",
+      "value": [
+        [12.666667, 14.0]
+      ]
+    },
+    {
+      "key": "star.fill",
+      "kind": "geometry",
+      "value": [
+        [18.666668, 18.0]
+      ]
+    },
+    {
+      "key": "xmark.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "plus.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "minus.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "pause.fill",
+      "kind": "geometry",
+      "value": [
+        [10.333334, 14.0]
+      ]
+    },
+    {
+      "key": "lock.fill",
+      "kind": "geometry",
+      "value": [
+        [11.333334, 16.333334]
+      ]
+    },
+    {
+      "key": "checkmark.seal.fill",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 19.666668]
+      ]
+    },
+    {
+      "key": "heart.fill",
+      "kind": "geometry",
+      "value": [
+        [16.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "trash.fill",
+      "kind": "geometry",
+      "value": [
+        [16.333334, 18.666668]
+      ]
+    },
+    {
+      "key": "bell.fill",
+      "kind": "geometry",
+      "value": [
+        [15.666667, 17.666668]
+      ]
+    },
+    {
+      "key": "circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "bookmark.fill",
+      "kind": "geometry",
+      "value": [
+        [11.333334, 18.0]
+      ]
+    },
+    {
+      "key": "checkmark.square.fill",
+      "kind": "geometry",
+      "value": [
+        [15.333334, 15.333334]
+      ]
+    },
+    {
+      "key": "folder.fill",
+      "kind": "geometry",
+      "value": [
+        [19.0, 15.333334]
+      ]
+    },
+    {
+      "key": "person.badge.key.fill",
+      "kind": "geometry",
+      "value": [
+        [18.666668, 18.333334]
+      ]
+    },
+    {
+      "key": "person.fill.badge.plus",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 19.333334]
+      ]
+    },
+    {
+      "key": "bird.fill",
+      "kind": "geometry",
+      "value": [
+        [20.333334, 22.666668]
+      ]
+    },
+    {
+      "key": "forward.end.fill",
+      "kind": "geometry",
+      "value": [
+        [15.666667, 13.0]
+      ]
+    },
+    {
+      "key": "mic.fill",
+      "kind": "geometry",
+      "value": [
+        [12.0, 18.0]
+      ]
+    },
+    {
+      "key": "paperplane.fill",
+      "kind": "geometry",
+      "value": [
+        [17.666668, 17.666668]
+      ]
+    },
+    {
+      "key": "arrowshape.turn.up.left.fill",
+      "kind": "geometry",
+      "value": [
+        [18.0, 15.333334]
+      ]
+    },
+    {
+      "key": "cup.and.saucer.fill",
+      "kind": "geometry",
+      "value": [
+        [21.666668, 16.333334]
+      ]
+    },
+    {
+      "key": "icloud.and.arrow.down.fill",
+      "kind": "geometry",
+      "value": [
+        [21.0, 18.666668]
+      ]
+    },
+    {
+      "key": "icloud.fill",
+      "kind": "geometry",
+      "value": [
+        [21.0, 14.666667]
+      ]
+    },
+    {
+      "key": "photo.fill",
+      "kind": "geometry",
+      "value": [
+        [19.666668, 15.333334]
+      ]
+    },
+    {
+      "key": "repeat.1.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "square.grid.2x2.fill",
+      "kind": "geometry",
+      "value": [
+        [15.333334, 15.333334]
+      ]
+    },
+    {
+      "key": "sun.max.fill",
+      "kind": "geometry",
+      "value": [
+        [18.0, 18.333334]
+      ]
+    },
+    {
+      "key": "app.badge.fill",
+      "kind": "geometry",
+      "value": [
+        [18.0, 18.0]
+      ]
+    },
+    {
+      "key": "bell.badge.fill",
+      "kind": "geometry",
+      "value": [
+        [16.0, 19.0]
+      ]
+    },
+    {
+      "key": "books.vertical.fill",
+      "kind": "geometry",
+      "value": [
+        [20.0, 18.666668]
+      ]
+    },
+    {
+      "key": "camera.fill",
+      "kind": "geometry",
+      "value": [
+        [20.666668, 16.0]
+      ]
+    },
+    {
+      "key": "chart.bar.fill",
+      "kind": "geometry",
+      "value": [
+        [21.0, 15.666667]
+      ]
+    },
+    {
+      "key": "delete.left.fill",
+      "kind": "geometry",
+      "value": [
+        [18.0, 15.333334]
+      ]
+    },
+    {
+      "key": "drop.fill",
+      "kind": "geometry",
+      "value": [
+        [11.666667, 17.0]
+      ]
+    },
+    {
+      "key": "exclamationmark.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "externaldrive.fill.badge.icloud",
+      "kind": "geometry",
+      "value": [
+        [25.0, 16.0]
+      ]
+    },
+    {
+      "key": "flame.fill",
+      "kind": "geometry",
+      "value": [
+        [14.0, 18.0]
+      ]
+    },
+    {
+      "key": "info.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "ladybug.fill",
+      "kind": "geometry",
+      "value": [
+        [19.0, 20.0]
+      ]
+    },
+    {
+      "key": "mountain.2.fill",
+      "kind": "geometry",
+      "value": [
+        [31.666668, 17.666668]
+      ]
+    },
+    {
+      "key": "pause.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "person.2.fill",
+      "kind": "geometry",
+      "value": [
+        [24.0, 16.333334]
+      ]
+    },
+    {
+      "key": "person.fill",
+      "kind": "geometry",
+      "value": [
+        [14.0, 15.0]
+      ]
+    },
+    {
+      "key": "photo.on.rectangle.angled.fill",
+      "kind": "geometry",
+      "value": [
+        [22.666668, 19.0]
+      ]
+    },
+    {
+      "key": "pin.fill",
+      "kind": "geometry",
+      "value": [
+        [13.0, 19.666668]
+      ]
+    },
+    {
+      "key": "play.circle.fill",
+      "kind": "geometry",
+      "value": [
+        [17.0, 17.0]
+      ]
+    },
+    {
+      "key": "poweroutlet.type.b.fill",
+      "kind": "geometry",
+      "value": [
+        [16.0, 15.333334]
+      ]
+    },
+    {
+      "key": "video.fill",
+      "kind": "geometry",
+      "value": [
+        [20.666668, 13.666667]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "649e4098c07b7022efa96a360f2735689f587207c9a99980bb23b1fc313bd27b"
+}
