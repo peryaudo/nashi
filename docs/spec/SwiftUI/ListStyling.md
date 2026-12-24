@@ -208,3 +208,8 @@ The probes are under `conformance/probes/SwiftUI/ListStyling/` and the holdout s
   others may not. A row with `Color.red.listRowSeparator(.hidden).opacity(0.5)` would settle what iOS does.
 - A footer and a header of the grouped or plain styles that is not yet built: the estimate of 17.5 is the header's.
 - Headers of the `.inset` style while scrolled: the target lets them scroll away.
+
+Added after the first review: the default font of a text footer (`conformance/probes/SwiftUI/SystemFont/list_footer_default_font`,
+public only); the order of `body` and `onAppear` with a header and no footer (`footer_appear_order`); `contentSize` before and after
+a footer below the viewport is built, inset grouped and grouped (`footer_grouped_style`); a row trait under `opacity`
+(`separator_hidden_all`); a header of the inset style while scrolled (`style_inset`).

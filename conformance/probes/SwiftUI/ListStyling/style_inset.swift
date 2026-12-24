@@ -230,4 +230,25 @@ func probe_SwiftUI_ListStyling_style_inset(_ r: Recorder) {
     present(List { sections(journal0) }.listStyle(.inset)) { window in
         report(r, "", window, journal0, scan: ["a", "c", "head1"])
     }
+    let long = Journal()
+    present(List {
+        Section {
+            ForEach(0..<20, id: \.self) { i in
+                Block(journal: long, name: "row" + String(100 + i), height: 30)
+            }
+        } header: {
+            Block(journal: long, name: "header", height: 30)
+        }
+    }.listStyle(.inset)) { window in
+        func keep(_ key: String) {
+            let watched = long.frames.filter { $0.key == "header" || $0.key == "row105" }.mapValues(numbers)
+            r.record(key + "Frames", watched, as: watched.isEmpty ? .value : .geometry)
+            recordScroll(r, key + "Scroll", window)
+        }
+        keep("rest")
+        guard let scroll = scrollViews(window).first else { return }
+        scroll.setContentOffset(CGPoint(x: 0, y: scroll.contentOffset.y + 120), animated: false)
+        settle(window)
+        keep("scrolled")
+    }
 }

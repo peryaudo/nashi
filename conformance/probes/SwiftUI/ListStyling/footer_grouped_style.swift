@@ -226,4 +226,31 @@ func probe_SwiftUI_ListStyling_footer_grouped_style(_ r: Recorder) {
     }.listStyle(.grouped)) { window in
         report(r, "", window, journal, column: 40)
     }
+    for (prefix, grouped) in [("unbuiltInset", false), ("unbuiltGrouped", true)] {
+        let far = Journal()
+        let list = List {
+            Section {
+                ForEach(0..<24, id: \.self) { i in
+                    Block(journal: far, name: "row" + String(100 + i), height: 20)
+                }
+            } footer: {
+                Block(journal: far, name: "footer", height: 60)
+            }
+        }
+        let inspect: (UIWindow) -> Void = { window in
+            r.record(prefix + "BuiltBefore", far.frames["footer"] != nil)
+            recordScroll(r, prefix + "Before", window)
+            guard let scroll = scrollViews(window).first else { return }
+            let bottom = scroll.contentSize.height - scroll.bounds.height + scroll.adjustedContentInset.bottom
+            scroll.setContentOffset(CGPoint(x: 0, y: bottom), animated: false)
+            settle(window)
+            r.record(prefix + "BuiltAfter", far.frames["footer"] != nil)
+            recordScroll(r, prefix + "After", window)
+        }
+        if grouped {
+            present(list.listStyle(.grouped), use: inspect)
+        } else {
+            present(list, use: inspect)
+        }
+    }
 }

@@ -231,4 +231,15 @@ func probe_SwiftUI_ListStyling_footer_appear_order(_ r: Recorder) {
     }) { window in
         r.record("events", journal.events)
     }
+    let headed = Journal()
+    present(List {
+        Section {
+            Logged(journal: headed, name: "first")
+            Logged(journal: headed, name: "second")
+        } header: {
+            Logged(journal: headed, name: "header")
+        }
+    }) { window in
+        r.record("headerOnlyEvents", headed.events)
+    }
 }

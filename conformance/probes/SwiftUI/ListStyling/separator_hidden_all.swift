@@ -218,4 +218,12 @@ func probe_SwiftUI_ListStyling_separator_hidden_all(_ r: Recorder) {
     }) { window in
         report(r, "", window, journal)
     }
+    let dimmed = Journal()
+    present(List {
+        Block(journal: dimmed, name: "a")
+        Block(journal: dimmed, name: "b").listRowSeparator(.hidden).opacity(0.5)
+        Block(journal: dimmed, name: "c")
+    }) { window in
+        report(r, "dimmed", window, dimmed)
+    }
 }
