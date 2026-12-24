@@ -146,8 +146,8 @@ extension EnvironmentValues {
 @MainActor internal func shapePaint(_ style: some ShapeStyle, operation: ShapeOperation, environment: EnvironmentValues) -> ShapePaint? {
     let erased = style as? AnyShapeStyle
     let base: any ShapeStyle = erased?.base ?? style
-    if let color = base as? Color {
-        return ShapePaint(operation: operation, color: color.color.map(environment.resolved))
+    if let color = Color(style: base) {
+        return ShapePaint(operation: operation, color: environment.resolved(color.uiColor))
     }
     if case let .gradient(paint) = ForegroundPaint.gradient(of: base) {
         return ShapePaint(operation: operation, color: nil, gradient: ResolvedGradient(paint, environment: environment))
@@ -204,7 +204,6 @@ extension StyleLayoutView {
             LayeredLayoutView(content: content, background: layer, alignment: .center, inFront: inFront)
                 .layout(engine: engine, node: node, environment: environment, revision: revision)
         }
-        if let color = style as? Color { return layered(color.ignoresSafeArea(edges: edges)) }
         guard let paint = shapePaint(style, operation: .fill(FillStyle()), environment: environment) else { nashiUnimplemented(api) }
         if let gradient = paint.gradient { return layered(GradientBackdrop(paint: gradient.paint, edges: edges)) }
         guard let color = paint.color else { nashiUnimplemented(api) }

@@ -81,7 +81,7 @@ The pages describe a later SDK than the pinned oracle.
 
 ## Unspecified: confirm with a probe
 
-Probes use colors made from a `UIColor`, `Color.black`, `Color.white` or `Color.clear`: the other color names stop on the target ([gaps](../../known-gaps/SwiftUI/Gradients.md)).
+Probes use colors made from a `UIColor`, `Color.black`, `Color.white` or `Color.clear`. A stop of any other `Color` is resolved as [Color](Color.md) draws it.
 Each point names the inputs that tell the answers apart; "Oracle observations" gives the answers found so far.
 
 Values
@@ -223,8 +223,7 @@ radii, the area has the color at 1 (U14).
 
 ## Ended the process
 
-A drawn gradient traps on a stop location, a mapped point, a radius or a color component that is not finite, on a negative radius, and on a stop color without
-a resolution (`Color.red`).
+A drawn gradient traps on a stop location, a mapped point, a radius or a color component that is not finite and on a negative radius.
 
 ## Not probed
 

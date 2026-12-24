@@ -16,10 +16,8 @@ internal nonisolated struct ResolvedGradient {
         var resolved = paint
         var last = -CGFloat.infinity
         stops = paint.stops.indices.map { index in
-            guard let color = paint.stops[index].color.color, paint.stops[index].location.isFinite else {
-                nashiUnimplemented("Gradient.Stop")
-            }
-            let look = environment.resolved(color)
+            guard paint.stops[index].location.isFinite else { nashiUnimplemented("Gradient.Stop") }
+            let look = environment.resolved(paint.stops[index].color.uiColor)
             resolved.stops[index].color = Color(look)
             var (r, g, b, a): (CGFloat, CGFloat, CGFloat, CGFloat) = (0, 0, 0, 0)
             guard look.getRed(&r, green: &g, blue: &b, alpha: &a), [r, g, b, a].allSatisfy(\.isFinite) else {

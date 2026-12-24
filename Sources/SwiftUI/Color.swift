@@ -303,8 +303,8 @@ extension Color {
     }
 }
 
-/// Only the color space that `Color.mix(with:by:in:)` names.
-@frozen public struct Gradient {
+/// The color space that `Color.mix(with:by:in:)` names.
+extension Gradient {
     public struct ColorSpace: Hashable, Sendable {
         internal let isPerceptual: Bool
 

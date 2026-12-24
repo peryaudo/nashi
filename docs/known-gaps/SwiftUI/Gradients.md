@@ -77,14 +77,9 @@ differs by them too. A rule for the capture's resampling would settle both; it c
 ## Beside the goal
 
 - `Gradient` as a `ShapeStyle` itself, and its conformance to `ScaleRange` of Charts.
-- `Gradient.colorSpace(_:)`, `Gradient.ColorSpace`, `AnyGradient`, `Color.gradient`, and the `linearGradient` and `radialGradient` forms that take an `AnyGradient`.
+- `Gradient.colorSpace(_:)`, `AnyGradient`, `Color.gradient`, and the `linearGradient` and `radialGradient` forms that take an `AnyGradient`.
 - `AngularGradient`, `EllipticalGradient`, `MeshGradient`, the conic and elliptical members of `ShapeStyle`, materials, `ImagePaint`.
 - `ShapeStyle.in(_:)`, `opacity(_:)`, `blendMode(_:)`, `shadow(_:)`, `resolve(in:)` and custom styles that implement it, and `body` of a `ShapeStyle` other than the two gradients.
 - `UnitPoint`'s conformances to `Animatable`, `Encodable` and `Decodable`. Nothing of a gradient is animated.
 - Hierarchical levels below the first of a gradient (`.secondary` over a gradient foreground).
 - `foregroundColor(_:)` takes colors only.
-
-## Traps on the target
-
-- `Color.red` has no resolution, and `blue`, `green`, `orange` and the other system color names are declared and trap, also as stops of a gradient
-  ([Shapes](Shapes.md)).
