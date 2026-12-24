@@ -183,4 +183,14 @@ func probe_SwiftUI_TextFields_field_system_font(_ r: Recorder) {
         .textFieldStyle(.roundedBorder).measured(prompted, "rounded").frame(width: 300), testFont: false)
     read(r, "prompted", stage)
     r.record("promptedFrames", prompted.frames, as: .geometry)
+    let hidden = Journal()
+    hidden.second = "pw"
+    stage.mount(VStack(spacing: 12) {
+        SecureField("Password", text: hidden.binding).measured(hidden, "plainEmpty")
+        SecureField("Password", text: hidden.other).measured(hidden, "plainFilled")
+        SecureField("Password", text: hidden.binding).textFieldStyle(.roundedBorder).measured(hidden, "roundedEmpty")
+        SecureField("Password", text: hidden.other).textFieldStyle(.roundedBorder).measured(hidden, "roundedFilled")
+    }.frame(width: 300), testFont: false)
+    read(r, "secure", stage)
+    r.record("secureFrames", hidden.frames, as: .geometry)
 }
