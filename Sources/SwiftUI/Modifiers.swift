@@ -278,11 +278,18 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 if container, edges.contains(.trailing), rect.maxX >= bounds.maxX - safe.right {
                     expanded.size.width = bounds.maxX - expanded.minX
                 }
-                // A view takes the larger area in the dimensions it grows in, and stays where it is in the others.
+                // A view takes the larger area in the dimensions it grows in or that only the
+                // larger area holds, and stays where it is in the others.
+                // SwiftUI/TextContents/attributed_line_patterns, SwiftUI/Layout/ignored_safe_area_low_window.
                 let size = child.size(expanded.size)
                 let resting = child.size(rect.size)
-                let x = size.width == resting.width ? rect.midX : expanded.midX
-                let y = size.height == resting.height ? rect.midY : expanded.midY
+                func stays(_ length: CGFloat, _ before: CGFloat, safe: CGFloat, larger: CGFloat) -> Bool {
+                    length == before && (length <= safe || length > larger)
+                }
+                let x = stays(size.width, resting.width, safe: bounds.width - safe.left - safe.right, larger: expanded.width)
+                    ? rect.midX : expanded.midX
+                let y = stays(size.height, resting.height, safe: bounds.height - safe.top - safe.bottom, larger: expanded.height)
+                    ? rect.midY : expanded.midY
                 return child.render(in: CGRect(x: x - size.width / 2, y: y - size.height / 2, width: size.width, height: size.height))
             }).withBaselines(of: child).keepingListTraits(of: child)
         }

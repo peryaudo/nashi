@@ -249,8 +249,9 @@ Remaining observations include explicit format specifiers for Bool and Character
   line strictly narrower, even when the moved word is narrower than the last one. Punctuation that stands apart is not a second word.
   Three or more lines stay as they break, and so do two words on the last line. `wrap_short_end_spaced_mark`,
   `wrap_short_end_wider_word` and `wrap_short_end_two_words` show the three cases in two and three lines; `wrap_words`,
-  `wrapped_alignment`, `lookup_positional` and `SwiftUI/FormParts/unavailable_search_spaces_and_quotes` agree. The alignment-dependent
-  width is open.
+  `wrapped_alignment`, `lookup_positional` and `SwiftUI/FormParts/unavailable_search_spaces_and_quotes` agree.
+  `SwiftUI/TextContents/sum_wrapping` also has a short last word staying alone in a text of more lines, and a width that is not
+  more than the proposal when only trailing space passes it. The alignment-dependent width is open.
 
 - The target measures a custom face with the same HarfBuzz font backend as UIKit and CoreText. When a cluster is absent it tries the configured system face. This matters for the French numeric grouping character; the target reports 222.333333 points for the French sample and the oracle 246.333333. The original `number_locale` oracle record does not establish its fallback face. The refreshed record uses the verbatim controls described below.
 

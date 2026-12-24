@@ -117,7 +117,14 @@ Probe names are under `SwiftUI/TextContents/`.
 - U14: the attribute's font wins; `bold()` and `fontWeight` of the text reach a run with its own font (`attributed_font_precedence`, `attributed_weight_on_own_font`).
 - U15: a line is as high as the greatest ascent and descent of its runs, a baseline offset counted (`attributed_line_metrics`).
 - U16: `kern` and `tracking` add to every character, the last too; `tracking` replaces `kern` (`attributed_kern_and_tracking`).
-- U17 (in part): emphasis is the italic face, strong emphasis the bold one, code a fixed-width face (`markdown_emphasis`).
+- U17 (in part): emphasis is the italic face, strong emphasis the bold one, code a fixed-width face (`markdown_emphasis`). In a registered font a code run has the metrics of
+  Menlo at the font's size (at 20 points ascender 18.564453, descender 4.716797, advance 12.041016); in the system font it is the system monospaced face
+  (`attributed_intent_emphasis`, `markdown_emphasis`). The target lays a code run out with Menlo's metrics and draws its glyphs with its own monospaced face.
+- A character a registered font lacks, U+202F before PM in BIZUDGothic, comes from Menlo and takes its advance (`CoreText/Typesetter/fallback_narrow_no_break_space`,
+  `date_style_time_forms`); the target adds that advance for U+202F only, and other fallbacks keep the face Nashi finds.
+- U22 (in part): at 40 points in LiberationSans an underline is the rows 39 to 41, and at 20 points row 20. A pattern repeats from the line's start in units of the
+  thickness rounded to a pixel: dot 3 on 3 off, dash 10 and 5, dash-dot 10, 3, 3, 3, dash-dot-dot 10, 3, 3, 3, 3, 3 (`attributed_line_patterns`); spaces alone take no line.
+  The target centers an underline its thickness below the font's offset and starts it on a whole point, which gives those rows (`attributed_underline_line`).
 - U23: the names are `SwiftUI.` with `Font`, `ForegroundColor`, `BackgroundColor`, `StrikethroughStyle`, `UnderlineStyle`, `Kern`, `Tracking`, `BaselineOffset`
   (`attribute_names`, `attribute_values_read_back`).
 - `Text.LineStyle(nsUnderlineStyle:)` is nil for no bits and with the thick, double or by-word bit; a pattern without the single bit and bits it does not name make a
@@ -127,7 +134,8 @@ Probe names are under `SwiftUI/TextContents/`.
   marks stand as written, entities are read, white space is kept; a bare URL or address takes no other size; only the key or translation is read as Markdown, never an
   argument, a `String` variable or `verbatim:` (`markdown_*`).
 - U30: what a part sets wins over the whole's (`nested_style_precedence`, `sum_foreground_colors`).
-- U33: a sum wraps and kerns as the one string (`sum_wrapping`).
+- U33: a sum wraps and kerns as the one string (`sum_wrapping`): words fill each line in turn, a short last word stays alone after two or more full lines, and the width
+  is not more than the proposal when only a line's trailing space passes it.
 
 ## Unspecified: confirm with a probe
 
@@ -197,9 +205,8 @@ takes the general forms from the locale data of ICU and Foundation, and the prob
 
 ## Not probed
 
-- Whether a bare URL or address is made a link (it has the size of plain text either way); the target makes none. The patterns of a line; the target traps where one
-  would be drawn. Weeks in `relative` and `offset`; the target counts days. Where the underline and strikethrough lie at sizes other than 40 points; the target takes the
-  font's underline metrics, and half the x-height for a strikethrough.
+- Whether a bare URL or address is made a link (it has the size of plain text either way); the target makes none. Weeks in `relative` and `offset`; the target counts days. Where the underline and strikethrough lie in other fonts and at sizes other than 20 and 40
+  points; the target takes the font's underline metrics, and half the x-height for a strikethrough. A character other than U+202F that a registered font lacks.
 - A probe runs in a host window without an accessibility client, so no probe reads a label (U35, U37). The public probes learn a string by the size of the text against
   candidate strings, and read it from the title of a navigation bar given `navigationTitle("\(text)")`. The labels under a client need a standalone app recording.
 - A tap on a link and the call of `openURL` (U18): a probe cannot send a touch.

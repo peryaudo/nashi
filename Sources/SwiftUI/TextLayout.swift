@@ -116,7 +116,8 @@ extension Text {
             remaining = remaining[end...]
         }
         // Two lines with one word on the second take the word before it down, if that narrows the
-        // widest line (SwiftUI/Text memo, "Short final words").
+        // widest line (SwiftUI/Text memo, "Short final words"). Longer texts keep their breaks
+        // (SwiftUI/TextContents/sum_wrapping).
         if wrapped.count == 2, loneWord(wrapped[1]) != nil {
             let words = wrapped[0].split(whereSeparator: \.isWhitespace)
             if words.count >= 2, let word = words.last {
@@ -138,12 +139,9 @@ extension Text {
         let scale = UIScreen.main.scale
         func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
         guard !text.isEmpty else { return (CGSize(width: 0, height: 14), [], font, false, []) }
-        func advance(_ text: String, in face: FontFace) -> CGFloat {
-            face.measure(text, member: "Text glyph measurement").0 * font.pointSize / CGFloat(face.units)
-        }
         func widthWithFallback(_ text: String) -> CGFloat {
             guard let runs = runs(text, font: font, face: face) else { nashiUnimplemented("Text glyph fallback") }
-            return runs.reduce(0) { $0 + advance($1.text, in: $1.face) }
+            return runs.reduce(0) { $0 + Text.advance(of: $1, asked: face, font: font) }
         }
         func width(_ line: String) -> CGFloat {
             let segments = line.split(separator: "\t", omittingEmptySubsequences: false)
@@ -180,8 +178,7 @@ extension Text {
         let frames = alignedLineFrames(Array(widths.prefix(count)), lineHeight: stack.step,
                                        alignment: alignment, direction: direction)
             .map { CGRect(x: $0.minX, y: rounded($0.minY), width: $0.width, height: rounded(stack.lineHeight)) }
-        // A breaking space does not take a text past its proposal (SwiftUI/TextModifiers/line_limit_wrapping_text).
-        let boundsWidth = min(frames.map(\.maxX).max() ?? 0, limit)
+        let boundsWidth = boundedWidth(frames, widths: widths.prefix(count).map(\.visible), limit: limit, cut: truncated)
         return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(modifiers.height(of: count, in: stack, font: font))),
                 Array(zip(lines, frames)), font, truncated, widths.prefix(count).map(\.visible))
     }
@@ -237,11 +234,20 @@ extension Text {
                     let drawn = run.face.spacedOutlines(run.text, spacing: modifiers.kerning / ratio, member: "Text glyph outlines")
                     if filled { nashiFillGlyphOutlines(context, drawn.commands) }
                     context.restoreGState()
-                    x += drawn.advance * ratio
+                    // What a fallback character advances beyond its own face, beside any kerning.
+                    let fallback = Text.advance(of: run, asked: face, font: font)
+                        - run.face.measure(run.text, member: "Text glyph outlines").0 * ratio
+                    x += drawn.advance * ratio + fallback
                 }
             }
             afterLine(row, frame, start)
         }
+    }
+
+    /// The width of lines in these frames: a breaking space does not take a text past its proposal
+    /// (SwiftUI/TextModifiers/line_limit_wrapping_text, SwiftUI/TextContents/sum_wrapping).
+    internal static func boundedWidth(_ frames: [CGRect], widths: [CGFloat], limit: CGFloat, cut: Bool) -> CGFloat {
+        min(frames.map(\.maxX).max() ?? 0, limit)
     }
 
     internal static func alignedLineFrames(_ widths: [(full: CGFloat, visible: CGFloat)], lineHeight: CGFloat,

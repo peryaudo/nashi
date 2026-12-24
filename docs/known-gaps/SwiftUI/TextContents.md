@@ -17,7 +17,7 @@ target. "Declared" here means that it traps when used.
 - The coding conformances (`DecodableAttributedStringKey`, `EncodableAttributedStringKey`) of the SwiftUI keys: an attributed string that holds them is not coded.
 - `AttributedString(markdown:)` and its options are Foundation's and trap ([AttributedString](../../spec/Foundation/AttributedString.md), "Markdown").
 
-- Line styles with a pattern trap where a line would be drawn. A gradient over text with a colored part traps.
+- A line style whose pattern is none of the five traps where it would be drawn. A gradient over text with a colored part traps.
 - A bare URL or e-mail address in a literal is not made a link.
 - A tap on a link traps as `OpenURLAction.callAsFunction(_:)`; `openURL` and `OpenURLAction` are not declared.
 
@@ -33,22 +33,19 @@ All are public probes under `conformance/probes/SwiftUI/TextContents/`.
 | `format_date_zone`, `date_style_zone` | `EnvironmentValues.timeZone` |
 | `markdown_in_button_and_label` | `Label`, and the title initializers of `Button` for these arguments |
 
-### Differences
+| `attributed_uikit_attributes`, `attributed_paragraph_style` | UIKit's font, background and paragraph style attributes of a bridged `NSAttributedString` show | `AttributedString(NSAttributedString)` keeps Foundation's attributes only | UIKit's attribute scope (Foundation's and UIKit's areas) |
 
-| Probe | Oracle | Target | What could settle it |
-|---|---|---|---|
-| `attributed_background_area`, `attributed_strikethrough_line`, `attributed_underline_line` | in a window 36 points high nothing is drawn; in one 60 high the rows 0 to 41 of two lines | content stands half the window's height lower: a window lower than the top safe area is laid out differently (the hosting view's safe area, not this area's) | the same pixels in windows at least 96 points high; the frames of content that ignores the safe area in low windows |
-| `attributed_uikit_attributes`, `attributed_paragraph_style` | UIKit's font and background attributes of a bridged `NSAttributedString` show | `AttributedString(NSAttributedString)` keeps Foundation's attributes only; UIKit's scope is not declared. Both probes also draw in low windows (above) | the UIKit attribute scope (Foundation's and UIKit's areas) |
-| `format_number_locale`, `date_style_time_forms`, `date_style_interpolation_key` | U+202F in BIZUDGothic at 20 points advances 12.33 | 4.33, from the system face Nashi falls back to | the face and advance the oracle uses for characters a registered font lacks |
-| `markdown_emphasis` (`code.0` alone) | a code run in LiberationSans at 20 points is 23.33 high | 24, the system monospaced face; the target has no face with the recorded metrics | the name, ascender, descender, leading and advance of the font of a code run |
-| `sum_wrapping` (`width60`, `width110`) | widths 60 and 110, the proposals, for the sum and the one string alike | 58 and 80.33, for both alike: the target moves a word down to a short last line, and does not clamp a line's trailing space ([Text](Text.md) gap on wrapping) | the lines of three and more words of different widths under a narrow proposal |
+### Single pixels (PROMPT.md §7.6, "Single pixels in a line of an app")
 
-### Recordings asked for and not yet answered
+Sizes, line breaks and the runs of color match. These differ only where an edge is antialiased.
 
-The oracle has not recorded these since the probes changed: the pixel records of the probes above in windows 96 points high; the line strings of narrow wrapped texts
-(`sum_wrapping`); the metrics of a code run and of candidate faces (`attributed_intent_emphasis`, which waits for `InlinePresentationIntent`); the rows of each line
-pattern (`attributed_line_patterns`); U+202F (`CoreText/Typesetter/fallback_narrow_no_break_space`); and content ignoring the safe area in low windows
-(`SwiftUI/Layout/ignored_safe_area_low_window`).
+| Probe | Largest difference |
+|---|---|
+| `attributed_background_area` | a background ends one column further (77 against 76) |
+| `attributed_line_patterns` | a dash of `dash` and of `dashDotDot` starts one column later |
+| `attributed_underline_line` | the alpha of the line's row at 20 points is 1.0 against 0.921569 |
+| `attributed_strikethrough_line` | the alpha of the line's middle row is 0.509804 against 0.709804 |
+| `sum_wrapping` | the rows where two lines' backgrounds meet blend differently, so a line is first seen one row later or earlier; a word's edge differs by one column |
 
 ## Cannot be observed
 

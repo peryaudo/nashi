@@ -512,12 +512,51 @@ extension Text {
     }
 }
 
+// MARK: - Menlo
+
+/// The metrics of Menlo-Regular per point, which iOS gives code in a font of its own and U+202F
+/// where a named face lacks it (CoreText/Typesetter/fallback_narrow_no_break_space,
+/// TextContents/attributed_intent_emphasis). Nashi has no such face and draws with its monospaced one.
+private enum Menlo {
+    static let ascender: CGFloat = 1901.0 / 2048
+    static let descender: CGFloat = 483.0 / 2048
+    static let advance: CGFloat = 1233.0 / 2048
+}
+
+extension Text {
+    /// How far a fallback run of a text asked for in `face` reaches.
+    static func advance(of run: (face: FontFace, text: String), asked face: FontFace, font: UIFont) -> CGFloat {
+        func measured(_ text: String) -> CGFloat {
+            run.face.measure(text, member: "Text glyph measurement").0 * font.pointSize / CGFloat(run.face.units)
+        }
+        var length = measured(run.text)
+        let narrow = run.text.unicodeScalars.count { $0 == "\u{202F}" }
+        if narrow > 0 && run.face !== face && !font.fontName.hasPrefix("NashiSystem") {
+            length += CGFloat(narrow) * (Menlo.advance * font.pointSize - measured("\u{202F}"))
+        }
+        return length
+    }
+}
+
 // MARK: - Styled runs
 
 private struct Decoration: Equatable {
     var color: UIColor
-    // Whether it is a plain line; a pattern traps where one would be drawn.
-    var solid: Bool
+    // An `NSUnderlineStyle`'s bits.
+    var bits: Int
+
+    /// The lengths of a line's dashes and gaps in turn, in units of its thickness to the pixel
+    /// (TextContents/attributed_line_patterns); none for a solid line.
+    var pattern: [CGFloat] {
+        switch bits & ~NSUnderlineStyle.single.rawValue {
+        case 0: []
+        case NSUnderlineStyle.patternDot.rawValue: [3, 3]
+        case NSUnderlineStyle.patternDash.rawValue: [10, 5]
+        case NSUnderlineStyle.patternDashDot.rawValue: [10, 3, 3, 3]
+        case NSUnderlineStyle.patternDashDotDot.rawValue: [10, 3, 3, 3, 3, 3]
+        default: nashiUnimplemented("Text.LineStyle.init(nsUnderlineStyle:)")
+        }
+    }
 }
 
 /// A stretch of a text in one style.
@@ -534,10 +573,15 @@ private struct StyledRun {
     // What each character adds to the line's length.
     var spacing: CGFloat = 0
     var baselineOffset: CGFloat = 0
+    // The font's vertical metrics, or those it stands in for.
+    var ascender: CGFloat
+    var lineHeight: CGFloat
+    var step: CGFloat
 
     /// Runs that shape as one, so that kerning joins across a change of color.
     func shapes(as other: StyledRun) -> Bool {
         font == other.font && face === other.face && spacing == other.spacing && baselineOffset == other.baselineOffset
+            && ascender == other.ascender
     }
 
     var plain: Bool {
@@ -550,8 +594,7 @@ private struct StyledRun {
 private func decoration(_ style: Text.LineStyle?, color: UIColor, environment: EnvironmentValues) -> Decoration? {
     // A pattern without a line style underlines nothing.
     guard let style, style.bits & 0xF != 0 else { return nil }
-    return Decoration(color: style.color.map { environment.resolved($0.uiColor) } ?? color,
-                      solid: style.bits == NSUnderlineStyle.single.rawValue)
+    return Decoration(color: style.color.map { environment.resolved($0.uiColor) } ?? color, bits: style.bits)
 }
 
 extension TextPart {
@@ -559,8 +602,11 @@ extension TextPart {
         let base = attributeFont ?? (font ?? environment.font) ?? (environment[ListHeaderKey.self] ? .headline : .body)
         let styling = styling.over(environment.textStyling)
         var resolved = styling.applied(to: base, weight: weight).resolved(environment.sizeCategory)
-        // Code takes a fixed-width face; one that has it already keeps it.
+        // Code takes a fixed-width face; one that has it already keeps it. The system font's is its
+        // monospaced design, another font's is Menlo.
+        var menlo = false
         if code && !resolved.face.hasFixedLatinAdvance {
+            menlo = !resolved.font.fontName.hasPrefix("NashiSystem")
             let monospaced = Font.system(size: resolved.font.pointSize, design: .monospaced)
             resolved = styling.applied(to: monospaced, weight: weight).resolved(environment.sizeCategory)
         }
@@ -574,7 +620,8 @@ extension TextPart {
         } else {
             shown = environment.textMaskColor(own: paint)
         }
-        var run = StyledRun(string: string, font: resolved.font, face: resolved.face, color: shown)
+        var run = StyledRun(string: string, font: resolved.font, face: resolved.face, color: shown,
+                            ascender: resolved.font.ascender, lineHeight: resolved.font.lineHeight, step: lineStep(resolved.font))
         run.ownColor = color != nil || link
         run.link = link
         run.background = background.map { environment.resolved($0.uiColor) }
@@ -583,6 +630,13 @@ extension TextPart {
         // Tracking replaces kerning where both are set (attributed_kern_and_tracking).
         run.spacing = tracking ?? kern ?? 0
         run.baselineOffset = baselineOffset ?? 0
+        if menlo {
+            let size = run.font.pointSize
+            run.spacing += Menlo.advance * size - run.face.measure(" ", member: "Text glyph measurement").0 * run.scale
+            run.ascender = Menlo.ascender * size
+            run.lineHeight = (Menlo.ascender + Menlo.descender) * size
+            run.step = run.lineHeight
+        }
         guard run.spacing.isFinite, run.baselineOffset.isFinite else { nashiUnimplemented("Text with a non-finite kern or offset") }
         return run
     }
@@ -622,8 +676,7 @@ private func slice(_ runs: [StyledRun], _ range: Range<Int>) -> [StyledRun] {
                 nashiUnimplemented("Text glyph fallback")
             }
             for fallback in fallbacks {
-                length += fallback.face.measure(fallback.text, member: "Text glyph measurement").0
-                    * shaped.font.pointSize / CGFloat(fallback.face.units)
+                length += Text.advance(of: fallback, asked: shaped.face, font: shaped.font)
             }
             length += shaped.spacing * CGFloat(segment.count)
         }
@@ -635,6 +688,8 @@ private struct StyledLine {
     var runs: [StyledRun]
     var frame: CGRect
     var ascent: CGFloat
+    // Where a background color lies: the line's edges before they are rounded to pixels.
+    var area: (top: CGFloat, height: CGFloat)
 }
 
 private struct StyledLayout {
@@ -666,9 +721,9 @@ private struct StyledLayout {
     }
     func metrics(_ runs: [StyledRun], _ style: StyledRun) -> (ascent: CGFloat, height: CGFloat, step: CGFloat) {
         let all = runs.isEmpty ? [style] : runs
-        let ascent = all.map { $0.font.ascender + $0.baselineOffset }.max()!
-        let descent = all.map { $0.font.lineHeight - $0.font.ascender - $0.baselineOffset }.max()!
-        let leading = all.map { lineStep($0.font) - $0.font.lineHeight }.max()!
+        let ascent = all.map { $0.ascender + $0.baselineOffset }.max()!
+        let descent = all.map { $0.lineHeight - $0.ascender - $0.baselineOffset }.max()!
+        let leading = all.map { $0.step - $0.lineHeight }.max()!
         return (ascent, ascent + descent, ascent + descent + leading)
     }
     var placed: [(top: CGFloat, ascent: CGFloat, height: CGFloat)] = []
@@ -714,9 +769,9 @@ private struct StyledLayout {
     let result = shown.indices.map { index in
         StyledLine(runs: shown[index], frame: CGRect(x: aligned[index].minX, y: rounded(placed[index].top),
                                                      width: aligned[index].width, height: rounded(placed[index].height)),
-                   ascent: placed[index].ascent)
+                   ascent: placed[index].ascent, area: (placed[index].top, placed[index].height))
     }
-    let width = min(result.map(\.frame.maxX).max() ?? 0, truncated ? limit : .greatestFiniteMagnitude)
+    let width = Text.boundedWidth(result.map(\.frame), widths: widths.map(\.visible), limit: limit, cut: truncated)
     let height = placed.last.map { $0.top + $0.height } ?? 0
     return StyledLayout(size: CGSize(width: limit == 0 ? 0 : rounded(width), height: rounded(height)), lines: result)
 }
@@ -760,7 +815,8 @@ private func trimmed(_ runs: [StyledRun]) -> [StyledRun] {
         for span in spans {
             guard let background = span.run.background else { continue }
             context.setFillColor(background.cgColor)
-            context.fill(CGRect(x: start + span.from, y: top - line.frame.height, width: span.to - span.from, height: line.frame.height))
+            context.fill(CGRect(x: start + span.from, y: visible.height + (visible.minY - rect.minY) - line.area.top - line.area.height,
+                                width: span.to - span.from, height: line.area.height))
         }
         for (index, span) in spans.enumerated() {
             context.setFillColor(span.run.color.cgColor)
@@ -776,15 +832,36 @@ private func trimmed(_ runs: [StyledRun]) -> [StyledRun] {
                 nashiUnimplemented("Text.LineStyle for a font without underline metrics")
             }
             let thickness = units * run.scale
-            func rule(_ decoration: Decoration?, centeredAt y: CGFloat) {
+            func rule(_ decoration: Decoration?, top y: CGFloat) {
                 guard let decoration else { return }
-                guard decoration.solid else { nashiUnimplemented("Text.LineStyle.Pattern") }
                 context.setFillColor(decoration.color.cgColor)
-                context.fill(CGRect(x: start + span.from, y: baseline + run.baselineOffset + y - thickness / 2,
-                                    width: length, height: thickness))
+                let bottom = y - thickness
+                func fill(_ from: CGFloat, _ to: CGFloat) {
+                    let low = max(from, span.from), high = min(to, span.from + length)
+                    if low < high { context.fill(CGRect(x: start + low, y: bottom, width: high - low, height: thickness)) }
+                }
+                let pattern = decoration.pattern
+                let unit = (thickness * scale).rounded() / scale
+                guard !pattern.isEmpty, unit > 0 else {
+                    fill(span.from, span.from + length)
+                    return
+                }
+                // A pattern starts where its line does, and goes on across runs.
+                var x = (span.from / (pattern.reduce(0, +) * unit)).rounded(.down) * pattern.reduce(0, +) * unit
+                while x < span.from + length {
+                    for (index, units) in pattern.enumerated() {
+                        if index.isMultiple(of: 2) { fill(x, x + units * unit) }
+                        x += units * unit
+                    }
+                }
             }
-            rule(run.underline, centeredAt: -abs(position * run.scale))
-            rule(run.strikethrough, centeredAt: run.font.xHeight / 2)
+            let shifted = baseline + run.baselineOffset
+            // An underline is centered its thickness below the font's offset and starts on a whole point
+            // (TextContents/attributed_underline_line, attributed_line_patterns).
+            let under = shifted - abs(position * run.scale) - thickness / 2
+            // `shifted` and `under` count up from the image's bottom, so a whole point is counted from its top.
+            rule(run.underline, top: visible.height - (visible.height - under).rounded(.up))
+            rule(run.strikethrough, top: shifted + run.font.xHeight / 2 + thickness / 2)
         }
     }
     guard let image = context.makeImage() else { return nil }
@@ -817,7 +894,7 @@ private func trimmed(_ runs: [StyledRun]) -> [StyledRun] {
             context.scaleBy(x: ratio, y: ratio)
             nashiFillGlyphOutlines(context, fallback.face.outlines(fallback.text))
             context.restoreGState()
-            x += fallback.face.measure(fallback.text, member: "Text glyph outlines").0 * ratio
+            x += Text.advance(of: fallback, asked: run.face, font: run.font)
         }
         piece.string = string
         drawn.append(piece)

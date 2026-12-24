@@ -22,10 +22,9 @@ HANG_LIMIT = 600
 PAGES = [2] + list(range(4, 31))
 
 # What the target reads in place of the recording, by page and element:
-# the representable view it lacks, the symbol image it lacks, and markdown a `Text` keeps.
+# the representable view it lacks and the symbol image it lacks.
 DIFFERENCES = {
     (6, 13): (None, None, 4),
-    (9, 8): ("**markdown**", None, 64),
     (16, 10): (None, None, 0),
 }
 
