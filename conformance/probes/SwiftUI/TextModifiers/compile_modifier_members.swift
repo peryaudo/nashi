@@ -23,6 +23,10 @@ let reference = {
     let _: [Text.LineStyle.Pattern] = [.solid, .dot, .dash, .dashDot, .dashDotDot]
     let _: [Text.Case] = [.uppercase, .lowercase]
     let _: [Text.TruncationMode] = [.head, .middle, .tail]
+    let enabled: EnabledTextSelectability = .enabled
+    let disabled: DisabledTextSelectability = .disabled
+    let selectabilities: [any TextSelectability.Type] = [type(of: enabled), type(of: disabled)]
+    let _: [Bool] = selectabilities.map { $0.allowsSelection }
 }
 _ = reference
 r.record("compiles", true)

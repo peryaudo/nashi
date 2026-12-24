@@ -36520,7 +36520,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/textselectability",
       "area": "SwiftUI/TextModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members",
       "membersTranscribed": true
     },
     {
@@ -36537,7 +36537,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/textselectability/allowsselection",
       "area": "SwiftUI/TextModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members"
     },
     {
       "name": "TextSelectability.enabled",
@@ -36554,7 +36554,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/textselectability/enabled",
       "area": "SwiftUI/TextModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members"
     },
     {
       "name": "EnabledTextSelectability",
@@ -36570,7 +36570,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/enabledtextselectability",
       "area": "SwiftUI/TextModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members",
       "membersTranscribed": true
     },
     {
@@ -36587,7 +36587,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/enabledtextselectability",
       "area": "SwiftUI/TextModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members"
     },
     {
       "name": "EnabledTextSelectability.allowsSelection",
@@ -36603,7 +36603,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/textselectability/allowsselection",
       "area": "SwiftUI/TextModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members"
     },
     {
       "name": "TextSelectability.disabled",
@@ -36620,7 +36620,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/textselectability/disabled",
       "area": "SwiftUI/TextModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members"
     },
     {
       "name": "DisabledTextSelectability",
@@ -36636,7 +36636,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/disabledtextselectability",
       "area": "SwiftUI/TextModifiers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members",
       "membersTranscribed": true
     },
     {
@@ -36653,7 +36653,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/disabledtextselectability",
       "area": "SwiftUI/TextModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members"
     },
     {
       "name": "DisabledTextSelectability.allowsSelection",
@@ -36669,7 +36669,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/textselectability/allowsselection",
       "area": "SwiftUI/TextModifiers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members"
     }
   ]
 }
