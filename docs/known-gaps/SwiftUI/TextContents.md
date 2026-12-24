@@ -19,6 +19,7 @@ target. "Declared" here means that it traps when used.
 
 - Line styles with a pattern trap where a line would be drawn. A gradient over text with a colored part traps.
 - A bare URL or e-mail address in a literal is not made a link.
+- A tap on a link traps as `OpenURLAction.callAsFunction(_:)`; `openURL` and `OpenURLAction` are not declared.
 
 ## Probes left failing
 

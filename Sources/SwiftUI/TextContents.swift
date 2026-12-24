@@ -527,6 +527,7 @@ private struct StyledRun {
     var face: FontFace
     var color: UIColor
     var ownColor = false
+    var link = false
     var background: UIColor? = nil
     var underline: Decoration? = nil
     var strikethrough: Decoration? = nil
@@ -575,6 +576,7 @@ extension TextPart {
         }
         var run = StyledRun(string: string, font: resolved.font, face: resolved.face, color: shown)
         run.ownColor = color != nil || link
+        run.link = link
         run.background = background.map { environment.resolved($0.uiColor) }
         run.underline = decoration(underline, color: shown, environment: environment)
         run.strikethrough = decoration(strikethrough, color: shown, environment: environment)
@@ -719,6 +721,16 @@ private struct StyledLayout {
     return StyledLayout(size: CGSize(width: limit == 0 ? 0 : rounded(width), height: rounded(height)), lines: result)
 }
 
+/// Where the links of a layout lie, from the text's origin.
+@MainActor private func linkAreas(_ layout: StyledLayout) -> [CGRect] {
+    layout.lines.flatMap { line in
+        line.runs.indices.filter { line.runs[$0].link }.map { index in
+            let from = advance(Array(line.runs[..<index])), to = advance(Array(line.runs[...index]))
+            return CGRect(x: line.frame.minX + from, y: line.frame.minY, width: to - from, height: line.frame.height)
+        }
+    }
+}
+
 /// The runs without the white space they end in, which takes no line under or through it.
 private func trimmed(_ runs: [StyledRun]) -> [StyledRun] {
     var runs = runs
@@ -840,6 +852,13 @@ extension ViewEngine {
             guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
             if !content.isEmpty { self.recordRowTextFrame?(rect) }
             self.accessibility.text(content, enabled: environment.isEnabled, in: rect)
+            // Opening a link needs `openURL`, which is not declared. A button takes the taps of its label.
+            if environment.isEnabled && !environment.isButtonLabel && runs.contains(where: \.link) {
+                for area in linkAreas(styledLayout(runs, empty: fallback, proposal: rect.size, alignment: alignment, direction: direction)) {
+                    self.tapRegions.append(.init(node: ObjectIdentifier(node), rect: area.offsetBy(dx: rect.minX, dy: rect.minY), count: 1,
+                                                 action: .gesture({ nashiUnimplemented("OpenURLAction.callAsFunction(_:)") }), masks: []))
+                }
+            }
             let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
             let image = uniform
                 ? Text.image(content, font: first.font, face: first.face, rect: rect, visible: visible, color: first.color, environment: environment)
