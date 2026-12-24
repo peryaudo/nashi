@@ -34,7 +34,7 @@ every other name has no declaration on the target. Pages are under https://devel
 The names below are not declared on the target, so these public probes do not build there.
 
 - `motion_matches_accessibility`: the type `UIAccessibility`.
-- `dismiss_pushed_destination_link`: `accessibilityActivate()` and the accessibility members of `NSObject`, the only public way a probe has to
+- `dismiss_pushed_destination_link`: the accessibility members of `NSObject`, the only public way a probe has to
   follow a destination link.
 
 ## Probes that fail on `body` counts

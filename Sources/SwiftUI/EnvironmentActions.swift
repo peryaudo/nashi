@@ -29,6 +29,11 @@ private enum ScenePhaseKey: EnvironmentKey {
     static let defaultValue = ScenePhase.background
 }
 
+// The setting is off: the target has no way to switch Reduce Motion on.
+private enum ReduceMotionKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
 private enum OpenURLKey: EnvironmentKey {
     static let defaultValue: OpenURLAction? = nil
 }
@@ -100,8 +105,7 @@ extension EnvironmentValues {
         }
     }
     public var dismiss: DismissAction { DismissAction(target: self[DismissKey.self]) }
-    // The target has no Reduce Motion setting, so the setting is off.
-    public var accessibilityReduceMotion: Bool { false }
+    public var accessibilityReduceMotion: Bool { self[ReduceMotionKey.self] }
 }
 
 private enum PreferredColorSchemeKey: PreferenceKey {

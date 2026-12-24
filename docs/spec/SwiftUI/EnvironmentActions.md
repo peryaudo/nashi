@@ -155,7 +155,8 @@ Scene phase:
 
 Reduce Motion:
 
-- Q16. False, equal to `UIAccessibility.isReduceMotionEnabled` (`motion_hosted_value`, `motion_matches_accessibility`).
+- Q16. False, equal to `UIAccessibility.isReduceMotionEnabled` (`motion_hosted_value`, `motion_matches_accessibility`). The target reads it
+  from the environment, whose default is off (Q3); it has no setting that would supply another value.
 
 Preferred color scheme:
 
