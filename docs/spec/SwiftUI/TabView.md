@@ -112,4 +112,23 @@ Not probed. The inputs that would settle each open point are listed above.
 
 ## Probe coverage
 
-Proposed: a compile probe over every declaration; behavior probes for M1–M10 (about 20), G1–G4 (about 14), B1–B3 (about 8), A1–A2 (about 6), T1 and drawing (about 6).
+The public probes are under `conformance/probes/SwiftUI/TabView/` (59). The holdout set covers the same behaviors with other inputs.
+
+| Points | Public probes |
+|---|---|
+| Declarations | `compile_*` |
+| M1–M3 | `mounted_*`, `selection_change_events`, `return_keeps_state`, `visit_three_tabs` |
+| M4, M7 | `activate_*`, `constant_binding_activate` |
+| M5, M6 | `missing_value_*`, `unbound_activate` |
+| M8, M10 | `hidden_tab_*`, `title_changes_shown`, `badge_changes_shown` |
+| M9 | `old_form_*`, `optional_value_tabs`, `string_values` |
+| G1, G2 | `content_*`, `bar_*`, `host_child_controllers` |
+| G3, G4 | `item_*`, `navigation_*` |
+| B1–B3 | `badge_*` |
+| A1, A2 | `elements_*`, `bar_*`, `activate_*` |
+| T1, drawing | `unbound_selection_type`, `title_colors_*` |
+
+How the probes observe, within what "How to observe" allows:
+
+- No public call delivers a touch. A tap is stood in for by `accessibilityActivate()` on the element that carries the item's label; the returned value is recorded with the events. The gaps between items (A2) have no probe.
+- The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views; no tree snapshot is taken, and no pixel of the bar is sampled.
