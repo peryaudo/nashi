@@ -378,9 +378,10 @@ extension TabView: LayoutView {
             let safeBottom = hostFrame.maxY - safe.bottom
             let keyboard = engine.keyboardOverlap(hostFrame)
             // The offer ends above the keyboard, but the bar stays at the bottom, under it.
-            let reachesBottom = rect.maxY >= min(safeBottom, hostFrame.maxY - keyboard)
-            let frameTop = rect.minY <= safeTop ? min(rect.minY, hostFrame.minY) : rect.minY
-            let frameBottom = reachesBottom ? max(rect.maxY, hostFrame.maxY) : rect.maxY
+            let covered = max(safe.bottom, keyboard)
+            let reachesBottom = meetsBottom(rect, host: hostFrame, inset: covered)
+            let reach = backgroundReach(rect, host: hostFrame, safe: UIEdgeInsets(
+                top: safe.top, left: safe.left, bottom: covered, right: safe.right))
             let contentTop = max(rect.minY, safeTop)
             let barTop = max(contentTop, (reachesBottom ? safeBottom : rect.maxY) - TabBarMount.contentInset)
             let contentBottom = max(contentTop, min(barTop, hostFrame.maxY - keyboard))
@@ -390,8 +391,8 @@ extension TabView: LayoutView {
                 let oldRegion = engine.navigationRegion
                 let oldInsets = engine.tabInsets
                 engine.navigationRegion = NavigationRegion(
-                    frame: CGRect(x: rect.minX, y: frameTop, width: rect.width, height: frameBottom - frameTop),
-                    insets: UIEdgeInsets(top: contentTop - frameTop, left: 0, bottom: frameBottom - contentBottom, right: 0),
+                    frame: CGRect(x: rect.minX, y: reach.minY, width: rect.width, height: reach.height),
+                    insets: UIEdgeInsets(top: contentTop - reach.minY, left: 0, bottom: reach.maxY - contentBottom, right: 0),
                     hasLargeTitle: false, title: nil, replacesNonScrollingTitle: false, isPushed: false)
                 engine.tabInsets = UIEdgeInsets(top: contentTop - hostFrame.minY, left: 0, bottom: hostFrame.maxY - barTop, right: 0)
                 preferences = layout.render(in: placed(layout.size(region.size), in: region, alignment: .center, environment: environment))

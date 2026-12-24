@@ -639,16 +639,15 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let safeTop = hostFrame.minY + safe.top
             let safeBottom = hostFrame.maxY - safe.bottom
             let keyboard = engine.keyboardOverlap(hostFrame)
-            let frameTop = rect.minY <= safeTop ? min(rect.minY, hostFrame.minY) : rect.minY
-            // Content that ends at the keyboard or below the container's safe area reaches the screen's edge.
-            let frameBottom = rect.maxY >= min(safeBottom, hostFrame.maxY - keyboard) ? max(rect.maxY, hostFrame.maxY) : rect.maxY
+            // Content that ends at the keyboard reaches the screen's edge, as at the safe area.
+            let frame = backgroundReach(rect, host: hostFrame, safe: UIEdgeInsets(
+                top: safe.top, left: safe.left, bottom: max(safe.bottom, keyboard), right: safe.right))
             let contentTop = max(rect.minY, safeTop)
             let contentBottom = max(contentTop, min(rect.maxY, safeBottom))
-            let top = contentTop - frameTop
-            let bottom = frameBottom - contentBottom
-            let span = horizontalSpan(rect, host: hostFrame, safe: safe)
-            let frame = CGRect(x: span.frame.lowerBound, y: frameTop,
-                               width: span.frame.upperBound - span.frame.lowerBound, height: frameBottom - frameTop)
+            let top = contentTop - frame.minY
+            let bottom = frame.maxY - contentBottom
+            let contentLeft = max(rect.minX, hostFrame.minX + safe.left)
+            let contentRight = max(contentLeft, min(rect.maxX, hostFrame.maxX - safe.right))
             let contentHeight = contentBottom - contentTop
             let minimumTop: CGFloat = compactHeight ? 24 : engine.inheritedEnvironment == nil ? 10 : 16
             let clearance = barHeight > 0 ? min(contentHeight, max(0, minimumTop - top)) : 0
@@ -658,7 +657,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 let fieldTop = window.bounds.maxY - nashiKeyboardFrame().height - NavigationSearchView.presentedSpan
                 searchInset = max(searchInset, contentBottom - (fieldTop - NavigationSearchView.topMargin))
             }
-            let region = CGRect(x: span.content.lowerBound, y: barFrame.maxY, width: span.content.upperBound - span.content.lowerBound,
+            let region = CGRect(x: contentLeft, y: barFrame.maxY, width: contentRight - contentLeft,
                                 height: max(0, contentBottom - barFrame.maxY - searchInset))
             let oldDrawingView = engine.drawingView
             let oldRegion = engine.navigationRegion
@@ -669,7 +668,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let scrollingTitle = largeTitle && !presentsSearch && layout.isScrollingList ? screen.title : nil
             let priorRegion = mount.screenGeometry[screenKeys.last!]?.safeRegion
             let replacesNonScrollingTitle = scrollingTitle != nil && priorRegion?.hasLargeTitle == true && priorRegion?.title == nil
-            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: span.content.lowerBound - frame.minX, bottom: bottom + searchInset, right: frame.maxX - span.content.upperBound), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack)
+            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: contentLeft - frame.minX, bottom: bottom + searchInset, right: frame.maxX - contentRight), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 let staysOnScreen = mount.visibleScreen == screenKeys.last
