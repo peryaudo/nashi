@@ -63,4 +63,6 @@ The tint is also the `tintColor` of a hosted `Slider`, segmented control, progre
 - A disabled title in a list row or a toolbar in the dark style: the target takes white at the light style's opacity. A dark
   sample of each would settle it.
 - A shape in a disabled button, a toolbar item or a disabled link, and a disabled link's title: samples of those points.
+- Secondary text over black: the golden `SystemFont/secondary_text_over_color` was recorded from a box that took in the white
+  window, so the level's opacity for text rests on its white grounds until the repaired probe has a new golden.
 - A level inside another level over a color, and the quinary level in a list header (the target stops with a diagnostic).
