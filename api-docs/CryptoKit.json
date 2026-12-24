@@ -1,0 +1,3083 @@
+{
+  "module": "CryptoKit",
+  "symbols": [
+    {
+      "name": "HashFunction",
+      "kind": "protocol",
+      "declaration": "protocol HashFunction : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashfunction",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "HashFunction:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HashFunction : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashfunction",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "HashFunction.Digest",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Digest : Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashfunction/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "HashFunction.blockByteCount",
+      "kind": "property",
+      "declaration": "static var blockByteCount: Int { get }",
+      "availability": {
+        "iOS": "13.2",
+        "iPadOS": "13.2",
+        "macCatalyst": "13.2",
+        "macOS": "10.15",
+        "tvOS": "13.2",
+        "visionOS": "1.0",
+        "watchOS": "6.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashfunction/blockbytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "HashFunction.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashfunction/init()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "HashFunction.update(bufferPointer:)",
+      "kind": "method",
+      "declaration": "mutating func update(bufferPointer: UnsafeRawBufferPointer)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashfunction/update(bufferpointer:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "HashFunction.finalize()",
+      "kind": "method",
+      "declaration": "func finalize() -> Self.Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashfunction/finalize()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "HashFunction.hash(data:)",
+      "kind": "method",
+      "declaration": "static func hash<D>(data: D) -> Self.Digest where D : DataProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashfunction/hash(data:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "HashFunction.update(data:)",
+      "kind": "method",
+      "declaration": "mutating func update<D>(data: D) where D : DataProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashfunction/update(data:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest",
+      "kind": "protocol",
+      "declaration": "protocol Digest : ContiguousBytes, CustomStringConvertible, Hashable, Sendable, Sequence where Self.Element == UInt8",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest:ContiguousBytes",
+      "kind": "conformance",
+      "declaration": "extension Digest : ContiguousBytes",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Digest : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Digest : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Digest : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest:Sequence",
+      "kind": "conformance",
+      "declaration": "extension Digest : Sequence",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest.byteCount",
+      "kind": "property",
+      "declaration": "static var byteCount: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/digest/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Self, rhs: Self) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/digest/==(_:_:)-6m59k",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == <D>(lhs: Self, rhs: D) -> Bool where D : DataProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/digest/==(_:_:)-7yz3z",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/digest/description",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Digest.makeIterator()",
+      "kind": "method",
+      "declaration": "func makeIterator() -> Array<UInt8>.Iterator",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/apple/swift-crypto/blob/main/Sources/Crypto/Digests/Digest.swift",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_protocols"
+    },
+    {
+      "name": "Insecure",
+      "kind": "enum",
+      "declaration": "enum Insecure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_Insecure"
+    },
+    {
+      "name": "Insecure:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Insecure : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_Insecure"
+    },
+    {
+      "name": "SHA256",
+      "kind": "struct",
+      "declaration": "struct SHA256",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256:HashFunction",
+      "kind": "conformance",
+      "declaration": "extension SHA256 : HashFunction",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SHA256 : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256.Digest",
+      "kind": "typealias",
+      "declaration": "typealias Digest = SHA256Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256.byteCount",
+      "kind": "property",
+      "declaration": "static let byteCount: Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256.blockByteCount",
+      "kind": "property",
+      "declaration": "static let blockByteCount: Int",
+      "availability": {
+        "iOS": "13.2",
+        "iPadOS": "13.2",
+        "macCatalyst": "13.2",
+        "macOS": "10.15",
+        "tvOS": "13.2",
+        "visionOS": "1.0",
+        "watchOS": "6.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256/blockbytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256/init()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256.update(bufferPointer:)",
+      "kind": "method",
+      "declaration": "mutating func update(bufferPointer: UnsafeRawBufferPointer)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256/update(bufferpointer:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256.finalize()",
+      "kind": "method",
+      "declaration": "func finalize() -> SHA256.Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256/finalize()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest",
+      "kind": "struct",
+      "declaration": "struct SHA256Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest:Digest",
+      "kind": "conformance",
+      "declaration": "extension SHA256Digest : Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest:ContiguousBytes",
+      "kind": "conformance",
+      "declaration": "extension SHA256Digest : ContiguousBytes",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension SHA256Digest : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest:Hashable",
+      "kind": "conformance",
+      "declaration": "extension SHA256Digest : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SHA256Digest : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest:Sequence",
+      "kind": "conformance",
+      "declaration": "extension SHA256Digest : Sequence",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest.byteCount",
+      "kind": "property",
+      "declaration": "static var byteCount: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256digest/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256digest/description",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha256digest/hash(into:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA256Digest.withUnsafeBytes(_:)",
+      "kind": "method",
+      "declaration": "func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/contiguousbytes/withunsafebytes(_:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA256"
+    },
+    {
+      "name": "SHA384",
+      "kind": "struct",
+      "declaration": "struct SHA384",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384:HashFunction",
+      "kind": "conformance",
+      "declaration": "extension SHA384 : HashFunction",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SHA384 : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384.Digest",
+      "kind": "typealias",
+      "declaration": "typealias Digest = SHA384Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384.byteCount",
+      "kind": "property",
+      "declaration": "static let byteCount: Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384.blockByteCount",
+      "kind": "property",
+      "declaration": "static let blockByteCount: Int",
+      "availability": {
+        "iOS": "13.2",
+        "iPadOS": "13.2",
+        "macCatalyst": "13.2",
+        "macOS": "10.15",
+        "tvOS": "13.2",
+        "visionOS": "1.0",
+        "watchOS": "6.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384/blockbytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384/init()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384.update(bufferPointer:)",
+      "kind": "method",
+      "declaration": "mutating func update(bufferPointer: UnsafeRawBufferPointer)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384/update(bufferpointer:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384.finalize()",
+      "kind": "method",
+      "declaration": "func finalize() -> SHA384.Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384/finalize()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest",
+      "kind": "struct",
+      "declaration": "struct SHA384Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest:Digest",
+      "kind": "conformance",
+      "declaration": "extension SHA384Digest : Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest:ContiguousBytes",
+      "kind": "conformance",
+      "declaration": "extension SHA384Digest : ContiguousBytes",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension SHA384Digest : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest:Hashable",
+      "kind": "conformance",
+      "declaration": "extension SHA384Digest : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SHA384Digest : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest:Sequence",
+      "kind": "conformance",
+      "declaration": "extension SHA384Digest : Sequence",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest.byteCount",
+      "kind": "property",
+      "declaration": "static var byteCount: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384digest/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384digest/description",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha384digest/hash(into:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA384Digest.withUnsafeBytes(_:)",
+      "kind": "method",
+      "declaration": "func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/contiguousbytes/withunsafebytes(_:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA384"
+    },
+    {
+      "name": "SHA512",
+      "kind": "struct",
+      "declaration": "struct SHA512",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512:HashFunction",
+      "kind": "conformance",
+      "declaration": "extension SHA512 : HashFunction",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SHA512 : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512.Digest",
+      "kind": "typealias",
+      "declaration": "typealias Digest = SHA512Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512.byteCount",
+      "kind": "property",
+      "declaration": "static let byteCount: Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512.blockByteCount",
+      "kind": "property",
+      "declaration": "static let blockByteCount: Int",
+      "availability": {
+        "iOS": "13.2",
+        "iPadOS": "13.2",
+        "macCatalyst": "13.2",
+        "macOS": "10.15",
+        "tvOS": "13.2",
+        "visionOS": "1.0",
+        "watchOS": "6.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512/blockbytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512/init()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512.update(bufferPointer:)",
+      "kind": "method",
+      "declaration": "mutating func update(bufferPointer: UnsafeRawBufferPointer)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512/update(bufferpointer:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512.finalize()",
+      "kind": "method",
+      "declaration": "func finalize() -> SHA512.Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512/finalize()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest",
+      "kind": "struct",
+      "declaration": "struct SHA512Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest:Digest",
+      "kind": "conformance",
+      "declaration": "extension SHA512Digest : Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest:ContiguousBytes",
+      "kind": "conformance",
+      "declaration": "extension SHA512Digest : ContiguousBytes",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension SHA512Digest : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest:Hashable",
+      "kind": "conformance",
+      "declaration": "extension SHA512Digest : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SHA512Digest : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest:Sequence",
+      "kind": "conformance",
+      "declaration": "extension SHA512Digest : Sequence",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest.byteCount",
+      "kind": "property",
+      "declaration": "static var byteCount: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512digest/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512digest/description",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/sha512digest/hash(into:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "SHA512Digest.withUnsafeBytes(_:)",
+      "kind": "method",
+      "declaration": "func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/contiguousbytes/withunsafebytes(_:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA512"
+    },
+    {
+      "name": "Insecure.SHA1",
+      "kind": "struct",
+      "declaration": "struct SHA1",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1:HashFunction",
+      "kind": "conformance",
+      "declaration": "extension Insecure.SHA1 : HashFunction",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Insecure.SHA1 : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1.Digest",
+      "kind": "typealias",
+      "declaration": "typealias Digest = Insecure.SHA1Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1.byteCount",
+      "kind": "property",
+      "declaration": "static let byteCount: Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1.blockByteCount",
+      "kind": "property",
+      "declaration": "static let blockByteCount: Int",
+      "availability": {
+        "iOS": "13.2",
+        "iPadOS": "13.2",
+        "macCatalyst": "13.2",
+        "macOS": "10.15",
+        "tvOS": "13.2",
+        "visionOS": "1.0",
+        "watchOS": "6.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1/blockbytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1/init()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1.update(bufferPointer:)",
+      "kind": "method",
+      "declaration": "mutating func update(bufferPointer: UnsafeRawBufferPointer)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1/update(bufferpointer:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1.finalize()",
+      "kind": "method",
+      "declaration": "func finalize() -> Insecure.SHA1.Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1/finalize()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest",
+      "kind": "struct",
+      "declaration": "struct SHA1Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest:Digest",
+      "kind": "conformance",
+      "declaration": "extension Insecure.SHA1Digest : Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest:ContiguousBytes",
+      "kind": "conformance",
+      "declaration": "extension Insecure.SHA1Digest : ContiguousBytes",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Insecure.SHA1Digest : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Insecure.SHA1Digest : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Insecure.SHA1Digest : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest:Sequence",
+      "kind": "conformance",
+      "declaration": "extension Insecure.SHA1Digest : Sequence",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest.byteCount",
+      "kind": "property",
+      "declaration": "static var byteCount: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1digest/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1digest/description",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/sha1digest/hash(into:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.SHA1Digest.withUnsafeBytes(_:)",
+      "kind": "method",
+      "declaration": "func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/contiguousbytes/withunsafebytes(_:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SHA1"
+    },
+    {
+      "name": "Insecure.MD5",
+      "kind": "struct",
+      "declaration": "struct MD5",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5:HashFunction",
+      "kind": "conformance",
+      "declaration": "extension Insecure.MD5 : HashFunction",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Insecure.MD5 : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5.Digest",
+      "kind": "typealias",
+      "declaration": "typealias Digest = Insecure.MD5Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5/digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5.byteCount",
+      "kind": "property",
+      "declaration": "static let byteCount: Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5.blockByteCount",
+      "kind": "property",
+      "declaration": "static let blockByteCount: Int",
+      "availability": {
+        "iOS": "13.2",
+        "iPadOS": "13.2",
+        "macCatalyst": "13.2",
+        "macOS": "10.15",
+        "tvOS": "13.2",
+        "visionOS": "1.0",
+        "watchOS": "6.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5/blockbytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5/init()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5.update(bufferPointer:)",
+      "kind": "method",
+      "declaration": "mutating func update(bufferPointer: UnsafeRawBufferPointer)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5/update(bufferpointer:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5.finalize()",
+      "kind": "method",
+      "declaration": "func finalize() -> Insecure.MD5.Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5/finalize()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest",
+      "kind": "struct",
+      "declaration": "struct MD5Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest:Digest",
+      "kind": "conformance",
+      "declaration": "extension Insecure.MD5Digest : Digest",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest:ContiguousBytes",
+      "kind": "conformance",
+      "declaration": "extension Insecure.MD5Digest : ContiguousBytes",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Insecure.MD5Digest : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Insecure.MD5Digest : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Insecure.MD5Digest : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest:Sequence",
+      "kind": "conformance",
+      "declaration": "extension Insecure.MD5Digest : Sequence",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5digest",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest.byteCount",
+      "kind": "property",
+      "declaration": "static var byteCount: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5digest/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5digest/description",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/insecure/md5digest/hash(into:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "Insecure.MD5Digest.withUnsafeBytes(_:)",
+      "kind": "method",
+      "declaration": "func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/contiguousbytes/withunsafebytes(_:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_MD5"
+    },
+    {
+      "name": "SymmetricKeySize",
+      "kind": "struct",
+      "declaration": "struct SymmetricKeySize",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickeysize",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKeySize:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SymmetricKeySize : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickeysize",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKeySize.bitCount",
+      "kind": "property",
+      "declaration": "let bitCount: Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickeysize/bitcount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKeySize.init(bitCount:)",
+      "kind": "init",
+      "declaration": "init(bitCount: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickeysize/init(bitcount:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKeySize.bits128",
+      "kind": "property",
+      "declaration": "static var bits128: SymmetricKeySize { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickeysize/bits128",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKeySize.bits192",
+      "kind": "property",
+      "declaration": "static var bits192: SymmetricKeySize { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickeysize/bits192",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKeySize.bits256",
+      "kind": "property",
+      "declaration": "static var bits256: SymmetricKeySize { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickeysize/bits256",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKey",
+      "kind": "struct",
+      "declaration": "struct SymmetricKey",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickey",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKey:ContiguousBytes",
+      "kind": "conformance",
+      "declaration": "extension SymmetricKey : ContiguousBytes",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickey",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKey:Equatable",
+      "kind": "conformance",
+      "declaration": "extension SymmetricKey : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickey",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKey:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SymmetricKey : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickey",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKey.init(data:)",
+      "kind": "init",
+      "declaration": "init<D>(data: D) where D : ContiguousBytes",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickey/init(data:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKey.init(size:)",
+      "kind": "init",
+      "declaration": "init(size: SymmetricKeySize)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickey/init(size:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKey.bitCount",
+      "kind": "property",
+      "declaration": "var bitCount: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickey/bitcount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKey.withUnsafeBytes(_:)",
+      "kind": "method",
+      "declaration": "func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/contiguousbytes/withunsafebytes(_:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "SymmetricKey.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: SymmetricKey, rhs: SymmetricKey) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/symmetrickey",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_SymmetricKey"
+    },
+    {
+      "name": "HMAC",
+      "kind": "struct",
+      "declaration": "struct HMAC<H> where H : HashFunction",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HMAC:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HMAC : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HMAC.Key",
+      "kind": "typealias",
+      "declaration": "typealias Key = SymmetricKey",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac/key",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HMAC.MAC",
+      "kind": "typealias",
+      "declaration": "typealias MAC = HashedAuthenticationCode<H>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac/mac",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HMAC.init(key:)",
+      "kind": "init",
+      "declaration": "init(key: SymmetricKey)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac/init(key:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HMAC.update(data:)",
+      "kind": "method",
+      "declaration": "mutating func update<D>(data: D) where D : DataProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac/update(data:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HMAC.finalize()",
+      "kind": "method",
+      "declaration": "func finalize() -> HMAC<H>.MAC",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac/finalize()",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HMAC.authenticationCode(for:using:)",
+      "kind": "method",
+      "declaration": "static func authenticationCode<D>(for data: D, using key: SymmetricKey) -> HMAC<H>.MAC where D : DataProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac/authenticationcode(for:using:)-737ab",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HMAC.isValidAuthenticationCode(_:authenticating:using:)",
+      "kind": "method",
+      "declaration": "static func isValidAuthenticationCode<D>(_ authenticationCode: HMAC<H>.MAC, authenticating authenticatedData: D, using key: SymmetricKey) -> Bool where D : DataProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac/isvalidauthenticationcode(_:authenticating:using:)-8ezmw",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HMAC.isValidAuthenticationCode(_:authenticating:using:)",
+      "kind": "method",
+      "declaration": "static func isValidAuthenticationCode(_ mac: HMAC<H>.MAC, authenticating bufferPointer: UnsafeRawBufferPointer, using key: SymmetricKey) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac/isvalidauthenticationcode(_:authenticating:using:)-5jbc8",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HMAC.isValidAuthenticationCode(_:authenticating:using:)",
+      "kind": "method",
+      "declaration": "static func isValidAuthenticationCode<C, D>(_ authenticationCode: C, authenticating authenticatedData: D, using key: SymmetricKey) -> Bool where C : ContiguousBytes, D : DataProtocol",
+      "availability": {
+        "iOS": "13.2",
+        "iPadOS": "13.2",
+        "macCatalyst": "13.2",
+        "macOS": "10.15",
+        "tvOS": "13.2",
+        "visionOS": "1.0",
+        "watchOS": "6.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hmac/isvalidauthenticationcode(_:authenticating:using:)-5ilt9",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode",
+      "kind": "protocol",
+      "declaration": "protocol MessageAuthenticationCode : ContiguousBytes, CustomStringConvertible, Hashable, Sendable, Sequence where Self.Element == UInt8",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/messageauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode:ContiguousBytes",
+      "kind": "conformance",
+      "declaration": "extension MessageAuthenticationCode : ContiguousBytes",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/messageauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension MessageAuthenticationCode : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/messageauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension MessageAuthenticationCode : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/messageauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension MessageAuthenticationCode : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/messageauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode:Sequence",
+      "kind": "conformance",
+      "declaration": "extension MessageAuthenticationCode : Sequence",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/messageauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode.byteCount",
+      "kind": "property",
+      "declaration": "var byteCount: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/messageauthenticationcode/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Self, rhs: Self) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/messageauthenticationcode/==(_:_:)-b90",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == <D>(lhs: Self, rhs: D) -> Bool where D : DataProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/messageauthenticationcode/==(_:_:)-3rxc4",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/apple/swift-crypto/blob/main/Sources/Crypto/Message%20Authentication%20Codes/MessageAuthenticationCode.swift",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "MessageAuthenticationCode.makeIterator()",
+      "kind": "method",
+      "declaration": "func makeIterator() -> Array<UInt8>.Iterator",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://github.com/apple/swift-crypto/blob/main/Sources/Crypto/Message%20Authentication%20Codes/MessageAuthenticationCode.swift",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode",
+      "kind": "struct",
+      "declaration": "struct HashedAuthenticationCode<H> where H : HashFunction",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashedauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode:MessageAuthenticationCode",
+      "kind": "conformance",
+      "declaration": "extension HashedAuthenticationCode : MessageAuthenticationCode",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashedauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode:ContiguousBytes",
+      "kind": "conformance",
+      "declaration": "extension HashedAuthenticationCode : ContiguousBytes",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashedauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension HashedAuthenticationCode : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashedauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension HashedAuthenticationCode : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashedauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension HashedAuthenticationCode : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashedauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode:Sequence",
+      "kind": "conformance",
+      "declaration": "extension HashedAuthenticationCode : Sequence",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashedauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode.byteCount",
+      "kind": "property",
+      "declaration": "var byteCount: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashedauthenticationcode/bytecount",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashedauthenticationcode/description",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/cryptokit/hashedauthenticationcode",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    },
+    {
+      "name": "HashedAuthenticationCode.withUnsafeBytes(_:)",
+      "kind": "method",
+      "declaration": "func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/contiguousbytes/withunsafebytes(_:)",
+      "area": "CryptoKit/Hashes",
+      "compileProbe": "CryptoKit/Hashes/compile_HMAC"
+    }
+  ]
+}
