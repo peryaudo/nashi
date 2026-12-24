@@ -158,7 +158,7 @@ Both rules below are fitted to the recorded values and agree with all of them (`
   asked (velocity first, then position), at most one second further in one call. It answers nil at a time when the squared magnitudes of its velocity and acceleration
   are both at most 0.06 squared and its distance from the value is at most a hundredth of the value's magnitude; a later time may answer a value again. So on the way
   to 1000 no call answers nil: one second of the spring does not bring the acceleration that low. A spring that follows it on the same value goes on from its position
-  and velocity. A value of zero, as after a change there and back, has a floor of 1e-6 for the distance, which nothing records.
+  and velocity. A value of zero, as after a change there and back, has a floor of 1e-6 for the distance, which no golden records yet (`zeroValues` of `ending_times_parameters`).
 - An interpolating spring is the closed form of the damped oscillator, critical where the damping is above critical, with `initialVelocity` in changes per second. It
   answers nil from the settling duration of the equal `CASpringAnimation` on ([AnimationObjects](../QuartzCore/AnimationObjects.md), "Settling").
 
@@ -171,6 +171,16 @@ Both rules below are fitted to the recorded values and agree with all of them (`
 - Time is the number of frames since the animation began, at 60 a second, given by a `Timer` of the main run loop. The framework reads no clock. The target's run loop
   still waits in real time, so under load an animation takes longer, not fewer steps.
 
+## Asked, not yet observed
+
+No golden answers these yet, and what the target does is not an observation.
+
+- A persistent spring of response 3 at 0.5 to 3 s, with a fresh context per time and with one context across the times (`spring_response_damping`). That the target
+  integrates at most one second in a call is inferred only from the springs toward 1000.
+- What persistent springs answer for the value 0 at 0, 0.5 and 1 s (`ending_times_parameters`).
+- Whether a write to an `@Observable` model after a `withAnimation` closure, in the same turn, moves with its animation (`held_nil_nested_after_write`). The target
+  moves it so.
+
 ## Not probed
 
 The inputs named would settle each.
@@ -180,8 +190,10 @@ The inputs named would settle each.
 
 - A negative or unbounded delay or duration, a speed of 0 or below, a repeat count below 1, a spring with response, mass or stiffness of 0 or below or a damping below 0,
   a timing curve with x outside 0...1, a negative scale: trapped.
-- A change of an observable object after a `withAnimation` closure has returned, in the same turn: the target moves it with the closure's animation.
-- The end of a persistent spring whose value is zero or far below 0.01, and of one asked for times more than a second apart with one context.
+- A change of an `ObservableObject` after a `withAnimation` closure has returned: a view follows one through `ObservedObject`, `StateObject` or `EnvironmentObject`, which
+  the target does not declare ([ViewCore gaps](../../known-gaps/SwiftUI/ViewCore.md)), so such a probe would not build. The settling input is the `@Observable` mounting of
+  `held_nil_nested_after_write` with a `@Published` property read through `ObservedObject`.
+- The end of a persistent spring whose value is far below 0.01.
 - Whether a spring takes over one that is delayed or speeded: record the values `animate` returns after a `shouldMerge` of the two.
 - A spring that follows a curve that has begun to move; a custom animation under a repetition.
 - A spring of a `repeatForever` with autoreverses; a change made in a callback during a pass with another animation.

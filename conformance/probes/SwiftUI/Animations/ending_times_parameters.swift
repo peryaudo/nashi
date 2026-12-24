@@ -121,12 +121,15 @@ func probe_SwiftUI_Animations_ending_times_parameters(_ r: Recorder) {
         Request(name: "bouncyLarge", animation: .bouncy, times: grid, amount: 1000.0),
         Request(name: "bouncySmall", animation: .bouncy, times: grid, amount: 0.01),
         Request(name: "responseLarge", animation: .spring(response: 0.5, dampingFraction: 0.825), times: grid, amount: 1000.0),
-        Request(name: "responseSmall", animation: .spring(response: 0.5, dampingFraction: 0.825), times: grid, amount: 0.01)
+        Request(name: "responseSmall", animation: .spring(response: 0.5, dampingFraction: 0.825), times: grid, amount: 0.01),
+        Request(name: "zeroUnargumented", animation: .spring(), times: [0.0, 0.5, 1.0], amount: 0.0),
+        Request(name: "zeroResponse", animation: .spring(response: 0.5, dampingFraction: 0.825), times: [0.0, 0.5, 1.0], amount: 0.0)
     ])
     r.record("sampled", found != nil)
-    for (name, values) in (found ?? [:]).sorted(by: { $0.key < $1.key }) {
+    for (name, values) in (found ?? [:]).sorted(by: { $0.key < $1.key }) where !name.hasPrefix("zero") {
         let end = values.firstIndex { $0 == nil }
         r.record(name + "FirstEndStep", end)
         r.record(name + "LastValue", end.flatMap { $0 > 0 ? values[$0 - 1] : nil })
     }
+    r.record("zeroValues", found?.filter { $0.key.hasPrefix("zero") })
 }

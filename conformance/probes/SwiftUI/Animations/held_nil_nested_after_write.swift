@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
+import Observation
 import UIKit
 import SwiftUI
 import ProbeKit
@@ -140,6 +141,25 @@ private struct Subject: View {
     }
 }
 
+@Observable
+private final class Model {
+    var upper = false
+}
+
+private struct Modelled: View {
+    let driver: Driver
+    let hold: Animation
+    let model: Model
+    @State private var lower = false
+    var body: some View {
+        driver.steps = [{ withAnimation(hold) { lower = true }; model.upper = true }]
+        return VStack(spacing: 0) {
+            Color(UIColor.red).frame(width: 60, height: 60).opacity(model.upper ? 0.25 : 1)
+            Color(UIColor.red).frame(width: 60, height: 60).opacity(lower ? 0.25 : 1)
+        }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_Animations_held_nil_nested_after_write(_ r: Recorder) {
     let dial = Cell<Double?>(0)
@@ -153,4 +173,16 @@ func probe_SwiftUI_Animations_held_nil_nested_after_write(_ r: Recorder) {
         dot(r, "lower", canvas, 30, 90)
     }
     r.record("asked", asked.value)
+    let modelDial = Cell<Double?>(0)
+    let modelAsked = Cell(false)
+    let modelled = Driver()
+    let model = Model()
+    mounted(Modelled(driver: modelled, hold: Animation(Freeze(id: 2, dial: modelDial, asked: modelAsked)), model: model)) { window in
+        modelled.steps.first?()
+        ProbeRunLoop.run(for: 0.2)
+        let canvas = Canvas(window)
+        dot(r, "modelAfter", canvas, 30, 30)
+        dot(r, "stateInside", canvas, 30, 90)
+    }
+    r.record("modelledAsked", modelAsked.value)
 }
