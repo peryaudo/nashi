@@ -41,4 +41,10 @@ func probe_Network_PathMonitor_state_after_cancel(_ r: Recorder) {
     ProbeRunLoop.run(for: 0.3)
     r.record("laterCalls", log.all.count - before)
     r.record("statusLater", name(monitor.currentPath.status))
+
+    let replacementLog = Log()
+    monitor.pathUpdateHandler = { replacementLog.add(name($0.status)) }
+    r.record("replacementPresent", monitor.pathUpdateHandler != nil)
+    ProbeRunLoop.run(for: 0.2)
+    r.record("replacementCalls", replacementLog.all)
 }

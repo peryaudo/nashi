@@ -34,7 +34,18 @@ func probe_Network_PathMonitor_first_delivery_count(_ r: Recorder) {
     let queue = DispatchQueue(label: "path.first")
     monitor.pathUpdateHandler = { log.add(name($0.status)) }
     monitor.start(queue: queue)
+    let droppedLog = Log()
+    autoreleasepool {
+        let dropped = NWPathMonitor()
+        dropped.pathUpdateHandler = { [weak dropped] path in
+            droppedLog.add(name(path.status))
+            droppedLog.add(dropped == nil ? "monitorGone" : "monitorAlive")
+            dropped?.cancel()
+        }
+        dropped.start(queue: DispatchQueue(label: "path.dropped"))
+    }
     ProbeRunLoop.run(for: 0.8)
     r.record("calls", log.all)
+    r.record("releasedMonitorCalls", droppedLog.all)
     monitor.cancel()
 }

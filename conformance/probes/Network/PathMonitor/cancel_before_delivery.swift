@@ -37,7 +37,9 @@ func probe_Network_PathMonitor_cancel_before_delivery(_ r: Recorder) {
     monitor.start(queue: queue)
     ProbeRunLoop.run(for: 0.3)
     monitor.cancel()
+    r.record("statusBeforeResume", name(monitor.currentPath.status))
     queue.resume()
     ProbeRunLoop.run(for: 0.4)
     r.record("calls", log.all)
+    r.record("statusAfterResume", name(monitor.currentPath.status))
 }

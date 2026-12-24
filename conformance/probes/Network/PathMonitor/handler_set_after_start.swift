@@ -32,10 +32,19 @@ func probe_Network_PathMonitor_handler_set_after_start(_ r: Recorder) {
     let monitor = NWPathMonitor()
     let log = Log()
     monitor.start(queue: DispatchQueue(label: "path.late"))
+    let held = NWPathMonitor()
+    let heldLog = Log()
+    let heldQueue = DispatchQueue(label: "path.held")
+    heldQueue.suspend()
+    held.start(queue: heldQueue)
     ProbeRunLoop.run(for: 0.4)
     monitor.pathUpdateHandler = { log.add(name($0.status)) }
+    held.pathUpdateHandler = { heldLog.add(name($0.status)) }
+    heldQueue.resume()
     ProbeRunLoop.run(for: 0.4)
     r.record("calls", log.all)
     r.record("status", name(monitor.currentPath.status))
+    r.record("callsWhenSetWhileQueued", heldLog.all)
     monitor.cancel()
+    held.cancel()
 }

@@ -112,6 +112,17 @@ Public probes are under `conformance/probes/Network/PathMonitor/`.
 `NWPath.wifiAware` needs `import WiFiAware`: with `Network` alone the oracle's compiler finds no such member
 (oracle observation), and its type is `WiFiAware.WAPath` (P/wifiaware).
 
+Further cases share the probe of the nearest behavior, since the item allows 20 public probes:
+
+| Case | Probe |
+|---|---|
+| A handler set after `start(queue:)` while the first delivery waits on a suspended queue (U5) | `handler_set_after_start` |
+| `currentPath.status` after `cancel()` with the first delivery waiting (U6) | `cancel_before_delivery` |
+| A handler set after `cancel()` of a started monitor (U6) | `state_after_cancel` |
+| `start(queue:)` after `cancel()` of a never-started monitor (U8) | `cancel_without_start` |
+| A started monitor that the app no longer references | `first_delivery_count` |
+| A path assigned to `currentPath` (D3) | `status_after_delivery` |
+
 The probes drive the run loop and wait at most 0.8 s in real time. A count of calls is what arrived in that wait.
 
 ## Not probed

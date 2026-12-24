@@ -43,6 +43,10 @@ func probe_Network_PathMonitor_status_after_delivery(_ r: Recorder) {
     ProbeRunLoop.run(until: { log.all.count >= 2 }, timeout: 0.6)
     r.record("argumentAndCurrentInHandler", Array(log.all.prefix(2)))
     r.record("afterDelivery", name(monitor.currentPath.status))
+    let idle = NWPathMonitor()
+    r.record("idleBeforeAssignment", name(idle.currentPath.status))
+    idle.currentPath = monitor.currentPath
+    r.record("idleAfterAssignment", name(idle.currentPath.status))
     monitor.cancel()
     monitor.pathUpdateHandler = nil
 }

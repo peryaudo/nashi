@@ -38,4 +38,14 @@ func probe_Network_PathMonitor_cancel_without_start(_ r: Recorder) {
     r.record("calls", log.all)
     r.record("status", name(monitor.currentPath.status))
     r.record("handlerPresent", monitor.pathUpdateHandler != nil)
+
+    let restarted = NWPathMonitor()
+    let restartedLog = Log()
+    restarted.cancel()
+    restarted.pathUpdateHandler = { restartedLog.add(name($0.status)) }
+    restarted.start(queue: DispatchQueue(label: "path.unused"))
+    ProbeRunLoop.run(for: 0.3)
+    r.record("callsStartedAfterCancel", restartedLog.all)
+    r.record("statusStartedAfterCancel", name(restarted.currentPath.status))
+    restarted.cancel()
 }
