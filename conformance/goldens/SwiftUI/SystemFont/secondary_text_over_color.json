@@ -9,7 +9,7 @@
     {
       "key": "lightmagentaBlack",
       "kind": "sample",
-      "value": [1.0, 1.0, 1.0, 1.0]
+      "value": [0.4, 0.101961, 0.25098, 1.0]
     },
     {
       "key": "lightgreenWhite",
@@ -19,7 +19,7 @@
     {
       "key": "lightgreenBlack",
       "kind": "sample",
-      "value": [1.0, 1.0, 1.0, 1.0]
+      "value": [0.05098, 0.27451, 0.101961, 1.0]
     },
     {
       "key": "lighthalfWhite",
@@ -29,7 +29,7 @@
     {
       "key": "lighthalfBlack",
       "kind": "sample",
-      "value": [1.0, 1.0, 1.0, 1.0]
+      "value": [0.05098, 0.101961, 0.227451, 1.0]
     },
     {
       "key": "darkmagentaWhite",
@@ -39,7 +39,7 @@
     {
       "key": "darkmagentaBlack",
       "kind": "sample",
-      "value": [1.0, 1.0, 1.0, 1.0]
+      "value": [0.4, 0.101961, 0.25098, 1.0]
     },
     {
       "key": "darkgreenWhite",
@@ -49,7 +49,7 @@
     {
       "key": "darkgreenBlack",
       "kind": "sample",
-      "value": [1.0, 1.0, 1.0, 1.0]
+      "value": [0.05098, 0.27451, 0.101961, 1.0]
     },
     {
       "key": "darkhalfWhite",
@@ -59,10 +59,10 @@
     {
       "key": "darkhalfBlack",
       "kind": "sample",
-      "value": [1.0, 1.0, 1.0, 1.0]
+      "value": [0.05098, 0.101961, 0.227451, 1.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "056bb346f0fb5eb17f0d3cc4484c328c533d2046261e2056dcbbf1093021b7c2"
+  "source_sha256": "67b25c20c49ce882e09a20cd3f5c532742145a3f77017e961798b49427a48552"
 }
