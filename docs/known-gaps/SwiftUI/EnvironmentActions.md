@@ -54,3 +54,5 @@ reader again could settle them.
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/EnvironmentActions.swift`:131: Open, not verified against the oracle: a sheet or full-screen cover presented while the presenting hierarchy already has `preferredColorScheme(.dark)` or `(.light)`, that is, the style of the presented controller (traits, background) and the `colorScheme` its content reads.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/EnvironmentActions.swift`:236: A `DismissAction` kept from a pushed screen and called after that screen was popped and another destination was pushed at the same depth.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/EnvironmentActions.swift`:190: A view that reads the scene phase only through `@Environment(\.self)` or through a computed EnvironmentValues property derived from `scenePhase`, when the scene's phase changes.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/EnvironmentActions.swift`:203: `dismiss` called from a UIHostingController embedded as a child of a view controller that UIKit pushed onto a UINavigationController.

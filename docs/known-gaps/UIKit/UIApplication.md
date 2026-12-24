@@ -80,3 +80,4 @@ cycle (these are never called).
 - The return to the foreground and termination have no recording: see "Not probed" in the memo.
 - What `isIdleTimerDisabled` does to a screen: the target never dims.
 - Review finding open, not verified against the oracle: `docs/spec/UIKit/UIApplication.md`:214: In an app with scenes, the order of UIApplication.didEnterBackgroundNotification (and the state at its posting) against the scene delegate's callbacks on the way to the background is open, not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIApplication.swift`:108: `UIApplication.shared.applicationState` and the scene's `activationState` read in a SwiftUI app's `App.init`, before launch finishes.
