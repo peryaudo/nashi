@@ -240,7 +240,7 @@ func probe_SwiftUI_ListStyling_style_inset(_ r: Recorder) {
             Block(journal: long, name: "header", height: 30)
         }
     }.listStyle(.inset)) { window in
-        func keep(_ key: String) {
+        @MainActor func keep(_ key: String) {
             let watched = long.frames.filter { $0.key == "header" || $0.key == "row105" }.mapValues(numbers)
             r.record(key + "Frames", watched, as: watched.isEmpty ? .value : .geometry)
             recordScroll(r, key + "Scroll", window)
