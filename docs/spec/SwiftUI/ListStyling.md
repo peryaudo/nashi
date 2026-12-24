@@ -143,14 +143,19 @@ All probes are under `SwiftUI/ListStyling`. Numbers are points of the inset grou
   section then has no 20 below (`footer_heights`, `footer_with_header`, `footer_multiple_and_empty`, `footer_grouped_style`).
 - Of a footer of two views the first stands. An `EmptyView` or a false `if` is no footer; a section with a footer and no rows shows it
   (`footer_multiple_and_empty`).
-- A footer's text has the header's color, and the environment's font stays nil (`footer_style_light`, `footer_style_dark`).
+- A footer's text has the header's color, and the environment's font stays nil (`footer_style_light`, `footer_style_dark`). Without a
+  font of its own it is in the footnote style in the inset grouped list and the body style in a plain one
+  (`SwiftUI/SystemFont/list_footer_default_font`).
+- A footer below the viewport counts 17.5 in the content size until it is built, inset grouped and grouped
+  (`footer_grouped_style`).
 - Outside a list the header, rows and footer are plain children (`footer_outside_list`).
 - A plain list lays a footer out as a row (box, estimate of 52 while unbuilt, separator before it), and its header stays at the top
   while the section is under it (`footer_plain_scrolled`).
 
 ### Order of building
 
-The bodies of a section's rows run before the header's, and the footer's after it (`footer_appear_order`). The target builds
+The bodies of a section's rows run before the header's, with and without a footer, and the footer's after it
+(`footer_appear_order`). The target builds
 first the rows that are in view under a header of 28 to 52; a row at the lower edge of the viewport is built after its header.
 
 ### Styles
@@ -158,8 +163,11 @@ first the rows that are in view under a header of 28 to 52; a row at the lower e
 - `.automatic`, `DefaultListStyle` and `.sidebar` give the frames of no style; no disclosure mark is drawn in the sidebar's header
   (`style_automatic`, `style_sidebar`, `style_sidebar_combined`, `style_constructors`). The documented mark (D10) is not there.
 - `.inset` has no cards: rows 16 from the sides on `systemBackground`, a header with 22 before it, footers as in the grouped styles, no
-  line between a section's last row and its footer, and nothing below the content (`style_inset`, `style_inset_combined`).
+  line between a section's last row and its footer, nothing below the content, and a header that stays at the top while its section is
+  under it (`style_inset`, `style_inset_combined`).
 - A plain list has nothing below its content either (`separator_visible_outer_plain`).
+
+A row trait survives `opacity` on the row (`separator_hidden_all`).
 
 ### Scroll background and margins
 
@@ -202,14 +210,9 @@ No probe can record them (E4 to E6). The target takes the least from D15 to D18:
 The probes are under `conformance/probes/SwiftUI/ListStyling/` and the holdout set.
 
 - The swipe, the button and the drag, as above. A recording of a host that delivers touches would settle them.
-- The default font of a footer's `Text`: the target uses the body font. A recording of the frame and ink of an unset footer text would
-  settle it.
-- A traits modifier below another modifier that makes a new box: `padding`, `frame`, `background` and `overlay` keep the traits,
-  others may not. A row with `Color.red.listRowSeparator(.hidden).opacity(0.5)` would settle what iOS does.
-- A footer and a header of the grouped or plain styles that is not yet built: the estimate of 17.5 is the header's.
-- Headers of the `.inset` style while scrolled: the target lets them scroll away.
-
-Added after the first review: the default font of a text footer (`conformance/probes/SwiftUI/SystemFont/list_footer_default_font`,
-public only); the order of `body` and `onAppear` with a header and no footer (`footer_appear_order`); `contentSize` before and after
-a footer below the viewport is built, inset grouped and grouped (`footer_grouped_style`); a row trait under `opacity`
-(`separator_hidden_all`); a header of the inset style while scrolled (`style_inset`).
+- The default font of a footer's text in the grouped and `.inset` styles: the target uses the footnote style, as in the inset grouped
+  one. A recording of the frame of an unset footer text in each would settle it.
+- A traits modifier below a modifier that makes a new box: `padding`, `frame`, `background`, `overlay` and `opacity` keep the traits,
+  others may not. A row with `Color.red.listRowSeparator(.hidden).blur(radius: 1)` would settle what iOS does.
+- A header of the grouped style, or a footer of a plain or `.inset` list, that is not yet built: see the estimates above; only the
+  grouped styles' footer and the plain footer's row are recorded.

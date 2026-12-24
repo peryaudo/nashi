@@ -73,7 +73,7 @@ internal enum ListAppearance {
     case insetGrouped, grouped, plain, inset
 }
 
-private enum ListAppearanceKey: EnvironmentKey {
+internal enum ListAppearanceKey: EnvironmentKey {
     static let defaultValue = ListAppearance.insetGrouped
 }
 
@@ -643,7 +643,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     }
                 }
                 var headerCell: ListCell?
-                if let header = section.header { headerCell = placeBox(header, .header, always: plain) }
+                if let header = section.header { headerCell = placeBox(header, .header, always: flat) }
                 var last: ListRowTraits?
                 for (rowIndex, entry) in section.rows.enumerated() {
                     var row = entry
@@ -708,8 +708,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     if plain { rows.append(cell) } else { footers.append(cell) }
                 }
                 if var cell = headerCell {
-                    if plain {
-                        // A plain list's header stays at the top while its section is under it.
+                    if flat {
+                        // A plain or inset list's header stays at the top while its section is under it.
                         let pinned = max(cell.frame.minY, min(offset + top, alignPixel(y) - cell.frame.height))
                         let moved = pinned - cell.frame.minY
                         cell = ListCell(layout: cell.layout, frame: cell.frame.offsetBy(dx: 0, dy: moved),

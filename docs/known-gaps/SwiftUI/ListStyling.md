@@ -49,6 +49,8 @@ Names are under `SwiftUI/ListStyling`. Differences are the largest met.
 A rule for the card's corner in short rows, or a finer curve ([List](../../spec/SwiftUI/List.md), "The section card's corners"), would
 settle them.
 
-## Not declared or not built
+## The footer's default font
 
-- The default font of a footer's text is not recorded; the body font is used ([memo](../../spec/SwiftUI/ListStyling.md), "Not probed").
+`SwiftUI/SystemFont/list_footer_default_font` stays failing on the substitute font's glyph widths alone, for the rows as for the
+footer: the footer's frame is the footnote row's in the inset grouped list and the body row's in the plain one, as recorded. The
+oracle's footnote and body widths are 115.33 and 145, the target's 113 and 147.67. See [SystemFont](SystemFont.md).

@@ -361,3 +361,8 @@ Five `fonts_` probes fail on glyphs the setting's faces (Liberation Sans, regula
 `named_app_font_text_sizes`, `named_round_gothic_text_sizes`, `named_round_gothic_text_scaled` and
 `named_round_gothic_text_styles` stay failing for the substitutes' widths; their heights match. The values are in
 [the gaps of NamedSystemFonts](NamedSystemFonts.md).
+
+## Font of a list's footer
+
+`list_footer_default_font` (with [ListStyling](ListStyling.md)): the footer takes the recorded text style, but the frames and ink
+boxes of its text, and of the rows beside it, differ in width by up to 2.67 points with the configured system font.

@@ -221,7 +221,7 @@ extension Section where Parent: View, Content: View, Footer: View {
         guard let footer else { return ViewLayout() }
         let footerNode = node.child(2)
         var environment = environment
-        if engine.isBuildingList || engine.isDiscoveringListRows { environment[ListFooterKey.self] = true }
+        if engine.isBuildingList || engine.isDiscoveringListRows { environment[ListFooterKey.self] = environment[ListAppearanceKey.self] }
         guard engine.isDiscoveringListRows else {
             return engine.build(footer, node: footerNode, environment: environment, revision: revision)
         }
@@ -234,9 +234,10 @@ extension Section where Parent: View, Content: View, Footer: View {
     }
 }
 
-/// Set for the footer of a section in a list, whose text has the header's color.
+/// The style of the list around a section's footer, whose text has the header's color and, outside a plain list,
+/// the footnote font.
 internal enum ListFooterKey: EnvironmentKey {
-    static let defaultValue = false
+    static let defaultValue: ListAppearance? = nil
 }
 
 // MARK: - Edges
