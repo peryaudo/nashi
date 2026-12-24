@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/copper_kettle_beside_window",
+  "records": [
+    {
+      "key": "startsContained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "overlap",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disjoint",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "behaviorsDiffer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "behaviorSet",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbda8048ee801d6fb734af120e185c1e4ae4e428ae14728c60fba99b1cbe0730"
+}

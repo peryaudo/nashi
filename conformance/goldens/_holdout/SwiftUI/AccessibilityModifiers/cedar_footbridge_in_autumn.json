@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/cedar_footbridge_in_autumn",
+  "records": [
+    {
+      "key": "a.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "c.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f762e5f3b9964beaca1c684806c29d21e082c509c50d562a070ba4a5854c4d6"
+}

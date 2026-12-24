@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/element_combine_counts",
+  "records": [
+    {
+      "key": "oneControl.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "oneText.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "noChild.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenChild.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenControl.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "relabelled.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d79bca563f6f63978923d88998b1e404c28f9f82da4bfb8dfd6031652ee2fb6a"
+}

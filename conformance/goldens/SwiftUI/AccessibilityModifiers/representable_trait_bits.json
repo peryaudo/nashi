@@ -1,0 +1,76 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/representable_trait_bits",
+  "records": [
+    {
+      "key": "firstNine.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label=nil value=nil traits=0 listed=0", "tag2 element=true label=nil value=nil traits=0 listed=0", "tag3 element=true label=nil value=nil traits=0 listed=0", "tag4 element=true label=nil value=nil traits=0 listed=0", "tag5 element=true label=nil value=nil traits=0 listed=0", "tag6 element=true label=nil value=nil traits=0 listed=0", "tag7 element=true label=nil value=nil traits=0 listed=0", "tag8 element=true label=nil value=nil traits=0 listed=0", "tag9 element=true label=nil value=nil traits=0 listed=0"]
+    },
+    {
+      "key": "firstNine.frames",
+      "kind": "geometry",
+      "value": [
+        [171.0, 420.0, 60.0, 6.0],
+        [171.0, 427.0, 60.0, 6.0],
+        [171.0, 434.0, 60.0, 6.0],
+        [171.0, 441.0, 60.0, 6.0],
+        [171.0, 448.0, 60.0, 6.0],
+        [171.0, 455.0, 60.0, 6.0],
+        [171.0, 462.0, 60.0, 6.0],
+        [171.0, 469.0, 60.0, 6.0],
+        [171.0, 476.0, 60.0, 6.0]
+      ]
+    },
+    {
+      "key": "firstNine.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "lastEight.entries",
+      "kind": "value",
+      "value": ["tag10 element=true label=nil value=nil traits=0 listed=0", "tag11 element=true label=nil value=nil traits=0 listed=0", "tag12 element=true label=nil value=nil traits=0 listed=0", "tag13 element=true label=nil value=nil traits=0 listed=0", "tag14 element=true label=nil value=nil traits=0 listed=0", "tag15 element=true label=nil value=nil traits=0 listed=0", "tag16 element=true label=nil value=nil traits=0 listed=0", "tag17 element=true label=nil value=nil traits=0 listed=0"]
+    },
+    {
+      "key": "lastEight.frames",
+      "kind": "geometry",
+      "value": [
+        [171.0, 423.666667, 60.0, 6.0],
+        [171.0, 430.666667, 60.0, 6.0],
+        [171.0, 437.666667, 60.0, 6.0],
+        [171.0, 444.666667, 60.0, 6.0],
+        [171.0, 451.666667, 60.0, 6.0],
+        [171.0, 458.666667, 60.0, 6.0],
+        [171.0, 465.666667, 60.0, 6.0],
+        [171.0, 472.666667, 60.0, 6.0]
+      ]
+    },
+    {
+      "key": "lastEight.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f17b6e759245c5c8c7203a478cff87f6bfd3e6bc8df1332c995a0689263bc2dc"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/silver_marsh_holds_morning",
+  "records": [
+    {
+      "key": "a.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "c.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "d.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb70e0ce964a0842c994b558b8c2890060b1fe0f5e983df202131f1b7d6142f8"
+}

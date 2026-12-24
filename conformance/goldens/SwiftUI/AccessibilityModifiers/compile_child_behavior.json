@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/compile_child_behavior",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb72b6696a26efd1673d35969526706c0f01ebf54a616491ea3ff950718d8598"
+}

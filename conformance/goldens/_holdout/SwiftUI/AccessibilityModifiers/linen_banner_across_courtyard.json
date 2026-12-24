@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/linen_banner_across_courtyard",
+  "records": [
+    {
+      "key": "trait0.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait3.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait5.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait7.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait11.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait14.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait16.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b12ea68cae9cfa5adeb2639fcc759507d410dfc51bcf3afdf8e6364d1da73773"
+}

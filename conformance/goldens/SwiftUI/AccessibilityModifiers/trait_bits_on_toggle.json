@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_bits_on_toggle",
+  "records": [
+    {
+      "key": "trait0.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait1.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait2.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait3.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait4.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait5.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait6.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait7.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait8.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait9.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait10.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait11.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait12.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait13.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait14.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait15.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trait16.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0ca392ce4a6a60d05947e30bb5742ba5a7a662167081a2b7757907be3291029"
+}

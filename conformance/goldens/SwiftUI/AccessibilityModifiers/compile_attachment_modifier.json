@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/compile_attachment_modifier",
+  "records": [
+    {
+      "key": "bodyIsNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16c9262aa429dec5c40e811fc3bd4754b02688840c222eb92cf25e0a30447966"
+}

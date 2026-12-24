@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/repeated_writes_on_toggle",
+  "records": [
+    {
+      "key": "labelTwice.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "valueTwice.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "labelSeparated.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyLabel.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyValue.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyAfterText.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c6f845a33de539ecb3ee2ef3675b689ec2f4afe6f666f4047bceeaa3d4f5cc0"
+}

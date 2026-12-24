@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/element_frames_under_layout",
+  "records": [
+    {
+      "key": "unmodified.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "combined.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "offset.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "scrolled.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0af0a2dc194347464e2be3786a7067209a668f9f9f7d31866faa9d895a1cdf41"
+}

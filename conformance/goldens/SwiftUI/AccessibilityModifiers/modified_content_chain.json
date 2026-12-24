@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/modified_content_chain",
+  "records": [
+    {
+      "key": "chain.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "chainAgain.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "chainText.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcb9291e31a4be5bbc1045d8885a90796fa347486246548b025d78cd11d7464f"
+}

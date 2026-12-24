@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/identifier_and_hint_read_back",
+  "records": [
+    {
+      "key": "leaf",
+      "kind": "value",
+      "value": ["slider identifier=nil hint=nil"]
+    },
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": ["slider identifier=nil hint=nil"]
+    },
+    {
+      "key": "stack",
+      "kind": "value",
+      "value": ["switch identifier=nil hint=nil", "slider identifier=nil hint=nil"]
+    },
+    {
+      "key": "unmodified",
+      "kind": "value",
+      "value": ["slider identifier=nil hint=nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8b731f344b1b0f68de50b4554fc5d422603072db86c28118e3057ae83ea2307"
+}

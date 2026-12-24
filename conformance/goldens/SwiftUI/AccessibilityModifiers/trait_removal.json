@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_removal",
+  "records": [
+    {
+      "key": "toggleButton.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "toggleBoth.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sliderAbsent.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sliderEmpty.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "button.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "text.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cebd4fefa1dfcac95d502ab75670b4dc3fd3978c176f03694463eaf909872e4b"
+}

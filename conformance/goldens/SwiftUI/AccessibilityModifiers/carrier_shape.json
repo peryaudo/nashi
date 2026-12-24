@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/carrier_shape",
+  "records": [
+    {
+      "key": "plain.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "modified.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31efe6977b29103718e6450e31241e72313422a66a15ec89eab948fb74869d02"
+}

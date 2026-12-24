@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/state_dependent_writes",
+  "records": [
+    {
+      "key": "initial.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "once.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "twice.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0224e454575609c2f2d3e70ce6cd43dc9739da74e27a70dc2e53d8dddbb9154a"
+}

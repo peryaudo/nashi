@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/mellow_river_carries_timber",
+  "records": [
+    {
+      "key": "key.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "interpolated.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "variable.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "substring.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "text.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styled.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bold.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "resource.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainResource.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "verbatim.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c70540df59d856c48a0bdc014a77305475649dd601edab9da2570ed93e488e05"
+}

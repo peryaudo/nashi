@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_add_remove_order",
+  "records": [
+    {
+      "key": "addThenRemove.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removeThenAdd.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "addTwice.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removeBuiltThenAdd.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "addBuiltThenRemove.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "outerStack.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d41c9ce16b0bc1fb67d23ca199b09cd349ae1ed31bdc655ac34497042c29503b"
+}

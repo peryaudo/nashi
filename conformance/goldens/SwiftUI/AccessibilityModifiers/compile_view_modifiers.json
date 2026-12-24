@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9df4c87b2e1f3e33bd5b701d2efc5ed55706e47f5dafa7b5774f578723523a44"
+}

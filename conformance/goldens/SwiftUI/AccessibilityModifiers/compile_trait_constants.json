@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/compile_trait_constants",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 17
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb34448e4cb8006139cbbe3f98f6e266c80998ca0def3492d9ae288c6e46a5f4"
+}

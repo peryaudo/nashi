@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/carrier_stack",
+  "records": [
+    {
+      "key": "plain.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "modified.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25e5f499f484c8cdd8c1f7588cd7ce4c2dc69f359eed5e40ed07173bbad6e881"
+}

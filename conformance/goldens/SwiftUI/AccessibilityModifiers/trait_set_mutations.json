@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_set_mutations",
+  "records": [
+    {
+      "key": "firstInserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstMember",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondInserted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "updateExisting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "updateNewIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removeMissingIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "removeExisting",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterUnion",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterIntersection",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterDifference",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a509aca54b60e5f549148f74829a7d128f617753df469389d1ebfa2bf39962d"
+}

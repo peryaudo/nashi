@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_constants_relations",
+  "records": [
+    {
+      "key": "equalPairs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "containingPairs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b9e91dab5ff141092056bd911efe70d97d969dd3232cc95aae5049e48028f17"
+}

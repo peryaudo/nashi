@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/representable_string_values",
+  "records": [
+    {
+      "key": "key.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label=nil value=nil traits=0 listed=0"]
+    },
+    {
+      "key": "key.frames",
+      "kind": "geometry",
+      "value": [
+        [166.0, 441.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "key": "key.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "interpolated.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label=nil value=nil traits=0 listed=0"]
+    },
+    {
+      "key": "interpolated.frames",
+      "kind": "geometry",
+      "value": [
+        [166.0, 441.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "key": "interpolated.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "joined.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label=nil value=nil traits=0 listed=0"]
+    },
+    {
+      "key": "joined.frames",
+      "kind": "geometry",
+      "value": [
+        [166.0, 441.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "key": "joined.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "styled.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label=nil value=nil traits=0 listed=0"]
+    },
+    {
+      "key": "styled.frames",
+      "kind": "geometry",
+      "value": [
+        [166.0, 441.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "key": "styled.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "resource.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label=nil value=nil traits=0 listed=0"]
+    },
+    {
+      "key": "resource.frames",
+      "kind": "geometry",
+      "value": [
+        [166.0, 441.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "key": "resource.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fed4f96fd27f96542306e9ab0741368586dab950c842a03f6c1086aef6975318"
+}

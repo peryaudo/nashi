@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/hint_string_overloads_on_text",
+  "records": [
+    {
+      "key": "key.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "interpolated.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "variable.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "substring.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "text.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "styled.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bold.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "resource.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "plainResource.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "verbatim.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f246717b3a75dcf2767cccbab2a8e3116e12f4b3b193150b0b561217eaa5a10a"
+}

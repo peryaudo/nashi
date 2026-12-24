@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/carrier_color",
+  "records": [
+    {
+      "key": "plain.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "modified.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4166d69241004b89bdba0dbbdaa3105a82cd7beda5693536efd9a776f783f891"
+}

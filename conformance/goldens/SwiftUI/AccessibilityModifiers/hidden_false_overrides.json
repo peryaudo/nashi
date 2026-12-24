@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/hidden_false_overrides",
+  "records": [
+    {
+      "key": "falseBelowTrue.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "trueThenFalse.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "falseThenTrue.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "falseOnPlain.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenWithLabel.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81288bdffe0c85b9871b0815e99c87dcacb46b86905f4bdd65d46952e7125411"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/quiet_meadow_beneath_stars",
+  "records": [
+    {
+      "key": "a.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "b.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "c.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb05c2eff2bbe60fbc65b513db3d24d3eb48ce5958eb234cb7631da1733be287"
+}

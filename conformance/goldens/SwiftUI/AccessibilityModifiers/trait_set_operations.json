@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_set_operations",
+  "records": [
+    {
+      "key": "union",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subtracting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyIsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emptyContainsButton",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "containsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsUnion",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsPartial",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "orderIgnored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "duplicates",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e6e587976bd89b34e023983618c2d452878c358b4da8001ca31cea2b0599f76"
+}

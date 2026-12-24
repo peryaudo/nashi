@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/single_property_from_nothing",
+  "records": [
+    {
+      "key": "colorLabel.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "colorValue.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "colorTrait.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "stackLabel.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "controlsLabel.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "controlsTraits.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "997c2a0dc44414d180063eb022b2fd2007308e6672a840d91d1e6276f3629f33"
+}

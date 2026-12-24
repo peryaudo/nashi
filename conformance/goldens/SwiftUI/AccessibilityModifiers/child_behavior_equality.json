@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/child_behavior_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [
+        [true, false, false],
+        [false, true, false],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": [
+        [true, false, false],
+        [false, true, false],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbd9240d87776bbf6b9ba9db1d36f6e7b9640707d6d026429469847674920214"
+}

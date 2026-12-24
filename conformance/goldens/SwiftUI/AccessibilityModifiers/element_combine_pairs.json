@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/element_combine_pairs",
+  "records": [
+    {
+      "key": "twoControls.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "twoTexts.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "textButton.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "textToggle.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "valueHint.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d63c7671c0b0271a6a48ff9d1d39dc6e367567f32e35b86e1fd603b1a64b5b91"
+}

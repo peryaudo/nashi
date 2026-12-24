@@ -1,0 +1,704 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/representable_hidden_and_elements",
+  "records": [
+    {
+      "key": "hiddenLeaf.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label='built' value='made' traits=1 listed=0"]
+    },
+    {
+      "key": "hiddenLeaf.frames",
+      "kind": "geometry",
+      "value": [
+        [166.0, 441.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "key": "hiddenLeaf.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "hiddenLeaf.tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 70.0, 20.0],
+            "children": [
+              {
+                "accessibility": {
+                  "frame": [0.0, 0.0, 0.0, 0.0],
+                  "label": "built",
+                  "traits": 1,
+                  "value": "made"
+                },
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 70.0, 20.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 70.0, 20.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 70.0, 20.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [35.0, 10.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [166.0, 441.0, 70.0, 20.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [166.0, 441.0, 70.0, 20.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 70.0, 20.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [166.0, 441.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [166.0, 441.0, 70.0, 20.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "hiddenStack.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label='first' value='one' traits=1 listed=0", "tag2 element=true label='second' value='two' traits=65536 listed=0"]
+    },
+    {
+      "key": "hiddenStack.frames",
+      "kind": "geometry",
+      "value": [
+        [186.0, 437.0, 30.0, 10.0],
+        [186.0, 455.0, 30.0, 10.0]
+      ]
+    },
+    {
+      "key": "hiddenStack.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "hiddenStack.tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 30.0, 10.0],
+            "children": [
+              {
+                "accessibility": {
+                  "frame": [0.0, 0.0, 0.0, 0.0],
+                  "label": "first",
+                  "traits": 1,
+                  "value": "one"
+                },
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 30.0, 10.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 30.0, 10.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 30.0, 10.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [15.0, 5.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [186.0, 437.0, 30.0, 10.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [186.0, 437.0, 30.0, 10.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 30.0, 10.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [186.0, 437.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [186.0, 437.0, 30.0, 10.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 30.0, 10.0],
+            "children": [
+              {
+                "accessibility": {
+                  "frame": [0.0, 0.0, 0.0, 0.0],
+                  "label": "second",
+                  "traits": 65536,
+                  "value": "two"
+                },
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 30.0, 10.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 30.0, 10.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 30.0, 10.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [15.0, 5.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [186.0, 455.0, 30.0, 10.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [186.0, 455.0, 30.0, 10.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 30.0, 10.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [186.0, 455.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [186.0, 455.0, 30.0, 10.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "shownAgain.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label='built' value='made' traits=1 listed=0"]
+    },
+    {
+      "key": "shownAgain.frames",
+      "kind": "geometry",
+      "value": [
+        [166.0, 441.0, 70.0, 20.0]
+      ]
+    },
+    {
+      "key": "shownAgain.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "shownAgain.tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 70.0, 20.0],
+            "children": [
+              {
+                "accessibility": {
+                  "frame": [0.0, 0.0, 0.0, 0.0],
+                  "label": "built",
+                  "traits": 1,
+                  "value": "made"
+                },
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 70.0, 20.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 70.0, 20.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 70.0, 20.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [35.0, 10.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [166.0, 441.0, 70.0, 20.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [166.0, 441.0, 70.0, 20.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 70.0, 20.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [166.0, 441.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [166.0, 441.0, 70.0, 20.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "ignore.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label='first' value='one' traits=1 listed=0", "tag2 element=true label='second' value='two' traits=65536 listed=0"]
+    },
+    {
+      "key": "ignore.frames",
+      "kind": "geometry",
+      "value": [
+        [186.0, 437.0, 30.0, 10.0],
+        [186.0, 455.0, 30.0, 10.0]
+      ]
+    },
+    {
+      "key": "ignore.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "ignore.tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 30.0, 10.0],
+            "children": [
+              {
+                "accessibility": {
+                  "frame": [0.0, 0.0, 0.0, 0.0],
+                  "label": "first",
+                  "traits": 1,
+                  "value": "one"
+                },
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 30.0, 10.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 30.0, 10.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 30.0, 10.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [15.0, 5.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [186.0, 437.0, 30.0, 10.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [186.0, 437.0, 30.0, 10.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 30.0, 10.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [186.0, 437.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [186.0, 437.0, 30.0, 10.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 30.0, 10.0],
+            "children": [
+              {
+                "accessibility": {
+                  "frame": [0.0, 0.0, 0.0, 0.0],
+                  "label": "second",
+                  "traits": 65536,
+                  "value": "two"
+                },
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 30.0, 10.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 30.0, 10.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 30.0, 10.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [15.0, 5.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [186.0, 455.0, 30.0, 10.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [186.0, 455.0, 30.0, 10.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 30.0, 10.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [186.0, 455.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [186.0, 455.0, 30.0, 10.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "combine.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label='first' value='one' traits=1 listed=0", "tag2 element=true label='second' value='two' traits=65536 listed=0"]
+    },
+    {
+      "key": "combine.frames",
+      "kind": "geometry",
+      "value": [
+        [186.0, 437.0, 30.0, 10.0],
+        [186.0, 455.0, 30.0, 10.0]
+      ]
+    },
+    {
+      "key": "combine.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "combine.tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 30.0, 10.0],
+            "children": [
+              {
+                "accessibility": {
+                  "frame": [0.0, 0.0, 0.0, 0.0],
+                  "label": "first",
+                  "traits": 1,
+                  "value": "one"
+                },
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 30.0, 10.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 30.0, 10.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 30.0, 10.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [15.0, 5.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [186.0, 437.0, 30.0, 10.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [186.0, 437.0, 30.0, 10.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 30.0, 10.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [186.0, 437.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [186.0, 437.0, 30.0, 10.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 30.0, 10.0],
+            "children": [
+              {
+                "accessibility": {
+                  "frame": [0.0, 0.0, 0.0, 0.0],
+                  "label": "second",
+                  "traits": 65536,
+                  "value": "two"
+                },
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 30.0, 10.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 30.0, 10.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 30.0, 10.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [15.0, 5.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [186.0, 455.0, 30.0, 10.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [186.0, 455.0, 30.0, 10.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 30.0, 10.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [186.0, 455.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [186.0, 455.0, 30.0, 10.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "contain.entries",
+      "kind": "value",
+      "value": ["tag1 element=true label='first' value='one' traits=1 listed=0", "tag2 element=true label='second' value='two' traits=65536 listed=0"]
+    },
+    {
+      "key": "contain.frames",
+      "kind": "geometry",
+      "value": [
+        [186.0, 437.0, 30.0, 10.0],
+        [186.0, 455.0, 30.0, 10.0]
+      ]
+    },
+    {
+      "key": "contain.elementFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "contain.tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 30.0, 10.0],
+            "children": [
+              {
+                "accessibility": {
+                  "frame": [0.0, 0.0, 0.0, 0.0],
+                  "label": "first",
+                  "traits": 1,
+                  "value": "one"
+                },
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 30.0, 10.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 30.0, 10.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 30.0, 10.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [15.0, 5.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [186.0, 437.0, 30.0, 10.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [186.0, 437.0, 30.0, 10.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 30.0, 10.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [186.0, 437.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [186.0, 437.0, 30.0, 10.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 30.0, 10.0],
+            "children": [
+              {
+                "accessibility": {
+                  "frame": [0.0, 0.0, 0.0, 0.0],
+                  "label": "second",
+                  "traits": 65536,
+                  "value": "two"
+                },
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 30.0, 10.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 30.0, 10.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 30.0, 10.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [15.0, 5.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [186.0, 455.0, 30.0, 10.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [186.0, 455.0, 30.0, 10.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 30.0, 10.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [186.0, 455.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [186.0, 455.0, 30.0, 10.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "452f0e751a313242c41a9f0241686ea3564d7fcf078710d2845bcc682f452ac4"
+}

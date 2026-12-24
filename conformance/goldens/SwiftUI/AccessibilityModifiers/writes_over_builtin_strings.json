@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/writes_over_builtin_strings",
+  "records": [
+    {
+      "key": "text.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "textTwice.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "button.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "toggle.entries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "slider.entries",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aae4af915987fa97fb6b6c07d1b0c2d8f650d24051845f54cf635dca63f6ef7c"
+}
