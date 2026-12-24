@@ -240,22 +240,29 @@ private enum BuiltinButtonLook {
 
     var hasPlatter: Bool { self == .bordered || self == .prominent }
 
+    /// A disabled plain button fades its whole label, explicit colors too (`list_row_title_colors`).
+    @MainActor func opacity(isEnabled: Bool, isPressed: Bool) -> Double {
+        (self == .plain && !isEnabled ? 0.5 : 1) * (isPressed ? pressedOpacity : 1)
+    }
+
     /// The colors of SwiftUI/Buttons `title_colors_*`, `builtin_plain_*`, `*_content_*` and
-    /// `list_row_title_colors`.
+    /// `list_row_title_colors`; under a tint a destructive role keeps the tint in a bordered style
+    /// (`bordered_tinted`).
     @MainActor func content(role: ButtonRole?, environment: EnvironmentValues, inList: Bool) -> UIColor {
         let accent = environment.tint?.uiColor ?? .systemBlue
         let label = environment.resolved(.label)
         if !environment.isEnabled {
             switch self {
             case .borderless: return inList ? label.withAlphaComponent(0.25) : environment.resolved(.tertiaryLabel)
-            case .plain: return label.withAlphaComponent(0.5)
+            case .plain: return label
             case .bordered, .prominent: return environment.resolved(.tertiaryLabel).withAlphaComponent(57.0 / 255)
             }
         }
         switch self {
         case .plain: return label
         case .prominent: return .white
-        case .borderless, .bordered: return environment.resolved(role == .destructive ? .systemRed : accent)
+        case .borderless: return environment.resolved(role == .destructive ? .systemRed : accent)
+        case .bordered: return environment.resolved(role == .destructive && environment.tint == nil ? .systemRed : accent)
         }
     }
 
@@ -264,10 +271,10 @@ private enum BuiltinButtonLook {
         guard environment.isEnabled else { return environment.resolved(.secondarySystemFill) }
         let tint = environment.tint?.uiColor
         if self == .prominent {
-            return environment.resolved(role == .destructive ? .systemRed : tint ?? .systemBlue)
+            return environment.resolved(tint ?? (role == .destructive ? .systemRed : .systemBlue))
         }
         guard let tint else { return environment.resolved(.secondarySystemFill) }
-        return environment.resolved(tint).withAlphaComponent(0.18)
+        return environment.resolved(tint).withAlphaComponent(environment.colorScheme == .dark ? 0.25 : 0.18)
     }
 }
 
@@ -320,10 +327,9 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
         inner.buttonContent = ButtonContent(color: look.content(role: role, environment: environment, inList: engine.isBuildingList),
                                             tintsText: !environment[BarItemKey.self])
         var child = engine.build(content, node: node.child(0), environment: inner, revision: revision)
+        let opacity = look.opacity(isEnabled: environment.isEnabled, isPressed: isPressed)
         guard look.hasPlatter else {
-            guard isPressed else { return child }
-            let draw = child.draw
-            child.draw = { rect, proposal in engine.withOpacity(pressedOpacity) { draw(rect, proposal) } }
+            if opacity != 1 { child = child.faded(opacity, by: engine) }
             return child
         }
         if let members = child.members {
@@ -345,7 +351,7 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
             let size = label.size(offered(offer))
             return CGSize(width: size.width + 2 * horizontal, height: size.height + 2 * vertical)
         }, draw: { rect, proposal in
-            engine.withOpacity(isPressed ? pressedOpacity : 1) {
+            engine.withOpacity(opacity) {
                 let path = environment.buttonBorderShape.path(in: rect.size, controlSize: environment.controlSize)
                 if !rect.isEmpty && !HiddenLayout.active {
                     engine.drawShape(path, paint: ShapePaint(operation: .fill(FillStyle()), color: color), at: rect.origin)
@@ -353,6 +359,16 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
                 return label.render(in: inset(rect), proposal: offered(proposal))
             }
         }).withBaselines(of: label) { inset(CGRect(origin: .zero, size: $0)) }
+    }
+}
+
+extension ViewLayout {
+    /// This layout drawn at `opacity`, as are the views of a label that has several.
+    @MainActor fileprivate func faded(_ opacity: Double, by engine: ViewEngine) -> ViewLayout {
+        var result = self
+        result.members = members?.map { $0.faded(opacity, by: engine) }
+        result.draw = { rect, proposal in engine.withOpacity(opacity) { draw(rect, proposal) } }
+        return result
     }
 }
 

@@ -87,8 +87,8 @@ The goldens of iOS 26.2 under `conformance/goldens/SwiftUI/Buttons`; each name b
 
 Forms, roles and titles
 - A title is as large as the same `Text` with or without a role, in the same font (`title_literal_frames`, `title_role_frames`). Roles are
-  distinct values and no role is `nil` (`role_value_equality`). What a custom style reads as the role of each initializer is recorded by
-  `custom_reads_role` and `primitive_reads_role`, whose styles return `configuration.label.padding(0)` (to be recorded).
+  distinct values and no role is `nil` (`role_value_equality`). A custom style reads the role given to each
+  initializer, `nil` for none (`custom_reads_role`, `primitive_reads_role`).
 - Under the automatic and borderless styles a title and an unfilled shape are the accent, (0, 136, 255), dark (0, 145, 255); destructive is the
   system red, cancel is the accent (`title_colors_by_role`, `title_colors_dark`, `role_label_shape_colors`). Disabled they are the tertiary
   label whatever the role (`title_colors_disabled`). A `foregroundStyle` around the button or on its label wins over the role's color
@@ -100,16 +100,16 @@ Styles
 - A custom style's label is drawn as content outside a button: title and shape are the primary color, also when disabled, and nothing is dimmed
   (`custom_echo_colors`, `custom_echo_disabled`, `primitive_echo_style`). The button's frame is the body's (`custom_padded_background`,
   `custom_flexible_offer`, `custom_label_twice`, `custom_label_omitted`).
-- A style whose body is `configuration.label` itself wrote nothing from `makeBody` on mount in the first recordings, and the target does not
-  run such a `makeBody`. `pressed_at_rest` and `primitive_reads_role` count its calls on mount and after a change of a value the style holds,
-  beside a style that returns `configuration.label.padding(0)` (to be recorded). With another body type it runs once on mount and again only when
+- A style whose body type is `configuration.label`'s own has no call of `makeBody`, on mount or after a change of a value the style holds,
+  and the target does not run it (`pressed_at_rest`, `primitive_reads_role`). With another body type it runs once on mount and again only when
   the style or configuration changes (`body_counts_on_state`).
 - The innermost `buttonStyle` applies, whether it is a `ButtonStyle` or a `PrimitiveButtonStyle`; `Button(configuration)` takes the style
   around the one being built (`nested_same_kind_styles`, `nested_mixed_kind_styles`, `style_on_button_itself`,
   `configuration_button_under_styles`, `configuration_button_restyled`).
 - `trigger()` runs the action once per call, also under `disabled(true)` (`trigger_runs_action`, `trigger_while_disabled`).
   `isEnabled` in a style's body and label follows `disabled` (`custom_enabled_environment`, `primitive_enabled_environment`).
-- Plain: title and shape primary, destructive too; disabled at half opacity (`builtin_plain_colors`, `builtin_plain_disabled`). Plain,
+- Plain: title and shape primary, destructive too; disabled, the whole label is at half opacity, a shape's own color too
+  (`builtin_plain_colors`, `builtin_plain_disabled`, `list_row_title_colors`). Plain,
   borderless and automatic frames equal the label (`builtin_fixed_label_frames`, `builtin_text_frames`).
 
 Bordered styles
@@ -117,10 +117,12 @@ Bordered styles
   with no minimum size; a narrow or flexible label takes the offer less the padding (`bordered_fixed_label_frames`,
   `bordered_tiny_label_frames`, `bordered_flexible_label`, `bordered_narrow_title`, `control_size_fixed_frames`, `control_size_text_frames`).
 - Bordered: the fill is the secondary system fill for every role (dark (38, 38, 41)), content the accent, red when destructive; with a tint
-  the fill is the tint at about 0.18 opacity (`bordered_platter_fills`, `bordered_content_colors`, `bordered_dark_scheme`,
-  `bordered_over_ground`, `bordered_tinted`). Prominent: fill the accent or tint, red when destructive, content white
-  (`prominent_platter_fills`, `prominent_content_colors`). Disabled, both fill with the secondary system fill and draw content (194, 194, 197)
-  over it (`bordered_platter_disabled`, `prominent_platter_disabled`, `bordered_content_disabled`).
+  the fill is the tint at about 0.18 opacity, 0.25 in the dark scheme (`bordered_platter_fills`, `bordered_content_colors`,
+  `bordered_dark_scheme`, `bordered_over_ground`, `bordered_tinted`). Prominent: fill the accent, red when destructive, content white
+  (`prominent_platter_fills`, `prominent_content_colors`). A tint wins over the destructive role in both: bordered content and fill, and the
+  prominent fill, are the tint's (`bordered_tinted`). Disabled, both fill with the secondary system fill and draw content (194, 194, 197),
+  dark (82, 82, 87), over it (`bordered_platter_disabled`, `prominent_platter_disabled`, `bordered_content_disabled`,
+  `bordered_dark_scheme`).
 - A template image takes the content color, an original or automatic one its own (`image_label_by_style`).
 - Between bordered buttons and views the default stack spacing is 8; a text's spacing to a neighbor is the text's own
   (`bordered_row_spacing`; `bordered_column_spacing` records the column with no text in it).
@@ -141,9 +143,7 @@ Shapes and control sizes
   to between 12 and 19. The target takes 8 up to regular and 14 from large. Samples at finer offsets would fix it.
 - The corner curve of each shape (the target: continuous capsule, circular circle, continuous rounded rectangle).
 - A given radius that is negative (the target: zero) or NaN (the target traps with the member's name).
-- To be recorded: the tinted bordered fill and the disabled bordered and prominent content in the dark scheme (`bordered_dark_scheme`; the
-  target keeps the light opacities), a destructive role under a tint (`bordered_tinted`; the target: red content and prominent fill, tinted
-  bordered fill), and disabled plain and custom styles in a `List` row with painted and unpainted shapes (`list_row_title_colors`).
+- A destructive role under a tint in the automatic and borderless styles (the target: the system red).
 
 ## Not probed: the pressed state
 
