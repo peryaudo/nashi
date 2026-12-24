@@ -36670,6 +36670,605 @@
       "url": "https://developer.apple.com/documentation/swiftui/textselectability/allowsselection",
       "area": "SwiftUI/TextModifiers",
       "compileProbe": "SwiftUI/TextModifiers/compile_modifier_members"
+    },
+    {
+      "name": "ScenePhase",
+      "kind": "enum",
+      "declaration": "enum ScenePhase",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scenephase",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "ScenePhase:Comparable",
+      "kind": "conformance",
+      "declaration": "extension ScenePhase : Comparable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scenephase",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "ScenePhase:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ScenePhase : Equatable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scenephase",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "ScenePhase:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ScenePhase : Hashable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scenephase",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "ScenePhase:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ScenePhase : Sendable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scenephase",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "ScenePhase:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ScenePhase : SendableMetatype",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scenephase",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "ScenePhase.active",
+      "kind": "case",
+      "declaration": "case active",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scenephase/active",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "ScenePhase.inactive",
+      "kind": "case",
+      "declaration": "case inactive",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scenephase/inactive",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "ScenePhase.background",
+      "kind": "case",
+      "declaration": "case background",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scenephase/background",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "ScenePhase.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: ScenePhase, rhs: ScenePhase) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scenephase",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "DismissAction",
+      "kind": "struct",
+      "declaration": "@MainActor @preconcurrency struct DismissAction",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dismissaction",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "DismissAction:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DismissAction : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dismissaction",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "DismissAction:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DismissAction : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dismissaction",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "DismissAction.callAsFunction()",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func callAsFunction()",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dismissaction/callasfunction()",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction",
+      "kind": "struct",
+      "declaration": "@MainActor @preconcurrency struct OpenURLAction",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "OpenURLAction:Sendable",
+      "kind": "conformance",
+      "declaration": "extension OpenURLAction : Sendable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension OpenURLAction : SendableMetatype",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction.init(handler:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(handler: @escaping (URL) -> OpenURLAction.Result)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction/init(handler:)",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction.callAsFunction(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func callAsFunction(_ url: URL)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction/callasfunction(_:)",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction.callAsFunction(_:completion:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func callAsFunction(_ url: URL, completion: @escaping (Bool) -> Void)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction/callasfunction(_:completion:)",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction.Result",
+      "kind": "struct",
+      "declaration": "struct Result",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "OpenURLAction.Result:Sendable",
+      "kind": "conformance",
+      "declaration": "extension OpenURLAction.Result : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction.Result:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension OpenURLAction.Result : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction.Result.handled",
+      "kind": "property",
+      "declaration": "static let handled: OpenURLAction.Result",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result/handled",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction.Result.discarded",
+      "kind": "property",
+      "declaration": "static let discarded: OpenURLAction.Result",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result/discarded",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction.Result.systemAction",
+      "kind": "property",
+      "declaration": "static let systemAction: OpenURLAction.Result",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result/systemaction",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "OpenURLAction.Result.systemAction(_:)",
+      "kind": "method",
+      "declaration": "static func systemAction(_ url: URL) -> OpenURLAction.Result",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result/systemaction(_:)",
+      "area": "SwiftUI/EnvironmentActions",
+      "compileProbe": null
+    },
+    {
+      "name": "EnvironmentValues.scenePhase",
+      "kind": "property",
+      "declaration": "var scenePhase: ScenePhase { get set }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/scenephase",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": null
+    },
+    {
+      "name": "EnvironmentValues.dismiss",
+      "kind": "property",
+      "declaration": "var dismiss: DismissAction { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/dismiss",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": null
+    },
+    {
+      "name": "EnvironmentValues.openURL",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var openURL: OpenURLAction { get set }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/openurl",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": null
+    },
+    {
+      "name": "EnvironmentValues.accessibilityReduceMotion",
+      "kind": "property",
+      "declaration": "var accessibilityReduceMotion: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": null
+    },
+    {
+      "name": "View.preferredColorScheme(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func preferredColorScheme(_ colorScheme: ColorScheme?) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/preferredcolorscheme(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.fullScreenCover(isPresented:onDismiss:content:)",
+      "kind": "method",
+      "declaration": "nonisolated func fullScreenCover<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/fullscreencover(ispresented:ondismiss:content:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
     }
   ]
 }
