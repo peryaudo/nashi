@@ -170,7 +170,7 @@ internal struct SafeArea {
         }
         if layout.sizing != nil {
             let size = layout.size(CGSize(width: proposal.width.isFinite ? contentProposal(proposal.width, inset: horizontal) : CGFloat.nan, height: proposal.height.isFinite ? contentProposal(proposal.height, inset: vertical) : CGFloat.nan))
-            let scale = UIScreen.main.scale
+            let scale = layout.fitsInWholePoints ? 1 : UIScreen.main.scale
             return CGSize(width: ((size.width + horizontal) * scale).rounded(.up) / scale,
                           height: ((size.height + vertical) * scale).rounded(.up) / scale)
         }

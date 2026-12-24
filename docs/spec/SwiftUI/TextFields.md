@@ -106,25 +106,30 @@ session it reads its placeholder as value, no label, bit 18 of the traits, and b
 
 Probe names are those under `conformance/probes/SwiftUI/TextFields/`. The system font's answers are read as values
 (frame, text, point size, in `field_system_font`): the target's probe host records the text of a snapshot node for
-`UILabel` only. A probe that names a Liberation face registers it first; the rounded height under a 34 point system
-font, the three-line vertical field in it and those faces await a fresh oracle answer, and the figures below that
-rest on them may change.
+`UILabel` only. A probe that names a Liberation face registers it first.
 
 Layout and drawing:
 
 - A field is as wide as its offer and as high as it needs, whatever height it is offered (`layout_widths`,
   `layout_cramped`). `automatic` and `plain` are one frame with border style none, in a stack and in a `List`;
-  `roundedBorder` is 34 points high with the rounded border (`styles_in_stack`, `styles_in_list`). A style applies from
+  `roundedBorder` is 34 points high in 17 point fonts, with the rounded border (`styles_in_stack`, `styles_in_list`). A style applies from
   a container and an inner one wins (`style_from_container`).
-- Heights with the 17 point test face: a field that holds text is 18.667; one that never held text nor had the focus is
-  22, and 18.667 afterwards (`layout_widths`, `keyboard_safe_area_under_field`); a secure field is 17 (`placeholder_secure`,
-  `style_secure_fields`). A prompt with a 30 point font makes it 34.667, a 28 point field with text is 34
-  (`placeholder_styled_prompt`, `inherit_font`).
+- A field's line is its font's ascender and descender; the face's line gap is left out (`inherit_font`: 33 for a 28
+  point face with a gap; `placeholder_styled_prompt`: 33.667 for a 30 point prompt).
+- A field that holds text is its line and 5/3 points high, up to a pixel: 18.667 in the 17 point test face. One that
+  never held text nor had the focus takes the system font's line for that (22), or its placeholder's line if higher,
+  and is 18.667 once it had the focus (`layout_widths`, `keyboard_safe_area_under_field`). A secure field is its line,
+  with no points added (17; `placeholder_secure`, `style_secure_fields`).
+- `roundedBorder` is at least 34 high; in a 34 point system font it is 50.333 with text and 49 with a placeholder only
+  (`field_system_font`).
+- `UIHostingController.sizeThatFits(in:)` answers a field in whole points: its text's or prompt's width under the
+  greatest and infinite offers, 0 under a zero offer, and 22, 19 and 17 high for an empty, a filled and a secure field
+  (`layout_widths`).
 - The placeholder is the prompt when one is given, even an empty one (which leaves none); otherwise the label's first
   text, and none for a label without text (`placeholder_prompt_over_title`, `placeholder_empty_title`,
   `placeholder_label_views`, `placeholder_secure`). A styled prompt leaves `textColor` alone (`placeholder_styled_prompt`).
-- A vertical field is a text view, as high as its lines (17 each in the test face, 22 for an empty one in the default
-  font) and no higher than offered; `axis: .horizontal` is as no axis (`axis_vertical_one_line`,
+- A vertical field is a text view, as high as its lines (17 each in the test face, 22 each in the default font:
+  `field_system_font`) and no higher than offered; `axis: .horizontal` is as no axis (`axis_vertical_one_line`,
   `axis_vertical_many_lines`, `axis_vertical_placeholder_tree`, `axis_horizontal_like_none`).
 - The field takes the font, `foregroundStyle` as `textColor`, the tint, the alignment (leading reads `natural`) and
   `disabled`, under which it keeps the label color and refuses the focus (`inherit_font`, `inherit_color_and_tint`,
@@ -173,8 +178,9 @@ Accessibility:
 
 - A field is a `UITextField`, or for a vertical axis a text view, at the origin of a view of its own, kept from pass to
   pass; focus, typing and the keyboard are UIKit's. A field that a pass does not draw leaves the screen and the focus.
-- Rounded height is the plain height, at least 22, and 12 points more. A line's height is that of `Text` in the font,
-  and the single-line field adds 5/3 points to it.
+- Rounded height is the text height and 8 points more, at least 34. The text height of a field that never held text is
+  the plain height, or its placeholder's line rounded up to a whole point if higher: the one recording that shows this
+  is the 49 point field of `field_system_font`.
 - A newline that a session types into a one-line field is the keyboard's return key: it runs the `onSubmit` actions of
   `.text`, inner ones first, and leaves the focus. A tap focuses a field.
 - Under a session a field with text reads the text as value; a secure field with text traps.
@@ -183,8 +189,8 @@ Accessibility:
 
 - Whether the return key keeps the focus, and what it runs: the app recording of `Tests/TextFieldsApp` shows both.
 - A secure field with text under a client (the same recording).
-- A field's size under a `nil` width proposal: the target has no `fixedSize`, so `layout_widths` records what
-  `UIHostingController.sizeThatFits(in:)` answers for a zero, the greatest finite and an infinite offer.
+- A field's size under a `nil` width proposal (`fixedSize`, which the target lacks).
+- Rounded fields in fonts other than 17 and 34 points, and a plain empty field in a large system font.
 - A field in a `Form`, and a vertical field under `lineLimit`.
 
 ## Declarations

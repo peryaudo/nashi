@@ -3,14 +3,6 @@
 
 What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields.md).
 
-## Failing probes
-
-- `field_system_font`: its snapshot records the `text` of a `UITextField` node. The target's probe host
-  (`conformance/ProbeKit/Sources/UIKitSnapshot.swift`, under `NASHI_TARGET_PROBE_HOST`) records text for labels only.
-- `inherit_font`, `placeholder_styled_prompt`: they use `Font.custom("LiberationSans-Bold", ...)` without registering the
-  face, which the oracle's host has and the target's does not, so the target falls back to the system font: 35.333 and 36
-  points high where the recordings have 34 and 34.667.
-
 ## Behavior
 
 - A field with a vertical axis takes no border style, no submit label and no keyboard traits; its `UITextView` is one
@@ -24,14 +16,14 @@ What the area leaves out. The memo is [TextFields](../../spec/SwiftUI/TextFields
 
 Nothing below is declared, so code that uses it does not build.
 
-## Initializers
+### Initializers
 
 - The `LocalizedStringResource` initializers of both fields.
 - `TextField` with a value: `value:format:` and `value:formatter:`, with and without `prompt`.
 - `TextField` with a `selection` binding, and `TextSelection`.
 - The deprecated ones with `onEditingChanged` or `onCommit`, of both fields.
 
-## Modifiers and types
+### Modifiers and types
 
 - `autocorrectionDisabled(_:)`, `disableAutocorrection(_:)`, `textContentType(_:)`, `submitScope(_:)`,
   `textSelection` and `textInputBorderShape(_:)`.

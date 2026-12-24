@@ -555,8 +555,10 @@ private struct FieldContent {
         Text.layout(text, font: set.font, face: set.face, proposal: CGSize(width: width, height: .nan),
                     alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
     }
-    // The height a line of text in the font takes.
-    func line(_ set: Face) -> CGFloat { measured("X", set).size.height }
+    // A field's line is the font's ascender and descender, without the gap `Text` keeps under them.
+    func line(_ set: Face) -> CGFloat { set.font.ascender - set.font.descender }
+    // A field that holds text adds 5/3 points to its line.
+    func holding(_ set: Face) -> CGFloat { upToPixel(line(set) + 5.0 / 3) }
     let ordinary = Text("").resolvedFont(in: environment)
     let prompted = shownPrompt?.resolvedFont(in: environment) ?? ordinary
     let system = Font.system(size: 17).resolved(environment.sizeCategory)
@@ -571,22 +573,27 @@ private struct FieldContent {
         var height: CGFloat
         if vertical {
             let count = shown.isEmpty ? 1 : max(1, measured(shown, shownSet, width: bounded ? width : .nan).lines.count)
-            // The default font's line is 22 points high in a field (axis_vertical_placeholder_tree).
-            height = upToPixel(CGFloat(count) * line(shownSet) + (environment.font == nil ? 5.0 / 3 : 0))
+            // In the default font each line is 22 points high.
+            height = CGFloat(count) * (environment.font == nil ? holding(shownSet) : upToPixel(line(shownSet)))
             if !offer.height.isNaN { height = min(height, max(0, offer.height)) }
-        } else if content.secure {
-            height = max(line(ordinary), typed.isEmpty && !placeholder.isEmpty ? line(prompted) : 0)
         } else {
             // A field that never held text nor the focus is as high as one of the system font.
             let held = !typed.isEmpty || nashiHostedTextWasUsed(mount.view)
-            height = upToPixel((held ? line(ordinary) : line(system)) + 5.0 / 3)
-            if typed.isEmpty && !placeholder.isEmpty { height = max(height, line(prompted)) }
+            let prompting = typed.isEmpty && !placeholder.isEmpty ? upToPixel(line(prompted)) : 0
+            if content.secure {
+                height = max(upToPixel(line(ordinary)), prompting)
+            } else {
+                height = max(holding(held ? ordinary : system), prompting)
+            }
+            if border == .roundedRect {
+                // The rounded style keeps a placeholder's line in whole points, and is at least 34 high.
+                height = max(34, max(height, prompting.rounded(.up)) + 8)
+            }
         }
-        if border == .roundedRect { height = max(22, height) + 12 }
         return CGSize(width: width, height: height)
     }
 
-    return ViewLayout(count: 1, sizing: size, draw: { rect, _ in
+    var layout = ViewLayout(count: 1, sizing: size, draw: { rect, _ in
         guard let host = engine.host else { return [:] }
         let taken = size(rect.size)
         let slot = CGRect(x: rect.minX, y: rect.midY - taken.height / 2, width: rect.width, height: taken.height)
@@ -617,6 +624,8 @@ private struct FieldContent {
         }
         return [:]
     })
+    layout.fitsInWholePoints = true
+    return layout
 }
 
 extension TextField: LayoutView {
