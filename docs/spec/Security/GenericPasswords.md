@@ -2,7 +2,7 @@
 # Security/GenericPasswords
 
 Spec memo for `SecItemAdd`, `SecItemCopyMatching`, `SecItemUpdate` and `SecItemDelete` on items of the class generic
-password. The oracle answered the constants and nothing else (see "Oracle run"); the rest is what the
+password. The oracle has answered the constants and no keychain call (see "Oracle run"); the rest is what the
 documentation says and the choices under "Not probed".
 
 ## Sources
@@ -107,10 +107,14 @@ accessibility (five values that are not deprecated), match limit and the four re
 
 ## Notes for the probes
 
-The simulator's keychain keeps items from one run to the next. Each probe uses a service name of its own and deletes
-its items before and after. Dates and other values that differ between runs are recorded as their type only. A persistent
-reference is recorded as type and emptiness, not bytes. If the host app cannot use the keychain (every call gives one
-code, also a plain add), that is a finding about the host, not an answer of the area.
+The probes of this area run on the oracle in a host variant that may use the keychain (`oracle/README.md`, "The
+keychain"; ADR-0321). Its keychain is emptied before each launch, and a launch of that variant runs one probe, so no
+probe meets another's items, and no probe can see whether an item outlives its process. Each probe still uses a
+service name of its own and deletes its items. Dates and other values that differ between runs are recorded as their
+type only. A persistent reference is recorded as type and emptiness, not bytes. The access group of the host follows
+from its bundle identifier and is not that of an app on the target: record whether a result has one and its type, not
+its string. A host that cannot use the keychain (every call gives one code, also a plain add) says nothing about the
+area: no such answer is a golden.
 
 ## Unspecified: confirm with a probe
 
@@ -129,7 +133,7 @@ At most 40 public probes for the area; one probe can record several of these.
   no result, empty data, or a code; and in a returned dictionary, no key or empty data).
 - Q6. The result for each of: no return key; data only; attributes only; data and attributes; a return key set to `false`
   only. For attributes, the whole set of keys, with each value's Swift type, and the values of those that do not vary.
-  Is `kSecClass` among them?
+  Is `kSecClass` among them? Is an access group or synchronizability among them, which the caller never gave?
 - Q7. `kSecReturnRef` and `kSecReturnPersistentRef`, each alone and with data or attributes: code, type of the result,
   keys of a returned dictionary.
 - Q8. What `result` holds after a failed call when it held something before (untouched or `nil`); a `nil` result pointer
@@ -160,9 +164,10 @@ At most 40 public probes for the area; one probe can record several of these.
   the accessibility values `ak`, `ck`, `aku`, `cku`, `akpu`; `m_Limit`, `m_LimitOne`, `m_LimitAll`; `r_Data`,
   `r_Attributes`, `r_Ref`, `r_PersistentRef`; `errSecSuccess` 0, `errSecItemNotFound` -25300,
   `errSecDuplicateItem` -25299, `errSecParam` -50.
-- Q2–Q16 have no answer. Every keychain call in the recording host gave -34018, a plain add too (for example
-  `add` in `Security/GenericPasswords/missing_item`): the host could not use the keychain, which is a finding about
-  the host, not about these calls. The probes have to be recorded again with a host that can.
+- Q2–Q16 have no answer. The first recording was made by a host that may not use the keychain; nothing it gave for
+  a keychain call is an answer of the area, and nothing here rests on it. All the probes are to be recorded again by
+  the host variant of "Notes for the probes", before the rules of the target are settled. Until then every rule under
+  "Not probed" is a choice, and a golden that contradicts it wins.
 
 ## Not probed
 

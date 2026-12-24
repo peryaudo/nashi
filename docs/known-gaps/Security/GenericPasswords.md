@@ -46,8 +46,8 @@ the function and the key.
 
 ## Probes left failing
 
-The recording host could not use the keychain: every call in their goldens gave -34018 (memo, "Oracle run").
-They wait for a recording by a host that can. Six also trap on an input of the next section: `delete_several_items`,
+The first recording was made by a host that may not use the keychain, so it answers nothing about these calls (memo,
+"Oracle run"). They wait for a recording by the host that may. Six also trap on an input of the next section: `delete_several_items`,
 `malformed_unknown_class_or_key` (a class that is none), `return_persistent_ref`, `return_ref`,
 `update_query_with_extras` and `value_data_in_query`.
 
