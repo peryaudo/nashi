@@ -118,53 +118,72 @@ class DeclarationTests(unittest.TestCase):
 
 
 class HistoryTests(unittest.TestCase):
-    """The four clashes of the goal, each side as the commit of this repository that declared it."""
+    """The four clashes of the goal, each side as the commit of main that declared it.
 
-    def side(self, commit):
+    A side that is no commit of main is written out here, since its item's landing or abandoning
+    leaves its commits to the garbage collector.
+    """
+
+    def keys(self, repo, base, tip, *names_of):
         began = time.monotonic()
-        names = landing_clashes.Names(ROOT)
-        names.add(commit)
-        found = landing_clashes.brought(ROOT, lambda: TOOL, commit + "^", commit, names)
+        names = landing_clashes.Names(repo)
+        for revision in names_of:
+            names.add(revision)
+        found = landing_clashes.brought(repo, lambda: TOOL, base, tip, names)
         self.assertLess(time.monotonic() - began, 10)
         return {(d["name"], d["kind"]) for d in found}
 
-    def assert_both(self, first, second, *shared):
-        self.assertLessEqual(set(shared), self.side(first) & self.side(second))
+    def side(self, commit):
+        git(ROOT, "merge-base", "--is-ancestor", commit, "main")
+        return self.keys(ROOT, commit + "^", commit, commit)
 
-    def test_unit_point_of_the_gradients_and_the_view_effects(self):
-        self.assert_both("7b00aacee0", "2b0a71708b", ("UnitPoint", "type"))
-
-    def test_scale_effect_of_the_animations_and_the_view_effects(self):
-        self.assert_both("0a22797fd1", "2b0a71708b", ("View.scaleEffect(_:anchor:)", "func"),
-                         ("View.scaleEffect(x:y:anchor:)", "func"))
-
-    def test_fixed_size_of_the_symbols_and_the_shape_kinds(self):
-        self.assert_both("a685f19b46", "e0d16efefa", ("View.fixedSize()", "func"),
-                         ("View.fixedSize(horizontal:vertical:)", "func"))
-
-    def test_trait_collection_of_the_turning(self):
-        # The other side, of SwiftUI/EnvironmentActions, is no commit of main: its declaration is
-        # written out here, against the parent of the side that reached main.
-        self.assertIn(("UIViewController.traitCollection", "var"), self.side("411dc91557"))
+    def written(self, base, path, text, *names_of):
+        """What a commit on `base` with this one new file brings, as a landing reads the names."""
+        git(ROOT, "merge-base", "--is-ancestor", base, "main")
         with tempfile.TemporaryDirectory() as temp:
             clone = Path(temp, "clone")
             git(temp, "clone", "-q", "--shared", "--no-checkout", str(ROOT), str(clone))
             git(clone, "config", "user.name", "Test")
             git(clone, "config", "user.email", "test@example.invalid")
-            git(clone, "read-tree", "411dc91557^")
-            write(clone / "added.swift", "extension UIViewController { open var traitCollection: "
-                                         "UITraitCollection { viewTraits } }\n")
+            git(clone, "read-tree", base)
+            write(clone / "added.swift", text)
             blob = git(clone, "hash-object", "-w", "added.swift").strip()
-            git(clone, "update-index", "--add", "--cacheinfo",
-                f"100644,{blob},Sources/UIKit/UIKit+EnvironmentActions.swift")
+            git(clone, "update-index", "--add", "--cacheinfo", f"100644,{blob},{path}")
             tree = git(clone, "write-tree").strip()
-            tip = git(clone, "commit-tree", tree, "-p", "411dc91557^", "-m", "side").strip()
-            names = landing_clashes.Names(clone)
-            # As a landing does, with the names of both sides.
-            names.add("411dc91557")
-            names.add(tip)
-            found = landing_clashes.brought(clone, lambda: TOOL, tip + "^", tip, names)
-        self.assertEqual([(d["name"], d["kind"]) for d in found], [("UIViewController.traitCollection", "var")])
+            tip = git(clone, "commit-tree", tree, "-p", base, "-m", "side").strip()
+            return self.keys(clone, base, tip, base, tip, *names_of)
+
+    def view_effects(self):
+        """What SwiftUI/ViewEffects declared first, of the names that clashed."""
+        return self.written("798a82a320", "Sources/SwiftUI/ViewEffectsSide.swift", """
+@frozen public struct UnitPoint: BitwiseCopyable, Hashable, Sendable {}
+public extension View {
+    nonisolated func scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center) -> some View { nashiUnimplemented("View.scaleEffect(_:anchor:)") }
+    nonisolated func scaleEffect(x: CGFloat = 1.0, y: CGFloat = 1.0, anchor: UnitPoint = .center) -> some View { nashiUnimplemented("View.scaleEffect(x:y:anchor:)") }
+}
+""")
+
+    def assert_both(self, first, second, *shared):
+        self.assertLessEqual(set(shared), first & second)
+
+    def test_unit_point_of_the_gradients_and_the_view_effects(self):
+        self.assert_both(self.side("7b00aacee0"), self.view_effects(), ("UnitPoint", "type"))
+
+    def test_scale_effect_of_the_animations_and_the_view_effects(self):
+        self.assert_both(self.side("0a22797fd1"), self.view_effects(), ("View.scaleEffect(_:anchor:)", "func"),
+                         ("View.scaleEffect(x:y:anchor:)", "func"))
+
+    def test_fixed_size_of_the_symbols_and_the_shape_kinds(self):
+        self.assert_both(self.side("a685f19b46"), self.side("e0d16efefa"), ("View.fixedSize()", "func"),
+                         ("View.fixedSize(horizontal:vertical:)", "func"))
+
+    def test_trait_collection_of_the_turning_and_the_environment_actions(self):
+        actions = self.written("411dc91557^", "Sources/UIKit/UIKit+EnvironmentActions.swift",
+                               "extension UIViewController { open var traitCollection: "
+                               "UITraitCollection { viewTraits } }\n", "411dc91557")
+        # The turning's commit is the one whose api-docs names the symbol.
+        self.assertIn(("UIViewController.traitCollection", "var"), self.side("411dc91557"))
+        self.assertEqual(actions, {("UIViewController.traitCollection", "var")})
 
 
 class LandingTests(unittest.TestCase):
