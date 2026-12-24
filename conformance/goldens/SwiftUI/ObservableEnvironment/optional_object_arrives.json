@@ -24,9 +24,17 @@
         "owner": ["", "", ""],
         "reader": ["nil", "arrived", "nil"]
       }
+    },
+    {
+      "key": "takenObjectChanged",
+      "kind": "value",
+      "value": {
+        "owner": ["", "", ""],
+        "reader": ["nil", "arrived", "nil", "nil"]
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2d6b3760218124b891c5262714e1a4b64fc075f0064a59a2297483206259c6d9"
+  "source_sha256": "91e9901b5e7061e149611684fd434b7350143ccfad962a1a44fd17f9176b0d22"
 }

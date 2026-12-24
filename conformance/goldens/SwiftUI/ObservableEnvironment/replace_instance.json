@@ -7,6 +7,7 @@
       "value": {
         "owner": [""],
         "reader": ["first"],
+        "sequence": ["a"],
         "silent": [""]
       }
     },
@@ -16,6 +17,7 @@
       "value": {
         "owner": ["", ""],
         "reader": ["first", "second"],
+        "sequence": ["a"],
         "silent": ["", ""]
       }
     },
@@ -25,11 +27,62 @@
       "value": {
         "owner": ["", ""],
         "reader": ["first", "second", "second"],
+        "sequence": ["a"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "sequenceSecond",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "reader": ["first", "second", "second"],
+        "sequence": ["a", "b"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "sequenceThird",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "reader": ["first", "second", "second"],
+        "sequence": ["a", "b", "c"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "firstOfThreeChanged",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "reader": ["first", "second", "second"],
+        "sequence": ["a", "b", "c", "c"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "secondOfThreeChanged",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "reader": ["first", "second", "second"],
+        "sequence": ["a", "b", "c", "c"],
+        "silent": ["", ""]
+      }
+    },
+    {
+      "key": "thirdOfThreeChanged",
+      "kind": "value",
+      "value": {
+        "owner": ["", ""],
+        "reader": ["first", "second", "second"],
+        "sequence": ["a", "b", "c", "c", "c2"],
         "silent": ["", ""]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "defeeee74805fefb8b59457b0f8808c4f31ffb443dd705d156aefebb72acbfbe"
+  "source_sha256": "bb5dd46b95ed12212c32002cd0638ca554df7ca651291c439317eeb3d23bf96f"
 }
