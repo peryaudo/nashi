@@ -34,3 +34,4 @@ image.
 - Finding an image set in a bundle other than the main one is not recorded on iOS: `nashi build` makes no second bundle
   with a catalog (a local package with resources is not supported).
 - Feedback that does not come to rest, and degenerate input (empty images, zero, negative or non-finite ratios).
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/AssetImages.swift`:133: `Image(uiImage:)` of an animated `UIImage`, resizable or otherwise drawn at a size other than its pixel size: what iOS shows is not verified against the oracle.
