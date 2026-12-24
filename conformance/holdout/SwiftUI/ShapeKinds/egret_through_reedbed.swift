@@ -1,0 +1,110 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import SwiftUI
+import ProbeKit
+
+private struct Frames: PreferenceKey {
+    static let defaultValue: [String: [Double]] = [:]
+    static func reduce(value: inout [String: [Double]], nextValue: () -> [String: [Double]]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, new in new })
+    }
+}
+
+@MainActor
+private final class Journal {
+    var frames: [String: [Double]] = [:]
+    var advance: (() -> Void)?
+}
+
+private extension View {
+    func measured(_ name: String) -> some View {
+        background(alignment: .center) {
+            GeometryReader { proxy in
+                let rect = proxy.frame(in: .global)
+                Color.clear.preference(key: Frames.self, value: [name: [
+                    Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)
+                ]])
+            }
+        }
+    }
+}
+
+private func paint(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat) -> Color {
+    Color(UIColor(red: red, green: green, blue: blue, alpha: 1))
+}
+
+// Each point is relative to the top left of the named cell, in points.
+@MainActor
+private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
+                           frames: [String: [Double]], samples: [(String, [(Int, Int)])]) {
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    format.opaque = false
+    format.preferredRange = .standard
+    let size = view.bounds.size
+    let output = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+        view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
+    }
+    let width = Int(size.width)
+    let height = Int(size.height)
+    guard let cg = output.cgImage,
+          let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                  bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+          let data = context.data else {
+        r.record(label + "PixelsAvailable", false)
+        return
+    }
+    context.setBlendMode(.copy)
+    context.draw(cg, in: CGRect(origin: .zero, size: size))
+    let bytes = data.assumingMemoryBound(to: UInt8.self)
+    for (name, points) in samples {
+        guard let frame = frames[name] else {
+            r.record(label + "Missing_" + name, true)
+            continue
+        }
+        let colors = points.map { dx, dy -> [Double] in
+            let x = Int(frame[0].rounded(.down)) + dx
+            let y = Int(frame[1].rounded(.down)) + dy
+            guard x >= 0, x < width, y >= 0, y < height else { return [] }
+            let offset = y * context.bytesPerRow + x * 4
+            return (0..<4).map { Double(bytes[offset + $0]) / 255 }
+        }
+        r.record(label + "Samples_" + name, colors, as: .sample)
+    }
+    withExtendedLifetime(context) {}
+}
+
+@MainActor
+private func sample<V: View>(_ r: Recorder, _ label: String, _ root: V,
+                             samples: [(String, [(Int, Int)])]) {
+    let journal = Journal()
+    let host = UIHostingController(rootView: root
+        .environment(\.locale, Locale(identifier: "en_US"))
+        .onPreferenceChange(Frames.self) { journal.frames = $0 })
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    window.overrideUserInterfaceStyle = .light
+    defer {
+        window.isHidden = true
+        window.rootViewController = nil
+    }
+    window.rootViewController = host
+    window.makeKeyAndVisible()
+    window.layoutIfNeeded()
+    ProbeRunLoop.run(for: 0.05)
+    window.layoutIfNeeded()
+    r.record(label + "Frames", journal.frames, as: .geometry)
+    capturePixels(r, label, host.view, frames: journal.frames, samples: samples)
+}
+
+@MainActor
+func probe_SwiftUI_ShapeKinds_egret_through_reedbed(_ r: Recorder) {
+    let root = VStack(spacing: 24) {
+        Button(action: {}) { Circle().strokeBorder(lineWidth: 16).frame(width: 90, height: 60) }.measured("bordered")
+        Button(action: {}) { Ellipse().fill(style: FillStyle(eoFill: true)).frame(width: 90, height: 60) }.measured("filled")
+        Capsule().strokeBorder(style: StrokeStyle(lineWidth: 16)).frame(width: 90, height: 60).measured("styled")
+    }.foregroundStyle(paint(0.2, 0.3, 0.8)).tint(paint(0.9, 0.5, 0.1))
+    let points: [(Int, Int)] = [(26, 30), (45, 6), (45, 30)]
+    sample(r, "shot", root, samples: [("bordered", points), ("filled", points), ("styled", points)])
+}
