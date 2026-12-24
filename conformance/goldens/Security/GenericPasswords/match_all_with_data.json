@@ -182,9 +182,1382 @@
         "result": ["data", "data"],
         "status": 0
       }
+    },
+    {
+      "key": "bare_first_add_with",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bare_first_add_lacks",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bare_first_data_all",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_negative",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_attributes_all",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_attributes_negative",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_attributes_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_ref_all",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_ref_negative",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_ref_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_persistent_all",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "data",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_PersistentRef": "data"
+          },
+          {
+            "accc": "data",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            },
+            "v_PersistentRef": "data"
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_persistent_negative",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "data",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_PersistentRef": "data"
+          },
+          {
+            "accc": "data",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            },
+            "v_PersistentRef": "data"
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_persistent_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "data",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_PersistentRef": "data"
+          },
+          {
+            "accc": "data",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            },
+            "v_PersistentRef": "data"
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_add_x",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bare_between_add_with",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bare_between_add_kept",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bare_between_data_all",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          },
+          {
+            "data": [50]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_negative",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          },
+          {
+            "data": [50]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_attributes_all",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "kept"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [50]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_attributes_negative",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "kept"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [50]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_attributes_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "kept"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_ref_all",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          },
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "kept"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [50]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_ref_negative",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          },
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "kept"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [50]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_ref_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          },
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "kept"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_persistent_all",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "data",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            },
+            "v_PersistentRef": "data"
+          },
+          {
+            "accc": "data",
+            "acct": {
+              "string": "kept"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_PersistentRef": "data"
+          },
+          {
+            "accc": "data",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [50]
+            },
+            "v_PersistentRef": "data"
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_persistent_negative",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "data",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            },
+            "v_PersistentRef": "data"
+          },
+          {
+            "accc": "data",
+            "acct": {
+              "string": "kept"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_PersistentRef": "data"
+          },
+          {
+            "accc": "data",
+            "acct": {
+              "string": "with"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [50]
+            },
+            "v_PersistentRef": "data"
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_persistent_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "data",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            },
+            "v_PersistentRef": "data"
+          },
+          {
+            "accc": "data",
+            "acct": {
+              "string": "kept"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_PersistentRef": "data"
+          }
+        ],
+        "status": 0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "41b940512ef16b00a56e743c2e5347aad9e825186f6a5590031e314bf985731e"
+  "source_sha256": "05ffb1694ef716e95e2710d11ea8f440d28ca3b1c51198dfe2c64c9da5a63198"
 }
