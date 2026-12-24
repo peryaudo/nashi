@@ -117,10 +117,6 @@ Waiting on recordings:
   (under another weight or scale), which the size approximation misses by one to five pixels. The
   natural size of a resizable symbol is approximated the same way there.
 
-- `toolbar_tint_black_dark`: its `itemColor` is the brightest pixel of the dark bar's item shape,
-  (56, 56, 56), where the target's reaches (50, 50, 50) (`SwiftUI/NavigationStack`); the symbol's
-  middle agrees.
-
 Waiting on another area:
 
 - `label_title_markdown_key`: `Text` of a localized key shows its Markdown literally.

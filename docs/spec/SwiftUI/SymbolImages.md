@@ -138,8 +138,8 @@ button both take the tint: (51, 198, 88) in light and (57, 219, 97) in dark
 (`toolbar_button_image_color_tinted`, `_dark_tinted`, `toolbar_label_icon_color_tinted`,
 `_dark_tinted`). In a dark bar `.red` is (255, 76, 79) and `.blue` (10, 155, 255)
 (`toolbar_tint_red_dark`, `_blue_dark`): each system color is about 10 of 255 brighter in each
-channel than its dark value. Colors that are the same in both styles keep their value at the symbol's middle: a mid gray, white
-and (153, 89, 38), dark and light, and black too (`toolbar_tint_gray_dark`, `_white_dark`,
+channel than its dark value. Colors that are the same in both styles keep their value at the
+symbol's middle: a mid gray, white and (153, 89, 38), dark and light, and black too (`toolbar_tint_gray_dark`, `_white_dark`,
 `_custom_dark`, `_custom_light`, `_black_dark`). Under black the pixel furthest from the dark bar is
 (56, 56, 56), which is not the symbol's ink but the bar's own drawing around it
 (`SwiftUI/NavigationStack`), so `toolbar_tint_black_dark` records the middle alone.
