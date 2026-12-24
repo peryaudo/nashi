@@ -171,20 +171,21 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 
 - Shapes (U1 to U4, U12). Every item gets a cell at least 44 wide with its view in the middle; cells of one side stand 8 apart and share one
   shape that starts 16 points from the leading edge or ends 16 from the trailing one. A view that is no button has 4 points on each side; a
-  button's label 10 alone and 11 in a shared shape (`two_trailing_items`, `group_beside_separate_item_shapes`, `plain_two_views`). A group and a
-  separate item share one shape. `SystemFont/paired_text_capsule_points` passes with 11.
+  button's label 10 alone and 11 in a shared shape, an image as a text there (`two_trailing_items`, `group_beside_separate_item_shapes`,
+  `plain_two_views`). A group and a separate item share one shape. `SystemFont/paired_text_capsule_points` passes with 11.
 - Order (U1, U2). On one side items stand in the order declared, an outer `toolbar` modifier's before an inner one's
   (`toolbars_on_same_and_nested_views`). On the trailing side the placement comes first: `automatic`, `topBarTrailing`, `primaryAction`,
-  `destructiveAction`, `confirmationAction`, from the leading end (`trailing_placements_mixed`, one declaration order). `confirmationAction` has
-  the shape of `primaryAction`.
+  then `destructiveAction` and `confirmationAction` together in their declared order, from the leading end (`trailing_placements_mixed`, in two
+  declaration orders and with two items of a placement). `confirmationAction` has the shape of `primaryAction`.
 - Pushed screens (U5). The back button stays; `cancellationAction` and `topBarLeading` stand 12 points after it, `navigation` goes to the
   trailing side.
 - Principal (U6). It stands in the middle of the bar, moved as little as needed to stay 12 points clear of the sides' cells; a flexible view
   keeps its ideal width; it hides the inline title, a large title stays; under the automatic mode a screen with a principal view has the large bar
   also without a title.
 - Sheet (U7): the same bar.
-- Bottom (U8). Shapes 48 high, from 42 above the content's safe end, between 28 points from the sides. A cell is its view and 5 points on each
-  side, at least 48; cells of one run stand 4 apart and share a shape. Spacers cut runs and share the free width. Without them the run is centred;
+- Bottom (U8). Shapes 48 high, from 42 above the content's safe end, between 28 points from the sides. A cell is at least 48 wide: its view and, on
+  each side, 5 points for a view that is no button, 13 for an image label or a button in a shared shape, and 16 for a lone button with another
+  label (`bottom_button_shapes`; the 16 is the whole number that gives the recorded span of a lone text). Cells of one run stand 4 apart and share a shape. Spacers cut runs and share the free width. Without them the run is centred;
   `status` takes the middle and the other items then start at the leading end. The content loses 52 points more than the safe area. A screen with
   bottom items alone has no navigation bar, and `isNavigationBarHidden` is true. Without a stack the bar is a `UIToolbar` 48 high at the safe end.
 - Keyboard (U9): without a keyboard the item is evaluated at the origin and shows nowhere.
@@ -202,8 +203,8 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 ## Not probed
 
 - The order of `status`, several leading placements and several `status` or `principal` items declared in other orders.
-- A button with a system-font text label at the bottom; the bottom and image-label shapes are probed with a test-font text and one image the
-  probe draws.
+- A button with a system-font text label at the bottom, a lone button there whose label is neither text nor image, and a system symbol as a
+  label in a shared shape.
 - The mode of two modifiers that disagree (the outer one is used), `large` without a title, and a bottom bar in a tab view or a sheet.
 - The overflow button's mark, label and menu.
 

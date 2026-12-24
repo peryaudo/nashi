@@ -77,9 +77,10 @@ internal enum ToolbarMetrics {
 
     // The points between a view and each end of its shape, alone in it or sharing it.
     private static func inset(_ item: NavigationToolbarLayout, grouped: Bool, bottom: Bool) -> CGFloat {
-        let plain: CGFloat = bottom ? 5 : 4
-        guard let button = item.layout.barButton, !button.isImage else { return plain }
-        if grouped { return 11 }
+        guard let button = item.layout.barButton else { return bottom ? 5 : 4 }
+        if grouped { return bottom ? 13 : 11 }
+        if button.isImage { return bottom ? 13 : 4 }
+        if bottom { return 16 }
         return button.isText ? 14 : 10
     }
 
@@ -107,7 +108,7 @@ internal enum ToolbarMetrics {
             case .topBarTrailing: trailing.append((1, index))
             case .primaryAction: trailing.append((2, index))
             case .destructiveAction: trailing.append((3, index))
-            case .confirmationAction: trailing.append((4, index))
+            case .confirmationAction: trailing.append((3, index))
             case .principal: principal.append(index)
             case .bottomBar: bottom.append(index)
             case .status: status.append(index)

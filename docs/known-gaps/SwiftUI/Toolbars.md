@@ -40,7 +40,7 @@ compile on the target.
 
 The plate stays (251, 251, 255) over a red backdrop, where the glass takes its color from what is behind it. These record a shape's fill as
 `other` and the target's reads as `light`; the frames and spans are as recorded:
-`bottom_three_with_spacers`, `cancellation_and_destructive_shapes`, `confirmation_beside_primary_shape`, `group_beside_separate_item_shapes`,
+`bottom_button_shapes`, `bottom_three_with_spacers`, `cancellation_and_destructive_shapes`, `confirmation_beside_primary_shape`, `group_beside_separate_item_shapes`,
 `leading_navigation_alone`, `plain_two_views`, `secondary_action_beside_primary`, `text_buttons_cancel_and_done`, `trailing_placements_mixed`,
 `two_leading_items` (all `SwiftUI/Toolbars/`).
 
