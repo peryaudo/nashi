@@ -36,7 +36,7 @@ private struct DefaultBackgroundStyle: ShapeStyle {}
 
 /// The color a layer draws in a style; nil for a style that has no drawing.
 private func layerColor(_ style: some ShapeStyle, _ environment: EnvironmentValues) -> Color? {
-    if let color = style as? Color { return color }
+    if let color = Color(style: style) { return color }
     if style is DefaultBackgroundStyle { return Color(.systemBackground) }
     // What a level is in a dark bar is not known.
     guard let style = style as? HierarchicalShapeStyle, !environment[DarkBarItemKey.self] else { return nil }
@@ -53,8 +53,7 @@ private func layerColor(_ style: some ShapeStyle, _ environment: EnvironmentValu
             // A list's header starts one label level below other content.
             let labels: [UIColor] = [.label, .secondaryLabel, .tertiaryLabel]
             return Color(labels[style.level + (header ? 1 : 0)])
-        case .red: base = .systemRed
-        case let .fixed(color): base = color
+        case let .color(color): base = color.uiColor
         }
         guard !header else { return nil }
     }
@@ -146,7 +145,7 @@ private nonisolated struct ShapeLayer<S: Shape, Style: ShapeStyle>: View, Layout
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let paint = layerColor(style, environment).map {
-            ShapePaint(operation: .fill(fill), color: $0.color.map(environment.resolved))
+            ShapePaint(operation: .fill(fill), color: environment.resolved($0.uiColor))
         }
         return shapeLayout(shape, engine: engine, node: node, environment: environment, revision: revision, paint: paint, api: api)
     }
