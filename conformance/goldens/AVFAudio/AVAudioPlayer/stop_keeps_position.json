@@ -1,0 +1,33 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/stop_keeps_position",
+  "records": [
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "heldInside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unmoved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replay",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromHeld",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6e585adfb049500a4b3f244ff2726e1cdfc53254463a8fcfbdc358a9b1aa457"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/seek_beyond_while_playing",
+  "records": [
+    {
+      "key": "atOnce",
+      "kind": "value",
+      "value": "length"
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": "inside"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90ee481c5d3894f36997d464b8c290e1d2247995a16d2547afabca9f27cbca4a"
+}

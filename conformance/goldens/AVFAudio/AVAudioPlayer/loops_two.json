@@ -1,0 +1,43 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/loops_two",
+  "records": [
+    {
+      "key": "loops",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "playingInSecondPass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restarted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.2
+    },
+    {
+      "key": "callsInSecondPass",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "playingLate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86fb5aec69f776a4c85f817485c7802e5c71c93c05c1cbbff100120ec24bfbeb"
+}

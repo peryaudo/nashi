@@ -1,0 +1,13 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/compile_player_creation",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd0c440ef9582234c2a7d1ca82ee54bcec6a29211a49b68b299a29ff448f874d"
+}

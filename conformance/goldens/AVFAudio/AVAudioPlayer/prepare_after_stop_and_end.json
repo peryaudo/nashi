@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/prepare_after_stop_and_end",
+  "records": [
+    {
+      "key": "afterStop",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterEnd",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "312458055b2e38435dde699c68e4c5e87f1f05b59f6d506a773d5c09ac7b2c51"
+}

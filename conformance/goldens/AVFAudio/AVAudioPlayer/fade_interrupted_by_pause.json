@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/fade_interrupted_by_pause",
+  "records": [
+    {
+      "key": "pausedReachedTarget",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pausedStillFull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stoppedReachedTarget",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stoppedStillFull",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47e4aa1689e9a1ace110f9b58781b7c6de9b0753e43e3a97d372fc49a2a453db"
+}

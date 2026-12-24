@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/delayed_start_waits_quietly",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "waiting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterStop",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "decc405a09eb3f94b3d446442480c08d63b6837947ed42383a4149fd0bf3511d"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/fade_progress",
+  "records": [
+    {
+      "key": "atOnceFull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atOnceSilent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "halfwayBetween",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "halfwayFull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "halfwaySilent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "final",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f87aed9bb117a35f1cf92eb6fee6756d6717ce909d048f7a83a96ae94905c6d4"
+}

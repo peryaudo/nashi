@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/meter_silence_and_stopped",
+  "records": [
+    {
+      "key": "stoppedAverage",
+      "kind": "value",
+      "value": -160.0
+    },
+    {
+      "key": "stoppedPeak",
+      "kind": "value",
+      "value": -160.0
+    },
+    {
+      "key": "leftAverage",
+      "kind": "value",
+      "value": -120.0
+    },
+    {
+      "key": "rightPeak",
+      "kind": "value",
+      "value": -120.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ed9dc71ebd330d734260c071b5aefa2c11c434c47d8fd29d9cf125ae23ef94d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/meter_sine_playing",
+  "records": [
+    {
+      "key": "average",
+      "kind": "value",
+      "value": -6.0
+    },
+    {
+      "key": "peak",
+      "kind": "value",
+      "value": -6.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffd37d889c1dd3466d612cc6050ee75af3b25a967cfa9ab6870afa4518321d23"
+}

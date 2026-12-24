@@ -1,0 +1,58 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/seek_while_stopped",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "inside_playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "zero_playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "negative_playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "length_playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beyond",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "beyond_playing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b387f7cd6bbf49b54ff6cc945bd6250e3e3d40c55c4dfa6a6189d4e508193795"
+}

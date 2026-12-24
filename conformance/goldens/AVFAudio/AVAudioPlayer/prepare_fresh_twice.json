@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/prepare_fresh_twice",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "time",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1bf6da406262f39d8c3ee1aaef2f741496460a1b7ebbd17b62516d792d3a898"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/duration_mp3_with_info_tag",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f83fd4b2d428c308c820f8849ea53317d0f34b5453a93752550dda0218b3193"
+}

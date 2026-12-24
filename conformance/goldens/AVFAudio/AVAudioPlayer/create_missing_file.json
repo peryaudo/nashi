@@ -1,0 +1,17 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/create_missing_file",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 2003334207,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4181911a928882a4748adbc2583b98f27c34f3776486fa22893ad8afa598724"
+}

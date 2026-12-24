@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/seek_while_playing",
+  "records": [
+    {
+      "key": "atOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "continues",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeEarly",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "debefddebd889b3090872f63f46216f2280f155b0d1c08e65e5b83fa39ea700c"
+}

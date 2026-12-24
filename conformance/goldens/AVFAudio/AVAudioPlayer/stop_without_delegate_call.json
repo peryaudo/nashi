@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/stop_without_delegate_call",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "errors",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34cc2a6ee8c602ce35c9959c71f94ad2641f5efa0a75a0c86d255fe8c3b2115a"
+}

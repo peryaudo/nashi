@@ -1,0 +1,38 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/device_time_states",
+  "records": [
+    {
+      "key": "freshZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "playingPositive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "advances",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pausedPositive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pausedAdvances",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stoppedZero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60f351a337ee92ddeddf296308a8df8b649ee7d06d1d494cd0de38a5b1f52904"
+}

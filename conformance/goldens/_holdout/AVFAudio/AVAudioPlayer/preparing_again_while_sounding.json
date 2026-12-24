@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/preparing_again_while_sounding",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notRewound",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a0ace552d8062d48950c87be9c03c2c65c7a03e286b18127a4ed049e5746031"
+}

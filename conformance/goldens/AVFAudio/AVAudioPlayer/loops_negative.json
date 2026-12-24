@@ -1,0 +1,38 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/loops_negative",
+  "records": [
+    {
+      "key": "loops",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeInside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "minusTwo",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "minusTwoPlaying",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "026bfaa01b1310102f3ad0e2efd4d274042025883cf89f73999a485a57af8d86"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/end_player_released_while_playing",
+  "records": [
+    {
+      "key": "keptAfterRelease",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3833beb5dc54176d3b7fbf43f16bfb91f7a84aa7706d03b8bbb0cc5a63a6a87"
+}

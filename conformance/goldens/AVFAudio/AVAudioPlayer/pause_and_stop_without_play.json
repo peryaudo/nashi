@@ -1,0 +1,33 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/pause_and_stop_without_play",
+  "records": [
+    {
+      "key": "afterPausePlaying",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterPauseTime",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "afterStopPlaying",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterStopTime",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "canPlay",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39d3e6bf36841fd5de8dd6805b31eb6e1e778fd9f4073fd97e8c2a0799654b3e"
+}

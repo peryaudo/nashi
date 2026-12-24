@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/end_state",
+  "records": [
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "time",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9160e47aa0516767e0b34d56d3f28bcf3f17fc3101a09bb287d1dd43ea0e7e2"
+}

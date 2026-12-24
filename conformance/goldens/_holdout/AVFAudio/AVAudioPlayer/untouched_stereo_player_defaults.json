@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/untouched_stereo_player_defaults",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1.0, 0.0, 1.0]
+    },
+    {
+      "key": "loops",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "time",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59036b16cf7916f063df82e4694b00258385dead6fc3516617aaf66e5f9e6c29"
+}

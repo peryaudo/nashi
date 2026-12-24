@@ -1,0 +1,41 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/settings_wave_float",
+  "records": [
+    {
+      "key": "player",
+      "kind": "value",
+      "value": {
+        "AVAudioFileTypeKey": 1463899717,
+        "AVEncoderBitRateKey": 0,
+        "AVFormatIDKey": 1819304813,
+        "AVLinearPCMBitDepthKey": 32,
+        "AVLinearPCMIsBigEndianKey": 0,
+        "AVLinearPCMIsFloatKey": 1,
+        "AVLinearPCMIsNonInterleaved": 0,
+        "AVNumberOfChannelsKey": 1,
+        "AVSampleRateKey": 8000.0
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": {
+        "AVFormatIDKey": 1819304813,
+        "AVLinearPCMBitDepthKey": 32,
+        "AVLinearPCMIsBigEndianKey": 0,
+        "AVLinearPCMIsFloatKey": 1,
+        "AVLinearPCMIsNonInterleaved": 0,
+        "AVNumberOfChannelsKey": 1,
+        "AVSampleRateKey": 8000.0
+      }
+    },
+    {
+      "key": "sameKeys",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2900560761f98ff255e39b485c76cb6e11a06a503a388a10c008709bbac481fa"
+}

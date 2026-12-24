@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/play_at_cancelled_before_start",
+  "records": [
+    {
+      "key": "pausedPlaying",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pausedAdvanced",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stoppedPlaying",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stoppedAdvanced",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f4f0437349e330269d05fef3796ab274c5e7c619f58d7acd5a021a8391b6ebc"
+}

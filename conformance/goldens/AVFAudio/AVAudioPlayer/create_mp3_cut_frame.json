@@ -1,0 +1,26 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/create_mp3_cut_frame",
+  "records": [
+    {
+      "key": "half",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.288
+      }
+    },
+    {
+      "key": "tiny",
+      "kind": "value",
+      "value": {
+        "code": 1685348671,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb5c32add32566fb470189ee4635634bbcb58b67b3d7dafa4775567132acf107"
+}

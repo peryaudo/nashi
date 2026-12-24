@@ -1,0 +1,26 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/rate_enabled_advance",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": {
+        "fast": true,
+        "normal": false,
+        "slow": false
+      }
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": {
+        "fast": false,
+        "normal": false,
+        "slow": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae7b1814b461e0da91769a2c7640b1c9a42717f80fa87e9b8374c50756a00ac4"
+}

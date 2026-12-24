@@ -1,0 +1,17 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/clipped_wave_header_refused",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "channels": 0,
+        "created": true,
+        "duration": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72093efe7092537d30afd360ef000ec13a80026aa95ae2969f50e99ba9717c93"
+}

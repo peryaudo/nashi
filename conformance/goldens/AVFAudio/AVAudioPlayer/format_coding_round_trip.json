@@ -1,0 +1,29 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/format_coding_round_trip",
+  "records": [
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": {
+        "channels": 2,
+        "common": 3,
+        "interleaved": true,
+        "rate": 22050.0,
+        "standard": false
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2602bdc1fd0a6503343dfeaeb96c604d74e5ab0a572a7d4d99f5bb754753075"
+}

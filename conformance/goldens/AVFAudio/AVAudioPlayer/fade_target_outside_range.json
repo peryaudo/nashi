@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/fade_target_outside_range",
+  "records": [
+    {
+      "key": "high",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "low",
+      "kind": "value",
+      "value": -3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "937cc86614d33f7fd5504843fea22fe1c7e5aff6af95c2cccc68db88f6317b94"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/settings_key_strings",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["AVFormatIDKey", "AVSampleRateKey", "AVNumberOfChannelsKey", "AVLinearPCMBitDepthKey", "AVLinearPCMIsBigEndianKey", "AVLinearPCMIsFloatKey", "AVLinearPCMIsNonInterleaved"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c66a157579ca528f65d80f23645f5878e8d46de1baae257d70446ca0556e77a"
+}

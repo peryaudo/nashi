@@ -1,0 +1,44 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/end_callback",
+  "records": [
+    {
+      "key": "earlyCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "soonCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "onMain",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "states",
+      "kind": "value",
+      "value": [
+        {
+          "atLength": false,
+          "atZero": true,
+          "playing": false
+        }
+      ]
+    },
+    {
+      "key": "errors",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4656bf24b04f765a70620ad1112148c8b8bf981c385ff837fadfd85bc9e1e91e"
+}

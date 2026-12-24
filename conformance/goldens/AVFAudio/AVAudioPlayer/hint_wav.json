@@ -1,0 +1,98 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/hint_wav",
+  "records": [
+    {
+      "key": "data_mp3",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    },
+    {
+      "key": "url_mp3",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    },
+    {
+      "key": "data_none",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    },
+    {
+      "key": "url_none",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    },
+    {
+      "key": "data_text",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    },
+    {
+      "key": "url_text",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    },
+    {
+      "key": "data_unknown",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    },
+    {
+      "key": "url_unknown",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    },
+    {
+      "key": "data_wav",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    },
+    {
+      "key": "url_wav",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24590ae5244e822827fa1435280fb188c46e88153c0ccac42737f2e080892327"
+}

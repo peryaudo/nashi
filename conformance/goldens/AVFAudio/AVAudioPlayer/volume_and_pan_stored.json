@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/volume_and_pan_stored",
+  "records": [
+    {
+      "key": "volume",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "pan",
+      "kind": "value",
+      "value": -0.75
+    },
+    {
+      "key": "silent",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67c4793fa06046c98fd77470f6bbf18acf5ac978f9c37a6cf8efa72fd0146b8c"
+}

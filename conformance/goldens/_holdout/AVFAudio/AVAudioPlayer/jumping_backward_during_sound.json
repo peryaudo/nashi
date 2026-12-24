@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/jumping_backward_during_sound",
+  "records": [
+    {
+      "key": "atOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "continues",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31b74c2eacbeda42c27bbd321de705fd717aa158d45d604c5564f7c94209d779"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/fade_while_stopped",
+  "records": [
+    {
+      "key": "atOnce",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0942631232ae9e94fafc35ba8805a793a949fb4dad703b703bef79f037ee8619"
+}

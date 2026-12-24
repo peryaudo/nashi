@@ -1,0 +1,13 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/channel_assignments_fresh",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "876f57c29e403c62e2e65102bf9b6111fdeffd64cba0585ee1099c4b8640ab55"
+}

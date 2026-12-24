@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/halting_then_starting_over",
+  "records": [
+    {
+      "key": "notRewound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "startsEarly",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11798caa4cf1dd4fc9a57d6cc1184eca810c753ee9cc26f3855ed85a05132137"
+}

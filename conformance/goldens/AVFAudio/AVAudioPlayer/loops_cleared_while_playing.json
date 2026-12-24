@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/loops_cleared_while_playing",
+  "records": [
+    {
+      "key": "loops",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad30d02595ad397669e89a510af61482c8ff85adb7c1fe4f715fad0129f0a8b0"
+}

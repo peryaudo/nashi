@@ -1,0 +1,33 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/volume_and_pan_outside_range",
+  "records": [
+    {
+      "key": "volume_low",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "volume_high",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "volume_notNumber",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "pan_left",
+      "kind": "value",
+      "value": -2.0
+    },
+    {
+      "key": "pan_right",
+      "kind": "value",
+      "value": 2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e47f1d0826eb2ea53738a5b5f2096ecb3eaa086da1e2582e829d19cfab196633"
+}

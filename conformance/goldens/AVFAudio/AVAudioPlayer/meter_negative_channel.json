@@ -1,0 +1,13 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/meter_negative_channel",
+  "records": [
+    {
+      "key": "average",
+      "kind": "value",
+      "value": -160.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a1f5ceee9a10fc5e8611e4b320928c9ab1d7ad71e68110947f7988e7fe18baa"
+}

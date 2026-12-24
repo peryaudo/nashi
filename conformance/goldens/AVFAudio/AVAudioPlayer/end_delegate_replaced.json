@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/end_delegate_replaced",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "981d670a74be9a03daef3dde6c0e358d011856db2753ac104fa69dfa18441523"
+}

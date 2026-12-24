@@ -1,0 +1,33 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/pause_holds_position",
+  "records": [
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "heldInside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unmoved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resumedFromHeld",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3303d0420276fdd602c267abaeaecd78f243ba6a687e0f153b20ac3c41d0671c"
+}

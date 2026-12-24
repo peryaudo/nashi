@@ -1,0 +1,43 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/duration_wave_layouts",
+  "records": [
+    {
+      "key": "monoWord",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "stereoWord",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "fast",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "oneByte",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "threeBytes",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "float",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "oddFrames",
+      "kind": "value",
+      "value": 0.125125
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c79227a29663a60cb4ba1abdde87dc5d859701e1f7a5b6b08dd28e59f3c5ac5c"
+}

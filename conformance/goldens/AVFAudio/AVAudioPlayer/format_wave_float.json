@@ -1,0 +1,41 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/format_wave_float",
+  "records": [
+    {
+      "key": "mono",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "common": 1,
+        "interleaved": true,
+        "rate": 8000.0,
+        "standard": false
+      }
+    },
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": {
+        "channels": 2,
+        "common": 1,
+        "interleaved": true,
+        "rate": 44100.0,
+        "standard": false
+      }
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "common": 1,
+        "interleaved": true,
+        "rate": 8000.0,
+        "standard": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27426e7bed0660590b1ea434df5799fb7a5990cb0b67e698a20d31b0275b8518"
+}

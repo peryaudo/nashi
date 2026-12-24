@@ -1,0 +1,26 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/wave_bytes_under_foreign_hints",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.2
+      }
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.2
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0597359a0d55de70630fb21b8804569c0cf6aac72b3c5fad409605cd4fd9021"
+}

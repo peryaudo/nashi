@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/doubled_pass_reports_after_second",
+  "records": [
+    {
+      "key": "stillSounding",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "early",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02aec7cfb35fbb5becff3289c0ee7b2a9fb49fe9d94896c19890e11a08521243"
+}

@@ -1,0 +1,40 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/format_mp3",
+  "records": [
+    {
+      "key": "mono_channels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mono",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "common": 0,
+        "interleaved": true,
+        "rate": 8000.0,
+        "standard": false
+      }
+    },
+    {
+      "key": "pair_channels",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": {
+        "channels": 2,
+        "common": 0,
+        "interleaved": true,
+        "rate": 44100.0,
+        "standard": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15688174770c2871914299aa357f36838e1114f042a430a8ce6669f0f402ee1f"
+}

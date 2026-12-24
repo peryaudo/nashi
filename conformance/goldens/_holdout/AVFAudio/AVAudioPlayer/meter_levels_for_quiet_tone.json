@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/meter_levels_for_quiet_tone",
+  "records": [
+    {
+      "key": "average",
+      "kind": "value",
+      "value": -18.0
+    },
+    {
+      "key": "peak",
+      "kind": "value",
+      "value": -18.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b6f6c190881b672efbdcc62e7b48d1bc6d8c67aed457683b93182d37305cfc7"
+}

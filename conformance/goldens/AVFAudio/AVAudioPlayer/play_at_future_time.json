@@ -1,0 +1,38 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/play_at_future_time",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playingBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "waiting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playingWhileWaiting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "started",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playingAfter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "680d081fbeba87e19a405455bfa27057acfcf3637559e4734b5f0b78948f5551"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/resume_after_holding_still",
+  "records": [
+    {
+      "key": "stable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fromHeld",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50465fb6a39f8cfdbae00e6c90d45d7f9f5fe98f65acc9797e550cb882f7bcaf"
+}

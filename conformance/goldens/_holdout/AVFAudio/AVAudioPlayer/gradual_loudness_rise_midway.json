@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/gradual_loudness_rise_midway",
+  "records": [
+    {
+      "key": "atOnceStart",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "between",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "final",
+      "kind": "value",
+      "value": 0.9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "294e0084c5fe4d34757f48414348273458d02252a60918bde65aceb1e57c821e"
+}

@@ -1,0 +1,35 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/hint_misleading_extension",
+  "records": [
+    {
+      "key": "waveNamedMP3",
+      "kind": "value",
+      "value": {
+        "code": 1685348671,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "mp3NamedWave",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.648
+      }
+    },
+    {
+      "key": "noExtension",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.25
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c02bf6c2ff42b55a3e53cd67fdfb59b204eec79464e704e512faa0115ccd5883"
+}

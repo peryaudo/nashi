@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/rate_read_back",
+  "records": [
+    {
+      "key": "disabled",
+      "kind": "value",
+      "value": [0.25, 0.5, 2.0, 4.0]
+    },
+    {
+      "key": "enabled",
+      "kind": "value",
+      "value": [0.25, 0.5, 2.0, 4.0]
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d56adfae7bdaad505059f1df98ccbd0d0561d8bbb1837c7fd287a4645f0804f"
+}

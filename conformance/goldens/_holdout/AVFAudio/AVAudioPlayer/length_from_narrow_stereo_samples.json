@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/length_from_narrow_stereo_samples",
+  "records": [
+    {
+      "key": "narrow",
+      "kind": "value",
+      "value": 0.174966
+    },
+    {
+      "key": "broad",
+      "kind": "value",
+      "value": 0.33
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39c80423356794d743a9bf879900826e6fd4144d3852f339c4987110a3be2f37"
+}

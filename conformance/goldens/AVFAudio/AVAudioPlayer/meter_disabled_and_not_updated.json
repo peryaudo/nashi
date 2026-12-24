@@ -1,0 +1,33 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/meter_disabled_and_not_updated",
+  "records": [
+    {
+      "key": "offAverage",
+      "kind": "value",
+      "value": -160.0
+    },
+    {
+      "key": "offPeak",
+      "kind": "value",
+      "value": -160.0
+    },
+    {
+      "key": "enabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeUpdateAverage",
+      "kind": "value",
+      "value": -160.0
+    },
+    {
+      "key": "beforeUpdatePeak",
+      "kind": "value",
+      "value": -160.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9056ef150eb6e68ad687440537b3bc6bcd1cab7f0b30c1563c84477194a1dce1"
+}

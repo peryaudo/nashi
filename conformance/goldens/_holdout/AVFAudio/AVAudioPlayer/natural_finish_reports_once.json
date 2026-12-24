@@ -1,0 +1,29 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/natural_finish_reports_once",
+  "records": [
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "onMain",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "states",
+      "kind": "value",
+      "value": [
+        {
+          "atLength": false,
+          "atZero": true,
+          "playing": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97aa35a3ca1e817d276fbd2bb13bbd5f403fff947b45333ecc2e6b0c44ff4eab"
+}

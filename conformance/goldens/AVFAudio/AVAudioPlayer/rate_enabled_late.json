@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/rate_enabled_late",
+  "records": [
+    {
+      "key": "enabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rate",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "fast",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9280ba9a66a60cc1b288338279e551875f7aad88e88c3ed845ef6e04fd6e8df3"
+}

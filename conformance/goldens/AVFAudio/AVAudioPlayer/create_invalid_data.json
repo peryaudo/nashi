@@ -1,0 +1,26 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/create_invalid_data",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": {
+        "code": -39,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": {
+        "code": 1954115647,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a592d62a332af8949c572d48bb05193ecbd83418c35b3dd1d2de0f3b502d7d0e"
+}

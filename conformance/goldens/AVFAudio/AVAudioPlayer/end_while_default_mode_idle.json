@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/end_while_default_mode_idle",
+  "records": [
+    {
+      "key": "duringPrivateMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "playingThen",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterDefaultMode",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26832586503dc4be9d4947616f8cca080d5c1852e31ad4a4e9044b0d0cd4174d"
+}

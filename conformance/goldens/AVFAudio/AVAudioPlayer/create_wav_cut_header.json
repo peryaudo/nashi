@@ -1,0 +1,26 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/create_wav_cut_header",
+  "records": [
+    {
+      "key": "twelve",
+      "kind": "value",
+      "value": {
+        "code": 1685348671,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "thirty",
+      "kind": "value",
+      "value": {
+        "channels": 0,
+        "created": true,
+        "duration": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57fc8cb52bcc58fc1cea387838d4f04463b067d029f8226b54dbb35cf7818d6b"
+}

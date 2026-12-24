@@ -1,0 +1,88 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/format_wave_integer",
+  "records": [
+    {
+      "key": "a_channels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "a_format",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "common": 3,
+        "interleaved": true,
+        "rate": 8000.0,
+        "standard": false
+      }
+    },
+    {
+      "key": "b_channels",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "b_format",
+      "kind": "value",
+      "value": {
+        "channels": 2,
+        "common": 3,
+        "interleaved": true,
+        "rate": 44100.0,
+        "standard": false
+      }
+    },
+    {
+      "key": "c_channels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "c_format",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "common": 0,
+        "interleaved": true,
+        "rate": 22050.0,
+        "standard": false
+      }
+    },
+    {
+      "key": "d_channels",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "d_format",
+      "kind": "value",
+      "value": {
+        "channels": 2,
+        "common": 0,
+        "interleaved": true,
+        "rate": 48000.0,
+        "standard": false
+      }
+    },
+    {
+      "key": "e_channels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "e_format",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "common": 4,
+        "interleaved": true,
+        "rate": 16000.0,
+        "standard": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d2e67dfb289100427b030749164a137fdec1baf4a4407e1816eea6ab21c3a56"
+}

@@ -1,0 +1,30 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/shape_of_double_and_long_samples",
+  "records": [
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": {
+        "channels": 2,
+        "common": 1,
+        "interleaved": true,
+        "rate": 32000.0,
+        "standard": false
+      }
+    },
+    {
+      "key": "long",
+      "kind": "value",
+      "value": {
+        "channels": 2,
+        "common": 4,
+        "interleaved": true,
+        "rate": 32000.0,
+        "standard": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3367b40fd7d427591051a952bfe172ee15c82e28593ef534b5b33d70c8c56fe4"
+}

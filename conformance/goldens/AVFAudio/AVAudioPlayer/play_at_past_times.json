@@ -1,0 +1,53 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/play_at_past_times",
+  "records": [
+    {
+      "key": "past_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "past_playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "past_advanced",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero_playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero_advanced",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative_playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negative_advanced",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f689fbee0e267ac59da5b69ec73aa9cb3a8039286811fed9dfebf653745d21d4"
+}

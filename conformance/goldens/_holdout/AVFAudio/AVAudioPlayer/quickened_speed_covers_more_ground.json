@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/quickened_speed_covers_more_ground",
+  "records": [
+    {
+      "key": "fast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rate",
+      "kind": "value",
+      "value": 1.8
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 1.8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f9c2d019bd2e2b06cc0dfda8c58f90aa310b8f0715b023b59aca34345f03df9"
+}

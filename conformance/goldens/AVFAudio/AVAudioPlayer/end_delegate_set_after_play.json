@@ -1,0 +1,13 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/end_delegate_set_after_play",
+  "records": [
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "903caa5a8e9f2a27690c765680c2acb51dff26b9d7619c0a0feb337f98ef078d"
+}

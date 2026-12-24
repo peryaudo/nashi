@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/format_equality",
+  "records": [
+    {
+      "key": "sameLayout",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherLayout",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b066151d37302328f71850d147b8321ace434c820bf2c88bf25a34d54aadcb13"
+}

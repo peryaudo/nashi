@@ -1,0 +1,33 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/settings_mp3",
+  "records": [
+    {
+      "key": "player",
+      "kind": "value",
+      "value": {
+        "AVAudioFileTypeKey": 1297106739,
+        "AVEncoderBitRateKey": 0,
+        "AVFormatIDKey": 778924083,
+        "AVNumberOfChannelsKey": 1,
+        "AVSampleRateKey": 8000.0
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": {
+        "AVFormatIDKey": 778924083,
+        "AVNumberOfChannelsKey": 1,
+        "AVSampleRateKey": 8000.0
+      }
+    },
+    {
+      "key": "sameKeys",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c3364bbe18db0e1f6ca706bfc5fcdc1fe5a0699e135f5d36270b08c002ce590"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/meter_channel_past_last",
+  "records": [
+    {
+      "key": "peak",
+      "kind": "value",
+      "value": -160.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d6b82c378cca53877659fa94a4d52b54633ff4886a536cb7cc075c44da3c12b"
+}

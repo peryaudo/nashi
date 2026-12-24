@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/device_time_after_end",
+  "records": [
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97823f15ca03b250ada6d56ae23c14e39580f66e1140b6e85f821179604ae1ea"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/fade_zero_and_negative_duration",
+  "records": [
+    {
+      "key": "zeroAtOnce",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "zeroLater",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "negativeAtOnce",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "negativeLater",
+      "kind": "value",
+      "value": 0.75
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c164ad1d05e6a29b1301f4745c9e0845ab94434b859a9257738ada930424c473"
+}

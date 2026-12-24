@@ -1,0 +1,29 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/untagged_compressed_pair_shape",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.47025
+    },
+    {
+      "key": "channels",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "settings",
+      "kind": "value",
+      "value": {
+        "AVAudioFileTypeKey": 1297106739,
+        "AVEncoderBitRateKey": 0,
+        "AVFormatIDKey": 778924083,
+        "AVNumberOfChannelsKey": 2,
+        "AVSampleRateKey": 22050.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d753fa2175ce14e12aad901b74ce12c60c8a9ddfd6bf8af994993101b9a40b08"
+}

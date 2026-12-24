@@ -1,0 +1,38 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/play_progress",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playingAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "earlyAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playingLater",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "advanced",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "advancedMore",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29f0d3e92af3183ed7c8e0dae871e202eeffa22f164c1660be14ef80952428f1"
+}

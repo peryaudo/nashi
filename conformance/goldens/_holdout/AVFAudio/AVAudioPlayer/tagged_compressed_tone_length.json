@@ -1,0 +1,29 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/tagged_compressed_tone_length",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "channels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "common": 0,
+        "interleaved": true,
+        "rate": 16000.0,
+        "standard": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1761a14ef8961464c6867725e69c0d381f4a387857b774dda1f54ae8c849b931"
+}

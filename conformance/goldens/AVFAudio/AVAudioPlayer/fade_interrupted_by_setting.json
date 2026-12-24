@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/fade_interrupted_by_setting",
+  "records": [
+    {
+      "key": "atOnce",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": 0.8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "051d7eda1c0b84f733ba3fc8e4e1f875e3d0828b4f4c914ff829a7cbd17f61be"
+}

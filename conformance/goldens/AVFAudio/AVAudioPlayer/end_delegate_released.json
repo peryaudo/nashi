@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/end_delegate_released",
+  "records": [
+    {
+      "key": "delegateKept",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "delegateRead",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c5f2d2f1c8162c91488de2f7d0877173e56a40603d81ff888e6ef777b568e85"
+}

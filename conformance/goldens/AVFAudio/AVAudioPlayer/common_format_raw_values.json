@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/common_format_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    },
+    {
+      "key": "outside_5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outside_100",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outside_18446744073709551615",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7596cf7dbabcd8bf84ba49bc3b5c06fc76729537825133647640aafb1c3398a4"
+}

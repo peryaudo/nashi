@@ -1,0 +1,35 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/create_wav_cut_samples",
+  "records": [
+    {
+      "key": "headerOnly",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.0
+      }
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.125
+      }
+    },
+    {
+      "key": "oddByte",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.125
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0133c0564790f608b1e4fbc7786e725c32b23d66d1931afff78ec3706bf38d7"
+}

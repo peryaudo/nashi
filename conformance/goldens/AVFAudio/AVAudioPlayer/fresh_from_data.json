@@ -1,0 +1,68 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/fresh_from_data",
+  "records": [
+    {
+      "key": "volume",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "pan",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "rate",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "enableRate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "loops",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "time",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasDelegate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metering",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceTimeIsZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameData",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d65614e550e1dd60eb082e3f346fb468c3d892c40d531ea46cc635d4b5de33e"
+}

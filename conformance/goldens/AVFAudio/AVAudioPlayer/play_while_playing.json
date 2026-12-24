@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/play_while_playing",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keptPosition",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restarted",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8fd3f60cfcd51132a160752fdc970473e0c29e61be3a3c4b7e910bc13a017a7"
+}

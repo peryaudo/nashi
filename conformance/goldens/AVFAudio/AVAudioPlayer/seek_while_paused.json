@@ -1,0 +1,23 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/seek_while_paused",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": 0.6
+    },
+    {
+      "key": "playing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "continuesFromThere",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bebc097d8759185e55069550c72e698f3fbb103cf7b29dd3d66666d814d542b1"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/excessive_loudness_and_balance_requests",
+  "records": [
+    {
+      "key": "volume",
+      "kind": "value",
+      "value": 7.5
+    },
+    {
+      "key": "pan",
+      "kind": "value",
+      "value": 3.5
+    },
+    {
+      "key": "lowVolume",
+      "kind": "value",
+      "value": -0.5
+    },
+    {
+      "key": "lowPan",
+      "kind": "value",
+      "value": -9.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14775fb0f3519789cdbe29031ec01febfd76a3f6d738cd9021bcd5d5e55d2e7b"
+}

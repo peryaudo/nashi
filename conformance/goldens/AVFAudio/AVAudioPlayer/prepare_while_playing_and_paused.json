@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/prepare_while_playing_and_paused",
+  "records": [
+    {
+      "key": "whilePlaying",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stillPlaying",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "whilePaused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playingAfter",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fd6db9def1b71b853e7dd4b9329c2e2ffdbe5a08537ab7ae49c4daba8fa9b70"
+}

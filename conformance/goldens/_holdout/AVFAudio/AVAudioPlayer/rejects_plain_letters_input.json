@@ -1,0 +1,26 @@
+{
+  "probe": "AVFAudio/AVAudioPlayer/rejects_plain_letters_input",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 1954115647,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "zeros",
+      "kind": "value",
+      "value": {
+        "code": 1954115647,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d70781d95f0ea382a6701d85b2ea8347c47078c31d7021d93b9a19a88c43b5f"
+}
