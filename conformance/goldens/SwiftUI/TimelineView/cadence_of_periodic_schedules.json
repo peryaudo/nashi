@@ -25,9 +25,14 @@
       "key": "hour",
       "kind": "value",
       "value": ["minutes false"]
+    },
+    {
+      "key": "typed context",
+      "kind": "value",
+      "value": ["minutes false"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0b0805b1ef875645c610de8e92f990233284e4879f2fc6b227daffd9144cd817"
+  "source_sha256": "315b7cc82a5a7e6f8ff97f13140fd626bca92bff79762856f249ce3eba3bab1b"
 }

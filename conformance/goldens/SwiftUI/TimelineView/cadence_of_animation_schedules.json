@@ -25,9 +25,24 @@
       "key": "paused",
       "kind": "value",
       "value": ["minutes false"]
+    },
+    {
+      "key": "typed context",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "default advances often",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default dates ascend",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b43678b1468e7c6d2d493afefcac55f9942a72f3fd8701e60778a9d07473ed01"
+  "source_sha256": "d04122250446e6e02413b93b693efa98d8688f91c4230c563fb77c1252a967d2"
 }

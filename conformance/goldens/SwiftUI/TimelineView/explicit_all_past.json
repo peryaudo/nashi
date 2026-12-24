@@ -7,12 +7,22 @@
       "value": ["-20.0"]
     },
     {
+      "key": "single entry at mount",
+      "kind": "value",
+      "value": ["-10.0"]
+    },
+    {
       "key": "dates",
       "kind": "value",
       "value": ["-20.0"]
+    },
+    {
+      "key": "single entry dates",
+      "kind": "value",
+      "value": ["-10.0"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7df241d24004300ab7a871d55591165bcebf2e0eaa442d8003c8173f7ef08fe7"
+  "source_sha256": "e7aef3b1cf4752476dd1f698f740fd03efa6da7d218a1fbe6854aaec5c56162b"
 }
