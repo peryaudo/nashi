@@ -40023,6 +40023,475 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/safeareapadding(_:)-6nbmg",
       "area": "SwiftUI/View",
       "compileProbe": null
+    },
+    {
+      "name": "View.clipped(antialiased:)",
+      "kind": "method",
+      "declaration": "nonisolated func clipped(antialiased: Bool = false) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/clipped(antialiased:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.clipShape(_:style:)",
+      "kind": "method",
+      "declaration": "nonisolated func clipShape<S>(_ shape: S, style: FillStyle = FillStyle()) -> some View where S : Shape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/clipshape(_:style:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.shadow(color:radius:x:y:)",
+      "kind": "method",
+      "declaration": "nonisolated func shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/shadow(color:radius:x:y:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.scaleEffect(_:anchor:)",
+      "kind": "method",
+      "declaration": "nonisolated func scaleEffect(_ scale: CGSize, anchor: UnitPoint = .center) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scaleeffect(_:anchor:)-7q7as",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.rotationEffect(_:anchor:)",
+      "kind": "method",
+      "declaration": "nonisolated func rotationEffect(_ angle: Angle, anchor: UnitPoint = .center) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/rotationeffect(_:anchor:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.brightness(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func brightness(_ amount: Double) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/brightness(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.saturation(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func saturation(_ amount: Double) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/saturation(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.position(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func position(_ position: CGPoint) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/position(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.position(x:y:)",
+      "kind": "method",
+      "declaration": "nonisolated func position(x: CGFloat = 0, y: CGFloat = 0) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/position(x:y:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.zIndex(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func zIndex(_ value: Double) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/zindex(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.allowsHitTesting(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func allowsHitTesting(_ enabled: Bool) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/allowshittesting(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "View.contentShape(_:_:eoFill:)",
+      "kind": "method",
+      "declaration": "nonisolated func contentShape<S>(_ kind: ContentShapeKinds, _ shape: S, eoFill: Bool = false) -> some View where S : Shape",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/contentshape(_:_:eofill:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ViewEffects/compile_view_effect_modifiers"
+    },
+    {
+      "name": "ContentShapeKinds",
+      "kind": "struct",
+      "declaration": "struct ContentShapeKinds",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ContentShapeKinds:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ContentShapeKinds : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension ContentShapeKinds : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension ContentShapeKinds : OptionSet",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension ContentShapeKinds : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ContentShapeKinds : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension ContentShapeKinds : SetAlgebra",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds.interaction",
+      "kind": "property",
+      "declaration": "static let interaction: ContentShapeKinds",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds/interaction",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds.dragPreview",
+      "kind": "property",
+      "declaration": "static let dragPreview: ContentShapeKinds",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds/dragpreview",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds.contextMenuPreview",
+      "kind": "property",
+      "declaration": "static let contextMenuPreview: ContentShapeKinds",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds/contextmenupreview",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds.hoverEffect",
+      "kind": "property",
+      "declaration": "static let hoverEffect: ContentShapeKinds",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds/hovereffect",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds.accessibility",
+      "kind": "property",
+      "declaration": "static let accessibility: ContentShapeKinds",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds/accessibility",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds/init(rawvalue:)",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
+    },
+    {
+      "name": "ContentShapeKinds.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: Int",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/contentshapekinds",
+      "area": "SwiftUI/ViewEffects",
+      "compileProbe": "SwiftUI/ViewEffects/compile_content_shape_kinds"
     }
   ]
 }
