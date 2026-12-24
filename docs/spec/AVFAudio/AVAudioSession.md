@@ -220,11 +220,14 @@ First run, iOS 26.2, with `import AVFAudio` alone:
 
 ## Ended the process
 
-`setCategory(_:mode:policy:options:)` on the shared session, starting from `soloAmbient`, raised an uncaught
-`RouteSharingPolicyException` (illegal route sharing policy) in a probe that set, in turn, `playback` with
-`longFormAudio` and `longFormVideo`, `ambient` with `longFormAudio`, `playback` with `longFormAudio` and an option or
-`measurement`, and `playback` with `independent`. Which call raised it is not known, so no precondition can be given yet.
-`long_form_policy` now makes all but the last call and `sharing_policy_independent` makes the last one.
+- `setCategory(_:mode:policy:options:)` on the shared `AVAudioSession`, in `soloAmbient` with the default mode and
+  policy, with `playback`, mode `default`, no options and policy `independent`: an uncaught
+  `RouteSharingPolicyException`. Precondition observed: the policy passed is `independent`. The same call with
+  `longFormAudio` or `longFormVideo` returns or throws (`long_form_policy`).
+- `prepareRouteSelectionForPlayback(completionHandler:)` on the shared `AVAudioSession`, never configured by that probe,
+  default policy: `NSInvalidArgumentException`, the object does not recognize the selector, although the probe imported
+  `AVKit`. Precondition: none can be given beyond the simulator of iOS 26.2. `route_selection_selector_answered` stops
+  one step short and `domain_route_selection` records the result type's values.
 
 ## Decisions
 
