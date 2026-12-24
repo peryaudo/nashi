@@ -59,13 +59,25 @@ another platform's implementation. The target, the simulator unprobed:
   It hears nothing when the cache is deallocated.
 - U6. During the call the object is already gone, and the delegate may use the cache.
 
-## Not probed
+## Probes
 
-U1 to U6, with these inputs: three objects under `countLimit` 2, reading the first before the
-third is set; costs 4, 6 and 1 under `totalCostLimit` 10, in both orders of 4 and 6; one object
-whose cost passes the limit; limits and costs of -1; a limit lowered below the contents; each
-removal of U5 with a delegate that records the objects and what `object(forKey:)` answers during
-the call. Memory pressure is not probed.
+No golden exists yet. The public probes of `conformance/probes/Foundation/NSCacheLimits/`:
+
+| Behavior | Probes |
+|---|---|
+| Declarations | `compile_members`, `compile_delegate` |
+| Whether `NSCache` is `Sendable` (the class page does not say) | `compile_sendable` |
+| Defaults and `name` | `defaults_and_name` |
+| `countLimit`, reading and setting again (U1, U4) | `count_limit_two`, `count_limit_order`, `count_limit_one` |
+| `totalCostLimit` (U1) | `cost_limit_order`, `cost_over_limit`, `both_limits` |
+| Negative limits and costs (U2) | `negative_limits`, `negative_cost` |
+| Lowered limits (U3) | `limit_lowered` |
+| Delegate on removal, replacement and release (U5) | `delegate_removals`, `delegate_replacement`, `delegate_cache_released` |
+| The cache during the delegate call (U6) | `delegate_during_eviction`, `delegate_during_removal` |
+| Mutable and equal keys (item 1) | `mutable_and_equal_keys` |
+
+Four holdout probes sample the count limit with a read, uneven costs, negative inputs and the
+delegate on removal and replacement. Memory pressure is not probed.
 
 ## Out of scope
 

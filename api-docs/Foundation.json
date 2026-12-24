@@ -136643,7 +136643,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCache.name",
@@ -136660,7 +136661,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache/name",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCache.countLimit",
@@ -136677,7 +136679,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache/countlimit",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCache.totalCostLimit",
@@ -136694,7 +136697,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache/totalcostlimit",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCache.evictsObjectsWithDiscardedContent",
@@ -136711,7 +136715,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache/evictsobjectswithdiscardedcontent",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCache.delegate",
@@ -136728,7 +136733,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache/delegate",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCache.object(forKey:)",
@@ -136745,7 +136751,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache/object(forkey:)",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCache.setObject(_:forKey:)",
@@ -136762,7 +136769,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache/setobject(_:forkey:)",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCache.setObject(_:forKey:cost:)",
@@ -136779,7 +136787,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache/setobject(_:forkey:cost:)",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCache.removeObject(forKey:)",
@@ -136796,7 +136805,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache/removeobject(forkey:)",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCache.removeAllObjects()",
@@ -136813,7 +136823,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache/removeallobjects()",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_members"
     },
     {
       "name": "NSCacheDelegate",
@@ -136830,7 +136841,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscachedelegate",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_delegate"
     },
     {
       "name": "NSCacheDelegate:NSObjectProtocol",
@@ -136847,7 +136859,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscachedelegate",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_delegate"
     },
     {
       "name": "NSCacheDelegate.cache(_:willEvictObject:)",
@@ -136864,7 +136877,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscachedelegate/cache(_:willevictobject:)",
-      "area": "Foundation/NSCacheLimits"
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/NSCacheLimits/compile_delegate"
     }
   ]
 }

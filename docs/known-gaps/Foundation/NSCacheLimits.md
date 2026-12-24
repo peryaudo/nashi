@@ -5,5 +5,6 @@
 declared, so a cache tells no object to discard its content. The cache does not respond to
 memory pressure.
 
-The rules no golden records yet are listed under "Unspecified" in
+Open, not verified against the oracle: the probes of the area have no goldens yet, and have not
+been built. The rules they are to decide are listed under "Unspecified" in
 `docs/spec/Foundation/NSCacheLimits.md`.
