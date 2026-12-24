@@ -16,7 +16,11 @@ internal import NashiRuntime
 /// How a shape view paints its path.
 internal struct ShapePaint {
     let operation: ShapeOperation
-    let color: UIColor
+    /// Nil for a gradient.
+    let color: UIColor?
+    var gradient: ResolvedGradient? = nil
+    /// The rectangle of the gradient's unit points, in the path's coordinates.
+    var mapping = CGRect.zero
 }
 
 private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollection {
@@ -34,7 +38,8 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
             node.shapePathInput = (revision, pathRect, shape.path(in: pathRect))
         }
         guard !HiddenLayout.active else { return [:] }
-        guard let paint else { nashiUnimplemented(api) }
+        guard var paint else { nashiUnimplemented(api) }
+        paint.mapping = pathRect
         var path = node.shapePathInput!.path
         if environment.layoutDirection == .rightToLeft { path = path.mirrored(width: width) }
         engine.drawShape(path, paint: paint, at: rect.origin)
@@ -45,6 +50,8 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
 /// A shape without a fill or a stroke takes the foreground color (Shapes D13), which in the label of
 /// an enabled button is the tint (Shapes `pixels_button_foreground`).
 @MainActor internal func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
+    // A gradient foreground wins over the tint (SwiftUI/Gradients/button_label_foreground).
+    if let gradient = environment.foregroundGradient() { return ShapePaint(operation: .fill(FillStyle()), color: nil, gradient: gradient) }
     var color = environment.foregroundColor()
     if environment.isButtonLabel && environment.isEnabled {
         let tint = environment.tint?.uiColor ?? UIColor.systemBlue
@@ -72,10 +79,10 @@ internal nonisolated struct PaintedShape<S: Shape, Paint: ShapeStyle>: View, Lay
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let operation = stroke.map { ShapeOperation.stroke($0) } ?? .fill(fill!)
-        // A style that is no color, a hierarchical one among them, has no paint and traps when drawn.
+        // A style that has no drawing, a hierarchical one among them, has no paint and traps when drawn.
         let painted = Color(style: paint).map {
             ShapePaint(operation: operation, color: environment.resolved($0.uiColor))
-        }
+        } ?? shapePaint(paint, operation: operation, environment: environment)
         return shapeLayout(shape, engine: engine, node: node, environment: environment, revision: revision, paint: painted, api: operation.api)
     }
 }

@@ -448,7 +448,8 @@ internal struct SafeArea {
         if let text = view as? Text {
             let content = text.resolvedContent(in: environment)
             let resolved = text.resolvedFont(in: environment)
-            let color = environment.foregroundColor(own: text.foreground)
+            let gradient = environment.foregroundGradient(own: text.foreground)
+            let color = gradient == nil ? environment.foregroundColor(own: text.foreground) : .white
             var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
@@ -458,7 +459,7 @@ internal struct SafeArea {
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
                 if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment) {
-                    self.drawImage(image, in: visible)
+                    if let painted = gradient == nil ? image : gradient?.image(over: image, visible: visible, mapping: rect) { self.drawImage(painted, in: visible) }
                 }
                 return [:]
             })
@@ -576,9 +577,9 @@ internal struct SafeArea {
         let x = (origin.x * scale).rounded() / scale, y = (origin.y * scale).rounded() / scale
         guard let edges = path.paintedEdges(paint.operation) else { return }
         // A rectangle's fill is a plain color layer, composited as a color view is.
-        if case .fill(let style) = paint.operation, style.isAntialiased,
+        if case .fill(let style) = paint.operation, style.isAntialiased, let color = paint.color,
            let rect = path.soleRectangle {
-            if !rect.isEmpty { drawColor(paint.color, in: rect.offsetBy(dx: x, dy: y)) }
+            if !rect.isEmpty { drawColor(color, in: rect.offsetBy(dx: x, dy: y)) }
             return
         }
         var minX = x + edges.minX, minY = y + edges.minY, maxX = x + edges.maxX, maxY = y + edges.maxY
@@ -594,8 +595,13 @@ internal struct SafeArea {
         maxY = (maxY * scale).rounded(.up) / scale
         guard minX < maxX, minY < maxY else { return }
         let region = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
-        guard let image = path.image(paint.operation, color: paint.color.cgColor,
-                                     region: region.offsetBy(dx: -x, dy: -y), scale: scale) else { return }
+        let local = region.offsetBy(dx: -x, dy: -y)
+        // A gradient takes the coverage of a mask of any opaque color.
+        guard var image = path.image(paint.operation, color: (paint.color ?? .white).cgColor, region: local, scale: scale) else { return }
+        if let gradient = paint.gradient {
+            guard let painted = gradient.image(mask: image, region: local, mapping: paint.mapping, scale: scale) else { return }
+            image = painted
+        }
         let layer = CALayer()
         layer.contents = image
         layer.contentsScale = scale

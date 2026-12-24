@@ -326,8 +326,7 @@ internal nonisolated struct StyleLayoutView<Content: View, Style: ShapeStyle>: V
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         guard let color = Color(style: style) else {
-            if inFront { nashiUnimplemented("View.overlay(_:ignoresSafeAreaEdges:)") }
-            nashiUnimplemented("View.background(_:ignoresSafeAreaEdges:)")
+            return styledLayout(engine: engine, node: node, environment: environment, revision: revision)
         }
         return LayeredLayoutView(content: content, background: color.ignoresSafeArea(edges: edges), alignment: .center, inFront: inFront)
             .layout(engine: engine, node: node, environment: environment, revision: revision)

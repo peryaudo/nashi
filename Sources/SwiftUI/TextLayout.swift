@@ -26,6 +26,7 @@ extension EnvironmentValues {
         let outer = foregroundPaint
         switch own?.over(outer) ?? outer ?? .level(0) {
         case let .color(color): return resolved(color.uiColor)
+        case .gradient: nashiUnimplemented("View.foregroundStyle(_:)")
         case let .level(level):
             // A list's header starts one label level below other content.
             // A dark bar's label is a little short of white (SwiftUI/SystemFont/dark_navigation_bar_points).
