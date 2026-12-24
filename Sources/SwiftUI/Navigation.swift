@@ -376,11 +376,17 @@ internal nonisolated struct NavigationLinkView<Label: View>: View, LayoutView {
         engine.navigationScreen?.hasLink = true
         var labelEnvironment = environment
         labelEnvironment.isEnabled = environment.isEnabled && mount != nil && target != nil
-        labelEnvironment.takeLinkStyle(inList: engine.isBuildingList)
-        let action = TapAction.button { if let target { mount?.activate(target) } }
+        let activate: @MainActor () -> Void = { if let target { mount?.activate(target) } }
+        // Outside a list a link is a button under the styles around it (SwiftUI/Buttons `style_on_button_itself`).
+        guard engine.isBuildingList else {
+            return ButtonLayout(label: label, role: nil, action: activate)
+                .layout(engine: engine, node: node, environment: labelEnvironment, revision: revision)
+        }
+        requireDefaultButtonStyle(environment)
+        labelEnvironment.takeLinkStyle(inList: true)
+        let action = TapAction.button(activate)
         let child = TapLayoutView(content: label, count: 1, action: action, isButton: true)
             .layout(engine: engine, node: node, environment: labelEnvironment, revision: revision)
-        guard engine.isBuildingList else { return child }
         let disclosureWidth: CGFloat = 22
         var result = child
         // A linked row fills the width it is offered, so that its mark stands at the row's edge.

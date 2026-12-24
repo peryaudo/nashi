@@ -33,6 +33,7 @@ internal import NashiRuntime
 internal nonisolated struct CircularIndicator: View, LayoutView {
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireRegularControlSize(environment)
         return ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
             engine.accessibility.progress(enabled: environment.isEnabled, in: rect)
             // The dark color is SwiftUI/SystemFont/dark_picker_progress_points.
@@ -165,6 +166,7 @@ extension Divider: LayoutView {
 
 extension Toggle: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireRegularControlSize(environment)
         let value = EvaluationContext.evaluate(on: node) { isOn.wrappedValue }
         let label = titledLabel(label, engine: engine, node: node.child(0), environment: environment, revision: revision)
         let reserved: CGFloat = 69
@@ -238,6 +240,7 @@ internal struct FormDragRegion {
 
 extension Slider: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireRegularControlSize(environment)
         let fraction = EvaluationContext.evaluate(on: node) { readFraction() }
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: 0), height: 31) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
@@ -278,6 +281,7 @@ extension Slider: LayoutView {
 
 extension Picker: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireRegularControlSize(environment)
         guard environment[SegmentedPickerStyleKey.self] else { nashiUnimplemented("Picker.body") }
         let built = engine.build(content, node: node.child(0), environment: environment.outsideTabContent, revision: revision)
         // A view without a title, a label or a symbol among them, would be left out of the segments.

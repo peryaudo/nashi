@@ -72,9 +72,28 @@ private struct ButtonStyleStack: Equatable {
 
 /// What content without a foreground style of its own takes in the label of a button.
 internal struct ButtonContent: Equatable {
-    let color: UIColor
-    /// False in a navigation bar, where only shapes and images take the color.
+    /// Nil where nothing records it, so that drawing with it traps.
+    let drawn: UIColor?
+    /// False for a borderless title in a navigation bar, which keeps the bar's color.
     let tintsText: Bool
+    /// The member to trap with where such a title is drawn and nothing records its color.
+    var unrecordedTitle: String? = nil
+    /// False where nothing records what a template image takes.
+    var tintsTemplates = true
+
+    var color: UIColor { drawn ?? nashiUnimplemented("View.toolbar(content:)", returning: UIColor.self) }
+}
+
+/// Nothing records a list's `NavigationLink` under a style of its own, so one traps.
+@MainActor internal func requireDefaultButtonStyle(_ environment: EnvironmentValues) {
+    if let style = environment.buttonStyles.styles.last, !(style.style is DefaultButtonStyle) {
+        nashiUnimplemented("View.buttonStyle(_:)")
+    }
+}
+
+/// For a control other than a button, whose other sizes nothing records.
+@MainActor internal func requireRegularControlSize(_ environment: EnvironmentValues) {
+    guard environment.controlSize == .regular else { nashiUnimplemented("View.controlSize(_:)") }
 }
 
 public extension EnvironmentValues {
@@ -95,7 +114,9 @@ extension EnvironmentValues {
     }
     /// The color of a template image in a button's label; nil elsewhere.
     @MainActor internal var buttonTemplateColor: UIColor? {
-        buttonContent.map { foregroundPaint == nil ? $0.color : foregroundColor() }
+        guard let content = buttonContent else { return nil }
+        if foregroundPaint != nil { return foregroundColor() }
+        return content.tintsTemplates ? content.color : nil
     }
     internal var buttonContent: ButtonContent? {
         get { self[ButtonContentKey.self] }
@@ -247,8 +268,9 @@ private enum BuiltinButtonLook {
 
     /// The colors of SwiftUI/Buttons `title_colors_*`, `builtin_plain_*`, `*_content_*` and
     /// `list_row_title_colors`; under a tint a destructive role keeps the tint in a bordered style
-    /// (`bordered_tinted`).
-    @MainActor func content(role: ButtonRole?, environment: EnvironmentValues, inList: Bool) -> UIColor {
+    /// (`bordered_tinted`). In a navigation bar an untinted borderless button's shapes are a light
+    /// gray, recorded in the light scheme only (`bordered_content_colors`).
+    @MainActor func content(role: ButtonRole?, environment: EnvironmentValues, inList: Bool) -> UIColor? {
         let accent = environment.tint?.uiColor ?? .systemBlue
         let label = environment.resolved(.label)
         if !environment.isEnabled {
@@ -266,34 +288,40 @@ private enum BuiltinButtonLook {
         }
     }
 
-    /// The fill behind the label of a bordered button (`*_platter_*`, `bordered_tinted`).
-    @MainActor func platter(role: ButtonRole?, environment: EnvironmentValues) -> UIColor {
+    /// The fill behind the label of a bordered button (`*_platter_*`, `bordered_tinted`); nil for
+    /// none. In a navigation bar a prominent button ignores its role, and a bordered one without a
+    /// tint has no fill (`prominent_content_colors`, `bordered_content_colors`).
+    @MainActor func platter(role: ButtonRole?, environment: EnvironmentValues) -> UIColor? {
         guard environment.isEnabled else { return environment.resolved(.secondarySystemFill) }
         let tint = environment.tint?.uiColor
+        let inBar = environment[BarItemKey.self]
         if self == .prominent {
-            return environment.resolved(tint ?? (role == .destructive ? .systemRed : .systemBlue))
+            return environment.resolved(tint ?? (role == .destructive && !inBar ? .systemRed : .systemBlue))
         }
-        guard let tint else { return environment.resolved(.secondarySystemFill) }
+        guard let tint else { return inBar ? nil : environment.resolved(.secondarySystemFill) }
         return environment.resolved(tint).withAlphaComponent(environment.colorScheme == .dark ? 0.25 : 0.18)
     }
 }
 
 extension ButtonBorderShape {
-    /// The outline in a button of `size` (`shape_*`); the radius of the default rounded rectangle is
-    /// bounded by those probes, not fixed by them (SwiftUI/Buttons memo, "Not probed").
+    /// The outline in a button of `size` (`shape_*`).
     fileprivate func path(in size: CGSize, controlSize: ControlSize) -> Path {
         var bounds = CGRect(origin: .zero, size: size)
         let half = min(size.width, size.height) / 2
-        var style = RoundedCornerStyle.circular
+        var style = RoundedCornerStyle.continuous
         let radius: CGFloat
         switch kind {
         case .automatic, .capsule:
-            (radius, style) = (half, .continuous)
+            radius = half
         case .circle:
             bounds = bounds.insetBy(dx: size.width / 2 - half, dy: size.height / 2 - half)
-            radius = half
+            (radius, style) = (half, .circular)
         case .roundedRectangle:
-            radius = controlSize < .large ? 8 : 14
+            radius = switch controlSize {
+            case .mini, .small: 7
+            case .regular: 8
+            case .large, .extraLarge: 11
+            }
         case .radius(let given):
             guard !given.isNaN else { nashiUnimplemented("ButtonBorderShape.roundedRectangle(radius:)") }
             radius = min(max(0, given), half)
@@ -324,8 +352,19 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var inner = environment
-        inner.buttonContent = ButtonContent(color: look.content(role: role, environment: environment, inList: engine.isBuildingList),
-                                            tintsText: !environment[BarItemKey.self])
+        var color = look.content(role: role, environment: environment, inList: engine.isBuildingList)
+        let inBar = look == .borderless && environment[BarItemKey.self]
+        let isGray = inBar && environment.isEnabled && environment.tint == nil
+        if isGray {
+            color = environment.colorScheme == .dark ? nil : UIColor(red: 202.0 / 255, green: 202.0 / 255, blue: 202.0 / 255, alpha: 1)
+        } else if inBar && environment.isEnabled {
+            color = environment.tint.map { environment.resolved($0.uiColor) }
+        }
+        inner.buttonContent = ButtonContent(
+            drawn: color, tintsText: !inBar,
+            unrecordedTitle: !inBar ? nil : environment.tint != nil ? "View.tint(_:)"
+                : role == .destructive ? "ButtonRole.destructive" : nil,
+            tintsTemplates: !isGray)
         var child = engine.build(content, node: node.child(0), environment: inner, revision: revision)
         let opacity = look.opacity(isEnabled: environment.isEnabled, isPressed: isPressed)
         guard look.hasPlatter else {
@@ -337,7 +376,7 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
         }
         let label = child
         let (horizontal, vertical) = platterInsets(environment.controlSize)
-        let color = look.platter(role: role, environment: environment)
+        let platter = look.platter(role: role, environment: environment)
         func inset(_ rect: CGRect) -> CGRect {
             CGRect(x: rect.minX + horizontal, y: rect.minY + vertical,
                    width: max(0, rect.width - 2 * horizontal), height: max(0, rect.height - 2 * vertical))
@@ -353,8 +392,8 @@ internal nonisolated struct ButtonFace<Content: View>: View, LayoutView {
         }, draw: { rect, proposal in
             engine.withOpacity(opacity) {
                 let path = environment.buttonBorderShape.path(in: rect.size, controlSize: environment.controlSize)
-                if !rect.isEmpty && !HiddenLayout.active {
-                    engine.drawShape(path, paint: ShapePaint(operation: .fill(FillStyle()), color: color), at: rect.origin)
+                if let platter, !rect.isEmpty, !HiddenLayout.active {
+                    engine.drawShape(path, paint: ShapePaint(operation: .fill(FillStyle()), color: platter), at: rect.origin)
                 }
                 return label.render(in: inset(rect), proposal: offered(proposal))
             }
@@ -394,21 +433,34 @@ extension PrimitiveButtonStyleConfiguration.Label: LayoutView {
     }
 }
 
+/// A style as its body's node holds it: its dynamic properties are installed there as a view's are.
+private nonisolated struct MountedStyle<Style>: DynamicProperty, MountProperty {
+    var style: Style
+
+    func sameInput(as other: Any) -> Bool {
+        (other as? MountedStyle<Style>).map { equal(style, $0.style, structural: true) } ?? false
+    }
+    @MainActor mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
+        let engine = node.engine!
+        style = engine.updated(engine.prepare(style, node: node, environment: environment, inputChanged: inputChanged, path: slot))
+    }
+}
+
 // The label is held by its own type, so that equal inputs are seen to be equal.
 private nonisolated struct ButtonStyleBody<Style: ButtonStyle, Content: View>: View {
-    let style: Style
+    var mounted: MountedStyle<Style>
     let label: Content
     let isPressed: Bool
     let role: ButtonRole?
     @MainActor var body: some View {
-        style.makeBody(configuration: ButtonStyleConfiguration(label: .init(content: label), isPressed: isPressed, role: role))
+        mounted.style.makeBody(configuration: ButtonStyleConfiguration(label: .init(content: label), isPressed: isPressed, role: role))
     }
 }
 
 private nonisolated struct PrimitiveButtonStyleBody<Style: PrimitiveButtonStyle>: View {
-    let style: Style
+    var mounted: MountedStyle<Style>
     let configuration: PrimitiveButtonStyleConfiguration
-    @MainActor var body: some View { style.makeBody(configuration: configuration) }
+    @MainActor var body: some View { mounted.style.makeBody(configuration: configuration) }
 }
 
 /// The revision under which to build a style's body on `node`: its last one while the style, the
@@ -465,7 +517,7 @@ internal nonisolated struct ButtonLayout<Label: View>: View, LayoutView {
                 if S.Body.self == PrimitiveButtonStyleConfiguration.Label.self {
                     return engine.build(configuration.label, node: node.child(0), environment: outer, revision: revision)
                 }
-                let body = PrimitiveButtonStyleBody(style: style, configuration: configuration)
+                let body = PrimitiveButtonStyleBody(mounted: MountedStyle(style: style), configuration: configuration)
                 let bodyNode = node.child(0)
                 return engine.build(body, node: bodyNode, environment: outer,
                                     revision: styleRevision(body, node: bodyNode, engine: engine, environment: outer))
@@ -480,7 +532,7 @@ internal nonisolated struct ButtonLayout<Label: View>: View, LayoutView {
             func build<S: ButtonStyle>(_ style: S) -> ViewLayout {
                 // As for a primitive style, above (`custom_reads_role`, `pressed_at_rest`).
                 if S.Body.self == ButtonStyleConfiguration.Label.self { return wrap(plain, revision: revision) }
-                let body = ButtonStyleBody(style: style, label: label, isPressed: isPressed, role: role)
+                let body = ButtonStyleBody(mounted: MountedStyle(style: style), label: label, isPressed: isPressed, role: role)
                 return wrap(body, revision: styleRevision(body, node: node.child(0), engine: engine, environment: outer))
             }
             return build(style)

@@ -56,11 +56,11 @@ class ButtonPictureTests(unittest.TestCase):
 
             deadline = time.monotonic() + HANG_LIMIT
             while len(lines := [line.split() for line in (session / "output.log").read_text().splitlines()
-                                if line.startswith("frame ")]) < len(TITLES) + 1:
+                                if line.startswith("frame ")]) < len(TITLES) + 4:
                 self.assertLess(time.monotonic(), deadline, lines)
                 time.sleep(0.05)
             frames = {line[1]: [float(value) for value in line[2:]] for line in lines}
-            self.assertEqual(sorted(frames), sorted(TITLES + ["Picture"]))
+            self.assertEqual(sorted(frames), sorted(TITLES + ["Picture", "Reading", "Off", "Bar"]))
             client = Client(session)
             self.addCleanup(client.close)
             client.settle()
@@ -70,8 +70,13 @@ class ButtonPictureTests(unittest.TestCase):
                         for row in range(int(y), int(y + height))
                         for column in range(int(x), int(x + width))]
 
+            # A platter is left out to 12 by 7 points from each side, which also leaves out the
+            # page around its rounded ends.
             def glyphs(title, expected):
-                found = sum(close(color, expected, 24) for color in colors(*frames[title]))
+                x, y, width, height = frames[title]
+                if title not in ("Automatic", "Plain"):
+                    x, y, width, height = x + 12, y + 7, width - 24, height - 14
+                found = sum(close(color, expected, 24) for color in colors(x, y, width, height))
                 self.assertGreater(found, 8, (title, expected))
 
             # Halfway up the button, just inside its leading end.
@@ -79,6 +84,18 @@ class ButtonPictureTests(unittest.TestCase):
                 x, y, _, height = frames[title]
                 return client.pixel(x + 6, y + height / 2)[:3]
 
+            # A style's own environment and state: the enabled one has appeared, the other is disabled.
+            def middle_color(title):
+                x, y, width, height = frames[title]
+                return client.pixel(x + width / 2, y + height / 2)[:3]
+
+            client.until(lambda: middle_color("Reading") == (0, 0, 255))
+            self.assertEqual(middle_color("Off"), (255, 0, 0))
+            # A prominent button in the bar keeps its white title.
+            x, y, width, height = frames["Bar"]
+            inner = colors(x + 8, y + 4, width - 16, height - 8)
+            self.assertGreater(sum(close(color, WHITE, 24) for color in inner), 8)
+            self.assertEqual(sum(close(color, BLACK, 24) for color in inner), 0)
             glyphs("Automatic", ACCENT)
             glyphs("Plain", BLACK)
             for title, fill, content in (("Bordered", GRAY_PLATE, ACCENT), ("Prominent", ACCENT, WHITE),

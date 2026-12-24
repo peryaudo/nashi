@@ -4388,7 +4388,11 @@ precondition(germanSize.width > englishSize.width)
                     ("nan-limit", "Shape.stroke(_:style:)"),
                     ("nan-path", "Shape.fill(_:style:)"),
                     ("other-style", "Shape.fill(_:style:)"),
-                    ("tinted-tabs", "View.tint(_:)")):
+                    ("tinted-tabs", "View.tint(_:)"),
+                    ("styled-link", "View.buttonStyle(_:)"),
+                    ("sized-progress", "View.controlSize(_:)"),
+                    ("tinted-bar-title", "View.tint(_:)"),
+                    ("destructive-bar-title", "ButtonRole.destructive")):
                 with self.subTest(given):
                     run = subprocess.run([executable, given], env=fonts, capture_output=True, text=True,
                                          timeout=HANG_LIMIT)

@@ -478,6 +478,10 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "nan-path": AnyView(Path(CGRect(x: 0, y: CGFloat.nan, width: 10, height: 10)).fill(Color(red)).tile("t"))
         case "other-style": AnyView(Nested().fill(OtherStyle()).tile("t"))
         case "tinted-tabs": AnyView(TabView { Nested().tabItem { Text("a") } }.tint(Color(red)))
+        case "styled-link": AnyView(NavigationStack { List { NavigationLink("a") { Nested() } }.buttonStyle(.bordered) })
+        case "sized-progress": AnyView(ProgressView().controlSize(.large).tile("t"))
+        case "tinted-bar-title": AnyView(NavigationStack { Nested().toolbar { ToolbarItem { Button("a") {}.tint(Color(red)) } } })
+        case "destructive-bar-title": AnyView(NavigationStack { Nested().toolbar { ToolbarItem { Button("a", role: .destructive) {} } } })
         default: preconditionFailure("unknown input " + input)
         }
         mounted(view) { _, _ in }

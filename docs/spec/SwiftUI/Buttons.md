@@ -138,16 +138,25 @@ Shapes and control sizes
 - In a `List` row a title is the accent, destructive red, and disabled (191, 191, 191) over white: the label color at a quarter
   (`list_row_title_colors`).
 
+Radius, navigation bar, links and styles' own environment
+- `roundedRectangle` without a radius: 7 at `mini` and `small`, 8 at `regular` (the edges of a given 8), 11 at `large` and `extraLarge`
+  (`shape_rounded_default`; 7 and 11 are read from the edge rows away from the corner).
+- A style type's own `@Environment` and `@State` are installed (`custom_enabled_environment`, `primitive_enabled_environment`).
+- In a navigation bar a bordered button without a tint has no platter, content the accent, red when destructive; prominent keeps its
+  platter and ignores a destructive role; a button under no style draws an unfilled shape (202, 202, 202), a set tint's color under a tint
+  (`bordered_content_colors`, `prominent_content_colors`, `bordered_tinted`).
+- Outside a list a `NavigationLink` is drawn and styled as a button is, and `trigger()` in a primitive style pushes
+  (`style_on_button_itself`).
+
 ## Not probed
 
-- To be recorded: the radius of `roundedRectangle` without one at each control size. `shape_rounded_default` records, at three pixels per
-  point, how far the platter's edge stands in from the frame on several rows, beside given radii of 8 and 14. The target takes 8 up to regular
-  and 14 from large.
-- To be recorded: `isEnabled` and `controlSize` declared on a `ButtonStyle` or `PrimitiveButtonStyle` itself (`custom_enabled_environment`,
-  `primitive_enabled_environment`); the colors of bar buttons under the bordered styles, a destructive role and a tint
-  (`bordered_content_colors`, `prominent_content_colors`, `bordered_tinted`); and `buttonStyle` on a `NavigationLink`, its frames, colors,
-  what a custom style is given and whether `trigger()` pushes (`style_on_button_itself`).
-- The corner curve of each shape (the target: continuous capsule, circular circle, continuous rounded rectangle).
+- The colors of a tinted bordered button in a navigation bar for any tint: `bordered_tinted` records content (4, 129, 59), darker than the
+  tint (26, 140, 77), on (212, 233, 221). One tint gives no rule; the target draws the tint. Bar buttons with other tints would settle it.
+- A navigation bar button under no style in the dark scheme that the bar draws gray, and its title under a tint or a destructive role (the
+  target traps). A list's `NavigationLink` under a style of its own, and `controlSize` on a toggle, slider, picker or progress view (the target
+  traps).
+- The exact corner curves: the target takes a continuous capsule and rounded rectangle and a circular circle; `shape_rounded_default`
+  records edges up to 1.2 pixels (at three per point) further in than the target's continuous rows nearest the corner.
 - A given radius that is negative (the target: zero) or NaN (the target traps with the member's name).
 
 ## Not probed: the pressed state

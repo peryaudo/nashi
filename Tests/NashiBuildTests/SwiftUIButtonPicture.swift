@@ -31,6 +31,19 @@ private struct Pressing: ButtonStyle {
     }
 }
 
+/// A style that reads the environment and keeps state of its own.
+private struct Reading: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+    @State private var appeared = false
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(!isEnabled ? Color(red: 1, green: 0, blue: 0)
+                : appeared ? Color(red: 0, green: 0, blue: 1) : Color(red: 0, green: 1, blue: 0))
+            .onAppear { appeared = true }
+    }
+}
+
 private func template() -> UIImage {
     UIGraphicsImageRenderer(size: CGSize(width: 40, height: 20)).image { context in
         UIColor.black.setFill()
@@ -40,7 +53,19 @@ private func template() -> UIImage {
 
 private struct Root: View {
     var body: some View {
+        NavigationStack {
+            buttons.toolbar {
+                ToolbarItem {
+                    Button("Save") {}.buttonStyle(.borderedProminent).placed("Bar")
+                }
+            }
+        }
+    }
+
+    private var buttons: some View {
         VStack(spacing: 20) {
+            Button(action: {}) { Color.clear.frame(width: 40, height: 20) }.buttonStyle(Reading()).placed("Reading")
+            Button(action: {}) { Color.clear.frame(width: 40, height: 20) }.buttonStyle(Reading()).disabled(true).placed("Off")
             Button("Automatic") { log("automatic") }.placed("Automatic")
             Button("Plain") { log("plain") }.buttonStyle(.plain).placed("Plain")
             Button("Bordered") { log("bordered") }.buttonStyle(.bordered).placed("Bordered")

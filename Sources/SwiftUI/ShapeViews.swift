@@ -42,8 +42,9 @@ internal struct ShapePaint {
 /// names another.
 @MainActor internal func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
     if let painted = gradientForegroundPaint(environment) { return painted }
-    if environment.foregroundPaint == nil, let content = environment.buttonContent {
-        return ShapePaint(operation: .fill(FillStyle()), color: content.color)
+    // A button's content color is asked first: the title of a bar's button can have none.
+    if environment.foregroundPaint == nil, let color = environment.buttonContent?.color {
+        return ShapePaint(operation: .fill(FillStyle()), color: color)
     }
     return ShapePaint(operation: .fill(FillStyle()), color: disabledLabelColor(environment) ?? environment.shapeColor())
 }
