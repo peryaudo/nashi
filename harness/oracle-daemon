@@ -184,6 +184,7 @@ class Probe:
         self.holdout = holdout
         self.digest = digest
         self.area_digest = area_digest
+        self.keychain = False  # whether it runs in the host that may use the keychain
         self.status = None
         self.detail = ""
         self.cached = False
@@ -395,7 +396,10 @@ def area_digests(run, ids, digests):
 
 
 def cache_path(probe, environment):
-    key = json.dumps([CACHE_VERSION, probe.id, probe.digest, environment])
+    key = [CACHE_VERSION, probe.id, probe.digest, environment]
+    if probe.keychain:
+        key.append("keychain")
+    key = json.dumps(key)
     return os.path.join(CACHE_HOLDOUT if probe.holdout else CACHE_PUBLIC, hashlib.sha256(key.encode()).hexdigest() + ".json")
 
 
@@ -509,7 +513,14 @@ def cached_answer(run, path, entry):
     """Verify the key before trusting even the id. Cache hits do not rewrite a file."""
     source, env = entry.get("source_sha256"), entry.get("oracle_env_sha256")
     probe = Probe(entry["id"], os.path.dirname(path) == CACHE_HOLDOUT, source)
-    if (not run.PROBE_ID.match(probe.id) or type(entry.get("cache")) is not int or entry["cache"] != CACHE_VERSION
+    if not run.PROBE_ID.match(probe.id):
+        raise ValueError("invalid oracle cache entry")
+    # An entry of a listed area may be of either host: the other host's is never replayed, and
+    # stays an answer the probe once had.
+    if run.area_of(probe.id) in run.KEYCHAIN_AREAS and isinstance(env, str):
+        probe.keychain = True
+        probe.keychain = path == cache_path(probe, env)
+    if (type(entry.get("cache")) is not int or entry["cache"] != CACHE_VERSION
             or entry.get("holdout") is not probe.holdout
             or not all(isinstance(d, str) and re.fullmatch("[0-9a-f]{64}", d) for d in (source, env))
             or path != cache_path(probe, env) or not isinstance(entry.get("status"), str)
@@ -712,6 +723,9 @@ def settle(run, probe, entry, archive, members, environment, scratch):
         raise ValueError("the report's entry for the probe is not one the run documents")
     if entry.get("source_sha256") != probe.digest or entry.get("holdout") is not probe.holdout:
         raise ValueError("the run was of another source or another set than the one asked for")
+    if entry.get("keychain", False) is not probe.keychain:
+        raise ValueError("the run was in the other host than the daemon's list gives the area: the %s host was asked for"
+                         % ("keychain" if probe.keychain else "ordinary"))
     if entry["status"] == "error":
         raise ValueError(entry["detail"] or "the run reported an error")
     if entry["status"] == "golden":
@@ -748,6 +762,7 @@ def run_probes(run, job, scratch, seen):
         if (public is None) == (holdout is None):
             raise Refused(EXIT_UNUSABLE, "%s the id %s" % ("no probe of the worktree has" if public is None else "both sets have a probe with", identifier))
         probes.append(Probe(identifier, public is None, holdout if public is None else public, areas[run.area_of(identifier)]))
+        probes[-1].keychain = run.area_of(identifier) in run.KEYCHAIN_AREAS
     seen["holdout"] = any(probe.holdout for probe in probes)
 
     stopped = None
@@ -1021,6 +1036,9 @@ def job_app_tree(job):
             raise Refused(EXIT_UNUSABLE, "the app source must be nonempty UTF-8 of at most 16 MiB")
         if job.get("probes") != [] or "area" in job:
             raise Refused(EXIT_UNUSABLE, "an app-tree job names no probe or area")
+        keychain = job.get("keychain", False)
+        if type(keychain) is not bool:
+            raise Refused(EXIT_UNUSABLE, "invalid app-tree keychain flag")
         body = source.encode("utf-8")
         with tempfile.TemporaryDirectory(prefix="app-tree-") as scratch:
             archive_path = os.path.join(scratch, "tree.tar")
@@ -1037,7 +1055,8 @@ def job_app_tree(job):
                 status, _, err = remote_raw(REMOTE_SEND, timeout=900, stdin=archive)
             if status != 0:
                 raise Refused(EXIT_FAILED, "sending the app tree inputs failed: %s" % err)
-            status, out, err = remote_raw("echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-tree --root tree --work work/app-tree",
+            status, out, err = remote_raw("echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-tree --root tree --work work/app-tree"
+                                          + (" --keychain" if keychain else ""),
                                           timeout=1800, timeout_fails=True)
             report = run.strict_json(out, "the app-tree report")
             if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1

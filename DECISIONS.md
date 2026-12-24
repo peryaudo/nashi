@@ -1825,3 +1825,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Readings of the goal: lines are compared without outer white space; a line main holds, or an empty one, stays part of a run but is not counted toward the three; a quoted text is what stands between a pair of quotes, backquotes or Japanese brackets; Japanese text is any six characters in a row with a kana or ideograph among them, the others any character past ASCII (ellipses, reference marks, arrows and the like) or the ASCII of prose, where code punctuation, the double quote and comment markers end a text; a quote mark after a letter or digit opens nothing, so an apostrophe does not hide the text after it; a text that a file on main holds does not count either.
 - Speed: main is searched only for what would otherwise be refused: `Sources/` first, then the rest, and `conformance/`, its bulk, last.
 - Not covered: the commits of the flow and the console, binary files of the clone, and file names.
+
+## ADR-0321 — Recorded apps and the keychain host carry their entitlements in a linked section, unsigned
+
+- Purpose: let an app of ours on the oracle use the keychain (item `harness/oracle-keychain`; ADR-0313). Source: PROMPT.md §2.4; `oracle/README.md`, "The keychain".
+- Decision (1): the application identifier and the keychain access group, `NASHIORACL.<bundle identifier>`, are linked into the executable's `__TEXT,__entitlements` section, for `swiftc` builds and, as `OTHER_LDFLAGS`, for Xcode builds. No signature carries them, so no account, team, certificate or profile is needed. Rejected: ad hoc `codesign --entitlements`, and Xcode's signing settings, which would need signing turned on for app projects that name a team.
+- Decision (2): only the areas of `KEYCHAIN_AREAS` in `oracle/OracleHost/run.py` get the host variant, and only their cache keys name it, so every other recorded answer stays valid.
+- Not verified: that the simulator accepts the section. The launch log of `Tests/KeychainApp` and the live app-tree judge record it; if either gives a status other than 0, this decision is replaced.

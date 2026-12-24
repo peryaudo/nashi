@@ -382,6 +382,38 @@ class Cache(DaemonCase):
         self.assertEqual(self.ask(a, b, c), 0, self.stderr + self.daemon_log())
         self.assertEqual((self.sent(), len(self.launches())), (2, 6))
 
+    def test_the_keychain_variant_is_in_the_key_of_a_listed_area_and_no_other(self):
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Security/GenericPasswords/add")
+        environment = self.write_pin()
+        self.assertEqual(self.ask(a, b), 0, self.stderr + self.daemon_log())
+        ordinary = self.cache_entry(a, self.sources[a], environment)
+        self.assertTrue(os.path.isfile(ordinary))
+        old = self.cache_entry(b, self.sources[b], environment)
+        variant = os.path.join(os.path.dirname(old), digest(json.dumps([1, b, self.sources[b], environment, "keychain"]).encode()) + ".json")
+        self.assertTrue(os.path.isfile(variant))
+        self.assertFalse(os.path.lexists(old))
+        self.assertEqual(self.ask(a, b), 0, self.stderr + self.daemon_log())
+        self.assertEqual({p["id"]: p["cached"] for p in self.result["probes"]}, {a: True, b: True})
+        # The same answer under the key of the ordinary host is one of the old host: asked again.
+        os.rename(variant, old)
+        self.assertEqual(self.ask(a, b), 0, self.stderr + self.daemon_log())
+        self.assertEqual({p["id"]: p["cached"] for p in self.result["probes"]}, {a: True, b: False})
+        self.assertTrue(os.path.isfile(variant))
+        self.assertTrue(os.path.isfile(old))
+
+    def test_an_answer_of_the_other_host_than_the_daemon_asked_for_is_refused(self):
+        b = self.probe("Security/GenericPasswords/add")
+        path = os.path.join(self.root, "oracle", "OracleHost", "run.py")
+        with open(path) as f:
+            source = f.read()
+        self.assertIn('KEYCHAIN_AREAS = ("Security/GenericPasswords",)', source)
+        with open(path, "w") as f:  # a worktree whose run has another list than the daemon's
+            f.write(source.replace('KEYCHAIN_AREAS = ("Security/GenericPasswords",)', "KEYCHAIN_AREAS = ()"))
+        self.assertNotEqual(self.ask(b), 0)
+        self.assertIn("the keychain host was asked for", json.dumps(self.result))
+        self.assertFalse(os.path.lexists(self.golden_file(b)))
+
     def test_a_cached_result_is_written_into_another_worktree_that_asks(self):
         a = self.probe("Foundation/Data/count")
         q = self.probe("Foundation/Data/unstable")

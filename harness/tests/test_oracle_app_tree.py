@@ -162,6 +162,52 @@ class AppTreeTests(unittest.TestCase):
             self.assertEqual(rejected["exit"], 4)
             self.assertIn("invalid snapshot layer", rejected["error"])
 
+    def test_keychain_flag_reaches_the_runner_and_only_when_asked(self):
+        args = SimpleNamespace(kind="app-tree", app_source_text=self.source, keychain=True)
+        self.assertEqual(self.request.app_job_fields(args, str(ROOT)), {"worktree": str(ROOT), "source": self.source, "keychain": True})
+        args.keychain = False
+        self.assertNotIn("keychain", self.request.app_job_fields(args, str(ROOT)))
+        sent = []
+
+        def remote(script, **kwargs):
+            sent.append(script)
+            return (4, b"", "stop here") if "exec python3" in script else (0, b"", "")
+
+        with patch.object(self.daemon, "remote_raw", side_effect=remote), patch.object(self.daemon, "reached"):
+            for keychain in (True, False):
+                sent.clear()
+                self.daemon.job_app_tree(dict(self.job, keychain=keychain))
+                command = [script for script in sent if "exec python3" in script]
+                self.assertEqual(len(command), 1)
+                self.assertEqual(command[0].endswith(" --keychain"), keychain)
+        with patch.object(self.daemon, "remote_raw") as untouched:
+            self.assertEqual(self.daemon.job_app_tree(dict(self.job, keychain="yes"))["exit"], 2)
+            untouched.assert_not_called()
+
+    def test_mac_app_tree_build_and_capture_of_the_keychain_variant(self):
+        with patch.dict(sys.modules, {"run": self.run}):
+            runner = load("app_tree_mac_keychain", ROOT / "oracle/OracleHost/app_tree.py")
+        for keychain in (True, False):
+            with self.subTest(keychain=keychain), tempfile.TemporaryDirectory() as work:
+                links = []
+
+                def swiftc(pin, arguments):
+                    links.append(arguments)
+                    return 0, ""
+
+                with patch.object(self.run, "swiftc", side_effect=swiftc), patch.object(self.run, "tool", return_value=(0, "", "")), \
+                        patch.object(self.run, "bundle"):
+                    runner.build(str(ROOT), work, {"runtime": {"version": "26.2"}}, self.source.encode(), keychain)
+                self.assertEqual("__entitlements" in links[-1], keychain)
+                calls = []
+                with patch.object(self.run, "prepare_simulator", return_value="device"), \
+                        patch.object(runner, "uninstall_if_present"), \
+                        patch.object(self.run, "simctl", side_effect=lambda a, what: calls.append(a[0])
+                                     or (_ for _ in ()).throw(self.run.Stop(4, "enough")) if a[0] == "install" else calls.append(a)):
+                    with self.assertRaises(self.run.Stop):
+                        runner.capture({"locale": "en_US", "timezone": "UTC"}, "app", keychain)
+                self.assertEqual(["keychain", "device", "reset"] in calls, keychain)
+
     def test_daemon_rejects_malformed_job_before_contact(self):
         with patch.object(self.daemon, "remote_raw") as remote:
             result = self.daemon.job_app_tree(dict(self.job, source=None))
@@ -382,34 +428,83 @@ with (root / 'harness/state/oracle.lock').open('a+') as lock:
             simctl.assert_called_once_with(["listapps", "device"], "listing installed apps")
 
 
-def live_test():
-    """Run explicitly through the shared daemon on a configured oracle."""
+def keychain_source():
+    """An app that adds, reads, and deletes a generic password of its own, and shows each status
+    as the x of a view of its own: the i-th status is the view at y = 10 i."""
+    return """import Security
+import UIKit
+class KeychainTreeDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let item: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                   kSecAttrService as String: "org.nashi.KeychainTree", kSecAttrAccount as String: "account"]
+        var attributes = item
+        attributes[kSecValueData as String] = Data("secret".utf8)
+        var query = item
+        query[kSecReturnData as String] = true
+        var found: CFTypeRef?
+        let added = SecItemAdd(attributes as CFDictionary, nil)
+        let read = SecItemCopyMatching(query as CFDictionary, &found)
+        let same: OSStatus = (found as? Data) == Data("secret".utf8) ? 0 : 1
+        let statuses = [added, read, same, SecItemDelete(item as CFDictionary)]
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let controller = UIViewController()
+        for (index, status) in statuses.enumerated() {
+            controller.view.addSubview(UIView(frame: CGRect(x: CGFloat(status), y: CGFloat(10 * index), width: 7, height: 5)))
+        }
+        window.rootViewController = controller
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(KeychainTreeDelegate.self))
+"""
+
+
+def request_tree(text, *options):
+    """The daemon's answer for an app, or None when the oracle did not answer."""
     with tempfile.TemporaryDirectory() as scratch:
         source = Path(scratch) / "main.swift"
-        source.write_text(app_source())
+        source.write_text(text)
         try:
-            done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-tree", "--app-source", str(source),
+            done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-tree", "--app-source", str(source), *options,
                                    "--checkout-daemon", "--timeout", str(24 * HANG_LIMIT)], capture_output=True, text=True, timeout=25 * HANG_LIMIT)
         except subprocess.TimeoutExpired:
             print("oracle app-tree: no result within the verification deadline")
-            return 6
+            return None
         if done.returncode == 6:
             print(done.stdout.rstrip("\n") or done.stderr.rstrip("\n"))
-            return 6
+            return None
         testcase = unittest.TestCase()
         testcase.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         result = json.loads(done.stdout)
         testcase.assertTrue(result["ok"])
         testcase.assertEqual(result["schema"], 1)
-        daemon = load("app_tree_live_daemon", ROOT / "harness/oracle-daemon")
-        classes = daemon.run_module().public_class_names(str(ROOT))
-        testcase.assertEqual(result["tree"]["class"], "UIWindow" if "UIWindow" in classes else "<private>")
-        views = [node for node in descendants(result["tree"])
-                 if node["class"] == "UIView" and node["frame"] == [10, 20, 100, 40]]
-        testcase.assertEqual(len(views), 1)
-        testcase.assertEqual(views[0]["backgroundColor"], [1, 0, 0, 1])
-        print("oracle app-tree: PASS (source %s, environment %s)" % (result["source_sha256"], result["oracle_env_sha256"]))
-        return 0
+        return result
+
+
+def live_test():
+    """Run explicitly through the shared daemon on a configured oracle."""
+    result = request_tree(app_source())
+    if result is None:
+        return 6
+    testcase = unittest.TestCase()
+    daemon = load("app_tree_live_daemon", ROOT / "harness/oracle-daemon")
+    classes = daemon.run_module().public_class_names(str(ROOT))
+    testcase.assertEqual(result["tree"]["class"], "UIWindow" if "UIWindow" in classes else "<private>")
+    views = [node for node in descendants(result["tree"])
+             if node["class"] == "UIView" and node["frame"] == [10, 20, 100, 40]]
+    testcase.assertEqual(len(views), 1)
+    testcase.assertEqual(views[0]["backgroundColor"], [1, 0, 0, 1])
+    # The host that may use the keychain: every call gives 0 and the data reads back.
+    kept = request_tree(keychain_source(), "--keychain")
+    if kept is None:
+        return 6
+    statuses = {node["frame"][1]: node["frame"][0] for node in descendants(kept["tree"]) if node["frame"][2:] == [7, 5]}
+    testcase.assertEqual(statuses, {0: 0, 10: 0, 20: 0, 30: 0})
+    print("oracle app-tree: PASS (source %s, environment %s)" % (result["source_sha256"], result["oracle_env_sha256"]))
+    return 0
 
 
 if __name__ == "__main__":

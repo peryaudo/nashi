@@ -211,6 +211,10 @@ def host(machine, args):
             line("timeout " + identifier)
             sys.exit(70)
         values = behavior.get("values", [1])
+        if behavior.get("leaves_keychain_item"):  # records how many items it found, then adds one
+            items = load("keychain.json", [])
+            values = [len(items)] * attempt
+            save("keychain.json", items + [identifier])
         keys = behavior.get("screenshots", [])
         text = document(identifier, entry["source_sha256"], values[min(attempt, len(values)) - 1], keys)
         if "cases" in behavior:
@@ -322,6 +326,10 @@ def simctl(machine, args):
             fail("usage", 2)
         device(args[1])["state"] = "Booted"
         save("machine.json", machine)
+    elif command == "keychain":
+        if args[2:] != ["reset"] or device(args[1])["state"] != "Booted":
+            fail("keychain refused", 1)
+        save("keychain.json", [])
     elif command == "terminate":
         device(args[1])
     elif command == "install":

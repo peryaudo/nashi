@@ -43,6 +43,12 @@ STATUSES = ("golden", "quarantined", "build_error", "crash", "timeout", "error")
 BUNDLE_ID = "dev.nashi.OracleHost"
 APP_NAME = "OracleHost"
 QUARANTINE_NOTE = "oracle: %d runs did not agree" % RUNS
+# The areas whose probes run in the variant of the host that may use the keychain (../README.md,
+# "The keychain"). The daemon puts the variant in the cache key of these areas and no other.
+KEYCHAIN_AREAS = ("Security/GenericPasswords",)
+# The application identifier prefix of every app of ours that may use the keychain. It stands
+# where a team's identifier would and belongs to no team or account.
+APPLICATION_PREFIX = "NASHIORACL"
 # What a refused golden of a quarantined probe tells the probe author (ADR-0059, ADR-0075).
 REPAIR_UNDER_NEW_NAME = ("a quarantined probe is never edited in place: discard it with tools/conform --discard %s, "
                          "and give up what it asked or ask it under a new name (ADR-0059, ADR-0075)")
@@ -553,6 +559,7 @@ class Probe:
     def __init__(self, identifier, holdout, source):
         self.id = identifier
         self.holdout = holdout
+        self.keychain = area_of(identifier) in KEYCHAIN_AREAS
         self.source = source
         self.digest = sha256(source)
         self.status = None
@@ -896,8 +903,9 @@ def build_alone(root, pin, python, build_dir, stage, host, probes, all_probes, r
         settle_unplaced(probes, unplaced, require_bare)
 
 
-def build(root, scratch, pin, python, probes, log):
-    """Builds OracleHost.app from the probes that compile. A probe with a build error is settled
+def build(root, scratch, pin, python, probes, log, keychain=False):
+    """Builds OracleHost.app, as the variant that may use the keychain when `keychain` says so,
+    from the probes that compile. A probe with a build error is settled
     as `build_error` with its diagnostics and left out; the rest are built again without it.
 
     A failed build need not name every probe that does not compile, and may fail for a probe
@@ -910,6 +918,8 @@ def build(root, scratch, pin, python, probes, log):
     empty_directory(build_dir)
     kit = swift_sources(os.path.join(root, "conformance", "ProbeKit", "Sources"), "ProbeKit")
     host = swift_sources(os.path.join(HERE, "Sources", "Core"), "the host") + swift_sources(os.path.join(HERE, "Sources", "App"), "the host")
+    if keychain:
+        host += entitlement_link_arguments(build_dir, BUNDLE_ID)
     status, output = swiftc(pin, ["-parse-as-library", "-module-name", "ProbeKit", "-emit-module", "-emit-module-path",
                                   os.path.join(build_dir, "ProbeKit.swiftmodule"), "-emit-library", "-static",
                                   "-o", os.path.join(build_dir, "libProbeKit.a")] + kit)
@@ -998,6 +1008,33 @@ def bundle(root, pin, app, classes, bundle_id=BUNDLE_ID):
         raise Stop(EXIT_FAILED, "the app cannot be signed for the simulator:\n%s" % shorten(err or out))
 
 
+# ---- The keychain (../README.md, "The keychain") ----
+
+def entitlement_link_arguments(directory, bundle_id):
+    """Writes the entitlements of an app of ours and returns the linker's arguments that put them
+    into the executable, in the section Xcode writes them to for the simulator. Nothing is signed
+    with them, so no account, team, certificate, or profile is needed."""
+    path = os.path.join(os.path.abspath(directory), "entitlements.plist")
+    identifier = "%s.%s" % (APPLICATION_PREFIX, bundle_id)
+    with open(path, "wb") as f:
+        plistlib.dump({"application-identifier": identifier, "keychain-access-groups": [identifier]}, f)
+    return [word for argument in ("-sectcreate", "__TEXT", "__entitlements", path) for word in ("-Xlinker", argument)]
+
+
+def entitlement_build_settings(directory, bundle_id):
+    """The same for an app Xcode builds, as build settings by name. A debug dylib would leave the
+    executable that is launched without the section, and the project's own entitlements file
+    would write the section a second time."""
+    words = entitlement_link_arguments(directory, bundle_id)
+    words[-1] = '"%s"' % words[-1]  # a setting's words are split at spaces
+    return {"OTHER_LDFLAGS": ["$(inherited)"] + words, "ENABLE_DEBUG_DYLIB": "NO", "CODE_SIGN_ENTITLEMENTS": ""}
+
+
+def reset_keychain(udid):
+    """Empties the keychain of the dedicated device, which removing an app does not do."""
+    simctl(["keychain", udid, "reset"], "emptying the keychain")
+
+
 # ---- The dedicated device (§7.2 step 2) ----
 
 def simctl(arguments, what, timeout=600):
@@ -1078,8 +1115,9 @@ def check_document(data, probe):
 
 
 class Runner:
-    def __init__(self, pin, work, udid, container, timeout, log):
+    def __init__(self, pin, work, udid, container, timeout, log, keychain=False):
         self.pin = pin
+        self.keychain = keychain  # each launch then runs one probe, on an empty keychain
         self.work = work
         self.udid = udid
         self.directory = os.path.join(container, "Documents", "oracle")
@@ -1098,6 +1136,8 @@ class Runner:
         self.launches += 1
         title = "run %d, launch %d" % (run, self.launches)
         attempt, removed = 1, 0
+        if self.keychain:
+            reset_keychain(self.udid)
         while True:
             token = "r%d-l%d-%s" % (run, self.launches, os.urandom(6).hex())
             status, console = self.start(probes, token)
@@ -1243,9 +1283,10 @@ class Runner:
         remaining = list(probes)
         streak = FailureStreak("ended the host")
         while remaining:
-            events, console = self.launch(remaining, run)
+            planned = remaining[:1] if self.keychain else remaining
+            events, console = self.launch(planned, run)
             self.check_environment(events, console)
-            expected = iter(remaining)
+            expected = iter(planned)
             current = None
             settled = 0
             ended = False
@@ -1287,8 +1328,8 @@ class Runner:
             if settled == 0:
                 raise Stop(EXIT_FAILED, "the host ran none of the probes it was given:\n%s" % shorten(console))
             remaining = remaining[settled:]
-            if ended and remaining:
-                raise Stop(EXIT_FAILED, "the host ended with %d planned probes not run" % len(remaining))
+            if ended and settled < len(planned):
+                raise Stop(EXIT_FAILED, "the host ended with %d planned probes not run" % (len(planned) - settled))
 
 
 def read_input(path):
@@ -1709,7 +1750,7 @@ def clear_work(work):
         held = os.path.join(held, name)
         if blocked is None and (os.path.islink(held) or (os.path.lexists(held) and not os.path.isdir(held))):
             blocked = held
-    for path in [os.path.join(work, name) for name in ("logs", "shots", "build", "stage")] + ([held] if blocked is None else []):
+    for path in [os.path.join(work, name) for name in ("logs", "shots", "build", "stage", "keychain")] + ([held] if blocked is None else []):
         if os.path.islink(path) or (os.path.lexists(path) and not os.path.isdir(path)):
             blocked = blocked or path
         elif os.path.isdir(path):
@@ -1764,16 +1805,23 @@ def execute(args, probes_out, held):
         with open(os.path.join(scratch, "logs", "%03d.log" % counter[0]), "w", encoding="utf-8") as f:
             f.write("# %s\n%s" % (title, text))
 
-    app = build(args.root, scratch, pin, python, probes, log)
-    if app is not None:
+    for keychain in (False, True):
+        group = [probe for probe in probes if probe.keychain is keychain]
+        if not group:
+            continue
+        place = os.path.join(scratch, "keychain") if keychain else scratch
+        os.makedirs(place, exist_ok=True)
+        app = build(args.root, place, pin, python, group, log, keychain)
+        if app is None:
+            continue
         bundle(args.root, pin, app, classes)
         udid, container = prepare_device(pin, app)
-        runner = Runner(pin, args.work, udid, container, args.timeout, log)
+        runner = Runner(pin, args.work, udid, container, args.timeout, log, keychain)
         try:
             if batch is not None:
-                run_cases(runner, probes[0], batch)
+                run_cases(runner, group[0], batch)
             for run in range(1, RUNS + 1 if batch is None else 1):
-                running = [probe for probe in probes if probe.status is None]
+                running = [probe for probe in group if probe.status is None]
                 if running:
                     runner.run(running, run)
         except BaseException:
@@ -1923,6 +1971,8 @@ def main(argv):
                  "detail": probe.detail, "screenshots": probe.screenshots}
         if probe.golden is not None:
             entry["golden"] = probe.golden
+        if probe.keychain:
+            entry["keychain"] = True
         if probe.cases is not None:
             entry["cases"] = probe.cases
         report["probes"].append(entry)

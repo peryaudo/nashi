@@ -346,6 +346,65 @@ class Goldens(OracleRunCase):
             self.assertEqual(f.read(), document(a, self.sources[a], 1, ["whole", "part.1"]))
 
 
+class Keychain(OracleRunCase):
+    """oracle/README.md, "The keychain"."""
+
+    def links(self):
+        """The host's link commands, with the entitlements each one puts into the executable."""
+        found = []
+        for call in self.builds():
+            arguments = call["args"]
+            if arguments[arguments.index("-module-name") + 1] == "OracleHost":
+                found.append((arguments, arguments.index("-sectcreate") if "-sectcreate" in arguments else None))
+        return found
+
+    def test_only_a_listed_area_gets_the_host_that_may_use_the_keychain(self):
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Security/GenericPasswords/add")
+        self.assertEqual(self.run_oracle(b, a), 0, self.stderr)
+        self.assertEqual(self.statuses(), {a: "golden", b: "golden"})
+        self.assertEqual({p["id"]: p.get("keychain") for p in self.report["probes"]}, {a: None, b: True})
+        (ordinary, none), (variant, index) = self.links()
+        self.assertIsNone(none)
+        self.assertNotIn("__entitlements", ordinary)
+        self.assertEqual(variant[index - 1:index + 6:2], ["-Xlinker"] * 4)
+        self.assertEqual(variant[index:index + 5:2], ["-sectcreate", "__TEXT", "__entitlements"])
+        self.assertEqual(sorted(os.path.basename(s) for s in ordinary if s.endswith(".swift")).count("add.swift"), 0)
+        self.assertEqual(sorted(os.path.basename(s) for s in variant if s.endswith(".swift")).count("count.swift"), 0)
+        with open(variant[index + 6], "rb") as f:
+            self.assertEqual(plistlib.load(f), {"application-identifier": "NASHIORACL.dev.nashi.OracleHost",
+                                                 "keychain-access-groups": ["NASHIORACL.dev.nashi.OracleHost"]})
+        self.assertEqual(len(self.launches()), 6)
+
+    def test_every_launch_of_a_listed_probe_runs_it_alone_on_an_emptied_keychain(self):
+        a = self.probe("Security/GenericPasswords/add")
+        b = self.probe("Security/GenericPasswords/read", held=True)
+        self.machine["probes"] = {name: {"leaves_keychain_item": True} for name in (a, b)}
+        with open(os.path.join(self.state, "keychain.json"), "w") as f:
+            json.dump(["left by an earlier job"], f)
+        self.assertEqual(self.run_oracle(a, b), 0, self.stderr)
+        for identifier, held in ((a, False), (b, True)):
+            with open(os.path.join(self.out, self.golden(identifier, held)), "rb") as f:
+                self.assertEqual(f.read(), document(identifier, self.sources[identifier], 0))
+        self.assertEqual(len(self.launches()), 6)
+        order = [c["args"][1] for c in self.calls("xcrun", "simctl") if c["args"][1] in ("keychain", "launch")]
+        self.assertEqual(order, ["keychain", "launch"] * 6)
+
+    def test_the_ordinary_host_leaves_the_keychain_alone(self):
+        a = self.probe("Foundation/Data/count")
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        self.assertEqual(self.calls("xcrun", "simctl", "keychain"), [])
+        self.assertEqual([arguments for arguments, index in self.links() if index is not None], [])
+
+    def test_a_keychain_that_cannot_be_emptied_ends_the_run_before_any_launch(self):
+        a = self.probe("Security/GenericPasswords/add")
+        self.machine["simctl_fails"] = "keychain"
+        self.assertNotEqual(self.run_oracle(a), 0)
+        self.assertIn("emptying the keychain", self.report["error"])
+        self.assertEqual(self.launches(), [])
+        self.assertEqual(self.written(), [])
+
+
 class Quarantine(OracleRunCase):
     def test_a_run_that_differs_quarantines_and_makes_no_golden(self):
         for values in ([1, 1, 2], [1, 2, 1], [2, 1, 1], [1, 1.0, 1]):

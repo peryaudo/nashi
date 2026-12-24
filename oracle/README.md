@@ -147,7 +147,9 @@ while an actual tree or build failure fails the judge.
 ## Cache
 
 Results are cached by probe id, the SHA-256 of the probe source, and the SHA-256 of the bytes of
-`ORACLE_ENV.json` (PROMPT.md §4.5). The statuses `golden`,
+`ORACLE_ENV.json` (PROMPT.md §4.5). For a probe of an area that runs in the host that may use
+the keychain ("The keychain") the key names that host too, so an answer of the ordinary host is
+asked again; it still counts as an answer the probe once had. The statuses `golden`,
 `quarantined`, `build_error`, `crash`, and `timeout` are cached; `error` is not, and neither is a
 probe with a screenshot that could not be uploaded, so that asking again captures it again. A
 cached result is written into the worktree that asks exactly as a new one is.
@@ -171,7 +173,8 @@ carries the status and the diagnostic, which makes the job's status 4.
 
 An entry is `oracle/cache/results/<key>.json`, for a holdout probe
 `oracle/cache/conformance/goldens/_holdout/<key>.json`, where `<key>` is the SHA-256 of the JSON
-array `[1, "<id>", "<source_sha256>", "<oracle_env_sha256>"]` as Python's `json.dumps` writes it:
+array `[1, "<id>", "<source_sha256>", "<oracle_env_sha256>"]` as Python's `json.dumps` writes it,
+with a fifth element `"keychain"` for the host that may use the keychain:
 
 ```json
 {"cache": 1, "detail": "", "document": "<the golden's text, or null>", "holdout": false, "id": "Foundation/Data/count",
@@ -323,6 +326,37 @@ its cases that ended the host, each `crash` or `timeout`. The exit statuses are 
 table above with "the batch has a document" for "every probe has a golden": 0 for `golden`, 1 for
 `quarantined`, `build_error`, `crash`, and `timeout`, which are of the batch as a whole, 4 for
 `error`. A job that is refused, or that stopped before the batch was read, has no `fuzz`.
+
+## The keychain
+
+An app can use the keychain in the simulator when it carries an application identifier and a
+keychain access group. Three kinds of app of ours carry them: the variant of the probe host, the
+app of an app scenario and the app of a launch log, and an app-tree app asked for with
+`harness/oracle-request --kind app-tree --keychain`. Both values are
+`NASHIORACL.<bundle identifier>`, where `NASHIORACL` stands where a team's identifier would.
+They are written to an entitlements property list below the run's work directory and linked into
+the executable's `__TEXT,__entitlements` section (`ld -sectcreate`), where Xcode puts them for a
+simulator build. Nothing is signed with them, so no account, team, certificate or profile is
+used, and nothing on the Mac changes outside the working directory and the simulator. An
+Xcode build gets the linker arguments as `OTHER_LDFLAGS`, with `ENABLE_DEBUG_DYLIB=NO` (the
+launched executable then holds the section) and an empty `CODE_SIGN_ENTITLEMENTS`.
+
+The areas whose probes run in the host variant are `KEYCHAIN_AREAS` of
+`oracle/OracleHost/run.py`, which the daemon reads as well: `Security/GenericPasswords`. The host
+of every other area is built as before. A job with probes of both builds and runs the ordinary
+host first and then the variant, whose work directory is `<work>/keychain` (below the holdout's
+directory for a run that names a holdout probe). The report's entry of a probe that ran in the
+variant has `"keychain": true`; the daemon refuses an answer of the other host than its own list
+gives the area.
+
+The keychain of the dedicated device is emptied with `xcrun simctl keychain <udid> reset`, which
+removing an app does not do: before each launch of the host variant, which then runs one probe,
+and before each app scenario, launch log and `--keychain` app tree. A keychain that cannot be
+emptied ends the run.
+
+`Tests/KeychainApp` is the app whose launch log records that `SecItemAdd`, `SecItemCopyMatching`
+and `SecItemDelete` work, and that an item left by an earlier recording is gone. The live
+app-tree judge records the same calls in an app built as the host variant is linked.
 
 ## Not here yet
 

@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import plistlib
 import subprocess
 import sys
 import tempfile
@@ -92,6 +93,39 @@ class LaunchTests(unittest.TestCase):
                 for attempt, response in enumerate(responses, 1):
                     if response is failure:
                         self.assertEqual(golden.with_name(f"failed-launch-{attempt}.json").read_text(), failure.stdout)
+
+    def test_build_puts_the_entitlements_into_the_app(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, work = Path(directory) / "source", Path(directory) / "work with space"
+            (source / "App.xcodeproj").mkdir(parents=True)
+            (work / "products/App.app").mkdir(parents=True)
+            (work / "products/App.app/Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": app_launch.BUNDLE_ID}))
+            with patch.object(app_launch.run, "tool", return_value=(0, "", "")) as tool:
+                app_launch.build(source, work, {"runtime": {"version": "26.2"}})
+            settings = dict(word.split("=", 1) for word in tool.call_args.args[0] if "=" in word)
+            path = work / "entitlements.plist"
+            self.assertEqual(settings["OTHER_LDFLAGS"], '$(inherited) -Xlinker -sectcreate -Xlinker __TEXT '
+                             '-Xlinker __entitlements -Xlinker "%s"' % path)
+            self.assertEqual(settings["ENABLE_DEBUG_DYLIB"], "NO")
+            self.assertEqual(settings["CODE_SIGN_ENTITLEMENTS"], "")
+            identifier = "NASHIORACL." + app_launch.BUNDLE_ID
+            self.assertEqual(plistlib.loads(path.read_bytes()),
+                             {"application-identifier": identifier, "keychain-access-groups": [identifier]})
+
+    def test_capture_empties_the_keychain_before_installing(self):
+        calls = []
+
+        def simctl(arguments, what):
+            calls.append(arguments[0])
+            if arguments[0] == "install":
+                raise app_launch.run.Stop(4, "enough")
+
+        with patch.object(app_launch.run, "prepare_simulator", return_value="device"), \
+                patch.object(app_launch, "uninstall_if_present"), \
+                patch.object(app_launch.run, "simctl", side_effect=simctl):
+            with self.assertRaises(app_launch.run.Stop):
+                app_launch.capture(Path("app"), Path("."), {"locale": "en_US", "timezone": "UTC"})
+        self.assertEqual(calls, ["keychain", "install"])
 
     def test_first_difference(self):
         replay = load("launch_replay", ROOT / "tools/app-launch-log")

@@ -268,7 +268,8 @@ written through), the report on standard output says so in `error` and the statu
 `error` is the message of a run that stopped (statuses 2, 3, 4), otherwise `null`. `probes` is
 sorted by id and is empty when the run stopped before the probes were read. `golden` is there only
 for the status `golden` and is relative to `--out`; `screenshots` are relative to `--work`. An
-entry has `cases` only in a run with `--input` ("Input").
+entry has `cases` only in a run with `--input` ("Input"), and `"keychain": true` only when the
+probe's area runs in the host that may use the keychain (`../README.md`, "The keychain").
 
 When the run names the holdout, that report is also `<work>/conformance/holdout/report.json`
 (with the traceback at the end of `error` when the run failed in a way nobody foresaw), and

@@ -167,6 +167,9 @@ def project_for(project, target_name, instrumentation, kit, exchange, pin):
                         IPHONEOS_DEPLOYMENT_TARGET=pin["runtime"]["version"],
                         SWIFT_INCLUDE_PATHS=["$(inherited)", str(kit)],
                         OTHER_LDFLAGS=["$(inherited)", "-force_load", str(kit / "libProbeKit.a")])
+        entitled = run.entitlement_build_settings(str(kit), BUNDLE_ID)
+        settings["OTHER_LDFLAGS"] += entitled.pop("OTHER_LDFLAGS")[1:]
+        settings.update(entitled)
     product = add("PBXFileReference", explicitFileType="wrapper.cfbundle", path="NashiScenario.xctest",
                   sourceTree="BUILT_PRODUCTS_DIR")
     objects[root["productRefGroup"]]["children"].append(product)
@@ -390,6 +393,7 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
     # Data an earlier run left would keep the app from asking for its fixtures.
     import app_tree
     app_tree.uninstall_if_present(udid, BUNDLE_ID)
+    run.reset_keychain(udid)
     existing_crashes = crash_paths(doc["target"])
     done = threading.Event()
     photographer = threading.Thread(target=take_screenshots, args=(exchange, udid, done), daemon=True)

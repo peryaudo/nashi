@@ -53,13 +53,16 @@ def build(source, work, pin):
     if len(projects) != 1 or not projects[0].is_dir():
         raise ValueError("source must contain exactly one Xcode project")
     products = work / "products"
+    settings = run.entitlement_build_settings(str(work), BUNDLE_ID)
     status, out, err = run.tool([
         "xcodebuild", "-project", str(projects[0]), "-target", projects[0].stem,
         "-configuration", "Debug", "-sdk", "iphonesimulator",
         "CONFIGURATION_BUILD_DIR=" + str(products), "SYMROOT=" + str(work / "build"),
         "OBJROOT=" + str(work / "objects"), "CODE_SIGNING_ALLOWED=NO",
         "IPHONEOS_DEPLOYMENT_TARGET=" + pin["runtime"]["version"],
-        "PRODUCT_BUNDLE_IDENTIFIER=" + BUNDLE_ID], timeout=900)
+        "PRODUCT_BUNDLE_IDENTIFIER=" + BUNDLE_ID]
+        + [name + "=" + (value if isinstance(value, str) else " ".join(value)) for name, value in settings.items()],
+        timeout=900)
     if status != 0:
         raise ValueError("app build failed: " + run.shorten(out + err))
     apps = list(products.glob("*.app"))
@@ -75,6 +78,7 @@ def capture(app, work, pin):
     udid = run.prepare_simulator(pin)
     log = work / "console.log"
     uninstall_if_present(udid, BUNDLE_ID)
+    run.reset_keychain(udid)
     try:
         run.simctl(["install", udid, str(app)], "installing launch app")
     except BaseException:

@@ -16,7 +16,7 @@ import run
 BUNDLE_ID = "dev.nashi.OracleAppTree"
 
 
-def build(root, work, pin, source):
+def build(root, work, pin, source, keychain=False):
     kit = run.swift_sources(os.path.join(root, "conformance", "ProbeKit", "Sources"), "ProbeKit")
     status, output = run.swiftc(pin, ["-parse-as-library", "-module-name", "ProbeKit", "-emit-module",
                                     "-emit-module-path", os.path.join(work, "ProbeKit.swiftmodule"),
@@ -40,6 +40,9 @@ def build(root, work, pin, source):
         stream.write(source)
     args = ["-module-name", run.APP_NAME] + run.probekit_link_arguments(work) + ["-o", os.path.join(app, run.APP_NAME),
             main, os.path.join(capture, "Capture.swift"), obj]
+    if keychain:
+        # As the probe host's variant is linked.
+        args += run.entitlement_link_arguments(work, BUNDLE_ID)
     status, output = run.swiftc(pin, args)
     if status != 0:
         # Swift supports both a top-level entry point and an @main declaration.
@@ -64,9 +67,11 @@ def uninstall_if_present(udid, bundle_id):
         run.simctl(["uninstall", udid, bundle_id], "uninstalling the earlier app")
 
 
-def capture(pin, app):
+def capture(pin, app, keychain=False):
     udid = run.prepare_simulator(pin)
     uninstall_if_present(udid, BUNDLE_ID)
+    if keychain:
+        run.reset_keychain(udid)
     try:
         run.simctl(["install", udid, app], "installing the app-tree app")
     except BaseException:
@@ -113,6 +118,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", required=True)
     parser.add_argument("--work", required=True)
+    parser.add_argument("--keychain", action="store_true")
     args = parser.parse_args(argv)
     result = {"result": 1, "ok": False}
     try:
@@ -122,8 +128,8 @@ def main(argv=None):
             raise run.Stop(run.EXIT_ENVIRONMENT, "\n".join(differences))
         source = run.read_regular(os.path.join(args.root, "oracle", "app-source.swift"), "the app source")
         run.empty_directory(args.work)
-        app = build(args.root, args.work, pin, source)
-        tree = capture(pin, app)
+        app = build(args.root, args.work, pin, source, args.keychain)
+        tree = capture(pin, app, args.keychain)
         result.update(ok=True, exit=0, schema=run.RESULT_SCHEMA, source_sha256=run.sha256(source),
                       oracle_env_sha256=digest, tree=tree)
     except run.Stop as error:

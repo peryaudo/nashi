@@ -1130,6 +1130,14 @@ fi
                     self.assertEqual(objects[key]["buildSettings"]["IPHONEOS_DEPLOYMENT_TARGET"],
                                      pin["runtime"]["version"])
                     self.assertEqual(objects[key]["buildSettings"]["ONLY_ACTIVE_ARCH"], "YES")
+                entitled = work / "kit/entitlements.plist"
+                for key in ("debug", "release"):
+                    settings = objects[key]["buildSettings"]
+                    self.assertEqual(settings["OTHER_LDFLAGS"][-8:], ["-Xlinker", "-sectcreate", "-Xlinker", "__TEXT",
+                                                                      "-Xlinker", "__entitlements", "-Xlinker", '"%s"' % entitled])
+                    self.assertEqual((settings["ENABLE_DEBUG_DYLIB"], settings["CODE_SIGN_ENTITLEMENTS"]), ("NO", ""))
+                self.assertEqual(plistlib.loads(entitled.read_bytes())["application-identifier"], "NASHIORACL.dev.nashi.OracleScenario")
+                self.assertNotIn("OTHER_LDFLAGS", objects[test_config]["buildSettings"])
                 for option, path in (("-packageCachePath", work / "package-cache"),
                                      ("-clonedSourcePackagesDirPath", work / "source-packages")):
                     self.assertEqual(argv[argv.index(option) + 1], path)
@@ -1150,12 +1158,15 @@ fi
 
             # Both apps are installed: only the scenario's own may go, with the data it left.
             removed = []
+            emptied = []
             installed = subprocess.CompletedProcess([], 0, plistlib.dumps(
                 {"dev.nashi.OracleScenario": {}, app_tree.BUNDLE_ID: {}}), b"")
 
             def simctl(arguments, what, timeout=HANG_LIMIT):
                 if arguments[0] == "uninstall":
                     removed.append(arguments[1:])
+                if arguments[0] == "keychain":
+                    emptied.append(arguments[1:])
                 return "installed apps"
 
             with patch.object(app_scenario, "command", side_effect=command), \
@@ -1193,6 +1204,7 @@ fi
             self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"] * 6)
             # Before and after each of the six runs.
             self.assertEqual(removed, [["device", "dev.nashi.OracleScenario"]] * 12)
+            self.assertEqual(emptied, [["device", "reset"]] * 6)
             self.assertEqual(swiftc.call_args.args[0], pin)
             self.assertEqual((fixture / "src/Example.xcodeproj/project.pbxproj").read_bytes(), original)
 
