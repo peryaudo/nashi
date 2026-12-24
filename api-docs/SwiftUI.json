@@ -26913,7 +26913,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/init(systemname:)",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_Image_init_systemName"
     },
     {
       "name": "Image.init(systemName:variableValue:)",
@@ -26931,7 +26931,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/init(systemname:variablevalue:)",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_Image_init_systemName_variableValue"
     },
     {
       "name": "Image.Scale",
@@ -26949,7 +26949,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/scale",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_type_Image_Scale"
     },
     {
       "name": "Image.Scale:Equatable",
@@ -26967,7 +26967,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/scale",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_conformances_Image_Scale"
     },
     {
       "name": "Image.Scale:Hashable",
@@ -26985,7 +26985,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/scale",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_conformances_Image_Scale"
     },
     {
       "name": "Image.Scale:Sendable",
@@ -27003,7 +27003,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/scale",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_conformances_Image_Scale"
     },
     {
       "name": "Image.Scale:SendableMetatype",
@@ -27021,7 +27021,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/scale",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_conformances_Image_Scale"
     },
     {
       "name": "Image.Scale.small",
@@ -27039,7 +27039,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/scale/small",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_Image_Scale_small"
     },
     {
       "name": "Image.Scale.medium",
@@ -27057,7 +27057,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/scale/medium",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_Image_Scale_medium"
     },
     {
       "name": "Image.Scale.large",
@@ -27075,7 +27075,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/scale/large",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_Image_Scale_large"
     },
     {
       "name": "View.imageScale(_:)",
@@ -27093,7 +27093,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/imagescale(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_View_imageScale"
     },
     {
       "name": "EnvironmentValues.imageScale",
@@ -27111,7 +27111,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/imagescale",
       "area": "SwiftUI/EnvironmentValues",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_EnvironmentValues_imageScale"
     },
     {
       "name": "Label",
@@ -27129,7 +27129,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/label",
       "area": "SwiftUI/Label",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_type_Label"
     },
     {
       "name": "Label:View",
@@ -27147,7 +27147,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/label",
       "area": "SwiftUI/Label",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_conformances_Label"
     },
     {
       "name": "Label.body",
@@ -27165,7 +27165,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/Label",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SymbolImages/compile_Label_body",
       "requirementOf": "View",
       "note": "The member has no page under Label; the page is that of the View requirement. Availability is that of the entry Label:View."
     },
@@ -27185,7 +27185,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/label/init(title:icon:)",
       "area": "SwiftUI/Label",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/SymbolImages/compile_Label_init_title_icon"
     },
     {
       "name": "Label.init(_:systemImage:)",
@@ -27203,7 +27203,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/label/init(_:systemimage:)-2veqt",
       "area": "SwiftUI/SymbolImages",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SymbolImages/compile_Label_init_titleKey_systemImage",
       "where": "Title == Text, Icon == Image"
     },
     {
@@ -27222,7 +27222,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/label/init(_:systemimage:)-2z97t",
       "area": "SwiftUI/SymbolImages",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SymbolImages/compile_Label_init_string_systemImage",
       "where": "Title == Text, Icon == Image"
     },
     {
@@ -27241,7 +27241,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/label/init(_:systemimage:)",
       "area": "SwiftUI/SymbolImages",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/SymbolImages/compile_Label_init_titleResource_systemImage",
       "where": "Title == Text, Icon == Image"
     },
     {

@@ -95,6 +95,18 @@ Not transcribed:
   symbol modifiers; `Image.renderingMode(_:)`.
 - Symbol image sets of the app's asset catalog.
 
+## Public probes waiting on other members
+
+Probes of `SwiftUI/SymbolImages` that name a member the target did not declare when they were
+written (2026-12-23). They stay unedited until the member is there.
+
+- `first_baseline_tall_symbol`, `first_baseline_flat_symbol`, `last_baseline_large_symbol`:
+  `VerticalAlignment.firstTextBaseline` and `lastTextBaseline`.
+- `resizable_fixed_size`: `View.fixedSize()`.
+- `font_view_weight_modifier`: `View.fontWeight(_:)` and `View.bold()`.
+- `accessibility_symbol_images`: the accessibility members of `NSObject`, through which elements
+  that are not views are read.
+
 ## Drawing
 
 Nashi draws similar icons (PROMPT.md §2.2 item 10, ADR-0299) with one layer.
