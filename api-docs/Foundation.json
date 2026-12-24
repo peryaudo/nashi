@@ -56147,9 +56147,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscache",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_NSCache",
-      "membersTranscribed": false
+      "area": "Foundation/NSCacheLimits",
+      "compileProbe": "Foundation/TypeIndex/compile_NSCache"
     },
     {
       "name": "NSPurgeableData",
@@ -136628,6 +136627,244 @@
       "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(attachment:attributes:)",
       "area": "Foundation/NSAttributedString",
       "compileProbe": "UIKit/TextAttributes/compile_NSAttributedString_attachment"
+    },
+    {
+      "name": "NSCache.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCache.name",
+      "kind": "property",
+      "declaration": "var name: String { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache/name",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCache.countLimit",
+      "kind": "property",
+      "declaration": "var countLimit: Int { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache/countlimit",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCache.totalCostLimit",
+      "kind": "property",
+      "declaration": "var totalCostLimit: Int { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache/totalcostlimit",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCache.evictsObjectsWithDiscardedContent",
+      "kind": "property",
+      "declaration": "var evictsObjectsWithDiscardedContent: Bool { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache/evictsobjectswithdiscardedcontent",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCache.delegate",
+      "kind": "property",
+      "declaration": "unowned(unsafe) var delegate: (any NSCacheDelegate)? { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache/delegate",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCache.object(forKey:)",
+      "kind": "method",
+      "declaration": "func object(forKey key: KeyType) -> ObjectType?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache/object(forkey:)",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCache.setObject(_:forKey:)",
+      "kind": "method",
+      "declaration": "func setObject(_ obj: ObjectType, forKey key: KeyType)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache/setobject(_:forkey:)",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCache.setObject(_:forKey:cost:)",
+      "kind": "method",
+      "declaration": "func setObject(_ obj: ObjectType, forKey key: KeyType, cost g: Int)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache/setobject(_:forkey:cost:)",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCache.removeObject(forKey:)",
+      "kind": "method",
+      "declaration": "func removeObject(forKey key: KeyType)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache/removeobject(forkey:)",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCache.removeAllObjects()",
+      "kind": "method",
+      "declaration": "func removeAllObjects()",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscache/removeallobjects()",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCacheDelegate",
+      "kind": "protocol",
+      "declaration": "protocol NSCacheDelegate : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscachedelegate",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCacheDelegate:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "protocol NSCacheDelegate : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscachedelegate",
+      "area": "Foundation/NSCacheLimits"
+    },
+    {
+      "name": "NSCacheDelegate.cache(_:willEvictObject:)",
+      "kind": "method",
+      "declaration": "optional func cache(_ cache: NSCache<AnyObject, AnyObject>, willEvictObject obj: Any)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscachedelegate/cache(_:willevictobject:)",
+      "area": "Foundation/NSCacheLimits"
     }
   ]
 }
