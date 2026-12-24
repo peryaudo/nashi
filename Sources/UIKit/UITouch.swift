@@ -9,6 +9,18 @@ internal import NashiRuntime
 @objc(UITouch)
 open class UITouch: NSObject {
     internal var position = CGPoint.zero
+    /// Where the finger came down, and where it was before its last move, in the window.
+    internal var start = CGPoint.zero
+    private var previousPosition: CGPoint?
+    internal func move(to point: CGPoint) {
+        previousPosition = position
+        position = point
+    }
+    internal var beganDelivered = false
+    /// The scroll view that has taken the finger from the content, and the offset the finger asks of it.
+    internal weak var scroller: UIScrollView?
+    internal var scrollOffset = CGPoint.zero
+    internal var followed: CGPoint?
     internal weak var hitView: UIView?
     internal weak var hitWindow: UIWindow?
     internal var count = 0
@@ -19,7 +31,11 @@ open class UITouch: NSObject {
         guard let view, let window else { return position }
         return view.convert(position, from: window)
     }
-    open func previousLocation(in view: UIView?) -> CGPoint { location(in: view) }
+    open func previousLocation(in view: UIView?) -> CGPoint {
+        let previous = previousPosition ?? position
+        guard let view, let window else { return previous }
+        return view.convert(previous, from: window)
+    }
     open var view: UIView? { hitView }
     open var window: UIWindow? { hitWindow }
     open var tapCount: Int { count }

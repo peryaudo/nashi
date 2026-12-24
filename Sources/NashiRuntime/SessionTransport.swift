@@ -27,6 +27,8 @@ public final class SessionTransport {
     public let listener: Int32
     private let directory: Int32
     private let response: (SessionRequest) -> SessionResponse
+    /// Takes over a connection that asked for the live stream; without it the request is refused.
+    public var live: ((Int32) -> Void)?
 
     public static var isRequested: Bool { getenv("NASHI_SESSION_DIRECTORY") != nil }
 
@@ -104,6 +106,15 @@ public final class SessionTransport {
         case 10: decoded = .foreground
         case 11: decoded = .terminate
         case 12, 13: SessionNetwork.shared.answer(dup(client), online: request == 13); return true
+        case 14:
+            guard let live else {
+                sendResponse(client, status: 1, bytes: Array("session provides no live stream".utf8))
+                return true
+            }
+            let connection = fcntl(client, F_DUPFD_CLOEXEC, 0)
+            guard connection >= 0 else { throw SessionRequestError.systemCall(errno) }
+            live(connection)
+            return true
         case 3, 4, 6:
             guard let size = readBytes(client, count: 4) else {
                 sendResponse(client, status: 1, bytes: Array("incomplete input length".utf8))

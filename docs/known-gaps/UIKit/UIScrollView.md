@@ -14,8 +14,9 @@ cites.
 - Dragging: `isScrollEnabled`, `isDirectionalLockEnabled`, `isPagingEnabled`, `scrollsToTop`, `isTracking`, `isDragging`,
   `bouncesHorizontally`, `bouncesVertically`,
   `transfersHorizontalScrollingToParent`, `transfersVerticalScrollingToParent`, `touchesShouldBegin(_:with:in:)`,
-  `directionalPressGestureRecognizer`, `touchesShouldCancel(in:)`,
-  `canCancelContentTouches`, `delaysContentTouches`, `keyboardDismissMode`, `allowsKeyboardScrolling`. Bouncing is part of it.
+  `directionalPressGestureRecognizer`,
+  `canCancelContentTouches`, `delaysContentTouches`, `keyboardDismissMode`, `allowsKeyboardScrolling`. Bouncing is part of it. A finger
+  scrolls ([memo](../../spec/UIKit/UIScrollView.md#dragging)) without delay, rubber band or momentum.
 - Deceleration: `isDecelerating`, `decelerationRate`.
 - Zooming: `zoomScale`, `setZoomScale(_:animated:)`, `zoom(to:animated:)`, `minimumZoomScale`, `maximumZoomScale`,
   `isZooming`, `isZoomBouncing`, `isZoomAnimating`, `bouncesZoom`.

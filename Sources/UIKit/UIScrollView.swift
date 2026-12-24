@@ -114,6 +114,26 @@ open class UIScrollView: UIView {
         }
         return offset
     }
+    internal func canScroll(vertically: Bool) -> Bool {
+        let inset = adjustedContentInset
+        return vertically ? contentSize.height + inset.top + inset.bottom > bounds.height
+            : contentSize.width + inset.left + inset.right > bounds.width
+    }
+    /// Moves the content with a dragging finger, to the limits of the content and no further.
+    internal func follow(_ touch: UITouch) {
+        guard let window = touch.window else { return }
+        let now = window.convert(touch.position, to: superview)
+        // The first move carries the whole way from where the finger came down.
+        let before = window.convert(touch.followed ?? touch.start, to: superview)
+        touch.followed = touch.position
+        let requested = constrainedOffset(CGPoint(x: touch.scrollOffset.x - (now.x - before.x),
+                                                  y: touch.scrollOffset.y - (now.y - before.y)))
+        guard requested.x.isFinite && requested.y.isFinite else { return }
+        contentOffset = requested
+        // A collapsing title moves the offset by more than the pixel it is rounded to.
+        touch.scrollOffset = CGPoint(x: abs(contentOffset.x - requested.x) > 1 ? contentOffset.x : requested.x,
+                                     y: abs(contentOffset.y - requested.y) > 1 ? contentOffset.y : requested.y)
+    }
     open func setContentOffset(_ contentOffset: CGPoint, animated: Bool) {
         self.contentOffset = contentOffset
     }
@@ -302,7 +322,7 @@ open class UIScrollView: UIView {
     open func scrollRectToVisible(_ rect: CGRect, animated: Bool) { nashiUnimplemented("UIScrollView.scrollRectToVisible(_:animated:)") }
     open var directionalPressGestureRecognizer: UIGestureRecognizer { nashiUnimplemented("UIScrollView.directionalPressGestureRecognizer") }
     open func touchesShouldBegin(_ touches: Set<UITouch>, with event: UIEvent?, in view: UIView) -> Bool { nashiUnimplemented("UIScrollView.touchesShouldBegin(_:with:in:)") }
-    open func touchesShouldCancel(in view: UIView) -> Bool { nashiUnimplemented("UIScrollView.touchesShouldCancel(in:)") }
+    open func touchesShouldCancel(in view: UIView) -> Bool { !(view is UIControl) }
     open var canCancelContentTouches: Bool {
         get { nashiUnimplemented("UIScrollView.canCancelContentTouches") }
         set { nashiUnimplemented("UIScrollView.canCancelContentTouches") }

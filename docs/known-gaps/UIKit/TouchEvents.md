@@ -7,14 +7,15 @@ What the area leaves out. The memo is `docs/spec/UIKit/TouchEvents.md`.
 
 - Other gestures: `UILongPressGestureRecognizer`, `UIPanGestureRecognizer`, `UIScreenEdgePanGestureRecognizer`,
   `UIPinchGestureRecognizer`, `UIRotationGestureRecognizer`, `UISwipeGestureRecognizer`, `UIHoverGestureRecognizer`. None is declared.
-- Multi-touch: more than one finger, `isMultipleTouchEnabled` and `isExclusiveTouch` on `UIView`, and the effect of
-  `numberOfTouchesRequired` above 1. The properties are declared; the views' two are unimplemented.
+- Multi-touch: several fingers on one recognizer, `isExclusiveTouch` on `UIView`, and the effect of
+  `numberOfTouchesRequired` above 1. The properties are declared; `isExclusiveTouch` is unimplemented.
 - `UIControl` target/action and event tracking. Direct text entry in `UITextField` is covered by [TextInput](TextInput.md). `UIControl` is declared with three subclasses for [FormControls](../SwiftUI/FormControls.md).
 - App-defined recognizers. The module `UIKit.UIGestureRecognizerSubclass` is not provided, and the methods for subclasses
   are not declared: the four touch and four press methods of the recognizer, `touchesEstimatedPropertiesUpdated(_:)`, `reset()`,
   `ignore(_:for:)` (two), `canPrevent(_:)`, `canBePrevented(by:)`, `shouldReceive(_:)`, `shouldRequireFailure(of:)`,
   `shouldBeRequiredToFail(by:)`.
-- Movement and cancellation from outside: a finger that moves, an interruption by the system.
+- Movement and cancellation from outside: a tap recognizer does not fail for a finger that moves, and an interruption
+  by the system other than the move to the background cancels nothing.
 - Scenes: the steps of the responder chain from the window over its scene (`UIKit/SceneLifecycle`).
 
 ## Types transcribed in part

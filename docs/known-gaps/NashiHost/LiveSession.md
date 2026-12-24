@@ -1,0 +1,15 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# NashiHost/LiveSession known gaps
+
+The area is Nashi's own interface ([SessionRequests](../../spec/NashiHost/SessionRequests.md), "Live stream") and has no
+probes.
+
+- A key reaches the focused `UIKeyInput` as text or `deleteBackward()` only. `UIPress` and `UIKey` events, the responder's
+  press methods, key commands, modifiers and the return key's `textFieldShouldReturn` are not delivered.
+- The picture is the key window's, as `nashi screenshot` writes it; other shown windows are not composed into it.
+- A picture costs a whole software rendering of the window at device scale. A screen of a SwiftUI list took 0.7 to
+  1.8 seconds on the machine of 2026-12-23, so a client sees a drag in few steps.
+- A SwiftUI view takes one finger at a time.
+- An explicit `SessionRequestServer` serves no live stream.
+- Dragging a scroll view and several fingers are modeled without oracle recordings; see
+  [UIScrollView](../../spec/UIKit/UIScrollView.md#dragging) and [TouchEvents](../../spec/UIKit/TouchEvents.md).

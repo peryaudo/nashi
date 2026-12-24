@@ -7,11 +7,12 @@ internal import NashiRuntime
 @MainActor
 @objc(UIEvent)
 open class UIEvent: NSObject {
+    /// The touch being delivered, and the other fingers that are down with it.
     internal var touch: UITouch?
-    internal var beganDelivered = false
+    internal var others: [UITouch] = []
     // The recognizers of a delayed delivery, which the touch itself no longer lists.
     internal var recognizers: [UIGestureRecognizer]?
-    open var allTouches: Set<UITouch>? { touch.map { [$0] } }
+    open var allTouches: Set<UITouch>? { touch.map { Set([$0] + others) } }
     open var timestamp: TimeInterval { touch?.timestamp ?? 0 }
     open var type: EventType { touch == nil ? EventType(rawValue: -1)! : .touches }
     open var subtype: EventSubtype { .none }

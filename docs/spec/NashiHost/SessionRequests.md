@@ -195,6 +195,50 @@ the other places follow them by eye. Those pictures show no home indicator, so i
 140 by 5 points, 8 above the bottom, are Nashi's own. The time needs the system
 font's bold face, which `nashi build` stages beside an app.
 
+## Live stream (version 1 additive extension)
+
+Request byte 14 keeps its connection open as a live client. A UIKit app answers it; an explicit host server answers
+with an error response (`session provides no live stream`), with the header above. Otherwise nothing precedes the
+messages below. All numbers are big-endian; a `f64` is the eight bytes of an IEEE 754 double. Several clients may be
+connected. The app never waits for a client.
+
+Messages to the client start with a type byte:
+
+| Type | Follows | Meaning |
+|---|---|---|
+| 1 | `u32` pixel width, `u32` pixel height, `u32` screen scale, `f64` x, `f64` y, then width × height × 4 bytes | A picture: straight-alpha RGBA, row-major from the upper left, without padding. It is what `nashi screenshot` writes. x and y are the screen point of the upper left pixel, so a pixel (px, py) lies at the screen point (x + px / scale, y + py / scale). |
+| 2 | `u32` byte count, UTF-8 diagnostic | The last message; the server closes the connection. |
+
+A client gets the picture when it connects, or as soon as there is a key window. After a picture it gets no other
+until it sends `ready`; then it gets one when the picture differs from the last one it got. Pictures between are not
+kept, so a client that reads slowly sees the latest and costs the app no rendering meanwhile. The server looks for a
+change after the layer tree was committed and after input of a client; what changes only the status bar's time waits for
+the next such look. A diagnostic is left out, and the connection only closed, when it would cut into a picture still being
+sent.
+
+Messages from the client:
+
+| Type | Follows | Meaning |
+|---|---|---|
+| 1 | nothing | `ready`: send the next changed picture. |
+| 2 | `u8` phase (1 began, 2 moved, 3 ended, 4 cancelled), `u8` finger, `f64` x, `f64` y | A finger at a screen point. The finger's number is the client's own; it is down from `began` until `ended` or `cancelled`. |
+| 3 | `u8` action (1 down, 2 up), `u16` byte count of 1 to 1024, UTF-8 text | A key. |
+
+The server closes the client with a diagnostic on a type or phase or action it does not know, a `began` of a finger
+that is down, another phase of one that is not, a coordinate that is not finite or beyond 1,000,000 in size, and a key
+payload that is empty, too long or not UTF-8. When a client goes away, however it does, each of its fingers that is down
+is cancelled where it was last. Moving the app to the background (request byte 9) cancels every finger; the client's
+further messages for those fingers are accepted and do nothing until it lifts them.
+
+The fingers of all clients that are down are one multi-finger sequence: one `UIEvent` holds their touches. A `began`
+goes where a tap at that point would ([TouchEvents](../UIKit/TouchEvents.md)); it does nothing off the screen, while the
+app is not in the foreground, or on a view that already has a finger and whose `isMultipleTouchEnabled` is false. A drag
+scrolls ([UIScrollView](../UIKit/UIScrollView.md#dragging)).
+
+A key going down types its text into the key window's focused `UIKeyInput` with `insertText(_:)`, as `nashi type`
+does; the text of the one character U+0008 calls `deleteBackward()` instead. A key going up does nothing, and so does a key while
+nothing is focused. `UIPress` events are not delivered ([gaps](../../known-gaps/NashiHost/LiveSession.md)).
+
 ## Input requests (version 1 additive extension)
 
 Request bytes 3 (tap) and 4 (type) are followed by a four-byte unsigned

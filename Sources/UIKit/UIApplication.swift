@@ -119,6 +119,7 @@ open class UIApplication: UIResponder {
     internal var hasLeft = false
     private var sceneWindowFactory: (@MainActor (UIWindowScene) -> UIWindow)?
     private var sessionRequests: DispatchSourceRead?
+    internal private(set) var sessionLive: SessionLive?
 
     @MainActor @preconcurrency open class var shared: UIApplication { instance }
     open private(set) var connectedScenes: Set<UIScene> = []
@@ -159,6 +160,7 @@ open class UIApplication: UIResponder {
         return (touch, event)
     }
     private func deliverTap(_ touch: UITouch, with event: UIEvent) {
+        touch.start = touch.position
         touch.window?.beginTouch(touch, with: event)
         sendEvent(event)
         touch.currentPhase = .ended
@@ -172,14 +174,15 @@ open class UIApplication: UIResponder {
         touch.count = 1
         let event = UIEvent()
         event.touch = touch
+        touch.start = touch.position
         window.beginTouch(touch, with: event)
         sendEvent(event)
         for point in points.dropFirst().dropLast() {
-            touch.position = point
+            touch.move(to: point)
             touch.currentPhase = .moved
             sendEvent(event)
         }
-        touch.position = points.last!
+        touch.move(to: points.last!)
         touch.currentPhase = .ended
         sendEvent(event)
     }
@@ -454,6 +457,10 @@ open class UIApplication: UIResponder {
                 }
             }
             sessionRequests = source
+            let live = SessionLive(picture: { sessionPicture() }, deliver: { sessionTouches.deliver($0) })
+            sessionLive = live
+            UIWindow.sessionDidCommit = { [weak live] in live?.pictureMayHaveChanged() }
+            transport.live = { connection in MainActor.assumeIsolated { live.add(connection) } }
             source.resume()
         } catch {
             fatalError("Session server failed: \(error)")

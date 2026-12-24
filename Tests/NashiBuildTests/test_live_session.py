@@ -1,0 +1,431 @@
+# SPDX-License-Identifier: Apache-2.0
+"""The live stream of a session, driven by a client of its own.
+
+Wire format: docs/spec/NashiHost/SessionRequests.md, "Live stream".
+"""
+import json
+import os
+from pathlib import Path
+import select
+import shutil
+import signal
+import socket
+import struct
+import subprocess
+import tempfile
+import time
+import unittest
+
+HERE = Path(__file__).resolve().parent
+REPOSITORY = HERE.parent.parent
+HANG_LIMIT = 300
+# Far longer than a picture takes: nothing that was due arrives after it.
+QUIET = 3
+MANIFEST = """// swift-tools-version: 6.0
+// SPDX-License-Identifier: Apache-2.0
+import PackageDescription
+let package = Package(
+    name: "MinimalApp",
+    platforms: [.iOS(.v18)],
+    targets: [.executableTarget(name: "MinimalApp")]
+)
+"""
+
+# Each row of the scroll view has its own gray, so a picture shows which row is where.
+UIKIT_APP = """import UIKit
+import Foundation
+
+func log(_ line: String) { print(line); fflush(nil) }
+
+class TouchView: UIView {
+    func note(_ phase: String, _ touches: Set<UITouch>, _ event: UIEvent?) {
+        for touch in touches {
+            let now = touch.location(in: nil), before = touch.previousLocation(in: nil)
+            log("\\(name) \\(phase) \\(Int(now.x)),\\(Int(now.y)) from \\(Int(before.x)),\\(Int(before.y)) "
+                + "of \\(event?.allTouches?.count ?? 0)")
+        }
+    }
+    var name = ""
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { note("began", touches, event) }
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { note("moved", touches, event) }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { note("ended", touches, event) }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { note("cancelled", touches, event) }
+}
+
+class Field: UITextField {
+    override func insertText(_ text: String) { super.insertText(text); log("insert \\(text) gives \\(self.text ?? "")") }
+    override func deleteBackward() { super.deleteBackward(); log("delete gives \\(text ?? "")") }
+}
+
+class LiveDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    let scroll = UIScrollView(frame: CGRect(x: 0, y: 100, width: 402, height: 300))
+    @objc func tapped() { log("tapped") }
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let controller = UIViewController()
+        controller.view.backgroundColor = .white
+        scroll.contentSize = CGSize(width: 402, height: 1000)
+        for index in 0..<10 {
+            let row = TouchView(frame: CGRect(x: 0, y: index * 100, width: 402, height: 100))
+            row.name = "row\\(index)"
+            let gray = CGFloat(index * 20) / 255
+            row.backgroundColor = UIColor(red: gray, green: gray, blue: gray, alpha: 1)
+            row.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped)))
+            scroll.addSubview(row)
+        }
+        controller.view.addSubview(scroll)
+        let pad = TouchView(frame: CGRect(x: 0, y: 500, width: 402, height: 150))
+        pad.name = "pad"
+        pad.isMultipleTouchEnabled = true
+        pad.backgroundColor = .red
+        controller.view.addSubview(pad)
+        let single = TouchView(frame: CGRect(x: 0, y: 660, width: 402, height: 60))
+        single.name = "single"
+        controller.view.addSubview(single)
+        let field = Field(frame: CGRect(x: 10, y: 440, width: 200, height: 40))
+        controller.view.addSubview(field)
+        window.rootViewController = controller
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(LiveDelegate.self))
+"""
+
+LIST_APP = """import SwiftUI
+import Foundation
+
+@main struct ListApp: App {
+    var body: some Scene {
+        WindowGroup {
+            List(0..<60, id: \\.self) { index in
+                Text("Row \\(index)").onTapGesture { print("pressed \\(index)"); fflush(nil) }
+            }
+        }
+    }
+}
+"""
+
+
+class Client:
+    BEGAN, MOVED, ENDED, CANCELLED = 1, 2, 3, 4
+
+    def __init__(self, session):
+        self.socket = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        self.socket.settimeout(HANG_LIMIT)
+        directory = os.open(session, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            deadline = time.monotonic() + HANG_LIMIT
+            while True:
+                try:
+                    self.socket.connect(f"/proc/self/fd/{directory}/requests.sock")
+                    break
+                except (FileNotFoundError, ConnectionRefusedError):
+                    if time.monotonic() > deadline:
+                        raise
+                    time.sleep(0.05)
+        finally:
+            os.close(directory)
+        self.socket.sendall(b"\x0e")
+        self.picture = None
+        self.owes_ready = False
+
+    def close(self):
+        self.socket.close()
+
+    def read(self, count):
+        data = bytearray()
+        while len(data) < count:
+            part = self.socket.recv(min(count - len(data), 1 << 20))
+            if not part:
+                raise EOFError("the stream ended")
+            data += part
+        return bytes(data)
+
+    def arrives(self, wait):
+        return bool(select.select([self.socket], [], [], wait)[0])
+
+    def receive(self):
+        kind = self.read(1)
+        if kind == b"\x02":
+            return self.read(struct.unpack(">I", self.read(4))[0]).decode()
+        if kind != b"\x01":
+            raise ValueError(f"unknown message {kind}")
+        width, height, scale, x, y = struct.unpack(">IIIdd", self.read(28))
+        self.picture = (width, height, scale, x, y, self.read(width * height * 4))
+        self.owes_ready = True
+        return self.picture
+
+    def ready(self):
+        self.socket.sendall(b"\x01")
+        self.owes_ready = False
+
+    def settle(self):
+        """Takes pictures until none follows, and returns the last."""
+        if self.picture is None:
+            self.receive()
+        while True:
+            if self.owes_ready:
+                self.ready()
+            if not self.arrives(QUIET):
+                return self.picture
+            self.receive()
+
+    def until(self, condition):
+        """Takes pictures until one satisfies `condition`; rendering one may take seconds."""
+        deadline = time.monotonic() + HANG_LIMIT
+        while self.picture is None or not condition():
+            if self.owes_ready:
+                self.ready()
+            if not self.arrives(max(0, deadline - time.monotonic())):
+                raise AssertionError("the picture awaited did not arrive")
+            self.receive()
+
+    def rows(self):
+        return self.pixel(200, 150)[0], self.pixel(200, 250)[0]
+
+    def pixel(self, x, y):
+        width, _, scale, *_, data = self.picture
+        offset = (int(y * scale) * width + int(x * scale)) * 4
+        return tuple(data[offset:offset + 4])
+
+    def touch(self, phase, finger, x, y):
+        self.socket.sendall(struct.pack(">BBBdd", 2, phase, finger, x, y))
+
+    def key(self, down, text):
+        data = text.encode()
+        self.socket.sendall(struct.pack(">BBH", 3, 1 if down else 2, len(data)) + data)
+
+
+class LiveSessionTests(unittest.TestCase):
+    def launch(self, scratch, source, name="main.swift"):
+        package = Path(scratch) / "Minimal App"
+        shutil.copytree(HERE / "MinimalApp", package)
+        (package / "Package.swift").write_text(MANIFEST)
+        sources = package / "Sources/MinimalApp"
+        (sources / "main.swift").unlink()
+        (sources / name).write_text(source)
+
+        def command(*arguments):
+            result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
+                                    capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return json.loads(result.stdout)
+
+        command("build")
+        session = package / ".nashi/sessions" / command("run")["session"]
+        pid = int((session / "pid").read_text())
+        self.addCleanup(os.kill, pid, signal.SIGKILL)
+        return command, session, pid
+
+    def client(self, session):
+        client = Client(session)
+        self.addCleanup(client.close)
+        return client
+
+    def logged(self, session, count):
+        """The first `count` lines the app logs, and whatever it logs soon after."""
+        deadline = time.monotonic() + HANG_LIMIT
+        while len(lines := (session / "output.log").read_text().splitlines()) < count:
+            self.assertLess(time.monotonic(), deadline, lines)
+            time.sleep(0.05)
+        time.sleep(0.5)
+        return (session / "output.log").read_text().splitlines()
+
+    def test_pictures_touches_and_keys(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-") as scratch:
+            command, session, pid = self.launch(scratch, UIKIT_APP)
+            command("tree")
+            client = self.client(session)
+            client.settle()
+            width, height, scale, x, y, _ = client.picture
+            self.assertEqual((width, height, scale, x, y), (1206, 2622, 3, 0.0, 0.0))
+            self.assertEqual(client.pixel(200, 150), (0, 0, 0, 255))
+            self.assertEqual(client.pixel(200, 250), (20, 20, 20, 255))
+            self.assertEqual(client.pixel(200, 600), (255, 0, 0, 255))
+            second = self.client(session)
+            second.settle()
+            self.assertTrue(second.picture == client.picture, "the clients see different pictures")
+
+            # A drag scrolls: the content takes the touch first and loses it, and no tap follows.
+            client.touch(Client.BEGAN, 0, 200, 350)
+            client.touch(Client.MOVED, 0, 200, 300)
+            client.touch(Client.MOVED, 0, 200, 250)
+            client.touch(Client.ENDED, 0, 200, 250)
+            client.until(lambda: client.rows() == (20, 40))
+            second.until(lambda: second.picture == client.picture)
+            expected = ["row2 began 200,350 from 200,350 of 1", "row2 cancelled 200,300 from 200,350 of 1"]
+            self.assertEqual(self.logged(session, 2), expected)
+
+            # The content stops at its ends.
+            client.touch(Client.BEGAN, 0, 200, 150)
+            client.touch(Client.MOVED, 0, 200, 390)
+            client.touch(Client.ENDED, 0, 200, 390)
+            client.until(lambda: client.rows() == (0, 20))
+            expected += ["row1 began 200,150 from 200,150 of 1", "row1 cancelled 200,390 from 200,150 of 1"]
+            self.assertEqual(self.logged(session, 4), expected)
+
+            # A finger that stays is a tap.
+            client.touch(Client.BEGAN, 0, 200, 150)
+            client.touch(Client.ENDED, 0, 200, 150)
+            expected += ["row0 began 200,150 from 200,150 of 1", "tapped",
+                         "row0 cancelled 200,150 from 200,150 of 1"]
+            self.assertEqual(self.logged(session, 7), expected)
+
+            # Several fingers, of one client and of another, are one sequence.
+            client.touch(Client.BEGAN, 0, 100, 550)
+            client.touch(Client.BEGAN, 1, 200, 550)
+            second.touch(Client.BEGAN, 0, 300, 550)
+            expected += ["pad began 100,550 from 100,550 of 1", "pad began 200,550 from 200,550 of 2",
+                         "pad began 300,550 from 300,550 of 3"]
+            self.assertEqual(self.logged(session, 10), expected)
+            client.touch(Client.MOVED, 1, 210, 560)
+            client.touch(Client.ENDED, 0, 100, 550)
+            client.touch(Client.CANCELLED, 1, 210, 560)
+            expected += ["pad moved 210,560 from 200,550 of 3", "pad ended 100,550 from 100,550 of 3",
+                         "pad cancelled 210,560 from 200,550 of 2"]
+            self.assertEqual(self.logged(session, 13), expected)
+
+            # A client that goes away cancels its finger and no other.
+            client.touch(Client.BEGAN, 7, 120, 550)
+            expected += ["pad began 120,550 from 120,550 of 2"]
+            self.assertEqual(self.logged(session, 14), expected)
+            client.close()
+            expected += ["pad cancelled 120,550 from 120,550 of 2"]
+            self.assertEqual(self.logged(session, 15), expected)
+            second.touch(Client.ENDED, 0, 300, 550)
+            expected += ["pad ended 300,550 from 300,550 of 1"]
+            self.assertEqual(self.logged(session, 16), expected)
+
+            # A view that takes one finger at a time takes no second one.
+            second.touch(Client.BEGAN, 0, 100, 690)
+            second.touch(Client.BEGAN, 1, 200, 690)
+            second.touch(Client.ENDED, 1, 200, 690)
+            second.touch(Client.ENDED, 0, 100, 690)
+            expected += ["single began 100,690 from 100,690 of 1", "single ended 100,690 from 100,690 of 1"]
+            self.assertEqual(self.logged(session, 18), expected)
+
+            # Keys reach the focused input as typed text; keys up type nothing.
+            second.key(True, "x")
+            second.touch(Client.BEGAN, 0, 100, 460)
+            second.touch(Client.ENDED, 0, 100, 460)
+            for text in ("a", "é", "\b"):
+                second.key(True, text)
+                second.key(False, text)
+            expected += ["insert a gives a", "insert é gives aé", "delete gives a"]
+            self.assertEqual(self.logged(session, 21), expected)
+
+    def test_a_slow_client_does_not_hold_the_app(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-slow-") as scratch:
+            command, session, pid = self.launch(scratch, UIKIT_APP)
+            command("tree")
+            never_reads = self.client(session)
+            client = self.client(session)
+            client.receive()
+            # Nothing more comes until the client asks, whatever changes.
+            command("tap", "100,460")
+            command("type", "a")
+            self.assertFalse(client.arrives(QUIET))
+            client.ready()
+            self.assertTrue(client.arrives(HANG_LIMIT))
+            client.receive()
+            client.settle()
+            time.sleep(QUIET)
+            # With nothing to show, a waiting client costs next to nothing.
+            def processor_seconds():
+                fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
+                return (int(fields[11]) + int(fields[12])) / os.sysconf("SC_CLK_TCK")
+
+            before = processor_seconds()
+            time.sleep(4)
+            self.assertLess(processor_seconds() - before, 1)
+            # One picture that is never read is still on its way; the app answers as before.
+            command("type", "b")
+            self.assertIn("insert b gives ab", self.logged(session, 2))
+            self.assertEqual(command("tree")["class"], "UIWindow")
+            self.assertTrue(never_reads.arrives(0))
+
+    def test_a_message_out_of_order_ends_the_client_and_its_fingers(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-invalid-") as scratch:
+            command, session, _ = self.launch(scratch, UIKIT_APP)
+            command("tree")
+            lines = []
+            for message, diagnostic in (
+                (struct.pack(">BBBdd", 2, Client.BEGAN, 0, 100, 550), "finger is already down"),
+                (struct.pack(">BBBdd", 2, Client.MOVED, 1, 100, 550), "finger is not down"),
+                (struct.pack(">BBBdd", 2, Client.MOVED, 0, float("nan"), 550), "invalid touch coordinates"),
+                (struct.pack(">BBBdd", 2, Client.MOVED, 0, 100, 1e300), "invalid touch coordinates"),
+                (struct.pack(">BBBdd", 2, 9, 0, 100, 550), "unknown touch phase"),
+                (struct.pack(">BBH", 3, 3, 1) + b"a", "unknown key action"),
+                (struct.pack(">BBH", 3, 1, 0), "invalid key payload"),
+                (struct.pack(">BBH", 3, 1, 1) + b"\xff", "invalid key payload"),
+                (b"\x09", "unknown live message"),
+            ):
+                with self.subTest(message=message):
+                    client = self.client(session)
+                    client.receive()
+                    client.touch(Client.BEGAN, 0, 100, 550)
+                    client.socket.sendall(message)
+                    while (answer := client.receive()) != diagnostic:
+                        self.assertNotIsInstance(answer, str)
+                        client.ready()
+                    self.assertEqual(client.socket.recv(1), b"")
+                    lines += ["pad began 100,550 from 100,550 of 1", "pad cancelled 100,550 from 100,550 of 1"]
+                    self.assertEqual(self.logged(session, len(lines)), lines)
+            # Going to the background cancels the fingers; what follows for them is dropped.
+            client = self.client(session)
+            client.touch(Client.BEGAN, 0, 100, 550)
+            lines += ["pad began 100,550 from 100,550 of 1"]
+            self.assertEqual(self.logged(session, len(lines)), lines)
+            command("lifecycle", "background")
+            lines += ["pad cancelled 100,550 from 100,550 of 1"]
+            client.touch(Client.MOVED, 0, 110, 550)
+            client.touch(Client.ENDED, 0, 110, 550)
+            client.touch(Client.BEGAN, 0, 110, 550)
+            client.touch(Client.ENDED, 0, 110, 550)
+            self.assertEqual(self.logged(session, len(lines)), lines)
+            command("lifecycle", "foreground")
+            client.touch(Client.BEGAN, 0, 100, 550)
+            client.touch(Client.ENDED, 0, 100, 550)
+            lines += ["pad began 100,550 from 100,550 of 1", "pad ended 100,550 from 100,550 of 1"]
+            self.assertEqual(self.logged(session, len(lines)), lines)
+
+    def test_a_drag_scrolls_a_list(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-list-") as scratch:
+            command, session, _ = self.launch(scratch, LIST_APP, name="ListApp.swift")
+
+            def offsets(node):
+                """The vertical bounds origins of the views that have one, and the root frames of the rows."""
+                found = [node["bounds"][1]] if node["bounds"][1] else []
+                for child in node["children"]:
+                    found += offsets(child)
+                return found
+
+            def scrolled_to(offset):
+                deadline = time.monotonic() + HANG_LIMIT
+                while (found := offsets(command("tree"))) != [offset]:
+                    self.assertLess(time.monotonic(), deadline, found)
+
+            client = self.client(session)
+            first = client.receive()
+            scrolled_to(-62.0)
+            # A finger that stays presses the row under it.
+            client.touch(Client.BEGAN, 0, 45, 123)
+            client.touch(Client.ENDED, 0, 45, 123)
+            self.assertEqual(self.logged(session, 1), ["pressed 0"])
+            client.touch(Client.BEGAN, 0, 45, 591)
+            for y in range(551, 190, -40):
+                client.touch(Client.MOVED, 0, 45, y)
+            client.touch(Client.ENDED, 0, 45, 191)
+            scrolled_to(338.0)
+            client.until(lambda: client.picture[5] != first[5])
+            self.assertEqual(self.logged(session, 1), ["pressed 0"])
+            # The row that came up to the place of the first is the one a finger finds there now.
+            client.touch(Client.BEGAN, 0, 45, 139)
+            client.touch(Client.ENDED, 0, 45, 139)
+            self.assertEqual(self.logged(session, 2), ["pressed 0", "pressed 8"])
+
+if __name__ == "__main__":
+    unittest.main()

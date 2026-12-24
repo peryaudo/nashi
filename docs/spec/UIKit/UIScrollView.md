@@ -152,6 +152,28 @@ Inherited members
   well formed gives `zero`. It is meant for text that the first function made [fromString]. The pages do not give the
   spacing, the form of a number, or the limit of what is well formed; see S26 and S27.
 
+## Dragging
+
+A finger moves the content only through a session's live stream ([SessionRequests](../NashiHost/SessionRequests.md)) or
+the injected drag of the unit tests; no probe can touch (PROMPT.md §2.3a), and no recording of the oracle drags yet.
+
+- D-drag1. A scroll view follows fingers and moves its origin with them [SV]. To tell scrolling from the use of a
+  subview it waits briefly; a finger that moves far enough makes it cancel the subview's tracking and scroll [SV]. The
+  page gives neither time nor distance.
+- D-drag2. `touchesShouldCancel(in:)` tells whether a content view that was given the touch loses it: by default unless
+  the view is a `UIControl`
+  (https://developer.apple.com/documentation/uikit/uiscrollview/touchesshouldcancel(in:)).
+
+The target delivers `touchesBegan` at once. The first move takes the finger for the nearest scroll view from the hit
+view outwards whose content with its adjusted insets exceeds its bounds along the move's longer axis. The content view
+then gets `touchesCancelled` and its recognizers lose the touch, unless `touchesShouldCancel(in:)` keeps it. The offset
+follows the finger, with the way it had come included, and stops at the ends of the content.
+
+Not probed, and settled by recordings of XCUITest drags over a list and a plain scroll view with rows that log their
+touches: the distance a finger moves before it scrolls (drags of 1 to 30 points; the model takes any), the delay of
+`touchesBegan` (`delaysContentTouches`), the rubber band past the ends and the deceleration after the lift (offsets
+sampled during and after; the model has neither), and which axis and scroll view take a diagonal or nested drag.
+
 ## The animated change on the target
 
 The simulator animates in real time, and the target takes the animation as ended at once on the virtual clock (the goal of

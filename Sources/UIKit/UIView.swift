@@ -809,10 +809,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIView.mask") }
     }
     open var isUserInteractionEnabled = true
-    open var isMultipleTouchEnabled: Bool {
-        get { nashiUnimplemented("UIView.isMultipleTouchEnabled") }
-        set { nashiUnimplemented("UIView.isMultipleTouchEnabled") }
-    }
+    open var isMultipleTouchEnabled = false
     open var isExclusiveTouch: Bool {
         get { nashiUnimplemented("UIView.isExclusiveTouch") }
         set { nashiUnimplemented("UIView.isExclusiveTouch") }
@@ -1456,7 +1453,10 @@ open class UIWindow: UIView {
     // Ends a commit whose layouts always leave a mark. No recording gives the
     // number: the recorded cases need ten repeats (layout_marking_itself_ten_times).
     private static let layoutRepeatLimit = 100
+    /// The session's live stream looks at the picture again after a commit.
+    internal static var sessionDidCommit: (() -> Void)?
     private static func commitShownWindows() {
+        defer { sessionDidCommit?() }
         layOutPendingAppearances()
         for window in shownWindows.compactMap(\.window) where !window.isHidden {
             if !window.retainedRootAppearances.isEmpty { window.layoutIfNeeded() }
@@ -1715,7 +1715,8 @@ open class UIWindow: UIView {
     open override var next: UIResponder? { windowScene ?? windowResponder }
     // TouchEvents O1: the view and the recognizers of a touch are settled before the event is sent.
     internal func beginTouch(_ touch: UITouch, with event: UIEvent) {
-        guard let hit = hitTest(touch.position, with: event) else { return }
+        guard let hit = hitTest(touch.position, with: event),
+              hit.isMultipleTouchEnabled || !event.others.contains(where: { $0.view === hit }) else { return }
         touch.hitView = hit
         var candidates: [UIGestureRecognizer] = []
         var cursor: UIView? = hit
@@ -1726,6 +1727,8 @@ open class UIWindow: UIView {
         touch.recognizers = candidates.filter { rec in
             rec.isEnabled && (rec.delegate?.gestureRecognizer?(rec, shouldReceive: event) ?? true)
                 && (rec.delegate?.gestureRecognizer?(rec, shouldReceive: touch) ?? true)
+                // A recognizer follows one finger.
+                && !event.others.contains { $0 === rec.activeTouch }
         }
         for rec in touch.recognizers ?? [] { rec.activeTouch = touch }
         if canBecomeKey, !isKeyWindow { makeKey() }
@@ -1736,20 +1739,56 @@ open class UIWindow: UIView {
         case .began:
             guard let hit = touch.view else { return }
             if !(touch.recognizers ?? []).contains(where: { $0.delaysTouchesBegan }) {
-                event.beganDelivered = true
+                touch.beganDelivered = true
                 hit.touchesBegan([touch], with: event)
             }
             forgetRemovedView(of: touch)
         case .moved:
-            if event.beganDelivered { touch.view?.touchesMoved([touch], with: event) }
+            if touch.scroller == nil { beginScrolling(touch, with: event) }
+            if let scroller = touch.scroller {
+                scroller.follow(touch)
+            } else if touch.beganDelivered {
+                touch.view?.touchesMoved([touch], with: event)
+            }
         case .cancelled:
-            if event.beganDelivered { touch.view?.touchesCancelled([touch], with: event) }
+            guard touch.scroller == nil else { touch.hitView = nil; return }
+            if touch.beganDelivered { touch.view?.touchesCancelled([touch], with: event) }
             for recognizer in touch.recognizers ?? [] { recognizer.finish(touch) }
             touch.hitView = nil
         case .ended:
+            if let scroller = touch.scroller {
+                scroller.follow(touch)
+                touch.hitView = nil
+                return
+            }
             forgetRemovedView(of: touch)
             end(touch, with: event)
         default: nashiUnimplemented("UIWindow.sendEvent(_:)")
+        }
+    }
+    // UIScrollView memo, "Dragging": the nearest scroll view that can follow the finger takes it from the content.
+    private func beginScrolling(_ touch: UITouch, with event: UIEvent) {
+        guard let hit = touch.view else { return }
+        let across = abs(touch.position.x - touch.start.x), along = abs(touch.position.y - touch.start.y)
+        guard across > 0 || along > 0 else { return }
+        var cursor: UIView? = hit
+        while let view = cursor {
+            if let scroll = view as? UIScrollView, scroll.canScroll(vertically: along >= across),
+               !event.others.contains(where: { $0.scroller === scroll }) {
+                if touch.beganDelivered && !scroll.touchesShouldCancel(in: hit) { return }
+                touch.scroller = scroll
+                touch.scrollOffset = scroll.contentOffset
+                let recognizers = touch.recognizers ?? []
+                touch.recognizers = []
+                for recognizer in recognizers { recognizer.finish(touch) }
+                if touch.beganDelivered {
+                    touch.currentPhase = .cancelled
+                    hit.touchesCancelled([touch], with: event)
+                    touch.currentPhase = .moved
+                }
+                return
+            }
+            cursor = view.superview
         }
     }
     // TouchEvents O10: a view that left the window is no longer the touch's view.
@@ -1838,11 +1877,11 @@ open class UIWindow: UIView {
             if rec.activeTouch === touch, rec.state == .recognized { rec.sendActions() }
         }
         func finishAll() { for rec in collected { rec.finish(touch) } }
-        let suppressDelayedTouches = !event.beganDelivered && winners.contains { $0.delaysTouchesBegan }
+        let suppressDelayedTouches = !touch.beganDelivered && winners.contains { $0.delaysTouchesBegan }
         if suppressDelayedTouches || winners.contains(where: { $0.cancelsTouchesInView }) {
             // TouchEvents O3, O7: the first action comes before the cancellation, any further one after it.
             winners.first.map(send)
-            if event.beganDelivered {
+            if touch.beganDelivered {
                 touch.currentPhase = .cancelled
                 hit?.touchesCancelled([touch], with: event)
             }
@@ -1855,7 +1894,7 @@ open class UIWindow: UIView {
         finishAll()
         if !collected.isEmpty { touch.recognizers = [] }
         var delivery = event
-        if !event.beganDelivered {
+        if !touch.beganDelivered {
             // TouchEvents O9: delayed touches arrive with an event of their own.
             delivery = UIEvent()
             delivery.touch = touch

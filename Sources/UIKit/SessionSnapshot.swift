@@ -40,6 +40,7 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
     case .background, .foreground, .terminate:
         guard application.hasLaunched else { return .failure("app has not finished launching") }
         if case .background = request {
+            application.sessionLive?.cancelTouches()
             application.enterBackground()
         } else if case .foreground = request {
             application.enterForeground()
@@ -79,10 +80,7 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
                                        timestamp: ProcessInfo.processInfo.systemUptime)
         return .success([])
     case .type(let text):
-        guard let responder = UIWindow.keyWindow?.focusedResponder,
-              let input = responder as? any UIKeyInput else {
-            return .failure("session has no text input provider")
-        }
+        guard let input = focusedInput() else { return .failure("session has no text input provider") }
         input.insertText(text)
         return .success([])
     case .focus(let x, let y):
@@ -106,15 +104,51 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
     }
 }
 
-// LayerRender.md describes rendering in the receiver's bounds coordinates.
+@MainActor
+internal func focusedInput() -> (any UIKeyInput)? {
+    UIWindow.keyWindow?.focusedResponder as? any UIKeyInput
+}
+
+// The screen as `nashi screenshot` shows it, for the live stream.
+@MainActor
+internal func sessionPicture() -> SessionPictureResult {
+    guard let window = UIWindow.keyWindow else { return .none }
+    window.layoutIfNeeded()
+    switch bitmap(of: window) {
+    case .failure(let failure): return .failure(failure.message)
+    case .success(let image):
+        guard let scale = UInt32(exactly: window.screen.scale) else {
+            return .failure("session screen scale is not a whole number")
+        }
+        return .picture(SessionPicture(width: image.width, height: image.height, scale: scale,
+                                       originX: Double(window.frame.minX), originY: Double(window.frame.minY),
+                                       rgba: image.rgba))
+    }
+}
+
 @MainActor
 private func screenshot(_ window: UIWindow) -> SessionResponse {
+    switch bitmap(of: window) {
+    case .failure(let failure): return .failure(failure.message)
+    case .success(let image):
+        guard let png = encodeSessionPNG(width: image.width, height: image.height, rgba: image.rgba) else {
+            return .failure("session could not encode screenshot PNG")
+        }
+        return .success(png)
+    }
+}
+
+private struct BitmapFailure: Error { let message: String }
+
+// LayerRender.md describes rendering in the receiver's bounds coordinates.
+@MainActor
+private func bitmap(of window: UIWindow) -> Result<(width: UInt32, height: UInt32, rgba: [UInt8]), BitmapFailure> {
     let bounds = window.bounds
     let scale = window.screen.scale
     guard scale.isFinite, scale > 0, bounds.origin.x.isFinite, bounds.origin.y.isFinite,
           let width = UInt32(exactly: (bounds.width * scale).rounded(.up)), width > 0,
           let height = UInt32(exactly: (bounds.height * scale).rounded(.up)), height > 0 else {
-        return .failure("session window has invalid screenshot geometry")
+        return .failure(BitmapFailure(message: "session window has invalid screenshot geometry"))
     }
     let (pixelCount, overflow) = Int(width).multipliedReportingOverflow(by: Int(height))
     let (byteCount, byteOverflow) = pixelCount.multipliedReportingOverflow(by: 4)
@@ -124,7 +158,7 @@ private func screenshot(_ window: UIWindow) -> SessionResponse {
                                   space: CGColorSpaceCreateDeviceRGB(),
                                   bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
           let data = context.data else {
-        return .failure("session could not allocate screenshot bitmap")
+        return .failure(BitmapFailure(message: "session could not allocate screenshot bitmap"))
     }
     // UIKit coordinates grow downwards; bitmap-context device coordinates grow upwards.
     context.translateBy(x: 0, y: CGFloat(height))
@@ -148,10 +182,7 @@ private func screenshot(_ window: UIWindow) -> SessionResponse {
             }
         }
     }
-    guard let png = encodeSessionPNG(width: width, height: height, rgba: rgba) else {
-        return .failure("session could not encode screenshot PNG")
-    }
-    return .success(png)
+    return .success((width, height, rgba))
 }
 
 // Preserve floating-point JSON literals even when a component is a whole number.

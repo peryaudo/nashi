@@ -45,7 +45,8 @@ Read 2026-12-19, one page at a time, in their JSON form under
   `gestureRecognizers`, `addGestureRecognizer(_:)`, `removeGestureRecognizer(_:)` and `gestureRecognizerShouldBegin(_:)`.
 - `UITapGestureRecognizer` is owned by `UIKit/TouchEvents` and transcribed whole. The other entries stand under the area
   of their type (ADR-0186, decision 2), and their classes are transcribed in part.
-- One finger, one window, no scene. What is left out is in `docs/known-gaps/UIKit/TouchEvents.md`.
+- One finger, one window, no scene in the probes and recordings; several fingers come from a session's live stream
+  ([SessionRequests](../NashiHost/SessionRequests.md)). What is left out is in `docs/known-gaps/UIKit/TouchEvents.md`.
 
 ## Declarations
 
@@ -210,6 +211,14 @@ What the recording shows, by the ids of its steps:
 
 `UITapGestureRecognizer` with more than one tap or finger ends in `nashiUnimplemented` when a touch reaches it, for want of
 the limits of D14 and D44.
+
+Several fingers and moving ones come from a session's live stream. One event holds the touches that are down, a touch
+that does not change is `stationary` (D10), a view without `isMultipleTouchEnabled` takes no second finger (D22), and a
+recognizer follows one finger. Not probed, and settled by recordings of two-finger and drag gestures of an XCUITest
+that log each call: that the second finger of such a view reaches no recognizer of it either (the page of
+`isMultipleTouchEnabled` says recognizers get all touches), how far a finger may move and still tap (the model does not
+fail a tap for movement outside a scroll view), and whether a SwiftUI hosting view takes several fingers (the model's
+takes one).
 
 ## Unspecified: confirm with a probe
 
