@@ -101,4 +101,35 @@ func probe_Security_GenericPasswords_match_all_with_data(_ r: Recorder) {
                                    "result": shaped(result)])
     }
     wipe([t])
+    // Items without data that come first, and between two others, in the order a search gives
+    // items in: that of the SHA-1 of the account, "lacks" before "with", and "x", "kept", "with".
+    // The items with data are added first.
+    let orders: [(String, [(String, String?)])] = [
+        ("bare_first", [("with", "1"), ("lacks", nil)]),
+        ("bare_between", [("x", "1"), ("with", "2"), ("kept", nil)]),
+    ]
+    let keySets: [(String, [String])] = [
+        ("data", [retData]),
+        ("data_attributes", [retData, retAttrs]),
+        ("data_ref", [retData, kSecReturnRef as String]),
+        ("data_persistent", [retData, kSecReturnPersistentRef as String]),
+    ]
+    let limits: [(String, Any)] = [("all", kSecMatchLimitAll), ("negative", -1), ("two", 2)]
+    for (order, accounts) in orders {
+        let u = "probe.match_all_with_data." + order
+        wipe([u])
+        for (account, text) in accounts {
+            var fields: [String: Any] = [svc: u, acct: account]
+            if let text = text { fields[val] = bytes(text) }
+            r.record(order + "_add_" + account, add(item(fields)))
+        }
+        for (name, keys) in keySets {
+            for (limitName, count) in limits {
+                var request = item([svc: u, limit: count])
+                for key in keys { request[key] = true }
+                r.record(order + "_" + name + "_" + limitName, copy(request))
+            }
+        }
+        wipe([u])
+    }
 }

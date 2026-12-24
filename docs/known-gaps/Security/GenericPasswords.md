@@ -50,6 +50,11 @@ A result carries `agrp`, `sha1`, `sync`, `musr`, `tomb`, `accc`, `cdat`, `mdat`,
 simulator's does. Their contents are Nashi's own (the memo, "On the target"), `accc` is an object with no member, and a
 query or second dictionary that names one of them traps.
 
+## Open, not verified against the oracle
+
+- What a search of several items returns when one without data comes before one with data, under the return keys that
+  ask for data. `match_all_with_data` records it; the oracle has not answered those records yet.
+
 ## Probes left failing
 
 None.

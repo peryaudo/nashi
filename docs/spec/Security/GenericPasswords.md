@@ -201,7 +201,11 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
   of the account, as the schema's index gives it; one account under five services comes in the order of adding
   (`match_order_after_update`). `match_all_with_data`: all with return data works, which D8 says it does not; all with
   no return key gives an empty array. With all over an item with data and one without, return data gives one element,
-  attributes two, persistent reference two, reference an empty array.
+  attributes two, persistent reference two, reference an empty array. In that record the item with data comes first,
+  so it does not tell whether an item without data is left out of a data result, ends it, or does something else.
+  `match_all_with_data` also asks with the item without data first (`bare_first`) and between two others
+  (`bare_between`), for data alone and with each other return key, with all, -1 and 2. Those records, once the oracle
+  has answered them, are the rule; until then leaving such an item out is not verified.
 - Q10 `query_breadth`, `value_data_in_query`: a query matches on what it names; `v_Data` in a search, update or delete
   query has no effect, which D2's narrowing does not hold for.
 - Q11 `accessibility_default`, `accessibility_values`, `accessibility_mismatch`, `accessibility_unknown_string`: `ak`
