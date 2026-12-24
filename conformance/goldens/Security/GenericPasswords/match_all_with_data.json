@@ -230,6 +230,22 @@
       }
     },
     {
+      "key": "bare_first_data_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_negative_five",
+      "kind": "value",
+      "value": {
+        "result": [],
+        "status": 0
+      }
+    },
+    {
       "key": "bare_first_data_attributes_all",
       "kind": "value",
       "value": {
@@ -397,6 +413,70 @@
             },
             "v_Data": {
               "data": [49]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_attributes_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_attributes_negative_five",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
             }
           }
         ],
@@ -602,6 +682,78 @@
       }
     },
     {
+      "key": "bare_first_data_ref_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_ref_negative_five",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
       "key": "bare_first_data_persistent_all",
       "kind": "value",
       "value": {
@@ -782,6 +934,72 @@
       }
     },
     {
+      "key": "bare_first_data_persistent_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "data",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_PersistentRef": "data"
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_first_data_persistent_negative_five",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "data",
+            "acct": {
+              "string": "lacks"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_first"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_PersistentRef": "data"
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
       "key": "bare_between_add_x",
       "kind": "value",
       "value": 0
@@ -828,6 +1046,30 @@
     },
     {
       "key": "bare_between_data_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_negative_five",
       "kind": "value",
       "value": {
         "result": [
@@ -1058,6 +1300,76 @@
             },
             "tomb": {
               "number": 0
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_attributes_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_attributes_negative_five",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
             }
           }
         ],
@@ -1323,6 +1635,84 @@
       }
     },
     {
+      "key": "bare_between_data_ref_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_ref_negative_five",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "UUID": "string",
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "class": {
+              "string": "genp"
+            },
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
       "key": "bare_between_data_persistent_all",
       "kind": "value",
       "value": {
@@ -1557,6 +1947,78 @@
       }
     },
     {
+      "key": "bare_between_data_persistent_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "data",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            },
+            "v_PersistentRef": "data"
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "bare_between_data_persistent_negative_five",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "data",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.bare_between"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            },
+            "v_PersistentRef": "data"
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
       "key": "none_add_lacks",
       "kind": "value",
       "value": 0
@@ -1591,6 +2053,22 @@
       }
     },
     {
+      "key": "none_data_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [],
+        "status": 0
+      }
+    },
+    {
+      "key": "none_data_negative_five",
+      "kind": "value",
+      "value": {
+        "result": [],
+        "status": 0
+      }
+    },
+    {
       "key": "late_add_with",
       "kind": "value",
       "value": 0
@@ -1616,5 +2094,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d6a39003cf4fd6063621b29a1636ab35b7b1615511545b3f8c18c9585c910da5"
+  "source_sha256": "80e8956abe268a3b83e83266521d4bf544c3d98a0b07c43de62ab5fdab109fc0"
 }
