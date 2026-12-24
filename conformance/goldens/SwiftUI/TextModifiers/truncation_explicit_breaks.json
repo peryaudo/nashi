@@ -35,9 +35,89 @@
       "key": "tight_text",
       "kind": "geometry",
       "value": [0.0, 0.0, 40.0, 40.0]
+    },
+    {
+      "key": "later_head_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "later_head_stack",
+      "kind": "geometry",
+      "value": [200.0, 22.666667]
+    },
+    {
+      "key": "later_head_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 43.666667, 22.666667]
+    },
+    {
+      "key": "later_middle_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "later_middle_stack",
+      "kind": "geometry",
+      "value": [200.0, 22.666667]
+    },
+    {
+      "key": "later_middle_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 43.666667, 22.666667]
+    },
+    {
+      "key": "later_tail_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "later_tail_stack",
+      "kind": "geometry",
+      "value": [200.0, 22.666667]
+    },
+    {
+      "key": "later_tail_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 63.666667, 22.666667]
+    },
+    {
+      "key": "candidates_names",
+      "kind": "value",
+      "value": ["after_first", "alone", "before_first", "before_second", "second", "stack"]
+    },
+    {
+      "key": "candidates_after_first",
+      "kind": "geometry",
+      "value": [0.0, 22.666667, 63.666667, 22.666667]
+    },
+    {
+      "key": "candidates_alone",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 43.666667, 22.666667]
+    },
+    {
+      "key": "candidates_before_first",
+      "kind": "geometry",
+      "value": [0.0, 45.333333, 63.666667, 22.666667]
+    },
+    {
+      "key": "candidates_before_second",
+      "kind": "geometry",
+      "value": [0.0, 90.666667, 59.0, 22.666667]
+    },
+    {
+      "key": "candidates_second",
+      "kind": "geometry",
+      "value": [0.0, 68.0, 39.0, 22.666667]
+    },
+    {
+      "key": "candidates_stack",
+      "kind": "geometry",
+      "value": [63.666667, 113.333333]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6d644454d270179116f18689c6e844206f9e4f0df67d1c1857e2a662fe2748f8"
+  "source_sha256": "98303a39c135ca2a70c68cd7c6953e357e0127d9f58f8ccd598f9ea22fd704f2"
 }

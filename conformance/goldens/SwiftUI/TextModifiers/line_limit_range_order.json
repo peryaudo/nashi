@@ -95,9 +95,49 @@
       "key": "one_in_lower_text",
       "kind": "geometry",
       "value": [0.0, 0.0, 10.0, 60.0]
+    },
+    {
+      "key": "first_baseline_names",
+      "kind": "value",
+      "value": ["other", "stack", "text"]
+    },
+    {
+      "key": "first_baseline_other",
+      "kind": "geometry",
+      "value": [30.0, 0.0, 17.666667, 35.0]
+    },
+    {
+      "key": "first_baseline_stack",
+      "kind": "geometry",
+      "value": [47.666667, 73.0]
+    },
+    {
+      "key": "first_baseline_text",
+      "kind": "geometry",
+      "value": [0.0, 13.0, 30.0, 60.0]
+    },
+    {
+      "key": "last_baseline_names",
+      "kind": "value",
+      "value": ["other", "stack", "text"]
+    },
+    {
+      "key": "last_baseline_other",
+      "kind": "geometry",
+      "value": [30.0, 0.0, 17.666667, 35.0]
+    },
+    {
+      "key": "last_baseline_stack",
+      "kind": "geometry",
+      "value": [47.666667, 73.0]
+    },
+    {
+      "key": "last_baseline_text",
+      "kind": "geometry",
+      "value": [0.0, 13.0, 30.0, 60.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fddedeb73cde2b62a3a4c04aeb957423f925b0b6bcd89b6cf0fd287480ba5605"
+  "source_sha256": "56baff548772a5cc33bafab2e95e1eb804aa760e39ea3f6c1201982c7e1e07e6"
 }
