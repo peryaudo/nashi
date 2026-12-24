@@ -121,6 +121,14 @@ func probe_SwiftUI_Gradients_irregular_stops_painting(_ r: Recorder) {
         Rectangle().fill(LinearGradient(stops: [Gradient.Stop(color: red, location: -0.5), Gradient.Stop(color: blue, location: 0.5), Gradient.Stop(color: green, location: 1.5)],
                                        startPoint: .leading, endPoint: .trailing))
             .frame(width: 200, height: 30).measured("cell2")
+        // Stops that coincide at an end, with the axis inside the shape.
+        Rectangle().fill(LinearGradient(stops: [Gradient.Stop(color: red, location: 0), Gradient.Stop(color: green, location: 1), Gradient.Stop(color: blue, location: 1)],
+                                       startPoint: UnitPoint(x: 0.25, y: 0.5), endPoint: UnitPoint(x: 0.75, y: 0.5)))
+            .frame(width: 200, height: 30).measured("cell3")
+        Rectangle().fill(LinearGradient(stops: [Gradient.Stop(color: red, location: 0), Gradient.Stop(color: blue, location: 0), Gradient.Stop(color: green, location: 1)],
+                                       startPoint: UnitPoint(x: 0.25, y: 0.5), endPoint: UnitPoint(x: 0.75, y: 0.5)))
+            .frame(width: 200, height: 30).measured("cell4")
     }
-    observe(r, root, cells: [("cell0", [(3, 15), (30, 15), (60, 15), (96, 15), (104, 15), (140, 15), (170, 15), (196, 15)]), ("cell1", [(3, 15), (30, 15), (60, 15), (96, 15), (104, 15), (140, 15), (170, 15), (196, 15)]), ("cell2", [(3, 15), (30, 15), (60, 15), (96, 15), (104, 15), (140, 15), (170, 15), (196, 15)])])
+    let outer = [3, 30, 46, 54, 100, 146, 154, 170, 196].map { ($0, 15) }
+    observe(r, root, cells: [("cell0", [(3, 15), (30, 15), (60, 15), (96, 15), (104, 15), (140, 15), (170, 15), (196, 15)]), ("cell1", [(3, 15), (30, 15), (60, 15), (96, 15), (104, 15), (140, 15), (170, 15), (196, 15)]), ("cell2", [(3, 15), (30, 15), (60, 15), (96, 15), (104, 15), (140, 15), (170, 15), (196, 15)]), ("cell3", outer), ("cell4", outer)])
 }

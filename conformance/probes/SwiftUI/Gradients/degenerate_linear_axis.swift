@@ -108,8 +108,26 @@ private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journ
 
 @MainActor
 func probe_SwiftUI_Gradients_degenerate_linear_axis(_ r: Recorder) {
-    let root = Rectangle()
-        .fill(LinearGradient(colors: [paint(1, 0, 0), paint(0, 0, 1)], startPoint: .center, endPoint: .center))
-        .frame(width: 120, height: 40).background(Color.white).measured("ramp")
-    observe(r, root, cells: [("ramp", [(3, 20), (30, 20), (56, 20), (64, 20), (90, 20), (116, 20)])])
+    let red = paint(1, 0, 0)
+    let blue = paint(0, 0, 1)
+    let green = paint(0, 1, 0)
+    func collapsed(_ stops: [Gradient.Stop]) -> some View {
+        Rectangle()
+            .fill(LinearGradient(stops: stops, startPoint: .center, endPoint: .center))
+            .frame(width: 120, height: 40).background(Color.white)
+    }
+    let root = VStack(spacing: 8) {
+        Rectangle()
+            .fill(LinearGradient(colors: [red, blue], startPoint: .center, endPoint: .center))
+            .frame(width: 120, height: 40).background(Color.white).measured("ramp")
+        collapsed([Gradient.Stop(color: red, location: 0), Gradient.Stop(color: green, location: 1),
+                   Gradient.Stop(color: blue, location: 1)]).measured("lastPair")
+        collapsed([Gradient.Stop(color: red, location: 0), Gradient.Stop(color: blue, location: 0),
+                   Gradient.Stop(color: green, location: 1)]).measured("firstPair")
+        collapsed([Gradient.Stop(color: red, location: 0),
+                   Gradient.Stop(color: blue, location: 1.5)]).measured("beyond")
+    }
+    let area = [1, 20, 38].flatMap { y in [1, 30, 58, 60, 62, 90, 118].map { x in (x, y) } }
+    observe(r, root, cells: [("ramp", [(3, 20), (30, 20), (56, 20), (64, 20), (90, 20), (116, 20)] + area),
+                             ("lastPair", area), ("firstPair", area), ("beyond", area)])
 }

@@ -196,6 +196,15 @@ and one probe may hold several ramps. Each point below states what its inputs te
   and the color at the pixels next to the inner stop.
 - U34. In any of these, the same column in a few rows: whether the color also varies across the axis (dithering).
 
+Two points raised in review, outside the question of the curve:
+
+- U35. The end columns of a filled rectangle (`edge_column_coverage`): every channel of the first and last four columns, and the column outside each, of plain black
+  rectangles 320 and 200 wide and of black to white 81, 120, 200, 320 and 400 wide, and the columns where a black and a white rectangle meet at 40.75 in a frame 81.5
+  wide. It tells a blend that any fill has at its edges from one of the gradient's own, and whether it depends on the width or on the place.
+- U36. Stops that coincide at an end: with the axis inside the shape, which color holds before the start and past the end for [red 0, green 1, blue 1] and
+  [red 0, blue 0, green 1] (the outer stop's or the inner one's; `irregular_stops_painting`); with equal start and end points, the color of the whole area for
+  the same stops and for [red 0, blue 1.5] (the last stop's color, or the color the ramp has at 1; `degenerate_linear_axis`).
+
 The probe set is closed after these. If no rule accounts for all of the recordings, PROMPT.md §7.6, "When no rule explains the recordings", holds: the best general
 rule is drawn, no table of colors taken from a golden is held under `Sources/`, and the probes that differ only by the ramp's colors are named in the
 [gaps file](../../known-gaps/SwiftUI/Gradients.md) with their largest difference.
