@@ -15,13 +15,11 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
         var mode = Mode.default
         var policy = RouteSharingPolicy.default
         var options: CategoryOptions = []
-        // "Oracle findings": once set, the far-field bit reads in every later configuration.
-        var hasBeenActive = false
-        var farFieldBit: CategoryOptions = []
-        var sampleRate = 48000.0
+        // Nil after a request that no golden shows granted.
+        var sampleRate: Double? = 48000
         var preferredSampleRate = 0.0
         var preferredIOBufferDuration = 0.02
-        var bufferFrames = 480.0
+        var bufferFrames: Double? = 480
         var preferredInputChannels = 1
         var preferredOutputChannels = 2
         var inputGain: Float = 1
@@ -60,7 +58,7 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
 
     public var category: AVAudioSession.Category { read { $0.category } }
     public var mode: AVAudioSession.Mode { read { $0.mode } }
-    public var categoryOptions: AVAudioSession.CategoryOptions { read { $0.options.union($0.farFieldBit) } }
+    public var categoryOptions: AVAudioSession.CategoryOptions { read { $0.options } }
     public var routeSharingPolicy: AVAudioSession.RouteSharingPolicy { read { $0.policy } }
 
     public var availableCategories: [AVAudioSession.Category] {
@@ -126,11 +124,6 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
             $0.mode = mode ?? $0.mode
             $0.policy = policy
             $0.options = stored
-            if longForm {
-                $0.farFieldBit = []
-            } else if $0.hasBeenActive && (!options.isEmpty || (mode != nil && mode != .default)) {
-                $0.farFieldBit = .farFieldInput
-            }
         }
         if farField { throw Self.badParameter }
     }
@@ -143,26 +136,18 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
 
     public func setMode(_ mode: AVAudioSession.Mode) throws {
         guard isKnown(mode) else { throw Self.badParameter }
-        write {
-            $0.mode = mode
-            if $0.hasBeenActive && $0.policy == .default && mode != .default { $0.farFieldBit = .farFieldInput }
-        }
+        write { $0.mode = mode }
     }
 
     // MARK: Activation
 
     // Without another app or a sound device every activation and deactivation succeeds.
-    public func setActive(_ active: Bool, options: AVAudioSession.SetActiveOptions = []) throws {
-        if active { write { $0.hasBeenActive = true } }
-    }
+    public func setActive(_ active: Bool, options: AVAudioSession.SetActiveOptions = []) throws {}
 
     // The speaker is already the only output, so the route stays.
     public func overrideOutputAudioPort(_ portOverride: AVAudioSession.PortOverride) throws {
         guard portOverride == .none || portOverride == .speaker else {
             nashiUnimplemented("AVAudioSession.overrideOutputAudioPort(_:)")
-        }
-        if portOverride == .speaker {
-            write { if $0.hasBeenActive { $0.farFieldBit = .farFieldInput } }
         }
     }
 
@@ -204,7 +189,10 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     // MARK: Hardware values
 
     @objc public dynamic var outputVolume: Float { 0.6 }
-    public var sampleRate: Double { read { $0.sampleRate } }
+    public var sampleRate: Double {
+        guard let rate = read({ $0.sampleRate }) else { nashiUnimplemented("AVAudioSession.sampleRate") }
+        return rate
+    }
     public var inputLatency: TimeInterval { 0.0001 }
     public var outputLatency: TimeInterval { 0.0001 }
     public var inputNumberOfChannels: Int { 1 }
@@ -223,7 +211,11 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     public var isMicrophoneInjectionAvailable: Bool { false }
     public var promptStyle: AVAudioSession.PromptStyle { .normal }
 
-    public var ioBufferDuration: TimeInterval { read { $0.bufferFrames / $0.sampleRate } }
+    public var ioBufferDuration: TimeInterval {
+        let (frames, rate) = read { ($0.bufferFrames, $0.sampleRate) }
+        guard let frames, let rate else { nashiUnimplemented("AVAudioSession.ioBufferDuration") }
+        return frames / rate
+    }
 
     // MARK: Preferences
 
@@ -240,14 +232,19 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     public var prefersEchoCancelledInput: Bool { read { $0.echoCancellation } }
     public var isOutputMuted: Bool { read { $0.outputMuted } }
 
-    // The rates a golden shows granted, ascending: a request gets the last one it reaches.
-    private static let grantedRates: [Double] = [8000, 11025, 22050, 32000, 44100, 48000, 96000]
+    // A rate a golden shows the route running at is granted as asked, and a request at or beyond the lowest or
+    // the highest gets that one. What any other request gets is not recorded.
+    private static func grantedRate(for request: Double) -> Double? {
+        if request <= 8000 { return 8000 }
+        if request >= 96000 { return 96000 }
+        return [11025, 22050, 32000, 44100, 48000].contains(request) ? request : nil
+    }
 
     public func setPreferredSampleRate(_ sampleRate: Double) throws {
         guard sampleRate.isFinite else { nashiUnimplemented("AVAudioSession.setPreferredSampleRate(_:)") }
         write {
             $0.preferredSampleRate = sampleRate
-            $0.sampleRate = Self.grantedRates.last { $0 <= sampleRate } ?? Self.grantedRates[0]
+            $0.sampleRate = Self.grantedRate(for: sampleRate)
         }
     }
 
@@ -256,8 +253,10 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
         write {
             $0.preferredIOBufferDuration = duration
             // A whole power of two of frames from 32 to 4096, which a later sample rate keeps.
-            let frames = min(max(duration * $0.sampleRate, 32), 4096)
-            $0.bufferFrames = Double(sign: .plus, exponent: frames.exponent, significand: 1)
+            $0.bufferFrames = $0.sampleRate.map { rate in
+                let frames = min(max(duration * rate, 32), 4096)
+                return Double(sign: .plus, exponent: frames.exponent, significand: 1)
+            }
         }
     }
 
