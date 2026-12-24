@@ -459,7 +459,7 @@ internal struct SafeArea {
                 guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
                 if environment.isButtonLabel { requireNoTint(environment) }
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
-                self.accessibility.text(content, in: rect)
+                self.accessibility.text(content, enabled: environment.isEnabled, in: rect)
                 let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
                 if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment) {
                     if let painted = environment.paintedText(image, own: text.foreground, visible: visible, mapping: rect) { self.drawImage(painted, in: visible) }

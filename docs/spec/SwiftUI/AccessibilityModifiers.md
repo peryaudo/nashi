@@ -140,7 +140,7 @@ Without an accessibility client:
 
 ## Under an accessibility client
 
-Read from `Tests/AccessibilityModifiersApp/recorded-trees.json` (pages 1 to 21 of the app), whose log lines also hold
+Read from `Tests/AccessibilityModifiersApp/recorded-trees.json`, whose log lines also hold
 hints and identifiers, which a tree does not.
 
 - **Carrier.** The hosting view lists one element for each text, button, toggle, image and element written from
@@ -151,34 +151,39 @@ hints and identifiers, which a tree does not.
   removed trait among them (page 4).
 - **Groups.** A modifier on a stack reaches each element in it (page 5). The outer of two writes wins, and an empty
   string stays empty (page 8).
-- **Traits.** `isButton` 1, `isLink` 2, `isSelected` 8, `isStaticText` 64, `isHeader` 65536, `isToggle` 2^53, added and
-  removed in the order written (pages 6, 12). A slider drops an added trait (pages 2, 7). `isModal` hides the siblings
-  (pages 10, 11).
+- **Traits.** The bit each constant adds: `allowsDirectInteraction` 8192, `causesPageTurn` 16384, `isButton` 1,
+  `isHeader` 65536, `isImage` 4, `isKeyboardKey` 32, `isLink` 2, `isModal` none, `isSearchField` 1024, `isSelected` 8,
+  `isStaticText` 64, `isSummaryElement` 128, `isToggle` 2^53, `playsSound` 16, `startsMediaSession` 2048,
+  `updatesFrequently` 512, `isTabBar` 32768; added and removed in the order written (pages 6, 10 to 12, 22, 24). An
+  element with the toggle bit and no value reads `"0"` (pages 10, 11). A slider drops an added trait (pages 2, 7). A
+  modal element is listed without its siblings (pages 10, 11, 22).
+- **Disabled.** A button, toggle or slider adds 256; a toggle's switch and a slider's view read it too (page 24).
+- **Images.** An image made from a `UIImage` has no label and the trait `image` (page 24).
 - **Hidden.** The element leaves the list, the outer write winning; a hidden slider's view is no element, a hidden
   toggle's switch stays one (page 13).
 - **`ignore`, `contain`.** One element over the union of the children's frames with no label, value or trait; later
   writes reach it. `contain` drops an added trait and keeps what was written to a view among the children, `ignore`
   drops both (pages 14, 17).
-- **`combine`.** The labels and values of the children that are not hidden join with `", "`; an unlabelled image adds
-  nothing. Beside other content a button or toggle gives its trait and value, its label becoming a custom action, and
-  `staticText` is dropped; of several controls alone the first gives the label (pages 15, 16). A toggle beside a
-  slider gives only `button` to the slider's `adjustable`, and the slider's label and value are read (page 15). The
-  frame covers hidden children too.
+- **`combine`.** A child that is hidden, or an image without a written label, adds nothing. The labels of the other
+  content join with `", "`; a button or toggle beside labelled content gives up its label, which becomes a custom action,
+  and without such content the first control gives the label and, among controls alone, the value. Otherwise the values
+  join. With a button or toggle and no slider the traits are the controls'; with a slider they are the slider's, with
+  `button` added if there is a control; else those of the content (pages 15, 16, 23). The frame covers hidden children
+  too.
 
 The target lists these elements only on a hosting view whose content has one of the modifiers; every other SwiftUI
 screen lists none, as before.
 
 ## Not probed
 
-The target traps under a client where a case below is reached. Pages 22 to 24 of the app ask the first four.
+The target traps under a client where one of these is reached, except as said.
 
-- The trait bits of `isImage`, `isModal`, `isKeyboardKey`, `isSearchField`, `isSummaryElement`, `playsSound`,
-  `startsMediaSession`, `updatesFrequently`, `causesPageTurn`, `allowsDirectInteraction` and `isTabBar`; a modal
-  element's own entry (page 22; the constants beyond `isImage` and `isModal` are on pages 10 and 11).
-- `combine` of a slider with anything but toggles, of sliders alone, or with a labelled image (page 23).
-- A disabled button or toggle (page 24).
-- An `Image(uiImage:)`, and an image's default label (page 24; a symbol's description is Apple's).
-- A button or toggle label of several elements, and `accessibilityElement(children:)` on a group or on nothing.
+- `combine` of two or more sliders, or of a modal element. What a header or another written trait on the other content
+  does beside a control is not probed either: the target drops it.
+- A disabled `Text`, or a disabled control inside `combine` (the target keeps bit 256).
+- Several modal elements in one hosting view.
+- A button labelled by an image or by several elements, a toggle label of several elements, and
+  `accessibilityElement(children:)` on a group or on nothing.
 - A modifier in content that holds a `List`, `NavigationStack`, `NavigationView`, `NavigationLink`, `Picker` or
   `ProgressView`: their elements are not listed on the target.
 

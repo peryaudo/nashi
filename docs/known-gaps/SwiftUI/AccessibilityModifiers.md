@@ -33,8 +33,8 @@ Under an accessibility client (the memo, "Under an accessibility client" and "No
 
 - The hosting view lists elements only when its content has one of the area's modifiers.
 - A modifier reached together with a `List`, `NavigationStack`, `NavigationView`, `NavigationLink`, `Picker` or
-  `ProgressView`, a disabled control, an `Image` without a written label, `combine` of a slider with anything but toggles or of a labelled image,
-  or a trait whose bit no recording shows, ends the process.
+  `ProgressView`, a disabled `Text`, a button labelled by an image or by several elements, or `combine` of several sliders
+  or of a modal element, ends the process.
 - A label from a `LocalizedStringKey` with markdown keeps the markup, as `Text` does on the target; the oracle reads it
   without.
 - Text frames follow the target's fonts.

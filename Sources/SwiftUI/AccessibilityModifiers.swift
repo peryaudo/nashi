@@ -81,20 +81,12 @@ public struct AccessibilityTraits: SetAlgebra, Sendable {
     public static var updatesFrequently: AccessibilityTraits { member(15) }
     public static var isTabBar: AccessibilityTraits { member(16) }
 
-    // The UIKit trait of each constant a client's recording shows; the others are not recorded.
+    // The bit a client reads for each constant, in the order of the constants above; isModal adds none.
     internal var uiTraits: UIAccessibilityTraits {
-        let recorded: [(AccessibilityTraits, UIAccessibilityTraits)] = [
-            (.isButton, .button), (.isHeader, .header), (.isLink, .link), (.isSelected, .selected),
-            (.isStaticText, .staticText), (.isToggle, .toggleButton),
-        ]
-        var result: UIAccessibilityTraits = .none
-        var rest = self
-        for (constant, trait) in recorded where rest.contains(constant) {
-            rest.subtract(constant)
-            result.formUnion(trait)
-        }
-        if !rest.isEmpty { nashiUnimplemented("AccessibilityTraits under an accessibility client") }
-        return result
+        let bits: [UInt64] = [8192, 16384, 1, 65536, 4, 32, 2, 0, 1024, 8, 64, 128, 1 << 53, 16, 2048, 512, 32768]
+        var raw: UInt64 = 0
+        for (position, bit) in bits.enumerated() where contains(.member(position)) { raw |= bit }
+        return UIAccessibilityTraits(rawValue: raw)
     }
 
     public init() { members = 0 }

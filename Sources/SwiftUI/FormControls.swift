@@ -226,7 +226,7 @@ extension Toggle: LayoutView {
                     engine.invalidate()
                 }))
             }
-            return engine.accessibility.toggle(value, enabled: environment.isEnabled, in: rect) { label.render(in: labelRect) }
+            return engine.accessibility.toggle(control, isOn: value, enabled: environment.isEnabled, in: rect) { label.render(in: labelRect) }
         })
     }
 }
@@ -248,7 +248,7 @@ extension Slider: LayoutView {
             // docs/spec/UIKit/AccessibilityBasics.md, D2: the hosted slider is no element.
             slider.isAccessibilityElement = false
             engine.drawControl(slider, in: rect)
-            engine.accessibility.slider(slider, in: rect)
+            engine.accessibility.slider(slider, enabled: environment.isEnabled, in: rect)
             // The 37-point thumb keeps its size in a narrower slider: its travel is then negative.
             let inset: CGFloat = 18.5
             let offset = (rect.width - 2 * inset) * fraction

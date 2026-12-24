@@ -18,6 +18,8 @@ internal struct HostedElement {
     // A shape is an element only once a modifier reaches it.
     var latent = false
     var hidden = false
+    var modal = false
+    var disabled = false
     // A slider is its own element, so writes go to the view.
     var view: UIView?
 
@@ -48,20 +50,22 @@ internal struct HostedElement {
         if collecting { elements.append(element) }
     }
 
-    func text(_ content: String, in rect: CGRect) {
-        add(HostedElement(kind: .text, frame: rect, label: content, traits: .staticText, latent: content.isEmpty))
+    func text(_ content: String, enabled: Bool, in rect: CGRect) {
+        add(HostedElement(kind: .text, frame: rect, label: content, traits: .staticText, latent: content.isEmpty,
+                          disabled: !enabled))
     }
 
     func shape(in rect: CGRect) {
         add(HostedElement(kind: .shape, frame: rect, latent: true))
     }
 
-    // The default label of an image is not known; only a written one is listed.
+    // An image made from a `UIImage` has no label of its own.
     func image(in rect: CGRect) {
         add(HostedElement(kind: .image, frame: rect, traits: .image))
     }
 
-    func slider(_ view: UIView, in rect: CGRect) {
+    func slider(_ view: UIView, enabled: Bool, in rect: CGRect) {
+        if collecting && !enabled { view.accessibilityTraits = [.adjustable, .notEnabled] }
         add(HostedElement(kind: .slider, frame: rect, traits: .adjustable, view: view))
     }
 
@@ -70,26 +74,28 @@ internal struct HostedElement {
         let preferences = draw()
         guard isButton, collecting else { return preferences }
         let parts = elements[start...].filter(\.isListed)
-        if !enabled { unsupported("a disabled button") }
         if parts.count > 1 { unsupported("a button label of several elements") }
+        if parts.first?.kind == .image { unsupported("a button labelled by an image") }
         let frame = parts.first?.frame ?? rect
         let label = parts.first?.label
-        let kind: HostedElement.Kind = parts.first?.kind == .image && label == nil ? .image : .button
         elements.removeSubrange(start...)
-        add(HostedElement(kind: kind, frame: frame, label: label, traits: .button))
+        add(HostedElement(kind: .button, frame: frame, label: label, traits: enabled ? .button : [.button, .notEnabled]))
         return preferences
     }
 
-    func toggle(_ isOn: Bool, enabled: Bool, in rect: CGRect, _ draw: () -> Preferences) -> Preferences {
+    func toggle(_ control: UIView, isOn: Bool, enabled: Bool, in rect: CGRect, _ draw: () -> Preferences) -> Preferences {
         let start = elements.count
         let preferences = draw()
         guard collecting else { return preferences }
         let parts = elements[start...].filter(\.isListed)
-        if !enabled { unsupported("a disabled toggle") }
         if parts.count > 1 { unsupported("a toggle label of several elements") }
         elements.removeSubrange(start...)
-        add(HostedElement(kind: .toggle, frame: rect, label: parts.first?.label, value: isOn ? "1" : "0",
-                          traits: [.button, .toggleButton]))
+        var traits: UIAccessibilityTraits = [.button, .toggleButton]
+        if !enabled {
+            traits.formUnion(.notEnabled)
+            control.accessibilityTraits = traits
+        }
+        add(HostedElement(kind: .toggle, frame: rect, label: parts.first?.label, value: isOn ? "1" : "0", traits: traits))
         return preferences
     }
 
@@ -131,10 +137,17 @@ internal struct HostedElement {
         case .addTraits(let traits):
             let added = traits.uiTraits
             // A slider and a container drop added traits.
-            each { if $0.kind != .slider && $0.kind != .group { $0.traits.formUnion(added) } }
+            each {
+                guard $0.kind != .slider && $0.kind != .group else { return }
+                $0.traits.formUnion(added)
+                if traits.contains(.isModal) { $0.modal = true }
+            }
         case .removeTraits(let traits):
             let removed = traits.uiTraits
-            each { $0.traits.subtract(removed) }
+            each {
+                $0.traits.subtract(removed)
+                if traits.contains(.isModal) { $0.modal = false }
+            }
         case .hidden(let hidden):
             each { $0.hidden = hidden }
         case .element(let behavior):
@@ -151,28 +164,29 @@ internal struct HostedElement {
             for child in children { write(child) }
         }
         guard behavior == .combine else { return result }
-        let parts = children.filter(\.isListed)
-        let adjusts = parts.contains { $0.kind == .slider }
-        // Only toggles beside a slider are recorded.
-        if adjusts && parts.contains(where: { $0.kind != .slider && $0.kind != .toggle }) {
-            nashiUnimplemented("AccessibilityChildBehavior.combine of a slider with other content")
-        }
-        if adjusts && !parts.contains(where: { $0.kind == .toggle }) {
-            nashiUnimplemented("AccessibilityChildBehavior.combine of sliders")
-        }
-        if parts.contains(where: { $0.kind == .image && $0.label != nil }) {
-            nashiUnimplemented("AccessibilityChildBehavior.combine of a labelled image")
-        }
+        // A hidden child adds nothing, and neither does an image without a label.
+        let parts = children.filter { $0.isListed && !($0.kind == .image && $0.label == nil) }
+        if parts.contains(where: \.modal) { nashiUnimplemented("AccessibilityChildBehavior.combine of a modal element") }
+        let sliders = parts.filter { $0.kind == .slider }
+        if sliders.count > 1 { nashiUnimplemented("AccessibilityChildBehavior.combine of several sliders") }
         let controls = parts.filter { $0.kind == .button || $0.kind == .toggle }
-        let others = parts.filter { $0.kind != .button && $0.kind != .toggle && $0.kind != .image }
-        // Beside other content a control gives up its label, which becomes a custom action.
-        let labels = (others.isEmpty ? Array(controls.prefix(1)) : others).compactMap { $0.label ?? $0.view?.accessibilityLabel }
-        let values = parts.compactMap { $0.value ?? $0.view?.accessibilityValue }
+        let others = parts.filter { $0.kind != .button && $0.kind != .toggle }
+        func label(_ element: HostedElement) -> String? { element.label ?? element.view?.accessibilityLabel }
+        // A control beside labelled content gives up its label, which becomes a custom action.
+        var labels = others.compactMap(label)
+        if labels.isEmpty { labels = Array(controls.prefix(1)).compactMap(label) }
+        let valued = others.isEmpty ? Array(controls.prefix(1)) : parts
+        let values = valued.compactMap { $0.value ?? $0.view?.accessibilityValue }
         result.label = labels.isEmpty ? nil : labels.joined(separator: ", ")
         result.value = values.isEmpty ? nil : values.joined(separator: ", ")
-        for part in controls.isEmpty || adjusts ? others : controls { result.traits.formUnion(part.traits) }
-        // Beside a slider a toggle gives only the button trait.
-        if adjusts { result.traits.formUnion(.button) }
+        if !sliders.isEmpty {
+            result.traits = sliders[0].view?.accessibilityTraits ?? .adjustable
+            if !controls.isEmpty { result.traits.formUnion(.button) }
+        } else {
+            for part in controls.isEmpty ? others.filter({ $0.kind != .image }) : controls {
+                result.traits.formUnion(part.traits)
+            }
+        }
         return result
     }
 
@@ -190,15 +204,21 @@ internal struct HostedElement {
         }
         if let unknown { nashiUnimplemented("the accessibility elements of \(unknown)") }
         var listed: [(String?, String?, UInt64, CGRect)] = []
-        for element in elements {
-            write(element)
-            guard element.isListed else { continue }
-            if element.kind == .image && element.label == nil { nashiUnimplemented("the accessibility label of an Image") }
+        for element in elements { write(element) }
+        // A modal element is listed without its siblings.
+        var shown = elements.filter(\.isListed)
+        let modal = shown.filter(\.modal)
+        if modal.count > 1 { nashiUnimplemented("the accessibility elements beside several modal elements") }
+        if !modal.isEmpty { shown = modal }
+        for element in shown {
+            if element.disabled { nashiUnimplemented("the accessibility elements of a disabled Text") }
             if let view = element.view {
                 listed.append((view.accessibilityLabel, view.accessibilityValue, view.accessibilityTraits.rawValue,
                                element.frame))
             } else {
-                listed.append((element.label, element.value, element.traits.rawValue, element.frame))
+                // A toggle button without a value reads off.
+                let value = element.value ?? (element.traits.contains(.toggleButton) ? "0" : nil)
+                listed.append((element.label, value, element.traits.rawValue, element.frame))
             }
         }
         nashiSetHostedElements(host, listed)
