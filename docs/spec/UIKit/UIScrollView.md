@@ -164,13 +164,16 @@ the injected drag of the unit tests; no probe can touch (PROMPT.md §2.3a), and 
   the view is a `UIControl`
   (https://developer.apple.com/documentation/uikit/uiscrollview/touchesshouldcancel(in:)).
 
-The target delivers `touchesBegan` at once. The first move takes the finger for the nearest scroll view from the hit
-view outwards whose content with its adjusted insets exceeds its bounds along the move's longer axis. The content view
-then gets `touchesCancelled` and its recognizers lose the touch, unless `touchesShouldCancel(in:)` keeps it. The offset
+The target delivers `touchesBegan` at once. A finger scrolls once it is 10 points or more, in a straight line, from where
+it came down; this distance is Nashi's own choice, which no page or recording gives. At the first move that far, and only
+then, the finger is taken for the nearest scroll view from the hit view outwards whose content with its adjusted insets
+exceeds its bounds along the longer axis of the way come. A finger that no scroll view takes then stays with the content,
+wherever it goes. The content view of a taken finger `touchesCancelled` and its recognizers lose the touch, unless `touchesShouldCancel(in:)` keeps it. The offset
 follows the finger, with the way it had come included, and stops at the ends of the content.
 
 Not probed, and settled by recordings of XCUITest drags over a list and a plain scroll view with rows that log their
-touches: the distance a finger moves before it scrolls (drags of 1 to 30 points; the model takes any), the delay of
+touches: the distance a finger moves before it scrolls (drags of 1 to 30 points; the model takes 10), whether a finger is asked
+about again after it has moved that far, the delay of
 `touchesBegan` (`delaysContentTouches`), the rubber band past the ends and the deceleration after the lift (offsets
 sampled during and after; the model has neither), and which axis and scroll view take a diagonal or nested drag.
 

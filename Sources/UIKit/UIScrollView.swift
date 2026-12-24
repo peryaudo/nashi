@@ -114,6 +114,8 @@ open class UIScrollView: UIView {
         }
         return offset
     }
+    /// How far a finger comes, in points, before it scrolls. Nashi's own: no page or recording gives it.
+    internal static let draggingDistance: CGFloat = 10
     internal func canScroll(vertically: Bool) -> Bool {
         let inset = adjustedContentInset
         return vertically ? contentSize.height + inset.top + inset.bottom > bounds.height

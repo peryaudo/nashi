@@ -21,6 +21,8 @@ open class UITouch: NSObject {
     internal weak var scroller: UIScrollView?
     internal var scrollOffset = CGPoint.zero
     internal var followed: CGPoint?
+    /// The finger has come far enough for the scroll views to have been asked, which happens once.
+    internal var askedToScroll = false
     internal weak var hitView: UIView?
     internal weak var hitWindow: UIWindow?
     internal var count = 0

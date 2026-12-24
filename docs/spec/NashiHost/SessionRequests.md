@@ -232,7 +232,7 @@ further messages for those fingers are accepted and do nothing until it lifts th
 
 The fingers of all clients that are down are one multi-finger sequence: one `UIEvent` holds their touches. A `began`
 goes where a tap at that point would ([TouchEvents](../UIKit/TouchEvents.md)); it does nothing off the screen, while the
-app is not in the foreground, or on a view that already has a finger and whose `isMultipleTouchEnabled` is false. A drag
+app is not in the foreground, or on a view that already has a finger and whose `isMultipleTouchEnabled` is false. A drag of 10 points or more
 scrolls ([UIScrollView](../UIKit/UIScrollView.md#dragging)).
 
 A key going down types its text into the key window's focused `UIKeyInput` with `insertText(_:)`, as `nashi type`

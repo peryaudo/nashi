@@ -274,30 +274,53 @@ class LiveSessionTests(unittest.TestCase):
                          "row0 cancelled 200,150 from 200,150 of 1"]
             self.assertEqual(self.logged(session, 7), expected)
 
+            # A finger short of 10 points from where it came down is still a tap; at 10 the content loses it.
+            client.touch(Client.BEGAN, 0, 200, 150)
+            client.touch(Client.MOVED, 0, 200, 150.3)
+            client.touch(Client.MOVED, 0, 200, 159.9)
+            client.touch(Client.ENDED, 0, 200, 159.9)
+            expected += ["row0 began 200,150 from 200,150 of 1", "row0 moved 200,150 from 200,150 of 1",
+                         "row0 moved 200,159 from 200,150 of 1", "tapped",
+                         "row0 cancelled 200,159 from 200,150 of 1"]
+            self.assertEqual(self.logged(session, len(expected)), expected)
+            client.touch(Client.BEGAN, 0, 200, 150)
+            client.touch(Client.MOVED, 0, 200, 160)
+            client.touch(Client.ENDED, 0, 200, 160)
+            expected += ["row0 began 200,150 from 200,150 of 1", "row0 cancelled 200,160 from 200,150 of 1"]
+            self.assertEqual(self.logged(session, len(expected)), expected)
+            # A finger that set off across a list stays with the content, however far down it goes then.
+            client.touch(Client.BEGAN, 0, 200, 150)
+            client.touch(Client.MOVED, 0, 230, 150)
+            client.touch(Client.MOVED, 0, 230, 250)
+            client.touch(Client.CANCELLED, 0, 230, 250)
+            expected += ["row0 began 200,150 from 200,150 of 1", "row0 moved 230,150 from 200,150 of 1",
+                         "row0 moved 230,250 from 230,150 of 1", "row0 cancelled 230,250 from 230,150 of 1"]
+            self.assertEqual(self.logged(session, len(expected)), expected)
+
             # Several fingers, of one client and of another, are one sequence.
             client.touch(Client.BEGAN, 0, 100, 550)
             client.touch(Client.BEGAN, 1, 200, 550)
             second.touch(Client.BEGAN, 0, 300, 550)
             expected += ["pad began 100,550 from 100,550 of 1", "pad began 200,550 from 200,550 of 2",
                          "pad began 300,550 from 300,550 of 3"]
-            self.assertEqual(self.logged(session, 10), expected)
+            self.assertEqual(self.logged(session, len(expected)), expected)
             client.touch(Client.MOVED, 1, 210, 560)
             client.touch(Client.ENDED, 0, 100, 550)
             client.touch(Client.CANCELLED, 1, 210, 560)
             expected += ["pad moved 210,560 from 200,550 of 3", "pad ended 100,550 from 100,550 of 3",
                          "pad cancelled 210,560 from 200,550 of 2"]
-            self.assertEqual(self.logged(session, 13), expected)
+            self.assertEqual(self.logged(session, len(expected)), expected)
 
             # A client that goes away cancels its finger and no other.
             client.touch(Client.BEGAN, 7, 120, 550)
             expected += ["pad began 120,550 from 120,550 of 2"]
-            self.assertEqual(self.logged(session, 14), expected)
+            self.assertEqual(self.logged(session, len(expected)), expected)
             client.close()
             expected += ["pad cancelled 120,550 from 120,550 of 2"]
-            self.assertEqual(self.logged(session, 15), expected)
+            self.assertEqual(self.logged(session, len(expected)), expected)
             second.touch(Client.ENDED, 0, 300, 550)
             expected += ["pad ended 300,550 from 300,550 of 1"]
-            self.assertEqual(self.logged(session, 16), expected)
+            self.assertEqual(self.logged(session, len(expected)), expected)
 
             # A view that takes one finger at a time takes no second one.
             second.touch(Client.BEGAN, 0, 100, 690)
@@ -305,7 +328,7 @@ class LiveSessionTests(unittest.TestCase):
             second.touch(Client.ENDED, 1, 200, 690)
             second.touch(Client.ENDED, 0, 100, 690)
             expected += ["single began 100,690 from 100,690 of 1", "single ended 100,690 from 100,690 of 1"]
-            self.assertEqual(self.logged(session, 18), expected)
+            self.assertEqual(self.logged(session, len(expected)), expected)
 
             # Keys reach the focused input as typed text; keys up type nothing.
             second.key(True, "x")
@@ -315,7 +338,7 @@ class LiveSessionTests(unittest.TestCase):
                 second.key(True, text)
                 second.key(False, text)
             expected += ["insert a gives a", "insert é gives aé", "delete gives a"]
-            self.assertEqual(self.logged(session, 21), expected)
+            self.assertEqual(self.logged(session, len(expected)), expected)
 
     def test_a_slow_client_does_not_hold_the_app(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-slow-") as scratch:
@@ -413,7 +436,8 @@ class LiveSessionTests(unittest.TestCase):
             scrolled_to(-62.0)
             # A finger that stays presses the row under it.
             client.touch(Client.BEGAN, 0, 45, 123)
-            client.touch(Client.ENDED, 0, 45, 123)
+            client.touch(Client.MOVED, 0, 45, 123.3)
+            client.touch(Client.ENDED, 0, 45, 123.3)
             self.assertEqual(self.logged(session, 1), ["pressed 0"])
             client.touch(Client.BEGAN, 0, 45, 591)
             for y in range(551, 190, -40):

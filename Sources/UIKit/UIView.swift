@@ -1744,7 +1744,7 @@ open class UIWindow: UIView {
             }
             forgetRemovedView(of: touch)
         case .moved:
-            if touch.scroller == nil { beginScrolling(touch, with: event) }
+            if !touch.askedToScroll { beginScrolling(touch, with: event) }
             if let scroller = touch.scroller {
                 scroller.follow(touch)
             } else if touch.beganDelivered {
@@ -1770,7 +1770,8 @@ open class UIWindow: UIView {
     private func beginScrolling(_ touch: UITouch, with event: UIEvent) {
         guard let hit = touch.view else { return }
         let across = abs(touch.position.x - touch.start.x), along = abs(touch.position.y - touch.start.y)
-        guard across > 0 || along > 0 else { return }
+        guard hypot(across, along) >= UIScrollView.draggingDistance else { return }
+        touch.askedToScroll = true
         var cursor: UIView? = hit
         while let view = cursor {
             if let scroll = view as? UIScrollView, scroll.canScroll(vertically: along >= across),
