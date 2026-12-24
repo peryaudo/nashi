@@ -5,7 +5,7 @@ Spec memo for the modifiers that change how a `Text` is laid out and drawn: line
 kerning, underline, strikethrough and selection, with `multilineTextAlignment` as far as it now shows in a picture. Plain text, fonts and wrapping
 are in [Text](Text.md); proposals and frames in [Layout](Layout.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/TextModifiers.md).
 
-The oracle has not run for this area. Everything under "Documented behavior" comes from pages alone; everything under "Unspecified" is open.
+"Documented behavior" comes from pages. "Recorded answers" states what the public probes of the area show; where it differs from a page, it wins.
 
 ## Scope
 
@@ -87,95 +87,89 @@ S stands for `https://developer.apple.com/documentation/swiftui`, V for S/view, 
 - [Text](Text.md) records an earlier golden, `SwiftUI/Text/height_constraint`: a text in too little height for all lines keeps a two-line frame at a
   45-point offer. It belongs to the default truncation of D9 and D10.
 
-## Unspecified: confirm with a probe
+## Recorded answers
 
-Use the test fonts of `conformance/fonts` as [Text](Text.md) says, with a size whose line height is no whole number of pixels beside one that is.
-At most 80 public probes; one probe should answer several points.
+Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font's line height.
 
 ### Line limit
 
-- L1. A text of five lines (explicit breaks) and a wrapping text under `lineLimit(1)`, `(2)`, `(3)`, `(10)` and `nil`: height and width. Is the
-  height exactly `n` line heights with the pixel rounding of an `n`-line text, and is the width that of the widest visible line, the ellipsis line,
-  or the offered width?
-- L2. `lineLimit(0)` and `lineLimit(-1)`: one line, or none.
-- L3. An inner `lineLimit(nil)` inside an outer `lineLimit(1)`, and an inner 3 inside an outer 1: inner or outer wins. The environment value read
-  below each of `lineLimit(nil)`, `(0)`, `(2)`, `(2...4)`, `(2...)`, `(...4)` and `(2, reservesSpace: true)`: which number, and whether the lower
-  bound shows in `lineLimit` at all.
-- L4. Range forms: one, three and six lines under `2...4`, `3...` and `...2`; a narrow offer and a wide one. Does the lower bound add height to a
-  one-line text, also to an empty string; does it change the width.
-- L5. `reservesSpace` true and false with 1 line in 3, with 5 lines in 3, and with 0: height; the frame of a one-line text within the reserved height
-  (top, or centered), read from the text's first baseline against a neighbor.
-- L6. Order of modifiers: `lineLimit(2...4).lineLimit(1)` and the reverse; a range inside an outer plain limit and a plain limit inside a range.
-- L7. Reserved and ranged heights under `lineSpacing(10)`: is the spacing counted in the reserved lines.
+- L1. A limit counts shown lines of each text; a cut line ends in an ellipsis and the width is that of the kept text (`line_limit_explicit_lines`,
+  `line_limit_wrapping_text`, `line_limit_each_text`). A wrapped text is never wider than its proposal, though a line keeps its breaking space.
+- L2. 0 and -1 show one line (`line_limit_zero_and_negative`).
+- L3. The inner setting wins. The environment's `lineLimit` holds the upper bound as written, also 0 and -2: `nil` for `a...`, `b` for `...b`,
+  `a...b` and either `reservesSpace` form (`line_limit_environment_value`, `environment_written_values`). The lower bound is kept apart: an inner plain
+  limit leaves an outer lower bound standing (`line_limit_inner_wins`, `line_limit_range_order`).
+- L4-L5. A lower bound, and `reservesSpace: true`, give a non-empty text the height of that many lines, top aligned; the baselines are those of the
+  lines shown; an empty string keeps its 14 points (`line_limit_from_bound`, `line_limit_reserves_space`, `line_limit_reserved_baselines`,
+  `line_limit_range_empty_string`).
+- L7. The reserved height is `(n - 1) * (lh + leading) + lh`, with the font's leading also for a named font and without `lineSpacing`
+  (`line_limit_reserved_fractional_height`, `line_limit_reserved_with_spacing`).
 
 ### Line spacing
 
-- S1. 1, 2 and 4 lines with spacing 0, 7 and 10.5: height and whether rounding is per line or once for the total; no extra after the last line.
-- S2. `lineSpacing(-5)`: ignored as 0, or applied; the environment value read back.
-- S3. A wrapping text with spacing in a proposed height that fits `n` lines only with spacing 0: number of lines shown.
-- S4. A first- and last-baseline alignment of a two-line spaced text beside a one-line text.
+- S1-S3. The height is `n * lh + (n - 1) * s`, rounded up to a pixel once (`line_spacing_line_counts`, `line_spacing_rounding`); the lines a
+  proposed height holds are counted with it (`line_spacing_in_limited_height`).
+- S2. A negative spacing lays out as 0, though the environment keeps it (`line_spacing_negative`, `line_spacing_environment_value`; D7 says the value
+  is never negative).
+- S4. The last baseline includes the spacing (`line_spacing_baseline_alignment`).
 
-### Truncation and height
+### Truncation
 
-- T1. A long single word-run under `lineLimit(1)` with `head`, `middle`, `tail` at three widths: the frame width. Compare in the same probe with the
-  width of candidate strings (ellipsis plus a suffix, prefix plus ellipsis plus suffix, prefix plus ellipsis) by `verbatim:`. Is the width that of the
-  kept string, or the offered width?
-- T2. Which characters are kept: does tail truncation cut at a character or a word boundary, is the space before the ellipsis kept, how does
-  `middle` share the room between the two ends. Candidate widths as in T1, with glyphs of unequal advance (`i`, `W`).
-- T3. A multi-line text under `lineLimit(2)` with each of the three modes: which lines are cut (last only, or the first for `head`), and whether the
-  last line is filled by characters or by whole words.
-- T4. No line limit, a proposed height for 2 of 4 lines, and for less than 1 line: lines shown and frame. A height between `n` and `n+1` lines.
-  Widths too small for the ellipsis itself, and width 0.
-- T5. A text with explicit breaks under a limit below its line count, where each line fits: is an ellipsis added to the last shown line (width).
+- T1-T3. Text is cut at any character. `tail` keeps the longest prefix, `head` the longest suffix; `middle` gives the front what fits half the room
+  beside the ellipsis and the end what is left (`truncation_*_single_word`, `truncation_word_or_character`). The kept characters keep their kerning
+  with what followed them (`tightening_slightly_narrow`).
+- T4-T5. A proposed height shows the lines it holds, at least one; a width below the ellipsis clips to the width; lines left out add an ellipsis
+  to the last one shown also when it fits (`truncation_offered_height`, `truncation_narrow_widths`, `truncation_explicit_breaks`).
 
 ### Scaling
 
-- F1. `lineLimit(1)` with factor 0.5 at widths of 100%, 90%, 75%, 60%, 50% and 40% of the ideal width: frame width and height. Candidates: the
-  height shrinks with the font, or stays that of the full font; the factor is continuous or in steps; the baseline moves.
-- F2. Without a line limit, at a width that wraps and a height for one line: wrap first or scale first. With `lineLimit(2)`, the same.
-- F3. Factor 1, above 1, 0 and negative: the frame against no modifier.
-- F4. Two texts in an `HStack` with one scalable: which one gives way.
-- F5. `fixedSize()` with a factor in a narrow frame: no scaling is expected.
-- F6. Whether text tightens before it scales or truncates with `allowsTightening` at its default: a width a little below the ideal (1 to 3 points),
-  with no factor: cut off with an ellipsis, or squeezed into the width.
+- F1-F2. A text that would be cut is set in the largest size, in quarter points from the font's size down to the factor's, at which nothing is cut
+  within the limit and the proposed height; where none fits, in the factor's size, cut. The whole layout, height and baselines included, is that of
+  the smaller size (`scale_factor_widths`, `scale_factor_proportional_font`, `scale_factor_two_lines`, `scale_factor_without_limit`,
+  `scale_factor_baseline`).
+- F3. The environment takes a factor above 1 or not above 0 as 1 (`scale_factor_environment_value`, `scale_factor_out_of_range`).
+- F4. A horizontal stack places such a text under the proposal it was sized with (`scale_factor_in_row`).
+- F6. Text does not tighten at the default (`tightening_slightly_narrow`).
 
 ### Fixed size
 
-- X1. A long text in `frame(width: 100, height: 20)` under `fixedSize()`, `fixedSize(horizontal: true, vertical: false)`, `(false, true)` and
-  `(false, false)`: frames of the text and of the frame.
-- X2. `fixedSize` with `lineLimit(2)`, with `lineLimit(3, reservesSpace: true)` and in an `HStack` with a flexible color.
-- X3. `fixedSize` on a `VStack` of texts and on a color: the ideal size of a non-text child (only as a control for the general modifier).
+- X1-X3. A fixed axis is proposed no size; the view keeps its ideal size and is aligned in the frame around it; no scaling happens (`fixed_size_*`).
 
 ### Case
 
-- C1. Mixed-case strings and `ß`, `ﬁ`, Turkish `i` with `\.locale` `tr`, Greek with final sigma: width against the converted string by
-  `verbatim:`. Does the environment locale decide the mapping.
-- C2. `textCase` on `verbatim:`, on a `String`, on a key with an interpolated value: whether all are converted, including the argument.
-- C3. An inner `textCase(nil)` inside an outer `.uppercase`: the inner wins or not. The default read from the environment in a plain view and in a
-  list section header (where a control may set its own).
+- C1-C3. The environment's locale decides the mapping, for every source of a string, arguments included; an inner `textCase(nil)` wins; a list
+  section header reads `nil` (`text_case_*`).
 
 ### Kerning
 
-- K1. Widths of `n` characters with `k` = -3, 0, 3, 10: does the width change by `n * k` or `(n - 1) * k`; a single character; an empty string;
-  height. Also a two-line text: each line.
-- K2. `Text.kerning(a)` inside `View.kerning(b)`: which wins. Two kernings on one `Text` and two on a view: which wins.
-- K3. Wrapping under kerning: the width at which the second word moves down.
-- K4. `kerning(0)` against no modifier for a pair the font kerns (`AV`), in both test fonts.
+- K1-K4. `k` is added after every character, the last one too; the width is not below 0; the height stays. The first of two settings on one `Text`
+  wins, a `Text` over a view, and the inner view over the outer. `kerning(0)` leaves the font's pairs (`kerning_*`).
 
 ### Underline, strikethrough and alignment
 
-- U1. Frames with and without each line, each pattern and a color, over one and several lines: equal or not (also a font with a large descender).
-- U2. `Text.underline()` inside `.underline(false)` of a view and the reverse; `isActive: false` on the `Text`: which is drawn (public rendering, as
-  far as a probe may sample it under PROMPT.md §7.1).
-- A1. Three lines under the three alignments with `lineLimit(2)` and truncation: frames equal, as [Text](Text.md) M1 records without a limit.
+- U1. Neither changes a frame (`underline_*_frames`, `strikethrough_*_frames`).
+- U2. A `Text`'s own setting wins over the views', the inner view over the outer (`underline_precedence`, `strikethrough_precedence`).
+- Where they are drawn, for LiberationSans (`underline_drawn_place`, `strikethrough_drawn_place`, `alignment_of_underlined_line`): both are as thick
+  as the font's underline rounded up to a pixel and run along each line without its trailing spaces. The underline's top is below the baseline by the
+  font's underline position and half the thickness, rounded up to a pixel. The strikethrough is centered half the x-height above the baseline.
+- A1. The alignments give equal frames (`alignment_with_spacing`, `alignment_with_truncation`).
 
-### Selection
+### Selection and values
 
-- V1. A text under each of the two selectability values: frame, structural snapshot (whether a UIKit view or interaction appears below the hosting
-  view), and `allowsSelection` of `EnabledTextSelectability` and `DisabledTextSelectability`.
+- V1. Selectability changes no frame and no view below the hosting view; `allowsSelection` is true for the enabled and false for the disabled type
+  (`selection_*`).
+- E1. The defaults are `nil`, 0, 1, `tail` and `nil` (`environment_default_values`).
 
-### Values
+## Not probed
 
-These are to be recorded whole.
-
-- E1. The defaults of a fresh and of a mounted `EnvironmentValues`: `lineLimit`, `lineSpacing`, `minimumScaleFactor`, `truncationMode`, `textCase`.
+- A limit below a lower bound on a text with more lines than the limit: the target shows the limit's lines and reserves the lower bound's height.
+  A probe would record the lines drawn under `lineLimit(1).lineLimit(2...4)`, read from the baselines.
+- `reservesSpace: false` after an outer lower bound, and `...b` after one: the target leaves the lower bound.
+- A reserved height under a proposed height smaller than it: the target keeps the reserved height.
+- A word wider than the line under a scale factor and no line limit: the target takes a size at which it breaks inside the word.
+- Kerning under a scale factor (the target does not scale it), and kerning of a ligature font.
+- Head and middle truncation where the cut paragraph fits and only later paragraphs are left out.
+- The strokes of the dashed and dotted patterns (the target takes dashes of three and gaps of one line thickness), and the places of both lines in
+  other fonts and sizes, the system font among them.
+- The accessibility label of a text under `textCase`: the target reads the text as written.
+- Non-finite spacing and kerning: the target takes 0.

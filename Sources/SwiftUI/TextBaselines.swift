@@ -21,10 +21,10 @@ internal struct TextBaselines {
 
     /// A text's baselines: the ascender to the nearest pixel below the top of its line, which is
     /// the line steps before it rounded up to a pixel.
-    init?(lines: Int, font: UIFont, scale: CGFloat) {
+    init?(lines: Int, font: UIFont, scale: CGFloat, spacing: CGFloat = 0) {
         guard lines > 0 else { return nil }
         first = (font.ascender * scale).rounded() / scale
-        last = (CGFloat(lines - 1) * lineStep(font) * scale).rounded(.up) / scale + first
+        last = (CGFloat(lines - 1) * (lineStep(font) + spacing) * scale).rounded(.up) / scale + first
     }
 
     /// A container has the topmost first baseline and the bottommost last one of its children.

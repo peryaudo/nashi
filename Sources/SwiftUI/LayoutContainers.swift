@@ -156,7 +156,7 @@ internal enum dividerAxis {
         var offer = rect.size
         if axis == true, proposal.height < offer.height { offer.height = proposal.height }
         if axis == false, proposal.width < offer.width { offer.width = proposal.width }
-        let (answers, offers, _) = sizes(offer)
+        let (answers, offers, _) = stackAnswers(sizes, offer: offer, rect: rect, proposal: proposal, horizontal: axis == true)
         var preferences: Preferences = [:]
         for (index, frame) in frames(answers, in: rect).enumerated() {
             merge(&preferences, children[index].render(in: frame, proposal: offers[index]))

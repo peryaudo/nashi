@@ -461,20 +461,21 @@ internal struct SafeArea {
             let content = text.resolvedContent(in: environment)
             let resolved = text.resolvedFont(in: environment)
             let color = environment.isButtonLabel && text.foreground == nil && environment.foregroundPaint == nil ? environment.textColor(own: nil, inList: isBuildingList) : environment.textMaskColor(own: text.foreground)
+            let modifiers = TextLayoutModifiers(text, in: environment)
             var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
-                             alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
-            }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect, _ in
+                             alignment: environment.multilineTextAlignment, direction: environment.layoutDirection, modifiers: modifiers)
+            }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect, proposal in
                 guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 self.accessibility.text(content, enabled: environment.isEnabled, in: rect)
                 let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
-                if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment) {
+                if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment, proposal: proposal, modifiers: modifiers) {
                     if let painted = environment.paintedText(image, own: text.foreground, visible: visible, mapping: rect) { self.drawImage(painted, in: visible) }
                 }
                 return [:]
             })
-            layout.baselines = { Text.baselines(content, font: resolved.font, face: resolved.face, proposal: $0, alignment: environment.multilineTextAlignment, direction: environment.layoutDirection) }
+            layout.baselines = { Text.baselines(content, font: resolved.font, face: resolved.face, proposal: $0, alignment: environment.multilineTextAlignment, direction: environment.layoutDirection, modifiers: modifiers) }
             return layout
         }
         if let shape = view as? any Shape {

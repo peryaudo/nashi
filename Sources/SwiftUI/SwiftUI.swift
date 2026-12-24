@@ -982,6 +982,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
     @usableFromInline internal var styling = TextStyling()
     @usableFromInline internal var weight: Font.Weight? = nil
     @usableFromInline internal var foreground: ForegroundPaint? = nil
+    @usableFromInline internal var own = OwnTextModifiers()
     @_disfavoredOverload public init<S>(_ content: S) where S: StringProtocol { self.init(verbatim: String(content)) }
     internal var resource: LocalizedStringResource? = nil
     internal init(resource: LocalizedStringResource) {

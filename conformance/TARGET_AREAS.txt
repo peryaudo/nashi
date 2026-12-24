@@ -157,6 +157,7 @@ SwiftData/Store
 SwiftUI/AppScene
 UIKit/UIImageView
 SwiftUI/Text
+SwiftUI/TextModifiers
 SwiftUI/SystemFont
 SwiftData/Query
 SwiftUI/Controls

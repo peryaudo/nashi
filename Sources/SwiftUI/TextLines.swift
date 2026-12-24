@@ -17,8 +17,8 @@ internal struct TextLineStack {
     let step: CGFloat
 
     /// Nil for a font whose lines have no finite, positive height.
-    init?(font: UIFont) {
-        (lineHeight, step) = (font.lineHeight, lineStep(font))
+    init?(font: UIFont, spacing: CGFloat = 0) {
+        (lineHeight, step) = (font.lineHeight, lineStep(font) + spacing)
         guard lineHeight.isFinite, lineHeight > 0, step.isFinite, step > 0 else { return nil }
     }
 
@@ -34,43 +34,51 @@ internal struct TextLineStack {
 
 /// Ends the last of `count` shown lines in an ellipsis when lines are left out, and says whether it did.
 @MainActor internal func cutLastLine(of count: Int, lines: inout [String], widths: inout [(full: CGFloat, visible: CGFloat)],
-                                     rests: [Substring], limit: CGFloat, width: (String) -> CGFloat) -> Bool {
+                                     rests: [Substring], mode: Text.TruncationMode = .tail,
+                                     limit: CGFloat, width: (String) -> CGFloat) -> Bool {
     guard count < widths.count else { return false }
-    lines[count - 1] = truncatedTail(rests[count - 1], limit: limit, width: width)
-    let cut = width(lines[count - 1])
+    let (line, cut) = truncatedLine(rests[count - 1], mode: mode, limit: limit, width: width)
+    lines[count - 1] = line
     widths[count - 1] = (cut, cut)
     return true
 }
 
 /// The last line of a text that lines are cut from: the rest of its paragraph from the line's start,
 /// cut at any character to end in an ellipsis within `limit`
-/// (SwiftUI/CustomFonts/wrapped_text_cut_by_height). The search measures no more than a few times
+/// (SwiftUI/CustomFonts/wrapped_text_cut_by_height), and its width. The kept characters are as wide
+/// as before the cut, kerned against what followed them
+/// (SwiftUI/TextModifiers/tightening_slightly_narrow). The search measures no more than a few times
 /// what fits on the line, however long the paragraph.
-@MainActor private func truncatedTail(_ rest: Substring, limit: CGFloat, width: (String) -> CGFloat) -> String {
-    func cut(at end: String.Index) -> String {
+@MainActor internal func truncatedTail(_ rest: Substring, limit: CGFloat, width: (String) -> CGFloat) -> (String, CGFloat) {
+    let ellipsis = width("\u{2026}")
+    func cut(at end: String.Index) -> (String, CGFloat) {
         var kept = rest[..<end]
         while kept.last?.isWhitespace == true { kept.removeLast() }
-        return kept + "\u{2026}"
+        let line = String(kept + "\u{2026}")
+        guard kept.endIndex < rest.endIndex else { return (line, width(line)) }
+        let next = String(rest[kept.endIndex])
+        return (line, width(kept + next) - width(next) + ellipsis)
     }
     var fitting = rest.startIndex, stride = 1
     var over: String.Index?
     while over == nil && fitting < rest.endIndex {
         let next = rest.index(fitting, offsetBy: stride, limitedBy: rest.endIndex) ?? rest.endIndex
-        if width(cut(at: next)) > limit { over = next } else { (fitting, stride) = (next, stride * 2) }
+        if cut(at: next).1 > limit { over = next } else { (fitting, stride) = (next, stride * 2) }
     }
     var span = over.map { rest.distance(from: fitting, to: $0) } ?? 0
     while span > 1 {
         let half = span / 2
         let middle = rest.index(fitting, offsetBy: half)
-        if width(cut(at: middle)) <= limit { (fitting, span) = (middle, span - half) } else { span = half }
+        if cut(at: middle).1 <= limit { (fitting, span) = (middle, span - half) } else { span = half }
     }
     return cut(at: fitting)
 }
 
 extension Text {
     @MainActor internal static func baselines(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
-                                              alignment: TextAlignment, direction: LayoutDirection) -> TextBaselines? {
-        let lines = layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction).lines
-        return TextBaselines(lines: lines.count, font: font, scale: UIScreen.main.scale)
+                                              alignment: TextAlignment, direction: LayoutDirection,
+                                              modifiers: TextLayoutModifiers = .init()) -> TextBaselines? {
+        let laid = layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction, modifiers: modifiers)
+        return TextBaselines(lines: laid.lines.count, font: laid.font, scale: UIScreen.main.scale, spacing: modifiers.spacing)
     }
 }

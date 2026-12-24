@@ -3380,6 +3380,102 @@ precondition(germanSize.width > englishSize.width)
             self.assertNotEqual(stopped.returncode, 0)
             self.assertIn("View.onSubmit(of:_:)", stopped.stderr)
 
+    def test_swiftui_text_modifiers_in_the_picture_of_a_session(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-text-picture-") as scratch:
+            executable = Path(scratch) / "text-picture"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITextPicture.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("install", "text-picture", executable)
+            session = command("run", "text-picture").strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                time.sleep(2)
+                image = Path(scratch) / "text.png"
+                command("screenshot", "-o", str(image))
+            finally:
+                os.kill(pid, signal.SIGKILL)
+            pixel = png_pixels(image.read_bytes())
+
+            def found(row, matches):
+                """The pixels of a row that match, as (column, row) in points from its top left corner."""
+                return [(column / 3, line / 3)
+                        for line in range(360)
+                        for column in range(1200)
+                        if matches(pixel(column, (row + 1) * 360 + line))]
+
+            def bands(points):
+                """The runs of rows that hold a point, each as its first row and the row after its last."""
+                result = []
+                for row in sorted({round(y * 3) for _, y in points}):
+                    if result and row == result[-1][1]:
+                        result[-1][1] = row + 1
+                    else:
+                        result.append([row, row + 1])
+                return [(first / 3, end / 3) for first, end in result]
+
+            def ink(color):
+                return max(color[:3]) < 100
+
+            def red(color):
+                return color[0] > 200 and color[1] < 100 and color[2] < 100
+
+            def blue(color):
+                return color[2] > 200 and color[0] < 100
+
+            def extent(points):
+                xs = [x for x, _ in points]
+                return min(xs), max(xs) + 1 / 3
+
+            # A 40 point line of the system font is about 48 points high, its baseline 38 points down.
+            for name, row, color, low, high in (("underline", 0, red, 39, 47), ("strikethrough", 1, blue, 22, 32)):
+                with self.subTest(name):
+                    drawn = found(row, color)
+                    (band,) = bands(drawn)
+                    self.assertTrue(low <= band[0] < band[1] <= high and 2 <= band[1] - band[0] <= 4, band)
+                    words = found(row, ink)
+                    self.assertGreater(len(words), 100)
+                    # The line runs under the words from their start to their end.
+                    self.assertAlmostEqual(extent(drawn)[0], extent(words)[0], delta=5)
+                    self.assertAlmostEqual(extent(drawn)[1], extent(words)[1], delta=5)
+            with self.subTest("two of three lines, apart by the spacing"):
+                first, second = bands(found(2, ink))
+                self.assertTrue(first[1] <= 48 and 68 <= second[0] and second[1] <= 116, (first, second))
+            with self.subTest("trailing lines, each underlined"):
+                drawn = found(3, red)
+                first, second = bands(drawn)
+                upper, lower = (extent([(x, y) for x, y in drawn if top <= y < end]) for top, end in (first, second))
+                self.assertAlmostEqual(second[0] - first[0], 48, delta=1)
+                self.assertGreater(upper[0] - lower[0], 100)
+                self.assertAlmostEqual(upper[1], lower[1], delta=1)
+            with self.subTest("a cut line"):
+                points = found(4, ink)
+                left, right = extent(points)
+                self.assertTrue(left < 5 and 100 < right <= 150, (left, right))
+                self.assertTrue(all(y < 48 for _, y in points))
+                # The last thing drawn is the ellipsis, low on the line.
+                last = [y for x, y in points if x > right - 3]
+                self.assertTrue(min(last) > 28 and max(last) < 40, (min(last), max(last)))
+            with self.subTest("a scaled line"):
+                points = found(5, ink)
+                left, right = extent(points)
+                self.assertTrue(left < 5 and 140 < right <= 150, (left, right))
+                self.assertLess(max(y for _, y in points), 25)
+
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:
             executable = Path(scratch) / "shape-drawing"

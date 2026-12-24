@@ -20,6 +20,8 @@ declaration on the target unless it says "declared". Pages are under https://dev
 - Negative or non-finite arguments beyond what the memo's questions name.
 - Widths in the system font: judged by the tolerance of `SystemFont/` ([SystemFont](../UIKit/SystemFont.md)).
 - Single pixels of lines and glyphs beyond PROMPT.md §7.6.
+- The dot and dash patterns' stroke lengths, which no source gives.
+- The modifiers on texts the system draws itself: navigation and tab titles and the labels of pickers and search fields.
 
 The general text gaps are in [Text](Text.md); its entries on truncation, line limits, scaling, fixed size, case, kerning, underline and
 strikethrough are taken up by this area.
