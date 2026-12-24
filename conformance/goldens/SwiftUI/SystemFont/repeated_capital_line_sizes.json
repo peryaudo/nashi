@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/SystemFont/repeated_capital_line_sizes",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "large": [115.0, 402.666667, 172.0, 40.666667],
+        "medium": [116.666667, 463.333333, 168.666667, 36.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32a22e6a3f6a263b1af3f9de0f0df792f5a92d4618a053628a8a16d0573ebbfc"
+}
