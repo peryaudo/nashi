@@ -908,10 +908,10 @@ public class ModelContext: Equatable {
 
     public func save() throws {
         let changed = hasChanges
-        let repeats = deletedModelsArray.isEmpty ? 2 : 1
+        let deleted = Set(deletedModelsArray.map(\.persistentModelID.token))
         let updatesOnly = insertedModelsArray.isEmpty && deletedModelsArray.isEmpty
         try commit()
-        if changed { QueryChange.post(self, repeats: repeats, committed: true, updatesOnly: updatesOnly) }
+        if changed { QueryChange.post(self, repeats: 2, deleted: deleted, committed: true, updatesOnly: updatesOnly) }
     }
 
     public func rollback() {

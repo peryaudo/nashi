@@ -145,9 +145,11 @@ private enum QueryContextKey: EnvironmentKey {
 
 internal enum QueryChange {
     static let notification = Notification.Name("NashiSwiftData.QueryChange")
-    static func post(_ context: ModelContext, repeats: Int = 1, committed: Bool = false, updatesOnly: Bool = false) {
+    static func post(_ context: ModelContext, repeats: Int = 1, deleted: Set<UUID> = [], committed: Bool = false,
+                     updatesOnly: Bool = false) {
         NotificationCenter.default.post(name: notification, object: context,
-                                        userInfo: ["repeats": repeats, "committed": committed, "updatesOnly": updatesOnly])
+                                        userInfo: ["repeats": repeats, "deleted": deleted, "committed": committed,
+                                                   "updatesOnly": updatesOnly])
     }
 }
 
@@ -157,6 +159,7 @@ private final class QueryStorage<Element: PersistentModel>: ExternalMountStorage
     var error: (any Error)?
     private let lock = NSLock()
     private var refreshes = 0
+    private var fetched: Set<UUID> = []
     private var didFetch = false
     private var observedOrChanged = false
     private var observer: NSObjectProtocol?
@@ -167,8 +170,12 @@ private final class QueryStorage<Element: PersistentModel>: ExternalMountStorage
             guard let self, let source = note.object as? ModelContext, let context = self.context,
                   source.container === context.container,
                   source === context || note.userInfo?["committed"] as? Bool == true else { return }
-            let repeats = note.userInfo?["repeats"] as? Int ?? 1
+            var repeats = note.userInfo?["repeats"] as? Int ?? 1
+            let deleted = note.userInfo?["deleted"] as? Set<UUID> ?? []
             self.lock.withLock {
+                // A save that deletes adds the second evaluation only if a fetched model survives it
+                // (Query/delete_visible, ContainersAndQueries/animation_query_delete).
+                if !deleted.isEmpty && self.fetched.isSubset(of: deleted) { repeats = 1 }
                 let unreadUpdate = source === context && note.userInfo?["updatesOnly"] as? Bool == true && !self.observedOrChanged
                 self.refreshes = max(self.refreshes, unreadUpdate ? 0 : repeats - 1)
                 if note.userInfo?["committed"] as? Bool == true { self.observedOrChanged = false }
@@ -192,13 +199,14 @@ private final class QueryStorage<Element: PersistentModel>: ExternalMountStorage
     func fetch(_ descriptor: FetchDescriptor<Element>, sort: (([Element]) -> [Element])?) {
         guard let context else { return }
         do {
-            let fetched = try context.fetch(descriptor)
-            let next = sort?(fetched) ?? fetched
+            let matches = try context.fetch(descriptor)
+            let next = sort?(matches) ?? matches
             if didFetch && results.map(ObjectIdentifier.init) != next.map(ObjectIdentifier.init) {
                 observedChange()
             }
             didFetch = true
             results = next
+            lock.withLock { self.fetched = Set(next.map(\.persistentModelID.token)) }
             error = nil
         }
         catch { self.error = error }

@@ -109,7 +109,8 @@ The following answers refer to the public goldens in `SwiftData/Query` by probe 
 - Q9: `insert_matching` evaluates once after insertion and twice more after saving, with unchanged results on the latter evaluations.
 - Q10: `insert_excluded` evaluates once despite unchanged membership.
 - Q11: `insert_coalescing` evaluates once for three inserts, and `insert_transaction` evaluates twice for the transaction.
-- Q12: `delete_visible` removes the model before saving, with one evaluation at deletion and one at save.
+- Q12: `delete_visible` removes the model before saving, with one evaluation at deletion and one at save. A query with rows left is
+  evaluated twice at the save ([ContainersAndQueries](ContainersAndQueries.md#oracle-observations)).
 - Q13: `property_enters`, `property_leaves`, and `property_reorders` evaluate once with altered membership or ordering before save, then twice with the same results after save.
 - Q14: `property_read` and `property_equal` evaluate twice after the write and twice after save. `property_unread` evaluates once after each.
 - Q15: `rollback_insert` and `rollback_delete` each show the pending change on the next turn and reverse it on rollback with one more evaluation.

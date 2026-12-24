@@ -26,8 +26,8 @@ in `api-docs/SwiftData.json` gives the declaration's page.
 
 - The context that `modelContainer(for:)` puts into the environment is the container's `mainContext`, as `modelContainer(_:)` does
   (public probe `SwiftData/Query/context_identity`). The page of the form with types says "a new context".
-- A container is made when the modifier's view or scene is first evaluated, and `onSetup` runs then, before the content is evaluated.
-  After a failure the environment is left as it was.
+- A container is made when the modifier's view or scene is first evaluated, so the content's first evaluation already has its context.
+  `onSetup` runs afterwards, in a task of the main actor.
 - `Schema(versionedSchema:)` is the schema of the schema's `models` with its `versionIdentifier`.
 - An `animation` or a `transaction` changes nothing: the target draws no animation (`withAnimation` only runs its body).
 
@@ -39,7 +39,7 @@ a versioned schema, the `@Query` forms with filter, sort, order and animation, a
 
 ## Probes
 
-The public set is in `conformance/probes/SwiftData/ContainersAndQueries`; none has a golden yet, so nothing below is an observation.
+The public set is in `conformance/probes/SwiftData/ContainersAndQueries`.
 
 | Probes | Question |
 |---|---|
@@ -55,6 +55,21 @@ The holdout set samples the same behaviors with other data; see `conformance/hol
 The probes that use the default store on disk (`container_types_damaged_store`, `versioned_schema_default_store`,
 `several_types_without_configuration`) move its files aside first and put them back, so that no other probe of the process sees them. The
 damaged file is the input that `SwiftData/StoreOnDisk/damaged_file` observed to throw.
+
+## Oracle observations
+
+The answers refer to the public goldens of the area.
+
+- The environment of `modelContainer(for:)` holds the new container's `mainContext`, with autosave on unless `isAutosaveEnabled` is false,
+  and `onSetup` receives that container (`container_types_single_context`, `_pair_context`, `_autosave_disabled`).
+- `onSetup` is called once, after the content's first `body` and `onAppear` (`container_types_setup_order`). Other types given later keep
+  the first container (`container_types_changed_later`).
+- For a store that cannot be opened, `onSetup` gets `loadIssueModelContainer`, and the environment is not that container's: its schema has
+  no entity (`container_types_damaged_store`).
+- An animated query gives the results and the `body` counts of a plain one after an insert, a delete and a save of another context
+  (`animation_query_*`).
+- After a save that deletes, a query with surviving rows is evaluated twice more (`animation_query_delete`), and one left empty once more
+  (`SwiftData/Query/delete_visible`).
 
 ## Not probed
 

@@ -81,7 +81,8 @@ private struct ContainerRequest {
             container.mainContext.autosaveEnabled = request.autosave
             context = container.mainContext
         }
-        request.onSetup(result)
+        // The report follows the content's appearance (ContainersAndQueries/container_types_setup_order).
+        Task { request.onSetup(result) }
         return context
     }
 }
