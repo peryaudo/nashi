@@ -25,13 +25,21 @@ internal enum CurrentTransaction {
         first.animation == second.animation && first.disablesAnimations == second.disablesAnimations
     }
 
+    /// Called before a state is written: what waits to be drawn in another transaction is drawn first,
+    /// so that the write does not join it.
+    static func willWrite() {
+        if Thread.isMainThread { flush(before: value) }
+    }
+
     /// Draws the changes that were not made in `transaction`, before others are made in it.
     static func flush(before transaction: Transaction) {
         MainActor.assumeIsolated {
             let engines = changed
             changed = []
             for case let engine? in engines.map(\.engine) {
-                if engine.changePending && !same(engine.animation.pending, transaction) { engine.host?.window?.layoutIfNeeded() }
+                if engine.changePending && !engine.isRendering && !same(engine.animation.pending, transaction) {
+                    engine.host?.window?.layoutIfNeeded()
+                }
                 // One that could not draw now, as during its own pass, is drawn by a later one.
                 if engine.changePending { watch(engine) }
             }

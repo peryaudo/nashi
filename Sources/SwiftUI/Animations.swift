@@ -10,7 +10,6 @@ internal import NashiRuntime
 @frozen public struct Animation: CustomDebugStringConvertible, CustomReflectable, CustomStringConvertible, Equatable, Hashable, Sendable {
     @usableFromInline internal indirect enum Curve: Hashable, Sendable {
         case standard
-        case linear(TimeInterval)
         case bezier(Double, Double, Double, Double, TimeInterval)
         /// A spring that keeps its velocity: response, damping fraction, blend duration.
         case spring(Double, Double, Double)
@@ -26,7 +25,7 @@ internal import NashiRuntime
 
     public static var `default`: Animation { Animation(curve: .standard) }
     public static var linear: Animation { linear(duration: 0.35) }
-    public static func linear(duration: TimeInterval) -> Animation { Animation(curve: .linear(duration)) }
+    public static func linear(duration: TimeInterval) -> Animation { timingCurve(0, 0, 1, 1, duration: duration) }
     public static var easeIn: Animation { easeIn(duration: 0.35) }
     public static func easeIn(duration: TimeInterval) -> Animation { timingCurve(0.42, 0, 1, 1, duration: duration) }
     public static var easeOut: Animation { easeOut(duration: 0.35) }
@@ -114,11 +113,13 @@ private struct RepeatState {
     var start: TimeInterval = 0
 }
 
-// The step of a persistent spring and the speed and acceleration below which it is at rest, both
+// The step of a persistent spring, the most one call integrates, and when it is at rest, all
 // found from the recorded values: docs/spec/SwiftUI/Animations.md, "Springs on the target".
 private let springStep = 1.0 / 300
+private let springCallLimit = 1.0
 private let restSquared = 0.06 * 0.06
-private let springStepLimit = 300 * 3600
+private let restShare = 0.01
+private let restDistanceSquared = 1e-6 * 1e-6
 
 private extension Animation.Curve {
     var isPersistentSpring: Bool {
@@ -134,9 +135,6 @@ private extension Animation.Curve {
             return Self.springValue(value, response: 0.5, fraction: 1, time: time, context: &context, depth: depth)
         case .spring(let response, let fraction, _):
             return Self.springValue(value, response: response, fraction: fraction, time: time, context: &context, depth: depth)
-        case .linear(let duration):
-            guard let progress = Self.progress(time, duration: duration) else { return nil }
-            return value.scaled(progress)
         case .bezier(let x1, let y1, let x2, let y2, let duration):
             guard (0...1).contains(x1), (0...1).contains(x2), y1.isFinite, y2.isFinite else {
                 nashiUnimplemented("Animation.timingCurve(_:_:_:_:duration:) with these control points")
@@ -221,19 +219,17 @@ private extension Animation.Curve {
         var state = context.state.slots[depth] as? SpringState<V> ?? SpringState<V>()
         if time < state.time { state = SpringState() }
         func acceleration() -> V { (value - state.position).scaled(stiffness) - state.velocity.scaled(damping) }
-        var steps = 0
-        while state.time + springStep < time {
-            let change = acceleration()
-            // Nothing moves any more: the rest of the time changes nothing.
-            if change.magnitudeSquared < 1e-24 && state.velocity.magnitudeSquared < 1e-24 { state.time = time; break }
-            steps += 1
-            guard steps <= springStepLimit else { nashiUnimplemented("Animation.spring more than an hour from its start") }
+        let end = min(time, state.time + springCallLimit)
+        while state.time + springStep < end {
             state.time += springStep
-            state.velocity += change.scaled(springStep)
+            state.velocity += acceleration().scaled(springStep)
             state.position += state.velocity.scaled(springStep)
         }
         context.state.slots[depth] = state
-        if state.velocity.magnitudeSquared <= restSquared && acceleration().magnitudeSquared <= restSquared { return nil }
+        // A spring whose value is zero, as after a change there and back, rests by its distance alone.
+        let near = max(restShare * restShare * value.magnitudeSquared, restDistanceSquared)
+        if state.velocity.magnitudeSquared <= restSquared && acceleration().magnitudeSquared <= restSquared
+            && (value - state.position).magnitudeSquared <= near { return nil }
         return state.position
     }
 }

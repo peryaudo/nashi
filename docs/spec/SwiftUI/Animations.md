@@ -133,7 +133,8 @@ The questions the documentation left open (U1 to U14), and what the simulator an
 - U8. Control points outside 0...1 in y give values outside 0...1 (`curve_timing_outside_unit`).
 - U9. Equal calls are equal; `easeIn` equals `timingCurve(0.42, 0, 1, 1)` and each curve without a duration equals the one of 0.35 s; `smooth`, `snappy` and `bouncy`
   equal the springs of D19; `delay(0)` and `speed(1)` differ from the plain animation; the order of modifiers matters (`equality_curves`, `equality_springs`,
-  `equality_modifiers`, `custom_identity`).
+  `equality_modifiers`, `custom_identity`). `linear` equals `timingCurve(0, 0, 1, 1)`, and `spring(response: 0.5, dampingFraction: 1)` equals
+  `spring(duration: 0.5, bounce: 0)` (`equality_curves`, `equality_springs`).
 - U10. Opacity, offset, `scaleEffect` with its anchor, the frame and the color of a color view and of a filled shape are animated (`presented_*`). A geometry reader sees
   the new size from the start (`presented_frame`). Colors move through the Oklab space: the recorded colors at a quarter, half and three quarters are those of an even
   step in it (`presented_fill_color`, `presented_view_color`), which names no Apple rule.
@@ -142,18 +143,22 @@ The questions the documentation left open (U1 to U14), and what the simulator an
 - U12. `Transaction()` has no animation and does not disable animations. `disablesAnimations` stops `animation(_:value:)` and not the transaction's own animation
   (`transaction_properties`, `applies_disables_*`).
 - U13. The innermost `withAnimation` or `withTransaction` around a write decides; each write keeps its own, so one made before a closure, or in an outer closure before a
-  nested one, is not moved by it (`applies_transaction_inside_with`, `applies_with_inside_transaction`, `held_write_outside_closure`, `held_nil_nested_after_write`).
+  nested one, is not moved by it, and neither is one made after a closure has returned (`applies_transaction_inside_with`, `applies_with_inside_transaction`,
+  `held_write_outside_closure`, `held_nil_nested_after_write`).
 - U14. An animation that does not merge leaves the earlier ones running: each in turn is asked for the change from where the ones before it have got to the sum of all
   changes up to its own. One that merges takes the last one's place and is asked for that whole sum, from where the change began. A change without animation moves the
-  end and leaves what is under way (`retarget_further`, `retarget_merging`, `retarget_plain_write`).
+  end and leaves what is under way (`retarget_further`, `retarget_merging`, `retarget_plain_write`). A spring that follows a delayed or slowed spring or a delayed
+  curve comes to rest at the last target (`retarget_held_springs`); by this rule an added animation does so too, so that probe does not tell whether they merge.
 
 ## Springs on the target
 
-Both rules below are fitted to the recorded values and agree with all of them (`spring_*`, `ending_times`); no source states them.
+Both rules below are fitted to the recorded values and agree with all of them (`spring_*`, `ending_times`, `ending_times_parameters`); no source states them.
 
 - A persistent spring (`default`, `spring`, `interactiveSpring`, `smooth`, `snappy`, `bouncy`) is integrated in steps of 1/300 s while the step ends before the time
-  asked (velocity first, then position). It answers nil at a time when the squared magnitudes of its velocity and acceleration are both at most 0.06 squared; a later time
-  may answer a value again. A spring that follows it on the same value goes on from its position and velocity.
+  asked (velocity first, then position), at most one second further in one call. It answers nil at a time when the squared magnitudes of its velocity and acceleration
+  are both at most 0.06 squared and its distance from the value is at most a hundredth of the value's magnitude; a later time may answer a value again. So on the way
+  to 1000 no call answers nil: one second of the spring does not bring the acceleration that low. A spring that follows it on the same value goes on from its position
+  and velocity. A value of zero, as after a change there and back, has a floor of 1e-6 for the distance, which nothing records.
 - An interpolating spring is the closed form of the damped oscillator, critical where the damping is above critical, with `initialVelocity` in changes per second. It
   answers nil from the settling duration of the equal `CASpringAnimation` on ([AnimationObjects](../QuartzCore/AnimationObjects.md), "Settling").
 
@@ -161,23 +166,10 @@ Both rules below are fitted to the recorded values and agree with all of them (`
 
 - A value of a view (opacity, offset, scale with anchor, the frame modifier's rect without the offsets around it, a color) keeps the new value and runs the animations
   toward it (U14).
-- Entering or leaving `withTransaction` with another animation or `disablesAnimations` first draws what changed, so each write is drawn in its own transaction. This is
-  the target's own means; SwiftUI draws later.
+- A write of a state, and entering `withTransaction`, first draw what changed in another transaction (another animation or `disablesAnimations`), so each write is drawn
+  in its own; leaving a nested closure does too. This is the target's own means; SwiftUI draws later. A change of an observable object is not drawn apart this way.
 - Time is the number of frames since the animation began, at 60 a second, given by a `Timer` of the main run loop. The framework reads no clock. The target's run loop
   still waits in real time, so under load an animation takes longer, not fewer steps.
-
-## Asked, not yet observed
-
-No golden answers these yet. What the target does meanwhile is not an observation.
-
-- A write after a top-level `withAnimation` closure has returned, in the same turn: the second mounting of `held_write_outside_closure`. The target moves it with the closure's
-  animation, since it draws once for both, as `Appearance/with_animation_consecutive` needs of two closures.
-- When interpolating springs (critical, overdamped, lightly damped, mass 2, with a velocity, the `duration:bounce:` form) first answer nil, on a 0.01 s grid, and the same for
-  persistent springs on the way to 1000 and to 0.01: `ending_times_parameters`.
-- Whether a spring merges with a spring that is delayed or slowed and has not moved, whether a speeded or delayed one does, and one after a delayed curve:
-  `retarget_held_springs`. A merged change rests at the last target, an added one short of it.
-- Equality of `linear` and `timingCurve(0, 0, 1, 1)` (`equality_curves`), and of a response spring and the duration spring with the same numbers (`equality_springs`).
-  The target takes each pair as equal.
 
 ## Not probed
 
@@ -188,6 +180,9 @@ The inputs named would settle each.
 
 - A negative or unbounded delay or duration, a speed of 0 or below, a repeat count below 1, a spring with response, mass or stiffness of 0 or below or a damping below 0,
   a timing curve with x outside 0...1, a negative scale: trapped.
+- A change of an observable object after a `withAnimation` closure has returned, in the same turn: the target moves it with the closure's animation.
+- The end of a persistent spring whose value is zero or far below 0.01, and of one asked for times more than a second apart with one context.
+- Whether a spring takes over one that is delayed or speeded: record the values `animate` returns after a `shouldMerge` of the two.
 - A spring that follows a curve that has begun to move; a custom animation under a repetition.
 - A spring of a `repeatForever` with autoreverses; a change made in a callback during a pass with another animation.
 - `scaleEffect` in a right-to-left layout (the target mirrors the anchor's x, as it does an offset), over a control (trapped) or a shaped tap area (trapped); the pixels of
