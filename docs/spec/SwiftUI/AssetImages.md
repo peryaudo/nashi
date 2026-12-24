@@ -113,8 +113,12 @@ Public probes of `SwiftUI/AssetImages`. Each name in parentheses is one of them.
   them (`equality_named`). This contradicts D3 for such a bundle. A probe that names a loose file therefore records a
   name that found nothing. Sizes, scaling, overflow, rendering and interpolation of a found image are recorded on
   `Image(uiImage:)` with sides that differ (`named_resizable_frames`, `named_plain_small_frame`, `scaled_to_*`,
-  `size_ratio_*`, `scaled_without_resizable`; "named" in these probe names is from an earlier form). A8, A9 and A11
-  are answered by their goldens once the oracle has recorded this form.
+  `size_ratio_*`, `scaled_without_resizable`; "named" in these probe names is from an earlier form).
+- A8, A9, A11: a resizable found image keeps its own ratio under `scaledToFit()` and `scaledToFill()` and takes a given
+  one (`scaled_to_fit_*`, `scaled_to_fill_*`, `size_ratio_*`); without `resizable()` it keeps its size
+  (`scaled_without_resizable`). Under `.fill` the image is drawn beyond the frame (`scaled_to_fill_wide`,
+  `scaled_to_fill_overflow_clipped`). With an unbounded width and a height of 90, `sizeThatFits` answers 150 for a
+  50 by 30 image (`scaled_to_fit_unbounded_width`).
 - A5: a name that finds nothing has size zero (`missing_name_size`), takes what it is offered once resizable
   (`missing_name_resizable`), is a view of a stack with default spacing around it (`missing_name_stack_spacing`), and
   has a ratio of 1 under `scaledToFit()` and `scaledToFill()` when resizable (`missing_name_scaled_to_fit`).
@@ -133,9 +137,17 @@ Public probes of `SwiftUI/AssetImages`. Each name in parentheses is one of them.
 - A15: mode and level hold whether set before or after `resizable()` (`rendering_mode_around_resizable`,
   `interpolation_around_resizable`).
 - A16, A17: without a level, and with `.low` or `.medium`, pixels are sampled bilinearly between source pixel centers,
-  enlarging and reducing; `.none` takes the nearest, a tie going right and up in the image. `.high` equals bilinear
-  enlarging and differs reducing, by a filter the six samples do not determine (`interpolation_default_upscale`,
-  `interpolation_downscale`).
+  enlarging and reducing, with no lower level of detail at a reduction of 64 to 6
+  (`interpolation_default_upscale`, `interpolation_downscale`, `interpolation_lower_levels_tenfold`); `.none` takes
+  the nearest, a tie going right and up in the image. `.high` equals bilinear enlarging and differs reducing.
+- A17, `.high` reducing (`interpolation_high_reductions`, the gray level of a one-pixel white bar on black along one
+  axis; rows and columns answer alike): at 60 to 30 the two device pixels nearest the bar read 104 and 23 of 255; at
+  60 to 21 a bar halfway between reads 84, others 43 and 55; at 60 to 6 a bar reads 64 or nothing. Reading these as
+  coverage of at most four source pixels per axis by a box, its width is about 2.45 source pixels at a factor of 2,
+  3.02 at 20 to 7, and 4 or more at 10 (an inference from these records). How the width follows the factor is not
+  determined by them, so the target traps.
+- A18: an image at its own size on the screen of scale 3 is sampled as a resizable one: bilinearly without a level
+  and with `.high`, nearest with `.none` (`interpolation_without_resizable`).
 
 ## Unspecified: confirm with a probe
 
