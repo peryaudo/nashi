@@ -10,6 +10,7 @@ internal import NashiRuntime
 /// The last bitmap a view's image was sampled into, and what it was sampled from.
 internal struct ImageRaster {
     let base: UIImage
+    let scheme: ColorScheme
     let color: UIColor?
     let width: Int
     let height: Int
@@ -89,6 +90,9 @@ extension Image {
     @MainActor func draw(_ image: UIImage, of base: UIImage, in rect: CGRect, engine: ViewEngine, node: ViewNode,
                          environment: EnvironmentValues) {
         guard !HiddenLayout.active else { return }
+        // Every way of drawing takes the variant of the content's scheme, not the device's.
+        let scheme = environment.colorScheme
+        let image = image.nashiVariant(dark: scheme == .dark)
         var shown = image
         var templateColor: UIColor?
         let template = content.renderingMode.map { $0 == .template } ?? (image.renderingMode == .alwaysTemplate)
@@ -103,6 +107,11 @@ extension Image {
         } else if image.renderingMode == .alwaysTemplate {
             shown = image.withRenderingMode(.alwaysOriginal)
         }
+        // A dynamic tint of the image would otherwise resolve wherever its layer happens to be drawn.
+        if let tint = shown.nashiTint {
+            let traits = UITraitCollection(userInterfaceStyle: scheme == .dark ? .dark : .light)
+            shown = shown.withTintColor(tint.resolvedColor(with: traits), renderingMode: shown.renderingMode)
+        }
         // A name that found nothing draws nothing.
         guard shown.cgImage != nil else { return }
         // Cap insets and tiling keep the image view's drawing.
@@ -110,9 +119,9 @@ extension Image {
             guard content.interpolation != Image.Interpolation.none else {
                 nashiUnimplemented("Image.interpolation(_:) with cap insets or tiling")
             }
-            return engine.drawImage(shown, in: rect)
+            return engine.drawImage(shown, in: rect, scheme: scheme)
         }
-        resample(shown, of: base, color: templateColor, in: rect, engine: engine, node: node)
+        resample(shown, of: base, color: templateColor, in: rect, engine: engine, node: node, scheme: scheme)
     }
 
     // A template's color goes through half floats, as a fill's does: 0.1 reads 25 of 255 and 0.7 reads 179
@@ -130,12 +139,12 @@ extension Image {
     // or the nearest one at `.none`; `.low` and `.medium` draw as no level does, and `.high` differs only where
     // it reduces (memo A16, A17).
     @MainActor private func resample(_ image: UIImage, of base: UIImage, color: UIColor?, in rect: CGRect,
-                                     engine: ViewEngine, node: ViewNode) {
+                                     engine: ViewEngine, node: ViewNode, scheme: ColorScheme) {
         let scale = UIScreen.main.scale
         let left = (rect.minX * scale).rounded(), top = (rect.minY * scale).rounded()
         let width = (rect.maxX * scale).rounded() - left, height = (rect.maxY * scale).rounded() - top
         let sourceWidth = (image.size.width * image.scale).rounded(), sourceHeight = (image.size.height * image.scale).rounded()
-        if width == sourceWidth && height == sourceHeight { return engine.drawImage(image, in: rect) }
+        if width == sourceWidth && height == sourceHeight { return engine.drawImage(image, in: rect, scheme: scheme) }
         guard left.isFinite, top.isFinite, width >= 1, height >= 1 else { return }
         let level = content.interpolation
         let nearest = level == Image.Interpolation.none
@@ -143,10 +152,10 @@ extension Image {
         // Beyond this many pixels (256 MB) the image view filters instead (the known gaps).
         guard width * height <= 67_108_864 else {
             guard !nearest else { nashiUnimplemented("Image.interpolation(_:) raster extent") }
-            return engine.drawImage(image, in: rect)
+            return engine.drawImage(image, in: rect, scheme: scheme)
         }
         let raster: ImageRaster
-        if let last = node.imageRaster, last.base === base, last.color == color, last.width == Int(width),
+        if let last = node.imageRaster, last.base === base, last.scheme == scheme, last.color == color, last.width == Int(width),
            last.height == Int(height), last.interpolation == level {
             raster = last
         } else {
@@ -157,11 +166,12 @@ extension Image {
             let drawn = level == .high && (to.width < from.width || to.height < from.height)
                 ? Self.reducedSmoothly(image, from: from, to: to)
                 : Self.sampled(image, from: from, to: to, nearest: nearest)
-            raster = ImageRaster(base: base, color: color, width: to.width, height: to.height, interpolation: level,
-                                 drawn: UIImage(cgImage: drawn, scale: scale, orientation: .up))
+            raster = ImageRaster(base: base, scheme: scheme, color: color, width: to.width, height: to.height,
+                                 interpolation: level, drawn: UIImage(cgImage: drawn, scale: scale, orientation: .up))
             node.imageRaster = raster
         }
-        engine.drawImage(raster.drawn, in: CGRect(x: left / scale, y: top / scale, width: width / scale, height: height / scale))
+        engine.drawImage(raster.drawn, in: CGRect(x: left / scale, y: top / scale, width: width / scale, height: height / scale),
+                         scheme: scheme)
     }
 
     // The image in its own pixels, and an empty bitmap of the size it is sampled into.

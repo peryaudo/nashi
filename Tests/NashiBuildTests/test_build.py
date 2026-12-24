@@ -3156,6 +3156,20 @@ precondition(germanSize.width > englishSize.width)
                     self.assertIn("unimplemented API reached: Image(uiImage:) template rendering (declared at",
                                   trapped.stderr)
 
+    def test_swiftui_image_follows_the_content_scheme(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-image-scheme-") as scratch:
+            executable = Path(scratch) / "image-scheme"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUIImageScheme.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(run.returncode, 0, run.stderr)
+
     def test_swiftui_list_header_text(self):
         with tempfile.TemporaryDirectory(prefix="nashi-list-header-text-") as scratch:
             executable = Path(scratch) / "list-header-text"

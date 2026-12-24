@@ -208,7 +208,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     private let storedCaps: UIEdgeInsets
     private let storedResizingMode: ResizingMode
     // UIImageView.md Q28: a tinted image keeps its backing and is tinted when drawn.
-    private(set) var nashiTint: UIColor?
+    package private(set) var nashiTint: UIColor?
     // UIImage.md U36: zero insets tile an image made resizable, not a plain one.
     private(set) var nashiResizable = false
     // UIImageView.md Q37: an animated image keeps its frames and shows the first.
