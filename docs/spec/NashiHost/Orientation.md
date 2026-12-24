@@ -18,11 +18,12 @@ The pages below name the APIs under observation.
 
 The probes set no supported orientations for the host: its `Info.plist` lists
 none and its application delegate does not override the question. Each probe
-that shows a window records the list and the application's mask for that window,
-so a golden states what the host supported when the rest was recorded. If that
-mask holds no landscape, the landscape probes do not observe a turn.
-The goldens record an empty list and the mask 30 (every orientation), so the
-landscape probes do observe turns.
+that shows a window records the application's mask for that window, so a golden
+states what the host supported when the rest was recorded. If that mask holds no
+landscape, the landscape probes do not observe a turn. A recording of these
+probes on `item/NashiHost_Orientation` gave the mask 30 (every orientation).
+The probes do not record the list itself: the private-text check refuses its key
+in a source file.
 
 The oracle's compiler treats the orientation list of iOS geometry preferences as optional.
 
