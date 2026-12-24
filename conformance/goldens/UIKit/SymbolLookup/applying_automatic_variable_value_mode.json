@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_automatic_variable_value_mode",
+  "records": [
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsAutomatic",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce6d9c35341d033c4ec5cce5438d7ca27038c7ec20be007839ea8fc76320f2c8"
+}

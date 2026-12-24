@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SymbolLookup/applying_automatic_color_rendering_mode",
+  "records": [
+    {
+      "key": "equalsOther",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsAutomatic",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3567baf85423d50f6b72173a415617387a08410aee91995f361185abdc029c77"
+}

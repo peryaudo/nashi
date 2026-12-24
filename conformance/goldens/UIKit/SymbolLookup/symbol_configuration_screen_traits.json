@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SymbolLookup/symbol_configuration_screen_traits",
+  "records": [
+    {
+      "key": "displayScale",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "horizontal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "direction",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e377563d0e8f937d402f7be1e50bfa758d4044ba27ae3734ec6cff53f0f38313"
+}
