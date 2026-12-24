@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_fixed_digits_equalize_only_digits",
+  "records": [
+    {
+      "key": "sized_onesAsZeros",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sized_lettersUnchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "footnote_onesAsZeros",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "footnote_lettersUnchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "title_onesAsZeros",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "title_lettersUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cefbc510ac9d273db5d61f0aa2122fab94e46434985e600496d97b480cfd94e"
+}

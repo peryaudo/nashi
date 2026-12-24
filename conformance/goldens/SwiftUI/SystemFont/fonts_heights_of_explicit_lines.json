@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_heights_of_explicit_lines",
+  "records": [
+    {
+      "key": "footnote",
+      "kind": "geometry",
+      "value": [15.666667, 69.666667, 177.666667]
+    },
+    {
+      "key": "body",
+      "kind": "geometry",
+      "value": [20.333333, 86.333333, 218.333333]
+    },
+    {
+      "key": "thirteen",
+      "kind": "geometry",
+      "value": [15.666667, 62.333333, 155.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82c5b8c8b696f545ff67fb6a946f2f0f34d4b6dd18df386b23b9f39d550b93ac"
+}

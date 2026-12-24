@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SystemFont/gannet_above_breakwater",
+  "records": [
+    {
+      "key": "caption",
+      "kind": "geometry",
+      "value": [14.333333, 46.333333, 142.333333]
+    },
+    {
+      "key": "callout",
+      "kind": "geometry",
+      "value": [19.333333, 61.333333, 187.333333]
+    },
+    {
+      "key": "nineteen",
+      "kind": "geometry",
+      "value": [23.0, 68.333333, 204.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba9281ab78afe02c66b5d6a11dead33386e5d85ff9fc27499e9f58fdb039bda3"
+}

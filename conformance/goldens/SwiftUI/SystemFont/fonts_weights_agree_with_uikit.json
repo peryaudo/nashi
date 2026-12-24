@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/SystemFont/fonts_weights_agree_with_uikit",
+  "records": [
+    {
+      "key": "ultraLight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thin",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "light",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "regular",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "medium",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "semibold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heavy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "black",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62dccc2ed3f4ad90d9522d0e42cc6cdf61c89651cc6ab9a49e5e5e43a7ef314b"
+}
