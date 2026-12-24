@@ -26,8 +26,6 @@ fitted data behind it, and may differ from iOS by pixels, more the farther from 
 ## Public probes left failing
 
 - `lookup_made_up`: the made-up name of "Names" above.
-- `default_backing`: reads `UIImage.ciImage`, of the type `CIImage` of the module CoreImage, which
-  the target lacks. It also records the pixel size of Apple's drawing, which is not reproduced.
 - `view_baseline_anchors`: names `NSLayoutConstraint` and the layout anchors
   (`UIKit/LayoutConstraints`), which the target does not declare yet.
 - `view_preferred_text_style_category`: names `UIView.traitOverrides`

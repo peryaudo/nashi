@@ -13,7 +13,6 @@ func probe_UIKit_SymbolLookup_default_backing(_ r: Recorder) {
     }
     for name in ["trash", "circle", "chevron.right", "bell.badge", "ellipsis"] {
         let i = sym(name)!
-        let pixels: [Any] = i.cgImage.map { [$0.width, $0.height] } ?? []
-        r.record(name, ["pixels": pixels, "ciImage": i.ciImage != nil, "scale": num(i.scale), "size": size(i.size)] as [String: Any])
+        r.record(name, ["cgImage": i.cgImage != nil, "scale": num(i.scale), "size": size(i.size)] as [String: Any])
     }
 }

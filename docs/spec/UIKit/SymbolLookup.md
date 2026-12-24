@@ -244,12 +244,14 @@ The area's probes ask only inside the domain or no size, so the sizes below stay
 - Every size outside the domain (rules 1 to 6): a golden of the size beside the two neighbors would
   show how far the line is from it.
 - The size at point size 0, negative or NaN with a weight or scale given (rule 3). Equality records
-  17 with a weight; `init(pointSize:)` of such a size alone against `init(pointSize: 17)` is not
-  recorded.
+  17 with a weight; `equality_point_size_unusable_alone` asks `init(pointSize:)` of such a size
+  alone (no golden yet).
 - `applying(_:)` of the automatic color rendering mode or variable value mode over another mode:
-  Nashi keeps the other.
+  Nashi keeps the other (`applying_automatic_color_rendering_mode`,
+  `applying_automatic_variable_value_mode`, no golden yet).
 - A lookup with traits that name the screen's own display scale, size class or direction: whether
-  its configuration equals the default one. Nashi holds them as given, so it does not. Traits other
+  its configuration equals the default one (`symbol_configuration_screen_traits`, no golden yet).
+  Nashi holds them as given, so it does not. Traits other
   than those of `symbol_configuration_other_traits` are held as given too.
 - `init(colorRenderingMode:)` and `init(variableValueMode:)`: what flat, gradient, color and draw
   change in drawing.
