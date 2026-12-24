@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/compile_open_url",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe268a7e2b16145e2171eac2890b17b569df9f359362f587298772bec69df068"
+}

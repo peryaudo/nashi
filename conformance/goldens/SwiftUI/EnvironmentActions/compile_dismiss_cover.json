@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/EnvironmentActions/compile_dismiss_cover",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6304b09ce8d24f52c3fc29002391070884a0caabfd9669c3845554ff4e77474"
+}
