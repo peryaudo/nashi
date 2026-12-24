@@ -86,22 +86,64 @@ private func later(_ seconds: TimeInterval) -> UNTimeIntervalNotificationTrigger
     UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
 }
 
+private struct Call: Sendable {
+    var identifier: String
+    var title: String
+    var body: String
+    var trigger: String
+    var offset: Double
+    var mainThread: Bool
+}
+
+private final class Watcher: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
+    let options: UNNotificationPresentationOptions
+    let started = Date()
+    let calls = Box<[Call]>([])
+    let pendingDuringCall = Box<[String]?>(nil)
+
+    init(_ options: UNNotificationPresentationOptions) { self.options = options }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        let request = notification.request
+        let call = Call(identifier: request.identifier, title: request.content.title, body: request.content.body,
+                        trigger: request.trigger.map { $0 is UNTimeIntervalNotificationTrigger ? "interval" : ($0 is UNCalendarNotificationTrigger ? "calendar" : "other") } ?? "none",
+                        offset: notification.date.timeIntervalSince(started), mainThread: Thread.isMainThread)
+        let seen = pendingDuringCall
+        center.getPendingNotificationRequests { requests in
+            let identifiers = requests.map { $0.identifier }
+            seen.update { $0 = identifiers }
+        }
+        calls.update { $0.append(call) }
+        completionHandler(options)
+    }
+}
+
+private final class Silent: NSObject, UNUserNotificationCenterDelegate {}
+
 @MainActor
-func probe_UserNotifications_LocalNotifications_add_non_property_list_userinfo(_ r: Recorder) {
+private func settle(_ watcher: Watcher) {
+    ProbeRunLoop.run(until: { !watcher.calls.read().isEmpty }, timeout: 0.35)
+    ProbeRunLoop.run(for: 0.1)
+}
+
+@MainActor
+func probe_UserNotifications_LocalNotifications_delivered_replacement_by_identifier(_ r: Recorder) {
     let center = UNUserNotificationCenter.current()
     recordStatus(r, center)
     clean(center)
-    defer { clean(center) }
-    let content = UNMutableNotificationContent()
-    content.title = "t"
-    content.userInfo = ["object": NSObject(), "plain": "kept"]
-    add(r, "add", center, UNNotificationRequest(identifier: "bad", content: content, trigger: later(300)))
-    let found = Box<[String]?>(nil)
-    center.getPendingNotificationRequests { requests in
-        let keys = requests.flatMap { item in item.content.userInfo.keys.map { "\($0)" } }.sorted()
-        let identifiers = requests.map { $0.identifier }
-        found.update { $0 = identifiers + keys }
+    defer {
+        center.delegate = nil
+        clean(center)
     }
-    ProbeRunLoop.run(until: { found.read() != nil }, timeout: 0.2)
-    r.record("identifiersThenKeys", found.read())
+    let watcher = Watcher([.list])
+    center.delegate = watcher
+    add(r, "old", center, request("twice", "old", nil))
+    ProbeRunLoop.run(until: { watcher.calls.read().count == 1 }, timeout: 0.15)
+    ProbeRunLoop.run(for: 0.1)
+    r.record("before", delivered(center))
+    add(r, "new", center, request("twice", "new", nil))
+    ProbeRunLoop.run(until: { watcher.calls.read().count == 2 }, timeout: 0.15)
+    ProbeRunLoop.run(for: 0.1)
+    r.record("calls", watcher.calls.read().map { $0.title })
+    r.record("after", delivered(center)?.sorted { $0[1] < $1[1] })
 }
