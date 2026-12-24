@@ -234,7 +234,7 @@ private func attributed(_ string: String, _ change: (inout AttributedString) -> 
 @MainActor
 func probe_SwiftUI_TextContents_markdown_in_button_and_label(_ r: Recorder) {
     withFaces(r) {
-        func button(_ view: some View) -> CGSize { sizeOf(view.font(face())) }
+        @MainActor func button(_ view: some View) -> CGSize { sizeOf(view.font(face())) }
         r.record("button", [button(Button("**Wave mill**", action: {})), button(Button("Wave mill", action: {})), button(Button("**Wave mill**" as String, action: {})),
                             button(Button(action: {}) { Text(verbatim: "Wave mill").bold() })], as: .geometry)
         r.record("label", [button(Label("**Wave mill**", systemImage: "star")), button(Label("Wave mill", systemImage: "star")),
