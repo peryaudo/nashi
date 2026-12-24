@@ -8,7 +8,8 @@
         "holder": [""],
         "owner": [""],
         "passer": [""],
-        "reader": ["a"]
+        "reader": ["a"],
+        "switcher": ["name:a"]
       }
     },
     {
@@ -18,7 +19,8 @@
         "holder": [""],
         "owner": [""],
         "passer": [""],
-        "reader": ["a", "b"]
+        "reader": ["a", "b"],
+        "switcher": ["name:a", "name:b"]
       }
     },
     {
@@ -28,11 +30,56 @@
         "holder": [""],
         "owner": [""],
         "passer": [""],
-        "reader": ["a", "b", "c"]
+        "reader": ["a", "b", "c"],
+        "switcher": ["name:a", "name:b", "name:c"]
+      }
+    },
+    {
+      "key": "switched",
+      "kind": "value",
+      "value": {
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0"]
+      }
+    },
+    {
+      "key": "droppedChanged",
+      "kind": "value",
+      "value": {
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0"]
+      }
+    },
+    {
+      "key": "droppedChangedAgain",
+      "kind": "value",
+      "value": {
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0"]
+      }
+    },
+    {
+      "key": "takenChanged",
+      "kind": "value",
+      "value": {
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "93d9661d6db89f657f92716d0ab886603a7e3f9f4b7fdf52cb697411b1dce77f"
+  "source_sha256": "65352839bd277bfdbc3ed7fb55490b95cf1733a9668a4601631ff514727002e8"
 }

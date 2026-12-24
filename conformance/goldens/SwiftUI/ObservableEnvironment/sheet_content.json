@@ -4,13 +4,17 @@
     {
       "key": "mounted",
       "kind": "value",
-      "value": {}
+      "value": {
+        "owner": [""]
+      }
     },
     {
       "key": "opened",
       "kind": "value",
       "value": {
-        "modal": ["a"]
+        "closure": ["0"],
+        "modal": ["a"],
+        "owner": [""]
       }
     },
     {
@@ -22,16 +26,46 @@
       "key": "changed",
       "kind": "value",
       "value": {
-        "modal": ["a", "b"]
+        "closure": ["0"],
+        "modal": ["a", "b"],
+        "owner": [""]
       }
     },
     {
       "key": "changedPresented",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "closureChanged",
+      "kind": "value",
+      "value": {
+        "closure": ["0", "1"],
+        "modal": ["a", "b", "b"],
+        "owner": [""]
+      }
+    },
+    {
+      "key": "closureChangedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closureChangedAgain",
+      "kind": "value",
+      "value": {
+        "closure": ["0", "1", "2"],
+        "modal": ["a", "b", "b"],
+        "owner": [""]
+      }
+    },
+    {
+      "key": "closureChangedAgainPresented",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7c21c8fe28960d53ca4bc92d097037d97edbaae12398be13971230fd32696698"
+  "source_sha256": "609deca0bd2964099704a5a604dfb569f3c9aeee2b049856b06b3002e20f8eb7"
 }

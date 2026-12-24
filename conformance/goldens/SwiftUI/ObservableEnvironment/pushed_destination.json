@@ -4,12 +4,16 @@
     {
       "key": "mounted",
       "kind": "value",
-      "value": {}
+      "value": {
+        "owner": [""]
+      }
     },
     {
       "key": "pushed",
       "kind": "value",
       "value": {
+        "closure": ["0"],
+        "owner": [""],
         "pushed": ["a"]
       }
     },
@@ -22,6 +26,8 @@
       "key": "changed",
       "kind": "value",
       "value": {
+        "closure": ["0"],
+        "owner": [""],
         "pushed": ["a", "b"]
       }
     },
@@ -29,9 +35,37 @@
       "key": "changedPresented",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "closureChanged",
+      "kind": "value",
+      "value": {
+        "closure": ["0", "1"],
+        "owner": [""],
+        "pushed": ["a", "b", "b"]
+      }
+    },
+    {
+      "key": "closureChangedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "closureChangedAgain",
+      "kind": "value",
+      "value": {
+        "closure": ["0", "1", "2"],
+        "owner": [""],
+        "pushed": ["a", "b", "b"]
+      }
+    },
+    {
+      "key": "closureChangedAgainPresented",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e9a41a8ba0710bbce49b262321b9405ed505473a64ff243d9fdf41ced8b09e01"
+  "source_sha256": "e0f4ff8c8a2c3d7fc9c0226e5cefaa7ddcd86aa5c75e5839e16fb9621a1ccdff"
 }
