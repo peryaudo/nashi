@@ -23,20 +23,39 @@
   them.
 - Trapping, with no public golden: `requestRecordPermission(_:)`, setting `audioProcessing`, unknown option bits and
   enumeration values passed to a setter, non-finite numbers, `farFieldInput` with any option but `allowBluetoothHFP`
-  alone, and a preferred input other than the built-in microphone.
-- What puts the `farFieldInput` bit into `categoryOptions` is assumed, not recorded (the memo's "Not probed").
+  alone, and a preferred input other than the built-in microphone. `sampleRate` and `ioBufferDuration` trap after a
+  requested rate no public golden shows granted.
 - Open, not verified against the oracle (asked in review after the probe set closed): `setCategory` with
   `farFieldInput` and `mixWithOthers`, or with `allowBluetoothHFP` and `defaultToSpeaker`, where the target traps; and
   `soloAmbient` requested with `farFieldInput` from another category, where the target answers as under the other output
   categories. The goldens ask `soloAmbient` only from `soloAmbient`, so they cannot show whether the refused request
   applies it. Each would be settled by recording the thrown code, category, mode and options of that one call.
 - Open, not verified against the oracle (the probe set is closed):
-  - Order dependence: `partial_setters_keep`, `set_mode_alone`, `custom_category_mode_rejected`,
-    `implied_options_chat_modes`, `implied_options_ducking` and `options_accepted_output_categories` record the
-    `farFieldInput` bit (262144) in `categoryOptions` because of what ran earlier in the oracle's process. By the assumed
-    rule the target, running one of them alone without an activation, answers without the bit (in `partial_setters_keep`,
-    9 where the golden has 262153) and it fails.
-  - What sets and clears that bit, around activation, a `farFieldInput` request and a long-form policy.
   - `preferred_rate_and_buffer` leaves the granted sample rate and buffer at their lowest for later probes.
-  - `farFieldInput` with further option combinations, undeclared option bits passed to a setter, and sample rates such as
-    12000, 16000, 24000 and values between the recorded ones.
+  - `farFieldInput` with further option combinations, and undeclared option bits passed to a setter.
+
+## Public probes left failing
+
+Besides the three that import `AVKit`, eight stay failing, because no recorded rule gives their values and a rule fitted
+to them would be a guess (PROMPT.md, "When no rule explains the recordings").
+
+The bit of `farFieldInput` (262144) in `categoryOptions`: the calls these probes make leave it clear in the session
+`a_fresh_route` records, so the oracle's process set it by something no golden isolates. The target reads back the
+options asked for. Settled by reading `categoryOptions` around activation, a `farFieldInput` request and a long-form
+setting, each in a process of its own.
+
+| Probe | The oracle records | The target gives |
+|---|---|---|
+| `custom_category_mode_rejected` | 262144 after the refused calls | 0 |
+| `implied_options_chat_modes` | 262144 for each chat mode and after `default` | 0 |
+| `implied_options_ducking` | 262147, 262161, 262145, then 262144 after each | 3, 17, 1, then 0 |
+| `partial_setters_keep` | 262153, 262147, 262144, 262144 | 9, 3, 0, 0 |
+| `set_mode_alone` | 262144, 262145, 262145 | 0, 1, 1 |
+| `options_accepted_output_categories` | each options value with 262144 added | the value without it |
+| `output_override` | 262144 after the speaker override | 0 |
+
+The granted sample rate: `preferred_rate_and_buffer` records 32000 for a request of 44000 and 48000 for one of 88200.
+The target grants only a request for a rate the route is recorded at, or one at or beyond the lowest or highest, so the
+probe traps at `sampleRate` after the request of 44000 and its later records go unjudged. Which rates the hardware
+grants, and how a request between two of them is rounded, would be settled by requesting each rate from 8000 to 96000
+alone, 12000, 16000 and 24000 among them.

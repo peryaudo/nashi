@@ -199,13 +199,13 @@ what it does not mention is still open.
 - `requestRecordPermission(_:)` and `prepareRouteSelectionForPlayback` with a long-form video policy may show a system
   prompt that no run answers.
 - What puts the far-field bit into `categoryOptions`. In a session never activated no call of `a_fresh_route` sets it,
-  while goldens recorded after activations read it. Assumed: once the session has been activated, a successful setting
-  under the default policy with a mode other than `default` or with options, or a speaker override, sets it; a long-form
-  setting clears it. Open: `a_fresh_route` never activates, and no probe reads the bit around an activation or around a
-  `farFieldInput` request in a controlled state. Settled by reading `categoryOptions` before and after `setActive(true)`,
-  after deactivation, before and after such a request, and under a long-form policy, in a process of its own.
-- Sample rates no public golden shows, such as 12000, 16000 and 24000. Assumed: a request gets the largest of 8000, 11025, 22050,
-  32000, 44100, 48000 and 96000 that it reaches, and 8000 below that. Settled by each rate set alone.
+  while other goldens read it after the same calls. No rule is taken: Nashi reads back the options asked for, and the
+  probes that record the bit fail (the known-gaps file). Settled by reading `categoryOptions` before and after
+  `setActive(true)`, after deactivation, around a `farFieldInput` request and under a long-form policy, each in a process
+  of its own.
+- What a preferred sample rate between the recorded grants gets, such as 12000, 16000 and 24000. No rule is taken: a
+  request for 8000, 11025, 22050, 32000, 44100, 48000 or 96000 is granted, one at or beyond the lowest or highest gets
+  that one, and after any other `sampleRate` and `ioBufferDuration` trap. Settled by each rate set alone.
 - `farFieldInput` with options other than `allowBluetoothHFP` alone, and on `soloAmbient` whether the rest of a refused
   request is applied (taken as under the other output categories).
 
