@@ -5,22 +5,22 @@
       "key": "step0Frames",
       "kind": "geometry",
       "value": {
-        "fillLarge": [201.0, 601.0, 0.0, 0.0],
-        "fillLargeImage": [201.0, 601.0, 0.0, 0.0],
+        "fillLarge": [176.0, 586.0, 50.0, 30.0],
+        "fillLargeImage": [176.0, 586.0, 50.0, 30.0],
         "fillLargeOffer": [101.0, 561.0, 200.0, 80.0],
-        "fillSmall": [201.0, 401.0, 0.0, 0.0],
-        "fillSmallImage": [201.0, 401.0, 0.0, 0.0],
+        "fillSmall": [176.0, 386.0, 50.0, 30.0],
+        "fillSmallImage": [176.0, 386.0, 50.0, 30.0],
         "fillSmallOffer": [191.0, 361.0, 20.0, 80.0],
-        "fitLarge": [201.0, 501.0, 0.0, 0.0],
-        "fitLargeImage": [201.0, 501.0, 0.0, 0.0],
+        "fitLarge": [176.0, 486.0, 50.0, 30.0],
+        "fitLargeImage": [176.0, 486.0, 50.0, 30.0],
         "fitLargeOffer": [101.0, 461.0, 200.0, 80.0],
-        "fitSmall": [201.0, 301.0, 0.0, 0.0],
-        "fitSmallImage": [201.0, 301.0, 0.0, 0.0],
+        "fitSmall": [176.0, 286.0, 50.0, 30.0],
+        "fitSmallImage": [176.0, 286.0, 50.0, 30.0],
         "fitSmallOffer": [191.0, 261.0, 20.0, 80.0]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "088937edf50de49762385afb20e2ab51cf916e9a60eade11df1b9f8fe4f1ee3b"
+  "source_sha256": "10ed290be8610f220843e2b420d53a33f42b9e0f55848cc21885b298dca54830"
 }

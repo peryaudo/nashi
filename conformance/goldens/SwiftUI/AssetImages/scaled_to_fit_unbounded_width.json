@@ -5,13 +5,17 @@
       "key": "step0Frames",
       "kind": "geometry",
       "value": {
-        "fixed": [156.0, 406.0, 90.0, 90.0],
-        "image": [156.0, 406.0, 90.0, 90.0],
-        "offer": [156.0, 406.0, 90.0, 90.0]
+        "image": [126.0, 406.0, 150.0, 90.0],
+        "offer": [126.0, 406.0, 150.0, 90.0]
       }
+    },
+    {
+      "key": "fit",
+      "kind": "geometry",
+      "value": [150.0, 186.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e1030597ca9476dcf212763d28820302a37a9574aa7a67151019e4edf1ba0fdb"
+  "source_sha256": "fbb6bb1c0a5a193a74e776116ae85723f42d056753ddeec180ddf70d6539afdb"
 }

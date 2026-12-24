@@ -2,30 +2,32 @@
   "probe": "SwiftUI/AssetImages/name_environment_scale",
   "records": [
     {
+      "key": "uiImageFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uiImageScale",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
       "key": "step0Frames",
       "kind": "geometry",
       "value": {
-        "one": [201.0, 431.0, 0.0, 0.0],
-        "plain": [201.0, 471.0, 0.0, 0.0],
-        "two": [201.0, 451.0, 0.0, 0.0]
+        "dark": [201.0, 461.0, 0.0, 0.0],
+        "light": [201.0, 441.0, 0.0, 0.0]
       }
     },
     {
-      "key": "step0Samples_one",
+      "key": "step0Samples_light",
       "kind": "sample",
       "value": [
         [1.0, 1.0, 1.0, 1.0]
       ]
     },
     {
-      "key": "step0Samples_two",
-      "kind": "sample",
-      "value": [
-        [1.0, 1.0, 1.0, 1.0]
-      ]
-    },
-    {
-      "key": "step0Samples_plain",
+      "key": "step0Samples_dark",
       "kind": "sample",
       "value": [
         [1.0, 1.0, 1.0, 1.0]
@@ -34,5 +36,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b6d22d78e5b1fef84db13ccdabb6d9b7eb56631b579fbb2d3ea3f4b67a789508"
+  "source_sha256": "eb7e1231c8262715389be076cf6dec343ee232c4d400498d35ddc7bc00cd521f"
 }
