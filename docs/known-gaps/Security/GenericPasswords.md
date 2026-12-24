@@ -50,12 +50,6 @@ A result carries `agrp`, `sha1`, `sync`, `musr`, `tomb`, `accc`, `cdat`, `mdat`,
 simulator's does. Their contents are Nashi's own (the memo, "On the target"), `accc` is an object with no member, and a
 query or second dictionary that names one of them traps.
 
-## Open, not verified against the oracle
-
-- Whether a negative match limit over a single match gives an array or the value, and what negative limits far from
-  zero (`Int32.min`, `Int.min`, -4294967297) give. `match_all_with_data` records them; the oracle has not answered
-  those records yet.
-
 ## Probes left failing
 
 None.

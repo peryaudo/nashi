@@ -224,6 +224,9 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
   strings), and data matches a string of the same bytes. A limit of 0 finds nothing (-25300), -1 all, another string -50; a delete with limit 0 -50; a return key that is a string -50.
   Other negative numbers do not mean all (`match_all_with_data`, `negative_two` and `negative_five`): -2 and -5
   give an array of the first item in search order alone, for data without it when it has none.
+  So do `Int32.min`, `Int.min` and -4294967297 over two items with data (`far_data_*`), the last of which
+  would be -1 in 32 bits. Over a single match, -1 and -2 give an array of one, for data and for attributes
+  (`only_*`).
 - Q15 `return_keys_as_numbers`: a number is no return key: 1, 0 and 2 give -50.
 - Q16 `search_result_casts`: the three casts work.
 - Q17 `return_attributes_only`: `sha1` has 20 bytes, differs between items with equal data, and changes with an update
@@ -254,9 +257,7 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
 
 Each choice below holds until the named inputs are recorded.
 
-- Negative limits other than -1, -2 and -5: as -2. A negative one but -1 over a single match: an array of it.
-  Neither is verified. `match_all_with_data` asks -1 and -2 over a single match (`only_*`) and `Int32.min`, `Int.min`
-  and -4294967297 over two (`far_data_*`); the oracle has not answered those records yet.
+- Negative limits other than -1, -2, -5, `Int32.min`, `Int.min` and -4294967297: as -2.
 - Persistence and separation of apps (D14) are held by a test on the target; a probe runs in one process.
 - Locked devices and passcodes.
 - The statuses of other numbers: an infinite or fractional limit or account gives -26275 as 1.5 does; a whole number
