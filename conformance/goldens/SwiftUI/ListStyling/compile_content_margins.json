@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/compile_content_margins",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceb5267a367e251e3ba1a47d00e40dc118b4e50630cf1fb121ae7f88aa10feab"
+}

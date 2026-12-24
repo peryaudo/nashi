@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/compile_row_background",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b48c68d4aabbfebc12fa7c00a20340d58a1954b8ad01d0ed7d8b09dc45436ca2"
+}

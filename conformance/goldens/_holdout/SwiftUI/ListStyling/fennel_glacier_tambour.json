@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ListStyling/fennel_glacier_tambour",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["delta", "epsilon", "zeta", "eta"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d27ab7c03fb9e7f9d7bbc9a290f10380966a5b616530c0a3d121df968d25b8bd"
+}

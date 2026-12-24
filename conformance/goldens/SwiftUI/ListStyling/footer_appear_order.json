@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/footer_appear_order",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["body first", "body second", "body header", "body footer", "appear footer", "appear header", "appear second", "appear first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "114bb7b00a50870e1e18ff1e06210246b84fa42f5da442b6da56c833f788d36c"
+}

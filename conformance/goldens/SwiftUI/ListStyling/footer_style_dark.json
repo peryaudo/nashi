@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/ListStyling/footer_style_dark",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "footer": [32.0, 154.0, 40.0, 10.0],
+        "header": [32.0, 72.0, 40.0, 10.0],
+        "row": [32.0, 113.0, 40.0, 10.0]
+      }
+    },
+    {
+      "key": "fonts",
+      "kind": "value",
+      "value": ["footer nil", "header nil", "row nil"]
+    },
+    {
+      "key": "rowColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "headerColor",
+      "kind": "sample",
+      "value": [0.552941, 0.552941, 0.576471, 1.0]
+    },
+    {
+      "key": "footerColor",
+      "kind": "sample",
+      "value": [0.552941, 0.552941, 0.576471, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f43eaac10109198295c88f9741d51e8af250022cfb767793d0aa1563cfee1a04"
+}

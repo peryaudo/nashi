@@ -1,0 +1,74 @@
+{
+  "probe": "SwiftUI/ListStyling/margins_placements",
+  "records": [
+    {
+      "key": "automaticFrames",
+      "kind": "geometry",
+      "value": {
+        "row100": [56.0, 117.0, 60.0, 30.0],
+        "row101": [56.0, 177.0, 60.0, 30.0]
+      }
+    },
+    {
+      "key": "automaticScroll",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1432.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "automaticIndicator",
+      "kind": "geometry",
+      "value": [
+        [356.0, 132.333333, 3.0, 395.666667]
+      ]
+    },
+    {
+      "key": "contentFrames",
+      "kind": "geometry",
+      "value": {
+        "row100": [56.0, 117.0, 60.0, 30.0],
+        "row101": [56.0, 177.0, 60.0, 30.0]
+      }
+    },
+    {
+      "key": "contentScroll",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1432.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "contentIndicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 94.333333, 3.0, 425.666667]
+      ]
+    },
+    {
+      "key": "indicatorsFrames",
+      "kind": "geometry",
+      "value": {
+        "row100": [32.0, 112.0, 60.0, 30.0],
+        "row101": [32.0, 172.0, 60.0, 30.0]
+      }
+    },
+    {
+      "key": "indicatorsScroll",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1407.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "indicatorsIndicator",
+      "kind": "geometry",
+      "value": [
+        [356.0, 132.666667, 3.0, 402.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0922ef763b39cf1126d40054ba2ccf4ee0408163a41738797075dad4fa28346e"
+}

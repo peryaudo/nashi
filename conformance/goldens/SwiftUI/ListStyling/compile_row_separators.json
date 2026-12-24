@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/compile_row_separators",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "881a95c83136bb9fca4e350c57d300d59cddf3e54a1233e289c2c3916c66268f"
+}

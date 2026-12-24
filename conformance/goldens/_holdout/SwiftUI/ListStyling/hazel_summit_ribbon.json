@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ListStyling/hazel_summit_ribbon",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "f": [171.0, 82.0, 60.0, 26.0],
+        "p": [171.0, 62.0, 60.0, 14.0],
+        "q": [32.0, 164.0, 60.0, 40.0],
+        "words": [32.0, 227.0, 331.666667, 51.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d55472286a1a2358b3fa549d14928dfe8eb5c6d789a6140f806653e5ae5d70d"
+}

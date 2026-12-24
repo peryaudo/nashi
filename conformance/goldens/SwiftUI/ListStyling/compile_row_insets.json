@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/compile_row_insets",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20f1b57e64614061513e40a17515afe7dd159f515fb8e71ef18432e507c1cb8d"
+}

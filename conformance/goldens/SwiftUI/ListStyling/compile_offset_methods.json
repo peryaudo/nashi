@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/compile_offset_methods",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "341ac0732717e3d5b963302c538dcaea7851dc50fb80e23ccbdfb21bbdf5f8e0"
+}

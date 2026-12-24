@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ListStyling/delete_static_and_nil",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9699d1a532867384d1b0b000963bae00b7c62103d32925524d83eadc5203f402"
+}

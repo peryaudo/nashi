@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/ListStyling/tundra_kettle_beacon",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "n100": [32.0, 103.0, 60.0, 20.0]
+      }
+    },
+    {
+      "key": "scroll",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1605.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "indicator",
+      "kind": "geometry",
+      "value": [
+        [396.0, 172.333333, 3.0, 336.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1808640c9c5d15ace889484edff32931264d2e86bc21946eb3b1b370a88b552d"
+}

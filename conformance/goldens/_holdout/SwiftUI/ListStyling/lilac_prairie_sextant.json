@@ -1,0 +1,131 @@
+{
+  "probe": "SwiftUI/ListStyling/lilac_prairie_sextant",
+  "records": [
+    {
+      "key": "insetFrames",
+      "kind": "geometry",
+      "value": {
+        "ft": [16.0, 140.0, 60.0, 20.0],
+        "p": [16.0, 77.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "insetScroll",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 104.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "insetColumnRuns",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0],
+        [62.0, 70.0],
+        [132.0, 742.0]
+      ]
+    },
+    {
+      "key": "insetColumnColors",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.0, 0.8, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.6, 0.0, 0.8, 1.0]
+      ]
+    },
+    {
+      "key": "insetAcrosspRuns",
+      "kind": "geometry",
+      "value": [
+        [0.0, 16.0],
+        [16.0, 60.0],
+        [76.0, 326.0]
+      ]
+    },
+    {
+      "key": "insetAcrosspColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.098039, 0.4, 0.8, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "insetAcrossftRuns",
+      "kind": "geometry",
+      "value": [
+        [0.0, 16.0],
+        [16.0, 60.0],
+        [76.0, 326.0]
+      ]
+    },
+    {
+      "key": "insetAcrossftColors",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.0, 0.8, 1.0],
+        [0.098039, 0.4, 0.8, 1.0],
+        [0.6, 0.0, 0.8, 1.0]
+      ]
+    },
+    {
+      "key": "nestedFrames",
+      "kind": "geometry",
+      "value": {
+        "q": [32.0, 112.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "nestedScroll",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 125.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "nestedColumnRuns",
+      "kind": "geometry",
+      "value": [
+        [0.0, 97.0],
+        [97.0, 70.0],
+        [167.0, 707.0]
+      ]
+    },
+    {
+      "key": "nestedColumnColors",
+      "kind": "sample",
+      "value": [
+        [0.94902, 0.94902, 0.968627, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "nestedAcrossqRuns",
+      "kind": "geometry",
+      "value": [
+        [0.0, 16.0],
+        [16.0, 16.0],
+        [32.0, 60.0],
+        [92.0, 294.0],
+        [386.0, 16.0]
+      ]
+    },
+    {
+      "key": "nestedAcrossqColors",
+      "kind": "sample",
+      "value": [
+        [0.94902, 0.94902, 0.968627, 1.0],
+        [0.992157, 0.992157, 0.996078, 1.0],
+        [0.098039, 0.4, 0.8, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "614e7e2142168f597b8c4a412f082345e07b533f1aec68c0b176c67c3bb2d09c"
+}

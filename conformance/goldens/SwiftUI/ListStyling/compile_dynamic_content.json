@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/compile_dynamic_content",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25e75f8aa37cfdaa65551fa6782460951c82aac66058f57cdb1f90e8f020eb71"
+}

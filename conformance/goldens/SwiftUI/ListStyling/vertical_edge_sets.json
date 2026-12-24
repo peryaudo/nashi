@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ListStyling/vertical_edge_sets",
+  "records": [
+    {
+      "key": "metatype",
+      "kind": "value",
+      "value": "Int8"
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "fromEdges",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "unionIsAll",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allContains",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "topContainsBottom",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyRaw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remade",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f1d941121da40cd26cdfafd61e59709d67af3870d059fa8019c14a2236d58ac"
+}

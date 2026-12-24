@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/ListStyling/offsets_move",
+  "records": [
+    {
+      "key": "toStart",
+      "kind": "value",
+      "value": [1, 3, 0, 2, 4, 5]
+    },
+    {
+      "key": "toEnd",
+      "kind": "value",
+      "value": [0, 2, 4, 5, 1, 3]
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [0, 1, 4, 2, 3, 5]
+    },
+    {
+      "key": "onMoved",
+      "kind": "value",
+      "value": [0, 2, 3, 1, 4, 5]
+    },
+    {
+      "key": "ownOffset",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "nextOffset",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "twoAhead",
+      "kind": "value",
+      "value": [0, 1, 3, 2, 4, 5]
+    },
+    {
+      "key": "nothing",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    },
+    {
+      "key": "every",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7831ff3d3e892efbe9a37ee68850a6c9ab2b3fa8979235c98bb325d741f601f2"
+}

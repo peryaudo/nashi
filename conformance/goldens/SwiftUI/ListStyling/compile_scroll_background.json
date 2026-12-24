@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/compile_scroll_background",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0913c77f1bd3af41c1fc43f683ffdb5539cba7101fa38c8a15c61965bb783377"
+}

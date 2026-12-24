@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ListStyling/editing_data_collection",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [30, 10, 20]
+    },
+    {
+      "key": "deleting",
+      "kind": "value",
+      "value": ["30", "10", "20"]
+    },
+    {
+      "key": "moving",
+      "kind": "value",
+      "value": ["30", "10", "20"]
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": ["30", "10", "20"]
+    },
+    {
+      "key": "modified",
+      "kind": "value",
+      "value": [30, 10, 20]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd4743c2133fc808b71fc1a75da602870dfa943ee2ac63fe11b47ff18360b38e"
+}

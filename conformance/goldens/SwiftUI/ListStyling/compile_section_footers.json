@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/compile_section_footers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0785311e7942ea0a26863fb11a7ef2be3f8d00ef23ba207412f3eb89b91f630f"
+}

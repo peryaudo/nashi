@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/ochre_lagoon_spindle",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d33f1a95b6a440d44ac271e0daa8b65f914a524c0b5643cac65f22315ffc2277"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ListStyling/delete_accessibility_action",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "actions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["alpha", "beta", "gamma"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca99450973858337659a2304c2a367a59d493c283df5bf5899679608f6e52f85"
+}

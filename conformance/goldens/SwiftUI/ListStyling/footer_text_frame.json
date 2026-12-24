@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ListStyling/footer_text_frame",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "footer": [32.0, 175.0, 331.666667, 26.0],
+        "next": [32.0, 239.666667, 60.0, 40.0],
+        "row": [32.0, 112.0, 60.0, 40.0],
+        "short": [32.0, 303.166667, 32.666667, 13.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b93ce2541ba2fffea54c6bc5dbe44d71e22eaf6fb5790255b21fd0351a10113"
+}

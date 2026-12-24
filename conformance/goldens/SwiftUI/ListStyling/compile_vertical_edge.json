@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/compile_vertical_edge",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a98e7663cbf29cc24c5a3eb690e1489111e0efc40f6ed719c6f9f251c1459ec"
+}

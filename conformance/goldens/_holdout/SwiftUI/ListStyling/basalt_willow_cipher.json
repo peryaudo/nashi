@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/ListStyling/basalt_willow_cipher",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["a", "b", "e", "f"]
+    },
+    {
+      "key": "movedMiddle",
+      "kind": "value",
+      "value": [11, 12, 13, 10, 15, 17, 14, 16]
+    },
+    {
+      "key": "movedLast",
+      "kind": "value",
+      "value": [11, 12, 17, 14, 16, 13, 10, 15]
+    },
+    {
+      "key": "movedSingle",
+      "kind": "value",
+      "value": [11, 10, 12, 17, 14, 16, 13, 15]
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": ["x", "y"]
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": [2, 3, 0]
+    },
+    {
+      "key": "outOfRange",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4241914fad2807b316e0b32d64b601a6d2e5306c5de75825708056f84c79b4b5"
+}

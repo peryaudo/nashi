@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ListStyling/compile_list_styles",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8da56fcdf10bd642b4b37247ef5157add6738dcaca9d28e7ae6bcdf0e43f3040"
+}

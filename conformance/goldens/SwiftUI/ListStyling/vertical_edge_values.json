@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/ListStyling/vertical_edge_values",
+  "records": [
+    {
+      "key": "metatype",
+      "kind": "value",
+      "value": "Int8"
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "allCases",
+      "kind": "value",
+      "value": ["top", "bottom"]
+    },
+    {
+      "key": "made",
+      "kind": "value",
+      "value": ["nil", "top", "bottom", "nil", "nil"]
+    },
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": "[0,1]"
+    },
+    {
+      "key": "roundTrips",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62b6a3f8e22dfe374845b797548210ad0185a3f9aac59b48227c42ee6cc2d3db"
+}

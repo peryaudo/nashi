@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ListStyling/footer_outside_list",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "footer": [171.0, 481.0, 60.0, 10.0],
+        "header": [171.0, 411.0, 60.0, 30.0],
+        "row1": [171.0, 441.0, 60.0, 20.0],
+        "row2": [171.0, 461.0, 60.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "203afba4f08ada76cf94826e6e7ceb07ee80f8d03f00b6de7e278b413d89d0f4"
+}
