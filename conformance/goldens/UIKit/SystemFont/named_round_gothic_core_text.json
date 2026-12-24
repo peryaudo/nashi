@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/SystemFont/named_round_gothic_core_text",
+  "records": [
+    {
+      "key": "ascent",
+      "kind": "geometry",
+      "value": 88.0
+    },
+    {
+      "key": "descent",
+      "kind": "geometry",
+      "value": 12.0
+    },
+    {
+      "key": "leading",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "capHeight",
+      "kind": "geometry",
+      "value": 77.1
+    },
+    {
+      "key": "xHeight",
+      "kind": "geometry",
+      "value": 54.7
+    },
+    {
+      "key": "postScriptName",
+      "kind": "value",
+      "value": "HiraMaruProN-W4"
+    },
+    {
+      "key": "familyName",
+      "kind": "value",
+      "value": "Hiragino Maru Gothic ProN"
+    },
+    {
+      "key": "fullName",
+      "kind": "value",
+      "value": "Hiragino Maru Gothic ProN W4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5270891bc664434fbf1bdb509a7ede810ca6dcf2ed0fdc2acee5acd7fb477b31"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SystemFont/named_round_gothic_label_two_lines",
+  "records": [
+    {
+      "key": "size17",
+      "kind": "geometry",
+      "value": [119.0, 34.0]
+    },
+    {
+      "key": "size28",
+      "kind": "geometry",
+      "value": [196.0, 56.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ed8fcfde6f8cf66b6ce4d470d7536e76be1977137ebefb50464f1dbeae765b3"
+}

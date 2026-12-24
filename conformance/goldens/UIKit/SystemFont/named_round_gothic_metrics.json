@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/SystemFont/named_round_gothic_metrics",
+  "records": [
+    {
+      "key": "size17.fontName",
+      "kind": "value",
+      "value": "HiraMaruProN-W4"
+    },
+    {
+      "key": "size17.familyName",
+      "kind": "value",
+      "value": "Hiragino Maru Gothic ProN"
+    },
+    {
+      "key": "size17.pointSize",
+      "kind": "geometry",
+      "value": 17.0
+    },
+    {
+      "key": "size17.ascender",
+      "kind": "geometry",
+      "value": 14.96
+    },
+    {
+      "key": "size17.descender",
+      "kind": "geometry",
+      "value": -2.04
+    },
+    {
+      "key": "size17.leading",
+      "kind": "geometry",
+      "value": 8.5
+    },
+    {
+      "key": "size17.lineHeight",
+      "kind": "geometry",
+      "value": 17.0
+    },
+    {
+      "key": "size17.capHeight",
+      "kind": "geometry",
+      "value": 13.107
+    },
+    {
+      "key": "size17.xHeight",
+      "kind": "geometry",
+      "value": 9.299
+    },
+    {
+      "key": "size100.fontName",
+      "kind": "value",
+      "value": "HiraMaruProN-W4"
+    },
+    {
+      "key": "size100.familyName",
+      "kind": "value",
+      "value": "Hiragino Maru Gothic ProN"
+    },
+    {
+      "key": "size100.pointSize",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "size100.ascender",
+      "kind": "geometry",
+      "value": 88.0
+    },
+    {
+      "key": "size100.descender",
+      "kind": "geometry",
+      "value": -12.0
+    },
+    {
+      "key": "size100.leading",
+      "kind": "geometry",
+      "value": 50.0
+    },
+    {
+      "key": "size100.lineHeight",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "size100.capHeight",
+      "kind": "geometry",
+      "value": 77.1
+    },
+    {
+      "key": "size100.xHeight",
+      "kind": "geometry",
+      "value": 54.7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77c8b5aa940907d9a16cb50a5b54e60d61ec89f30c5d02a50ec6a03d2ec03b84"
+}

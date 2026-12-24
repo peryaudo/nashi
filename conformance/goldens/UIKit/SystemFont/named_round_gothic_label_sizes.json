@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/SystemFont/named_round_gothic_label_sizes",
+  "records": [
+    {
+      "key": "size17.japanese",
+      "kind": "geometry",
+      "value": [136.0, 17.0]
+    },
+    {
+      "key": "size17.latin",
+      "kind": "geometry",
+      "value": [123.0, 17.0]
+    },
+    {
+      "key": "size17.digits",
+      "kind": "geometry",
+      "value": [111.0, 17.0]
+    },
+    {
+      "key": "size28.japanese",
+      "kind": "geometry",
+      "value": [224.0, 28.0]
+    },
+    {
+      "key": "size28.latin",
+      "kind": "geometry",
+      "value": [202.333333, 28.0]
+    },
+    {
+      "key": "size28.digits",
+      "kind": "geometry",
+      "value": [182.666667, 28.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bcb9b30f58fdc516a892b7d93b5d72a0aa756034740bad0af9c7339df759b17"
+}

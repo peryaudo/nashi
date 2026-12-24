@@ -1,0 +1,163 @@
+{
+  "probe": "UIKit/SystemFont/named_app_font_metrics",
+  "records": [
+    {
+      "key": "size17.fontName",
+      "kind": "value",
+      "value": "HelveticaNeue"
+    },
+    {
+      "key": "size17.familyName",
+      "kind": "value",
+      "value": "Helvetica Neue"
+    },
+    {
+      "key": "size17.pointSize",
+      "kind": "geometry",
+      "value": 17.0
+    },
+    {
+      "key": "size17.ascender",
+      "kind": "geometry",
+      "value": 16.184
+    },
+    {
+      "key": "size17.descender",
+      "kind": "geometry",
+      "value": -3.621
+    },
+    {
+      "key": "size17.leading",
+      "kind": "geometry",
+      "value": 0.476
+    },
+    {
+      "key": "size17.lineHeight",
+      "kind": "geometry",
+      "value": 19.805
+    },
+    {
+      "key": "size17.capHeight",
+      "kind": "geometry",
+      "value": 12.138
+    },
+    {
+      "key": "size17.xHeight",
+      "kind": "geometry",
+      "value": 8.789
+    },
+    {
+      "key": "size17.label",
+      "kind": "geometry",
+      "value": [155.0, 20.0]
+    },
+    {
+      "key": "size100.fontName",
+      "kind": "value",
+      "value": "HelveticaNeue"
+    },
+    {
+      "key": "size100.familyName",
+      "kind": "value",
+      "value": "Helvetica Neue"
+    },
+    {
+      "key": "size100.pointSize",
+      "kind": "geometry",
+      "value": 100.0
+    },
+    {
+      "key": "size100.ascender",
+      "kind": "geometry",
+      "value": 95.2
+    },
+    {
+      "key": "size100.descender",
+      "kind": "geometry",
+      "value": -21.3
+    },
+    {
+      "key": "size100.leading",
+      "kind": "geometry",
+      "value": 2.8
+    },
+    {
+      "key": "size100.lineHeight",
+      "kind": "geometry",
+      "value": 116.5
+    },
+    {
+      "key": "size100.capHeight",
+      "kind": "geometry",
+      "value": 71.4
+    },
+    {
+      "key": "size100.xHeight",
+      "kind": "geometry",
+      "value": 51.7
+    },
+    {
+      "key": "size100.label",
+      "kind": "geometry",
+      "value": [910.666667, 116.666667]
+    },
+    {
+      "key": "textFace",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "familyAlone",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "systemFamily.fontName",
+      "kind": "value",
+      "value": ".SFUI-Regular"
+    },
+    {
+      "key": "systemFamily.familyName",
+      "kind": "value",
+      "value": ".AppleSystemUIFont"
+    },
+    {
+      "key": "systemFamily.pointSize",
+      "kind": "geometry",
+      "value": 17.0
+    },
+    {
+      "key": "systemFamily.ascender",
+      "kind": "geometry",
+      "value": 16.186523
+    },
+    {
+      "key": "systemFamily.descender",
+      "kind": "geometry",
+      "value": -4.100586
+    },
+    {
+      "key": "systemFamily.leading",
+      "kind": "geometry",
+      "value": 0.0
+    },
+    {
+      "key": "systemFamily.lineHeight",
+      "kind": "geometry",
+      "value": 20.287109
+    },
+    {
+      "key": "systemFamily.capHeight",
+      "kind": "geometry",
+      "value": 11.978027
+    },
+    {
+      "key": "systemFamily.xHeight",
+      "kind": "geometry",
+      "value": 8.948242
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e0705745cfdb5d9e796f8410f8f6433af34706bbb19aeb7a8529978153fa0e1"
+}

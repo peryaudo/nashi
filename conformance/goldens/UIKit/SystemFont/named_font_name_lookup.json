@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SystemFont/named_font_name_lookup",
+  "records": [
+    {
+      "key": "Hiragino Maru Gothic ProN",
+      "kind": "value",
+      "value": "HiraMaruProN-W4"
+    },
+    {
+      "key": "Hiragino Maru Gothic ProN W4",
+      "kind": "value",
+      "value": "HiraMaruProN-W4"
+    },
+    {
+      "key": "hiramarupron-w4",
+      "kind": "value",
+      "value": "HiraMaruProN-W4"
+    },
+    {
+      "key": "NashiNoSuchFont-W4",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "coreTextUnknown",
+      "kind": "value",
+      "value": "Helvetica"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "941afc1b82fc316edba67be99de25f6511e38e263e372fb9bcefdf858cc68f9f"
+}
