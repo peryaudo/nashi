@@ -277,8 +277,8 @@ a new streak. Goal findings have the separate stopping rule below.
   recorded message.
 - Otherwise, if the implementer returns `unmet` without `probeFindings`, the flow
   asks once in the same session whether a probe could settle the issue. If the second answer still has `unmet`
-  without findings, the flow stops with that reason. Findings go through the regular probe
-  repair loop. An answered finding raised again still stops immediately.
+  without findings, the flow stops with that reason, except for [an old base](#an-old-base-under-unmet-work).
+  Findings go through the regular probe repair loop. An answered finding raised again still stops immediately.
 - The flow compares nonempty `probeFindings` reports from Work as sets
   of finding strings across the run. As with lint failures, a report
   repeats if it contains the preceding set or matches any earlier set.
@@ -308,6 +308,25 @@ after probe-only repairs. Explicit code findings, lint failures,
 and check failures assigned to Work still go to the
 implementer for repair, with instructions to leave `Sources/` alone.
 Review runs again before landing.
+
+## An old base under unmet work
+
+When that second answer still has `unmet` without `probeFindings` and the
+branch lacks commits of main, the flow rebases the branch as
+[Start does](#rebase-kept-branches-before-the-first-build), with the same
+rebase records, dirty repairs, conflict owners and conflict limit. It then
+asks the implementer once more in the same session, naming the points left
+open, the branch's new tip and main's tip. If that answer still has `unmet`
+without findings, or the branch already held main's tip, the run ends `stuck`
+with `unmet`. This happens at most once in a run.
+
+Uncommitted work is never set aside or overwritten by the rebase. The dirty
+repair of this rebase asks the implementer to commit all of it and discard
+nothing. An `unmet` in a repair that the rebase asks for does not end the
+run, since the question after the rebase decides. A protected dirty path or
+a dirty baseline item still ends the run as in Start. A rebase that restored
+judged files requests the areas of the restored goldens and those this run
+already requested, then checks the goldens, before the question.
 
 ## Unmet work and open goal points (ADR-0151 and ADR-0167)
 

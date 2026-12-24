@@ -71,6 +71,12 @@ class Steps:
     def branch_tip(self, directory):
         return "unchanged"
 
+    def behind_main(self, directory):
+        return False
+
+    def main_tip(self, directory):
+        return "main"
+
     def names_holdout(self, directory, text):
         return False
 

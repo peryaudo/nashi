@@ -349,6 +349,12 @@ class Item(ItemStart):
         if paths:
             self.oracle_paths = paths
 
+    def goldens_restored(self, areas):
+        """Re-record what a rebase after Start restored, with the areas this run already requested."""
+        if areas := areas | self.requested_areas:
+            self.request_goldens(sorted(areas))
+        self.require_goldens(self.check_goldens())
+
     def covering_probe_error(self, answer, holdouts, before):
         omitted = holdouts.keys() - set(answer.get("areas", []))
         ids = answer.get("coveringProbes", [])
@@ -1231,10 +1237,7 @@ class Item(ItemStart):
                     self.defect("invalid pending conflict report from harness/land")
                 restored_areas = self.owned_rebase(land)
                 if restored_areas is not None:
-                    areas = restored_areas | self.requested_areas
-                    if areas:
-                        self.request_goldens(sorted(areas))
-                    self.require_goldens(self.check_goldens())
+                    self.goldens_restored(restored_areas)
                 # The cycle checks Codex sessions and reviews the resolved tree.
                 return None, []
             if status == "dirty":

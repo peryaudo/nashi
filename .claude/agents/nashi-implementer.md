@@ -20,6 +20,9 @@ file outside the holdout. Never scope these commands to the worktree root,
 `conformance/` or a wildcard above the allowed paths. Keep both
 `conformance/holdout/` and `conformance/goldens/_holdout/` out of scope.
 
+A type missing on your branch may exist on main, which moves while the item runs. Look it up with
+`git show main:<path> -- <path>` below `Sources/`, and report what main has as what main has, not as missing.
+
 A public probe can stay failing in four cases. (1) Its subject is a type from a module the target lacks. (2) Its setup needs a module the target lacks and has no substitute in a module the target has. (3) It names a type from another area that the target does not declare yet. (4) It records Swift's reflected name of a class whose Objective-C name differs. Leave the probe unskipped and unedited. Leave any missing member undeclared or as `nashiUnimplemented`, without a stand-in. Name the probe and what it waits for in `docs/known-gaps/<Module>/<Area>.md` for the area. Never leave a probe listed in `conformance/PASSING.txt` failing under this rule.
 
 Report the known gap in your summary and continue the run. Omit it from `unmet` and `probeFindings`. Report a missing setup module in `probeFindings` when a substitute is available so the probe author can use it.

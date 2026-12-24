@@ -125,6 +125,19 @@ if refusal := how.get("hookRefusal"):
                             env=env, timeout=HANG_LIMIT)
     assert result.returncode == 2 and "explicit pathspecs" in result.stderr, result
 
+def commit_main(how):
+    """Another item lands while this session runs."""
+    edits = how.get("mainEdits", [how["mainEdit"]] if "mainEdit" in how else [])
+    if edits:
+        for path, contents in edits:
+            target = os.path.join(root, path)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            with open(target, "w") as f:
+                f.write(contents)
+        paths = [path for path, _ in edits]
+        subprocess.run(["git", "-C", root, "add", "--", *paths], check=True)
+        subprocess.run(["git", "-C", root, "commit", "-qm", "concurrent edit", "--", *paths], check=True)
+
 if raw := os.environ.get("NASHI_REBASE_PATHS"):
     paths = json.loads(raw)
     inputs = json.loads(os.environ["NASHI_REBASE_INPUTS"])
@@ -214,6 +227,8 @@ if role == "implementer" and not how.get("noWrite"):
                         "-m", "Write the fixture change for the flow test."], check=True)
     if how.get("failAfterWrite"):
         sys.exit(how["failAfterWrite"])
+if role == "implementer":
+    commit_main(how)
 if role == "spec-author" and (path := how.get("align")):
     contents = subprocess.check_output(["git", "-C", wt, "show", f"main:{path}"])
     with open(os.path.join(wt, path), "wb") as f:
@@ -229,16 +244,7 @@ elif role == "implementer":
     emit({"summary": how.get("summary", "s"), "probeFindings": how.get("probeFindings", []),
           "open": how.get("open", []), "unmet": how.get("unmet", "")})
 elif role == "reviewer":
-    edits = how.get("mainEdits", [how["mainEdit"]] if "mainEdit" in how else [])
-    if edits:
-        for path, contents in edits:
-            target = os.path.join(root, path)
-            os.makedirs(os.path.dirname(target), exist_ok=True)
-            with open(target, "w") as f:
-                f.write(contents)
-        paths = [path for path, _ in edits]
-        subprocess.run(["git", "-C", root, "add", "--", *paths], check=True)
-        subprocess.run(["git", "-C", root, "commit", "-qm", "concurrent edit", "--", *paths], check=True)
+    commit_main(how)
     if how.get("recordHead"):
         with open(os.path.join(root, ".git", "reviewed"), "a") as f:
             subprocess.run(["git", "-C", wt, "rev-parse", "HEAD"], stdout=f, check=True)
@@ -2084,6 +2090,79 @@ exit $code
         else:
             self.assertEqual(tip, main)
             self.assert_rebases()
+
+    def implementer_calls(self):
+        return [call for call in self.calls() if call["role"] == "implementer"]
+
+    def unmet_run(self, *turns):
+        """A fix run of a new branch whose implementer answers these turns."""
+        self.scenario({"implementer": {"turns": list(turns)}})
+        return self.run_kind("fix")
+
+    def moves_main(self, main_path="main-file", main_text="from main\n", **turn):
+        return dict(unmet="no Type yet", mainEdits=[[main_path, main_text]], **turn)
+
+    def assert_asked_on_main(self, call, main, unmet="still no Type"):
+        self.assertEqual(call["mode"], "continued")
+        tip = re.search(r"It now stands on ([0-9a-f]{40}), on main at ([0-9a-f]{40})\. Points left open:\n(.*)\n",
+                        call["task"])
+        self.assertIsNotNone(tip, call["task"])
+        self.assertEqual((tip[2], tip[3]), (main, unmet))
+        subprocess.run(["git", "merge-base", "--is-ancestor", main, tip[1]], cwd=self.root, check=True)
+
+    def rebase_records(self):
+        return json.loads((self.run_dir / "meta.json").read_text()).get("start_rebases", [])
+
+    def test_unmet_on_an_old_branch_rebases_and_asks_again(self):
+        result = self.unmet_run(self.moves_main(), {"unmet": "still no Type"}, {})
+        self.assertEqual(result["status"], "landed", result)
+        first, probe, moved = self.implementer_calls()
+        self.assertEqual(len(self.rebase_records()), 1)
+        self.assert_asked_on_main(moved, git(self.root, "log", "-1", "--format=%H", "--grep=concurrent edit",
+                                             "main").strip())
+
+    def test_unmet_on_a_current_branch_ends_stuck_without_a_rebase(self):
+        result = self.unmet_run({"unmet": "no Type yet"}, {"unmet": "still no Type"})
+        self.assertEqual((result["status"], result["reason"]), ("stuck", "still no Type"))
+        self.assertEqual(len(self.implementer_calls()), 2)
+        self.assert_rebases()
+
+    def test_second_unmet_after_the_rebase_ends_stuck_even_if_main_moved_again(self):
+        result = self.unmet_run(self.moves_main(), {"unmet": "still no Type"},
+                                {"unmet": "main lacks it too", "mainEdits": [["main-file", "moved again\n"]]})
+        self.assertEqual((result["status"], result["reason"]), ("stuck", "main lacks it too"))
+        self.assertEqual(len(self.implementer_calls()), 3)
+        self.assertEqual(len(self.rebase_records()), 1)
+
+    def test_unmet_on_an_old_branch_resolves_the_rebase_conflict_first(self):
+        result = self.unmet_run(self.moves_main(self.source, "main side\n", contents="item side\n"),
+                                {"unmet": "still no Type", "noWrite": True},
+                                {"resolve": "owned"}, {"noWrite": True})
+        self.assertEqual(result["status"], "landed", result)
+        _, _, owner, moved = self.implementer_calls()
+        self.assertTrue(owner["task"].startswith("Resolve this rebase stop"), owner["task"])
+        self.assertEqual(owner["phase"], "Start")
+        self.assertEqual(moved["phase"], "Work")
+        self.assert_asked_on_main(moved, git(self.root, "log", "-1", "--format=%H", "--grep=concurrent edit",
+                                             "main").strip())
+        self.assertEqual(git(self.root, "show", f"main:{self.source}"), "both sides resolved\n")
+
+    def test_unmet_on_an_old_branch_keeps_uncommitted_work(self):
+        wip = "Sources/wip.txt"
+        result = self.unmet_run(
+            self.moves_main(write=wip, contents="unfinished\n", uncommitted=True),
+            {"unmet": "still no Type", "noWrite": True},
+            # The repair commits, and its own unmet does not end the run.
+            {"resolve": "commit", "write": wip, "unmet": "still no Type"},
+            {"unmet": "still no Type", "noWrite": True},
+            {"noWrite": True})
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.implementer_calls()
+        self.assertEqual(len(calls), 5)
+        self.assertIn(f'uncommitted changes in ["{wip}"]', calls[2]["task"])
+        self.assertIn("discard nothing", calls[2]["task"])
+        self.assertNotIn("drop any unintended", calls[2]["task"])
+        self.assertEqual(git(self.root, "show", f"main:{wip}"), "unfinished\n")
 
     def test_fix_rebases_kept_branch(self):
         self.clean_start("fix", "behind")

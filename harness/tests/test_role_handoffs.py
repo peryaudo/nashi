@@ -103,6 +103,41 @@ def classified(kind="probe-only", number=1, **fields):
     return {"disputes": [entry]}
 
 
+class StaleConflictSteps(HandoffSteps):
+    """An old branch whose rebase restores the goldens of another area."""
+
+    def __init__(self):
+        super().__init__([work(unmet="no type"), work(unmet="no type"), work()], [], [], [])
+        self.areas = []
+
+    def behind_main(self, directory):
+        return True
+
+    def record_start_rebase(self, before, after):
+        pass
+
+    def resolve_rebase(self, item, report):
+        return {"Foundation/Other"}
+
+    def command(self, directory, command):
+        if command.startswith("harness/preland-lints --rebase-only "):
+            reply = json.dumps(dict(status="conflict", pending=True, item="Foundation/Demo"))
+            return dict(exit=1, json=reply, output=reply, tail=reply)
+        if command.startswith("harness/oracle-request --area "):
+            self.areas.append((command.split()[-1], sum(e["type"] == "nashi-implementer" for e in self.events)))
+            return dict(exit=0, json='{"id":"job","results":"results"}', tail="")
+        return super().command(directory, command)
+
+
+class StaleBase(unittest.TestCase):
+    def test_restored_goldens_are_recorded_before_the_question_on_main(self):
+        steps = StaleConflictSteps()
+        run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+        self.assertEqual(run["result"]["status"], "landed", run["result"])
+        # Two implementer answers preceded the request, and the question on main followed it.
+        self.assertEqual(steps.areas, [("Foundation/Other", 2)])
+
+
 class GateSteps(HandoffSteps):
     """`written` is git grep's exit status for the gaps entry."""
 

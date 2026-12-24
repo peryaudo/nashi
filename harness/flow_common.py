@@ -399,6 +399,12 @@ def repeat_error(answer, key, available, current=()):
         return "expected one nonblank sentence in raisedAgainReasons per raisedAgain number"
 
 
+# harness/item-result.md, an old base under unmet work.
+MOVED_BASE = ("This branch lacked commits of main, so the flow rebased it. It now stands on {tip}, "
+              "on main at {main}. Points left open:\n{unmet}\n"
+              "Do what you can on this revision, commit, and return in unmet only what remains.")
+
+
 class ProbeExchange:
     def __init__(self, finding, answer, summary):
         self.finding = finding
@@ -484,6 +490,11 @@ class ItemStart:
         self.dirty_warned = startup.get("dirty_warned", False)
         self.start_findings = list(startup.get("start_findings", []))
         self.last_judge = startup.get("last_judge", "")
+        # The one rebase of a run for unmet work on an old base.
+        self.stale_asked = startup.get("stale_asked", False)
+        self.stale_rebasing = False
+        # Golden areas that rebases restored and no caller has taken.
+        self.restored_areas = None
         self.codex_checks = startup.get("codex_checks")
         if self.codex_checks is None:
             self.codex_checks = {"long-run": CodexCheck(LONG_RUN_PATHS), "resume": CodexCheck(RESUME_PATHS)}
@@ -662,24 +673,42 @@ class ItemStart:
                                 fresh_task=self.worker_handoff(task, exchanges.values(), IMPLEMENTER_GOAL))
         self.sent_exchanges.update(exchanges)
         self.collect_implementer_disputes(done, before)
-        if done.get("unmet") and not done.get("probeFindings"):
+
+        def left_unmet():
+            return done.get("unmet") and not done.get("probeFindings")
+
+        def ask_again(question, history):
+            nonlocal done, given
             self.open_points.extend(open_points("implementer", done))
-            question = ("Could a probe settle what you reported in unmet? "
-                        "If so, return it in probeFindings. Otherwise, return the remaining unmet.")
             given = given - self.disputed()
             retry_numbers = finding_number_task(RAISED_AGAIN, given)
             retry = f"{question}\n{OBSERVATION_GUIDANCE}\n{retry_numbers}"
-            retry_task = f"{task.removesuffix(numbers)}{retry_numbers}\nPrior unmet:\n{done['unmet']}\n{question}"
+            retry_task = f"{task.removesuffix(numbers)}{retry_numbers}\n{history}{question}"
             before = self.steps.branch_tip(self.wt) if given else None
             done = self.steps.agent("nashi-implementer", retry, self.phase, label,
                                     HANDOFF_WORK, validate=validate,
                                     fresh_task=self.worker_handoff(retry_task,
                                         [exchanges[number] for number in exchanges if number in given], IMPLEMENTER_GOAL))
             self.collect_implementer_disputes(done, before)
-        if done.get("unmet") and not done.get("probeFindings"):
-            self.stuck(done["unmet"])
+
+        if left_unmet():
+            ask_again("Could a probe settle what you reported in unmet? "
+                      "If so, return it in probeFindings. Otherwise, return the remaining unmet.",
+                      f"Prior unmet:\n{done['unmet']}\n")
+        # A repair that the stale rebase itself asked for leaves the verdict to the question after it.
+        if left_unmet() and not self.stale_rebasing:
+            if self.stale_asked or not self.steps.behind_main(self.wt):
+                self.stuck(done["unmet"])
+            unmet = done["unmet"]
+            findings = self.rebase_stale()
+            self.enter(phase)
+            ask_again(MOVED_BASE.format(tip=self.steps.branch_tip(self.wt),
+                                        main=self.steps.main_tip(self.wt), unmet=unmet), "")
+            if left_unmet():
+                self.stuck(done["unmet"])
+            done = dict(done, probeFindings=[*findings, *done.get("probeFindings", [])])
         self.open_points.extend(open_points("implementer", done))
-        if self.review_pending:
+        if self.review_pending and not self.stale_rebasing:
             response = {"summary": done["summary"], "probeFindings": done.get("probeFindings", [])}
             self.record_review_answer("Implementer", response)
             self.review_pending = False
@@ -750,7 +779,7 @@ class ItemStart:
         """Carry Start repairs and their counters into the area's Work and Land phases."""
         return dict(step=self.step, conflicts=self.conflicts, last_dirty=self.last_dirty,
                     dirty_warned=self.dirty_warned, start_findings=self.start_findings,
-                    last_judge=self.last_judge, codex_checks=self.codex_checks)
+                    last_judge=self.last_judge, codex_checks=self.codex_checks, stale_asked=self.stale_asked)
 
     def start_worktree(self):
         self.kept = self.steps.kept_branch(self.slug)
@@ -772,7 +801,26 @@ class ItemStart:
         self.steps.prepare_resume(self.wt, self.kept)
         return self.kept and self.steps.behind_main(self.wt)
 
+    def rebase_stale(self):
+        """Bring an old branch onto main as Start does. Return the probe findings of its repairs."""
+        self.stale_asked = self.stale_rebasing = True
+        held = len(self.start_findings)
+        try:
+            areas = self.start_rebase()
+        finally:
+            self.stale_rebasing = False
+        findings = self.start_findings[held:]
+        del self.start_findings[held:]
+        if areas is not None:
+            self.goldens_restored(areas)
+        return findings
+
+    def goldens_restored(self, areas):
+        """Leave the areas for the caller of the Start rebase that is under way."""
+        self.restored_areas = (self.restored_areas or set()) | areas
+
     def start_rebase(self):
+        """Rebase onto main. Return the golden areas its conflicts restored, or None."""
         if self.phase != "Start":
             self.enter("Start")
         while True:
@@ -781,11 +829,13 @@ class ItemStart:
                 _, land = self.preland(rebase_only=True)
                 if land["status"] == "conflict":
                     self.steps.repaired_start()
-                    return self.owned_rebase(land)
+                    if (restored := self.owned_rebase(land)) is not None:
+                        self.goldens_restored(restored)
+                    break
             finally:
                 self.steps.record_start_rebase(before, self.steps.branch_tip(self.wt))
             if land["status"] == "clean":
-                return
+                break
             self.steps.repaired_start()
             self.last_judge = self.dirty_repair(land)
             findings, _, _ = self.implement(self.last_judge)
@@ -795,6 +845,8 @@ class ItemStart:
                 findings, _, _ = self.implement(repair)
                 self.start_findings.extend(findings)
             self.enter("Start")
+        areas, self.restored_areas = self.restored_areas, None
+        return areas
 
     def landing_error(self, tool, result, output=None):
         reason = f"{tool}: {result['reason']}" + ("\nOutput: " + output if output else "")
@@ -847,8 +899,10 @@ class ItemStart:
         if self.dirty_warned and key == self.last_dirty:
             self.stuck(f"dirty: same paths three times in a row {paths}")
         self.dirty_warned, self.last_dirty = key == self.last_dirty, key
-        task = (f"Landing found uncommitted changes in {paths}. Inspect them in the item worktree. "
+        keep = ("Commit all of it, unfinished work included, and discard nothing, leaving the worktree clean."
+                if self.stale_rebasing else
                 "Commit work that belongs to the item and drop any unintended changes, leaving the worktree clean.")
+        task = f"Landing found uncommitted changes in {paths}. Inspect them in the item worktree. {keep}"
         return task + ("\n" + REPEAT if self.dirty_warned else "")
 
 

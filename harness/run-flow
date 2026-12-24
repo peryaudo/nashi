@@ -222,6 +222,9 @@ class Driver:
         return self.start_git(directory, "merge-base", "--is-ancestor", "main", f"refs/heads/item/{self.slug}",
                               exits=(0, 1)).returncode == 1
 
+    def main_tip(self, directory):
+        return self.start_git(directory, "rev-parse", "--verify", "refs/heads/main").stdout.strip()
+
     def branch_tip(self, directory):
         # Read the branch ref even if an error left HEAD detached.
         return self.start_git(directory, "rev-parse", "--verify", f"refs/heads/item/{self.slug}").stdout.strip()
