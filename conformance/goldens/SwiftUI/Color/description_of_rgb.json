@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Color/description_of_rgb",
+  "records": [
+    {
+      "key": "opaque",
+      "kind": "value",
+      "value": "#336699FF"
+    },
+    {
+      "key": "faded",
+      "kind": "value",
+      "value": "#FF000080"
+    },
+    {
+      "key": "rounding",
+      "kind": "value",
+      "value": "#0080FFFF"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "423b836dc70cfff3988a3d27e66bb8836eca01fdc89f19c5ac6e6da48abd63dd"
+}

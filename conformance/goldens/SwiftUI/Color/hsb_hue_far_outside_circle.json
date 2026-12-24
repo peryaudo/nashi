@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Color/hsb_hue_far_outside_circle",
+  "records": [
+    {
+      "key": "0.encoded",
+      "kind": "value",
+      "value": [0.8, 0.032, 0.32, 1.0]
+    },
+    {
+      "key": "0.linear",
+      "kind": "value",
+      "value": [0.603827, 0.002477, 0.083535, 1.0]
+    },
+    {
+      "key": "1.encoded",
+      "kind": "value",
+      "value": [0.8, 0.32, 0.8, 1.0]
+    },
+    {
+      "key": "1.linear",
+      "kind": "value",
+      "value": [0.603827, 0.083535, 0.603827, 1.0]
+    },
+    {
+      "key": "2.encoded",
+      "kind": "value",
+      "value": [0.8, 0.32, 0.8, 1.0]
+    },
+    {
+      "key": "2.linear",
+      "kind": "value",
+      "value": [0.603827, 0.083535, 0.603827, 1.0]
+    },
+    {
+      "key": "3.encoded",
+      "kind": "value",
+      "value": [0.8, 0.32, 0.8, 1.0]
+    },
+    {
+      "key": "3.linear",
+      "kind": "value",
+      "value": [0.603827, 0.083535, 0.603827, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b44bb6442dee18dde8de496c0549b157b481856dffd6f1417a28fb4635e53242"
+}

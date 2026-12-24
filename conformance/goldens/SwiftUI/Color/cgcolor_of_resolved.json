@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/Color/cgcolor_of_resolved",
+  "records": [
+    {
+      "key": "encoded.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "encoded.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "encoded.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "wide.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wide.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "wide.components",
+      "kind": "value",
+      "value": [1.093051, -0.226583, -0.150406, 1.0]
+    },
+    {
+      "key": "beyond.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beyond.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "beyond.components",
+      "kind": "value",
+      "value": [-0.735357, 1.194176, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97170e8f78f15642873cd6e11e02b29e27e01a861ec25f65be95a1be17285e0f"
+}

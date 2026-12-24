@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/description_of_spaces_and_range",
+  "records": [
+    {
+      "key": "linear",
+      "kind": "value",
+      "value": "#7CAACBFF"
+    },
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": "DisplayP3(red: 0.2, green: 0.4, blue: 0.6, opacity: 1.0)"
+    },
+    {
+      "key": "beyond",
+      "kind": "value",
+      "value": "#FFFFFF8117F80FF"
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "#00FFFFFF"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4df0462f4197e32239d6157b836747b1c71879dfcec25a85f755f9fd375dfe07"
+}

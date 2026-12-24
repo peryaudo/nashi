@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/resolved_decoding_rejects",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "short",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "four",
+      "kind": "value",
+      "value": [0.25, 0.5, 1.0, 0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "786695f3664d9d3bb1ff17c2a319c0e23d0dfe1852db59dda40fd209a5caaf15"
+}

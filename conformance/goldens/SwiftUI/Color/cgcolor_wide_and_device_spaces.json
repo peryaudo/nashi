@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/cgcolor_wide_and_device_spaces",
+  "records": [
+    {
+      "key": "wide.encoded",
+      "kind": "value",
+      "value": [1.093051, -0.226583, -0.150406, 1.0]
+    },
+    {
+      "key": "wide.linear",
+      "kind": "value",
+      "value": [1.2249, -0.042, -0.0197, 1.0]
+    },
+    {
+      "key": "deviceColor.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "deviceColor.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.5]
+    },
+    {
+      "key": "deviceGray.encoded",
+      "kind": "value",
+      "value": [0.3, 0.3, 0.3, 0.5]
+    },
+    {
+      "key": "deviceGray.linear",
+      "kind": "value",
+      "value": [0.073239, 0.073239, 0.073239, 0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "302947251f4768f73b7d3ce869b928881587aefc35598b0badb3fb886d6d82d2"
+}

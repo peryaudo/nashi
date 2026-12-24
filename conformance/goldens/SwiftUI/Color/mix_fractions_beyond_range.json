@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Color/mix_fractions_beyond_range",
+  "records": [
+    {
+      "key": "device.0",
+      "kind": "color",
+      "value": [0.75, 0.1, 0.05, 1.0]
+    },
+    {
+      "key": "device.linear0",
+      "kind": "color",
+      "value": [0.522522, 0.010023, 0.003936, 1.0]
+    },
+    {
+      "key": "device.1",
+      "kind": "color",
+      "value": [0.15, 0.9, 0.65, 1.0]
+    },
+    {
+      "key": "device.linear1",
+      "kind": "color",
+      "value": [0.019607, 0.787412, 0.380056, 1.0]
+    },
+    {
+      "key": "perceptual.0",
+      "kind": "color",
+      "value": [0.616874, -0.139868, 0.01304, 1.0]
+    },
+    {
+      "key": "perceptual.linear0",
+      "kind": "color",
+      "value": [0.338598, -0.017361, 0.001009, 1.0]
+    },
+    {
+      "key": "perceptual.1",
+      "kind": "color",
+      "value": [-0.467261, 0.884948, 0.654621, 1.0]
+    },
+    {
+      "key": "perceptual.linear1",
+      "kind": "color",
+      "value": [-0.18498, 0.757955, 0.386063, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d6115d958e33c221db146224f61799ecae7606c39bd17fda2aa90bc432159e7"
+}

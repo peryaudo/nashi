@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/cgcolor_gray_spaces",
+  "records": [
+    {
+      "key": "plain.encoded",
+      "kind": "value",
+      "value": [0.372655, 0.372655, 0.372655, 0.5]
+    },
+    {
+      "key": "plain.linear",
+      "kind": "value",
+      "value": [0.114503, 0.114503, 0.114503, 0.5]
+    },
+    {
+      "key": "extended.encoded",
+      "kind": "value",
+      "value": [0.3, 0.3, 0.3, 0.5]
+    },
+    {
+      "key": "extended.linear",
+      "kind": "value",
+      "value": [0.073239, 0.073239, 0.073239, 0.5]
+    },
+    {
+      "key": "linear.encoded",
+      "kind": "value",
+      "value": [0.583832, 0.583832, 0.583832, 0.5]
+    },
+    {
+      "key": "linear.linear",
+      "kind": "value",
+      "value": [0.3, 0.3, 0.3, 0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5e40a0d4276183f090db74b356ba2e3dd7e31bf676240ce05087cc87805324e"
+}

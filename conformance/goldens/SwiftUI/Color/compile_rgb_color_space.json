@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Color/compile_rgb_color_space",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1411f042c9b87e0737cdad818f5188f514187666e5ac4ab970052946b140c18a"
+}

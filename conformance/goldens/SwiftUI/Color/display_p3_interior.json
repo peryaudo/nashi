@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/display_p3_interior",
+  "records": [
+    {
+      "key": "interior.encoded",
+      "kind": "value",
+      "value": [0.104246, 0.405906, 0.616906, 0.8]
+    },
+    {
+      "key": "interior.linear",
+      "kind": "value",
+      "value": [0.010695, 0.137045, 0.338637, 0.8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfb1b2450c64736510659515c2c4878fa28a7dcd7553f86b68a44136c320ef6d"
+}

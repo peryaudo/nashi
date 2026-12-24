@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/srgb_components_bits",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0.1, 0.333333, 0.7, 1.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3dcccccb", "3eaaaaaa", "3f333333", "3f800000", "3c2436c5", "3dba0b38", "3ee55ebd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8376f49051d368c06972b13696786474ae9f802a24250db162a9d66bd85689c"
+}

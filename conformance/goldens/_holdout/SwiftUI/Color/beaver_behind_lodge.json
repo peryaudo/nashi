@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Color/beaver_behind_lodge",
+  "records": [
+    {
+      "key": "provider.light",
+      "kind": "value",
+      "value": [0.95, 0.15, 0.35, 0.4]
+    },
+    {
+      "key": "provider.lightLinear",
+      "kind": "value",
+      "value": [0.890005, 0.019607, 0.100481, 0.4]
+    },
+    {
+      "key": "provider.dark",
+      "kind": "value",
+      "value": [0.25, 0.75, 0.55, 0.4]
+    },
+    {
+      "key": "provider.darkLinear",
+      "kind": "value",
+      "value": [0.050876, 0.522522, 0.263273, 0.4]
+    },
+    {
+      "key": "cg.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "548a35ace574c47108cc5b6130f43ec4b5d8b3e4ece045a6c7785b5fce5f1fcb"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Color/srgb_transfer_curve",
+  "records": [
+    {
+      "key": "0.encoded",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "0.linear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "1.encoded",
+      "kind": "value",
+      "value": [0.03, 0.03, 0.03, 1.0]
+    },
+    {
+      "key": "1.linear",
+      "kind": "value",
+      "value": [0.002322, 0.002322, 0.002322, 1.0]
+    },
+    {
+      "key": "2.encoded",
+      "kind": "value",
+      "value": [0.04045, 0.04045, 0.04045, 1.0]
+    },
+    {
+      "key": "2.linear",
+      "kind": "value",
+      "value": [0.003131, 0.003131, 0.003131, 1.0]
+    },
+    {
+      "key": "3.encoded",
+      "kind": "value",
+      "value": [0.05, 0.05, 0.05, 1.0]
+    },
+    {
+      "key": "3.linear",
+      "kind": "value",
+      "value": [0.003936, 0.003936, 0.003936, 1.0]
+    },
+    {
+      "key": "4.encoded",
+      "kind": "value",
+      "value": [0.5, 0.5, 0.5, 1.0]
+    },
+    {
+      "key": "4.linear",
+      "kind": "value",
+      "value": [0.214041, 0.214041, 0.214041, 1.0]
+    },
+    {
+      "key": "5.encoded",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "5.linear",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7246627a8b92adbc652b966064e04032c61f95cb03e415006d48a091b165edd8"
+}

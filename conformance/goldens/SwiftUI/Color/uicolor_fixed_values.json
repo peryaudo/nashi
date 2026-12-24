@@ -1,0 +1,148 @@
+{
+  "probe": "SwiftUI/Color/uicolor_fixed_values",
+  "records": [
+    {
+      "key": "rgb.light",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "rgb.lightLinear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.5]
+    },
+    {
+      "key": "rgb.dark",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "rgb.darkLinear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.5]
+    },
+    {
+      "key": "rgb.cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "rgb.cg.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "gray.light",
+      "kind": "value",
+      "value": [0.35, 0.35, 0.35, 1.0]
+    },
+    {
+      "key": "gray.lightLinear",
+      "kind": "value",
+      "value": [0.100482, 0.100482, 0.100482, 1.0]
+    },
+    {
+      "key": "gray.dark",
+      "kind": "value",
+      "value": [0.35, 0.35, 0.35, 1.0]
+    },
+    {
+      "key": "gray.darkLinear",
+      "kind": "value",
+      "value": [0.100482, 0.100482, 0.100482, 1.0]
+    },
+    {
+      "key": "gray.cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "gray.cg.components",
+      "kind": "value",
+      "value": [0.35, 1.0]
+    },
+    {
+      "key": "clear.light",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "clear.lightLinear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "clear.dark",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "clear.darkLinear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "clear.cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clear.cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "clear.cg.components",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "wide.light",
+      "kind": "value",
+      "value": [1.093051, -0.226583, -0.150406, 1.0]
+    },
+    {
+      "key": "wide.lightLinear",
+      "kind": "value",
+      "value": [1.2249, -0.042, -0.0197, 1.0]
+    },
+    {
+      "key": "wide.dark",
+      "kind": "value",
+      "value": [1.093051, -0.226583, -0.150406, 1.0]
+    },
+    {
+      "key": "wide.darkLinear",
+      "kind": "value",
+      "value": [1.2249, -0.042, -0.0197, 1.0]
+    },
+    {
+      "key": "wide.cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wide.cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceDisplayP3"
+    },
+    {
+      "key": "wide.cg.components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0588b387294c81044b0f5f77697999b22213f2a36d97acdc42759fd76c6b464"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/equality_across_sources",
+  "records": [
+    {
+      "key": "uicolor.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uicolor.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cgcolor.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cgcolor.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resolved.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resolved.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b621086769ff1d6356d3592f587d314ddbccc0f5374cd02b8bd77c3962b42fe"
+}

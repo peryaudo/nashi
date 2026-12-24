@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/resolved_round_trip",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["3ef81436", "beb2c90e", "3f8aa889", "3f333333", "3e4ccccd", "bdcccccd", "3f99999a"]
+    },
+    {
+      "key": "light",
+      "kind": "value",
+      "value": ["3ef81436", "beb2c90e", "3f8aa889", "3f333333", "3e4ccccd", "bdcccccd", "3f99999a"]
+    },
+    {
+      "key": "dark",
+      "kind": "value",
+      "value": ["3ef81436", "beb2c90e", "3f8aa889", "3f333333", "3e4ccccd", "bdcccccd", "3f99999a"]
+    },
+    {
+      "key": "cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "cg.components",
+      "kind": "value",
+      "value": [0.484529, -0.34919, 1.083268, 0.7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "086ba8a843d52401b4aeb6f1dab64784bdd38e70d65e76fef119064616d2bca1"
+}

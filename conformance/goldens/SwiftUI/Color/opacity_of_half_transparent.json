@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/opacity_of_half_transparent",
+  "records": [
+    {
+      "key": "half.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.25]
+    },
+    {
+      "key": "half.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.25]
+    },
+    {
+      "key": "doubled.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.75]
+    },
+    {
+      "key": "doubled.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.75]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9d56fb5ec7ac02738999c4a575f3e62ee477f577f9ea4cb967aa6d41c51ea19"
+}

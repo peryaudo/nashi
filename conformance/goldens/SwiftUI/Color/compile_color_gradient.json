@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Color/compile_color_gradient",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85a483d9f60170e9aff59462aada9b19bc342714e63fb25df830a6c4434dc469"
+}

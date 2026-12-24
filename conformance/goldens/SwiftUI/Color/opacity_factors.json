@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Color/opacity_factors",
+  "records": [
+    {
+      "key": "0.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "0.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.5]
+    },
+    {
+      "key": "1.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.0]
+    },
+    {
+      "key": "1.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.0]
+    },
+    {
+      "key": "2.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "2.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 1.0]
+    },
+    {
+      "key": "3.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.5]
+    },
+    {
+      "key": "3.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 1.5]
+    },
+    {
+      "key": "4.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, -0.5]
+    },
+    {
+      "key": "4.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, -0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cf1fba8914881a319b3dfba2a1de3a0685e0ddb1692801079b98c69c4c11259"
+}

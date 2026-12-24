@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/resolved_equality_and_hash",
+  "records": [
+    {
+      "key": "same.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nudged.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nudged.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "faded.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "faded.sameHash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef611dd3a6b78bf89dcb694f6f97fbc12acabab8650981d2f9f90de88aaaa89a"
+}

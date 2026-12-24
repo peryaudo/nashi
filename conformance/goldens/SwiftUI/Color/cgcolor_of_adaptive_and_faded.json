@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Color/cgcolor_of_adaptive_and_faded",
+  "records": [
+    {
+      "key": "provider.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "faded.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "faded.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "faded.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "system.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b56357c922ec3f43bdfd31d39439dd2c7940fbf51a7e6c702859c055c4d732cf"
+}

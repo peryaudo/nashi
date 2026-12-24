@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/mix_wide_operands",
+  "records": [
+    {
+      "key": "device.0",
+      "kind": "color",
+      "value": [0.341412, 0.266834, 0.212376, 1.0]
+    },
+    {
+      "key": "device.linear0",
+      "kind": "color",
+      "value": [0.095443, 0.057878, 0.037093, 1.0]
+    },
+    {
+      "key": "perceptual.0",
+      "kind": "color",
+      "value": [0.879458, 0.612882, 0.508589, 1.0]
+    },
+    {
+      "key": "perceptual.linear0",
+      "kind": "color",
+      "value": [0.747373, 0.33379, 0.222077, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6f7b869892e83d1fa6e59e1f28c2e8ad7902b91087508e943e9b9426151b12e"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/hsb_beside_uicolor",
+  "records": [
+    {
+      "key": "0.own",
+      "kind": "value",
+      "value": ["3f4ccccd", "3f058794", "3ea3d70a", "3f800000", "3f1a946f", "3e703610", "3dab1476"]
+    },
+    {
+      "key": "0.uicolor",
+      "kind": "value",
+      "value": ["3f4ccccd", "3f058794", "3ea3d70a", "3f800000", "3f1a946f", "3e703610", "3dab1476"]
+    },
+    {
+      "key": "1.own",
+      "kind": "value",
+      "value": ["3ea3d70a", "3f4ccccd", "3f0a71de", "3f800000", "3dab1476", "3f1a946f", "3e81edc2"]
+    },
+    {
+      "key": "1.uicolor",
+      "kind": "value",
+      "value": ["3ea3d70a", "3f4ccccd", "3f0a71de", "3f800000", "3dab1476", "3f1a946f", "3e81edc2"]
+    },
+    {
+      "key": "2.own",
+      "kind": "value",
+      "value": ["3f07fcb9", "3ea3d70a", "3f4ccccd", "3f800000", "3e79ebf9", "3dab1476", "3f1a946f"]
+    },
+    {
+      "key": "2.uicolor",
+      "kind": "value",
+      "value": ["3f07fcb9", "3ea3d70a", "3f4ccccd", "3f800000", "3e79ebf9", "3dab1476", "3f1a946f"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c0b8d50da477b12d8b910b2e4cad7c5fd77f40d8aac083f478ff4022ba478d7"
+}

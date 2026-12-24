@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Color/mix_device_fractions",
+  "records": [
+    {
+      "key": "mix.0",
+      "kind": "color",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "mix.linear0",
+      "kind": "color",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "mix.1",
+      "kind": "color",
+      "value": [0.75, 0.0, 0.25, 1.0]
+    },
+    {
+      "key": "mix.linear1",
+      "kind": "color",
+      "value": [0.522522, 0.0, 0.050876, 1.0]
+    },
+    {
+      "key": "mix.2",
+      "kind": "color",
+      "value": [0.5, 0.0, 0.5, 1.0]
+    },
+    {
+      "key": "mix.linear2",
+      "kind": "color",
+      "value": [0.214041, 0.0, 0.214041, 1.0]
+    },
+    {
+      "key": "mix.3",
+      "kind": "color",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "mix.linear3",
+      "kind": "color",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d70522c5b2396621d28aeec95a1773b64859ca7c7be1dea753cb1df26d5d469"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/hsb_saturation_not_a_number",
+  "records": [
+    {
+      "key": "nan.encoded",
+      "kind": "value",
+      "value": ["NaN", 0.8, "NaN", 1.0]
+    },
+    {
+      "key": "nan.linear",
+      "kind": "value",
+      "value": ["NaN", 0.603827, "NaN", 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffc7955e98bd88a93e16b0cb68d782938978f2bda06f0281f4ac6d673abe195d"
+}

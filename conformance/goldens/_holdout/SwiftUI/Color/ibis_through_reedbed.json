@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/Color/ibis_through_reedbed",
+  "records": [
+    {
+      "key": "device.0",
+      "kind": "color",
+      "value": [0.086, 0.728, 0.322, 0.75]
+    },
+    {
+      "key": "device.linear0",
+      "kind": "color",
+      "value": [0.007986, 0.488903, 0.084608, 0.75]
+    },
+    {
+      "key": "device.1",
+      "kind": "color",
+      "value": [0.374, 0.552, 0.498, 0.5]
+    },
+    {
+      "key": "device.linear1",
+      "kind": "color",
+      "value": [0.11537, 0.265367, 0.212195, 0.5]
+    },
+    {
+      "key": "device.2",
+      "kind": "color",
+      "value": [0.744286, 0.325714, 0.724286, 0.35]
+    },
+    {
+      "key": "device.linear2",
+      "kind": "color",
+      "value": [0.513664, 0.086623, 0.483355, 0.35]
+    },
+    {
+      "key": "device.3",
+      "kind": "color",
+      "value": [1.67, -0.24, 1.29, 0.2]
+    },
+    {
+      "key": "device.linear3",
+      "kind": "color",
+      "value": [3.254529, -0.046964, 1.791133, 0.2]
+    },
+    {
+      "key": "perceptual.0",
+      "kind": "color",
+      "value": [0.211031, 0.738285, 0.334455, 0.75]
+    },
+    {
+      "key": "perceptual.linear0",
+      "kind": "color",
+      "value": [0.036647, 0.504458, 0.091473, 0.75]
+    },
+    {
+      "key": "perceptual.1",
+      "kind": "color",
+      "value": [0.589179, 0.630897, 0.542402, 0.5]
+    },
+    {
+      "key": "perceptual.linear1",
+      "kind": "color",
+      "value": [0.306062, 0.355808, 0.255408, 0.5]
+    },
+    {
+      "key": "perceptual.2",
+      "kind": "color",
+      "value": [0.840141, 0.427043, 0.747139, 0.35]
+    },
+    {
+      "key": "perceptual.linear2",
+      "kind": "color",
+      "value": [0.674115, 0.152616, 0.518075, 0.35]
+    },
+    {
+      "key": "perceptual.3",
+      "kind": "color",
+      "value": [-0.248111, 0.768862, 0.231832, 0.9]
+    },
+    {
+      "key": "perceptual.linear3",
+      "kind": "color",
+      "value": [-0.050123, 0.552389, 0.043903, 0.9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79aab86e6b18dd481d584ba8e0cdce85f91c180c5e6dd918d32ae7dbb7eb2571"
+}

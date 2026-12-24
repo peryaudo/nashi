@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Color/opacity_of_adaptive_color",
+  "records": [
+    {
+      "key": "provider.light",
+      "kind": "value",
+      "value": [0.1, 0.5, 0.9, 0.5]
+    },
+    {
+      "key": "provider.lightLinear",
+      "kind": "value",
+      "value": [0.010023, 0.214041, 0.787412, 0.5]
+    },
+    {
+      "key": "provider.dark",
+      "kind": "value",
+      "value": [0.9, 0.6, 0.1, 0.5]
+    },
+    {
+      "key": "provider.darkLinear",
+      "kind": "value",
+      "value": [0.787412, 0.318547, 0.010023, 0.5]
+    },
+    {
+      "key": "primary.light",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.5]
+    },
+    {
+      "key": "primary.lightLinear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.5]
+    },
+    {
+      "key": "primary.dark",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.5]
+    },
+    {
+      "key": "primary.darkLinear",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.5]
+    },
+    {
+      "key": "secondary.light",
+      "kind": "value",
+      "value": [0.235294, 0.235294, 0.262745, 0.3]
+    },
+    {
+      "key": "secondary.lightLinear",
+      "kind": "value",
+      "value": [0.045186, 0.045186, 0.056128, 0.3]
+    },
+    {
+      "key": "secondary.dark",
+      "kind": "value",
+      "value": [0.921569, 0.921569, 0.960784, 0.3]
+    },
+    {
+      "key": "secondary.darkLinear",
+      "kind": "value",
+      "value": [0.83077, 0.83077, 0.913099, 0.3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dce1450a93a7f9ab760f5a260e4ceb3ce507b360a0141c1632396973c39f0da0"
+}

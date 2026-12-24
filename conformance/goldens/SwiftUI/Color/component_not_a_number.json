@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/component_not_a_number",
+  "records": [
+    {
+      "key": "nan.encoded",
+      "kind": "value",
+      "value": ["NaN", 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "nan.linear",
+      "kind": "value",
+      "value": ["NaN", 0.132868, 0.318547, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad9bce634600e1af35412bd5711faf7c04159260b8ebdd973ae4012229105295"
+}

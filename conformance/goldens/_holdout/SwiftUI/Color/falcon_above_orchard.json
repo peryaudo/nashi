@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/Color/falcon_above_orchard",
+  "records": [
+    {
+      "key": "gray.light",
+      "kind": "value",
+      "value": [0.8, 0.8, 0.8, 0.3]
+    },
+    {
+      "key": "gray.lightLinear",
+      "kind": "value",
+      "value": [0.603827, 0.603827, 0.603827, 0.3]
+    },
+    {
+      "key": "gray.dark",
+      "kind": "value",
+      "value": [0.8, 0.8, 0.8, 0.3]
+    },
+    {
+      "key": "gray.darkLinear",
+      "kind": "value",
+      "value": [0.603827, 0.603827, 0.603827, 0.3]
+    },
+    {
+      "key": "cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "cg.components",
+      "kind": "value",
+      "value": [0.8, 0.3]
+    },
+    {
+      "key": "separator.light",
+      "kind": "value",
+      "value": [0.235294, 0.235294, 0.262745, 0.12]
+    },
+    {
+      "key": "separator.lightLinear",
+      "kind": "value",
+      "value": [0.045186, 0.045186, 0.056128, 0.12]
+    },
+    {
+      "key": "separator.dark",
+      "kind": "value",
+      "value": [0.329412, 0.329412, 0.345098, 0.5]
+    },
+    {
+      "key": "separator.darkLinear",
+      "kind": "value",
+      "value": [0.088656, 0.088656, 0.097587, 0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a35dd7a90c9f7d45985e146fd21fd689c37834c99feee23042b393c1f30491ec"
+}

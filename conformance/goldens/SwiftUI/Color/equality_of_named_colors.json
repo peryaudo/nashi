@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/Color/equality_of_named_colors",
+  "records": [
+    {
+      "key": "same.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "other.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fixedRed.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fixedRed.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "systemRed.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "systemRed.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "black.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "black.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "white.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "white.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clear.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clear.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "primaryLabel.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "primaryLabel.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "accent.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "accent.sameHash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "087eed6679b2eeca81afd235bea649c7c37ca5fa27c61be8d6d4c7a9dfc7f3f8"
+}

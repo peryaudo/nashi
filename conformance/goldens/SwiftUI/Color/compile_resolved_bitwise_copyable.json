@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Color/compile_resolved_bitwise_copyable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "837f1e42e0830d67d19f2a4c1940ae617083b5c5a0d3fdebdb649602c366a474"
+}

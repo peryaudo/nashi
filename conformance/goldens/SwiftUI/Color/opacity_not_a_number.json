@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/opacity_not_a_number",
+  "records": [
+    {
+      "key": "nan.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, "NaN"]
+    },
+    {
+      "key": "nan.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, "NaN"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bdc0a6b8870e9ea558451157f1fd480293ea22d235b69412bedacece600af27"
+}

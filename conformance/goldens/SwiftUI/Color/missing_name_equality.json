@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/Color/missing_name_equality",
+  "records": [
+    {
+      "key": "repeated.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeated.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mainBundle.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mainBundle.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherName.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherName.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clear.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clear.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bundled",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffc995ed7fc786d333480aadac5f2e4c708d8a411add2306fbd1cdff661b9524"
+}

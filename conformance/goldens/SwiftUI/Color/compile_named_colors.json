@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Color/compile_named_colors",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "232ebf59f0ea25199331a22369be2337eb4d9737c625d5ee93a6fc3c8f632730"
+}

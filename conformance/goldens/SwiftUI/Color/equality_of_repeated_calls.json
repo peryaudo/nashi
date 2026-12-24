@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Color/equality_of_repeated_calls",
+  "records": [
+    {
+      "key": "rgb.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "different.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "opacity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "opacity.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hsb.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hsb.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d72eee71a5a4908181511a0d1c8225e92de471cdb1f46099f12d174143cab34d"
+}

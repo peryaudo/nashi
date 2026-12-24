@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/linear_beyond_unit_range",
+  "records": [
+    {
+      "key": "mixed.encoded",
+      "kind": "value",
+      "value": [-0.735357, 1.194176, 0.735357, 1.0]
+    },
+    {
+      "key": "mixed.linear",
+      "kind": "value",
+      "value": [-0.5, 1.5, 0.5, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adaab94c0865a99ed3b7674f90b1060cf8ff0627255cac5b6e5e8178704d225e"
+}

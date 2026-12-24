@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/description_of_white_and_hsb",
+  "records": [
+    {
+      "key": "white",
+      "kind": "value",
+      "value": "#808080FF"
+    },
+    {
+      "key": "hsb",
+      "kind": "value",
+      "value": "#6ACC5240"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efcfa2b93dcf6d6ded7b941ed073310e8d4f4a24db0075429ddb0ff03754702b"
+}

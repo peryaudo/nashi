@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/uicolor_unlabelled_initializer",
+  "records": [
+    {
+      "key": "unlabelled.light",
+      "kind": "value",
+      "value": [0.2, 0.3, 0.4, 1.0]
+    },
+    {
+      "key": "unlabelled.lightLinear",
+      "kind": "value",
+      "value": [0.033105, 0.073239, 0.132868, 1.0]
+    },
+    {
+      "key": "unlabelled.dark",
+      "kind": "value",
+      "value": [0.7, 0.6, 0.5, 1.0]
+    },
+    {
+      "key": "unlabelled.darkLinear",
+      "kind": "value",
+      "value": [0.447988, 0.318547, 0.214041, 1.0]
+    },
+    {
+      "key": "forms.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "forms.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01a4f9335809cdef2ed3a9e9355af88008a3c9a1eae0028155a7c436cad802fa"
+}

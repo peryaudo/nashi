@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/crane_along_estuary",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": ["3f41987c", "3e88292d", "3f6e4e79", "3ee66666", "3f0843c8", "3d6b7ce5", "3f59943b"]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": ["3f41987c", "3f539fcb", "3d4ccccc", "3ee66666", "3f0843c8", "3f266666", "3b80f90d"]
+    },
+    {
+      "key": "resolved",
+      "kind": "value",
+      "value": ["3f41987c", "3f539fcb", "3d4ccccc", "3ee66666", "3f0843c8", "3f266666", "3b80f90d"]
+    },
+    {
+      "key": "cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "cg.components",
+      "kind": "value",
+      "value": [0.756233, 0.826657, 0.05, 0.45]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b175159abd7aa59ca366b88eb0fc3b3a3982ad9ebe8d10cfaaff288b68890da9"
+}

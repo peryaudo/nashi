@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/component_infinite",
+  "records": [
+    {
+      "key": "infinite.encoded",
+      "kind": "value",
+      "value": ["+Infinity", "-Infinity", 0.6, 1.0]
+    },
+    {
+      "key": "infinite.linear",
+      "kind": "value",
+      "value": ["+Infinity", "-Infinity", 0.318547, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69faccf2f8bcd0acc181faee3fb67c0f2b15b414b6cd3d70e398a6c2a5abc340"
+}

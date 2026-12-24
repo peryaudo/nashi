@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/Color/resolved_as_shape_style",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "filled": [70.0, 130.0, 60.0, 60.0],
+        "view": [70.0, 210.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.4, 0.6, 1.0],
+        [0.8, 0.4, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "068248f92bec6fbd6969a814a4b7811e13908b2cc0296de64dd36108bd04bb72"
+}

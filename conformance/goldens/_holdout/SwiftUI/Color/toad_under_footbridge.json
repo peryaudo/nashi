@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/Color/toad_under_footbridge",
+  "records": [
+    {
+      "key": "indigo.light",
+      "kind": "value",
+      "value": [0.380392, 0.333333, 0.960784, 0.75]
+    },
+    {
+      "key": "indigo.lightLinear",
+      "kind": "value",
+      "value": [0.119538, 0.090842, 0.913099, 0.75]
+    },
+    {
+      "key": "indigo.dark",
+      "kind": "value",
+      "value": [0.427451, 0.486275, 1.0, 0.75]
+    },
+    {
+      "key": "indigo.darkLinear",
+      "kind": "value",
+      "value": [0.152926, 0.201556, 1.0, 0.75]
+    },
+    {
+      "key": "brown.light",
+      "kind": "value",
+      "value": [0.67451, 0.498039, 0.368627, 1.0]
+    },
+    {
+      "key": "brown.lightLinear",
+      "kind": "value",
+      "value": [0.412543, 0.212231, 0.111932, 1.0]
+    },
+    {
+      "key": "brown.dark",
+      "kind": "value",
+      "value": [0.717647, 0.541176, 0.4, 1.0]
+    },
+    {
+      "key": "brown.darkLinear",
+      "kind": "value",
+      "value": [0.473532, 0.254152, 0.132868, 1.0]
+    },
+    {
+      "key": "secondary.light",
+      "kind": "value",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "secondary.lightLinear",
+      "kind": "value",
+      "value": [0.045186, 0.045186, 0.056128, 0.6]
+    },
+    {
+      "key": "secondary.dark",
+      "kind": "value",
+      "value": [0.921569, 0.921569, 0.960784, 0.6]
+    },
+    {
+      "key": "secondary.darkLinear",
+      "kind": "value",
+      "value": [0.83077, 0.83077, 0.913099, 0.6]
+    },
+    {
+      "key": "cyan.light",
+      "kind": "value",
+      "value": [0.0, 0.752941, 0.909804, 1.0]
+    },
+    {
+      "key": "cyan.lightLinear",
+      "kind": "value",
+      "value": [0.0, 0.527115, 0.806952, 1.0]
+    },
+    {
+      "key": "cyan.dark",
+      "kind": "value",
+      "value": [0.235294, 0.827451, 0.996078, 1.0]
+    },
+    {
+      "key": "cyan.darkLinear",
+      "kind": "value",
+      "value": [0.045186, 0.651406, 0.991102, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58c60b1a6e6c8cc287445309c69dd61a2f7e72b792066defd621ddc0aee3e7c3"
+}

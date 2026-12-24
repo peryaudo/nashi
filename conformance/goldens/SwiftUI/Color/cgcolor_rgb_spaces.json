@@ -1,0 +1,108 @@
+{
+  "probe": "SwiftUI/Color/cgcolor_rgb_spaces",
+  "records": [
+    {
+      "key": "standard.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "standard.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.5]
+    },
+    {
+      "key": "standard.cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standard.cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "standard.cg.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "extended.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "extended.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.5]
+    },
+    {
+      "key": "extended.cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extended.cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "extended.cg.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "linear.encoded",
+      "kind": "value",
+      "value": [0.484529, 0.665185, 0.797738, 0.5]
+    },
+    {
+      "key": "linear.linear",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "linear.cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linear.cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearSRGB"
+    },
+    {
+      "key": "linear.cg.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "extendedLinear.encoded",
+      "kind": "value",
+      "value": [0.484529, 0.665185, 0.797738, 0.5]
+    },
+    {
+      "key": "extendedLinear.linear",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "extendedLinear.cg.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinear.cg.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "extendedLinear.cg.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dc8f794a4a356fdab8ebe800afebf72996f4afb87f39d3d7c1258139db4319f"
+}

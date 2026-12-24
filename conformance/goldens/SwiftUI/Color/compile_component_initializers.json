@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Color/compile_component_initializers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c55590d8038bc387c7e540b1a97f8739c10fbbaa64f44e0a9ec7027369317c3e"
+}

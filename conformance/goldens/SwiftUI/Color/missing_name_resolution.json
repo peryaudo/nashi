@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Color/missing_name_resolution",
+  "records": [
+    {
+      "key": "missing.light",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "missing.lightLinear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "missing.dark",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "missing.darkLinear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "cg.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ee3999601f9632252c75d02d6849d37576353fb64a4db7859fcee254cdfc6f3"
+}

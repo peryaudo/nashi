@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/mole_below_terrace",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[0.38857284,-0.7353569,1.353256,0.75]"
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [0.388573, -0.735357, 1.353256, 0.75]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae5ebb89a42afc6d78a145dd060d6db0d87362a2245ed7894433f0650eb2fb02"
+}

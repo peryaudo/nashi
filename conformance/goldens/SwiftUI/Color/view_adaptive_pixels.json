@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/Color/view_adaptive_pixels",
+  "records": [
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "blue": [70.0, 170.0, 60.0, 60.0],
+        "primary": [70.0, 250.0, 60.0, 60.0],
+        "provider": [70.0, 90.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "lightSamples",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.501961, 0.898039, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkFrames",
+      "kind": "geometry",
+      "value": {
+        "blue": [70.0, 170.0, 60.0, 60.0],
+        "primary": [70.0, 250.0, 60.0, 60.0],
+        "provider": [70.0, 90.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "darkSamples",
+      "kind": "sample",
+      "value": [
+        [0.898039, 0.6, 0.098039, 1.0],
+        [0.0, 0.568627, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "837a937dff019afe8780cfe06def6dc60a8b717473d5d95ef2ea7a54d02d4477"
+}

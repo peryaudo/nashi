@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/resolved_coded_form",
+  "records": [
+    {
+      "key": "opaque.text",
+      "kind": "value",
+      "value": "[0.25,0.5,1,1]"
+    },
+    {
+      "key": "opaque.list",
+      "kind": "value",
+      "value": [0.25, 0.5, 1.0, 1.0]
+    },
+    {
+      "key": "opaque.decoded",
+      "kind": "value",
+      "value": [0.25, 0.5, 1.0, 1.0]
+    },
+    {
+      "key": "faded.text",
+      "kind": "value",
+      "value": "[0,0.5,1,0.5]"
+    },
+    {
+      "key": "faded.list",
+      "kind": "value",
+      "value": [0.0, 0.5, 1.0, 0.5]
+    },
+    {
+      "key": "faded.decoded",
+      "kind": "value",
+      "value": [0.0, 0.5, 1.0, 0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9598eb4c789a58ec09c65408d22adeebc0d9404001728a71c6dc354e24560a8f"
+}

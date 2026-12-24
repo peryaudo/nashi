@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/Color/cgcolor_of_fixed_names",
+  "records": [
+    {
+      "key": "black.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "black.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "black.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "white.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "white.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "white.components",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "clear.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clear.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "clear.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55c729f706a1dab196943c54a2adb13b870bb147880d6977e6b2b262b95a162c"
+}

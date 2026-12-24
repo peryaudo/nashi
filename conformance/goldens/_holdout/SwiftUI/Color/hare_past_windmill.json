@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/hare_past_windmill",
+  "records": [
+    {
+      "key": "unlisted.light",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "unlisted.lightLinear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "unlisted.dark",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "unlisted.darkLinear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "repeated.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeated.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0d5612aaa8c02eac76d24a4c28753cda95f193fb43ecf3de9a09487a79d5019"
+}

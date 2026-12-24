@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Color/compile_color_transferable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53f055183f00793d2119bebd017f6a7856471849e486b20cb9db74da76050355"
+}

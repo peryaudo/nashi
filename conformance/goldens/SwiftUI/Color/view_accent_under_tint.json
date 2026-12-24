@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Color/view_accent_under_tint",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "filled": [70.0, 250.0, 60.0, 60.0],
+        "tinted": [70.0, 170.0, 60.0, 60.0],
+        "untinted": [70.0, 90.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10f41ccfed43b627168360e22978778bb13126a912c2513e1ac4797b89b2b434"
+}

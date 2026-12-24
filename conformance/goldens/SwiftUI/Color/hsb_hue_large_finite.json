@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/hsb_hue_large_finite",
+  "records": [
+    {
+      "key": "positive.encoded",
+      "kind": "value",
+      "value": [0.8, 0.32, 0.56, 1.0]
+    },
+    {
+      "key": "positive.linear",
+      "kind": "value",
+      "value": [0.603827, 0.083535, 0.273838, 1.0]
+    },
+    {
+      "key": "negative.encoded",
+      "kind": "value",
+      "value": [0.8, 0.32, 1.04, 1.0]
+    },
+    {
+      "key": "negative.linear",
+      "kind": "value",
+      "value": [0.603827, 0.083535, 1.093422, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acf8b996c32a48117a467c014635783260316fb3f24f748e497199125c26cc3a"
+}

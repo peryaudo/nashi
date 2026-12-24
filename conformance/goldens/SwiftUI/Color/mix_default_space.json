@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Color/mix_default_space",
+  "records": [
+    {
+      "key": "defaulted",
+      "kind": "color",
+      "value": [0.495665, 0.583065, 0.680893, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdad85ac9a26aaafa8f76d5051ca246c88d26c9b853f44c227ce2dc6a490f4e2"
+}

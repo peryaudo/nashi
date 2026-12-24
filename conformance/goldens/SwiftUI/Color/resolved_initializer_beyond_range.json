@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/resolved_initializer_beyond_range",
+  "records": [
+    {
+      "key": "encoded.encoded",
+      "kind": "value",
+      "value": [-0.5, 1.5, 0.5, 1.5]
+    },
+    {
+      "key": "encoded.linear",
+      "kind": "value",
+      "value": [-0.214041, 2.537156, 0.214041, 1.5]
+    },
+    {
+      "key": "linear.encoded",
+      "kind": "value",
+      "value": [-0.735357, 1.194176, 0.735357, 1.5]
+    },
+    {
+      "key": "linear.linear",
+      "kind": "value",
+      "value": [-0.5, 1.5, 0.5, 1.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a949a6d50172ac920d52f8c4827c87e5671e787e6d53880a79525cf98a0a840a"
+}

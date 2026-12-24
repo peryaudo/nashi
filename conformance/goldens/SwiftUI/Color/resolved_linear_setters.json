@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Color/resolved_linear_setters",
+  "records": [
+    {
+      "key": "afterRed",
+      "kind": "value",
+      "value": ["3eb2c90e", "3ecccccc", "3f19999a", "3f4ccccd", "3dcccccd", "3e080ea2", "3ea31892"]
+    },
+    {
+      "key": "afterGreen",
+      "kind": "value",
+      "value": ["3eb2c90e", "3f1cccde", "3f19999a", "3f4ccccd", "3dcccccd", "3eaaaaab", "3ea31892"]
+    },
+    {
+      "key": "afterBlue",
+      "kind": "value",
+      "value": ["3eb2c90e", "3f1cccde", "3f98dac6", "3f4ccccd", "3dcccccd", "3eaaaaab", "3fc00000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58b5b84837094aabe5523f2ddfc5dd1a5c7e05a44a4d599b48df10b660a094d6"
+}

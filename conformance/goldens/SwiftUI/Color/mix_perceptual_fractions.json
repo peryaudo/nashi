@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Color/mix_perceptual_fractions",
+  "records": [
+    {
+      "key": "mix.0",
+      "kind": "color",
+      "value": [1.0, 0.000001, 0.0, 1.0]
+    },
+    {
+      "key": "mix.linear0",
+      "kind": "color",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "mix.1",
+      "kind": "color",
+      "value": [0.776015, 0.286354, 0.427262, 1.0]
+    },
+    {
+      "key": "mix.linear1",
+      "kind": "color",
+      "value": [0.563969, 0.066663, 0.152782, 1.0]
+    },
+    {
+      "key": "mix.2",
+      "kind": "color",
+      "value": [0.550441, 0.325621, 0.636501, 1.0]
+    },
+    {
+      "key": "mix.linear2",
+      "kind": "color",
+      "value": [0.263734, 0.086572, 0.362824, 1.0]
+    },
+    {
+      "key": "mix.3",
+      "kind": "color",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "mix.linear3",
+      "kind": "color",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7b4ce4f10d7d51f396520bfcd690b13a1d09f14b3130989d0a6ea20eebcb0d6"
+}

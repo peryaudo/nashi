@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/puffin_upon_headland",
+  "records": [
+    {
+      "key": "rgb",
+      "kind": "value",
+      "value": "#B52161A8"
+    },
+    {
+      "key": "linear",
+      "kind": "value",
+      "value": "#AAAAAAFF"
+    },
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": "DisplayP3(red: 1.0, green: 0.0, blue: 0.0, opacity: 1.0)"
+    },
+    {
+      "key": "resolved",
+      "kind": "value",
+      "value": "#E60D991A"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b8e0724a14ce1c2963e339fbdc5f0b7ae40665df129f9a1f6de53d28215621e"
+}

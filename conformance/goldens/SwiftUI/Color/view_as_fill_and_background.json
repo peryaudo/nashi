@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/Color/view_as_fill_and_background",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "back": [70.0, 170.0, 60.0, 60.0],
+        "circle": [70.0, 90.0, 60.0, 60.0],
+        "front": [70.0, 250.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.105882, 0.407843, 0.615686, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.415686, 0.8, 0.321569, 1.0],
+        [0.372549, 0.372549, 0.372549, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41a42e85f449adb0e502e6c864dd2c1f084aa8c6e43f5113503d93543f478419"
+}

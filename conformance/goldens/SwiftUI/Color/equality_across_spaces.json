@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Color/equality_across_spaces",
+  "records": [
+    {
+      "key": "whiteRGB.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "whiteRGB.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linear.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linear.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wide.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "wide.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hsbRGB.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hsbRGB.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85f8064c108ff79f99904ac26beac370bf9a577e76e4b7eb4bc6a20f9f6660c8"
+}

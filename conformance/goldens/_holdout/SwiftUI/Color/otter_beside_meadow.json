@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/otter_beside_meadow",
+  "records": [
+    {
+      "key": "first.encoded",
+      "kind": "value",
+      "value": [0.82, 0.02, 0.27, 0.65]
+    },
+    {
+      "key": "first.linear",
+      "kind": "value",
+      "value": [0.638283, 0.001548, 0.059254, 0.65]
+    },
+    {
+      "key": "second.encoded",
+      "kind": "value",
+      "value": [0.870345, 0.027132, 0.33183, 1.0]
+    },
+    {
+      "key": "second.linear",
+      "kind": "value",
+      "value": [0.73, 0.0021, 0.09, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e81cd33d30ea243ceec37d4acc624991b424702e3295f76aaad4d1a677992305"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Color/view_fitting_sizes",
+  "records": [
+    {
+      "key": "small",
+      "kind": "value",
+      "value": [100.0, 50.0]
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "largest",
+      "kind": "value",
+      "value": [10.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d229e5a48e6fca1ba542ef69385bed8765c34441bccfc64b02e6cf2a762a4ba1"
+}

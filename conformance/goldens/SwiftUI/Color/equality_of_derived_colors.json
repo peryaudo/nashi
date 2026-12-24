@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Color/equality_of_derived_colors",
+  "records": [
+    {
+      "key": "fullOpacity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fullOpacity.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "halfTwice.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "halfTwice.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "halfComponents.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "halfComponents.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mixZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mixZero.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mixRepeated.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mixRepeated.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d4f8ce620269d9756b54819ca450c5ffddbb78e0a2ae4f317f800c1e0e4bcdc"
+}

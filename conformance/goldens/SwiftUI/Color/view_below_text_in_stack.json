@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Color/view_below_text_in_stack",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "color": [0.0, 162.0, 402.0, 678.0],
+        "top": [0.0, 62.0, 402.0, 100.0]
+      }
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.6, 0.2, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "440853656ef3b4504be7f7f5fa82e7bdf2f6d66247bcae9e530087a8eb31901d"
+}

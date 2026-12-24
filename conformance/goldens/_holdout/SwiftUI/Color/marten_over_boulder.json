@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Color/marten_over_boulder",
+  "records": [
+    {
+      "key": "0.encoded",
+      "kind": "value",
+      "value": [0.45, 0.3366, 0.045, 0.75]
+    },
+    {
+      "key": "0.linear",
+      "kind": "value",
+      "value": [0.170645, 0.092687, 0.003501, 0.75]
+    },
+    {
+      "key": "1.encoded",
+      "kind": "value",
+      "value": [0.045, 0.45, 0.3285, 0.75]
+    },
+    {
+      "key": "1.linear",
+      "kind": "value",
+      "value": [0.003501, 0.170645, 0.088152, 0.75]
+    },
+    {
+      "key": "2.encoded",
+      "kind": "value",
+      "value": [0.045, 0.0612, 0.45, 0.75]
+    },
+    {
+      "key": "2.linear",
+      "kind": "value",
+      "value": [0.003501, 0.00502, 0.170645, 0.75]
+    },
+    {
+      "key": "3.encoded",
+      "kind": "value",
+      "value": [0.45, 0.045, 0.3366, 0.75]
+    },
+    {
+      "key": "3.linear",
+      "kind": "value",
+      "value": [0.170645, 0.003501, 0.092687, 0.75]
+    },
+    {
+      "key": "4.encoded",
+      "kind": "value",
+      "value": [0.45, 0.045, 0.207, 0.75]
+    },
+    {
+      "key": "4.linear",
+      "kind": "value",
+      "value": [0.170645, 0.003501, 0.035328, 0.75]
+    },
+    {
+      "key": "5.encoded",
+      "kind": "value",
+      "value": [0.45, 0.045, 0.693, 0.75]
+    },
+    {
+      "key": "5.linear",
+      "kind": "value",
+      "value": [0.170645, 0.003501, 0.438085, 0.75]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "740d21b6be24ff364eb582df5c5ff7f0fae5b9236cf93d454783b06c10e1970f"
+}

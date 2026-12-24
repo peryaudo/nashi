@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/default_environment_resolution",
+  "records": [
+    {
+      "key": "primary",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "secondary",
+      "kind": "value",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "blue",
+      "kind": "value",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "gray",
+      "kind": "value",
+      "value": [0.556863, 0.556863, 0.576471, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee8ca3c6bbc3cab0dfb747412edeabab5092903d06a1bf01cff353fe5690623d"
+}

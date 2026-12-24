@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Color/vole_beneath_bracken",
+  "records": [
+    {
+      "key": "gray.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "platform.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "platform.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "named.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "named.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondaryLabel.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondaryLabel.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeated.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeated.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "faded.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "faded.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ee029c2f0cff2f01d681ef16f77d64a50b71920053273379638bdb2752ad517"
+}

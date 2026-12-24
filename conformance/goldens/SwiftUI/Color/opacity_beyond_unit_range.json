@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/opacity_beyond_unit_range",
+  "records": [
+    {
+      "key": "negative.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, -0.5]
+    },
+    {
+      "key": "negative.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, -0.5]
+    },
+    {
+      "key": "large.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.5]
+    },
+    {
+      "key": "large.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 1.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40ab0fe5c4eaddf7cb1513da2b33b3cb371eaf91915a5b2bcb12222c672efe03"
+}

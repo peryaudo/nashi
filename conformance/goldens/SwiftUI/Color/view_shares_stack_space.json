@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Color/view_shares_stack_space",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [40.0, 160.0, 100.0, 80.0],
+        "second": [160.0, 160.0, 100.0, 80.0]
+      }
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f08be4421e857598dfb8c750baf56515719f11a64c5354bf16460112053dffcc"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/hsb_brightness_not_a_number",
+  "records": [
+    {
+      "key": "nan.encoded",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 1.0]
+    },
+    {
+      "key": "nan.linear",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd811ddfe28e96cc175eb52ea3cb7ed12bfb5e82830857478c519c80c440e3ca"
+}

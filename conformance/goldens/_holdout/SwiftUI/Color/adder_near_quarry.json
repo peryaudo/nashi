@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/adder_near_quarry",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [37.0, 213.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [1000.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dffedac339fb389885d897120ef5c60fc8d6e0c6353fb52e0bee03956e6ebd6"
+}

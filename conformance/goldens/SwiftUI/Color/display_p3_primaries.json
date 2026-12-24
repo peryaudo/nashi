@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/display_p3_primaries",
+  "records": [
+    {
+      "key": "red.encoded",
+      "kind": "value",
+      "value": [1.093051, -0.226583, -0.150406, 1.0]
+    },
+    {
+      "key": "red.linear",
+      "kind": "value",
+      "value": [1.2249, -0.042, -0.0197, 1.0]
+    },
+    {
+      "key": "green.encoded",
+      "kind": "value",
+      "value": [-0.511353, 1.018198, -0.310605, 1.0]
+    },
+    {
+      "key": "green.linear",
+      "kind": "value",
+      "value": [-0.2247, 1.0419, -0.0786, 1.0]
+    },
+    {
+      "key": "blue.encoded",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.041866, 1.0]
+    },
+    {
+      "key": "blue.linear",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.0979, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "578a5a68589f4b0dba9aa3d5a145d5fed5907975fe83dbea8d1e111b5011bee2"
+}

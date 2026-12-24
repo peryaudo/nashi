@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Color/view_opacity_over_backdrop",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "component": [70.0, 210.0, 60.0, 60.0],
+        "faded": [70.0, 130.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.501961, 0.501961, 1.0],
+        [1.0, 0.501961, 0.501961, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10977906f7bf71379825104effe9116c654d3643204b200faa16935e14872b68"
+}

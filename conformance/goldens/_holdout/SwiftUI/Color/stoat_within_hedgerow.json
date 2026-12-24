@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/stoat_within_hedgerow",
+  "records": [
+    {
+      "key": "third.encoded",
+      "kind": "value",
+      "value": [0.874229, -0.127936, 0.400463, 0.27]
+    },
+    {
+      "key": "third.linear",
+      "kind": "value",
+      "value": [0.737376, -0.014918, 0.133193, 0.27]
+    },
+    {
+      "key": "stacked.encoded",
+      "kind": "value",
+      "value": [0.874229, -0.127936, 0.400463, 0.45]
+    },
+    {
+      "key": "stacked.linear",
+      "kind": "value",
+      "value": [0.737376, -0.014918, 0.133193, 0.45]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b59f0fbf85a47284cb98bf7bba4869be84630cbc2feaf425aec9e08ea7f50d3"
+}

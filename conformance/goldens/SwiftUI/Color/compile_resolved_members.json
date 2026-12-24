@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Color/compile_resolved_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9833d0e2af6975a7a285be199bec9ebf803be180a482e9f7c244b744ffa6c357"
+}

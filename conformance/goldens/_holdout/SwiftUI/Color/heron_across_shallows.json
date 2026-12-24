@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/heron_across_shallows",
+  "records": [
+    {
+      "key": "wide.encoded",
+      "kind": "value",
+      "value": [0.937581, 0.689863, -0.22011, 0.35]
+    },
+    {
+      "key": "wide.linear",
+      "kind": "value",
+      "value": [0.863838, 0.433688, -0.03972, 0.35]
+    },
+    {
+      "key": "whiteWide.encoded",
+      "kind": "value",
+      "value": [0.720065, 0.719968, 0.719871, 1.0]
+    },
+    {
+      "key": "whiteWide.linear",
+      "kind": "value",
+      "value": [0.477095, 0.476952, 0.476809, 1.0]
+    },
+    {
+      "key": "whiteLinear.encoded",
+      "kind": "value",
+      "value": [0.865042, 0.865042, 0.865042, 0.2]
+    },
+    {
+      "key": "whiteLinear.linear",
+      "kind": "value",
+      "value": [0.72, 0.72, 0.72, 0.2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7bec4ec69ed344693037fb17c20f0c24eb080f439a6b7af1c64431ec5baafd1"
+}

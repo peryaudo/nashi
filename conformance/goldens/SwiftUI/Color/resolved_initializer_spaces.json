@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Color/resolved_initializer_spaces",
+  "records": [
+    {
+      "key": "encoded.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "encoded.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.8]
+    },
+    {
+      "key": "linear.encoded",
+      "kind": "value",
+      "value": [0.484529, 0.665185, 0.797738, 0.8]
+    },
+    {
+      "key": "linear.linear",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "wide.encoded",
+      "kind": "value",
+      "value": [0.104246, 0.405906, 0.616906, 0.8]
+    },
+    {
+      "key": "wide.linear",
+      "kind": "value",
+      "value": [0.010695, 0.137045, 0.338637, 0.8]
+    },
+    {
+      "key": "defaulted",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "defaultedBits",
+      "kind": "value",
+      "value": ["3e4ccccc", "3ecccccc", "3f19999a", "3f800000", "3d0798dc", "3e080ea2", "3ea31892"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aea2a1fb3c6f69b09708ecdd9a4e4476642fcfd7e9e924955f4c78993d88fa8e"
+}

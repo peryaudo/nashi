@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/opacity_applied_twice",
+  "records": [
+    {
+      "key": "fractions.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.25]
+    },
+    {
+      "key": "fractions.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.25]
+    },
+    {
+      "key": "overThenUnder.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 2.0]
+    },
+    {
+      "key": "overThenUnder.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 2.0]
+    },
+    {
+      "key": "negativeTwice.encoded",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.25]
+    },
+    {
+      "key": "negativeTwice.linear",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "264df2cffb72e42d8a53c6374cdfbeeb876b80c23c5a3ca73d01dce6d891bc3e"
+}

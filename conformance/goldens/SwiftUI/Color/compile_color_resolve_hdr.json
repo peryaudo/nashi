@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Color/compile_color_resolve_hdr",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42f86a473cc7b006a1ff79f28df4dea720050905486b67a462c9023bb3167b6f"
+}

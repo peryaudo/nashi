@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Color/hsb_gray_black_and_opacity",
+  "records": [
+    {
+      "key": "gray.encoded",
+      "kind": "value",
+      "value": [0.8, 0.8, 0.8, 1.0]
+    },
+    {
+      "key": "gray.linear",
+      "kind": "value",
+      "value": [0.603827, 0.603827, 0.603827, 1.0]
+    },
+    {
+      "key": "black.encoded",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "black.linear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "faded.encoded",
+      "kind": "value",
+      "value": [0.416, 0.8, 0.32, 0.25]
+    },
+    {
+      "key": "faded.linear",
+      "kind": "value",
+      "value": [0.144359, 0.603827, 0.083535, 0.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "358a2075199d7df9d58d321de78268e33c45cf71c8d94b9e8fad56ee559fa568"
+}

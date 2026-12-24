@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Color/seal_toward_lighthouse",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "accent": [95.0, 275.0, 50.0, 50.0],
+        "provider": [95.0, 210.0, 50.0, 50.0],
+        "resolved": [95.0, 340.0, 50.0, 50.0]
+      }
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.098039, 0.6, 1.0],
+        [0.0, 0.568627, 1.0, 1.0],
+        [0.301961, 0.898039, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df4d642faa16505c10d00382c76499e9d1ba8735e13146623d97d4a7e282c0e1"
+}

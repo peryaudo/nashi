@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/Color/cgcolor_of_component_colors",
+  "records": [
+    {
+      "key": "encoded.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "encoded.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "encoded.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "linear.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linear.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "linear.components",
+      "kind": "value",
+      "value": [0.484529, 0.665185, 0.797738, 1.0]
+    },
+    {
+      "key": "wide.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wide.space",
+      "kind": "value",
+      "value": "kCGColorSpaceDisplayP3"
+    },
+    {
+      "key": "wide.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "white.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "white.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "white.components",
+      "kind": "value",
+      "value": [0.3, 0.3, 0.3, 1.0]
+    },
+    {
+      "key": "hsb.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hsb.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "hsb.components",
+      "kind": "value",
+      "value": [0.416, 0.8, 0.32, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e67343f437f3e365a0f44c5034d652e458a4bdec76b8f33c98f3d4bf3d34565"
+}

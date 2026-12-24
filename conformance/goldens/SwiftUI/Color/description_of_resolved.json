@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Color/description_of_resolved",
+  "records": [
+    {
+      "key": "opaque",
+      "kind": "value",
+      "value": "#336699FF"
+    },
+    {
+      "key": "beyond",
+      "kind": "value",
+      "value": "#FFFFFF451319C80"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2d2990db85e65ca42c11f8e37a0e4812d338e95d3837fd5b9400ff1eebae512"
+}

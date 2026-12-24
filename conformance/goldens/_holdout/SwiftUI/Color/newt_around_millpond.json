@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/Color/newt_around_millpond",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "left": [35.0, 275.0, 95.0, 50.0],
+        "middle": [140.0, 275.0, 40.0, 50.0],
+        "right": [190.0, 275.0, 95.0, 50.0]
+      }
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.858824, 0.203922, 0.94902, 1.0],
+        [0.278431, 0.278431, 0.278431, 1.0],
+        [1.0, 0.572549, 0.188235, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8515c69e63a00f59115cd4ab21d048654320f31642a5aaa91f2f7ee9459673e1"
+}

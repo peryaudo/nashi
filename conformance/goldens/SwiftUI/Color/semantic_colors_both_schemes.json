@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Color/semantic_colors_both_schemes",
+  "records": [
+    {
+      "key": "primary.light",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "primary.lightLinear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "primary.dark",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "primary.darkLinear",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "secondary.light",
+      "kind": "value",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "secondary.lightLinear",
+      "kind": "value",
+      "value": [0.045186, 0.045186, 0.056128, 0.6]
+    },
+    {
+      "key": "secondary.dark",
+      "kind": "value",
+      "value": [0.921569, 0.921569, 0.960784, 0.6]
+    },
+    {
+      "key": "secondary.darkLinear",
+      "kind": "value",
+      "value": [0.83077, 0.83077, 0.913099, 0.6]
+    },
+    {
+      "key": "accent.light",
+      "kind": "value",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "accent.lightLinear",
+      "kind": "value",
+      "value": [0.0, 0.246201, 1.0, 1.0]
+    },
+    {
+      "key": "accent.dark",
+      "kind": "value",
+      "value": [0.0, 0.568627, 1.0, 1.0]
+    },
+    {
+      "key": "accent.darkLinear",
+      "kind": "value",
+      "value": [0.0, 0.283149, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce068c895ab5b0edbf8727b531c5606484bac3f13854eeacf82a8f87996ac4a7"
+}

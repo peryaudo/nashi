@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/srgb_beyond_unit_range",
+  "records": [
+    {
+      "key": "mixed.encoded",
+      "kind": "value",
+      "value": [-0.5, 1.5, 0.5, 1.0]
+    },
+    {
+      "key": "mixed.linear",
+      "kind": "value",
+      "value": [-0.214041, 2.537156, 0.214041, 1.0]
+    },
+    {
+      "key": "low.encoded",
+      "kind": "value",
+      "value": [-0.02, -2.0, 0.0, 1.0]
+    },
+    {
+      "key": "low.linear",
+      "kind": "value",
+      "value": [-0.001548, -4.953846, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "045bb20cc9c9583f64eb924a073124c0607903c1d10f4094605a89d531b67ba7"
+}

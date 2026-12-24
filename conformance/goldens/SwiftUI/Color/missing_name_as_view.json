@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Color/missing_name_as_view",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "color": [70.0, 170.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a6e902bd5e8ab68ee7a36544b0845ff3db2cce9c0bd07a7b590224bc09d6f5f"
+}

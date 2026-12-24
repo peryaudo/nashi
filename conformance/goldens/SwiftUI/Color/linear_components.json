@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Color/linear_components",
+  "records": [
+    {
+      "key": "low.encoded",
+      "kind": "value",
+      "value": [0.01292, 0.04045, 0.099853, 1.0]
+    },
+    {
+      "key": "low.linear",
+      "kind": "value",
+      "value": [0.001, 0.003131, 0.01, 1.0]
+    },
+    {
+      "key": "high.encoded",
+      "kind": "value",
+      "value": [0.484529, 0.735357, 1.0, 0.4]
+    },
+    {
+      "key": "high.linear",
+      "kind": "value",
+      "value": [0.2, 0.5, 1.0, 0.4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13e00ca88b4b5b5822bbe734d1886c9a0542150b3a1a98ff9e4b6192714513c6"
+}

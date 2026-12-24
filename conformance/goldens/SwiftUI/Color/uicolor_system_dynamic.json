@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Color/uicolor_system_dynamic",
+  "records": [
+    {
+      "key": "link.light",
+      "kind": "value",
+      "value": [0.0, 0.478431, 1.0, 1.0]
+    },
+    {
+      "key": "link.lightLinear",
+      "kind": "value",
+      "value": [0.0, 0.194618, 1.0, 1.0]
+    },
+    {
+      "key": "link.dark",
+      "kind": "value",
+      "value": [0.035294, 0.517647, 1.0, 1.0]
+    },
+    {
+      "key": "link.darkLinear",
+      "kind": "value",
+      "value": [0.002732, 0.23074, 1.0, 1.0]
+    },
+    {
+      "key": "background.light",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "background.lightLinear",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "background.dark",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "background.darkLinear",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2633125c7866b5ad7686146af9fd00d1596037277eb3b5aefcaeb8ca6873a94"
+}
