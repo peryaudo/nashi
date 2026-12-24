@@ -32,3 +32,5 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 - Badges on list rows and toolbar items trap as `View.badge(_:)`; menus are not declared.
 - More tabs than the bar of an iPhone can show (the overflow tab of six or more).
 - The iPad's floating top bar and sidebar, and the frames during animations of a change of tab.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/TabViewLayout.swift`:59: In the older form, a tag or badge on a view deeper inside a tab's content (for example on a text inside a stack, or on a plain list row) traps in the target; whether iOS ignores it is not recorded.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/TabBar.swift`:164: The order of the tab bar's items and the side of its badges under a right-to-left layout direction: the target always lays them out left to right.
