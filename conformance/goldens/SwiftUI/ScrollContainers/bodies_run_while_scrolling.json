@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/ScrollContainers/bodies_run_while_scrolling",
+  "records": [
+    {
+      "key": "rest",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "reader": 1
+      }
+    },
+    {
+      "key": "slid",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "reader": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a96cf6f3a62ca37928763d681c6ba244698c69938d50ae74c02c6b5a849fcf5"
+}

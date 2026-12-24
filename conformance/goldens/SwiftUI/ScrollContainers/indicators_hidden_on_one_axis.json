@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/ScrollContainers/indicators_hidden_on_one_axis",
+  "records": [
+    {
+      "key": "horizontalRestFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "horizontalRestMarks",
+      "kind": "geometry",
+      "value": [
+        [396.0, 3.0, 3.0, 310.333333]
+      ]
+    },
+    {
+      "key": "horizontalSlidFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "horizontalSlidMarks",
+      "kind": "geometry",
+      "value": [
+        [396.0, 409.333333, 3.0, 310.333333]
+      ]
+    },
+    {
+      "key": "verticalRestFlags",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "verticalRestMarks",
+      "kind": "geometry",
+      "value": [
+        [65.0, 806.0, 156.333333, 3.0]
+      ]
+    },
+    {
+      "key": "verticalSlidFlags",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "verticalSlidMarks",
+      "kind": "geometry",
+      "value": [
+        [65.0, 1106.0, 156.333333, 3.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3fd1a58667449adaa0903bb6e01ab959df85dae208160de88c81b6f7c31a1da"
+}

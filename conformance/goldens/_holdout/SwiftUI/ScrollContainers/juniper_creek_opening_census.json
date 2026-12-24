@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/ScrollContainers/juniper_creek_opening_census",
+  "records": [
+    {
+      "key": "restBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"]
+    },
+    {
+      "key": "restAlive",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"]
+    },
+    {
+      "key": "movedBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13"]
+    },
+    {
+      "key": "movedAlive",
+      "kind": "value",
+      "value": ["r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13"]
+    },
+    {
+      "key": "movedDisappears",
+      "kind": "value",
+      "value": {
+        "r0": 1,
+        "r1": 1,
+        "r2": 1
+      }
+    },
+    {
+      "key": "backBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13"]
+    },
+    {
+      "key": "backAlive",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"]
+    },
+    {
+      "key": "backAppears",
+      "kind": "value",
+      "value": {
+        "r0": 2,
+        "r1": 2,
+        "r10": 1,
+        "r11": 1,
+        "r12": 1,
+        "r13": 1,
+        "r2": 2,
+        "r3": 1,
+        "r4": 1,
+        "r5": 1,
+        "r6": 1,
+        "r7": 1,
+        "r8": 1,
+        "r9": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50912775baaea33efa2a356f79717e39f0a12c35b6c28beb98cb80e0ff27f0dc"
+}

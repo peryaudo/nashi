@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/ScrollContainers/large_title_over_scroll_view",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1320.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -168.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [168.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "r0": [0.0, 168.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "restBar",
+      "kind": "geometry",
+      "value": [106.0]
+    },
+    {
+      "key": "slidScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "slidViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "slidContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1320.0]
+      ]
+    },
+    {
+      "key": "slidOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 4.0]
+      ]
+    },
+    {
+      "key": "slidInsets",
+      "kind": "geometry",
+      "value": [
+        [116.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "slidFrames",
+      "kind": "geometry",
+      "value": {
+        "r0": [0.0, -4.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "slidBar",
+      "kind": "geometry",
+      "value": [54.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90fa05a947afcf8a30d97b0abeaec02c1d1fdf935ff289741634721245dab07c"
+}

@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftUI/ScrollContainers/empty_axis_set",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 778.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 778.0],
+        "scroll": [0.0, 62.0, 402.0, 778.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b0074df886280c48899a39820c959b66799f47113b6569d7af95eeb194d9e61"
+}

@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/ScrollContainers/built_at_first_short_rows",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 4400.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "r0": [0.0, 62.0, 402.0, 44.0],
+        "r1": [0.0, 106.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "restBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18"]
+    },
+    {
+      "key": "restAlive",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "257cc2631c9e0dfa7052b13d47ae07b77f5a03d34354325ebdf5bb3b5ac1718c"
+}

@@ -1,0 +1,129 @@
+{
+  "probe": "SwiftUI/ScrollContainers/pinyon_bluff_shrinking_ledger",
+  "records": [
+    {
+      "key": "slidScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "slidViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 102.0, 402.0, 772.0]
+      ]
+    },
+    {
+      "key": "slidContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 3960.0]
+      ]
+    },
+    {
+      "key": "slidOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 2600.0]
+      ]
+    },
+    {
+      "key": "slidInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "slidFrames",
+      "kind": "geometry",
+      "value": {
+        "r60": [0.0, 142.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "trimmedScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "trimmedViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 102.0, 402.0, 772.0]
+      ]
+    },
+    {
+      "key": "trimmedContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1540.0]
+      ]
+    },
+    {
+      "key": "trimmedOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 802.0]
+      ]
+    },
+    {
+      "key": "trimmedInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "trimmedFrames",
+      "kind": "geometry",
+      "value": {
+        "r34": [0.0, 796.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "prependedScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "prependedViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 152.0, 402.0, 722.0]
+      ]
+    },
+    {
+      "key": "prependedContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 4060.0]
+      ]
+    },
+    {
+      "key": "prependedOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 802.0]
+      ]
+    },
+    {
+      "key": "prependedInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "prependedFrames",
+      "kind": "geometry",
+      "value": {
+        "new": [0.0, -650.0, 402.0, 100.0],
+        "r34": [0.0, 946.0, 402.0, 44.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18c20471797752640e49d4705ab51beccca606404e45bb9794abc775591bb65f"
+}

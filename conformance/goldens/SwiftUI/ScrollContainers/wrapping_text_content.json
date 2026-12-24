@@ -1,0 +1,90 @@
+{
+  "probe": "SwiftUI/ScrollContainers/wrapping_text_content",
+  "records": [
+    {
+      "key": "verticalScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "verticalViewFrames",
+      "kind": "geometry",
+      "value": [
+        [101.0, 301.0, 200.0, 300.0]
+      ]
+    },
+    {
+      "key": "verticalContentSizes",
+      "kind": "geometry",
+      "value": [
+        [200.0, 100.0]
+      ]
+    },
+    {
+      "key": "verticalOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "verticalInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "verticalFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [101.0, 301.0, 200.0, 100.0],
+        "scroll": [101.0, 301.0, 200.0, 300.0]
+      }
+    },
+    {
+      "key": "horizontalScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "horizontalViewFrames",
+      "kind": "geometry",
+      "value": [
+        [101.0, 441.0, 200.0, 20.0]
+      ]
+    },
+    {
+      "key": "horizontalContentSizes",
+      "kind": "geometry",
+      "value": [
+        [800.0, 20.0]
+      ]
+    },
+    {
+      "key": "horizontalOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "horizontalInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "horizontalFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [101.0, 441.0, 800.0, 20.0],
+        "scroll": [101.0, 301.0, 200.0, 300.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8e67491f1e78f8ea3d06e1cae0a34f3f3da16805b957121e070b9639f3653bd"
+}

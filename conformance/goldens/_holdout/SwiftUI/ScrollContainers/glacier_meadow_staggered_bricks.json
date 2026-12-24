@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/ScrollContainers/glacier_meadow_staggered_bricks",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 96.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [282.0, 62.0, 120.0, 33.0],
+        "b": [357.0, 104.0, 45.0, 21.0],
+        "c": [342.0, 134.0, 60.0, 24.0],
+        "stack": [0.0, 62.0, 402.0, 96.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fed6cd4493bfab870d07c60be149e8954b8df04df9f7cba291d5ddde03c5b19f"
+}

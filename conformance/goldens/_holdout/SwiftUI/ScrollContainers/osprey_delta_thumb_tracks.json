@@ -1,0 +1,76 @@
+{
+  "probe": "SwiftUI/ScrollContainers/osprey_delta_thumb_tracks",
+  "records": [
+    {
+      "key": "sidewaysRestFlags",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "sidewaysRestMarks",
+      "kind": "geometry",
+      "value": [
+        [392.0, 84.0, 7.0, 3.0]
+      ]
+    },
+    {
+      "key": "sidewaysSlidFlags",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "sidewaysSlidMarks",
+      "kind": "geometry",
+      "value": [
+        [3.0, 384.0, 106.0, 3.0]
+      ]
+    },
+    {
+      "key": "quietRestFlags",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "quietRestMarks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "quietSlidFlags",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "quietSlidMarks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shortRestFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "shortRestMarks",
+      "kind": "geometry",
+      "value": [
+        [94.0, 669.666667, 3.0, 139.333333]
+      ]
+    },
+    {
+      "key": "shortSlidFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "shortSlidMarks",
+      "kind": "geometry",
+      "value": [
+        [94.0, 1102.0, 3.0, 7.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "157913189aa6c73e34ff6a1036378c7e9c089ca2224292ea9b3d50d8c4af75ec"
+}

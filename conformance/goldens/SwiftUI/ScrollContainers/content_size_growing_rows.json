@@ -1,0 +1,198 @@
+{
+  "probe": "SwiftUI/ScrollContainers/content_size_growing_rows",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 2613.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step0ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 3174.0]
+      ]
+    },
+    {
+      "key": "step0Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 338.0]
+      ]
+    },
+    {
+      "key": "step0Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "step0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step1ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step1ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step1ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 4167.0]
+      ]
+    },
+    {
+      "key": "step1Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 1138.0]
+      ]
+    },
+    {
+      "key": "step1Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step2ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step2ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step2ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 5823.0]
+      ]
+    },
+    {
+      "key": "step2Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 2938.0]
+      ]
+    },
+    {
+      "key": "step2Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "step2Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step3ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step3ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step3ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 3963.0]
+      ]
+    },
+    {
+      "key": "step3Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "step3Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "step3Frames",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b161e102ecd6f1e58397f21ea7dc99f2d926f86ee524f37fd569ab1e148211e3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ScrollContainers/offset_when_scroll_to_returns",
+  "records": [
+    {
+      "key": "atReturn",
+      "kind": "value",
+      "value": -62
+    },
+    {
+      "key": "afterwards",
+      "kind": "value",
+      "value": 2138
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb9b06743c6f7eec947bb3bff553293b87dd1a63af0fdfa3c7f23e84914167d7"
+}

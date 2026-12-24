@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/ScrollContainers/vertical_alignments",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 104.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 62.0, 40.0, 20.0],
+        "b": [0.0, 86.0, 90.0, 20.0],
+        "c": [362.0, 126.0, 40.0, 20.0],
+        "d": [312.0, 146.0, 90.0, 20.0],
+        "leading": [0.0, 62.0, 402.0, 44.0],
+        "trailing": [0.0, 126.0, 402.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e7e6eaf3d3d6c703c2dbe11089c8e368520790a1a9b551178006c28bba0cee9"
+}

@@ -1,0 +1,94 @@
+{
+  "probe": "SwiftUI/ScrollContainers/unsized_content_proposals",
+  "records": [
+    {
+      "key": "flexibleScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "flexibleViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "flexibleContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 18.0]
+      ]
+    },
+    {
+      "key": "flexibleOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "flexibleInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "flexibleFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 18.0],
+        "scroll": [0.0, 62.0, 402.0, 778.0],
+        "shape": [0.0, 70.0, 402.0, 10.0],
+        "spacer": [201.0, 62.0, 0.0, 8.0]
+      }
+    },
+    {
+      "key": "boundedScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "boundedViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "boundedContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 20.0]
+      ]
+    },
+    {
+      "key": "boundedOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "boundedInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "boundedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 20.0],
+        "ideal": [0.0, 72.0, 402.0, 10.0],
+        "scroll": [0.0, 62.0, 402.0, 778.0],
+        "unbounded": [0.0, 62.0, 402.0, 10.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d2e205768ef41372d49ea9d02597d60313f392e9a82d846d0494866b7253a8e"
+}

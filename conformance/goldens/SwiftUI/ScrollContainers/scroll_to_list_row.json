@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/ScrollContainers/scroll_to_list_row",
+  "records": [
+    {
+      "key": "topScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "topViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "topContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 4743.0]
+      ]
+    },
+    {
+      "key": "topOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 2339.0]
+      ]
+    },
+    {
+      "key": "topInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "topFrames",
+      "kind": "geometry",
+      "value": {
+        "r40": [32.0, 77.0, 338.0, 44.0]
+      }
+    },
+    {
+      "key": "bottomScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bottomViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "bottomContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 4765.0]
+      ]
+    },
+    {
+      "key": "bottomOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 9.0]
+      ]
+    },
+    {
+      "key": "bottomInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "bottomFrames",
+      "kind": "geometry",
+      "value": {
+        "r10": [32.0, 781.0, 338.0, 44.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3248a751d88358c8ac7d6a35bf742d2d86fdb85e9e11c663c8dbd99c6a9ee33"
+}

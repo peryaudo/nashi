@@ -1,0 +1,90 @@
+{
+  "probe": "SwiftUI/ScrollContainers/offset_after_row_inserted_above",
+  "records": [
+    {
+      "key": "slidScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "slidViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 102.0, 402.0, 772.0]
+      ]
+    },
+    {
+      "key": "slidContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 2640.0]
+      ]
+    },
+    {
+      "key": "slidOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 1200.0]
+      ]
+    },
+    {
+      "key": "slidInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "slidFrames",
+      "kind": "geometry",
+      "value": {
+        "r30": [0.0, 222.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "changedScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "changedViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 102.0, 402.0, 772.0]
+      ]
+    },
+    {
+      "key": "changedContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 2740.0]
+      ]
+    },
+    {
+      "key": "changedOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 1200.0]
+      ]
+    },
+    {
+      "key": "changedInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "changedFrames",
+      "kind": "geometry",
+      "value": {
+        "new": [0.0, -1098.0, 402.0, 100.0],
+        "r19": [0.0, -162.0, 402.0, 44.0],
+        "r30": [0.0, 322.0, 402.0, 44.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b43caec46041ae7538dcd5b0791b1bd7e6780b04cfab1e6304ad7f1f85dc9c9"
+}

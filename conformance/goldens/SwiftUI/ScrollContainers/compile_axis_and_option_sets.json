@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["horizontal", "vertical"]
+    },
+    {
+      "key": "described",
+      "kind": "value",
+      "value": ["horizontal", "vertical"]
+    },
+    {
+      "key": "fromRaw",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "axisSet",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "axisBoth",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "axisSetRebuilt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "axisSetContains",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "axisSetEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pinned",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "pinnedBoth",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "pinnedContains",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf24c65a3fae55f2619b86bfd9a159de43584d65d4c6612e8c36fbda3d1994be"
+}

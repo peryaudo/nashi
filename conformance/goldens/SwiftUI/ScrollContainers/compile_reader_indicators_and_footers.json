@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers",
+  "records": [
+    {
+      "key": "equality",
+      "kind": "value",
+      "value": [
+        [true, false, false, false],
+        [false, true, false, false],
+        [false, false, true, false],
+        [false, false, false, true]
+      ]
+    },
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2954f447695f615958b2a13483aba461223a4cc029200cdfb66be477e94a825c"
+}

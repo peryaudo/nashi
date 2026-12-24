@@ -1,0 +1,96 @@
+{
+  "probe": "SwiftUI/ScrollContainers/indicators_with_each_visibility",
+  "records": [
+    {
+      "key": "hiddenRestFlags",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "hiddenRestMarks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hiddenSlidFlags",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "hiddenSlidMarks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "neverRestFlags",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "neverRestMarks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "neverSlidFlags",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "neverSlidMarks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "visibleRestFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "visibleRestMarks",
+      "kind": "geometry",
+      "value": [
+        [694.0, 3.0, 3.0, 310.333333]
+      ]
+    },
+    {
+      "key": "visibleSlidFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "visibleSlidMarks",
+      "kind": "geometry",
+      "value": [
+        [694.0, 409.333333, 3.0, 310.333333]
+      ]
+    },
+    {
+      "key": "automaticRestFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "automaticRestMarks",
+      "kind": "geometry",
+      "value": [
+        [694.0, 3.0, 3.0, 310.333333]
+      ]
+    },
+    {
+      "key": "automaticSlidFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "automaticSlidMarks",
+      "kind": "geometry",
+      "value": [
+        [694.0, 409.333333, 3.0, 310.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19314cdcadc3d20589367d476fc41db8908a1ec65e66fde5fc9fde8c567f9ce5"
+}

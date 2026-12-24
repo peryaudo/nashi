@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ScrollContainers/built_row_body_on_scrolling",
+  "records": [
+    {
+      "key": "rest",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "slid",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "far",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": [1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b18a06e5802042faab62c579f0a5b7b9e2bd26215ef678382dece2a5a137a43"
+}

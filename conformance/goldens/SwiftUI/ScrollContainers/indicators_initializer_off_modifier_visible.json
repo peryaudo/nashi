@@ -1,0 +1,52 @@
+{
+  "probe": "SwiftUI/ScrollContainers/indicators_initializer_off_modifier_visible",
+  "records": [
+    {
+      "key": "conflictRestFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "conflictRestMarks",
+      "kind": "geometry",
+      "value": [
+        [694.0, 3.0, 3.0, 310.333333]
+      ]
+    },
+    {
+      "key": "conflictSlidFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "conflictSlidMarks",
+      "kind": "geometry",
+      "value": [
+        [694.0, 409.333333, 3.0, 310.333333]
+      ]
+    },
+    {
+      "key": "reverseRestFlags",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "reverseRestMarks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "reverseSlidFlags",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "reverseSlidMarks",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "383730535cecaf7a0afafc97b377434cd011727e91a3a2ef726be8bfa709667f"
+}

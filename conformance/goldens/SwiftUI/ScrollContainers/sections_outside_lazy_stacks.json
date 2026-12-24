@@ -1,0 +1,184 @@
+{
+  "probe": "SwiftUI/ScrollContainers/sections_outside_lazy_stacks",
+  "records": [
+    {
+      "key": "stackedScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stackedViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "stackedContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1860.0]
+      ]
+    },
+    {
+      "key": "stackedOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "stackedInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "stackedFrames",
+      "kind": "geometry",
+      "value": {
+        "f0": [161.0, 972.0, 80.0, 20.0],
+        "h0": [141.0, 62.0, 120.0, 30.0],
+        "h1": [141.0, 992.0, 120.0, 30.0],
+        "r0": [0.0, 92.0, 402.0, 44.0],
+        "r1": [0.0, 136.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "stackedSlidScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stackedSlidViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "stackedSlidContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1860.0]
+      ]
+    },
+    {
+      "key": "stackedSlidOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 18.0]
+      ]
+    },
+    {
+      "key": "stackedSlidInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "stackedSlidFrames",
+      "kind": "geometry",
+      "value": {
+        "f0": [161.0, 892.0, 80.0, 20.0],
+        "h0": [141.0, -18.0, 120.0, 30.0],
+        "h1": [141.0, 912.0, 120.0, 30.0],
+        "r0": [0.0, 12.0, 402.0, 44.0],
+        "r1": [0.0, 56.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "bareScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bareViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "bareContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 2204.0]
+      ]
+    },
+    {
+      "key": "bareOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "bareInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "bareFrames",
+      "kind": "geometry",
+      "value": {
+        "f0": [161.0, 1140.0, 80.0, 20.0],
+        "h0": [141.0, 62.0, 120.0, 30.0],
+        "h1": [141.0, 1168.0, 120.0, 30.0],
+        "r0": [0.0, 100.0, 402.0, 44.0],
+        "r1": [0.0, 152.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "bareSlidScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bareSlidViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "bareSlidContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 2204.0]
+      ]
+    },
+    {
+      "key": "bareSlidOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 18.0]
+      ]
+    },
+    {
+      "key": "bareSlidInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "bareSlidFrames",
+      "kind": "geometry",
+      "value": {
+        "f0": [161.0, 1060.0, 80.0, 20.0],
+        "h0": [141.0, -18.0, 120.0, 30.0],
+        "h1": [141.0, 1088.0, 120.0, 30.0],
+        "r0": [0.0, 20.0, 402.0, 44.0],
+        "r1": [0.0, 72.0, 402.0, 44.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba145a251f48c342027405e0ea6d1225ca31a046f534dfb2e1f8a1856c6cf705"
+}

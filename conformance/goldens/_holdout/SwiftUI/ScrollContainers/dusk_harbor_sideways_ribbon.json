@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/ScrollContainers/dusk_harbor_sideways_ribbon",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 341.0, 402.0, 220.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [310.0, 220.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 426.0, 300.0, 50.0],
+        "b": [300.0, 341.0, 10.0, 220.0],
+        "content": [0.0, 341.0, 310.0, 220.0],
+        "scroll": [0.0, 341.0, 402.0, 220.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52f6ae7c7ef5ca22dfe7b976d2f9d1187511c6f4e2a754e1d78c4009d79d5347"
+}

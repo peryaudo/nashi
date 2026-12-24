@@ -1,0 +1,60 @@
+{
+  "probe": "SwiftUI/ScrollContainers/horizontal_alignment_and_spacing",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 441.0],
+        [0.0, 461.0, 402.0, 413.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [166.0, 379.0],
+        [102.0, 379.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 236.5, 40.0, 30.0],
+        "b": [48.0, 206.5, 50.0, 90.0],
+        "bottom": [0.0, 461.0, 102.0, 379.0],
+        "c": [106.0, 241.5, 60.0, 20.0],
+        "center": [0.0, 62.0, 166.0, 379.0],
+        "d": [0.0, 810.0, 40.0, 30.0],
+        "e": [52.0, 750.0, 50.0, 90.0],
+        "first": [0.0, 62.0, 402.0, 379.0],
+        "second": [0.0, 461.0, 402.0, 379.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1011c3e9e2304db992c8afd0c0552766841547416a39c0dc04d3ebe8121daa18"
+}

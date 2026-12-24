@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/ScrollContainers/indicator_setting_in_nested_views",
+  "records": [
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [
+        [false, false],
+        [false, false],
+        [true, false]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a426db87dea43f4ab282cea2e1e44d84cd280612d7c02446de8953fd70b3bc9"
+}

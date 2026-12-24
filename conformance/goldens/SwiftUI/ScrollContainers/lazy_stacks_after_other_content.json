@@ -1,0 +1,114 @@
+{
+  "probe": "SwiftUI/ScrollContainers/lazy_stacks_after_other_content",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 3240.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "above": [0.0, 62.0, 402.0, 600.0],
+        "first": [0.0, 662.0, 402.0, 1320.0],
+        "r0": [0.0, 662.0, 402.0, 44.0],
+        "second": [0.0, 1982.0, 402.0, 1320.0]
+      }
+    },
+    {
+      "key": "restBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r100", "r101"]
+    },
+    {
+      "key": "restAlive",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4"]
+    },
+    {
+      "key": "slidScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "slidViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "slidContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 3240.0]
+      ]
+    },
+    {
+      "key": "slidOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 1238.0]
+      ]
+    },
+    {
+      "key": "slidInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "slidFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [0.0, -638.0, 402.0, 1320.0],
+        "r100": [0.0, 682.0, 402.0, 44.0],
+        "r20": [0.0, 242.0, 402.0, 44.0],
+        "second": [0.0, 682.0, 402.0, 1320.0]
+      }
+    },
+    {
+      "key": "slidBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r21", "r22", "r23", "r24", "r25", "r26", "r27", "r28", "r29", "r100", "r101", "r102", "r103", "r104"]
+    },
+    {
+      "key": "slidAlive",
+      "kind": "value",
+      "value": ["r14", "r15", "r16", "r17", "r18", "r19", "r20", "r21", "r22", "r23", "r24", "r25", "r26", "r27", "r28", "r29", "r100", "r101", "r102", "r103", "r104"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c126a76553ad70adaec897881cca6837139f4f3fd7ee19e235287e5860264a3"
+}

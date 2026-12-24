@@ -1,0 +1,131 @@
+{
+  "probe": "SwiftUI/ScrollContainers/content_smaller_and_wider_than_view",
+  "records": [
+    {
+      "key": "narrowScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "narrowViewFrames",
+      "kind": "geometry",
+      "value": [
+        [151.0, 0.0, 100.0, 874.0]
+      ]
+    },
+    {
+      "key": "narrowContentSizes",
+      "kind": "geometry",
+      "value": [
+        [100.0, 50.0]
+      ]
+    },
+    {
+      "key": "narrowOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "narrowInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "narrowFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [151.0, 62.0, 100.0, 50.0],
+        "scroll": [151.0, 62.0, 100.0, 778.0]
+      }
+    },
+    {
+      "key": "horizontalScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "horizontalViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 421.0, 402.0, 60.0]
+      ]
+    },
+    {
+      "key": "horizontalContentSizes",
+      "kind": "geometry",
+      "value": [
+        [80.0, 60.0]
+      ]
+    },
+    {
+      "key": "horizontalOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "horizontalInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "horizontalFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 421.0, 80.0, 60.0],
+        "scroll": [0.0, 421.0, 402.0, 60.0]
+      }
+    },
+    {
+      "key": "widerScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "widerViewFrames",
+      "kind": "geometry",
+      "value": [
+        [-49.0, 0.0, 500.0, 874.0]
+      ]
+    },
+    {
+      "key": "widerContentSizes",
+      "kind": "geometry",
+      "value": [
+        [500.0, 60.0]
+      ]
+    },
+    {
+      "key": "widerOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "widerInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "widerFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [-49.0, 62.0, 500.0, 60.0],
+        "scroll": [-49.0, 62.0, 500.0, 778.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5de1fd30adedfeda2532da0f3b4b923bbddbc222f2924d3aa0ef32db0f26203e"
+}

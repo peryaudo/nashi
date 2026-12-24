@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/ScrollContainers/maple_cove_crosswise_landing",
+  "records": [
+    {
+      "key": "step0ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step0ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [6600.0, 778.0]
+      ]
+    },
+    {
+      "key": "step0Offsets",
+      "kind": "geometry",
+      "value": [
+        [2127.0, 0.0]
+      ]
+    },
+    {
+      "key": "step0Insets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "r20": [73.0, 421.0, 110.0, 60.0]
+      }
+    },
+    {
+      "key": "step1ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step1ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step1ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [6600.0, 778.0]
+      ]
+    },
+    {
+      "key": "step1Offsets",
+      "kind": "geometry",
+      "value": [
+        [6198.0, 0.0]
+      ]
+    },
+    {
+      "key": "step1Insets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "r59": [292.0, 421.0, 110.0, 60.0]
+      }
+    },
+    {
+      "key": "step2ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step2ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step2ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [6600.0, 778.0]
+      ]
+    },
+    {
+      "key": "step2Offsets",
+      "kind": "geometry",
+      "value": [
+        [2054.0, 0.0]
+      ]
+    },
+    {
+      "key": "step2Insets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "r20": [146.0, 421.0, 110.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18c4563ed65b9f5d8b64ac0254157f5fcbd988c468a33a0a6802eb36ee5138cc"
+}

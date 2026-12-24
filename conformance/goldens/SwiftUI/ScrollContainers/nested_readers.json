@@ -1,0 +1,96 @@
+{
+  "probe": "SwiftUI/ScrollContainers/nested_readers",
+  "records": [
+    {
+      "key": "outerToSecondScrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "outerToSecondViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 451.0],
+        [0.0, 451.0, 402.0, 423.0]
+      ]
+    },
+    {
+      "key": "outerToSecondContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1760.0],
+        [402.0, 1760.0]
+      ]
+    },
+    {
+      "key": "outerToSecondOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0],
+        [0.0, 880.0]
+      ]
+    },
+    {
+      "key": "outerToSecondInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "outerToSecondFrames",
+      "kind": "geometry",
+      "value": {
+        "r120": [0.0, 451.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "innerToFirstScrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "innerToFirstViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 451.0],
+        [0.0, 451.0, 402.0, 423.0]
+      ]
+    },
+    {
+      "key": "innerToFirstContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1760.0],
+        [402.0, 1760.0]
+      ]
+    },
+    {
+      "key": "innerToFirstOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0],
+        [0.0, 880.0]
+      ]
+    },
+    {
+      "key": "innerToFirstInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "innerToFirstFrames",
+      "kind": "geometry",
+      "value": {
+        "r20": [0.0, 942.0, 402.0, 44.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33b1e706111fc6729c2914573e26462a05014006ccfdff7a473007fdd78c2eda"
+}

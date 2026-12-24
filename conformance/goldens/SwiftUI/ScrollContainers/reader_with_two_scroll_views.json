@@ -1,0 +1,97 @@
+{
+  "probe": "SwiftUI/ScrollContainers/reader_with_two_scroll_views",
+  "records": [
+    {
+      "key": "sharedScrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sharedViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 451.0],
+        [0.0, 451.0, 402.0, 423.0]
+      ]
+    },
+    {
+      "key": "sharedContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1760.0],
+        [402.0, 1804.0]
+      ]
+    },
+    {
+      "key": "sharedOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 818.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "sharedInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "sharedFrames",
+      "kind": "geometry",
+      "value": {
+        "r120": [0.0, 1331.0, 402.0, 44.0],
+        "r20": [0.0, 62.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "secondScrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "secondViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 451.0],
+        [0.0, 451.0, 402.0, 423.0]
+      ]
+    },
+    {
+      "key": "secondContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1760.0],
+        [402.0, 1804.0]
+      ]
+    },
+    {
+      "key": "secondOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 818.0],
+        [0.0, 1415.0]
+      ]
+    },
+    {
+      "key": "secondInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "secondFrames",
+      "kind": "geometry",
+      "value": {
+        "only": [0.0, 796.0, 402.0, 44.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adda8bc985dbb0e7202d8863250a95c6c71ef80a6077f0d35a1efdf14e45d108"
+}

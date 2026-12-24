@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/ScrollContainers/lazy_stack_without_scroll_view",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "stack": [0.0, -749.0, 402.0, 2400.0]
+      }
+    },
+    {
+      "key": "restBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r21", "r22", "r23", "r24", "r25", "r26", "r27"]
+    },
+    {
+      "key": "restAlive",
+      "kind": "value",
+      "value": ["r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19", "r20", "r21", "r22", "r23", "r24", "r25", "r26", "r27"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d69d5fd121c00f204f3d3c2a8da960048220ef85b254f7f332e21749429ae7c"
+}

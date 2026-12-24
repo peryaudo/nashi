@@ -1,0 +1,96 @@
+{
+  "probe": "SwiftUI/ScrollContainers/vertical_default_spacing",
+  "records": [
+    {
+      "key": "lazyScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lazyViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "lazyContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 95.0]
+      ]
+    },
+    {
+      "key": "lazyOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "lazyInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "lazyFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [176.0, 62.0, 50.0, 20.0],
+        "b": [171.0, 82.0, 60.0, 20.0],
+        "c": [181.0, 108.697266, 40.0, 20.0],
+        "d": [166.0, 136.697266, 70.0, 20.0],
+        "stack": [0.0, 62.0, 402.0, 95.0]
+      }
+    },
+    {
+      "key": "eagerScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "eagerViewFrames",
+      "kind": "geometry",
+      "value": [
+        [166.0, 0.0, 70.0, 874.0]
+      ]
+    },
+    {
+      "key": "eagerContentSizes",
+      "kind": "geometry",
+      "value": [
+        [70.0, 94.666667]
+      ]
+    },
+    {
+      "key": "eagerOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "eagerInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "eagerFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [176.0, 62.0, 50.0, 20.0],
+        "b": [171.0, 82.0, 60.0, 20.0],
+        "c": [181.0, 108.697266, 40.0, 20.0],
+        "d": [166.0, 136.697266, 70.0, 20.0],
+        "stack": [166.0, 62.0, 70.0, 94.697266]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f10f6f360b28a6b11f92c6d4f4731b95f841510810046c1821c8df4e20a2de09"
+}

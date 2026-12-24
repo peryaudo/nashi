@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ScrollContainers/compile_scroll_view",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44672aae06f69a58649cbf9d8a35332aaf94b91f39068e43f397efea4a845c13"
+}

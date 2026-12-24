@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ScrollContainers/row_state_after_leaving",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80342a52252016e028989974bd678d9694bbedcbba789c0f99408fdb90c233ef"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/ScrollContainers/amber_kettle_union_tally",
+  "records": [
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "overlap",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pins",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "kinds",
+      "kind": "value",
+      "value": ["vertical", "horizontal"]
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baadf9193f66258bbb5ea7cad90b0d89e1cfbf9ecef58fcc189fea3701f42c6d"
+}

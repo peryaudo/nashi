@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/ScrollContainers/indicators_by_default",
+  "records": [
+    {
+      "key": "verticalRestFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "verticalRestMarks",
+      "kind": "geometry",
+      "value": [
+        [694.0, 3.0, 3.0, 310.333333]
+      ]
+    },
+    {
+      "key": "verticalSlidFlags",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "verticalSlidMarks",
+      "kind": "geometry",
+      "value": [
+        [694.0, 409.333333, 3.0, 310.333333]
+      ]
+    },
+    {
+      "key": "bothRestFlags",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bothRestMarks",
+      "kind": "geometry",
+      "value": [
+        [65.0, 806.0, 156.333333, 3.0],
+        [396.0, 3.0, 3.0, 310.333333]
+      ]
+    },
+    {
+      "key": "bothSlidFlags",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bothSlidMarks",
+      "kind": "geometry",
+      "value": [
+        [65.0, 1106.0, 156.333333, 3.0],
+        [396.0, 409.333333, 3.0, 310.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67050374132b976f05e3f5a13c0d273fd49cadb42c424b381bf16a77b30a1d52"
+}

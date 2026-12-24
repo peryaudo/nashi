@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/ScrollContainers/built_at_first_columns",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [6000.0, 778.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "r0": [0.0, 411.0, 60.0, 80.0],
+        "r1": [60.0, 411.0, 60.0, 80.0]
+      }
+    },
+    {
+      "key": "restBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    {
+      "key": "restAlive",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e70d7ceca7295ce0fba49f94a1e304079a31cbd9d1d55fbb9d95dbe033d7d8e1"
+}

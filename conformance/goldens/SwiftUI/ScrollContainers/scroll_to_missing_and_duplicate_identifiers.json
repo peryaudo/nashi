@@ -1,0 +1,131 @@
+{
+  "probe": "SwiftUI/ScrollContainers/scroll_to_missing_and_duplicate_identifiers",
+  "records": [
+    {
+      "key": "missingScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "missingViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "missingContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 4400.0]
+      ]
+    },
+    {
+      "key": "missingOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 138.0]
+      ]
+    },
+    {
+      "key": "missingInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "missingFrames",
+      "kind": "geometry",
+      "value": {
+        "r30": [0.0, 1182.0, 402.0, 44.0],
+        "r60": [0.0, 2502.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "duplicateScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "duplicateViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "duplicateContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 4400.0]
+      ]
+    },
+    {
+      "key": "duplicateOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 1258.0]
+      ]
+    },
+    {
+      "key": "duplicateInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "duplicateFrames",
+      "kind": "geometry",
+      "value": {
+        "r30": [0.0, 62.0, 402.0, 44.0],
+        "r60": [0.0, 1382.0, 402.0, 44.0]
+      }
+    },
+    {
+      "key": "duplicateFromBelowScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "duplicateFromBelowViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "duplicateFromBelowContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 4400.0]
+      ]
+    },
+    {
+      "key": "duplicateFromBelowOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 1258.0]
+      ]
+    },
+    {
+      "key": "duplicateFromBelowInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "duplicateFromBelowFrames",
+      "kind": "geometry",
+      "value": {
+        "r30": [0.0, 62.0, 402.0, 44.0],
+        "r60": [0.0, 1382.0, 402.0, 44.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66ede5869e4a40aee6670533f3f5377898409a1ee728f473411e78a984871b59"
+}

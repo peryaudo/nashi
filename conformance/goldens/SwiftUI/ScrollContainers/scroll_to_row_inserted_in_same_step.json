@@ -1,0 +1,46 @@
+{
+  "probe": "SwiftUI/ScrollContainers/scroll_to_row_inserted_in_same_step",
+  "records": [
+    {
+      "key": "afterScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "afterContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 3520.0]
+      ]
+    },
+    {
+      "key": "afterOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "afterInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "afterFrames",
+      "kind": "value",
+      "value": {}
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6935175e3d32ab4b0c775851d637ad7b6e8688cfc469797a61ba7609fefe82f9"
+}

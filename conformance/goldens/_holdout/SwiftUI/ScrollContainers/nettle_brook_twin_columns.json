@@ -1,0 +1,142 @@
+{
+  "probe": "SwiftUI/ScrollContainers/nettle_brook_twin_columns",
+  "records": [
+    {
+      "key": "commonScrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "commonViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 201.0, 874.0],
+        [201.0, 0.0, 201.0, 874.0]
+      ]
+    },
+    {
+      "key": "commonContentSizes",
+      "kind": "geometry",
+      "value": [
+        [201.0, 1800.0],
+        [201.0, 2400.0]
+      ]
+    },
+    {
+      "key": "commonOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 838.0],
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "commonInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0],
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "commonFrames",
+      "kind": "geometry",
+      "value": {
+        "r115": [201.0, 362.0, 201.0, 60.0],
+        "r15": [0.0, 62.0, 201.0, 60.0]
+      }
+    },
+    {
+      "key": "trailingOnlyScrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "trailingOnlyViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 201.0, 874.0],
+        [201.0, 0.0, 201.0, 874.0]
+      ]
+    },
+    {
+      "key": "trailingOnlyContentSizes",
+      "kind": "geometry",
+      "value": [
+        [201.0, 1800.0],
+        [201.0, 2400.0]
+      ]
+    },
+    {
+      "key": "trailingOnlyOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 838.0],
+        [0.0, 1320.0]
+      ]
+    },
+    {
+      "key": "trailingOnlyInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0],
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "trailingOnlyFrames",
+      "kind": "geometry",
+      "value": {
+        "r145": [201.0, 780.0, 201.0, 60.0]
+      }
+    },
+    {
+      "key": "noneScrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "noneViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 201.0, 874.0],
+        [201.0, 0.0, 201.0, 874.0]
+      ]
+    },
+    {
+      "key": "noneContentSizes",
+      "kind": "geometry",
+      "value": [
+        [201.0, 1800.0],
+        [201.0, 2400.0]
+      ]
+    },
+    {
+      "key": "noneOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 838.0],
+        [0.0, 1320.0]
+      ]
+    },
+    {
+      "key": "noneInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0],
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "noneFrames",
+      "kind": "geometry",
+      "value": {
+        "r145": [201.0, 780.0, 201.0, 60.0],
+        "r15": [0.0, 62.0, 201.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80c92fb1e137c493b0d38f1aedf43b0339e719bdbd7c33d71e8b5489335a28a7"
+}

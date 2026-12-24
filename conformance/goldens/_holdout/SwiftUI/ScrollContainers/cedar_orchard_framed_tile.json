@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftUI/ScrollContainers/cedar_orchard_framed_tile",
+  "records": [
+    {
+      "key": "restScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "restViewFrames",
+      "kind": "geometry",
+      "value": [
+        [131.0, 291.0, 140.0, 320.0]
+      ]
+    },
+    {
+      "key": "restContentSizes",
+      "kind": "geometry",
+      "value": [
+        [140.0, 75.0]
+      ]
+    },
+    {
+      "key": "restOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [131.0, 291.0, 140.0, 75.0],
+        "scroll": [71.0, 291.0, 260.0, 320.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9287643048cc36c38308f8dd804b37259f651078a028db7496ab423e000be9b"
+}
