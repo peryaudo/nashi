@@ -5,15 +5,25 @@
 project. `nashi build` processes SwiftPM `.process` resource declarations naming an
 `.xcassets` directory, an `.xcstrings` file or a `.png` file. The same resource compilation
 function accepts the paths produced by the Xcode project plan (see
-`docs/spec/nashi/XcodeProjReader.md`). Xcode target compilation is a subsequent
-item. Resources are written to the staged app bundle before publishing it.
+`docs/spec/nashi/XcodeProjReader.md`), as an Xcode target's build does.
+Resources are written to the staged app bundle before publishing it.
 
-A font file (`.ttf`, `.otf` or `.ttc`) among an Xcode target's resources is
-copied unchanged to the bundle's root, wherever it lies in the project. A folder
-reference is copied with its name and everything in it, hidden files too.
-Entries that are not regular files or directories, two names that differ only
-in case, and a name already taken at the bundle's root (by another resource,
-`Info.plist`, Nashi's own directories or the executable) fail.
+A plain file among an Xcode target's resources is copied unchanged to the
+bundle's root, wherever it lies in the project; one that lies directly in an
+`.lproj` directory goes into a directory of that name. A folder reference is
+copied with its name and everything in it, hidden files too. Plain files are
+those without a suffix, fonts, and the data, text, image, audio and video
+suffixes listed in `COPIED_SUFFIXES` of `nashi`. A kind Xcode compiles or
+converts (storyboards, `.strings`, Core Data models, ...) and a suffix that is
+not listed fail, as do a loose `Info.plist` and a `.bundle`. Entries that are
+not regular files or directories, two names that differ only in case, and a
+name already taken at its place (by another resource, `Info.plist`, Nashi's own
+directories or the executable) fail. A `project.yml` source marked `optional`
+whose path does not exist is skipped (`docs/spec/nashi/XcodeGenProject.md`).
+
+The places are checked against Xcode's by the test app `Tests/ResourceKindsApp`,
+which logs at launch where `Bundle` finds each file, what the bundle holds and
+what `UIImage(named:)` gives.
 
 This is Nashi's bundle representation. The producer is `compile_resources` in
 `nashi`. The resource lookup test in `Tests/NashiBuildTests/test_build.py`
@@ -33,7 +43,8 @@ lookup.
   color space is implemented.
 - `NashiImages/<name>.plist` describes an image set as a binary property list:
   `renderingIntent` (`automatic`, `original` or `template`) and `images`, each with `scale` (1, 2
-  or 3), `appearance` (`any`, `light` or `dark`) and `filename`. The files are copied to
+  or 3), `appearance` (`any`, `light` or `dark`) and `filename`. A variant of the catalog that
+  names no scale is stored with scale 1; it must be the only variant of its appearance. The files are copied to
   `NashiImages/<name>.imageset/`. `<name>` is the set's name after the names of the enclosing
   folders that provide a namespace, joined by `/`. A set of no file has no output. Supported are
   the `universal` idiom, PNG and JPEG files whose first bytes state that format, and the
@@ -55,6 +66,12 @@ lookup.
   on their source language, which supplies `CFBundleDevelopmentRegion` when
   the app does not specify one. Foundation's `Bundle` already reads this table
   format (see `docs/spec/Foundation/LocalizedStrings.md`).
+
+Not probed, for plain files and images: a binary or converted form of a `.plist`
+or `.png` that Xcode may write (an app comparing the bytes of each), two files of
+one name in different directories of the project, a suffix in upper case, a
+localized folder reference, and an image set holding an unscaled variant beside
+a scaled one of the same appearance (diagnosed here).
 
 Unsupported asset and catalog kinds, including plural variations and
 substitutions, fail with a diagnostic naming the path and kind. Duplicate JSON
@@ -105,6 +122,3 @@ The oracle golden for `string_interpolated_translation` records `7 tickets for
 Mina`. The interpolation overloads
 remain the responsibility of their declaring areas. Resource integration uses
 a plain localized format key and formats the result afterwards.
-
-The Xcode project plan continues to describe its resource paths for the
-subsequent Xcode build item.

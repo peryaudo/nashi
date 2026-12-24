@@ -637,6 +637,9 @@ Rules of the target that the recording does not decide:
 - A name part that is empty, `.` or `..`, or a name holding U+0000, finds nothing. Names are
   matched with their case.
 - A file without a suffix has scale 1; `name@1x.png` is tried after `name.png`.
+- A `.jpg` or `.jpeg` file is found only when the name states that suffix, with the same scale
+  suffixes. `Tests/ResourceKindsApp` asks with and without it, and for image sets that name no
+  scale.
 - `name` and `name.png` are cached apart, so they give two objects. The target never purges.
 - `init(named:in:with:)` with a configuration, and these initializers on a subclass of
   `UIImage`, stop with `nashiUnimplemented`.

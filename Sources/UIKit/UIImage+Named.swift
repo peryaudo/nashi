@@ -77,10 +77,14 @@ enum NamedImages {
         return UIImage.nashiNamedImage(data: bytes, scale: CGFloat(variant.scale), mode: mode)
     }
 
-    private static func looseImage(_ stem: String, root: URL) -> UIImage? {
+    // Only a PNG file is found without its suffix.
+    private static func looseImage(_ name: String, root: URL) -> UIImage? {
+        let type = [".jpg", ".jpeg"].first { name.hasSuffix($0) }
+        let stem = type.map { String(name.dropLast($0.count)) } ?? name
         let own: CGFloat = stem.hasSuffix("@3x") ? 3 : stem.hasSuffix("@2x") ? 2 : 1
         for (suffix, scale) in [("@3x", 3), ("@2x", 2), ("", own), ("@1x", 1)] {
-            if let data = try? Data(contentsOf: root.appendingPathComponent(stem + suffix + ".png")) {
+            let file = stem + suffix + (type ?? ".png")
+            if let data = try? Data(contentsOf: root.appendingPathComponent(file)) {
                 return UIImage.nashiNamedImage(data: data, scale: scale, mode: .automatic)
             }
         }

@@ -1428,13 +1428,17 @@ def compile_image_set(path, name, bundle):
         dark = [{"appearance": "luminosity", "value": "dark"}]
         light = [{"appearance": "luminosity", "value": "light"}]
         if (set(image) - {"idiom", "scale", "filename", "appearances"} or image.get("idiom") != "universal"
-                or image.get("scale") not in ("1x", "2x", "3x") or appearances not in ([], dark, light)):
+                or "scale" in image and image["scale"] not in ("1x", "2x", "3x")
+                or appearances not in ([], dark, light)):
             raise ValueError(f"{path}: unsupported image variant")
         appearance = appearances[0]["value"] if appearances else "any"
-        scale = int(image["scale"][0])
-        if (scale, appearance) in slots:
+        # A variant that names no scale is the only one of its appearance, at one pixel per point.
+        written = image.get("scale")
+        if any(other == appearance and (scale == written or scale is None or written is None)
+               for other, scale in slots):
             raise ValueError(f"{path}: duplicate image variant")
-        slots.add((scale, appearance))
+        slots.add((appearance, written))
+        scale = int(written[0]) if written else 1
         filename = resource_name(image["filename"])
         suffix = Path(filename).suffix.lower()
         if suffix not in (".png", ".jpg", ".jpeg"):
@@ -1544,18 +1548,36 @@ def copy_folder(source, destination):
             shutil.copyfile(regular_file(child), destination / child.name)
 
 
+# Files Xcode puts into the bundle as they are. A kind it compiles or converts, and one not listed,
+# is diagnosed rather than copied (docs/spec/nashi/Resources.md).
+COPIED_SUFFIXES = frozenset("""
+    .aac .aif .aiff .bin .caf .css .csv .dat .data .db .geojson .gif .heic .htm .html .jpeg .jpg .js .json .m4a
+    .m4v .md .mov .mp3 .mp4 .otf .pdf .plist .sqlite .svg .tsv .ttc .ttf .txt .wav .webp .xcprivacy .xml .yaml .yml
+""".split()) | {""}
+
+
 def copy_resource(path, bundle):
-    # A font file goes to the bundle's root; a folder reference keeps its name and what it holds.
+    # A file goes to the bundle's root wherever it lies, a localized one into its language's directory,
+    # and a folder reference keeps its name and what it holds.
     folder = stat.S_ISDIR(path.lstat().st_mode)
-    if path.suffix in (".lproj", ".bundle") or not folder and path.suffix.lower() not in (".ttf", ".otf", ".ttc"):
+    fonts = (".ttf", ".otf", ".ttc")
+    if (path.suffix in (".lproj", ".bundle") or path.name.casefold() == "info.plist"
+            or not folder and path.suffix not in COPIED_SUFFIXES and path.suffix.lower() not in fonts):
         raise ValueError(f"{path}: unsupported resource kind {path.suffix or path.name}")
-    taken = {entry.name.casefold() for entry in bundle.iterdir()}
-    if path.name.casefold() in taken | {"info.plist", "nashicolors", "nashiappicons", ".nashi-system-fonts"}:
+    destination = bundle
+    if path.parent.suffix == ".lproj" and not folder:
+        destination = bundle / resource_name(path.parent.name)
+        destination.mkdir(exist_ok=True)
+    taken = {entry.name.casefold() for entry in destination.iterdir()}
+    if destination == bundle:
+        taken |= {"info.plist", "nashicolors", "nashiimages", "nashiappicons", ".nashi-system-fonts",
+                  ".nashi-fallback-fonts"}
+    if path.name.casefold() in taken:
         raise ValueError(f"{path}: another resource has the bundle path {path.name}")
     if folder:
-        copy_folder(path, bundle / path.name)
+        copy_folder(path, destination / path.name)
     else:
-        shutil.copyfile(regular_file(path), bundle / path.name)
+        shutil.copyfile(regular_file(path), destination / path.name)
 
 
 def compile_resources(resources, bundle, info):

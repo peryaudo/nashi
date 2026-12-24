@@ -8,10 +8,12 @@ from pathlib import Path
 import runpy
 import shutil
 import signal
+import struct
 import subprocess
 import tempfile
 import time
 import unittest
+import zlib
 
 
 HERE = Path(__file__).resolve().parent
@@ -3172,6 +3174,141 @@ import CoreGraphics
             self.assertEqual([line for line in log.splitlines() if line.startswith("NASHI_LAUNCH: ")],
                              ["NASHI_LAUNCH: " + line for line in recording["lines"]])
 
+    def test_resource_compiler_copies_plain_files_to_their_places(self):
+        compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
+        with tempfile.TemporaryDirectory(prefix="nashi-plain-files-") as scratch:
+            root = Path(scratch)
+            names = ("Deep/Down/records.json", "Note.txt", "marker", "photo.jpg", "en.lproj/Words.txt",
+                     "ja.lproj/Words.txt")
+            for name in names:
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_bytes(name.encode())
+            bundle = root / "App.app"
+            bundle.mkdir()
+            compile_resources([root / name for name in names], bundle, {})
+            self.assertEqual({path.relative_to(bundle).as_posix(): path.read_bytes().decode()
+                              for path in bundle.rglob("*") if path.is_file()},
+                             {"records.json": names[0], "Note.txt": names[1], "marker": names[2],
+                              "photo.jpg": names[3], "en.lproj/Words.txt": names[4],
+                              "ja.lproj/Words.txt": names[5]})
+            (root / "NashiImages").write_bytes(b"x")
+            with self.assertRaisesRegex(ValueError, "another resource has the bundle path"):
+                compile_resources([root / "NashiImages"], bundle, {})
+            with self.assertRaisesRegex(ValueError, "another resource has the bundle path"):
+                compile_resources([root / "en.lproj/Words.txt"], bundle, {})
+
+    def test_resource_compiler_compiles_image_sets_without_scales(self):
+        compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
+        png = b"\x89PNG\r\n\x1a\n"
+        metadata = {"info": {"author": "xcode", "version": 1}}
+        any_image = {"idiom": "universal", "filename": "a.png"}
+        dark = {**any_image, "appearances": [{"appearance": "luminosity", "value": "dark"}]}
+        cases = (([any_image, dark], None), ([any_image, {**dark, "scale": "2x"}], None),
+                 ([any_image, {**any_image, "scale": "2x"}], "duplicate image variant"),
+                 ([{**any_image, "scale": "1x"}, any_image], "duplicate image variant"),
+                 ([any_image, any_image], "duplicate image variant"),
+                 ([{**any_image, "scale": None}], "unsupported image variant"))
+        for images, reason in cases:
+            with self.subTest(images=images), tempfile.TemporaryDirectory(prefix="nashi-unscaled-") as scratch:
+                root = Path(scratch)
+                directory = root / "Assets.xcassets/Name.imageset"
+                directory.mkdir(parents=True)
+                (root / "Assets.xcassets/Contents.json").write_text(json.dumps(metadata))
+                (directory / "Contents.json").write_text(json.dumps({**metadata, "images": images}))
+                (directory / "a.png").write_bytes(png)
+                bundle = root / "App.app"
+                bundle.mkdir()
+                if reason:
+                    with self.assertRaisesRegex(ValueError, reason):
+                        compile_resources([root / "Assets.xcassets"], bundle, {})
+                    continue
+                compile_resources([root / "Assets.xcassets"], bundle, {})
+                record = plistlib.loads((bundle / "NashiImages/Name.plist").read_bytes())
+                self.assertEqual([(one["scale"], one["appearance"]) for one in record["images"]],
+                                 [(1, "any"), (int(images[1].get("scale", "1x")[0]), "dark")])
+
+    def test_described_app_reads_its_bundled_files(self):
+        def chunk(kind, data):
+            return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+        png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 5, 7, 8, 2, 0, 0, 0))
+               + chunk(b"IDAT", zlib.compress((b"\0" + b"\x10\x80\xf0" * 5) * 7)) + chunk(b"IEND", b""))
+        metadata = {"info": {"author": "xcode", "version": 1}}
+        files = {
+            "project.yml": """name: Pantry
+targets:
+  Pantry:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+      - path: Data/shelf.json
+      - path: Jars
+        type: folder
+      - path: Cellar
+        type: folder
+        optional: true
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.nashi.Pantry
+""",
+            "Data/shelf.json": "[1]",
+            "Jars/Top/label.txt": "plum",
+            "Assets.xcassets/Contents.json": json.dumps(metadata),
+            "Assets.xcassets/Apple.imageset/Contents.json": json.dumps(
+                {**metadata, "images": [{"idiom": "universal", "filename": "a.png"}]}),
+            "Sources/main.swift": """import UIKit
+
+final class Delegate: UIResponder, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let shelf = Bundle.main.url(forResource: "shelf", withExtension: "json")
+        let label = Bundle.main.url(forResource: "label", withExtension: "txt", subdirectory: "Jars/Top")
+        let image = UIImage(named: "Apple")
+        print("shelf \\(shelf.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "nil")")
+        print("label \\(label.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "nil")")
+        print("image \\(image.map { "\\($0.size.width) \\($0.size.height) \\($0.scale)" } ?? "nil")")
+        print("DONE")
+        fflush(nil)
+        return true
+    }
+}
+
+_ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(Delegate.self))
+""",
+        }
+        with tempfile.TemporaryDirectory(prefix="nashi-pantry-") as scratch:
+            source = Path(scratch) / "src"
+            for name, value in files.items():
+                (source / name).parent.mkdir(parents=True, exist_ok=True)
+                (source / name).write_text(value)
+            (source / "Assets.xcassets/Apple.imageset/a.png").write_bytes(png)
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=scratch,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            session = json.loads(command("run", source, "--json"))["session"]
+            running = Path(scratch) / ".nashi/sessions" / session
+            pid = int((running / "pid").read_text())
+            try:
+                deadline = time.monotonic() + HANG_LIMIT
+                log = ""
+                while "DONE\n" not in log:
+                    self.assertLess(time.monotonic(), deadline, log)
+                    time.sleep(0.05)
+                    log = (running / "output.log").read_text()
+            finally:
+                os.kill(pid, signal.SIGKILL)
+            self.assertEqual([line for line in log.splitlines() if line.startswith(("shelf ", "label ", "image "))],
+                             ["shelf [1]", "label plum", "image 5.0 7.0 1.0"])
+
     def test_resource_compiler_copies_fonts_and_folders(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
         with tempfile.TemporaryDirectory(prefix="nashi-font-resources-") as scratch:
@@ -3192,7 +3329,7 @@ import CoreGraphics
             root = Path(scratch)
             for directory in ("a", "b", "Text.lproj", "Linked", "Piped", "Cased"):
                 (root / directory).mkdir()
-            for name in ("a/Face.ttf", "b/face.ttf", "a/Info.plist", "a/Note.txt",
+            for name in ("a/Face.ttf", "b/face.ttf", "a/Info.plist", "a/Main.storyboard",
                          "Cased/Name", "Cased/name"):
                 (root / name).write_bytes(b"x")
             (root / "Linked/link").symlink_to(root / "a/Face.ttf")
@@ -3201,7 +3338,7 @@ import CoreGraphics
             cases = (
                 (["a/Face.ttf", "b/face.ttf"], "another resource has the bundle path"),
                 (["a/Info.plist"], "unsupported resource kind"),
-                (["a/Note.txt"], "unsupported resource kind"),
+                (["a/Main.storyboard"], "unsupported resource kind .storyboard"),
                 (["Text.lproj"], "unsupported resource kind"),
                 (["Linked"], "must be a regular file"),
                 (["Piped"], "must be a regular file"),
@@ -3396,7 +3533,7 @@ import CoreGraphics
                              ("Name.dataset", "unsupported asset kind .dataset"),
                              ("Space/Name.colorset", "unsupported asset kind .colorset in a folder"),
                              ("photo~ipad.png", "device-specific image"),
-                             ("photo.jpg", "unsupported resource kind .jpg")):
+                             ("photo.tiff", "unsupported resource kind .tiff")):
             with self.subTest(kind=kind), tempfile.TemporaryDirectory(prefix="nashi-image-sets-") as scratch:
                 root = Path(scratch)
                 bundle = root / "App.app"
