@@ -176,6 +176,13 @@ Both rules below are fitted to the recorded values and agree with all of them (`
 - Time is the number of frames since the animation began, at 60 a second, given by a `Timer` of the main run loop. The framework reads no clock. The target's run loop
   still waits in real time, so under load an animation takes longer, not fewer steps.
 
+## Asked, not yet observed
+
+No golden answers these yet (`gapShared` and `edgeFresh` of `spring_response_damping`).
+
+- Whether a kept context whose last call is more than a second back integrates one frame only, as a fresh one does past the first second. The target takes any such gap.
+- What fresh contexts answer at 1.01 and 1.25 s: the recorded times do not say where between 1 and 1.5 s the one-frame answer begins.
+
 ## Not probed
 
 The inputs named would settle each.

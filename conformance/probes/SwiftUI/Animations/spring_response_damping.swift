@@ -112,7 +112,9 @@ func probe_SwiftUI_Animations_spring_response_damping(_ r: Recorder) {
         Request(name: "heavy", animation: .spring(response: 0.5, dampingFraction: 1.5), times: [0.0, 0.125, 0.25, 0.375, 0.5, 0.75, 1.0]),
         Request(name: "blended", animation: .spring(response: 0.5, dampingFraction: 0.825, blendDuration: 0.5), times: [0.0, 0.125, 0.25, 0.375, 0.5, 0.75, 1.0]),
         Request(name: "slowFresh", animation: .spring(response: 3, dampingFraction: 0.825), times: [0.5, 1.0, 1.5, 2.0, 3.0]),
-        Request(name: "slowShared", animation: .spring(response: 3, dampingFraction: 0.825), times: [0.5, 1.0, 1.5, 2.0, 3.0], shared: true)
+        Request(name: "slowShared", animation: .spring(response: 3, dampingFraction: 0.825), times: [0.5, 1.0, 1.5, 2.0, 3.0], shared: true),
+        Request(name: "gapShared", animation: .spring(response: 3, dampingFraction: 0.825), times: [0.5, 2.0, 2.5], shared: true),
+        Request(name: "edgeFresh", animation: .spring(response: 3, dampingFraction: 0.825), times: [1.01, 1.25])
     ])
     r.record("sampled", found != nil)
     r.record("values", found)
