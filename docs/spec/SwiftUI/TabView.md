@@ -150,7 +150,8 @@ From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the conten
 - A badge starts 4.67 before its image's trailing edge, or 4 before the middle of an item with a title alone; it is 6 below the bar's top, 18.33 high and at least as wide.
 - A count of 1000 and above is written with grouping (`badge_counts`).
 - Of two `badge` or two `tag` modifiers on one view the innermost counts (`old_form_modifier_order`).
-- A `tag` and a `badge` that end the body of a tab's custom view reach the tab, with `tabItem` outside: its badge shows before the tab does, and selecting the tag shows it (`old_form_modifier_order`). A title can be recorded at two places less than a point apart; the probes that met it record one title midway between them, and the target's two layers stand at one place.
+- A `tag` and a `badge` that end the body of a tab's custom view reach the tab, with `tabItem` outside: its badge shows before the tab does, and selecting the tag shows it (`old_form_modifier_order`).
+  A `tabItem` there gives the tab its label in the same way (`old_form_tags`). A title can be recorded at two places less than a point apart; the probes that met it record one title midway between them, and the target's two layers stand at one place.
 
 ### Accessibility and tap
 
@@ -162,9 +163,9 @@ From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the conten
 Each takes the behavior that assumes the least.
 
 - A tap on an item writes the tab's value, the selected item's too (D2); a tab without a value of the selection's type is not selected by a tap. Settled by a real touch with a binding that records its writes.
-- A `tabItem` written inside the body of a tab's view; the target traps. Asked by the `inside*` records of `old_form_tags`.
-- A `tag` or `badge` below another modifier inside such a body, or in one branch of a condition there; the target traps. Settled by a probe with each.
-- Which custom views' bodies run before their tab shows: the target runs one whose body type ends in `tag` or `badge`, and no other. A `tag` inside a body against one outside on the same view: the inner counts, as on one view. Settled by body counts.
+- A `tabItem` inside the body of the view in a `Tab`; the target traps. Settled by a probe that records the bar's labels of such a tab.
+- A `tabItem`, `tag` or `badge` below another modifier inside such a body, or in one branch of a condition there; the target traps. Settled by a probe with each.
+- Which custom views' bodies run before their tab shows: the target runs one whose body type ends in `tabItem`, `tag` or `badge`, and no other. A `tag` inside a body against one outside on the same view: the inner counts, as on one view. Settled by body counts.
 - An item's rectangle is its share of the bar's width. Settled by touches beside and between items.
 - Under an accessibility client each item is an element with its title as label, its badge as value and the traits button and, if selected, selected. Settled by a recording under a client.
 - A count is formatted by the current locale; a locale written into the environment is not followed. Settled by a probe under another locale.

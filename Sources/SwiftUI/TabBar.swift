@@ -126,7 +126,7 @@ private struct SymbolBox {
         guard let host = engine.host else { return [] }
         let count = CGFloat(items.count)
         var centers = Self.centers(items.count)
-        var width: CGFloat = switch items.count {
+        let width: CGFloat = switch items.count {
         case 3: 257.0 / 3
         case 4: 84.75
         case 5: 68.75

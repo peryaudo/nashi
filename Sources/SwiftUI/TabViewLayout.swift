@@ -146,14 +146,9 @@ extension ModifiedContent: TabModifierView where Content: View, Modifier: ViewMo
     func addTrait(to entry: inout TabEntry)
 }
 
-// The traits a tab view also finds in a custom view's body; a `tabItem` there is not read.
-private protocol TabBodyTraitView {}
-extension TagLayoutView: TabBodyTraitView {}
-extension BadgeView: TabBodyTraitView {}
-
 private extension View {
     // Asked of the type, so that no other body runs before its tab shows.
-    static var bodyWritesTabTrait: Bool { Body.self is any TabBodyTraitView.Type }
+    static var bodyWritesTabTrait: Bool { Body.self is any TabTraitView.Type }
 }
 
 extension TagLayoutView: TabTraitView {
@@ -225,7 +220,7 @@ private struct TabBodies {
     var node = bodies.tabView.child(TabKey(identity: AnyHashable(path)))
     var revision = bodies.revision
     while true {
-        if let trait = current as? any TabTraitView, !insideBody || trait is any TabBodyTraitView {
+        if let trait = current as? any TabTraitView {
             trait.addTrait(to: &entry)
             current = trait.traitContent
             if onlyTraits { node = node.child(0) }

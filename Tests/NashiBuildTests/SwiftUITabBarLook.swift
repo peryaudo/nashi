@@ -179,15 +179,23 @@ private struct Counting: View {
 private struct Wrapping: View {
     var body: some View { Counting().badge(9) }
 }
+private struct Itemed: View {
+    var body: some View { Text("Body").tabItem { Text("Inner") } }
+}
+private struct LabeledBelow: View {
+    var body: some View { Text("Body").tabItem { Text("Inner") }.padding() }
+}
 
 @MainActor private func bodyTraits() {
     let window = shown(TabView(selection: .constant(2)) {
         Plain().tabItem { Text("One") }.tag(1)
         Wrapping().tabItem { Text("Home") }
+        Itemed()
     })
     let texts = subviews(window).compactMap { ($0 as? UILabel)?.text }
     // The inner badge counts, and the state of its view changes it.
     require(texts.contains("7") && !texts.contains("9") && !texts.contains("1"), "labels \(texts)")
+    require(texts.contains("Inner"), "no label from a body in \(texts)")
     require(plainRuns == 0, "an unshown body without traits ran \(plainRuns) times")
     window.isHidden = true
 }
@@ -223,6 +231,7 @@ private struct Chosen: View {
         case "tag-in-body": _ = shown(TabView { TaggedBelow().tabItem { Text("One") } })
         case "badge-in-body": _ = shown(TabView { BadgedBelow().tabItem { Text("One") } })
         case "item-in-body": _ = shown(TabView { Tab("One", systemImage: "star") { Labeled() } })
+        case "item-below-in-body": _ = shown(TabView { LabeledBelow() })
         case "toolbar-badge":
             _ = shown(NavigationStack {
                 Color.clear.toolbar { ToolbarItem { Text("Add").badge(1) } }

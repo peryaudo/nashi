@@ -2950,6 +2950,7 @@ precondition(germanSize.width > englishSize.width)
             for case, member in (("tag-in-body", "View.tag(_:includeOptional:)"),
                                  ("badge-in-body", "View.badge(_:)"),
                                  ("item-in-body", "View.tabItem(_:)"),
+                                 ("item-below-in-body", "View.tabItem(_:)"),
                                  ("toolbar-badge", "View.badge(_:)")):
                 with self.subTest(case):
                     trapped = run(case)
