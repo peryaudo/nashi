@@ -77,5 +77,8 @@ The answers refer to the public goldens of the area.
 - `onSetup` for a view that never appears, and its moment relative to a scene's activation.
 - A query with a non-nil `transaction`: app code on the target cannot make a `Transaction`.
 - `isUndoEnabled: true`.
+- `body` counts at a save that deletes, other than the recorded local deletes of a fetched row. The target evaluates twice more if a row
+  the query had fetched is not among the deleted ones, and once more otherwise. The inputs that would settle it are in the
+  [gaps file](../../known-gaps/SwiftData/ContainersAndQueries.md).
 - `Scene.modelContainer` and `Scene.modelContext(_:)` at run time: a probe launches no app. Compile probes cover their signatures, and the
   app recording covers the form with types.
