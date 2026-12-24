@@ -46,7 +46,6 @@ public func SecItemAdd(_ attributes: CFDictionary, _ result: UnsafeMutablePointe
     do { request = try Request(attributes, in: function) } catch { return error.status }
     // An add with a match limit succeeds, stores nothing and leaves `result` alone.
     if request.limit != nil { return errSecSuccess }
-    request.requireRecordedShape(added: true, in: function)
     var item = request.attributes
     for name in [kSecAttrService, kSecAttrAccount] where item[name] == nil { item[name] = "" }
     if item[kSecAttrAccessible] == nil { item[kSecAttrAccessible] = kSecAttrAccessibleWhenUnlocked }
@@ -66,7 +65,6 @@ public func SecItemCopyMatching(_ query: CFDictionary, _ result: UnsafeMutablePo
     let function = "SecItemCopyMatching"
     let request: Request
     do { request = try Request(query, in: function) } catch { return error.status }
-    request.requireRecordedShape(added: false, in: function)
     let matches = inIndexOrder(ItemStore.items().filter(request.matches))
     let found: CFTypeRef?
     switch request.limit ?? .upTo(1) {
@@ -291,14 +289,6 @@ private struct Request {
         }
     }
 
-    /// Ends the process for return keys whose result the oracle has not recorded together.
-    func requireRecordedShape(added: Bool, in function: String) {
-        guard returns.contains(kSecReturnRef), returns.contains(kSecReturnPersistentRef) else { return }
-        if returns.contains(kSecReturnAttributes) || (added && returns.contains(kSecReturnData)) {
-            nashiUnimplemented("\(function): kSecReturnRef and kSecReturnPersistentRef with further return keys")
-        }
-    }
-
     /// What the return keys ask of an item; `nil` when there is nothing to give. An add gives
     /// fewer attributes than a search does.
     func returned(_ item: [String: Any], added: Bool) -> CFTypeRef? {
@@ -317,7 +307,7 @@ private struct Request {
             if !added { fields[itemIdentifier] = identifier(item) }
             if wantsPersistent {
                 fields["v_PersistentRef"] = persistentReference(item)
-                if !added && !wantsData { fields["persistref"] = persistentReference(item) }
+                if !added && !wantsData && !wantsAttributes { fields["persistref"] = persistentReference(item) }
             }
         } else if wantsPersistent {
             let reference = persistentReference(item)

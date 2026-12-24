@@ -50,11 +50,6 @@ A result carries `agrp`, `sha1`, `sync`, `musr`, `tomb`, `accc`, `cdat`, `mdat`,
 simulator's does. Their contents are Nashi's own (the memo, "On the target"), `accc` is an object with no member, and a
 query or second dictionary that names one of them traps.
 
-## Inputs that trap
-
-- `kSecReturnRef` and `kSecReturnPersistentRef` set together with `kSecReturnAttributes`, or in an add with
-  `kSecReturnData`.
-
 ## Probes left failing
 
 None.

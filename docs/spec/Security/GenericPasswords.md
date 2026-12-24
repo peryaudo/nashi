@@ -228,6 +228,10 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
 - References of a search, `return_persistent_ref`: with data and attributes, the attributes, `v_Data` and
   `v_PersistentRef`, `accc` not data; both references, every attribute with `class`, `UUID`, `v_Data`,
   `v_PersistentRef` and `persistref`; both and data, the same without `persistref`.
+- Every set of the four return keys, `add_with_return_keys` and `return_persistent_ref`: each gives 0, also with a
+  `nil` pointer. In an add, any set with both references gives what the two alone give; data and attributes with a
+  persistent reference give the attributes, `v_Data` and `v_PersistentRef`. In a search, `persistref` comes with both
+  references only when neither data nor attributes are asked for.
 - Accounts of other types, `malformed_value_types`: the number 7 is not found by the string "7" and is found by its
   four bytes; a boolean gives -50; 1.5 gives -26275 in an add and a search; a number beyond `Int32` is stored and
   given back as it is.
@@ -238,12 +242,6 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
 - `update_second_dictionary`: for a missing item an empty second dictionary gives -25300 and one with the class
   -25303; a return key `false` in the query is accepted; of two faults, the query's class, then its keys, come before
   the second dictionary.
-
-## All sets of the return keys
-
-Not answered yet. `add_with_return_keys` (an add) and `return_persistent_ref` (a search) record each of the sixteen sets
-of the four return keys, with a result pointer and with `nil`. Until then the sets not recorded before are as under
-"Not probed", or trap.
 
 ## Not probed
 
@@ -257,8 +255,6 @@ Each choice below holds until the named inputs are recorded.
   `SecDbItem.c` reads it.
 - An add with a match limit and several return keys: as with one.
 - An empty second dictionary changes no date.
-- A persistent reference with data and attributes in an add: the attributes, `v_Data` and `v_PersistentRef`.
-- Both references with attributes, in a search or an add, and with data in an add: they trap.
 - Return keys with a number limit above 1: as with all.
 - The classes `inet`, `apls`, `cert`, `keys` and `idnt`, the deprecated accessibility values, and every attribute or
   `m_`, `u_` or `v_` key that the area does not declare: they trap, naming the function and the key.
