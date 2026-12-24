@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/periodic_mounted_millisecond_interval",
+  "records": [
+    {
+      "key": "advances often",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dates are numbers",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dates ascend",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66c002ab8efe8a05cb824342487a98939a5efd8da368e38502127abd8e45afc3"
+}
