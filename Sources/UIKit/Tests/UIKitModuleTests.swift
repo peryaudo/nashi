@@ -3358,7 +3358,11 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     }
                     for y in [0, height - 1] {
                         let found = pixel(width * quarter / 4, y)
-                        precondition(found == ground, "row \\(y): \\(found)")
+                        // The tab bar's shadow darkens the ground below its middle.
+                        let shaded = screen == "tab" && quarter == 2 && y == height - 1
+                            && found[0] == found[1] && found[2] >= found[1]
+                            && (max(0, ground[0] - 20)...ground[0]).contains(found[0])
+                        precondition(found == ground || shaded, "row \\(y): \\(found)")
                     }
                 }
                 // The row keeps the frame it has between the sides' insets, its margin and its padding.
