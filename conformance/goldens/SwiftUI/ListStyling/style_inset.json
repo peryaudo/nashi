@@ -135,9 +135,39 @@
         [0.098039, 0.4, 0.8, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
+    },
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "header": [16.0, 94.0, 60.0, 30.0],
+        "row105": [16.0, 449.0, 60.0, 30.0]
+      }
+    },
+    {
+      "key": "restScroll",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1216.0, 0.0, -62.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "scrolledFrames",
+      "kind": "geometry",
+      "value": {
+        "header": [16.0, 72.0, 60.0, 30.0],
+        "row105": [16.0, 329.0, 60.0, 30.0]
+      }
+    },
+    {
+      "key": "scrolledScroll",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0, 402.0, 1232.0, 0.0, 58.0, 0.0, 0.0, 0.0, 0.0, 62.0, 0.0, 34.0, 0.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2e6d005deeca037344d1c80dec3fbcc2159c0abfa1a176ae8ba8ac91b22ba0a1"
+  "source_sha256": "2592288bb631c44f4d7a63f96f5cb12b2396819d6cdce9cb983bce16557add7c"
 }
