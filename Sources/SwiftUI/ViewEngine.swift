@@ -451,13 +451,12 @@ internal struct SafeArea {
         if let text = view as? Text {
             let content = text.resolvedContent(in: environment)
             let resolved = text.resolvedFont(in: environment)
-            let color = environment.textMaskColor(own: text.foreground)
+            let color = environment.isButtonLabel && text.foreground == nil && environment.foregroundPaint == nil ? environment.textColor(own: nil) : environment.textMaskColor(own: text.foreground)
             var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
             }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect, _ in
                 guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
-                if environment.isButtonLabel { requireNoTint(environment) }
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 self.accessibility.text(content, enabled: environment.isEnabled, in: rect)
                 let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)

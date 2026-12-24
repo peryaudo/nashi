@@ -8,11 +8,6 @@ import QuartzCore
 import Combine
 internal import NashiRuntime
 
-/// A shape in a button's label is all that takes a tint so far.
-@MainActor internal func requireNoTint(_ environment: EnvironmentValues) {
-    guard environment.tint == nil else { nashiUnimplemented("View.tint(_:)") }
-}
-
 /// How a shape view paints its path.
 internal struct ShapePaint {
     let operation: ShapeOperation
@@ -54,8 +49,7 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
     if let painted = gradientForegroundPaint(environment) { return painted }
     var color = environment.foregroundColor()
     if environment.isButtonLabel && environment.isEnabled {
-        let tint = environment.tint?.uiColor ?? UIColor.systemBlue
-        color = tint.resolvedColor(with: interfaceStyle(environment))
+        color = environment.tintColor ?? UIColor.systemBlue.resolvedColor(with: interfaceStyle(environment))
     }
     color = disabledLabelColor(environment) ?? color
     return ShapePaint(operation: .fill(FillStyle()), color: color)

@@ -56,7 +56,7 @@ in the environment alone does not reach the parts UIKit's traits color: the bar'
 UIKit that SwiftUI does not host are outside this list.
 
 Open, not verified against the oracle: the back button under `tint(.red)` on a `NavigationStack`.
-`View.tint(_:)` around a `NavigationStack` traps on the target, and a probe of its own would pass the item's bound of six.
+A probe of its own would pass the item's bound of six.
 `SystemFont/dark_back_button_points` now asks the untinted case only.
 
 ## Public judge

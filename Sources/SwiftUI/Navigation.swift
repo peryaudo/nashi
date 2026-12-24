@@ -462,11 +462,11 @@ internal nonisolated struct NavigationLinkView<Label: View>: View, LayoutView {
     let target: NavigationTarget?
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        requireNoTint(environment)
         let mount = engine.navigationMount
         engine.navigationScreen?.hasLink = true
         var labelEnvironment = environment
         labelEnvironment.isEnabled = environment.isEnabled && mount != nil && target != nil
+        labelEnvironment.takeLinkTint(inList: engine.isBuildingList)
         let action = TapAction.button { if let target { mount?.activate(target) } }
         let child = TapLayoutView(content: label, count: 1, action: action, isButton: true)
             .layout(engine: engine, node: node, environment: labelEnvironment, revision: revision)
@@ -505,7 +505,6 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
     var automaticStyle = false
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        requireNoTint(environment)
         let mount = (node.updateValue as? NavigationMount) ?? NavigationMount()
         node.updateValue = mount
         mount.node = node
@@ -710,6 +709,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 if navigation.viewControllers != controllers { navigation.setViewControllers(controllers, animated: false) }
                 navigation.view.frame = navigation.view.superview?.convert(frame, from: host.window) ?? frame
                 navigation.view.isUserInteractionEnabled = false
+                navigation.view.tintColor = environment.tintColor
                 let bar = navigation.navigationBar
                 if bar.prefersLargeTitles != largeTitle { bar.prefersLargeTitles = largeTitle }
                 mount.bar.presentsScrollingTitle = largeTitle && layout.isScrollingList

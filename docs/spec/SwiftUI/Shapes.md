@@ -244,8 +244,8 @@ The oracle's drawing into one pixel per point changed samples about 1.5 points i
 
 ## Ended the process
 
-The target stops with a diagnostic where it has to draw: a path with a coordinate that is not finite; a line width that is negative or not finite; a miter limit that is not finite; what `CGContext.setLineDash` traps on; a `ShapeStyle` other than `Color`; `Color.red`, which has no resolution yet, also as a tint. With a tint set, the target also stops at the drawing of text in a button's label and at a `Toggle`, `Slider`, `Picker`, `ProgressView`, `NavigationLink`, `NavigationStack`, `NavigationView` or `searchable`, whose tinted drawing is not there. A line width of zero and an empty path draw nothing.
+The target stops with a diagnostic where it has to draw: a path with a coordinate that is not finite; a line width that is negative or not finite; a miter limit that is not finite; what `CGContext.setLineDash` traps on; a `ShapeStyle` other than `Color`; `Color.red` as a fill or stroke, which has no resolution yet. A line width of zero and an empty path draw nothing.
 
 ## Not probed: drawing
 
-A fill without antialiasing, a negative line width, and a fill or stroke that reaches far outside of the window. In a button's label: the dark scheme (the target takes `UIColor.systemBlue`), a disabled button in the dark scheme or with a foreground style of its own, the label of a button in a navigation bar, and `tint(nil)` within another tint (the target takes the accent). What else a tint colors is not probed.
+A fill without antialiasing, a negative line width, and a fill or stroke that reaches far outside of the window. In a button's label: the dark scheme (the target takes `UIColor.systemBlue`), a disabled button in the dark scheme or with a foreground style of its own, the label of a button in a navigation bar, and `tint(nil)` within another tint (the target takes the accent). What else a tint colors is in [Tint](Tint.md).

@@ -4508,6 +4508,71 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    // docs/spec/SwiftUI/Tint.md. Target only: each tinted part paints pixels of exactly the tint.
+    func testHostedTintedParts() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            @MainActor func tinted<V: View>(_ view: V) -> Int {
+                let host = UIHostingController(rootView: view)
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.overrideUserInterfaceStyle = .light
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                // Three pixels a point, so that a spinner's small round spokes have whole pixels.
+                let size = CGSize(width: host.view.bounds.width * 3, height: host.view.bounds.height * 3)
+                let format = UIGraphicsImageRendererFormat()
+                format.scale = 1
+                let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+                    _ = host.view.drawHierarchy(in: CGRect(origin: .zero, size: size), afterScreenUpdates: true)
+                }
+                let context = CGContext(data: nil, width: Int(size.width), height: Int(size.height), bitsPerComponent: 8,
+                                        bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.draw(image.cgImage!, in: CGRect(origin: .zero, size: size))
+                let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                var count = 0
+                for y in 0..<Int(size.height) {
+                    for x in 0..<Int(size.width) {
+                        let at = y * context.bytesPerRow + x * 4
+                        if bytes[at] == 255 && bytes[at + 1] == 0 && bytes[at + 2] == 255 { count += 1 }
+                    }
+                }
+                window.isHidden = true
+                return count
+            }
+            @MainActor func check<V: View>(_ name: String, _ view: V) {
+                let plain = tinted(view)
+                let painted = tinted(view.tint(Color(UIColor(red: 1, green: 0, blue: 1, alpha: 1))))
+                precondition(plain == 0 && painted > 3, "\\(name): \\(plain) \\(painted)")
+            }
+            @MainActor func verify() {
+                check("toggle", Toggle(isOn: .constant(true)) { EmptyView() })
+                check("slider", Slider(value: .constant(0.5)))
+                check("spinner", ProgressView())
+                check("button", Button(action: {}) { Text("Title") })
+                check("link", NavigationStack { NavigationLink("Title") { Text("Next") } })
+                let picker = Picker("", selection: .constant(0)) { Text("One").tag(0) }.pickerStyle(.segmented)
+                precondition(tinted(picker.tint(Color(UIColor(red: 1, green: 0, blue: 1, alpha: 1)))) == 0)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-tinted-parts", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        let ended = try execute(["/usr/bin/env",
+                                 "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                 program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testHostedControlTapActions() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

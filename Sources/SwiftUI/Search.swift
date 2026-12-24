@@ -72,6 +72,7 @@ internal struct SearchConfiguration {
     let text: Binding<String>
     let prompt: String
     let session: SearchSession
+    let tint: UIColor?
 }
 
 internal enum SearchConfigurationKey: EnvironmentKey {
@@ -84,11 +85,10 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
     let prompt: Text?
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        requireNoTint(environment)
         let session = node.searchSession ?? SearchSession(node: node, binding: text)
         node.searchSession = session
         session.binding = text
-        let configuration = SearchConfiguration(text: text, prompt: prompt?.resolvedContent(in: environment) ?? "Search", session: session)
+        let configuration = SearchConfiguration(text: text, prompt: prompt?.resolvedContent(in: environment) ?? "Search", session: session, tint: environment.tintColor)
         var environment = environment
         environment[SearchConfigurationKey.self] = configuration
         environment[SearchSessionKey.self] = session
@@ -280,7 +280,7 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
         isUserInteractionEnabled = false
         clipsToBounds = false
         contentInsetAdjustmentBehavior = .never
-        caret.backgroundColor = UIColor(red: 0, green: 136 / 255, blue: 1, alpha: 1)
+        paintCaret(nil)
         addSubview(caret)
         for handle in handles { addSubview(handle) }
         let hidden = UIView(frame: .zero)
@@ -290,6 +290,10 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
     }
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchEditingView.init(coder:)") }
+
+    func paintCaret(_ tint: UIColor?) {
+        caret.backgroundColor = tint ?? UIColor(red: 0, green: 136 / 255, blue: 1, alpha: 1)
+    }
 
     func place(textStart: CGFloat, textWidth: CGFloat) {
         let end = textStart + textWidth
@@ -407,6 +411,8 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
         let width = min(max(0, trailing - 42), ceil(measured.width * scale) / scale)
         label.frame = CGRect(x: 42, y: 9, width: width, height: 61 / 3)
         configureEditing(presented: search.session.active, value: value)
+        tintColor = search.tint
+        editing?.paintCaret(search.tint)
     }
 
     private func configureEditing(presented: Bool, value: String) {
