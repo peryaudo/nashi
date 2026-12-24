@@ -150,9 +150,54 @@
       "key": "look.alignments",
       "kind": "value",
       "value": [4, 4, 4, 4]
+    },
+    {
+      "key": "rest.shown",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "focused.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "typed0.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "typed1.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "typed.state",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "typed.binding",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "typed.field",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "typed.shown",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "typed.height",
+      "kind": "geometry",
+      "value": 335.0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0fe20dd8cc577abdfca48416468063254c7f29f2228bef52ad038ca7d807aa07"
+  "source_sha256": "3a6260f95b7f8083804cb67fa6771b6727f76e95630545342fccb5d0eb73b8b3"
 }
