@@ -207,7 +207,7 @@ private func phase(_ r: Recorder, _ label: String, _ stage: Stage, _ counts: Cou
     r.record(label + "Body", counts.body)
     r.record(label + "Renderer", counts.renderer)
     report(r, label, stage.journal)
-    capture(r, label, stage.host.view, points)
+    if !points.isEmpty { capture(r, label, stage.host.view, points) }
 }
 
 @MainActor
@@ -293,43 +293,68 @@ private struct Parent: View {
     }
 }
 
+// Several turns of the run loop with nothing changed.
+@MainActor
+private func wait() {
+    ProbeRunLoop.turn(10)
+    ProbeRunLoop.run(for: 0.03)
+}
+
+@MainActor
+private func inner(_ r: Recorder, _ prefix: String, _ points: [(Int, Int)]) {
+    let model = Model()
+    let counts = Counts()
+    let stage = Stage(Inner(model: model, counts: counts), journal: Journal())
+    defer { stage.close() }
+    phase(r, prefix + "first", stage, counts, points: points) {}
+    phase(r, prefix + "idle", stage, counts, points: points) { wait() }
+    phase(r, prefix + "tinted", stage, counts, points: points) { model.tint = 1 }
+    phase(r, prefix + "tintedIdle", stage, counts, points: points) { wait() }
+    phase(r, prefix + "unread", stage, counts, points: points) { model.other = 1 }
+}
+
+// `measured` takes what the canvas measures; the stage records only what its own journal holds.
+@MainActor
+private func environment(_ r: Recorder, _ prefix: String, _ points: [(Int, Int)], recordsSize: Bool) {
+    let model = Model()
+    let counts = Counts()
+    let journal = Journal()
+    let measured = recordsSize ? journal : Journal()
+    let stage = Stage(Parent(model: model, journal: measured, counts: counts), journal: journal)
+    defer { stage.close() }
+    let changes: [(String, () -> Void)] = [
+        ("environmentFirst", {}),
+        ("environmentIdle", { wait() }),
+        ("environmentUnread", { model.other = 1 }),
+        ("environmentStyle", { model.tint = 1 }),
+        ("environmentFont", { model.fontSize = 24 }),
+        ("environmentScheme", { model.dark = true }),
+    ]
+    for (label, change) in changes {
+        phase(r, prefix + label, stage, counts, points: points, change)
+        r.record(prefix + label + "Parent", counts.parent)
+    }
+}
+
 @MainActor
 func probe_SwiftUI_Canvas_renders_after_change_read_inside(_ r: Recorder) {
+    // First without any font registered, after what earlier work left on the run loop has run.
+    wait()
+    inner(r, "plain_", [])
+    environment(r, "plain_", [], recordsSize: false)
     withFace(r) {
-        let model = Model()
-        let counts = Counts()
-        let stage = Stage(Inner(model: model, counts: counts), journal: Journal())
-        defer { stage.close() }
-        phase(r, "first", stage, counts) {}
-        phase(r, "tinted", stage, counts) { model.tint = 1 }
-        phase(r, "unread", stage, counts) { model.other = 1 }
+        inner(r, "", [(10, 10)])
         do {
             let hooks = Hooks()
             let counts = Counts()
             let stage = Stage(Owned(hooks: hooks, counts: counts), journal: Journal())
             defer { stage.close() }
             phase(r, "stateFirst", stage, counts) {}
+            phase(r, "stateIdle", stage, counts) { wait() }
             r.record("stateHooked", hooks.change != nil)
             phase(r, "stateChanged", stage, counts) { hooks.change?() }
             phase(r, "stateSame", stage, counts) { hooks.change?() }
         }
-        do {
-            let model = Model()
-            let counts = Counts()
-            let journal = Journal()
-            let stage = Stage(Parent(model: model, journal: journal, counts: counts), journal: journal)
-            defer { stage.close() }
-            let changes: [(String, () -> Void)] = [
-                ("environmentFirst", {}),
-                ("environmentUnread", { model.other = 1 }),
-                ("environmentStyle", { model.tint = 1 }),
-                ("environmentFont", { model.fontSize = 24 }),
-                ("environmentScheme", { model.dark = true }),
-            ]
-            for (label, change) in changes {
-                phase(r, label, stage, counts, points: [(10, 10), (30, 10)], change)
-                r.record(label + "Parent", counts.parent)
-            }
-        }
+        environment(r, "", [(10, 10), (30, 10)], recordsSize: true)
     }
 }
