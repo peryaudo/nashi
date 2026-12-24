@@ -12,17 +12,27 @@
       "value": {}
     },
     {
+      "key": "step1Log",
+      "kind": "value",
+      "value": ["sent 0", "sent 0", "sent 0"]
+    },
+    {
       "key": "step2Frames",
       "kind": "value",
       "value": {}
     },
     {
+      "key": "step2Log",
+      "kind": "value",
+      "value": ["sent 0", "sent 0", "sent 0", "sent 1", "sent 1", "sent 1"]
+    },
+    {
       "key": "total",
       "kind": "value",
-      "value": 0
+      "value": 6
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "762487e0aa3d86b2519f63349d43ed676c7c3b7780304079ee914b09ddc2ab90"
+  "source_sha256": "cd510af6c6ea1a8149dbe28279bc6c1172050b14f81c5c8226b788af76f92b34"
 }

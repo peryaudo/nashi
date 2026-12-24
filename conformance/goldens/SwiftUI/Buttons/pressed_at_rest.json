@@ -3,16 +3,51 @@
   "records": [
     {
       "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "padded": [181.0, 426.0, 40.0, 20.0],
+        "unchanged": [181.0, 456.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Counts",
       "kind": "value",
-      "value": {}
+      "value": {
+        "padded": 1
+      }
+    },
+    {
+      "key": "step0Log",
+      "kind": "value",
+      "value": ["0:false"]
     },
     {
       "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "padded": [181.0, 426.0, 40.0, 20.0],
+        "unchanged": [181.0, 456.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step1Counts",
       "kind": "value",
-      "value": {}
+      "value": {
+        "padded": 2
+      }
+    },
+    {
+      "key": "step1Log",
+      "kind": "value",
+      "value": ["0:false", "1:false"]
+    },
+    {
+      "key": "unchangedCalls",
+      "kind": "value",
+      "value": 0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "15c1c457e264fd41d6a1ff42065506912f0b77c73759392e57855f2c9cb9317b"
+  "source_sha256": "906eea3514bc68b0d3120ca4bc20dc4ad5d74b31100bb33ddec060d86e036b0a"
 }

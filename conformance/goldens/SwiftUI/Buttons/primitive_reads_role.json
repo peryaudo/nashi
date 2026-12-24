@@ -3,11 +3,65 @@
   "records": [
     {
       "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "unchanged": [181.0, 494.871501, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Counts",
       "kind": "value",
-      "value": {}
+      "value": {
+        "actionLabel": 1,
+        "labelForm": 1,
+        "valueDestructive": 1,
+        "valueNoRole": 1
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "actionLabel": "none",
+        "labelForm": "cancel",
+        "valueDestructive": "destructive",
+        "valueNoRole": "none"
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "unchanged": [181.0, 494.871501, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "actionLabel": 2,
+        "labelForm": 2,
+        "valueDestructive": 2,
+        "valueNoRole": 2
+      }
+    },
+    {
+      "key": "step1Values",
+      "kind": "value",
+      "value": {
+        "actionLabel": "none",
+        "labelForm": "cancel",
+        "valueDestructive": "destructive",
+        "valueNoRole": "none"
+      }
+    },
+    {
+      "key": "unchangedCalls",
+      "kind": "value",
+      "value": 0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "62ce6a5ce8987650bf98d1af6e47a311c1e858499e60ff5e95f03dedd28dc20c"
+  "source_sha256": "e27014554c4e56a9abe79daecbf8b7af4bb831e6570274d4a029bf2978da65fc"
 }

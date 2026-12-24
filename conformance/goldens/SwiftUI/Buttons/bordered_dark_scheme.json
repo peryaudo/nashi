@@ -10,10 +10,13 @@
       "key": "step0Frames",
       "kind": "geometry",
       "value": {
-        "borderedFill": [144.0, 337.0, 114.0, 42.0],
-        "borderedTitle": [129.0, 445.0, 144.0, 54.0],
-        "prominentFill": [144.0, 391.0, 114.0, 42.0],
-        "prominentTitle": [129.0, 511.0, 144.0, 54.0]
+        "borderedFill": [144.0, 268.0, 114.0, 42.0],
+        "borderedTitle": [129.0, 376.0, 144.0, 54.0],
+        "disabledBordered": [159.0, 554.0, 84.0, 34.0],
+        "disabledProminent": [159.0, 600.0, 84.0, 34.0],
+        "prominentFill": [144.0, 322.0, 114.0, 42.0],
+        "prominentTitle": [129.0, 442.0, 144.0, 54.0],
+        "tintedBordered": [159.0, 508.0, 84.0, 34.0]
       }
     },
     {
@@ -43,9 +46,33 @@
       "value": [
         [1.0, 1.0, 1.0, 1.0]
       ]
+    },
+    {
+      "key": "step0Samples_tintedBordered",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.54902, 0.301961, 1.0],
+        [0.023529, 0.137255, 0.07451, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_disabledBordered",
+      "kind": "sample",
+      "value": [
+        [0.321569, 0.321569, 0.341176, 1.0],
+        [0.14902, 0.14902, 0.160784, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_disabledProminent",
+      "kind": "sample",
+      "value": [
+        [0.321569, 0.321569, 0.341176, 1.0],
+        [0.14902, 0.14902, 0.160784, 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8ea822614accc81669c08c8d81312bde780bbd3c8a06588405faf64640a07dcb"
+  "source_sha256": "4bdba4d1de75c9a5ebd6601eab330bee610e23737061139cb092d91d52f82420"
 }

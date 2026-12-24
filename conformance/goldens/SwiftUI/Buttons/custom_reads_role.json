@@ -5,9 +5,21 @@
       "key": "step0Frames",
       "kind": "value",
       "value": {}
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "actionLabel": "none",
+        "labelForm": "destructive",
+        "literalCancel": "cancel",
+        "literalNil": "none",
+        "literalNoRole": "none",
+        "valueDestructive": "destructive"
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "25f835bfef53f7999263159affd54be3dfa01677c7458af8b3ae66536bf46f51"
+  "source_sha256": "d4e5bf75484b0de0961d5161917f580f72a73eeb2a6ee90b7212fdda46f11c23"
 }

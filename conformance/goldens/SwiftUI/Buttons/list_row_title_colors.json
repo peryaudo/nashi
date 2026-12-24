@@ -10,9 +10,13 @@
       "key": "step0Frames",
       "kind": "geometry",
       "value": {
+        "customPainted": [32.0, 430.0, 60.0, 24.0],
+        "customUnpainted": [32.0, 484.0, 60.0, 24.0],
         "destructiveRow": [32.0, 182.0, 120.0, 40.0],
         "disabledRow": [32.0, 252.0, 120.0, 40.0],
-        "plainRow": [32.0, 112.0, 120.0, 40.0]
+        "plainPainted": [32.0, 322.0, 60.0, 24.0],
+        "plainRow": [32.0, 112.0, 120.0, 40.0],
+        "plainUnpainted": [32.0, 376.0, 60.0, 24.0]
       }
     },
     {
@@ -35,9 +39,37 @@
       "value": [
         [0.74902, 0.74902, 0.74902, 1.0]
       ]
+    },
+    {
+      "key": "step0Samples_plainPainted",
+      "kind": "sample",
+      "value": [
+        [0.94902, 0.74902, 0.54902, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_plainUnpainted",
+      "kind": "sample",
+      "value": [
+        [0.498039, 0.498039, 0.498039, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_customPainted",
+      "kind": "sample",
+      "value": [
+        [0.898039, 0.501961, 0.098039, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_customUnpainted",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8ca2181068a49a4a0381a485e1e8c60f97deb4c99bbf1d501610f8d8b8c1dcb0"
+  "source_sha256": "9b1d9722681c39633e8357b29ea3f8580da6211c54de268dd13828e95c909fb4"
 }
