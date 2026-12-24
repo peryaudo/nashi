@@ -2,6 +2,7 @@
 import Foundation
 import UIKit
 import SwiftUI
+import CoreText
 import ProbeKit
 
 private final class Journal: @unchecked Sendable {
@@ -42,6 +43,21 @@ private struct Group3: View {
     }
 }
 
+// The oracle's app holds the file without listing it; a Linux run finds it above its directory.
+private func testFontURL(_ file: String) -> URL? {
+    if let url = Bundle.main.url(forResource: file, withExtension: "ttf") { return url }
+    let manager = FileManager.default
+    var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
+    for _ in 0..<32 {
+        let candidate = directory.appendingPathComponent("conformance/fonts/" + file + ".ttf")
+        if manager.fileExists(atPath: candidate.path) { return candidate }
+        let parent = directory.deletingLastPathComponent()
+        if parent == directory { break }
+        directory = parent
+    }
+    return nil
+}
+
 @MainActor
 func probe_SwiftUI_Text_default_spacing_beside_named_font(_ r: Recorder) {
     let cases: [(String, String, CGFloat)] = [
@@ -49,6 +65,17 @@ func probe_SwiftUI_Text_default_spacing_beside_named_font(_ r: Recorder) {
         ("gothic40", "BIZUDGothic-Regular", 40), ("liberation12", "LiberationSans", 12),
         ("liberation20", "LiberationSans", 20), ("liberation40", "LiberationSans", 40)
     ]
+    guard let url = testFontURL("LiberationSans-Regular") else {
+        r.record("testFontAvailable", false)
+        return
+    }
+    let added = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+    defer {
+        if added { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
+    }
+    let available = UIFont(name: "LiberationSans", size: 20)?.fontName == "LiberationSans"
+    r.record("testFontAvailable", available)
+    if !available { return }
     for lazy in [false, true] {
         let journal = Journal()
         let host = UIHostingController(rootView: VStack(spacing: 10) {
