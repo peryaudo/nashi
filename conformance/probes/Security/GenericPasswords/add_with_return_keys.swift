@@ -97,5 +97,22 @@ func probe_Security_GenericPasswords_add_with_return_keys(_ r: Recorder) {
     r.record("persistent_and_data", referenced("j", [persistent: true, retData: true]))
     r.record("persistent_and_attributes", referenced("k", [persistent: true, retAttrs: true]))
     r.record("both_references", referenced("l", [ref: true, persistent: true]))
+    // Every set of the four return keys: bit n of the mask asks for the n-th key.
+    let returnKeys: [(String, String)] = [
+        ("data", retData), ("attributes", retAttrs),
+        ("ref", kSecReturnRef as String), ("persistent", kSecReturnPersistentRef as String),
+    ]
+    for mask in 0..<16 {
+        var extra: [String: Any] = [:]
+        var names: [String] = []
+        for (bit, pair) in returnKeys.enumerated() where mask & (1 << bit) != 0 {
+            extra[pair.1] = true
+            names.append(pair.0)
+        }
+        let set = names.isEmpty ? "none" : names.joined(separator: "_")
+        r.record("set_" + set, referenced("set " + set, extra))
+        let request = item([svc: s, acct: "nil " + set, val: bytes("secret")]).merging(extra) { $1 }
+        r.record("nil_set_" + set, add(request))
+    }
     wipe([s])
 }

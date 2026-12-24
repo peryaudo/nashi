@@ -239,6 +239,12 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
   -25303; a return key `false` in the query is accepted; of two faults, the query's class, then its keys, come before
   the second dictionary.
 
+## All sets of the return keys
+
+Not answered yet. `add_with_return_keys` (an add) and `return_persistent_ref` (a search) record each of the sixteen sets
+of the four return keys, with a result pointer and with `nil`. Until then the sets not recorded before are as under
+"Not probed", or trap.
+
 ## Not probed
 
 Each choice below holds until the named inputs are recorded.

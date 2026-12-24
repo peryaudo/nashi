@@ -61,5 +61,21 @@ func probe_Security_GenericPasswords_return_persistent_ref(_ r: Recorder) {
     r.record("with_data_and_attributes", shape([ref: true, retData: true, retAttrs: true]))
     r.record("with_reference", shape([ref: true, object: true]))
     r.record("with_reference_and_data", shape([ref: true, object: true, retData: true]))
+    // Every set of the four return keys: bit n of the mask asks for the n-th key.
+    let returnKeys: [(String, String)] = [
+        ("data", retData), ("attributes", retAttrs),
+        ("ref", kSecReturnRef as String), ("persistent", kSecReturnPersistentRef as String),
+    ]
+    for mask in 0..<16 {
+        var extra: [String: Any] = [:]
+        var names: [String] = []
+        for (bit, pair) in returnKeys.enumerated() where mask & (1 << bit) != 0 {
+            extra[pair.1] = true
+            names.append(pair.0)
+        }
+        let set = names.isEmpty ? "none" : names.joined(separator: "_")
+        r.record("set_" + set, shape(extra))
+        r.record("nil_set_" + set, Int(SecItemCopyMatching(query.merging(extra) { $1 } as CFDictionary, nil)))
+    }
     wipe([s])
 }
