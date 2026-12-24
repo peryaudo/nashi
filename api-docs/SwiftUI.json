@@ -24051,6 +24051,404 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/AccessibilityModifiers/compile_accessibility_element"
+    },
+    {
+      "name": "Image.init(_:bundle:)",
+      "kind": "init",
+      "declaration": "init(_ name: String, bundle: Bundle? = nil)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/init(_:bundle:)",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.renderingMode(_:)",
+      "kind": "method",
+      "declaration": "func renderingMode(_ renderingMode: Image.TemplateRenderingMode?) -> Image",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/renderingmode(_:)",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.interpolation(_:)",
+      "kind": "method",
+      "declaration": "func interpolation(_ interpolation: Image.Interpolation) -> Image",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/interpolation(_:)",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.TemplateRenderingMode",
+      "kind": "enum",
+      "declaration": "enum TemplateRenderingMode",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode",
+      "area": "SwiftUI/Image",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "Image.TemplateRenderingMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Image.TemplateRenderingMode : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.TemplateRenderingMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Image.TemplateRenderingMode : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.TemplateRenderingMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Image.TemplateRenderingMode : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.TemplateRenderingMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Image.TemplateRenderingMode : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.TemplateRenderingMode.template",
+      "kind": "case",
+      "declaration": "case template",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode/template",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.TemplateRenderingMode.original",
+      "kind": "case",
+      "declaration": "case original",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode/original",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Interpolation",
+      "kind": "enum",
+      "declaration": "enum Interpolation",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/interpolation",
+      "area": "SwiftUI/Image",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "Image.Interpolation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Image.Interpolation : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/interpolation",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Interpolation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Image.Interpolation : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/interpolation",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Interpolation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Image.Interpolation : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/interpolation",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Interpolation:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Image.Interpolation : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/interpolation",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Interpolation.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/interpolation/none",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Interpolation.low",
+      "kind": "case",
+      "declaration": "case low",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/interpolation/low",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Interpolation.medium",
+      "kind": "case",
+      "declaration": "case medium",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/interpolation/medium",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Interpolation.high",
+      "kind": "case",
+      "declaration": "case high",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/interpolation/high",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "View.scaledToFit()",
+      "kind": "method",
+      "declaration": "nonisolated func scaledToFit() -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scaledtofit()",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.scaledToFill()",
+      "kind": "method",
+      "declaration": "nonisolated func scaledToFill() -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/scaledtofill()",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.aspectRatio(_:contentMode:)",
+      "kind": "method",
+      "declaration": "nonisolated func aspectRatio(_ aspectRatio: CGSize, contentMode: ContentMode) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/aspectratio(_:contentmode:)-771ow",
+      "area": "SwiftUI/View",
+      "compileProbe": null
     }
   ]
 }
