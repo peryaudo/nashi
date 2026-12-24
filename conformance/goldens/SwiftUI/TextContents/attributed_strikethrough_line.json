@@ -9,12 +9,22 @@
     {
       "key": "nilColor.rows",
       "kind": "value",
-      "value": []
+      "value": [12, 13]
+    },
+    {
+      "key": "nilColor.color",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.709804]
     },
     {
       "key": "ownColor.rows",
       "kind": "value",
-      "value": []
+      "value": [12, 13]
+    },
+    {
+      "key": "ownColor.color",
+      "kind": "sample",
+      "value": [0.0, 0.709804, 0.0, 0.709804]
     },
     {
       "key": "large.rows",
@@ -29,5 +39,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "03acc506fdf3824103d383a974dcc4942535ea78d92aa32318e7e451787ae89a"
+  "source_sha256": "33dc1a7c67a88811cf53a7bc101ed245d23b1ec3f099d8a17a5324696217f7ac"
 }

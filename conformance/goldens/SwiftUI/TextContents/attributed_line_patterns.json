@@ -9,30 +9,88 @@
     {
       "key": "solidRows",
       "kind": "value",
-      "value": []
+      "value": [39, 40, 41]
+    },
+    {
+      "key": "solidRuns",
+      "kind": "value",
+      "value": [
+        [12, 137]
+      ]
     },
     {
       "key": "dotRows",
       "kind": "value",
-      "value": []
+      "value": [39, 40, 41]
+    },
+    {
+      "key": "dotRuns",
+      "kind": "value",
+      "value": [
+        [18, 26],
+        [36, 44],
+        [54, 62],
+        [72, 80],
+        [90, 98],
+        [108, 116],
+        [126, 134]
+      ]
     },
     {
       "key": "dashRows",
       "kind": "value",
-      "value": []
+      "value": [39, 40, 41]
+    },
+    {
+      "key": "dashRuns",
+      "kind": "value",
+      "value": [
+        [12, 29],
+        [45, 74],
+        [90, 119],
+        [134, 137]
+      ]
     },
     {
       "key": "dashDotRows",
       "kind": "value",
-      "value": []
+      "value": [39, 40, 41]
+    },
+    {
+      "key": "dashDotRuns",
+      "kind": "value",
+      "value": [
+        [12, 29],
+        [39, 47],
+        [57, 86],
+        [96, 104],
+        [114, 137]
+      ]
     },
     {
       "key": "dashDotDotRows",
+      "kind": "value",
+      "value": [39, 40, 41]
+    },
+    {
+      "key": "dashDotDotRuns",
+      "kind": "value",
+      "value": [
+        [12, 29],
+        [39, 47],
+        [57, 65],
+        [75, 104],
+        [114, 122],
+        [131, 137]
+      ]
+    },
+    {
+      "key": "spacesOnlyRows",
       "kind": "value",
       "value": []
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9d9aaa38229083155da798a4b9e360b8a70b50cd7e0882d6959d2f156bd449e6"
+  "source_sha256": "9415e3cf334c1ed63b86918ae584ecce6d8d95900581c546475d30e502f3e035"
 }

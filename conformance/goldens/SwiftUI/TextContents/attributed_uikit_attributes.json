@@ -27,15 +27,25 @@
     {
       "key": "background.rows",
       "kind": "value",
-      "value": []
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+    },
+    {
+      "key": "background.color",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "swiftUIWins.rows",
       "kind": "value",
-      "value": []
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+    },
+    {
+      "key": "swiftUIWins.color",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "942efb0044e987bfd6a0d43509e5cac53822cbd7ad43c0b2457a7d7a9a9ed7af"
+  "source_sha256": "7db2916e2673809f14a30aca0801e959a50d94bae7693393dc0ac77bcd428d86"
 }

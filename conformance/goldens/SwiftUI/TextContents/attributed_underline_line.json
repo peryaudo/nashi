@@ -9,17 +9,32 @@
     {
       "key": "nilColor.rows",
       "kind": "value",
-      "value": []
+      "value": [20]
+    },
+    {
+      "key": "nilColor.color",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.921569]
     },
     {
       "key": "ownColor.rows",
       "kind": "value",
-      "value": []
+      "value": [20]
+    },
+    {
+      "key": "ownColor.color",
+      "kind": "sample",
+      "value": [0.0, 0.921569, 0.0, 0.921569]
     },
     {
       "key": "textColor.rows",
       "kind": "value",
-      "value": []
+      "value": [20]
+    },
+    {
+      "key": "textColor.color",
+      "kind": "sample",
+      "value": [0.921569, 0.0, 0.0, 0.921569]
     },
     {
       "key": "large.rows",
@@ -34,5 +49,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7fbe75ef94f06cdf510beb915ed4aeece1432e37b1890281191efe611129edab"
+  "source_sha256": "34ba28dc369754f2382816598df7982812cf9214095c83d0a900fb95f46734cc"
 }

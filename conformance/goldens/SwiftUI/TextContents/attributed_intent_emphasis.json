@@ -191,9 +191,149 @@
       "key": "plainLarge",
       "kind": "geometry",
       "value": [172.0, 45.0]
+    },
+    {
+      "key": "codeCustom20",
+      "kind": "geometry",
+      "value": [120.666667, 23.333333]
+    },
+    {
+      "key": "codeSystem20",
+      "kind": "geometry",
+      "value": [123.666667, 24.0]
+    },
+    {
+      "key": "monospacedSystem20.name",
+      "kind": "value",
+      "value": ".AppleSystemUIFontMonospaced-Regular"
+    },
+    {
+      "key": "monospacedSystem20.metrics",
+      "kind": "geometry",
+      "value": [19.042969, -4.824219, 0.0]
+    },
+    {
+      "key": "candidate20.0.name",
+      "kind": "value",
+      "value": ".AppleSystemUIFontMonospaced-Regular"
+    },
+    {
+      "key": "candidate20.0.metrics",
+      "kind": "geometry",
+      "value": [19.042969, 4.824219, 0.0, 12.363281]
+    },
+    {
+      "key": "candidate20.0.size",
+      "kind": "geometry",
+      "value": [123.666667, 24.0]
+    },
+    {
+      "key": "candidate20.1.name",
+      "kind": "value",
+      "value": "Menlo-Regular"
+    },
+    {
+      "key": "candidate20.1.metrics",
+      "kind": "geometry",
+      "value": [18.564453, 4.716797, 0.0, 12.041016]
+    },
+    {
+      "key": "candidate20.1.size",
+      "kind": "geometry",
+      "value": [120.666667, 23.333333]
+    },
+    {
+      "key": "candidate20.2.name",
+      "kind": "value",
+      "value": "Courier"
+    },
+    {
+      "key": "candidate20.2.metrics",
+      "kind": "geometry",
+      "value": [15.078125, 4.921875, 0.0, 12.001953]
+    },
+    {
+      "key": "candidate20.2.size",
+      "kind": "geometry",
+      "value": [120.333333, 20.0]
+    },
+    {
+      "key": "designMonospaced20.size",
+      "kind": "geometry",
+      "value": [123.666667, 24.0]
+    },
+    {
+      "key": "codeCustom40",
+      "kind": "geometry",
+      "value": [241.0, 46.666667]
+    },
+    {
+      "key": "codeSystem40",
+      "kind": "geometry",
+      "value": [247.333333, 48.0]
+    },
+    {
+      "key": "monospacedSystem40.name",
+      "kind": "value",
+      "value": ".AppleSystemUIFontMonospaced-Regular"
+    },
+    {
+      "key": "monospacedSystem40.metrics",
+      "kind": "geometry",
+      "value": [38.085938, -9.648438, 0.0]
+    },
+    {
+      "key": "candidate40.0.name",
+      "kind": "value",
+      "value": ".AppleSystemUIFontMonospaced-Regular"
+    },
+    {
+      "key": "candidate40.0.metrics",
+      "kind": "geometry",
+      "value": [38.085938, 9.648438, 0.0, 24.726563]
+    },
+    {
+      "key": "candidate40.0.size",
+      "kind": "geometry",
+      "value": [247.333333, 48.0]
+    },
+    {
+      "key": "candidate40.1.name",
+      "kind": "value",
+      "value": "Menlo-Regular"
+    },
+    {
+      "key": "candidate40.1.metrics",
+      "kind": "geometry",
+      "value": [37.128906, 9.433594, 0.0, 24.082031]
+    },
+    {
+      "key": "candidate40.1.size",
+      "kind": "geometry",
+      "value": [241.0, 46.666667]
+    },
+    {
+      "key": "candidate40.2.name",
+      "kind": "value",
+      "value": "Courier"
+    },
+    {
+      "key": "candidate40.2.metrics",
+      "kind": "geometry",
+      "value": [30.15625, 9.84375, 0.0, 24.003906]
+    },
+    {
+      "key": "candidate40.2.size",
+      "kind": "geometry",
+      "value": [240.333333, 40.0]
+    },
+    {
+      "key": "designMonospaced40.size",
+      "kind": "geometry",
+      "value": [247.333333, 48.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "869df17316a6fafb1ca625f9f8e65e8349868b38284c593d6eb46b911509d94e"
+  "source_sha256": "77f7da2a75021855b97bacebe4929ec2e0b0a9dbdaa1291e65115a097c636fc1"
 }
