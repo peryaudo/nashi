@@ -41,6 +41,7 @@ private func mount<V: View>(_ root: V, _ journal: Journal, _ r: Recorder, steps:
 @Observable private final class Model {
     var name: String
     var other = 0
+    var readsOther = false
     init(_ name: String) { self.name = name }
 }
 
@@ -71,12 +72,27 @@ private struct Holder: View {
     }
 }
 
+// Reads `name` until `readsOther` is set, then `other` and no longer `name`.
+private struct Switcher: View {
+    let journal: Journal
+    @Environment(Model.self) private var model: Model?
+    var body: some View {
+        guard let model else { return Color.clear }
+        journal.body("switcher", model.readsOther ? "other:" + String(model.other) : "name:" + model.name)
+        return Color.clear
+    }
+}
+
 private struct Owner: View {
     let journal: Journal
     let model: Model
     var body: some View {
         journal.body("owner")
-        return Holder(journal: journal).environment(model)
+        return VStack {
+            Holder(journal: journal)
+            Switcher(journal: journal)
+        }
+        .environment(model)
     }
 }
 
@@ -86,6 +102,10 @@ func probe_SwiftUI_ObservableEnvironment_counts_read_property(_ r: Recorder) {
     let object = Model("a")
     mount(Owner(journal: journal, model: object), journal, r, steps: [
         ("changed", { object.name = "b" }),
-        ("changedAgain", { object.name = "c" })
+        ("changedAgain", { object.name = "c" }),
+        ("switched", { object.readsOther = true }),
+        ("droppedChanged", { object.name = "d" }),
+        ("droppedChangedAgain", { object.name = "e" }),
+        ("takenChanged", { object.other = 1 })
     ])
 }

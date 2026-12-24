@@ -69,10 +69,17 @@ private struct Owner: View {
     let model: Model
     @State private var shown = false
     var body: some View {
+        journal.body("owner")
         journal.actions["open"] = { shown = true }
         journal.actions["close"] = { shown = false }
         return Color.clear
-            .sheet(isPresented: $shown) { Reader(journal: journal, label: "modal") }
+            .sheet(isPresented: $shown) {
+                journal.body("closure", String(model.other))
+                return VStack {
+                    Text(String(model.other))
+                    Reader(journal: journal, label: "modal")
+                }
+            }
             .environment(model)
     }
 }
@@ -83,6 +90,8 @@ func probe_SwiftUI_ObservableEnvironment_sheet_content(_ r: Recorder) {
     let object = Model("a")
     present(Owner(journal: journal, model: object), journal, r, steps: [
         ("opened", { journal.actions["open"]?() }),
-        ("changed", { object.name = "b" })
+        ("changed", { object.name = "b" }),
+        ("closureChanged", { object.other = 1 }),
+        ("closureChangedAgain", { object.other = 2 })
     ])
 }

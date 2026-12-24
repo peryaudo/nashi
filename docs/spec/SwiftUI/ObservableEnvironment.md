@@ -115,6 +115,15 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
 - U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
 
+## Awaiting a golden
+
+The earlier goldens of these probes give the answers above; what was added to them has no recorded value yet.
+
+- U5: `counts_read_property` also has a view that reads one property and then, after a change of another, a second one instead; the
+  first is then written twice, to record whether a dependency a later evaluation does not repeat is dropped.
+- D11 and U13: in `sheet_content` and `pushed_destination` the content closure itself now reads a property that its child view does
+  not, which is then written twice, with the closure's and the outer view's evaluations counted.
+
 ## Not probed
 
 Each takes the behavior that assumes the least.

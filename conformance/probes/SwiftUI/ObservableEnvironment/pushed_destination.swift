@@ -69,10 +69,17 @@ private struct Owner: View {
     let model: Model
     @State private var path: [Int] = []
     var body: some View {
+        journal.body("owner")
         journal.actions["push"] = { path = [1] }
         return NavigationStack(path: $path) {
             Color.clear
-                .navigationDestination(for: Int.self) { _ in Reader(journal: journal, label: "pushed") }
+                .navigationDestination(for: Int.self) { _ in
+                    journal.body("closure", String(model.other))
+                    return VStack {
+                        Text(String(model.other))
+                        Reader(journal: journal, label: "pushed")
+                    }
+                }
         }
         .environment(model)
     }
@@ -84,6 +91,8 @@ func probe_SwiftUI_ObservableEnvironment_pushed_destination(_ r: Recorder) {
     let object = Model("a")
     present(Owner(journal: journal, model: object), journal, r, steps: [
         ("pushed", { journal.actions["push"]?() }),
-        ("changed", { object.name = "b" })
+        ("changed", { object.name = "b" }),
+        ("closureChanged", { object.other = 1 }),
+        ("closureChangedAgain", { object.other = 2 })
     ])
 }
