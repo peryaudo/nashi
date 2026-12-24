@@ -15,12 +15,14 @@ public enum ColorRenderingMode: Equatable, Hashable, Sendable {
 
 public nonisolated struct Canvas<Symbols> where Symbols : View {
     internal let renderer: (inout GraphicsContext, CGSize) -> Void
+    internal let closureOwner: WeakNode?
 
     public nonisolated init(opaque: Bool = false, colorMode: ColorRenderingMode = .nonLinear, rendersAsynchronously: Bool = false,
                             renderer: @escaping (inout GraphicsContext, CGSize) -> Void) where Symbols == EmptyView {
         // Only the gamma-corrected mode is drawn. Presenting at once is one way of rendering asynchronously.
         if colorMode != .nonLinear { nashiUnimplemented("Canvas.init(opaque:colorMode:rendersAsynchronously:renderer:)") }
         self.renderer = renderer
+        closureOwner = EvaluationContext.closureOwner
     }
 }
 
@@ -31,11 +33,11 @@ private final class CanvasDrawing {
     let revision: Int
     let size: CGSize
     let scale: CGFloat
-    let scheme: ColorScheme
+    let environment: EnvironmentValues
     let image: UIImage?
 
-    init(revision: Int, size: CGSize, scale: CGFloat, scheme: ColorScheme, image: UIImage?) {
-        (self.revision, self.size, self.scale, self.scheme, self.image) = (revision, size, scale, scheme, image)
+    init(revision: Int, size: CGSize, scale: CGFloat, environment: EnvironmentValues, image: UIImage?) {
+        (self.revision, self.size, self.scale, self.environment, self.image) = (revision, size, scale, environment, image)
     }
 }
 
@@ -48,13 +50,16 @@ extension Canvas: LayoutView {
                               height: (rect.height * scale).rounded(.toNearestOrEven) / scale)
             var drawing = node.updateValue as? CanvasDrawing
             if node.dirty || drawing?.revision != revision || drawing?.size != size || drawing?.scale != scale
-                || drawing?.scheme != environment.colorScheme {
-                // A write the renderer makes marks the node again.
+                || drawing?.environment.sameAssignments(as: environment, structural: true) != true {
+                // An observed write the renderer makes marks the node again.
                 node.dirty = false
                 let surface = CanvasSurface(size: size, scale: scale)
                 var context = GraphicsContext(surface: surface, environment: environment)
-                node.observing("canvas") { renderer(&context, size) }
-                drawing = CanvasDrawing(revision: revision, size: size, scale: scale, scheme: environment.colorScheme, image: surface.image())
+                // What the renderer reads redraws the canvas when it changes.
+                EvaluationContext.deferredOwner.withValue(closureOwner?.value) {
+                    EvaluationContext.evaluate(on: node) { renderer(&context, size) }
+                }
+                drawing = CanvasDrawing(revision: revision, size: size, scale: scale, environment: environment, image: surface.image())
                 node.updateValue = drawing
             }
             if let image = drawing?.image { engine.drawImage(image, in: CGRect(origin: rect.origin, size: size)) }

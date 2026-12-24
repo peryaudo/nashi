@@ -118,8 +118,10 @@ Probe names are those of `SwiftUI/Canvas`.
 - O2 (E2, E3). The origin is the top-left corner, y grows downward and the transform starts as the identity (`origin_and_axis`). Drawing past the frame is cut off
   (`drawing_beyond_frame`).
 - O3 (E4). Where nothing is drawn the views behind show, with `opaque` true as with false (`background_where_empty`).
-- O4 (E5). The renderer runs once at first, again when the body passes a new closure or size, and again when an observed property it read changes, without the body.
-  A change of a property nobody read runs neither (`renders_after_captured_change`, `renders_after_change_read_inside`).
+- O4 (E5). The renderer runs once at first and again when the body passes a new closure or size. A change of an observed property that only the renderer read runs it
+  again without the body; a change of such a `@State` runs the body of its view too. A change of the foreground style, the font or the color scheme above a view whose
+  stored values stay the same runs the renderer and not that view's body (`renders_after_captured_change`, `renders_after_change_read_inside`). The latter probe also
+  records extra runs of the renderer that no change explains (see the gaps file).
 - O5 (E6). `.color` shadings of sRGB and sRGBLinear components are those colors. The components of a Display P3 shading are taken as linear sRGB ones, with no change of
   gamut, while a Display P3 `Color` given to `.color(_:)` is converted (`color_shading_spaces`). `.foreground` is the environment's foreground style, not the tint,
   except in a button's label, where `.color(.primary)` stays the label color (`color_shading_semantic`, `foreground_shading`).

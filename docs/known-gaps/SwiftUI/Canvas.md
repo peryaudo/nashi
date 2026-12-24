@@ -26,8 +26,22 @@ placeholder (memo E24).
 ## Beyond the bound of the item
 
 - Non-finite coordinates, sizes and radii, negative line widths and radii, and transforms without an inverse.
-- A renderer whose writes of state keep the canvas redrawing.
+- A renderer that writes state: a write of `@State` is ignored, as one from `body` is, and a write of an observed property that it also reads redraws again.
 - Inputs that trap are listed under "Not probed" in the memo.
+
+## Extra runs of the renderer
+
+PROMPT.md §7.6, "When no rule explains the recordings". `renders_after_change_read_inside` records one run of the renderer more than the target makes, from one phase on,
+in two of its three views; the pictures and the `body` counts match.
+
+| Key | Recorded | Target | Change of the phase |
+|---|---|---|---|
+| `tintedRenderer`, `unreadRenderer` | 3 | 2 | an observed property the renderer reads, then one nobody reads |
+| `environmentUnreadRenderer` | 2 | 1 | a property the parent reads and passes nowhere |
+| `environmentStyleRenderer` to `environmentSchemeRenderer` | 3 to 5 | 2 to 4 | foreground style, font, color scheme |
+
+`renders_after_captured_change`, which registers no font, records no extra run. A recording of the same three views without the registration of a font, or one that
+counts the runs over several turns of the run loop with no change, could tell whether the registration causes them.
 
 ## Differences in single pixels
 

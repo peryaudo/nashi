@@ -93,7 +93,102 @@ struct SampleApp: App {
 '''
 
 
+# No body reads the level: the renderer alone does. The style comes from above a canvas whose view does not change.
+CHANGING = '''import SwiftUI
+
+@main
+struct SampleApp: App {
+    var body: some Scene {
+        WindowGroup {
+            VStack(spacing: 0) {
+                Leveled()
+                Styling()
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .ignoresSafeArea()
+        }
+    }
+}
+
+struct Change: View {
+    let action: () -> Void
+    var body: some View {
+        Button(action: action, label: { Color.gray.frame(width: 100, height: 100) })
+    }
+}
+
+struct Leveled: View {
+    @State private var level = 0.0
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Canvas { context, size in
+                context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(red: level, green: 0, blue: 0))
+            }
+            .frame(width: 100, height: 100)
+            Change { level = 1 }
+        }
+    }
+}
+
+struct Styling: View {
+    @State private var styled = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Styled().foregroundStyle(styled ? Color(red: 0, green: 0, blue: 1) : Color(red: 0, green: 1, blue: 0))
+            Change { styled = true }
+        }
+    }
+}
+
+struct Styled: View {
+    var body: some View {
+        Canvas { context, size in
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .foreground)
+        }
+        .frame(width: 100, height: 100)
+    }
+}
+'''
+
+
 class CanvasPictureTests(unittest.TestCase):
+    def test_a_canvas_is_redrawn_after_a_change_of_state_or_environment(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-canvas-") as scratch:
+            package = Path(scratch) / "app"
+            for path, text in (("project.yml", DESCRIPTION), ("Sources/App.swift", CHANGING)):
+                (package / path).parent.mkdir(parents=True, exist_ok=True)
+                (package / path).write_text(text)
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)
+
+            command("build")
+            session = command("run")["session"]
+            pid = int((package / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                before = Path(scratch) / "before.png"
+                command("screenshot", "-o", before)
+                width = struct.unpack(">I", before.read_bytes()[16:20])[0]
+                middle = width // 6  # The column is centred; points are a third of the picture's pixels.
+                # Each button is under its canvas.
+                command("tap", f"{middle},150")
+                command("tap", f"{middle},350")
+                after = Path(scratch) / "after.png"
+                command("screenshot", "-o", after)
+            finally:
+                os.kill(pid, signal.SIGTERM)
+            for image, first, second in ((before, (0, 0, 0), (0, 255, 0)), (after, (255, 0, 0), (0, 0, 255))):
+                pixel = png_pixels(image.read_bytes())
+                for y, expected in ((80, first), (250, second)):  # Below the status bar.
+                    with self.subTest(picture=image.stem, at=y):
+                        found = pixel(width // 2, 3 * y)
+                        self.assertTrue(all(abs(a - b) <= 2 for a, b in zip(found, expected)), (found, expected))
+
     def test_each_part_of_a_canvas_is_at_its_place(self):
         with tempfile.TemporaryDirectory(prefix="nashi-canvas-") as scratch:
             package = Path(scratch) / "app"
