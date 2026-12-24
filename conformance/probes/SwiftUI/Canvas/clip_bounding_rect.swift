@@ -190,25 +190,25 @@ func probe_SwiftUI_Canvas_clip_bounding_rect(_ r: Recorder) {
     }
     let layers = Journal()
     canvas(r, label: "layer", journal: layers) { context, _ in
-        func masked(_ name: String, _ base: GraphicsContext, _ options: GraphicsContext.ClipOptions, _ area: Path, _ alpha: Double) {
+        func masked(_ base: GraphicsContext, _ options: GraphicsContext.ClipOptions, _ area: Path, _ alpha: Double) -> [Double] {
             var copy = base
             copy.clipToLayer(options: options) { mask in
                 mask.fill(area, with: ink(0, 0, 0, alpha))
             }
-            layers.values[name] = numbers(copy.clipBoundingRect)
+            return numbers(copy.clipBoundingRect)
         }
         let area = box(10, 20, 30, 40)
-        masked("plain", context, [], area, 1)
-        masked("inverse", context, .inverse, area, 1)
-        masked("faint", context, [], area, 0.25)
-        masked("empty", context, [], Path(), 1)
-        masked("emptyInverse", context, .inverse, Path(), 1)
+        layers.values["plain"] = masked(context, [], area, 1)
+        layers.values["inverse"] = masked(context, .inverse, area, 1)
+        layers.values["faint"] = masked(context, [], area, 0.25)
+        layers.values["empty"] = masked(context, [], Path(), 1)
+        layers.values["emptyInverse"] = masked(context, .inverse, Path(), 1)
         var clipped = context
         clipped.clip(to: box(25, 5, 60, 30))
-        masked("afterClip", clipped, [], area, 1)
-        masked("afterClipInverse", clipped, .inverse, area, 1)
+        layers.values["afterClip"] = masked(clipped, [], area, 1)
+        layers.values["afterClipInverse"] = masked(clipped, .inverse, area, 1)
         var shifted = context
         shifted.translateBy(x: 15, y: 5)
-        masked("translated", shifted, [], area, 1)
+        layers.values["translated"] = masked(shifted, [], area, 1)
     }
 }
