@@ -17,6 +17,7 @@ import io
 import json
 import os
 import re
+import runpy
 import shutil
 import shlex
 import signal
@@ -713,6 +714,33 @@ class ClaudemdCheckTest(ScratchDirectory):
                                       "instructions exactly once", ""))
             definition.write_text(original)
 
+    def test_definitions_require_both_ways_a_probe_may_stay_failing(self):
+        flow_common = runpy.run_path(str(Path(ROOT, "harness/flow_common.py")))
+        check = runpy.run_path(str(Path(ROOT, "tools/claudemd-check")))
+        for name in ("PUBLIC_PROBE_GOAL", "KNOWN_GAP_CASES", "KNOWN_GAP_IMPLEMENTER", "NO_RULE_WAY",
+                     "SINGLE_PIXEL_WAY", "TWO_WAYS_IMPLEMENTER"):
+            self.assertEqual(flow_common[name], check[name], name)
+        for role, label, own in (("implementer", "implementer", "TWO_WAYS_IMPLEMENTER"),
+                                 ("probe-author", "probe author", "TWO_WAYS_PROBE_AUTHOR"),
+                                 ("reviewer", "reviewer", "TWO_WAYS_REVIEWER")):
+            path = f".claude/agents/nashi-{role}.md"
+            definition = Path(self.root, path)
+            original = definition.read_text()
+            for name, stated in (("NO_RULE_WAY", "no-rule way"), ("SINGLE_PIXEL_WAY", "single-pixel way"),
+                                 (own, f"two-ways {label}")):
+                guidance = check[name]
+                self.assertEqual(original.splitlines().count(guidance), 1, (role, name))
+                for change, replacement in (("missing", ""), ("duplicated", guidance + "\n" + guidance),
+                                            ("reworded", guidance.replace(" the ", " a ", 1))):
+                    with self.subTest(role=role, name=name, change=change):
+                        self.assertNotEqual(replacement, guidance)
+                        definition.write_text(original.replace(guidance, replacement))
+                        result = self.check()
+                        self.assertEqual((result.returncode, result.stdout.strip(), result.stderr),
+                                         (1, f"claudemd-check: {path} must state the {stated} "
+                                          "instructions exactly once", ""))
+            definition.write_text(original)
+
     def test_implementer_definition_requires_observation_guidance(self):
         path = ".claude/agents/nashi-implementer.md"
         definition = Path(self.root, path)
@@ -754,7 +782,7 @@ class RunFlowTest(Scratch):
         worker, = [call for call in self.calls() if call["role"] == "implementer"]
         self.assertEqual(worker["phase"], "Work")
         guidance = ("Make every public probe of the area pass except those the item goal names as left failing "
-                    "or the four known-gap cases below cover. "
+                    "or the four known-gap cases or the two ways of PROMPT.md §7.6 below cover. "
                     "Name the probes left failing in your summary and in `docs/known-gaps/<Module>/<Area>.md` for the area. "
                     "Use `unmet` only for work the goal requires that you could not do.")
         self.assertIn(guidance, worker["handoff"].splitlines())
@@ -776,6 +804,15 @@ class RunFlowTest(Scratch):
         for key in ("handoff", "delta", "task"):
             self.assertEqual(worker[key].splitlines().count(known_gap), 1, key)
             self.assertEqual(worker[key].splitlines().count(known_gap_answer), 1, key)
+        flow_common = runpy.run_path(str(Path(ROOT, "harness/flow_common.py")))
+        definition = Path(ROOT, ".claude/agents/nashi-implementer.md").read_text(encoding="utf-8").splitlines()
+        for name in ("NO_RULE_WAY", "SINGLE_PIXEL_WAY", "TWO_WAYS_IMPLEMENTER"):
+            self.assertEqual(definition.count(flow_common[name]), 1, name)
+            for key in ("handoff", "delta", "task"):
+                self.assertEqual(worker[key].splitlines().count(flow_common[name]), 1, (name, key))
+        closed = "The probe set of this item is closed (PROMPT.md §7.6, Bound of the review)."
+        for key in ("handoff", "delta", "task"):
+            self.assertEqual(worker[key].splitlines().count(closed), 1 if flow == "fix" else 0, key)
         observation = (
             "Return a rule the goldens do not establish, an input no probe covers, or a value a golden leaves out "
             "in `probeFindings`. Specify the member, the inputs, and what the probe should record. "

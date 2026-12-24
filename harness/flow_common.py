@@ -24,7 +24,7 @@ AUTHOR_GOAL = UNMET + " In open, list any points of the item's goal that a later
 INITIAL_AUTHOR_GOAL = AUTHOR_GOAL + " The oracle has not run. Missing goldens and unverified probes belong in open."
 IMPLEMENTER_GOAL = UNMET + " In open, list any points of the item's goal that only the landing's judges can verify."
 PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the item goal names as left failing "
-                     "or the four known-gap cases below cover. "
+                     "or the four known-gap cases or the two ways of PROMPT.md §7.6 below cover. "
                      "Name the probes left failing in your summary and in `docs/known-gaps/<Module>/<Area>.md` for the area. "
                      "Use `unmet` only for work the goal requires that you could not do.")
 
@@ -46,6 +46,28 @@ KNOWN_GAP_IMPLEMENTER = ("Report the known gap in your summary and continue the 
                          "Omit it from `unmet` and `probeFindings`. "
                          "Report a missing setup module in `probeFindings` when a substitute is available "
                          "so the probe author can use it.")
+NO_RULE_WAY = ("PROMPT.md §7.6, \"When no rule explains the recordings\": once the probe set is closed, an input "
+               "whose recorded values follow no rule the item can find does not keep it open. The probe set is "
+               "closed from the start for a `fix` or `app` item, except for the probes its goal names or counts, "
+               "and for every item once its second review round begins. The target computes an input of ordinary "
+               "use by the best rule found from all the recordings, and a rare one traps with its name. Either way "
+               "the probe stays failing and is named in `docs/known-gaps/<Module>/<Area>.md` for the area with what "
+               "the oracle records, what the target gives and which recording could settle it. It is no unmet point "
+               "of the goal. No value is fitted to a single input, and PROMPT.md §2.3 holds. Never leave a probe "
+               "listed in `conformance/PASSING.txt` failing under this rule.")
+SINGLE_PIXEL_WAY = ("PROMPT.md §7.6, \"Single pixels in a line of an app\": in an item under a heading of `BACKLOG.md` "
+                    "with the words \"First app first\", what is laid out, sized, stored, called back or read through "
+                    "accessibility matches the recordings, and so does the color of an area of one color. How single "
+                    "pixels come out where an image is filtered, an edge is antialiased, or colors run or blur into each "
+                    "other (gradients, shadows, blurs, materials) gets at most one round of recordings to find the rule. "
+                    "After it the target draws by the best general rule or the nearest filter Nashi has, and a probe "
+                    "that differs only there stays failing with its golden, is named in "
+                    "`docs/known-gaps/<Module>/<Area>.md` for the area with its largest difference, and is no unmet "
+                    "point of the goal. No table of values measured by the oracle goes under `Sources/` for it. Never "
+                    "leave a probe listed in `conformance/PASSING.txt` failing under this rule, or one that passes on "
+                    "`main`.")
+TWO_WAYS_IMPLEMENTER = ("When a probe fails only for one of these two reasons, name it in the gaps file and your summary, "
+                        "return no `unmet` for it, and ask for no further recording of it in `probeFindings`.")
 
 
 class HoldoutAnswer:
@@ -622,7 +644,10 @@ class ItemStart:
         if self.args.get("baseline"):
             task += "\nThis is a baseline repair. Write nothing under Sources/."
         elif phase == "Work":
-            task += "\n" + "\n".join((PUBLIC_PROBE_GOAL, KNOWN_GAP_CASES, KNOWN_GAP_IMPLEMENTER))
+            task += "\n" + "\n".join((PUBLIC_PROBE_GOAL, KNOWN_GAP_CASES, KNOWN_GAP_IMPLEMENTER,
+                                NO_RULE_WAY, SINGLE_PIXEL_WAY, TWO_WAYS_IMPLEMENTER))
+            if self.probes_closed():
+                task += "\nThe probe set of this item is closed (PROMPT.md §7.6, Bound of the review)."
         if phase == "Work" and self.records_apps():
             task += "\n" + self.app_recording_guidance()
         task += "\n" + OBSERVATION_GUIDANCE
