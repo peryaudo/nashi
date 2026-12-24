@@ -21,23 +21,6 @@ internal import NashiRuntime
     public static func < (lhs: Angle, rhs: Angle) -> Bool { lhs.radians < rhs.radians }
 }
 
-@frozen public struct UnitPoint: BitwiseCopyable, Hashable, Sendable {
-    public var x: CGFloat
-    public var y: CGFloat
-    public init() { (x, y) = (0, 0) }
-    public init(x: CGFloat, y: CGFloat) { (self.x, self.y) = (x, y) }
-    public static var zero: UnitPoint { UnitPoint() }
-    public static var center: UnitPoint { UnitPoint(x: 0.5, y: 0.5) }
-    public static var leading: UnitPoint { UnitPoint(x: 0, y: 0.5) }
-    public static var trailing: UnitPoint { UnitPoint(x: 1, y: 0.5) }
-    public static var top: UnitPoint { UnitPoint(x: 0.5, y: 0) }
-    public static var bottom: UnitPoint { UnitPoint(x: 0.5, y: 1) }
-    public static var topLeading: UnitPoint { UnitPoint(x: 0, y: 0) }
-    public static var topTrailing: UnitPoint { UnitPoint(x: 1, y: 0) }
-    public static var bottomLeading: UnitPoint { UnitPoint(x: 0, y: 1) }
-    public static var bottomTrailing: UnitPoint { UnitPoint(x: 1, y: 1) }
-}
-
 public struct ContentShapeKinds: OptionSet, Sendable {
     public var rawValue: Int
     public init(rawValue: Int) { self.rawValue = rawValue }

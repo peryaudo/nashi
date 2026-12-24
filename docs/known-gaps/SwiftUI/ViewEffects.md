@@ -14,7 +14,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewEffects.md
 - `scaledToFit()`, `scaledToFill()`, `imageScale(_:)`.
 - The shape modifiers `rotation`, `scale`, `offset` and `transform` of `Shape`, and `ShapeStyle.shadow` with `ShadowStyle`.
 - `ContentShapeKinds.focusEffect`, not listed for iOS; what `dragPreview`, `contextMenuPreview` and `hoverEffect` change (previews and pointer effects); `onHover`.
-- `Angle.init(_:)` from `Angle2D`; the `Codable` and `Animatable` conformances of `Angle` and `UnitPoint`; the other uses of `UnitPoint`, gradients among them.
+- `Angle.init(_:)` from `Angle2D`; the `Codable` and `Animatable` conformances of `Angle`. `UnitPoint` is declared with the gradients.
 - `Color`, which the default shadow color and the examples of these pages use: it belongs to the area of `Color`, and this area declares none of it.
 
 ## Not verified against the oracle
