@@ -2,12 +2,22 @@
   "probe": "Network/PathMonitor/cancel_before_delivery",
   "records": [
     {
+      "key": "statusBeforeResume",
+      "kind": "value",
+      "value": "satisfied"
+    },
+    {
       "key": "calls",
       "kind": "value",
       "value": ["satisfied"]
+    },
+    {
+      "key": "statusAfterResume",
+      "kind": "value",
+      "value": "satisfied"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "721c85cd9cff27e5c403c7ad72c744f3c117f0da0ff234d4430aec2901113efc"
+  "source_sha256": "cbf45d6083e5988cf7c2af05940a8e3bd33e3c51785b28a3a7e70a6212a92881"
 }

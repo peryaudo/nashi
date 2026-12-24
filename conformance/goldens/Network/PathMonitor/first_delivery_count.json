@@ -5,9 +5,14 @@
       "key": "calls",
       "kind": "value",
       "value": ["satisfied"]
+    },
+    {
+      "key": "releasedMonitorCalls",
+      "kind": "value",
+      "value": ["satisfied", "monitorAlive"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dd77d62608062fb130944e0e7be330df63be6a62602e4635ef87530974089bc7"
+  "source_sha256": "6e5ab5382c9ce6acad4637910cee92ba2cc0521a8fd562c3188816ad407ee1c3"
 }

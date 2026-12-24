@@ -20,9 +20,19 @@
       "key": "handlerPresent",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "callsStartedAfterCancel",
+      "kind": "value",
+      "value": ["satisfied"]
+    },
+    {
+      "key": "statusStartedAfterCancel",
+      "kind": "value",
+      "value": "satisfied"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "125d6dfddbc89f57cc11ab8ed100795151fa1b609bf989ceaa9cef7ff4878f76"
+  "source_sha256": "362d6cc039c558e4c0dea95697637c14dd6e46371270bb169c9a285ddd101a78"
 }

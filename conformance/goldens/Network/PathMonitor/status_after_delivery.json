@@ -15,9 +15,19 @@
       "key": "afterDelivery",
       "kind": "value",
       "value": "satisfied"
+    },
+    {
+      "key": "idleBeforeAssignment",
+      "kind": "value",
+      "value": "unsatisfied"
+    },
+    {
+      "key": "idleAfterAssignment",
+      "kind": "value",
+      "value": "satisfied"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "18386a889ea2432516aadfd9de62ca427d5b7b3e0d8fe5d51aee56735b1b4860"
+  "source_sha256": "cfeef880bf822afa90e22c7decc4e7fe6b0afb0663630e2b48e6bd55b9c8937f"
 }
