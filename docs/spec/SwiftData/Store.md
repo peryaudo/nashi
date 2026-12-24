@@ -203,7 +203,7 @@ of the public probes, named here without `batch_delete_`, record:
   nothing stored are no error (`refusal_no_match`, `refusal_empty_store`).
 - `cascade` removes the related rows, also through two levels and through a required reference
   (`cascade_saved`, `cascade_chain`, `cascade_chain_required`). `noAction` leaves their references to the
-  removed model (`no_action_saved`). `deny` throws 134060 even while nothing is stored, and also on a type
+  removed model (`no_action_saved`); the target lets later saves keep such a link. `deny` throws 134060 even while nothing is stored, and also on a type
   reached only by `cascade` (`deny_saved`, `deny_pending`, `cascade_chain_denied`).
 - `includeSubclasses` false removes the same rows as true on a schema without subclasses (`subclass_flag`).
 

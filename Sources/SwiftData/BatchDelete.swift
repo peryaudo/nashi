@@ -107,6 +107,12 @@ extension ModelContext {
         return deleteRule(inverse.keypath, of: target) == .noAction
     }
 
+    /// Whether a link to a model without a row is one `noAction` left in place.
+    func isLeftByNoAction(_ key: AnyKeyPath, from owner: any PersistentModel.Type, to token: UUID) -> Bool {
+        guard let removed = container.deletedRecords[token] else { return false }
+        return keepsReference(key, from: owner, to: removed.type)
+    }
+
     /// Marks the models a deletion takes with it under the cascade rule.
     func cascadeDeletion(from model: any PersistentModel) {
         for (key, value) in model.memory.values where deleteRule(key, of: Swift.type(of: model)) == .cascade {

@@ -447,7 +447,7 @@ public class ModelContext: Equatable {
                 guard let targetType = destination(Swift.type(of: key).valueType),
                       let inverse = inverseProperty(for: key, owner: record.type, target: targetType)
                 else { continue }
-                for token in tokens {
+                for token in tokens where projected[token] != nil || !isLeftByNoAction(key, from: record.type, to: token) {
                     guard let target = projected[token],
                           target.relationshipTokens[inverse.keypath]?.contains(record.identifier.token) == true else {
                         throw SwiftDataError.modelValidationFailure

@@ -101,6 +101,22 @@ class BuildTests(unittest.TestCase):
             store.write_bytes(saved)
             self.assertEqual(run("read", original), identifier)
 
+    def test_swiftdata_saves_after_a_no_action_batch_delete(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-swiftdata-") as scratch:
+            scratch = Path(scratch)
+            executable = scratch / "no-action-app"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftDataNoActionApp.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            result = subprocess.run([executable], cwd=scratch,
+                                    env=dict(os.environ, NASHI_DATA_CONTAINER=str(scratch)),
+                                    capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_network_fixtures(self):
         with tempfile.TemporaryDirectory(prefix="nashi-network-") as scratch:
             scratch = Path(scratch)
