@@ -13,7 +13,7 @@ private func nashiUnimplemented<Result>(_ api: String, returning: Result.Type,
 }
 
 private nonisolated func badgeText(_ count: Int) -> Text? {
-    count == 0 ? nil : Text(verbatim: String(count))
+    count == 0 ? nil : Text(verbatim: count.formatted())
 }
 
 public nonisolated struct TabView<SelectionValue, Content> where SelectionValue : Hashable, Content : View {

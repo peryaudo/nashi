@@ -22,7 +22,7 @@ internal import NashiRuntime
         switch entry.image {
         case .picture(let image): (picture, symbol) = (image, nil)
         case .named(let name): (picture, symbol) = (UIImage(named: name), nil)
-        case .symbol(let name): (picture, symbol) = (nil, name)
+        case .symbol(let name): (picture, symbol) = (nil, SymbolBox.absent.contains(name) ? nil : name)
         case nil: (picture, symbol) = (nil, nil)
         }
     }
@@ -31,20 +31,40 @@ internal import NashiRuntime
     var imageSize: CGSize { symbol.map { SymbolBox($0).size } ?? picture?.size ?? .zero }
 }
 
-/// The box a symbol's image view takes in the bar.
+/// The box a symbol's image view takes in the bar (memo, "The bar's geometry").
 private struct SymbolBox {
     let size: CGSize
     // Below the bar's top.
     let top: CGFloat
 
-    // Memo, "The bar's geometry": the two recorded sizes, one width that a badge's place gives,
-    // and for every other symbol the second box as the target's own look.
+    // The recorded widths and heights, in thirds of a point.
+    private static let thirds: [String: (width: Int, height: Int)] = [
+        "star": (91, 85), "star.fill": (91, 85), "gear": (87, 87), "house": (100, 84),
+        "house.fill": (100, 84), "bell": (79, 84), "bell.fill": (79, 84), "person": (76, 74),
+        "person.fill": (76, 74), "heart": (86, 75), "heart.fill": (86, 75), "magnifyingglass": (83, 80),
+        "bookmark": (73, 86), "bookmark.fill": (73, 86), "folder": (96, 75), "folder.fill": (96, 75),
+        "clock": (82, 82), "clock.fill": (82, 82), "map": (89, 79), "map.fill": (89, 79),
+        "cart": (95, 80), "cart.fill": (95, 80), "calendar": (87, 75), "envelope": (101, 71),
+        "envelope.fill": (101, 71), "message": (92, 78), "message.fill": (92, 78), "list.bullet": (88, 63),
+        "photo": (99, 75), "photo.fill": (99, 75), "camera": (102, 77), "camera.fill": (102, 77),
+        "doc": (76, 86), "doc.fill": (76, 86), "tray": (99, 71), "tray.fill": (99, 71),
+        "plus.circle": (82, 82), "plus.circle.fill": (82, 82), "trash": (77, 89), "trash.fill": (77, 89),
+        "paperplane": (86, 84), "paperplane.fill": (86, 84), "flag": (79, 79), "flag.fill": (79, 79),
+    ]
+    // Names the oracle shows no image for.
+    static let absent: Set<String> = ["gear.fill", "magnifyingglass.fill", "calendar.fill", "list.bullet.fill"]
+
+    // An unrecorded symbol takes a square of 29 points, a choice of the target's look.
     init(_ name: String) {
-        switch name {
-        case "star": (size, top) = (CGSize(width: 91.0 / 3, height: 85.0 / 3), 9)
-        case "house": (size, top) = (CGSize(width: 100.0 / 3, height: 29), 28.0 / 3)
-        default: (size, top) = (CGSize(width: 29, height: 29), 28.0 / 3)
+        let found = Self.thirds[name] ?? (width: 87, height: 87)
+        size = CGSize(width: CGFloat(found.width) / 3, height: CGFloat(found.height) / 3)
+        // The middle stands 24 points below the bar's top, but for these.
+        let middle: CGFloat = switch name {
+        case "star", "star.fill": 139.0 / 6
+        case "gear": 143.0 / 6
+        default: 24
         }
+        top = middle - size.height / 2
     }
 }
 
@@ -65,8 +85,21 @@ private struct SymbolBox {
 @MainActor internal final class TabBarMount {
     /// How far above the bottom of the safe area the content ends.
     static let contentInset: CGFloat = 49
+    private static let titleFont = UIFont.systemFont(ofSize: 10, weight: .medium)
     private static let height: CGFloat = 62
     private let controller = TabBarController(nibName: nil, bundle: nil)
+
+    /// Memo, "The bar's geometry": where the items' middles stand from the screen's, by their number.
+    private static func centers(_ count: Int) -> [CGFloat] {
+        switch count {
+        case 1: [0]
+        case 2: [-43, 43]
+        case 3: [-257.0 / 3, 0, 257.0 / 3]
+        case 4: [-761.0 / 6, -253.0 / 6, 257.0 / 6, 761.0 / 6]
+        case 5: [-827.0 / 6, -68.75, 1.0 / 6, 821.0 / 12, 826.0 / 6]
+        default: []
+        }
+    }
 
     func remove() {
         controller.willMove(toParent: nil)
@@ -79,11 +112,23 @@ private struct SymbolBox {
               environment: EnvironmentValues, actions: [@MainActor () -> Void]) -> [CGRect] {
         guard let host = engine.host else { return [] }
         let count = CGFloat(items.count)
-        // The items' titles stand 86 points apart in a bar of two and a third less in a bar of three.
-        let wanted = items.reduce(items.count < 3 ? 86 : 257.0 / 3) { max($0, $1.imageSize.width + 32) }
-        let width = count > 0 ? max(0, min(wanted, (rect.width - 58) / count)) : 0
-        let barWidth = count * width + 16
-        let bar = CGRect(x: rect.midX - barWidth / 2, y: top, width: barWidth, height: Self.height)
+        var centers = Self.centers(items.count)
+        var width: CGFloat = switch items.count {
+        case 3: 257.0 / 3
+        case 4: 84.75
+        case 5: 68.75
+        default: 86
+        }
+        // A wider picture or title widens every item alike; so does a bar with no recorded places.
+        let wanted = items.reduce(width) { max($0, $1.imageSize.width + 32, titleWidth($1.title) + 32) }
+        let room = count > 0 ? max(0, (rect.width - 58) / count) : 0
+        if centers.count != items.count || wanted > width || width > room {
+            width = min(wanted, room)
+            centers = items.indices.map { (CGFloat($0) - (count - 1) / 2) * width }
+        }
+        let barLeft = rect.midX + (centers.first ?? 0) - width / 2 - 8
+        let barRight = rect.midX + (centers.last ?? 0) + width / 2 + 8
+        let bar = CGRect(x: barLeft, y: top, width: barRight - barLeft, height: Self.height)
         let attaching = engine.controller != nil && controller.parent !== engine.controller
         if attaching { engine.controller?.addChild(controller) }
         let view: UIView = controller.view
@@ -99,9 +144,7 @@ private struct SymbolBox {
         let dark = environment.colorScheme == .dark
         let ground = plate(CGRect(origin: .zero, size: bar.size), color: UIColor(white: dark ? 0.14 : 0.96, alpha: 0.96))
         view.addSubview(ground)
-        let frames = items.indices.map { index in
-            CGRect(x: bar.minX + 8 + CGFloat(index) * width, y: top, width: width, height: Self.height)
-        }
+        let frames = centers.map { CGRect(x: rect.midX + $0 - width / 2, y: top, width: width, height: Self.height) }
         let scale = UIScreen.main.scale
         // The unselected layer, then the tinted copy seen through the selected item's plate.
         for (index, item) in items.enumerated() {
@@ -120,13 +163,14 @@ private struct SymbolBox {
             }
         }
         if items.indices.contains(selected) {
-            let lens = plate(frames[selected].offsetBy(dx: -bar.minX, dy: -bar.minY).insetBy(dx: 0, dy: 4),
-                             color: UIColor(white: dark ? 0.3 : 0.86, alpha: 1))
+            // Whole points, and bounds that keep the bar's coordinates: both layers then have the same frames.
+            let shown = frames[selected].offsetBy(dx: -bar.minX, dy: -bar.minY).insetBy(dx: 0, dy: 4).integral
+            let lens = plate(shown, color: UIColor(white: dark ? 0.3 : 0.86, alpha: 1))
+            lens.bounds.origin = shown.origin
             lens.clipsToBounds = true
             view.addSubview(lens)
             for (index, item) in items.enumerated() {
-                let copy = UIView(frame: frames[index].offsetBy(dx: -bar.minX - lens.frame.minX,
-                                                               dy: -bar.minY - lens.frame.minY))
+                let copy = UIView(frame: frames[index].offsetBy(dx: -bar.minX, dy: -bar.minY))
                 lens.addSubview(copy)
                 fill(copy, with: item, center: width / 2, origin: frames[index].minX, color: .systemBlue,
                      environment: environment, scale: scale)
@@ -166,6 +210,10 @@ private struct SymbolBox {
         return label
     }
 
+    private func titleWidth(_ title: String?) -> CGFloat {
+        title.map { textWidth(label($0, font: Self.titleFont, color: .label)) } ?? 0
+    }
+
     private func textWidth(_ label: UILabel) -> CGFloat {
         guard let text = label.text, let font = label.font else { return 0 }
         return (text as NSString).size(withAttributes: [.font: font]).width
@@ -200,7 +248,7 @@ private struct SymbolBox {
             parent.addSubview(view)
         }
         guard let title = item.title else { return }
-        let text = label(title, font: .systemFont(ofSize: 10, weight: .medium), color: color)
+        let text = label(title, font: Self.titleFont, color: color)
         let width = (textWidth(text) * scale).rounded(.up) / scale
         text.frame = CGRect(x: pixel(origin + center - width / 2) - origin, y: 39, width: width, height: 12)
         parent.addSubview(text)

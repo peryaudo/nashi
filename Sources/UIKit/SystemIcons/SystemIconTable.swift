@@ -8,6 +8,8 @@
 package enum SystemIconTable {
     /// A name is in one of the two: the set's outlined form or its filled form.
     package static let outlined: [String: String] = [
+        "cart": "shopping_cart",
+        "map": "map",
         "xmark": "close",
         "checkmark": "check",
         "trash": "delete",
@@ -471,6 +473,11 @@ package enum SystemIconTable {
     ]
 
     package static let filled: [String: String] = [
+        "envelope.fill": "mail",
+        "message.fill": "chat_bubble",
+        "cart.fill": "shopping_cart",
+        "doc.fill": "draft",
+        "map.fill": "map",
         "checkmark.circle.fill": "check_circle",
         "exclamationmark.triangle.fill": "warning",
         "play.fill": "play_arrow",

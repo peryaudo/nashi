@@ -138,6 +138,60 @@ Named probes are public ones of `conformance/probes/SwiftUI/TabView/`.
 
 ### The bar's geometry
 
+From `bar_*`, `item_*`, `badge_*` and `elements_*`, at 402 by 874; the bar's top is the content's bottom.
+
+- Item middles, from the screen's middle, by their number: 0; ∓43; 0 and ∓85.67; ∓42.17 and ∓126.83; −137.83, −68.75, 0.17, 68.42 and 137.67. The fourth of four is not recorded by an image: it mirrors the first, a choice.
+- An item whose image or title needs more than its place widens all alike: an image's width and 32 (`item_large_image`). The 32 around a title is a choice (see the gaps file). The items take at most the screen's width less 58.
+- A title's center is 45 below the bar's top. A picture's center is 24 below it over a title and 31 alone; its left edge rests on a whole point.
+- A symbol's image view has its own size by name (`bar_two_items`, `bar_five_items`, `bar_symbol_sizes`; the table is in `TabBar.swift`), its middle 24 below the bar's top (`star` 23.17, `gear` 23.83).
+  `gear.fill`, `magnifyingglass.fill`, `calendar.fill` and `list.bullet.fill` show no image (`bar_symbol_sizes`). A name without a recording takes 29 by 29, a choice of the target's look.
+- A badge starts 4.67 before its image's trailing edge, or 4 before the middle of an item with a title alone; it is 6 below the bar's top, 18.33 high and at least as wide.
+- A count of 1000 and above is written with grouping (`badge_counts`).
+- Of two `badge` or two `tag` modifiers on one view the innermost counts (`old_form_modifier_order`).
+
+### Accessibility and tap
+
+- A1. The entries of the bar: number of nodes, their order, labels (title, or image's name, or empty), traits (button, selected), values and frames; whether a container node holds them; whether hidden tabs' contents are absent.
+- A2. A tap inside an item and in the gaps between items: which selects.
+
+### Types
+
+- T1. The printed type of a `TabView` built without a selection (`SelectionValue` `Never`, `Int` or another) and of one with `tabItem` views, for the compile probe.
+
+### Drawing
+
+The bar is drawn plausibly; sample points can record its background and the colors of the selected and unselected items in the light and the dark style. These serve as a guide and need no exact match (ADR-0301).
+
+## Oracle answers
+
+Named probes are public ones of `conformance/probes/SwiftUI/TabView/`.
+
+### Mounting and selection
+
+- M1: at mount only the selected content's body runs and only it appears (`mounted_content_first`); every label closure runs, and again with each evaluation of the owner (`mounted_label_closures`).
+- M2: on a change by code the new content is built then, and it appears before the old one disappears (`selection_change_events`, `visit_three_tabs`).
+- M3: a tab shown again keeps its state, appears again, and does not run its body again (`return_keeps_state`, `visit_three_tabs`).
+- M5: a value no tab has shows the first tab, at mount and after a change (`missing_value_at_mount`, `missing_value_after_change`). The same holds for `nil` (`optional_value_tabs`, `old_form_optional_selection`).
+- M6, the mount: without a binding the first tab shows (`unbound_activate`, `old_form_unbound`).
+- M8: a hidden tab's own state change waits until it is shown (`hidden_tab_own_state`); new input from the owner reaches a tab shown before while it is hidden (`hidden_tab_input_change`).
+- M9: `tag` and `tabItem` select as `Tab` values do; a view without a tag is shown only as the first; a view without `tabItem` keeps an empty slot; `badge` may stand on either side of them (`old_form_*`).
+  A view tagged with `includeOptional: false` is not selected by an `Int` selection (`old_form_tag_without_optional`): the tag answers the selection as an optional.
+- M10: a changed title or badge shows without the content being built again (`title_changes_shown`, `badge_changes_shown`).
+- T1: without a selection, `SelectionValue` is `Never` for `Tab` content and `Int` for views (`unbound_selection_type`; the compiler's diagnostic on `compile_tab_view_forms`).
+
+### Geometry and hierarchy
+
+- G1: the content lies in the safe area with the bar's 49 points added to the bottom inset: at 402 by 874, the frame (0, 62, 402, 729) with insets 62 and 83 (`content_flexible_frame`); it reaches the screen's edges when it ignores the safe area (`content_ignores_safe_area`).
+- G2: the hosting controller has a child controller (`host_child_controllers`).
+- G4: a navigation stack in a tab ends its content at the same bottom inset and keeps its path while another tab shows; hiding the tab disappears the shown screen (`navigation_inside_tab`, `navigation_paths_per_tab`).
+
+### Badge
+
+- B1: 0, `nil` and an empty string show nothing; a negative count shows its digits (`badge_zero_negative`, `badge_strings`, `badge_old_form_nil`, `badge_text_values`).
+- B2: the `View` form reaches the item from a `tabItem` view and not from a `Tab`'s content (`old_form_modifier_order`, `badge_view_on_content`).
+
+### The bar's geometry
+
 From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the content's bottom.
 
 - Items are centered on the screen, 86 apart for one or two, a third less for three; they share a width, at least an image's width and 32, and at most the screen's width less 58 over their count.
@@ -157,7 +211,7 @@ Each takes the behavior that assumes the least.
 - A tap on an item writes the tab's value, the selected item's too (D2); a tab without a value of the selection's type is not selected by a tap. Settled by a real touch with a binding that records its writes.
 - An item's rectangle is its share of the bar's width. Settled by touches beside and between items.
 - Under an accessibility client each item is an element with its title as label, its badge as value and the traits button and, if selected, selected. Settled by a recording under a client.
-- A count is written without grouping (`badge(1000)`). Of several `badge` or `tag` modifiers on one view the innermost counts. Settled by probes of those forms.
+- A count is formatted by the current locale; a locale written into the environment is not followed. Settled by a probe under another locale.
 - The colors and shapes of the bar (ADR-0301).
 
 ## Probe coverage
