@@ -7,3 +7,5 @@ memory pressure.
 
 The rules no probe records are listed under "Not probed" in
 `docs/spec/Foundation/NSCacheLimits.md`.
+
+- Review finding open, not verified against the oracle: `Sources/Foundation/Cache/NSCache.m`:99: Whether a subclass's override of `removeAllObjects()` is called when the cache is released, and whether an override of `setObject(_:forKey:cost:)` is called by `setObject(_:forKey:)`; the target calls both.
