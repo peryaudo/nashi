@@ -157,8 +157,39 @@ private struct Bar: View {
     require(near(measured.frame.maxY, 791) && near(measured.inset, 83), "after \(measured.frame) \(measured.inset)")
 }
 
-private struct Tagged: View {
-    var body: some View { Text("Body").tag(2) }
+// A trait under another modifier of the body is not found.
+private struct TaggedBelow: View {
+    var body: some View { Text("Body").tag(2).padding() }
+}
+private struct BadgedBelow: View {
+    var body: some View { Text("Body").badge(2).padding() }
+}
+@MainActor private var plainRuns = 0
+private struct Plain: View {
+    var body: some View {
+        plainRuns += 1
+        return Text("Plain")
+    }
+}
+// The tag and the badge stand in a body, two custom views deep.
+private struct Counting: View {
+    @State private var count = 1
+    var body: some View { Text("Body").onAppear { count = 7 }.tag(2).badge(count) }
+}
+private struct Wrapping: View {
+    var body: some View { Counting().badge(9) }
+}
+
+@MainActor private func bodyTraits() {
+    let window = shown(TabView(selection: .constant(2)) {
+        Plain().tabItem { Text("One") }.tag(1)
+        Wrapping().tabItem { Text("Home") }
+    })
+    let texts = subviews(window).compactMap { ($0 as? UILabel)?.text }
+    // The inner badge counts, and the state of its view changes it.
+    require(texts.contains("7") && !texts.contains("9") && !texts.contains("1"), "labels \(texts)")
+    require(plainRuns == 0, "an unshown body without traits ran \(plainRuns) times")
+    window.isHidden = true
 }
 private struct Badged: View {
     var body: some View { Text("Body").badge(2) }
@@ -184,12 +215,13 @@ private struct Chosen: View {
             look(.light)
             look(.dark)
         case "keyboard": keyboard()
+        case "body-traits": bodyTraits()
         // A picker's own tags, and a badge that shows nothing or that iOS ignores, are no tab's traits.
         case "passes":
             _ = shown(TabView { Chosen().tabItem { Text("One") } })
             _ = shown(TabView { Tab("One", systemImage: "star") { Badged() } })
-        case "tag-in-body": _ = shown(TabView { Tagged().tabItem { Text("One") } })
-        case "badge-in-body": _ = shown(TabView { Badged().tabItem { Text("One") } })
+        case "tag-in-body": _ = shown(TabView { TaggedBelow().tabItem { Text("One") } })
+        case "badge-in-body": _ = shown(TabView { BadgedBelow().tabItem { Text("One") } })
         case "item-in-body": _ = shown(TabView { Tab("One", systemImage: "star") { Labeled() } })
         case "toolbar-badge":
             _ = shown(NavigationStack {

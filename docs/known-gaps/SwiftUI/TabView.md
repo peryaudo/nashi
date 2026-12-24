@@ -6,7 +6,8 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 ## Not matched
 
 - The image view of a symbol without a recording is 29 by 29. A symbol the icon table lacks traps as `Tab.init(_:systemImage:content:)`, as does a name that may not exist at all, except the four recorded.
-- A `tabItem` inside the body of a view of a tab traps as `View.tabItem(_:)`; in the older form a `tag` or `badge` there traps with its own name, unless it is a picker's own tag.
+- A `tabItem` inside the body of a view of a tab traps as `View.tabItem(_:)`. In the older form a `tag` or `badge` there is read where it ends the body; below another modifier or in a condition it traps with its own name, unless it is a picker's own tag.
+- Public probe `old_form_modifier_order` fails: its recording lists the title of the tab tagged in its body twice, 0.83 points apart, and the target's two layers of a title stand at one place. The recordings give no rule for the offset.
 - The places of items beside a long title follow the target's font, not the system's.
 - A label of a tab may hold `Text`, `Image` and containers of them; any other view traps as `View.tabItem(_:)`.
 - A `tint` on the tab view traps as `View.tint(_:)`.

@@ -2943,7 +2943,7 @@ precondition(germanSize.width > englishSize.width)
                 return subprocess.run([executable, case], env=environment, capture_output=True, text=True,
                                       timeout=HANG_LIMIT)
 
-            for case in ("look", "keyboard", "passes"):
+            for case in ("look", "keyboard", "passes", "body-traits"):
                 with self.subTest(case):
                     result = run(case)
                     self.assertEqual(result.returncode, 0, result.stderr)

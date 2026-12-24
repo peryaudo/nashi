@@ -717,7 +717,8 @@ internal struct SafeArea {
         }
     }
 
-    private func buildBody<V: View>(_ input: V, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+    /// Runs the body of a custom view where its input asks for it, and keeps it on its node.
+    func evaluateBody<V: View>(_ input: V, node: ViewNode, environment: EnvironmentValues, revision: Int) {
         let changed = node.previous.map { node.changedInput($0, input, revision: revision) } ?? true
         // Equal view inputs keep the last evaluated value. A local state or environment
         // invalidation reevaluates that value rather than an input suppressed by equality.
@@ -738,6 +739,10 @@ internal struct SafeArea {
             node.finishEvaluation()
         }
         node.inputRevision = revision
+    }
+
+    private func buildBody<V: View>(_ input: V, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        evaluateBody(input, node: node, environment: environment, revision: revision)
         var layout = build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
         if isBuildingList && layout.members == nil && layout.listEntries == nil { layout.rowIdentity = ObjectIdentifier(node) }
         return layout

@@ -146,6 +146,16 @@ extension ModifiedContent: TabModifierView where Content: View, Modifier: ViewMo
     func addTrait(to entry: inout TabEntry)
 }
 
+// The traits a tab view also finds in a custom view's body; a `tabItem` there is not read.
+private protocol TabBodyTraitView {}
+extension TagLayoutView: TabBodyTraitView {}
+extension BadgeView: TabBodyTraitView {}
+
+private extension View {
+    // Asked of the type, so that no other body runs before its tab shows.
+    static var bodyWritesTabTrait: Bool { Body.self is any TabBodyTraitView.Type }
+}
+
 extension TagLayoutView: TabTraitView {
     @MainActor fileprivate var traitContent: any View { content }
     @MainActor fileprivate func addTrait(to entry: inout TabEntry) {
@@ -191,29 +201,52 @@ internal nonisolated struct BadgeView<Content: View>: View, LayoutView, TabTrait
     }
 }
 
+private struct TabKey: Hashable {
+    let identity: AnyHashable
+}
+
+// Where the older form's custom views are mounted to run their bodies.
+private struct TabBodies {
+    let engine: ViewEngine
+    let tabView: ViewNode
+    let environment: EnvironmentValues
+    let revision: Int
+}
+
 // The older form: each view is a tab, and a container of views is one tab for each.
-@MainActor private func viewEntries(_ view: any View, path: [AnyHashable], inherited: TabEntry) -> [TabEntry] {
+@MainActor private func viewEntries(_ view: any View, path: [AnyHashable], inherited: TabEntry, bodies: TabBodies) -> [TabEntry] {
     var entry = inherited
     entry.content = view
     entry.read = TabReadTraits(readsViewTraits: true)
     var current = view
     var onlyTraits = true
+    var insideBody = false
+    // The node the content will be built on, followed while only traits and bodies are passed.
+    var node = bodies.tabView.child(TabKey(identity: AnyHashable(path)))
+    var revision = bodies.revision
     while true {
-        if let trait = current as? any TabTraitView {
+        if let trait = current as? any TabTraitView, !insideBody || trait is any TabBodyTraitView {
             trait.addTrait(to: &entry)
             current = trait.traitContent
+            if onlyTraits { node = node.child(0) }
         } else if let modifier = current as? any TabModifierView {
             onlyTraits = false
             current = modifier.modifiedView
+        } else if onlyTraits, type(of: current).bodyWritesTabTrait {
+            bodies.engine.evaluateBody(current, node: node, environment: bodies.environment, revision: revision)
+            current = node.body!
+            revision = node.bodyRevision
+            node = node.child(0)
+            insideBody = true
         } else {
             break
         }
     }
-    if onlyTraits, let container = current as? any ContainerView {
+    if onlyTraits, !insideBody, let container = current as? any ContainerView {
         return container.children().flatMap { child in
             var inner = entry
             if container.discoversChildrenBeforeLayout && inner.tag == nil { inner.tag = child.key.base }
-            return viewEntries(child.view, path: path + [child.key], inherited: inner)
+            return viewEntries(child.view, path: path + [child.key], inherited: inner, bodies: bodies)
         }
     }
     entry.identity = AnyHashable(path)
@@ -247,10 +280,6 @@ extension TabEntry {
     }
 }
 
-private struct TabKey: Hashable {
-    let identity: AnyHashable
-}
-
 @MainActor private final class TabMount {
     // The revision each tab's content was last built with.
     var built: [TabKey: Int] = [:]
@@ -269,9 +298,9 @@ private struct TabKey: Hashable {
 }
 
 extension TabView: LayoutView {
-    @MainActor private func tabEntries() -> [(key: TabKey, entry: TabEntry)] {
+    @MainActor private func tabEntries(_ bodies: TabBodies) -> [(key: TabKey, entry: TabEntry)] {
         let found = (content as? any TabContentHolder)?.tabEntries
-            ?? viewEntries(content, path: [], inherited: TabEntry(content: content))
+            ?? viewEntries(content, path: [], inherited: TabEntry(content: content), bodies: bodies)
         var seen: Set<AnyHashable> = []
         return found.enumerated().map { index, entry in
             var identity = entry.identity ?? AnyHashable([AnyHashable(index)])
@@ -285,7 +314,8 @@ extension TabView: LayoutView {
         let mount = (node.updateValue as? TabMount) ?? TabMount()
         node.updateValue = mount
         node.removal = { mount.bar.remove() }
-        let tabs = EvaluationContext.evaluate(on: node) { tabEntries() }
+        let bodies = TabBodies(engine: engine, tabView: node, environment: environment, revision: revision)
+        let tabs = EvaluationContext.evaluate(on: node) { tabEntries(bodies) }
         let selected: Int
         if let selection {
             let value = EvaluationContext.evaluate(on: node) { selection.wrappedValue }
