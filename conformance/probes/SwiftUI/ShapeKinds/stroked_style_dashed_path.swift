@@ -63,4 +63,9 @@ func probe_SwiftUI_ShapeKinds_stroked_style_dashed_path(_ r: Recorder) {
     }
     let arch = Path("0 0 m 80 90 100 0 q") ?? Path()
     r.record("quadratic", values(arch.stroke(style: StrokeStyle(lineWidth: 2, dash: [70, 1000])).path(in: frame)))
+    for (name, text, length) in [("smallQuadratic", "0 0 m 10 20 20 0 q", CGFloat(15)),
+                                 ("largeQuadratic", "0 0 m 400 1000 800 0 q", CGFloat(600))] {
+        let curve = Path(text) ?? Path()
+        r.record(name, values(curve.stroke(style: StrokeStyle(lineWidth: 2, dash: [length, 1000])).path(in: frame)))
+    }
 }

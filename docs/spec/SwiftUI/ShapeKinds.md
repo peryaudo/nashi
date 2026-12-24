@@ -121,6 +121,10 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - U18. At the height of an element's end, `contains` counts an edge at both its ends, for a stroked rectangle and a closed polygon as for a stroked circle, and a point outside the bounds is
   outside (`ellipse_path_containment`). Nashi applies this to paths built from elements and to stroked outlines.
 
+## Unspecified: asked, awaiting the oracle
+
+- U21. The chord count of dashed quadratics of other sizes (`stroked_style_dashed_path`).
+
 ## Not probed
 
 - The child evaluation counts after a state change for these shapes are outside the goal.
