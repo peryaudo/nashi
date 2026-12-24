@@ -32,16 +32,58 @@ private func wav(seconds: Double, rate: Int = 8000, channels: Int = 1, bits: Int
     return data
 }
 
+private func shaped(seconds: Double, channels: Int = 1, sample: (Double) -> Double) -> Data {
+    var data = wav(seconds: seconds, channels: channels, amplitude: 0)
+    let frames = (data.count - 44) / (2 * channels)
+    for i in 0..<frames {
+        let value = UInt16(bitPattern: Int16((sample(Double(i) / 8000) * 32767).rounded()))
+        for channel in 0..<channels {
+            let at = 44 + (i * channels + channel) * 2
+            data[at] = UInt8(truncatingIfNeeded: value)
+            data[at + 1] = UInt8(truncatingIfNeeded: value >> 8)
+        }
+    }
+    return data
+}
+
 @MainActor
 func probe_AVFAudio_AVAudioPlayer_meter_sine_playing(_ r: Recorder) {
-    let player = try! AVAudioPlayer(data: wav(seconds: 0.9))
-    player.isMeteringEnabled = true
-    player.play()
+    func meter(_ bytes: Data) -> AVAudioPlayer {
+        let player = try! AVAudioPlayer(data: bytes)
+        player.isMeteringEnabled = true
+        return player
+    }
+    func levels(_ player: AVAudioPlayer, _ channel: Int = 0) -> [Float] {
+        player.updateMeters()
+        return [player.averagePower(forChannel: channel).rounded(), player.peakPower(forChannel: channel).rounded()]
+    }
+    let player = meter(wav(seconds: 0.9))
+    let square = meter(shaped(seconds: 0.9) { Int($0 * 1000) % 2 == 0 ? 0.5 : -0.5 })
+    let constant = meter(shaped(seconds: 0.9) { _ in 0.25 })
+    let stepped = meter(shaped(seconds: 0.9) { ($0 < 0.4 ? 0.8 : 0.1) * sin(2 * Double.pi * 500 * $0) })
+    let halved = meter(wav(seconds: 0.9))
+    halved.volume = 0.5
+    let panned = meter(wav(seconds: 0.9, channels: 2))
+    panned.pan = -1
+    let all = [player, square, constant, stepped, halved, panned]
+    for each in all { each.play() }
     ProbeRunLoop.run(for: 0.3)
-    player.updateMeters()
-    let average = player.averagePower(forChannel: 0)
-    let peak = player.peakPower(forChannel: 0)
-    r.record("average", average.rounded())
-    r.record("peak", peak.rounded())
-    player.stop()
+    let sine = levels(player)
+    r.record("average", sine[0])
+    r.record("peak", sine[1])
+    r.record("square", levels(square))
+    r.record("constant", levels(constant))
+    r.record("steppedLoud", levels(stepped))
+    r.record("halfVolume", levels(halved))
+    r.record("pannedLeft", levels(panned, 0))
+    r.record("pannedRight", levels(panned, 1))
+    ProbeRunLoop.run(for: 0.16)
+    let soon = levels(stepped)
+    r.record("averageHeldSoonAfterStep", soon[0] > -15)
+    r.record("peakHeldSoonAfterStep", soon[1] > -15)
+    ProbeRunLoop.run(for: 0.3)
+    let late = levels(stepped)
+    r.record("steppedLateAverageBand", (late[0] / 6).rounded())
+    r.record("steppedLatePeakBand", (late[1] / 6).rounded())
+    for each in all { each.stop() }
 }

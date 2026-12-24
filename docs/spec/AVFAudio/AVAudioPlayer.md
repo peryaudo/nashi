@@ -146,6 +146,11 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 - O21. A delegate conformance and nonisolated use of a player compile (`compile_delegate_methods`,
   `compile_nonisolated_use`).
 
+## Oracle observations that differ from the documentation
+
+- O1. With `numberOfLoops` 1 a player ends after one pass, not the two of D10 (golden `loops_one`). How many passes
+  other values give is open (U15).
+
 ## What Nashi does (design; PROMPT.md §8, ADR-0313)
 
 - Playback time is the session's clock, the one `Date` reads; the end and the delegate call come from a timer of the
@@ -176,3 +181,19 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 - `play()` while a delayed start waits (starts at once); a new `play()` before an end's callback has come (it still
   comes); the loop count after `stop()` (starts over).
 - Equality of formats that differ only in sample type (unequal).
+
+Follow-up questions, each recorded by the public probe named (the set stays at eighty probes, so they share a probe
+with the nearest behavior):
+
+- U1, U2: directory and unreadable URLs (`create_missing_file`); text under an MP3 hint or an audio file name
+  (`create_invalid_data`); an MP3 with bytes before its first frame (`create_mp3_cut_frame`); a WAV without a data
+  chunk, cut in the format chunk's header, with 0 channels or rate 0, and what a player of the WAV cut inside its
+  format chunk answers (`create_wav_cut_header`).
+- U6: the dictionaries of a float64 WAV (`settings_wave_float`).
+- U15: passes for 0, 1, 2, 3 and 5 loops, as delegate arrival times in units of a 0.12 s tone beyond the arrival for
+  0 (`loops_two`). A 1 s tone does not fit the one-second limit of a probe.
+- U18: speed at 0.25, 1.5, 4, 0 and -1 relative to rate 1 (`rate_enabled_advance`).
+- U19: `play(atTime:)` while playing (`play_while_playing`); it and `play()` while a delayed start waits
+  (`play_at_future_time`).
+- U21: square, constant and stepped tones, volume 0.5, pan -1 (`meter_sine_playing`); meters while paused
+  (`meter_silence_and_stopped`).

@@ -42,9 +42,46 @@ private func outcome(_ make: () throws -> AVAudioPlayer) -> [String: Any] {
     }
 }
 
+private func describe(_ format: AVAudioFormat) -> [String: Any] {
+    ["channels": format.channelCount, "rate": format.sampleRate, "common": format.commonFormat.rawValue,
+     "interleaved": format.isInterleaved, "standard": format.isStandard]
+}
+
+private func clean(_ settings: [String: Any]) -> [String: Any] {
+    settings.mapValues { value -> Any in
+        if let bytes = value as? Data { return "data:\(bytes.count)" }
+        return value
+    }
+}
+
 @MainActor
 func probe_AVFAudio_AVAudioPlayer_create_wav_cut_header(_ r: Recorder) {
     let whole = wav(seconds: 0.25)
     r.record("twelve", outcome { try AVAudioPlayer(data: whole.prefix(12)) })
     r.record("thirty", outcome { try AVAudioPlayer(data: whole.prefix(30)) })
+
+    func riff(_ bytes: Data) -> Data {
+        var copy = Data(bytes)
+        let size = UInt32(copy.count - 8)
+        for i in 0..<4 { copy[4 + i] = UInt8(truncatingIfNeeded: size >> (8 * i)) }
+        return copy
+    }
+    func patched(_ offset: Int, _ count: Int) -> Data {
+        var copy = Data(whole)
+        for i in offset..<(offset + count) { copy[i] = 0 }
+        return copy
+    }
+    r.record("formatWithoutData", outcome { try AVAudioPlayer(data: riff(whole.prefix(36))) })
+    r.record("formatChunkHeaderCut", outcome { try AVAudioPlayer(data: whole.prefix(16)) })
+    r.record("noChannels", outcome { try AVAudioPlayer(data: patched(22, 2)) })
+    r.record("noRate", outcome { try AVAudioPlayer(data: patched(24, 4)) })
+    if let player = try? AVAudioPlayer(data: whole.prefix(30)) {
+        r.record("thirty_format", describe(player.format))
+        r.record("thirty_settings", clean(player.settings))
+        r.record("thirty_formatSettings", clean(player.format.settings))
+        r.record("thirty_prepare", player.prepareToPlay())
+        r.record("thirty_play", player.play())
+        r.record("thirty_playing", player.isPlaying)
+        player.stop()
+    }
 }

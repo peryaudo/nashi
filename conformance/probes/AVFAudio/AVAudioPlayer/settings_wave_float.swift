@@ -47,4 +47,7 @@ func probe_AVFAudio_AVAudioPlayer_settings_wave_float(_ r: Recorder) {
     r.record("player", clean(own))
     r.record("format", clean(formatted))
     r.record("sameKeys", own.keys.sorted() == formatted.keys.sorted())
+    let wide = try! AVAudioPlayer(data: wav(seconds: 0.1, bits: 64, float: true))
+    r.record("doublePlayer", clean(wide.settings))
+    r.record("doubleFormat", clean(wide.format.settings))
 }

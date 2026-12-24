@@ -17,9 +17,28 @@ private func outcome(_ make: () throws -> AVAudioPlayer) -> [String: Any] {
     }
 }
 
+private func withFile(_ name: String, _ data: Data, _ body: (URL) -> Void) {
+    let fm = FileManager.default
+    let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+    try! fm.createDirectory(at: root, withIntermediateDirectories: false)
+    defer { try! fm.removeItem(at: root) }
+    let url = root.appendingPathComponent(name)
+    try! data.write(to: url)
+    body(url)
+}
+
 @MainActor
 func probe_AVFAudio_AVAudioPlayer_create_mp3_cut_frame(_ r: Recorder) {
     let whole = bareMP3()
     r.record("half", outcome { try AVAudioPlayer(data: whole.prefix(whole.count / 2 + 7)) })
     r.record("tiny", outcome { try AVAudioPlayer(data: whole.prefix(20)) })
+    let zeros = Data(count: 64) + whole
+    let letters = Data("leading words ".utf8) + whole
+    r.record("zerosFirst", outcome { try AVAudioPlayer(data: zeros) })
+    r.record("zerosFirstHinted", outcome { try AVAudioPlayer(data: zeros, fileTypeHint: "public.mp3") })
+    r.record("lettersFirst", outcome { try AVAudioPlayer(data: letters) })
+    r.record("lettersFirstHinted", outcome { try AVAudioPlayer(data: letters, fileTypeHint: "public.mp3") })
+    withFile("shifted.mp3", zeros) { url in
+        r.record("zerosFirstNamed", outcome { try AVAudioPlayer(contentsOf: url) })
+    }
 }

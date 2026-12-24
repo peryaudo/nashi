@@ -36,12 +36,36 @@ private func wav(seconds: Double, rate: Int = 8000, channels: Int = 1, bits: Int
 func probe_AVFAudio_AVAudioPlayer_play_at_future_time(_ r: Recorder) {
     let player = try! AVAudioPlayer(data: wav(seconds: 0.5))
     player.prepareToPlay()
+    let others = ["later", "past", "plain"].map { label -> (String, AVAudioPlayer) in
+        let other = try! AVAudioPlayer(data: wav(seconds: 0.9))
+        other.prepareToPlay()
+        other.play(atTime: other.deviceCurrentTime + 0.35)
+        return (label, other)
+    }
     r.record("answer", player.play(atTime: player.deviceCurrentTime + 0.35))
     r.record("playingBefore", player.isPlaying)
     ProbeRunLoop.run(for: 0.15)
     r.record("waiting", player.currentTime <= 0.02)
     r.record("playingWhileWaiting", player.isPlaying)
-    ProbeRunLoop.run(for: 0.5)
+    for (label, other) in others {
+        let answer: Bool
+        switch label {
+        case "later": answer = other.play(atTime: other.deviceCurrentTime + 0.6)
+        case "past": answer = other.play(atTime: other.deviceCurrentTime - 1)
+        default: answer = other.play()
+        }
+        r.record(label + "_answer", answer)
+        r.record(label + "_playing", other.isPlaying)
+        r.record(label + "_timeAtOnce", other.currentTime <= 0.02)
+    }
+    ProbeRunLoop.run(for: 0.1)
+    for (label, other) in others { r.record(label + "_startedSoon", other.currentTime > 0.02) }
+    ProbeRunLoop.run(for: 0.4)
+    for (label, other) in others {
+        r.record(label + "_startedByEnd", other.currentTime > 0.02)
+        r.record(label + "_playingByEnd", other.isPlaying)
+        other.stop()
+    }
     r.record("started", player.currentTime > 0.02)
     r.record("playingAfter", player.isPlaying)
     player.stop()

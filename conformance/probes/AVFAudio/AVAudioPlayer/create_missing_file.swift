@@ -57,5 +57,10 @@ func probe_AVFAudio_AVAudioPlayer_create_missing_file(_ r: Recorder) {
     withFile("present.wav", wav(seconds: 0.1)) { url in
         let missing = url.deletingLastPathComponent().appendingPathComponent("absent.wav")
         r.record("result", outcome { try AVAudioPlayer(contentsOf: missing) })
+        r.record("directory", outcome { try AVAudioPlayer(contentsOf: url.deletingLastPathComponent()) })
+        let fm = FileManager.default
+        try! fm.setAttributes([.posixPermissions: 0], ofItemAtPath: url.path)
+        r.record("unreadable", outcome { try AVAudioPlayer(contentsOf: url) })
+        try! fm.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path)
     }
 }

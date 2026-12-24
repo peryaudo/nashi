@@ -32,39 +32,47 @@ private func wav(seconds: Double, rate: Int = 8000, channels: Int = 1, bits: Int
     return data
 }
 
-private final class Log: NSObject, AVAudioPlayerDelegate {
+private final class Clock: NSObject, AVAudioPlayerDelegate {
+    var at: Double?
     var flags: [Bool] = []
-    var errors = 0
-    var onMain: [Bool] = []
-    var states: [[String: Any]] = []
-
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        at = Date().timeIntervalSinceReferenceDate
         flags.append(flag)
-        onMain.append(Thread.isMainThread)
-        states.append(["playing": player.isPlaying, "atZero": player.currentTime == 0,
-                       "atLength": abs(player.currentTime - player.duration) < 0.000001])
-    }
-
-    func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: (any Error)?) {
-        errors += 1
     }
 }
 
 @MainActor
 func probe_AVFAudio_AVAudioPlayer_loops_two(_ r: Recorder) {
-    let log = Log()
-    let player = try! AVAudioPlayer(data: wav(seconds: 0.2))
-    player.delegate = log
-    player.numberOfLoops = 2
-    r.record("loops", player.numberOfLoops)
-    player.play()
-    ProbeRunLoop.run(for: 0.28)
-    r.record("playingInSecondPass", player.isPlaying)
-    r.record("restarted", player.currentTime < 0.17)
-    r.record("duration", player.duration)
-    r.record("callsInSecondPass", log.flags.count)
-    ProbeRunLoop.run(for: 0.5)
-    r.record("playingLate", player.isPlaying)
-    r.record("flags", log.flags)
-    player.stop()
+    let length = 0.12
+    let counts = [0, 1, 2, 3, 5]
+    let bytes = wav(seconds: length)
+    let clocks = counts.map { _ in Clock() }
+    let players = counts.indices.map { index -> AVAudioPlayer in
+        let player = try! AVAudioPlayer(data: bytes)
+        player.delegate = clocks[index]
+        player.numberOfLoops = counts[index]
+        player.prepareToPlay()
+        return player
+    }
+    let twice = players[2]
+    r.record("loops", twice.numberOfLoops)
+    for player in players { player.play() }
+    ProbeRunLoop.run(for: 0.17)
+    r.record("playingInSecondPass", twice.isPlaying)
+    r.record("restarted", twice.currentTime < 0.1)
+    r.record("duration", twice.duration)
+    r.record("callsInSecondPass", clocks[2].flags.count)
+    ProbeRunLoop.run(until: { clocks.allSatisfy { $0.at != nil } }, timeout: 0.7)
+    r.record("playingLate", twice.isPlaying)
+    r.record("flags", clocks[2].flags)
+    for (index, count) in counts.enumerated() {
+        r.record("calls_\(count)", clocks[index].flags.count)
+        // Passes beyond the one of the player with no loops, from the arrival times.
+        var extra: Int?
+        if let first = clocks[0].at, let own = clocks[index].at {
+            extra = Int(((own - first) / length).rounded())
+        }
+        r.record("extraPasses_\(count)", extra)
+    }
+    for player in players { player.stop() }
 }
