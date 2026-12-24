@@ -1,0 +1,18 @@
+{
+  "probe": "CryptoKit/Hashes/key_size_of_sixteen_bits",
+  "records": [
+    {
+      "key": "bitCount",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "keyBytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b5504f9e0925a392fac509401f56fb301a73fdfbc1e48581f20bd3c70b04ce7"
+}
