@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Text/stack_spacing_lazy_custom",
+  "records": [
+    {
+      "key": "testFontAvailableBIZUDGothic-Regular",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "biz20",
+      "kind": "geometry",
+      "value": {
+        "above": [195.0, 415.0, 12.0, 20.0],
+        "below": [195.0, 466.099609, 12.0, 20.0],
+        "stack": [0.0, 415.0, 402.0, 72.0],
+        "text": [191.0, 439.402344, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "biz40",
+      "kind": "geometry",
+      "value": {
+        "above": [195.0, 399.5, 12.0, 20.0],
+        "below": [195.0, 481.699219, 12.0, 20.0],
+        "stack": [0.0, 399.5, 402.0, 103.0],
+        "text": [181.0, 428.304688, 40.0, 40.0]
+      }
+    },
+    {
+      "key": "testFontAvailableLiberationSans",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "liberation20",
+      "kind": "geometry",
+      "value": {
+        "above": [195.0, 410.5, 12.0, 20.0],
+        "below": [195.0, 470.655599, 12.0, 20.0],
+        "stack": [0.0, 410.5, 402.0, 81.0],
+        "text": [188.666667, 437.071615, 24.666667, 22.666667]
+      }
+    },
+    {
+      "key": "liberation40",
+      "kind": "geometry",
+      "value": {
+        "above": [195.0, 391.0, 12.0, 20.0],
+        "below": [195.0, 490.977865, 12.0, 20.0],
+        "stack": [0.0, 391.0, 402.0, 120.0],
+        "text": [176.5, 424.143229, 49.0, 45.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6b75f1a30be5e0668e38b34d900194ed8cf32081bd36cf61961247e4ae85527"
+}
