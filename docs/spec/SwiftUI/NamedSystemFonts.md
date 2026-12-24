@@ -33,7 +33,8 @@ out is in [the gaps file](../../known-gaps/SwiftUI/NamedSystemFonts.md).
   and `Font.custom` takes it with any weight (`named_app_font_metrics`, `named_app_font_text_sizes`). `SF Pro` and
   `SFProText-Medium` give nil (`named_app_font_metrics`).
 - R5. `CTFontCreateWithName` of a name that finds no font gives Helvetica's PostScript name and vertical metrics
-  (`named_font_name_lookup`, `japanese_ctline_17`).
+  (`named_font_name_lookup`, `japanese_ctline_17`). The descriptor copied from that font holds the name `Helvetica` and
+  makes the same font again (Nashi's choice, not probed).
 - R6. SwiftUI draws a plain text in a name that finds no font with Helvetica's widths, which Liberation Sans shares, on
   a line of 1.15 sizes (`unknown_face`, `named_app_font_text_sizes`). With a weight, `bold()`, `italic()` or
   `monospacedDigit()` it takes the system font, as before.

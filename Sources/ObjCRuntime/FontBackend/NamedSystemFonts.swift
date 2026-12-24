@@ -83,6 +83,17 @@ enum NamedSystemFonts {
 }
 
 extension FontFace {
+    // Called before the face is shared.
+    func standsFor(postScript: String, family: String, fullName: String, metrics: StatedMetrics) {
+        (self.postScript, self.family, self.fullName) = (postScript, family, fullName)
+        stated = metrics
+    }
+
+    /// A stated metric in the face's units; nil leaves the font file's.
+    func statedMetric(_ tag: hb_ot_metrics_tag_t) -> CGFloat? {
+        stated?[tag].map { $0 * CGFloat(units) / 1000 }
+    }
+
     /// Whether the face stands in for a font of iOS, which falls back as the system font does.
     public var isStandIn: Bool { stated != nil }
 

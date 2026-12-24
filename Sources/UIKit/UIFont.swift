@@ -117,11 +117,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
 
     public convenience init?(name fontName: String, size fontSize: CGFloat) {
-        // The system font by its family name (UIKit/SystemFont/named_app_font_metrics).
-        if fontName == Self.systemFamilyName {
-            self.init(size: fontSize < 0 ? 12 : fontSize, weight: .regular, face: SystemFontFaces.regular, isSystem: true)
-            return
-        }
+        if let system = Self.nashiSystemFont(named: fontName, size: fontSize) { self.init(descriptor: system.fontDescriptor, size: system.pointSize); return }
         guard let face = fontRegistry.lookup(fontName) else { return nil }
         self.init(size: fontSize < 0 ? 12 : fontSize, weight: Self.weight(of: face), face: face, isSystem: false)
     }
@@ -288,9 +284,8 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open class func fontNames(forFamilyName familyName: String) -> [String] {
         fontRegistry.listedFaces(family: familyName).map(\.postScript)
     }
-    internal static let systemFamilyName = ".AppleSystemUIFont"
     open var familyName: String {
-        if isSystem && design == .proportional { return Self.systemFamilyName }
+        if let family = nashiSystemFamily { return family }
         guard !isSystem else { nashiUnimplemented("UIFont.familyName") }
         return face.family
     }

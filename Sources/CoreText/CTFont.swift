@@ -113,12 +113,8 @@ public func CTFontCreateWithName(
     let face = fontRegistry.lookup(name)
     return CTFont(face: face ?? SystemFontFaces.regular, size: size > 0 ? size : 12,
                   matrix: transform, isSystem: face == nil,
-                  isHelvetica: face == nil && isUnknownName(name))
+                  isHelvetica: face == nil && nashiGivesHelvetica(name))
 }
-
-// A name no font has gives Helvetica (UIKit/SystemFont/named_font_name_lookup). Names with a
-// leading dot are the system font's, as is the one Nashi reports for it.
-private func isUnknownName(_ name: String) -> Bool { !name.hasPrefix(".") && !name.hasPrefix("NashiSystem") }
 
 // Glyph paths show that the matrix's translation does not move them (LineDrawing U10).
 internal func fontMatrix(_ matrix: CGAffineTransform, _ member: String) -> CGAffineTransform {
@@ -158,13 +154,13 @@ public func CTFontGetXHeight(_ font: CTFont) -> CGFloat {
 }
 public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString {
     guard font.isSystem else { return font.face.postScript }
-    if font.isHelvetica && font.face === SystemFontFaces.regular { return "Helvetica" }
+    if let name = font.nashiHelveticaPostScriptName { return name }
     let selection = font.face.styleFields?.selection ?? 0
     let style = (selection & 0x20 != 0 ? "Bold" : "") + (selection & 0x01 != 0 ? "Italic" : "")
     return "NashiSystemFont-" + (style.isEmpty ? "Regular" : style)
 }
 public func CTFontCopyFamilyName(_ font: CTFont) -> CFString {
-    font.isHelvetica ? "Helvetica" : font.isSystem ? "NashiSystemFont" : font.face.family
+    font.nashiHelveticaFamily ?? (font.isSystem ? "NashiSystemFont" : font.face.family)
 }
 public let kCTFontAttributeName: CFString = "NSFont"
 

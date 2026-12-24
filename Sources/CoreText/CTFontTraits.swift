@@ -243,12 +243,13 @@ public func CTFontCreateWithFontDescriptor(
     guard points.isFinite else { nashiUnimplemented(member) }
     return CTFont(face: face ?? defaultFace(descriptor), size: points,
                   matrix: fontMatrix(transform, member), isSystem: face == nil,
-                  options: options(descriptor, member))
+                  options: options(descriptor, member),
+                  isHelvetica: face == nil && nashiGivesHelvetica(descriptor.string(kCTFontNameAttribute)))
 }
 
 public func CTFontCopyFontDescriptor(_ font: CTFont) -> CTFontDescriptor {
     // A name does not bring the default font's bold or italic back.
-    if font.isSystem && CTFontCopyPostScriptName(font) != "NashiSystemFont-Regular" {
+    if font.isSystem && !font.nashiNameRestoresDefaultFace {
         nashiUnimplemented("CTFontCopyFontDescriptor(_:)")
     }
     var attributes: [String: Any] = [

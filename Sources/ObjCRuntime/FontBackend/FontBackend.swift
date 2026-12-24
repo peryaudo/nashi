@@ -11,11 +11,10 @@ public final class FontFace: @unchecked Sendable {
     let face: OpaquePointer
     let font: OpaquePointer
     public let path: String
-    public private(set) var postScript: String
-    public private(set) var family: String
-    public private(set) var fullName: String
-    /// The metrics of the font the face stands in for; nil when it is itself.
-    private(set) var stated: StatedMetrics?
+    public internal(set) var postScript: String
+    public internal(set) var family: String
+    public internal(set) var fullName: String
+    var stated: StatedMetrics?
     public let subfamily: String
     public let units: UInt32
     /// The face that serves ASCII digits in place of this one.
@@ -37,12 +36,6 @@ public final class FontFace: @unchecked Sendable {
     public func withDigits(of digits: FontFace) -> FontFace {
         guard digits.units == units else { nashiUnimplemented("UIFont.monospacedDigitSystemFont(ofSize:weight:)") }
         return FontFace(self, digitFace: digits)
-    }
-
-    // Called before the face is shared.
-    func standsFor(postScript: String, family: String, fullName: String, metrics: StatedMetrics) {
-        (self.postScript, self.family, self.fullName) = (postScript, family, fullName)
-        stated = metrics
     }
 
     private static func isDigit(_ character: Character) -> Bool { ("0"..."9").contains(character) }
@@ -112,7 +105,7 @@ public final class FontFace: @unchecked Sendable {
     }
 
     private func metric(_ tag: hb_ot_metrics_tag_t) -> CGFloat {
-        if let thousandths = stated?[tag] { return thousandths * CGFloat(units) / 1000 }
+        if let value = statedMetric(tag) { return value }
         var value: hb_position_t = 0
         hb_ot_metrics_get_position_with_fallback(font, tag, &value)
         return CGFloat(value)
@@ -570,16 +563,15 @@ public final class FontRegistry: Sendable {
     }
 
     public func lookup(_ name: String) -> FontFace? {
-        let registered = faces.withLock { faces -> FontFace? in
+        faces.withLock { faces in
             let key = name.lowercased()
             if let exact = faces[key] { return exact.face }
             let registered = faces.values.map(\.face)
             if let full = registered.first(where: { $0.fullName.lowercased() == key }) { return full }
             let family = registered.filter { $0.family.lowercased() == key }
             if let regular = family.first(where: { $0.subfamily.lowercased() == "regular" }) { return regular }
-            return family.sorted(by: { $0.postScript < $1.postScript }).first
+            return family.sorted(by: { $0.postScript < $1.postScript }).first ?? NamedSystemFonts.face(named: name)
         }
-        return registered ?? NamedSystemFonts.face(named: name)
     }
 
     // Unregistering keeps a face listed (spec memo of UIFontDescriptor, P22), though no name finds it.

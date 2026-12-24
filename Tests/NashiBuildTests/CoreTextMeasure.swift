@@ -27,6 +27,16 @@ func testMeasurement() {
     let fallback = CTFontCreateWithName("MissingFont", 17, nil)
     precondition(CTFontCopyPostScriptName(fallback) == "Helvetica")
     precondition(CTFontCopyFamilyName(fallback) == "Helvetica")
+    // Its descriptor names it and makes it again.
+    for name in ["MissingFont", "Helvetica"] {
+        let font = CTFontCreateWithName(name as CFString, 17, nil)
+        let descriptor = CTFontCopyFontDescriptor(font)
+        precondition(CTFontDescriptorCopyAttribute(descriptor, kCTFontNameAttribute) as? String == "Helvetica")
+        let again = CTFontCreateWithFontDescriptor(descriptor, 0, nil)
+        precondition(CTFontCopyPostScriptName(again) == "Helvetica" && CTFontGetSize(again) == 17)
+        precondition(CTFontGetAscent(again) == CTFontGetAscent(font))
+        precondition(CTFontGetDescent(again) == CTFontGetDescent(font))
+    }
     precondition(UIFont(name: "LiberationSans", size: 17) == nil)
     precondition(UIFont.systemFont(ofSize: 17).pointSize == 17)
     precondition(UIFont.boldSystemFont(ofSize: 17).pointSize == 17)
