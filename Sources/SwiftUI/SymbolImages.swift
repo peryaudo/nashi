@@ -36,12 +36,6 @@ private enum ImageScaleKey: EnvironmentKey {
     static let defaultValue: Image.Scale? = nil
 }
 
-/// Set for the items of a navigation bar, whose symbols have their own defaults and whose labels show
-/// the icon alone.
-internal enum BarItemKey: EnvironmentKey {
-    static let defaultValue = false
-}
-
 extension EnvironmentValues {
     public var imageScale: Image.Scale {
         get { self[ImageScaleKey.self] ?? .medium }

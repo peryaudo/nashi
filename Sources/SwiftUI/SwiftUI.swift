@@ -889,11 +889,6 @@ extension ShapeStyle where Self == Color {
         }
     }
 
-    var isColor: Bool {
-        if case .level = self { return false }
-        return true
-    }
-
     /// A level refers to the hierarchy of the style around it.
     func over(_ outer: ForegroundPaint?) -> ForegroundPaint {
         guard case let .level(level) = self else { return self }

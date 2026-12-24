@@ -437,7 +437,6 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
         var itemEnvironment = environment.withoutBadges
         if engine.navigationScreen != nil { itemEnvironment[BarItemKey.self] = true }
         if engine.navigationScreen != nil && environment.colorScheme == .dark { itemEnvironment[DarkBarItemKey.self] = true }
-        if engine.navigationScreen != nil { itemEnvironment[BarItemKey.self] = true }
         let itemLayout = engine.build(item.itemView, node: itemNode, environment: itemEnvironment, revision: revision)
         engine.appendRemovals(contentRemovals)
         if let screen = engine.navigationScreen {
