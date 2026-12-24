@@ -194,6 +194,14 @@ Indicators and updates
 - S23. The raw values are 0 and 1 for `Axis`, 1 and 2 for both option sets, and the four visibilities are unequal
   (`compile_axis_and_option_sets`, `compile_reader_indicators_and_footers`).
 
+## Asked of a later recording
+
+- A `Group` and a `ForEach` under a modifier in a `LazyVStack` with its own spacing and alignment (`vertical_alignments`).
+- Rows that are a `Toggle` or a horizontal `ScrollView`, directly and as a custom view's body
+  (`built_at_first_short_rows`).
+- A horizontal `ScrollView` as the content under a large navigation title (`large_title_over_scroll_view`).
+- A `LazyHStack` in a horizontal view that stands wholly below what a vertical view shows (`built_at_first_columns`).
+
 ## Not probed
 
 - The estimate of a lazy stack's content size has no rule yet: none found gives `content_size_growing_rows` and

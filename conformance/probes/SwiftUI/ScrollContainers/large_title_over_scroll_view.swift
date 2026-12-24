@@ -163,6 +163,22 @@ private func barHeights(_ view: UIView) -> [Double] {
     descendants(view).compactMap { $0 as? UINavigationBar }.map { Double($0.frame.height) }
 }
 
+// The frames in the window of the title's labels that show.
+@MainActor
+private func titleFrames(_ view: UIView) -> [[Double]] {
+    // The large title need not be a view of the bar, so every label of the screen is looked at.
+    let labels = descendants(view).compactMap { $0 as? UILabel }
+    let shown = labels.filter { label in
+        var current: UIView? = label
+        while let node = current {
+            if node.isHidden || node.alpha < 0.01 { return false }
+            current = node.superview
+        }
+        return label.text == "Rows"
+    }
+    return shown.map { numbers($0.convert($0.bounds, to: nil)) }.sorted { ($0[1], $0[0]) < ($1[1], $1[0]) }
+}
+
 @MainActor
 func probe_SwiftUI_ScrollContainers_large_title_over_scroll_view(_ r: Recorder) {
     let journal = Journal()
@@ -176,5 +192,25 @@ func probe_SwiftUI_ScrollContainers_large_title_over_scroll_view(_ r: Recorder) 
         slide(window, view, y: 120)
         capture(r, "slid", journal, view, watch: ["r0"])
         r.record("slidBar", barHeights(view), as: .geometry)
+    }
+    // The same title over a view that scrolls only sideways.
+    let sideways = Journal()
+    mounted(NavigationStack {
+        ScrollView(.horizontal) {
+            HStack(spacing: 0) {
+                ForEach(0..<10, id: \.self) { i in Row(journal: sideways, name: "r\(i)", width: 100, height: 80) }
+            }.mark("content", sideways)
+        }.mark("scroll", sideways).navigationTitle("Rows")
+    }) { window, view in
+        let watch = ["scroll", "content", "r0"]
+        capture(r, "sidewaysRest", sideways, view, watch: watch)
+        r.record("sidewaysRestBar", barHeights(view), as: .geometry)
+        let atRest = titleFrames(view)
+        r.record("sidewaysRestTitles", atRest, as: atRest.isEmpty ? .value : .geometry)
+        slide(window, view, x: 150)
+        capture(r, "sidewaysSlid", sideways, view, watch: watch)
+        r.record("sidewaysSlidBar", barHeights(view), as: .geometry)
+        let slid = titleFrames(view)
+        r.record("sidewaysSlidTitles", slid, as: slid.isEmpty ? .value : .geometry)
     }
 }

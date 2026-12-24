@@ -158,6 +158,24 @@ private func send(_ window: UIWindow, _ model: Model, _ command: @escaping (Scro
     model.command = nil
 }
 
+private struct ToggleRow: View {
+    let journal: Journal
+    let index: Int
+    var body: some View {
+        journal.values["b\(index)", default: 0] += 1
+        return Toggle(isOn: .constant(index % 2 == 0)) { Row(journal: journal, name: "r\(index)", width: 120) }
+    }
+}
+
+private struct SidewaysRow: View {
+    let journal: Journal
+    let index: Int
+    var body: some View {
+        journal.values["b\(index)", default: 0] += 1
+        return ScrollView(.horizontal) { Row(journal: journal, name: "r\(index)", width: 600) }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_ScrollContainers_built_at_first_short_rows(_ r: Recorder) {
     let journal = Journal()
@@ -168,5 +186,29 @@ func probe_SwiftUI_ScrollContainers_built_at_first_short_rows(_ r: Recorder) {
     }) { window, view in
         capture(r, "rest", journal, view, watch: ["r0", "r1"])
         captureRows(r, "rest", journal)
+    }
+    // Rows that are controls or scroll views of their own, directly and as the body of a view. What tells
+    // that a row is there is the marked view inside it, so the row itself carries no modifier.
+    for kind in ["toggle", "sideways", "customToggle", "customSideways"] {
+        let inner = Journal()
+        mounted(ScrollView {
+            LazyVStack(spacing: 0) {
+                ForEach(0..<60, id: \.self) { i in
+                    if kind == "toggle" {
+                        Toggle(isOn: .constant(i % 2 == 0)) { Row(journal: inner, name: "r\(i)", width: 120) }
+                    } else if kind == "sideways" {
+                        ScrollView(.horizontal) { Row(journal: inner, name: "r\(i)", width: 600) }
+                    } else if kind == "customToggle" {
+                        ToggleRow(journal: inner, index: i)
+                    } else {
+                        SidewaysRow(journal: inner, index: i)
+                    }
+                }
+            }
+        }) { window, view in
+            capture(r, kind + "Rest", inner, view, watch: ["r0", "r1", "r2"])
+            captureRows(r, kind + "Rest", inner)
+            r.record(kind + "Bodies", ordered(inner.values.keys))
+        }
     }
 }

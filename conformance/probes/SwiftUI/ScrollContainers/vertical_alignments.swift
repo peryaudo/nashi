@@ -32,6 +32,28 @@ private extension View {
     }
 }
 
+private struct Row: View {
+    let journal: Journal
+    let name: String
+    var width: CGFloat? = nil
+    var height: CGFloat? = 44
+    var color = Color.red
+
+    var body: some View {
+        journal.built[name, default: 0] += 1
+        return color.frame(width: width, height: height)
+            .mark(name, journal)
+            .onAppear {
+                journal.alive.insert(name)
+                journal.appears[name, default: 0] += 1
+            }
+            .onDisappear {
+                journal.alive.remove(name)
+                journal.disappears[name, default: 0] += 1
+            }
+    }
+}
+
 private func ordered(_ names: some Sequence<String>) -> [String] {
     names.sorted { first, second in
         let a = (String(first.prefix { !$0.isNumber }), Int(first.drop { !$0.isNumber }) ?? 0)
@@ -152,5 +174,26 @@ func probe_SwiftUI_ScrollContainers_vertical_alignments(_ r: Recorder) {
         }
     }) { window, view in
         capture(r, "rest", journal, view, watch: ["leading", "a", "b", "trailing", "c", "d"])
+    }
+    // A Group and a ForEach that stand under a modifier, between spacing and alignment of the stack's own.
+    let modified = Journal()
+    mounted(ScrollView {
+        LazyVStack(alignment: .leading, spacing: 12) {
+            Group {
+                Row(journal: modified, name: "g0", width: 60)
+                Row(journal: modified, name: "g1", width: 90, color: .blue)
+            }.padding(8)
+            ForEach(0..<40, id: \.self) { i in
+                Row(journal: modified, name: "r\(i)", width: i % 2 == 0 ? 80 : 140)
+            }.padding(.leading, 30).padding(.vertical, 5)
+            Row(journal: modified, name: "z", width: 50, color: .green)
+        }.mark("stack", modified)
+    }) { window, view in
+        let watch = ["stack", "g0", "g1", "r0", "r1", "r2", "r12", "r20", "z"]
+        capture(r, "modifiedRest", modified, view, watch: watch)
+        captureRows(r, "modifiedRest", modified)
+        slide(window, view, y: 500)
+        capture(r, "modifiedSlid", modified, view, watch: watch)
+        captureRows(r, "modifiedSlid", modified)
     }
 }

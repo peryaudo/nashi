@@ -169,4 +169,23 @@ func probe_SwiftUI_ScrollContainers_built_at_first_columns(_ r: Recorder) {
         capture(r, "rest", journal, view, watch: ["r0", "r1"])
         captureRows(r, "rest", journal)
     }
+    // A row of columns that stands wholly below what a vertical scroll view shows.
+    let below = Journal()
+    mounted(ScrollView {
+        VStack(spacing: 0) {
+            Color.blue.frame(height: 1200)
+            ScrollView(.horizontal) {
+                LazyHStack(spacing: 0) {
+                    ForEach(0..<50, id: \.self) { i in Row(journal: below, name: "r\(i)", width: 60, height: 80) }
+                }.mark("stack", below)
+            }.mark("inner", below)
+            Color.green.frame(height: 400)
+        }
+    }) { window, view in
+        capture(r, "belowRest", below, view, watch: ["inner", "stack", "r0", "r1"])
+        captureRows(r, "belowRest", below)
+        slide(window, view, y: 700)
+        capture(r, "belowSeen", below, view, watch: ["inner", "stack", "r0", "r1"])
+        captureRows(r, "belowSeen", below)
+    }
 }
