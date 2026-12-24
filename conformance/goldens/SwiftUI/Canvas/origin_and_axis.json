@@ -33,9 +33,43 @@
         [1.0, 1.0, 1.0, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
+    },
+    {
+      "key": "rightToLeftFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "rightToLeft_clip",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "rightToLeft_clipped",
+      "kind": "value",
+      "value": [10.0, 30.0, 40.0, 20.0]
+    },
+    {
+      "key": "rightToLeft_transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "rightToLeftSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f5f54f55f140d8e54e5ddf15b36d52f703176412098c0809852a25a39a0c7c25"
+  "source_sha256": "8f20f67d2875564b79b9b39c5300b1495c626f785b6decf7f4250008abc80b67"
 }

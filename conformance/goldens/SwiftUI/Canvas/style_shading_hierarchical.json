@@ -18,9 +18,33 @@
         [0.498039, 0.596078, 0.898039, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
+    },
+    {
+      "key": "darkSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.552941, 0.552941, 0.576471, 1.0]
+      ]
+    },
+    {
+      "key": "translucentSamples",
+      "kind": "sample",
+      "value": [
+        [0.498039, 0.596078, 0.898039, 1.0],
+        [0.74902, 0.8, 0.94902, 1.0]
+      ]
+    },
+    {
+      "key": "translucentDarkSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.098039, 0.4, 1.0],
+        [0.0, 0.05098, 0.2, 1.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "40bc357244948e737980d6abe0bc11e327da7319f9a0cf56f593b76e242ec271"
+  "source_sha256": "0b3b3a0fa5e08ab0fd793421db60e1564d9ad6e1f12a94d8cf60164fa0842014"
 }

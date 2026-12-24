@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/Canvas/style_shading_lower_levels",
+  "records": [
+    {
+      "key": "plainSamples",
+      "kind": "sample",
+      "value": [
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [0.866667, 0.866667, 0.870588, 1.0]
+      ]
+    },
+    {
+      "key": "darkSamples",
+      "kind": "sample",
+      "value": [
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [0.145098, 0.145098, 0.14902, 1.0]
+      ]
+    },
+    {
+      "key": "styledSamples",
+      "kind": "sample",
+      "value": [
+        [0.74902, 0.8, 0.94902, 1.0],
+        [0.819608, 0.854902, 0.964706, 1.0]
+      ]
+    },
+    {
+      "key": "translucentSamples",
+      "kind": "sample",
+      "value": [
+        [0.87451, 0.898039, 0.972549, 1.0],
+        [0.909804, 0.929412, 0.980392, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bca59c7e57c46b5fbe0b89f6ce359da5a2f6b7b53099271d7621ee21ba53185"
+}

@@ -32,6 +32,11 @@
       "value": [0, 1, 2, 4, 8]
     },
     {
+      "key": "rawTypes",
+      "kind": "value",
+      "value": ["Int32", "UInt32", "UInt32", "UInt32", "UInt32", "UInt32"]
+    },
+    {
       "key": "unknownBlend",
       "kind": "value",
       "value": 1000
@@ -94,5 +99,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6aa428cd3ee430cc5a56f765c539b76d86ab4aec91662d54a4dd0b439a08a7c9"
+  "source_sha256": "33878d3bcca0e65b3bc5d9105bddaa2d5a87b53c8b09fb3d5a390c62eb3fc301"
 }
