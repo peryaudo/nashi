@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/Tint/levels_default_foreground",
+  "records": [
+    {
+      "key": "lightsecondaryWhite",
+      "kind": "sample",
+      "value": [0.541176, 0.541176, 0.556863, 1.0]
+    },
+    {
+      "key": "lightsecondaryBlack",
+      "kind": "sample",
+      "value": [0.141176, 0.141176, 0.156863, 1.0]
+    },
+    {
+      "key": "lighttertiaryWhite",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    },
+    {
+      "key": "lighttertiaryBlack",
+      "kind": "sample",
+      "value": [0.070588, 0.070588, 0.078431, 1.0]
+    },
+    {
+      "key": "lightquaternaryWhite",
+      "kind": "sample",
+      "value": [0.866667, 0.866667, 0.870588, 1.0]
+    },
+    {
+      "key": "lightquaternaryBlack",
+      "kind": "sample",
+      "value": [0.043137, 0.043137, 0.047059, 1.0]
+    },
+    {
+      "key": "lightquinaryWhite",
+      "kind": "sample",
+      "value": [0.933333, 0.933333, 0.937255, 1.0]
+    },
+    {
+      "key": "lightquinaryBlack",
+      "kind": "sample",
+      "value": [0.019608, 0.019608, 0.023529, 1.0]
+    },
+    {
+      "key": "darksecondaryWhite",
+      "kind": "sample",
+      "value": [0.952941, 0.952941, 0.976471, 1.0]
+    },
+    {
+      "key": "darksecondaryBlack",
+      "kind": "sample",
+      "value": [0.552941, 0.552941, 0.576471, 1.0]
+    },
+    {
+      "key": "darktertiaryWhite",
+      "kind": "sample",
+      "value": [0.976471, 0.976471, 0.988235, 1.0]
+    },
+    {
+      "key": "darktertiaryBlack",
+      "kind": "sample",
+      "value": [0.27451, 0.27451, 0.286275, 1.0]
+    },
+    {
+      "key": "darkquaternaryWhite",
+      "kind": "sample",
+      "value": [0.988235, 0.988235, 0.992157, 1.0]
+    },
+    {
+      "key": "darkquaternaryBlack",
+      "kind": "sample",
+      "value": [0.145098, 0.145098, 0.14902, 1.0]
+    },
+    {
+      "key": "darkquinaryWhite",
+      "kind": "sample",
+      "value": [0.992157, 0.992157, 0.996078, 1.0]
+    },
+    {
+      "key": "darkquinaryBlack",
+      "kind": "sample",
+      "value": [0.070588, 0.070588, 0.07451, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61d23e068cf1349c4c3715783ab08c66b20a5425ac7a72d6f6300436b0776860"
+}

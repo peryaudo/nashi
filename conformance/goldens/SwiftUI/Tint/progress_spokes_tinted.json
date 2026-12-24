@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Tint/progress_spokes_tinted",
+  "records": [
+    {
+      "key": "lightFrame",
+      "kind": "geometry",
+      "value": [191.0, 441.0, 20.0, 20.0]
+    },
+    {
+      "key": "lightVivid",
+      "kind": "sample",
+      "value": [0.827451, 0.317647, 0.572549, 1.0]
+    },
+    {
+      "key": "lightExtreme",
+      "kind": "sample",
+      "value": [0.827451, 0.317647, 0.572549, 1.0]
+    },
+    {
+      "key": "lightTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    },
+    {
+      "key": "darkFrame",
+      "kind": "geometry",
+      "value": [191.0, 441.0, 20.0, 20.0]
+    },
+    {
+      "key": "darkVivid",
+      "kind": "sample",
+      "value": [0.623529, 0.156863, 0.388235, 1.0]
+    },
+    {
+      "key": "darkExtreme",
+      "kind": "sample",
+      "value": [0.623529, 0.156863, 0.388235, 1.0]
+    },
+    {
+      "key": "darkTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e05954c1e0edd38f438625d100fe537b707fb80553adcc6babf1023f8a0b060"
+}

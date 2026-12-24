@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/Tint/slider_parts_tinted",
+  "records": [
+    {
+      "key": "lightCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lightFrame",
+      "kind": "geometry",
+      "value": [30.0, 435.666667, 342.0, 31.0]
+    },
+    {
+      "key": "lightSamples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.501961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.901961, 0.901961, 0.901961, 1.0]
+      ]
+    },
+    {
+      "key": "lightTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    },
+    {
+      "key": "darkCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "darkFrame",
+      "kind": "geometry",
+      "value": [30.0, 435.666667, 342.0, 31.0]
+    },
+    {
+      "key": "darkSamples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.501961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.098039, 0.098039, 0.098039, 1.0]
+      ]
+    },
+    {
+      "key": "darkTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "637e4d728d3478940247ab2a3c6ff5524fe2b25c404f93fa69d385ae7165dcb4"
+}

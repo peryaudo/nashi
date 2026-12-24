@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Tint/compile_hierarchical_levels",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0dcfbb1074769c18f54a5e362aa0f80d6c6d01460dab33062cc7b50d110b946"
+}

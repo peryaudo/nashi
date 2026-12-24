@@ -1,0 +1,188 @@
+{
+  "probe": "SwiftUI/Tint/levels_over_color",
+  "records": [
+    {
+      "key": "lighttertiarymagentaWhite",
+      "kind": "sample",
+      "value": [0.94902, 0.8, 0.87451, 1.0]
+    },
+    {
+      "key": "lighttertiarymagentaBlack",
+      "kind": "sample",
+      "value": [0.2, 0.05098, 0.12549, 1.0]
+    },
+    {
+      "key": "lighttertiarygreenWhite",
+      "kind": "sample",
+      "value": [0.776471, 0.886275, 0.8, 1.0]
+    },
+    {
+      "key": "lighttertiarygreenBlack",
+      "kind": "sample",
+      "value": [0.023529, 0.137255, 0.05098, 1.0]
+    },
+    {
+      "key": "lighttertiaryhalfWhite",
+      "kind": "sample",
+      "value": [0.898039, 0.92549, 0.988235, 1.0]
+    },
+    {
+      "key": "lighttertiaryhalfBlack",
+      "kind": "sample",
+      "value": [0.023529, 0.05098, 0.113725, 1.0]
+    },
+    {
+      "key": "lightquaternarymagentaWhite",
+      "kind": "sample",
+      "value": [0.964706, 0.854902, 0.909804, 1.0]
+    },
+    {
+      "key": "lightquaternarymagentaBlack",
+      "kind": "sample",
+      "value": [0.145098, 0.035294, 0.090196, 1.0]
+    },
+    {
+      "key": "lightquaternarygreenWhite",
+      "kind": "sample",
+      "value": [0.839216, 0.917647, 0.854902, 1.0]
+    },
+    {
+      "key": "lightquaternarygreenBlack",
+      "kind": "sample",
+      "value": [0.019608, 0.098039, 0.035294, 1.0]
+    },
+    {
+      "key": "lightquaternaryhalfWhite",
+      "kind": "sample",
+      "value": [0.929412, 0.945098, 0.992157, 1.0]
+    },
+    {
+      "key": "lightquaternaryhalfBlack",
+      "kind": "sample",
+      "value": [0.019608, 0.035294, 0.082353, 1.0]
+    },
+    {
+      "key": "lightquinarymagentaWhite",
+      "kind": "sample",
+      "value": [0.964706, 0.854902, 0.909804, 1.0]
+    },
+    {
+      "key": "lightquinarymagentaBlack",
+      "kind": "sample",
+      "value": [0.145098, 0.035294, 0.090196, 1.0]
+    },
+    {
+      "key": "lightquinarygreenWhite",
+      "kind": "sample",
+      "value": [0.839216, 0.917647, 0.854902, 1.0]
+    },
+    {
+      "key": "lightquinarygreenBlack",
+      "kind": "sample",
+      "value": [0.019608, 0.098039, 0.035294, 1.0]
+    },
+    {
+      "key": "lightquinaryhalfWhite",
+      "kind": "sample",
+      "value": [0.929412, 0.945098, 0.992157, 1.0]
+    },
+    {
+      "key": "lightquinaryhalfBlack",
+      "kind": "sample",
+      "value": [0.019608, 0.035294, 0.082353, 1.0]
+    },
+    {
+      "key": "darktertiarymagentaWhite",
+      "kind": "sample",
+      "value": [0.94902, 0.8, 0.87451, 1.0]
+    },
+    {
+      "key": "darktertiarymagentaBlack",
+      "kind": "sample",
+      "value": [0.2, 0.05098, 0.12549, 1.0]
+    },
+    {
+      "key": "darktertiarygreenWhite",
+      "kind": "sample",
+      "value": [0.776471, 0.886275, 0.8, 1.0]
+    },
+    {
+      "key": "darktertiarygreenBlack",
+      "kind": "sample",
+      "value": [0.023529, 0.137255, 0.05098, 1.0]
+    },
+    {
+      "key": "darktertiaryhalfWhite",
+      "kind": "sample",
+      "value": [0.898039, 0.92549, 0.988235, 1.0]
+    },
+    {
+      "key": "darktertiaryhalfBlack",
+      "kind": "sample",
+      "value": [0.023529, 0.05098, 0.113725, 1.0]
+    },
+    {
+      "key": "darkquaternarymagentaWhite",
+      "kind": "sample",
+      "value": [0.964706, 0.854902, 0.909804, 1.0]
+    },
+    {
+      "key": "darkquaternarymagentaBlack",
+      "kind": "sample",
+      "value": [0.145098, 0.035294, 0.090196, 1.0]
+    },
+    {
+      "key": "darkquaternarygreenWhite",
+      "kind": "sample",
+      "value": [0.839216, 0.917647, 0.854902, 1.0]
+    },
+    {
+      "key": "darkquaternarygreenBlack",
+      "kind": "sample",
+      "value": [0.019608, 0.098039, 0.035294, 1.0]
+    },
+    {
+      "key": "darkquaternaryhalfWhite",
+      "kind": "sample",
+      "value": [0.929412, 0.945098, 0.992157, 1.0]
+    },
+    {
+      "key": "darkquaternaryhalfBlack",
+      "kind": "sample",
+      "value": [0.019608, 0.035294, 0.082353, 1.0]
+    },
+    {
+      "key": "darkquinarymagentaWhite",
+      "kind": "sample",
+      "value": [0.964706, 0.854902, 0.909804, 1.0]
+    },
+    {
+      "key": "darkquinarymagentaBlack",
+      "kind": "sample",
+      "value": [0.145098, 0.035294, 0.090196, 1.0]
+    },
+    {
+      "key": "darkquinarygreenWhite",
+      "kind": "sample",
+      "value": [0.839216, 0.917647, 0.854902, 1.0]
+    },
+    {
+      "key": "darkquinarygreenBlack",
+      "kind": "sample",
+      "value": [0.019608, 0.098039, 0.035294, 1.0]
+    },
+    {
+      "key": "darkquinaryhalfWhite",
+      "kind": "sample",
+      "value": [0.929412, 0.945098, 0.992157, 1.0]
+    },
+    {
+      "key": "darkquinaryhalfBlack",
+      "kind": "sample",
+      "value": [0.019608, 0.035294, 0.082353, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f87450a51c9a1b70a4e9a949d7195cf37a5fa826b903fe6717f5ac3862a3a61"
+}

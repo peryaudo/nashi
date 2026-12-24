@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Tint/secondary_over_color",
+  "records": [
+    {
+      "key": "lightmagentaWhite",
+      "kind": "sample",
+      "value": [0.898039, 0.6, 0.74902, 1.0]
+    },
+    {
+      "key": "lightmagentaBlack",
+      "kind": "sample",
+      "value": [0.4, 0.098039, 0.25098, 1.0]
+    },
+    {
+      "key": "lightgreenWhite",
+      "kind": "sample",
+      "value": [0.54902, 0.776471, 0.6, 1.0]
+    },
+    {
+      "key": "lightgreenBlack",
+      "kind": "sample",
+      "value": [0.05098, 0.27451, 0.098039, 1.0]
+    },
+    {
+      "key": "lighthalfWhite",
+      "kind": "sample",
+      "value": [0.8, 0.85098, 0.976471, 1.0]
+    },
+    {
+      "key": "lighthalfBlack",
+      "kind": "sample",
+      "value": [0.05098, 0.098039, 0.223529, 1.0]
+    },
+    {
+      "key": "darkmagentaWhite",
+      "kind": "sample",
+      "value": [0.898039, 0.6, 0.74902, 1.0]
+    },
+    {
+      "key": "darkmagentaBlack",
+      "kind": "sample",
+      "value": [0.4, 0.098039, 0.25098, 1.0]
+    },
+    {
+      "key": "darkgreenWhite",
+      "kind": "sample",
+      "value": [0.54902, 0.776471, 0.6, 1.0]
+    },
+    {
+      "key": "darkgreenBlack",
+      "kind": "sample",
+      "value": [0.05098, 0.27451, 0.098039, 1.0]
+    },
+    {
+      "key": "darkhalfWhite",
+      "kind": "sample",
+      "value": [0.8, 0.85098, 0.976471, 1.0]
+    },
+    {
+      "key": "darkhalfBlack",
+      "kind": "sample",
+      "value": [0.05098, 0.098039, 0.223529, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b8cdf29fa4d85fbb8fb164b4390601c5f9daed9fe4a34cdfad2fa479d9f4176"
+}
