@@ -23,6 +23,7 @@ open class DCAppAttestService: NSObject {
 
     open class var shared: DCAppAttestService { sharedService }
 
+    // False on a simulator: docs/spec/DeviceCheck/AppAttest.md, U1.
     open var isSupported: Bool { false }
 
     open func generateKey(completionHandler: @escaping @Sendable (String?, (any Error)?) -> Void) {
@@ -57,6 +58,7 @@ open class DCDevice: NSObject {
 
     open class var current: DCDevice { currentDevice }
 
+    // False on a simulator: docs/spec/DeviceCheck/AppAttest.md, U1.
     open var isSupported: Bool { false }
 
     open func generateToken(completionHandler completion: @escaping @Sendable (Data?, (any Error)?) -> Void) {
@@ -94,7 +96,9 @@ public struct DCError: CustomNSError, Hashable, Sendable {
     public var code: DCError.Code { DCErrorCode(rawValue: _nsError.code)! }
     public var errorCode: Int { _nsError.code }
     public var userInfo: [String: Any] { _nsError.userInfo }
-    public var errorUserInfo: [String: Any] { userInfo }
+
+    /// The value is its NSError, user info and all, where an error is made one.
+    public func _getEmbeddedNSError() -> AnyObject? { _nsError }
 }
 
 // Swift's cast between an error and DCError goes through the Objective-C bridge.
