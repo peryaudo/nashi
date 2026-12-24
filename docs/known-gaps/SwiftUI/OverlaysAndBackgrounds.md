@@ -15,7 +15,7 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 ## Styles and shapes
 
 - Materials, image paints and the other styles that are not declared. Gradients and `AnyShapeStyle` are declared and covered by [Gradients](Gradients.md), with its gaps.
-- `.primary` and `.secondary` in the places the memo lists under "Not probed": they trap.
+- `.primary` and `.secondary` in the places the memo lists under "Not probed", and `.tertiary`, `.quaternary` and `.quinary` as the style of a layer: they trap.
 - `Circle`, `Capsule`, `Ellipse` and `stroke(lineWidth:)`, which the pages use in examples (see [Shapes](Shapes.md)).
 
 ## Not observed

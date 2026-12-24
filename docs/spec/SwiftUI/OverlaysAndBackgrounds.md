@@ -163,4 +163,5 @@ steps past one of them); the statements below rest on samples away from an edge 
   to sample from.
 - A hierarchical style layer in the label of a disabled button, of a button under `tint` or under `foregroundStyle`, or in a list's header under `foregroundStyle`: the target traps. A sample of each
   level in each place would settle them.
+- `.tertiary`, `.quaternary` and `.quinary` as the style of a layer, and `.primary` or `.secondary` under a gradient or under a level of a color: the target traps. A sample of each would settle them.
 - The default background in a sheet, where `systemBackground` may be elevated; a style layer on a view inside a scroll view that touches the safe area (S4).

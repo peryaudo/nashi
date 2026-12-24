@@ -34,12 +34,12 @@ public extension View {
 /// The style of the forms that take none (D10, D15).
 private struct DefaultBackgroundStyle: ShapeStyle {}
 
-/// The color a layer draws in a style; nil for a style that has no drawing.
+/// The color a layer draws in a plain color style; nil for a gradient, an erased or an unknown style.
 private func layerColor(_ style: some ShapeStyle, _ environment: EnvironmentValues) -> Color? {
     if let color = Color(style: style) { return color }
     if style is DefaultBackgroundStyle { return Color(.systemBackground) }
     // What a level is in a dark bar is not known.
-    guard let style = style as? HierarchicalShapeStyle, !environment[DarkBarItemKey.self] else { return nil }
+    guard let style = style as? HierarchicalShapeStyle, style.level < 2, !environment[DarkBarItemKey.self] else { return nil }
     let header = environment[ListHeaderKey.self]
     let base: UIColor
     if environment.isButtonLabel {
@@ -54,6 +54,7 @@ private func layerColor(_ style: some ShapeStyle, _ environment: EnvironmentValu
             let labels: [UIColor] = [.label, .secondaryLabel, .tertiaryLabel]
             return Color(labels[style.level + (header ? 1 : 0)])
         case let .color(color): base = color.uiColor
+        case .gradient, .faded: return nil
         }
         guard !header else { return nil }
     }
@@ -128,8 +129,7 @@ internal nonisolated struct StyleLayoutView<Content: View, Style: ShapeStyle>: V
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         guard let color = layerColor(style, environment) else {
-            if inFront { nashiUnimplemented("View.overlay(_:ignoresSafeAreaEdges:)") }
-            nashiUnimplemented("View.background(_:ignoresSafeAreaEdges:)")
+            return styledLayout(engine: engine, node: node, environment: environment, revision: revision)
         }
         return LayeredLayoutView(content: content, background: color.ignoresSafeArea(edges: edges), alignment: .center, inFront: inFront)
             .layout(engine: engine, node: node, environment: environment, revision: revision)
@@ -146,7 +146,7 @@ private nonisolated struct ShapeLayer<S: Shape, Style: ShapeStyle>: View, Layout
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let paint = layerColor(style, environment).map {
             ShapePaint(operation: .fill(fill), color: environment.resolved($0.uiColor))
-        }
+        } ?? shapePaint(style, operation: .fill(fill), environment: environment)
         return shapeLayout(shape, engine: engine, node: node, environment: environment, revision: revision, paint: paint, api: api)
     }
 }
