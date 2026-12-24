@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/ObservableEnvironment/required_object_held_back",
+  "records": [
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "owner": ["false"]
+      }
+    },
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": {
+        "holder": ["evaluated"],
+        "owner": ["false", "true"]
+      }
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": {
+        "holder": ["evaluated"],
+        "owner": ["false", "true"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e4933c7aa1dcadcd28f3d1369d22ee4769d9a5bfdbd2b71bf5e41b7af0b55fd"
+}
