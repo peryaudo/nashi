@@ -6,7 +6,7 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 
 ## Members beside the goal
 
-- The default background style and what replaces it: `ShapeStyle.background`, `BackgroundStyle`, `backgroundStyle(_:)`, `EnvironmentValues.backgroundStyle`, `AnyShapeStyle`.
+- The default background style and what replaces it: `ShapeStyle.background`, `BackgroundStyle`, `backgroundStyle(_:)`, `EnvironmentValues.backgroundStyle`.
   The forms of `background` without a style are declared and use that style without naming it.
 - `containerBackground(_:for:)`, `containerBackground(for:alignment:content:)`, `ContainerBackgroundPlacement`, `EnvironmentValues.backgroundMaterial`.
 - `presentationBackground(_:)` and `presentationBackground(alignment:content:)`; `containerShape(_:)`, so a style layer is limited only by the view's bounds; `zIndex(_:)`.
@@ -14,7 +14,7 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 
 ## Styles and shapes
 
-- Materials, gradients, image paints and the other styles than a color, `.primary`, `.secondary` and the default background: they trap.
+- Materials, image paints and the other styles that are not declared. Gradients and `AnyShapeStyle` are declared and covered by [Gradients](Gradients.md), with its gaps.
 - `.primary` and `.secondary` in the places the memo lists under "Not probed": they trap.
 - `Circle`, `Capsule`, `Ellipse` and `stroke(lineWidth:)`, which the pages use in examples (see [Shapes](Shapes.md)).
 

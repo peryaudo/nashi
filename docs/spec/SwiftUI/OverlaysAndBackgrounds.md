@@ -50,7 +50,8 @@ builder as `ContentBuilder`; the declarations use `ViewBuilder`, the builder of 
 - D6. The style is anchored to the bounds of the modified view, which include padding written before the modifier [o.style] [b.style].
 - D7. It ignores the safe area insets at the edges of `ignoresSafeAreaEdges`, by default all; the empty set respects them at every edge [o.style] [b.style].
 - D8. Its extent is limited to the view's container-relative shape, which `containerShape(_:)` sets [o.style] [b.style]. That modifier is not declared.
-- D9. A style may be a color, a material, or a hierarchical style [o.style] [b.style].
+- D9. A style may be a color, a material, or a hierarchical style [o.style] [b.style]. The other declared styles, `LinearGradient`, `RadialGradient` and `AnyShapeStyle`, are those of
+  [Gradients](Gradients.md) (its D12 to D15): a layer of the style form or of a shape form draws them as that memo and its oracle answers say.
 
 ### The default background style
 
@@ -154,7 +155,9 @@ steps past one of them); the statements below rest on samples away from an edge 
 
 ## Not probed
 
-- Materials, gradients and container shapes: not declared. Animated changes of a layer.
+- Materials and container shapes: not declared. Animated changes of a layer.
+- The order of `onChange(of:)` actions written on the modified view and on a layer of the closure forms when one update changes both values: a probe with one input driving both, each action appending to one
+  journal, for `overlay` and for `background`, tells the two orders apart.
 - Taps on a layer: no probe can deliver a touch ([TouchEvents](../UIKit/TouchEvents.md)); see the table of [Appearance](Appearance.md#not-probed).
 - A hierarchical style layer in a dark navigation bar: the target traps. The only toolbar placement declared is `.automatic`, and no probe of this area has established a measured cell in a toolbar item
   to sample from.
