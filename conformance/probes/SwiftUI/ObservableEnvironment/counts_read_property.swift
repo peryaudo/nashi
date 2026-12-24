@@ -108,6 +108,25 @@ private struct Redirected: View {
     }
 }
 
+@Observable private final class Trio {
+    var a = "a"
+    var b = "b"
+    var c = "c"
+}
+
+// Its own state moves it from `a` to `b` to `c`.
+private struct Stepped: View {
+    let journal: Journal
+    @Environment(Trio.self) private var trio: Trio?
+    @State private var step = 0
+    var body: some View {
+        guard let trio else { return Color.clear }
+        journal.actions["advance"] = { step += 1 }
+        journal.body("stepped", step == 0 ? trio.a : step == 1 ? trio.b : trio.c)
+        return Color.clear
+    }
+}
+
 private struct Owner: View {
     let journal: Journal
     let model: Model
@@ -128,9 +147,11 @@ func probe_SwiftUI_ObservableEnvironment_counts_read_property(_ r: Recorder) {
     let object = Model("a")
     // Its own object, so that no write comes before its switch.
     let separate = Model("s")
+    let trio = Trio()
     mount(VStack {
         Owner(journal: journal, model: object)
         Redirected(journal: journal).environment(separate)
+        Stepped(journal: journal).environment(trio)
     }, journal, r, steps: [
         ("changed", { object.name = "b" }),
         ("changedAgain", { object.name = "c" }),
@@ -144,6 +165,11 @@ func probe_SwiftUI_ObservableEnvironment_counts_read_property(_ r: Recorder) {
         ("redirected", { journal.actions["redirect"]?() }),
         ("redirectedDroppedChanged", { separate.name = "t" }),
         ("redirectedDroppedChangedAgain", { separate.name = "u" }),
-        ("redirectedTakenChanged", { separate.other = 1 })
+        ("redirectedTakenChanged", { separate.other = 1 }),
+        ("steppedSecond", { journal.actions["advance"]?() }),
+        ("steppedThird", { journal.actions["advance"]?() }),
+        ("middleReadChanged", { trio.b = "b2" }),
+        ("firstReadChanged", { trio.a = "a2" }),
+        ("latestReadChanged", { trio.c = "c2" })
     ])
 }
