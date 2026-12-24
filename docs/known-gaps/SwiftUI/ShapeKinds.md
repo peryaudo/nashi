@@ -26,10 +26,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ShapeKinds.md)
 
 ## Public probes left failing
 
-- `update_uneven_radius`: waits for `ObservedObject` (with `ObservableObject` as a source of changes), a type of another area that the target does not declare ([ViewCore](ViewCore.md)).
-- `stroked_style_circle_path`: under the even-odd rule the oracle does not contain (82, 37) and (87, 37), which lie at the height of the outline's seam; the target does. Winding, bounds and the
-  other points agree. The probe does not record the elements, so the outline that gives this is not known.
-- `pixels_button_label`, `pixels_dash_start_circle`, `pixels_dash_start_shapes`, `pixels_fill_style`, `pixels_inset_fill`, `pixels_right_to_left`, `pixels_shape_fills`, `pixels_stroke_border_circle`,
-  `pixels_stroke_border_plain`, `pixels_stroke_border_shapes`, `pixels_stroke_border_style`, `pixels_stroke_width`, `pixels_stroked_style`: samples on or beside an edge differ. Some goldens there
-  are darker than the ink itself, an overshoot that the path's coverage cannot give. It is taken to come from the oracle's reduction from three pixels a point to one; the target's `drawHierarchy`
-  reduces by another filter.
+- `nan_input_stroked`, `infinite_input_stroked`: the outline of `stroke(style:)` for NaN points or a line width that is not finite. Core Graphics' stroker on the target gives other elements
+  ([Stroke](../../spec/CoreGraphics/Stroke.md) does not cover non-finite input), so `stroke(style:)` traps with its name. The empty paths and the infinite radius of these probes are handled.
+- `pixels_dash_start_circle`: one sample lies at the end of a dash along the circle, which the oracle covers about three quarters and the target not at all. Where a dash ends along a curve is
+  not established by any golden.

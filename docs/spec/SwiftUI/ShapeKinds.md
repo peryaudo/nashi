@@ -97,20 +97,23 @@ Each answer names its public probes.
 
 U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](../../known-gaps/SwiftUI/ShapeKinds.md) for those the target does not match.
 
-## Unspecified: asked, awaiting the oracle
+## Unspecified: the second round
 
-- U14. NaN and infinite rectangle coordinates and sizes, corner radii and line widths: what `path(in:)` of each shape and of `stroke(style:)` returns (`nan_input_paths`,
-  `infinite_input_paths`, `nan_input_stroked`, `infinite_input_stroked`).
-- U15. A negative `strokeBorder` width: what is drawn (`pixels_stroke_border_negative`).
-- U16. An inset of an uneven rectangle whose radius exceeds its sides: whether the given or the limited radius is reduced (`uneven_inset_oversized`).
-- U13 further: an ellipse path's top and bottom outline points (`ellipse_path_containment`); the elements of a stroked circle beside its even-odd containment
-  (`stroked_style_circle_path`).
+- U13. An ellipse path does not contain its outline at the top and bottom either (`ellipse_path_containment`). `stroke(style:)` of a circle gives an outer and an inner contour of four curves
+  each. Its containment counts both curves that meet at the height of the point, so that under the even-odd rule two points of the ring at the height of the contours' ends are outside and two points
+  one below are inside (`stroked_style_circle_path`). Nashi applies this to the outlines of `stroke(style:)` alone.
+- U14. With a coordinate or size that is not finite, `path(in:)` carries it through the arithmetic. An infinite origin and an infinite width of a circle give an empty path. A NaN width places
+  the far side of a capsule or uneven rectangle at the near one and limits no radius; a NaN radius stays NaN, and the points at no distance from a corner stay on it. A capsule or uneven path that
+  starts at a point that is not finite has no `currentPoint` (`nan_input_paths`, `infinite_input_paths`). The stroked outline of an empty path is empty, and an infinite radius is limited before
+  it is stroked (`infinite_input_stroked`). The outlines the oracle records for NaN points and for a width that is not finite (`nan_input_stroked`, `infinite_input_stroked`) are not
+  reproduced; Nashi stops with a diagnostic.
+- U15. A negative `strokeBorder` width draws nothing (`pixels_stroke_border_negative`).
+- U16. An inset of an uneven rectangle reduces the given radius, then limits it (`uneven_inset_oversized`).
 
 ## Not probed
 
 - The child evaluation counts after a state change for these shapes are outside the goal.
-- Non-finite input. A null rectangle gives an empty path. A NaN corner radius counts as 0 and an infinite one is limited as a large one. A non-finite or negative width or a non-finite miter limit in
-  `stroke(style:)` stops with a diagnostic, as drawing a non-finite path does. Would settle: `path(in:)` of each shape and of its stroked outline for NaN and infinite coordinates, radii and widths.
-- Negative widths of `strokeBorder` draw nothing, as of `stroke(_:lineWidth:)`. Would settle: its pixels for width -10.
-- Uneven radii above the sides under an inset: the target reduces the given radius and then limits it. Would settle: `inset(by: 10).path(in:)` with a radius of 200.
-- The ellipse's outline at its top and bottom: excluded as at the ends. Would settle: `contains` of (60, 20) and (60, 80) for `Path(ellipseIn: CGRect(x: 10, y: 20, width: 100, height: 60))`.
+- A null rectangle gives an empty path for the shapes; only `Path(ellipseIn:)` is recorded.
+- A NaN height, and a NaN size of one side with a finite radius on the adjacent corner. Would settle: `path(in:)` with a NaN height and with two adjacent radii, one NaN.
+- A non-finite miter limit stops with a diagnostic. Would settle: the outline for a NaN miter limit.
+- Containment at the height of a joint for paths other than a stroked circle. Would settle: `contains` at the height of the side joints of a stroked rectangle and of a path built from curves.

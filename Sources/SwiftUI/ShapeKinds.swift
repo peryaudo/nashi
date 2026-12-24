@@ -55,7 +55,15 @@ extension Circle: SizedShape {
     public nonisolated func path(in rect: CGRect) -> Path {
         let radius = min(rect.width, rect.height) / 2
         // A rectangle without width or height gives its own path (capsule_path_degenerate).
-        guard radius != 0, !rect.isNull else { return Path(rect) }
+        guard !rect.isNull else { return Path() }
+        guard radius != 0 else { return Path(rect) }
+        // With a coordinate that is not finite the corners are laid out one by one (*_input_paths).
+        if ![rect.origin.x, rect.origin.y, rect.width, rect.height].allSatisfy(\.isFinite) {
+            let each = rect.width.isNaN || rect.height.isNaN ? .nan : radius
+            return unevenPath(in: rect, radii: RectangleCornerRadii(topLeading: each, bottomLeading: each,
+                                                                    bottomTrailing: each, topTrailing: each),
+                              style: style, representation: .rounded)
+        }
         var path = RoundedRectangle(cornerRadius: radius, style: style).path(in: rect)
         path.roundedBounds = rect
         return path
@@ -127,53 +135,83 @@ private nonisolated struct InsetUneven: InsettableShape {
 }
 
 /// The corners run bottom trailing, bottom leading, top leading, top trailing (uneven_path_*).
-private nonisolated func unevenPath(in rect: CGRect, radii: RectangleCornerRadii, style: RoundedCornerStyle) -> Path {
+/// A width or height that is NaN places the far edge at the near one and limits no radius, and a
+/// radius that is NaN stays so (nan_input_paths). An infinite radius is limited as a large one.
+private nonisolated func unevenPath(in rect: CGRect, radii: RectangleCornerRadii, style: RoundedCornerStyle,
+                                    representation: Path.Representation = .elements) -> Path {
     guard !rect.isNull else { return Path() }
-    let width = rect.width, height = rect.height
-    let largest = min(width, height)
+    let width = rect.width.isNaN ? .infinity : rect.width, height = rect.height.isNaN ? .infinity : rect.height
+    let minX = rect.minX, minY = rect.minY
+    let maxX = rect.width.isNaN ? minX : rect.maxX, maxY = rect.height.isNaN ? minY : rect.maxY
+    let largest = CGFloat.minimum(width, height)
     let given = [radii.bottomTrailing, radii.bottomLeading, radii.topLeading, radii.topTrailing]
-        .map { min(max(0, $0), largest) }
+        .map { $0.isNaN ? $0 : min(max(0, $0), largest) }
     // Corner `index ^ 1` shares a horizontal side with it, corner `3 - index` a vertical one.
     let used = given.indices.map { index in
-        min(given[index],
-            max(width - given[index ^ 1], width / 2),
-            max(height - given[3 - index], height / 2))
+        given[index].isNaN ? given[index] :
+            min(given[index],
+                CGFloat.maximum(width - given[index ^ 1], width / 2),
+                CGFloat.maximum(height - given[3 - index], height / 2))
     }
+    let corners = [CGPoint(x: maxX, y: maxY), CGPoint(x: minX, y: maxY),
+                   CGPoint(x: minX, y: minY), CGPoint(x: maxX, y: minY)]
     var path = Path()
     if used.allSatisfy({ $0 == 0 }) {
-        path.move(to: CGPoint(x: rect.maxX, y: rect.midY))
-        for corner in [CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY),
-                       CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY)] {
-            path.elements.append(.line(to: corner))
-        }
+        path.elements.append(.move(to: CGPoint(x: maxX, y: (minY + maxY) / 2)))
+        path.elements += corners.map { .line(to: $0) }
     } else {
-        path.move(to: CGPoint(x: rect.maxX, y: (rect.minY + used[3] + rect.maxY - used[0]) / 2))
-        let corners = [CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY),
-                       CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY)]
-        let curves = style == .continuous ? 3 : 1
+        path.elements.append(.move(to: CGPoint(x: maxX, y: (minY + used[3] + maxY - used[0]) / 2)))
         for (index, corner) in corners.enumerated() {
-            let radius = used[index]
-            guard radius > 0 else {
-                path.elements.append(.line(to: corner))
-                path.elements += Array(repeating: .curve(to: corner, control1: corner, control2: corner), count: curves)
-                continue
+            // Each side is shared in proportion to its two radii.
+            func share(_ side: CGFloat, _ neighbor: CGFloat) -> CGFloat {
+                let radius = used[index]
+                let part = side * radius / (radius + (neighbor.isNaN ? 0 : neighbor))
+                // More than any corner takes, where the side does not limit it.
+                return part.isFinite ? part : 2 * radius
             }
-            // Each side is shared in proportion to its two radii. The corner is that of a rounded
-            // rectangle whose half sides are these shares.
-            let across = width * radius / (radius + used[index ^ 1])
-            let down = height * radius / (radius + used[3 - index])
-            let around = CGRect(x: index == 0 || index == 3 ? corner.x - 2 * across : corner.x,
-                                y: index < 2 ? corner.y - 2 * down : corner.y,
-                                width: 2 * across, height: 2 * down)
-            var rounded = Path()
-            rounded.addRoundedRect(in: around, cornerSize: CGSize(width: radius, height: radius), style: style)
-            let first = 1 + index * (curves + 1)
-            path.elements += rounded.elements[first...(first + curves)]
+            let points = cornerOffsets(radius: used[index], across: share(width, used[index ^ 1]),
+                                       down: share(height, used[3 - index]), fromVertical: index % 2 == 0, style: style)
+                .map { offset in
+                    CGPoint(x: corner.x + (index == 0 || index == 3 ? -offset.x : offset.x),
+                            y: corner.y + (index < 2 ? -offset.y : offset.y))
+                }
+            path.elements.append(.line(to: points[0]))
+            for i in stride(from: 1, to: points.count, by: 3) {
+                path.elements.append(.curve(to: points[i + 2], control1: points[i], control2: points[i + 1]))
+            }
         }
     }
     path.closeKind()
+    path.representation = representation
     path.roundedBounds = rect
     return path
+}
+
+/// The points of one corner as distances from it, along the horizontal and the vertical side. They
+/// are those of the top leading corner of a rounded rectangle whose half sides are the two shares.
+/// A corner that runs from the horizontal side first has the two distances exchanged.
+private nonisolated func cornerOffsets(radius: CGFloat, across: CGFloat, down: CGFloat, fromVertical: Bool,
+                                       style: RoundedCornerStyle) -> [CGPoint] {
+    let curves = style == .continuous ? 3 : 1
+    guard radius != 0 else { return Array(repeating: .zero, count: 1 + 3 * curves) }
+    let size = radius.isNaN ? 1 : radius
+    let first = radius.isNaN ? 2 : fromVertical ? across : down
+    let second = radius.isNaN ? 2 : fromVertical ? down : across
+    var rounded = Path()
+    rounded.addRoundedRect(in: CGRect(x: 0, y: 0, width: 2 * first, height: 2 * second),
+                           cornerSize: CGSize(width: size, height: size), style: style)
+    let start = 1 + 2 * (curves + 1)
+    let points = rounded.elements[start...(start + curves)].flatMap { element -> [CGPoint] in
+        switch element {
+        case .line(let p): [p]
+        case .curve(let p, let a, let b): [a, b, p]
+        default: []
+        }
+    }
+    return points.map { point in
+        let offset = radius.isNaN ? CGPoint(x: point.x == 0 ? 0 : CGFloat.nan, y: point.y == 0 ? 0 : CGFloat.nan) : point
+        return fromVertical ? offset : CGPoint(x: offset.y, y: offset.x)
+    }
 }
 
 extension Path {
@@ -185,13 +223,60 @@ extension Path {
 }
 
 extension Path {
-    /// An ellipse does not contain its outline (ellipse_path_containment).
-    var ellipseContainment: ((CGPoint) -> Bool)? {
-        guard representation == .ellipse, let rect = roundedBounds else { return nil }
-        return { point in
+    /// A rounded corner's path that starts at no finite point has no current point (*_input_paths).
+    var startsNowhere: Bool {
+        guard roundedBounds != nil, representation != .ellipse, case .move(let p) = elements.first else { return false }
+        return !(p.x.isFinite && p.y.isFinite)
+    }
+
+    /// The containment of the paths that do not answer as their elements alone would.
+    func kindContainment(_ point: CGPoint, evenOdd: Bool) -> Bool? {
+        switch representation {
+        case .ellipse:
+            // An ellipse does not contain its outline (ellipse_path_containment).
+            guard let rect = roundedBounds else { return nil }
             let x = (point.x - rect.midX) / (rect.width / 2), y = (point.y - rect.midY) / (rect.height / 2)
             return x * x + y * y < 1
+        case .stroked:
+            // A stroked outline counts an edge at both its ends (stroked_style_circle_path).
+            var start = CGPoint.zero, current = CGPoint.zero, winding = 0
+            func edge(to end: CGPoint) {
+                let a = current, b = end
+                current = end
+                guard a.y != b.y, point.y >= min(a.y, b.y), point.y <= max(a.y, b.y),
+                      a.x + (b.x - a.x) * (point.y - a.y) / (b.y - a.y) > point.x else { return }
+                winding += a.y < b.y ? 1 : -1
+            }
+            cgPathElements.flattened(threshold: 0.001).applyWithBlock { pointer in
+                switch pointer.pointee.type {
+                case .moveToPoint:
+                    edge(to: start)
+                    current = pointer.pointee.points[0]
+                    start = current
+                case .addLineToPoint: edge(to: pointer.pointee.points[0])
+                case .closeSubpath: edge(to: start)
+                default: break
+                }
+            }
+            edge(to: start)
+            return evenOdd ? winding % 2 != 0 : winding != 0
+        default:
+            return nil
         }
+    }
+
+    fileprivate var cgPathElements: CGMutablePath {
+        let path = CGMutablePath()
+        for element in elements {
+            switch element {
+            case .move(let p): path.move(to: p)
+            case .line(let p): path.addLine(to: p)
+            case .quadCurve(let p, let c): path.addQuadCurve(to: p, control: c)
+            case .curve(let p, let a, let b): path.addCurve(to: p, control1: a, control2: b)
+            case .closeSubpath: path.closeSubpath()
+            }
+        }
+        return path
     }
 }
 
@@ -227,25 +312,37 @@ extension CGContext {
     }
 }
 
+extension CGPath {
+    fileprivate var hasFinitePoints: Bool {
+        var finite = true
+        applyWithBlock { pointer in
+            let count = switch pointer.pointee.type {
+            case .moveToPoint, .addLineToPoint: 1
+            case .addQuadCurveToPoint: 2
+            case .addCurveToPoint: 3
+            default: 0
+            }
+            for index in 0..<count where !(pointer.pointee.points[index].x.isFinite && pointer.pointee.points[index].y.isFinite) {
+                finite = false
+            }
+        }
+        return finite
+    }
+}
+
 /// The outline of a stroked shape, which `stroke(style:)` gives.
 private nonisolated struct StrokedShape<Base: Shape>: SizedShape {
     let shape: Base
     let style: StrokeStyle
     var viewSizing: (@MainActor (CGSize) -> CGSize)? { (shape as? any SizedShape)?.viewSizing }
     func path(in rect: CGRect) -> Path {
-        guard style.lineWidth.isFinite, style.lineWidth >= 0, style.miterLimit.isFinite else {
+        let path = shape.path(in: rect)
+        // The outline of a path or width that is not finite is not Core Graphics' stroker's.
+        let finite = path.cgPathElements.hasFinitePoints && style.lineWidth.isFinite
+        guard path.isEmpty || finite && style.lineWidth >= 0 && style.miterLimit.isFinite else {
             nashiUnimplemented("Shape.stroke(style:)")
         }
-        let source = CGMutablePath()
-        shape.path(in: rect).forEach { element in
-            switch element {
-            case .move(let p): source.move(to: p)
-            case .line(let p): source.addLine(to: p)
-            case .quadCurve(let p, let c): source.addQuadCurve(to: p, control: c)
-            case .curve(let p, let a, let b): source.addCurve(to: p, control1: a, control2: b)
-            case .closeSubpath: source.closeSubpath()
-            }
-        }
+        let source = path.cgPathElements
         let dashed = style.dash.isEmpty ? source : source.copy(dashingWithPhase: style.dashPhase, lengths: style.dash)
         let outline = dashed.copy(strokingWithWidth: style.lineWidth, lineCap: style.lineCap,
                                   lineJoin: style.lineJoin, miterLimit: style.miterLimit)
@@ -262,7 +359,7 @@ private nonisolated struct StrokedShape<Base: Shape>: SizedShape {
             @unknown default: nashiUnimplemented("Shape.stroke(style:)")
             }
         }
-        if !result.elements.isEmpty { result.representation = .elements }
+        if !result.elements.isEmpty { result.representation = .stroked }
         return result
     }
 }
