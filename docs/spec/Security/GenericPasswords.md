@@ -260,7 +260,8 @@ Each choice below holds until the named inputs are recorded.
 - An add with a match limit and several return keys: as with one.
 - An empty second dictionary changes no date.
 - Return keys with a number limit above 1, other than the sets of `match_all_with_data`: as with all.
-- A search for data alone, with all or a number above 1, where no item it takes has data: an empty array. A
-  search of such items with all, -1 and 2 would settle it.
+- A search for data alone, with all or a number above 1, where no item it takes has data: status 0 and an empty
+  array. `match_all_with_data` asks it (`none_data_*`, `late_data_two`); the oracle has not answered those records
+  yet.
 - The classes `inet`, `apls`, `cert`, `keys` and `idnt`, the deprecated accessibility values, and every attribute or
   `m_`, `u_` or `v_` key that the area does not declare: they trap, naming the function and the key.

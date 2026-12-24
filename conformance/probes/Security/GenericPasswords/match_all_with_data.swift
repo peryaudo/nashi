@@ -132,4 +132,21 @@ func probe_Security_GenericPasswords_match_all_with_data(_ r: Recorder) {
         }
         wipe([u])
     }
+    // A search for data alone where no item it takes has data: none of the items has data, or the
+    // first two in search order, "lacks" and "kept", have none and the third, "with", has.
+    let none = "probe.match_all_with_data.none"
+    wipe([none])
+    r.record("none_add_lacks", add(item([svc: none, acct: "lacks"])))
+    r.record("none_add_kept", add(item([svc: none, acct: "kept"])))
+    for (limitName, count) in limits {
+        r.record("none_data_" + limitName, copy(item([svc: none, limit: count, retData: true])))
+    }
+    wipe([none])
+    let late = "probe.match_all_with_data.late"
+    wipe([late])
+    r.record("late_add_with", add(item([svc: late, acct: "with", val: bytes("1")])))
+    r.record("late_add_lacks", add(item([svc: late, acct: "lacks"])))
+    r.record("late_add_kept", add(item([svc: late, acct: "kept"])))
+    r.record("late_data_two", copy(item([svc: late, limit: 2, retData: true])))
+    wipe([late])
 }

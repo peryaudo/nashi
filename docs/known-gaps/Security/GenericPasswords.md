@@ -52,8 +52,8 @@ query or second dictionary that names one of them traps.
 
 ## Open, not verified against the oracle
 
-- What a search of several items returns when one without data comes before one with data, under the return keys that
-  ask for data. `match_all_with_data` records it; the oracle has not answered those records yet.
+- What a search for data alone returns, with all or a number above 1, when no item it takes has data.
+  `match_all_with_data` records it; the oracle has not answered those records yet.
 
 ## Probes left failing
 
