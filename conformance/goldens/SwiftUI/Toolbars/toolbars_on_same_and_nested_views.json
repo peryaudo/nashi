@@ -39,9 +39,134 @@
       "key": "mountedNavigationBarHidden",
       "kind": "value",
       "value": [false]
+    },
+    {
+      "key": "siblingsFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 362.0],
+        "contentSecond": [0.0, 478.0, 402.0, 362.0],
+        "lower": [347.0, 74.0, 34.0, 20.0],
+        "upper": [300.0, 74.0, 24.0, 20.0]
+      }
+    },
+    {
+      "key": "siblingsOrder",
+      "kind": "value",
+      "value": ["upper", "lower"]
+    },
+    {
+      "key": "siblingsContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 0.0, 0.0],
+        "contentSecond": [0.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "siblingsBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "siblingsBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "siblingsNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "threeSiblingsFrames",
+      "kind": "geometry",
+      "value": {
+        "bottom": [346.0, 74.0, 36.0, 20.0],
+        "content": [0.0, 116.0, 402.0, 241.333333],
+        "contentSecond": [0.0, 357.333333, 402.0, 241.333333],
+        "contentThird": [0.0, 598.666667, 402.0, 241.333333],
+        "middle": [298.0, 74.0, 28.0, 20.0],
+        "top": [250.0, 74.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "threeSiblingsOrder",
+      "kind": "value",
+      "value": ["top", "middle", "bottom"]
+    },
+    {
+      "key": "threeSiblingsContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 0.0, 0.0],
+        "contentSecond": [0.0, 0.0, 0.0, 0.0],
+        "contentThird": [0.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "threeSiblingsBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "threeSiblingsBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "threeSiblingsNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "siblingsUnderParentFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 362.0],
+        "contentSecond": [0.0, 478.0, 402.0, 362.0],
+        "lowerInner": [351.0, 74.0, 26.0, 20.0],
+        "lowerOuter": [296.0, 74.0, 32.0, 20.0],
+        "parent": [188.0, 74.0, 38.0, 20.0],
+        "upper": [250.0, 74.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "siblingsUnderParentOrder",
+      "kind": "value",
+      "value": ["parent", "upper", "lowerOuter", "lowerInner"]
+    },
+    {
+      "key": "siblingsUnderParentContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 0.0, 0.0],
+        "contentSecond": [0.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "siblingsUnderParentBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "siblingsUnderParentBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "siblingsUnderParentNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c0e667f9dcb4594143fe891691427222040c78249156dc6a2b9970e9c39c58ef"
+  "source_sha256": "f5e64833e95b3f2cb0dbb03dec3bd73a6d705f3912ea863e8baafd390bf56081"
 }
