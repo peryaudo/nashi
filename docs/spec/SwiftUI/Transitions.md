@@ -85,6 +85,31 @@ geometry reader may see only the final geometry. Whether `CALayer.render(in:)` s
 this way never ends, so record the end (1) with a short real animation and a wait, or at once without animation. Stay within 50 public probes: one probe holds one
 transition at all its fractions and both directions where it can.
 
+## Probes
+
+Public probes under `conformance/probes/SwiftUI/Transitions/`, by question. None has been answered yet.
+
+| Question | Probes |
+|---|---|
+| U1 | `without_animation`, `with_nil_animation`, `with_disabled_animations` |
+| U2 | `without_transition_modifier` |
+| U3 | `animation_on_container`, `animation_inside_branch`, `animation_over_with`, `animation_by_transaction`, `delayed_both_ways` |
+| U4 | `move_leading`, `move_trailing`, `move_top`, `move_bottom`, `move_tall_narrow`, `neighbors_over_moving_view` |
+| U5 | `slide_both_ways`, `slide_right_to_left` |
+| U6 | `push_leading`, `push_trailing`, `push_top`, `push_bottom` |
+| U7 | `scale_default`, `scale_half`, `scale_double_top_leading`, `scale_free_anchor` |
+| U8 | `combined_two_fades`, `combined_two_moves`, `combined_move_scale`, `combined_slide_opacity`, `asymmetric_nested`, `asymmetric_in_combined` |
+| U9 | `interrupt_removal_while_coming`, `interrupt_return_while_going` |
+| U10 | `callbacks_while_held` |
+| U11 | `siblings_while_going`, `neighbors_over_moving_view`, `replaced_in_stack`, `state_change_while_going` |
+| U12 | `child_transition`, `two_transitions`, `outside_padding_and_frame`, `outside_offset_and_opacity`, `opacity_over_dimmed`, `at_first_mounting` |
+| U13 | `identity_change`, `if_else_each_moving`, `replaced_in_stack`, `for_each_elements` |
+| U14 | `geometry_reader_during` |
+
+`opacity_both_ways` and `asymmetric_plain` record D3 and D9. Each probe holds its transition with the animation of "How to observe" and takes the rectangle of each flat
+color from the pixels, with the color at its middle. A tap on a leaving view (U14) is not probed, since a probe has no public way to send a touch. Of U3, the duration
+of insertion against removal is not probed. The holdout set repeats a part of these behaviors with other inputs.
+
 ## Compile probes
 
 The entries of this area name `SwiftUI/Transitions/compile_transitions`.

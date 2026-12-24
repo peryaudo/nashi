@@ -12,3 +12,8 @@ Pages under https://developer.apple.com/documentation/swiftui.
 - `ContentTransition` and `contentTransition(_:)`, `matchedGeometryEffect`, `matchedTransitionSource`, `navigationTransition`.
 - The replacement of motion by opacity under Reduce Motion (S/transitionproperties/hasmotion).
 - The animated presentation and dismissal of sheets, covers, navigation and tabs.
+
+## Not probed
+
+- Whether `task` runs during a held transition (U10): the target declares no `View.task`, so `callbacks_while_held` records `onAppear`, `onDisappear` and `onChange` only.
+- A tap on a view that is leaving (U14), and the duration of an insertion against that of a removal (U3).
