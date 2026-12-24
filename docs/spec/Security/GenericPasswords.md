@@ -201,11 +201,11 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
   of the account, as the schema's index gives it; one account under five services comes in the order of adding
   (`match_order_after_update`). `match_all_with_data`: all with return data works, which D8 says it does not; all with
   no return key gives an empty array. With all over an item with data and one without, return data gives one element,
-  attributes two, persistent reference two, reference an empty array. In that record the item with data comes first,
-  so it does not tell whether an item without data is left out of a data result, ends it, or does something else.
-  `match_all_with_data` also asks with the item without data first (`bare_first`) and between two others
-  (`bare_between`), for data alone and with each other return key, with all, -1 and 2. Those records, once the oracle
-  has answered them, are the rule; until then leaving such an item out is not verified.
+  attributes two, persistent reference two, reference an empty array. It also asks with the item without
+  data first (`bare_first`) and between two others (`bare_between`): for data alone, that item is left out
+  wherever it stands, and the items after it still come; with attributes, or data with a reference or a
+  persistent reference, it stays, without `v_Data`. A number limit counts items before any is left out: 2
+  over an item with data, one without and one with data gives one element (all and -1 give two).
 - Q10 `query_breadth`, `value_data_in_query`: a query matches on what it names; `v_Data` in a search, update or delete
   query has no effect, which D2's narrowing does not hold for.
 - Q11 `accessibility_default`, `accessibility_values`, `accessibility_mismatch`, `accessibility_unknown_string`: `ak`
@@ -259,6 +259,8 @@ Each choice below holds until the named inputs are recorded.
   `SecDbItem.c` reads it.
 - An add with a match limit and several return keys: as with one.
 - An empty second dictionary changes no date.
-- Return keys with a number limit above 1: as with all.
+- Return keys with a number limit above 1, other than the sets of `match_all_with_data`: as with all.
+- A search for data alone, with all or a number above 1, where no item it takes has data: an empty array. A
+  search of such items with all, -1 and 2 would settle it.
 - The classes `inet`, `apls`, `cert`, `keys` and `idnt`, the deprecated accessibility values, and every attribute or
   `m_`, `u_` or `v_` key that the area does not declare: they trap, naming the function and the key.

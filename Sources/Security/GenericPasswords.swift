@@ -67,6 +67,7 @@ public func SecItemCopyMatching(_ query: CFDictionary, _ result: UnsafeMutablePo
     let request: Request
     do { request = try Request(query, in: function) } catch { return error.status }
     let matches = inIndexOrder(ItemStore.items().filter(request.matches))
+    // The limit counts items; one with nothing to give is then left out of the array.
     let found: CFTypeRef?
     switch request.limit ?? .upTo(1) {
     case .upTo(let count):
