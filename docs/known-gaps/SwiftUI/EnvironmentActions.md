@@ -28,3 +28,11 @@ every other name has no declaration on the target. Pages are under https://devel
 - `PreferredColorSchemeKey`. Popovers as the enclosing presentation.
 - Reduce Motion switched on: no way to set it on the oracle from a probe, and the target has no setting for it.
 - The other accessibility values of the environment (`accessibilityReduceTransparency`, `accessibilityDifferentiateWithoutColor`, and the rest).
+
+## Probes that wait for declarations of other areas
+
+The names below are not declared on the target, so these public probes do not build there.
+
+- `motion_matches_accessibility`: `UIAccessibility.isReduceMotionEnabled`.
+- `dismiss_pushed_destination_link`: `accessibilityActivate()`, the only public way a probe has to follow a destination link.
+- `scheme_controller_override`: `UIViewController.overrideUserInterfaceStyle`.

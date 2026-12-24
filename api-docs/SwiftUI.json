@@ -36687,7 +36687,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenephase",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values",
       "membersTranscribed": true
     },
     {
@@ -36706,7 +36706,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenephase",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "ScenePhase:Equatable",
@@ -36724,7 +36724,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenephase",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "ScenePhase:Hashable",
@@ -36742,7 +36742,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenephase",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "ScenePhase:Sendable",
@@ -36760,7 +36760,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenephase",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "ScenePhase:SendableMetatype",
@@ -36778,7 +36778,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenephase",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "ScenePhase.active",
@@ -36796,7 +36796,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenephase/active",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "ScenePhase.inactive",
@@ -36814,7 +36814,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenephase/inactive",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "ScenePhase.background",
@@ -36832,7 +36832,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenephase/background",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "ScenePhase.<(_:_:)",
@@ -36851,7 +36851,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenephase",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "DismissAction",
@@ -36869,7 +36869,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/dismissaction",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_dismiss_cover",
       "membersTranscribed": true
     },
     {
@@ -36888,7 +36888,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/dismissaction",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_dismiss_cover"
     },
     {
       "name": "DismissAction:SendableMetatype",
@@ -36906,7 +36906,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/dismissaction",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_dismiss_cover"
     },
     {
       "name": "DismissAction.callAsFunction()",
@@ -36924,7 +36924,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/dismissaction/callasfunction()",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_dismiss_cover"
     },
     {
       "name": "OpenURLAction",
@@ -36942,7 +36942,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url",
       "membersTranscribed": true
     },
     {
@@ -36961,7 +36961,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "OpenURLAction:SendableMetatype",
@@ -36979,7 +36979,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "OpenURLAction.init(handler:)",
@@ -36997,7 +36997,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction/init(handler:)",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "OpenURLAction.callAsFunction(_:)",
@@ -37015,7 +37015,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction/callasfunction(_:)",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "OpenURLAction.callAsFunction(_:completion:)",
@@ -37033,7 +37033,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction/callasfunction(_:completion:)",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "OpenURLAction.Result",
@@ -37051,7 +37051,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url",
       "membersTranscribed": true
     },
     {
@@ -37070,7 +37070,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "OpenURLAction.Result:SendableMetatype",
@@ -37088,7 +37088,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "OpenURLAction.Result.handled",
@@ -37106,7 +37106,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result/handled",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "OpenURLAction.Result.discarded",
@@ -37124,7 +37124,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result/discarded",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "OpenURLAction.Result.systemAction",
@@ -37142,7 +37142,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result/systemaction",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "OpenURLAction.Result.systemAction(_:)",
@@ -37160,7 +37160,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/openurlaction/result/systemaction(_:)",
       "area": "SwiftUI/EnvironmentActions",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "EnvironmentValues.scenePhase",
@@ -37178,7 +37178,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/scenephase",
       "area": "SwiftUI/EnvironmentValues",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "EnvironmentValues.dismiss",
@@ -37196,7 +37196,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/dismiss",
       "area": "SwiftUI/EnvironmentValues",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_dismiss_cover"
     },
     {
       "name": "EnvironmentValues.openURL",
@@ -37214,7 +37214,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/openurl",
       "area": "SwiftUI/EnvironmentValues",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_open_url"
     },
     {
       "name": "EnvironmentValues.accessibilityReduceMotion",
@@ -37232,7 +37232,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion",
       "area": "SwiftUI/EnvironmentValues",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "View.preferredColorScheme(_:)",
@@ -37250,7 +37250,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/preferredcolorscheme(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_scene_values"
     },
     {
       "name": "View.fullScreenCover(isPresented:onDismiss:content:)",
@@ -37268,7 +37268,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/fullscreencover(ispresented:ondismiss:content:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/EnvironmentActions/compile_dismiss_cover"
     }
   ]
 }
