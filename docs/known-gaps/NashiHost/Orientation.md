@@ -10,11 +10,17 @@ Open, not verified against the oracle:
 - A delegate that overrides the supported orientations is observed only by the launch log of
   `Tests/OrientationApp`, not by a probe.
 - Navigation containers and SwiftUI readers are probed in one landscape side only.
+- The `localizedDescription` of the `requestGeometryUpdate` error where a mask mixes portrait with a landscape,
+  names portrait upside down or is empty. The oracle records, against a supported portrait only, a request of
+  landscape right and one of both landscapes. Not recorded: a request of `[.portrait, .landscapeRight]` against a
+  controller supporting only `.landscapeLeft`, of `.landscapeLeft` against one supporting
+  `[.portrait, .landscapeRight]`, of `.portraitUpsideDown` against `.portrait`, and of an empty mask. The target
+  traps on these. It needs further recordings.
 
 Not implemented (those declared trap with their name):
 
 - A refused geometry request whose requested or supported mask names portrait beside a landscape, portrait upside
-  down or nothing traps: the order and names in the error's description are not recorded.
+  down or nothing traps (see the open point above on the error's description).
 - The app's own list of supported orientations in its `Info.plist` is not read; that is
   `NashiHost/ListedOrientations`. A session turns by the masks of the delegate and the view controllers only, so an
   app that lists fewer orientations and has no delegate method can still turn to all of them, without a trap.

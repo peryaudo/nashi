@@ -97,8 +97,10 @@ Launch log `Tests/OrientationApp.recorded-launch.json`.
 
 ## Not probed
 
-- The refusal's description where a mask names portrait beside a landscape, portrait upside down or nothing
-  (the target traps): requests of each against a controller that supports the other would settle it.
+- The refusal's description where a mask mixes portrait with a landscape, names portrait upside down or is empty
+  (open, not verified against the oracle; the target traps). Requests that would settle it:
+  `[.portrait, .landscapeRight]` against a controller supporting only `.landscapeLeft`, `.landscapeLeft` against
+  one supporting `[.portrait, .landscapeRight]`, `.portraitUpsideDown` against `.portrait`, and an empty mask.
 - The order of the calls of a turn, and `viewSafeAreaInsetsDidChange` and the coordinator's blocks in it.
 - The size passed to a child that does not fill its parent: it is passed the parent's.
 - A sheet's dimming, corners and drawing in landscape, where it fills the window.
