@@ -76,6 +76,10 @@ declaration of the class would not compile.
 Probes use tones written by the probe or made by free tools, short (under 2 s), with known frame counts. A probe that
 waits spins the main run loop and records times in coarse steps.
 
+WAV bytes are written by each probe. The MP3 tones are sines encoded once with the LAME library (libmp3lame) of the
+development host and embedded as base64, some with and some without LAME's info tag. `deviceCurrentTime` depends on
+every connected player of the process (D12), so each probe stops or releases its players before it ends.
+
 - U1. Creation failures: missing file, empty data, text bytes, a WAV cut inside its header, a WAV cut inside its
   samples, an MP3 cut mid-frame. For each: throws or not; `NSError` domain and code.
 - U2. Hint: nil; the right UTI; the other format's UTI; an unrelated or unknown string, for WAV and MP3, by URL and

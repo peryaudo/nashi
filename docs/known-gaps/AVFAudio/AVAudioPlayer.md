@@ -3,6 +3,7 @@
 
 - Formats other than MP3 and WAV (AAC among them) are not decoded and trap by name (ADR-0313 (3)).
 - `channelAssignments` is not declared until AVFAudio/AVAudioSession declares `AVAudioSessionChannelDescription`.
+  The public probe `channel_assignments_fresh` waits for it.
 - `currentDevice` (macOS) and `intendedSpatialExperience` (visionOS) are not declared.
 - Of `AVAudioFormat` only `sampleRate`, `channelCount`, `commonFormat`, `isInterleaved`, `isStandard`, `settings` and
   the coding members are declared: no public initializer, `channelLayout`, `streamDescription`, `formatDescription`,
