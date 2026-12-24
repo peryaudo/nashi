@@ -61,16 +61,26 @@ private struct Mark {
     let center: [Double]
 }
 
-// The bar's titles, badges and images: the contents under test draw no label and no image view.
+// Two layers of a mark may stand less than a point apart: one mark, midway between them.
+// The contents under test draw no label and no image view.
 @MainActor
 private func distinct(_ marks: [Mark]) -> [Mark] {
-    var seen: Set<String> = []
-    var kept: [Mark] = []
+    var groups: [[Mark]] = []
     for mark in marks {
-        let key = mark.text + "@" + String(Int(mark.center[0].rounded())) + "," + String(Int(mark.center[1].rounded()))
-        if seen.insert(key).inserted { kept.append(mark) }
+        if let index = groups.firstIndex(where: { $0.contains { $0.text == mark.text && abs($0.center[0] - mark.center[0]) < 1 && abs($0.center[1] - mark.center[1]) < 1 } }) {
+            groups[index].append(mark)
+        } else {
+            groups.append([mark])
+        }
     }
-    return kept.sorted { ($0.center[0], $0.center[1], $0.text) < ($1.center[0], $1.center[1], $1.text) }
+    let merged = groups.map { group -> Mark in
+        let center = (0...1).map { axis -> Double in
+            let places = group.map { $0.center[axis] }
+            return (places.min()! + places.max()!) / 2
+        }
+        return Mark(text: group[0].text, center: center)
+    }
+    return merged.sorted { ($0.center[0], $0.center[1], $0.text) < ($1.center[0], $1.center[1], $1.text) }
 }
 
 @MainActor
@@ -192,6 +202,14 @@ private struct Owner<Root: View>: View {
     }
 }
 
+private struct ItemInside: View {
+    let journal: Journal
+
+    var body: some View {
+        Page(journal: journal, name: "home").tabItem { Text("Home") }.tag(2)
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TabView_old_form_tags(_ r: Recorder) {
     let journal = Journal()
@@ -220,5 +238,21 @@ func probe_SwiftUI_TabView_old_form_tags(_ r: Recorder) {
         r.record("tap0" + "Counts", journal.counts)
         recordLabels(r, "tap0", window)
         journal.actions.removeAll()
+    }
+    let inner = Journal()
+    let nested = Owner(journal: inner, selection: 1, root: { selection, revision in
+        TabView(selection: selection) {
+            Page(journal: inner, name: "one").tabItem { Text("One") }.tag(1)
+            ItemInside(journal: inner)
+        }
+    })
+    host(nested) { window, controller in
+        r.record("insideMountedEvents", inner.events)
+        recordLabels(r, "insideMounted", window)
+        inner.actions["select2"]?()
+        settle(window)
+        r.record("insideSelectedEvents", inner.events)
+        recordLabels(r, "insideSelected", window)
+        inner.actions.removeAll()
     }
 }
