@@ -10434,6 +10434,1537 @@
       "url": "https://developer.apple.com/documentation/avfaudio/avaudiosessiondeactivationoptions",
       "area": "AVFAudio/AVAudioSession",
       "compileProbe": null
+    },
+    {
+      "name": "AVAudioPlayer",
+      "kind": "class",
+      "declaration": "class AVAudioPlayer",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
+      "area": "AVFAudio/AVAudioPlayer",
+      "membersTranscribed": true
+    },
+    {
+      "name": "AVAudioPlayer:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension AVAudioPlayer : CVarArg",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension AVAudioPlayer : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension AVAudioPlayer : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioPlayer : Equatable",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioPlayer : Hashable",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension AVAudioPlayer : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioPlayer : Sendable",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension AVAudioPlayer : SendableMetatype",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.init(contentsOf:)",
+      "kind": "init",
+      "declaration": "init(contentsOf url: URL) throws",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(contentsof:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.init(contentsOf:fileTypeHint:)",
+      "kind": "init",
+      "declaration": "init(contentsOf url: URL, fileTypeHint utiString: String?) throws",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(contentsof:filetypehint:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.init(data:)",
+      "kind": "init",
+      "declaration": "init(data: Data) throws",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(data:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.init(data:fileTypeHint:)",
+      "kind": "init",
+      "declaration": "init(data: Data, fileTypeHint utiString: String?) throws",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(data:filetypehint:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.init(contentsOfURL:)",
+      "kind": "init",
+      "declaration": "init(contentsOfURL url: URL) throws",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(contentsofurl:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.init(contentsOfURL:fileTypeHint:)",
+      "kind": "init",
+      "declaration": "init(contentsOfURL url: URL, fileTypeHint utiString: String?) throws",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/init(contentsofurl:filetypehint:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.prepareToPlay()",
+      "kind": "method",
+      "declaration": "func prepareToPlay() -> Bool",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/preparetoplay()",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.play()",
+      "kind": "method",
+      "declaration": "func play() -> Bool",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/play()",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.play(atTime:)",
+      "kind": "method",
+      "declaration": "func play(atTime time: TimeInterval) -> Bool",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/play(attime:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.pause()",
+      "kind": "method",
+      "declaration": "func pause()",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/pause()",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.stop()",
+      "kind": "method",
+      "declaration": "func stop()",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/stop()",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.isPlaying",
+      "kind": "property",
+      "declaration": "var isPlaying: Bool { get }",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/isplaying",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.volume",
+      "kind": "property",
+      "declaration": "var volume: Float { get set }",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/volume",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.setVolume(_:fadeDuration:)",
+      "kind": "method",
+      "declaration": "func setVolume(_ volume: Float, fadeDuration duration: TimeInterval)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/setvolume(_:fadeduration:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.pan",
+      "kind": "property",
+      "declaration": "var pan: Float { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/pan",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.enableRate",
+      "kind": "property",
+      "declaration": "var enableRate: Bool { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/enablerate",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.rate",
+      "kind": "property",
+      "declaration": "var rate: Float { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/rate",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.numberOfLoops",
+      "kind": "property",
+      "declaration": "var numberOfLoops: Int { get set }",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/numberofloops",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.currentTime",
+      "kind": "property",
+      "declaration": "var currentTime: TimeInterval { get set }",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/currenttime",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.duration",
+      "kind": "property",
+      "declaration": "var duration: TimeInterval { get }",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/duration",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.deviceCurrentTime",
+      "kind": "property",
+      "declaration": "var deviceCurrentTime: TimeInterval { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/devicecurrenttime",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.numberOfChannels",
+      "kind": "property",
+      "declaration": "var numberOfChannels: Int { get }",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/numberofchannels",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.channelAssignments",
+      "kind": "property",
+      "declaration": "var channelAssignments: [AVAudioSessionChannelDescription]? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/channelassignments",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.isMeteringEnabled",
+      "kind": "property",
+      "declaration": "var isMeteringEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/ismeteringenabled",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.updateMeters()",
+      "kind": "method",
+      "declaration": "func updateMeters()",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/updatemeters()",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.averagePower(forChannel:)",
+      "kind": "method",
+      "declaration": "func averagePower(forChannel channelNumber: Int) -> Float",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/averagepower(forchannel:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.peakPower(forChannel:)",
+      "kind": "method",
+      "declaration": "func peakPower(forChannel channelNumber: Int) -> Float",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/peakpower(forchannel:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.delegate",
+      "kind": "property",
+      "declaration": "weak var delegate: (any AVAudioPlayerDelegate)? { get set }",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/delegate",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.url",
+      "kind": "property",
+      "declaration": "var url: URL? { get }",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/url",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.data",
+      "kind": "property",
+      "declaration": "var data: Data? { get }",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/data",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.format",
+      "kind": "property",
+      "declaration": "var format: AVAudioFormat { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/format",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayer.settings",
+      "kind": "property",
+      "declaration": "var settings: [String : Any] { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayer/settings",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayerDelegate",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol AVAudioPlayerDelegate : NSObjectProtocol",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate",
+      "area": "AVFAudio/AVAudioPlayer",
+      "membersTranscribed": true
+    },
+    {
+      "name": "AVAudioPlayerDelegate.audioPlayerDidFinishPlaying(_:successfully:)",
+      "kind": "method",
+      "declaration": "optional func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool)",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerdidfinishplaying(_:successfully:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayerDelegate.audioPlayerDecodeErrorDidOccur(_:error:)",
+      "kind": "method",
+      "declaration": "optional func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: (any Error)?)",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerdecodeerrordidoccur(_:error:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayerDelegate.audioPlayerBeginInterruption(_:)",
+      "kind": "method",
+      "declaration": "optional func audioPlayerBeginInterruption(_ player: AVAudioPlayer)",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerbegininterruption(_:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayerDelegate.audioPlayerEndInterruption(_:)",
+      "kind": "method",
+      "declaration": "optional func audioPlayerEndInterruption(_ player: AVAudioPlayer)",
+      "availability": {
+        "iOS": "2.2",
+        "iPadOS": "2.2",
+        "macCatalyst": "2.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerendinterruption(_:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayerDelegate.audioPlayerEndInterruption(_:withOptions:)",
+      "kind": "method",
+      "declaration": "optional func audioPlayerEndInterruption(_ player: AVAudioPlayer, withOptions flags: Int)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerendinterruption(_:withoptions:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioPlayerDelegate.audioPlayerEndInterruption(_:withFlags:)",
+      "kind": "method",
+      "declaration": "optional func audioPlayerEndInterruption(_ player: AVAudioPlayer, withFlags flags: Int)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "4.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioplayerdelegate/audioplayerendinterruption(_:withflags:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat",
+      "kind": "class",
+      "declaration": "class AVAudioFormat",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AVAudioFormat:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension AVAudioFormat : CVarArg",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension AVAudioFormat : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension AVAudioFormat : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioFormat : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioFormat : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension AVAudioFormat : NSObjectProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioFormat : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension AVAudioFormat : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension AVAudioFormat : NSCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension AVAudioFormat : NSSecureCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/init(coder:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat.sampleRate",
+      "kind": "property",
+      "declaration": "var sampleRate: Double { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/samplerate",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat.channelCount",
+      "kind": "property",
+      "declaration": "var channelCount: AVAudioChannelCount { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/channelcount",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat.commonFormat",
+      "kind": "property",
+      "declaration": "var commonFormat: AVAudioCommonFormat { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/commonformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat.isInterleaved",
+      "kind": "property",
+      "declaration": "var isInterleaved: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/isinterleaved",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat.isStandard",
+      "kind": "property",
+      "declaration": "var isStandard: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/isstandard",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioFormat.settings",
+      "kind": "property",
+      "declaration": "var settings: [String : Any] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioformat/settings",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioChannelCount",
+      "kind": "typealias",
+      "declaration": "typealias AVAudioChannelCount = UInt32",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiochannelcount",
+      "area": "AVFAudio/AVAudioPlayer",
+      "membersTranscribed": true
+    },
+    {
+      "name": "AVAudioCommonFormat",
+      "kind": "enum",
+      "declaration": "enum AVAudioCommonFormat",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
+      "area": "AVFAudio/AVAudioPlayer",
+      "membersTranscribed": true
+    },
+    {
+      "name": "AVAudioCommonFormat:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioCommonFormat : BitwiseCopyable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioCommonFormat : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioCommonFormat : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioCommonFormat : RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AVAudioCommonFormat : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension AVAudioCommonFormat : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat.otherFormat",
+      "kind": "case",
+      "declaration": "case otherFormat",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/otherformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat.pcmFormatFloat32",
+      "kind": "case",
+      "declaration": "case pcmFormatFloat32",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/pcmformatfloat32",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat.pcmFormatFloat64",
+      "kind": "case",
+      "declaration": "case pcmFormatFloat64",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/pcmformatfloat64",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat.pcmFormatInt16",
+      "kind": "case",
+      "declaration": "case pcmFormatInt16",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/pcmformatint16",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat.pcmFormatInt32",
+      "kind": "case",
+      "declaration": "case pcmFormatInt32",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/pcmformatint32",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat/init(rawvalue:)",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVAudioCommonFormat.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiocommonformat",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVFormatIDKey",
+      "kind": "property",
+      "declaration": "let AVFormatIDKey: String",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avformatidkey",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVSampleRateKey",
+      "kind": "property",
+      "declaration": "let AVSampleRateKey: String",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avsampleratekey",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVNumberOfChannelsKey",
+      "kind": "property",
+      "declaration": "let AVNumberOfChannelsKey: String",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avnumberofchannelskey",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVLinearPCMBitDepthKey",
+      "kind": "property",
+      "declaration": "let AVLinearPCMBitDepthKey: String",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avlinearpcmbitdepthkey",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVLinearPCMIsBigEndianKey",
+      "kind": "property",
+      "declaration": "let AVLinearPCMIsBigEndianKey: String",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avlinearpcmisbigendiankey",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVLinearPCMIsFloatKey",
+      "kind": "property",
+      "declaration": "let AVLinearPCMIsFloatKey: String",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avlinearpcmisfloatkey",
+      "area": "AVFAudio/AVAudioPlayer"
+    },
+    {
+      "name": "AVLinearPCMIsNonInterleaved",
+      "kind": "property",
+      "declaration": "let AVLinearPCMIsNonInterleaved: String",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/avfaudio/avlinearpcmisnoninterleaved",
+      "area": "AVFAudio/AVAudioPlayer"
     }
   ]
 }
