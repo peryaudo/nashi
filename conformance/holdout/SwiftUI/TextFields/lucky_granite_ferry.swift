@@ -2,6 +2,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import CoreText
 import ProbeKit
 
 private final class Journal: @unchecked Sendable {
@@ -139,8 +140,36 @@ private func look(_ r: Recorder, _ key: String, _ stage: Stage) {
     r.record(key + ".alignments", fields.map { $0.textAlignment.rawValue })
 }
 
+// Registers a test face for the length of the probe; the caller unregisters what is returned.
+@MainActor
+private func register(_ r: Recorder, _ name: String) -> URL? {
+    let manager = FileManager.default
+    var url = Bundle.main.url(forResource: name, withExtension: "ttf")
+    if url == nil {
+        var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
+        for _ in 0..<32 {
+            let candidate = directory.appendingPathComponent("conformance/fonts/" + name + ".ttf")
+            if manager.fileExists(atPath: candidate.path) { url = candidate; break }
+            let parent = directory.deletingLastPathComponent()
+            if parent == directory { break }
+            directory = parent
+        }
+    }
+    var added: URL?
+    if let url, CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil) { added = url }
+    r.record("faceAvailable", UIFont(name: name, size: 20)?.fontName == name)
+    return added
+}
+
+@MainActor
+private func unregister(_ url: URL?) {
+    if let url { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
+}
+
 @MainActor
 func probe_SwiftUI_TextFields_lucky_granite_ferry(_ r: Recorder) {
+    let face = register(r, "LiberationSans-Regular")
+    defer { unregister(face) }
     let journal = Journal()
     journal.text = "Juniper"
     let stage = Stage()

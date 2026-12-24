@@ -134,6 +134,20 @@ private extension View {
     }
 }
 
+// The size a hosting controller answers for one field under an offer of nothing and of everything.
+@MainActor
+private func offered(_ r: Recorder, _ key: String, _ content: some View) {
+    let host = UIHostingController(rootView: content
+        .font(.custom("BIZUDGothic-Regular", fixedSize: 17))
+        .environment(\.locale, Locale(identifier: "en_US")))
+    let offers: [(String, CGFloat)] = [("zero", 0), ("greatest", .greatestFiniteMagnitude), ("infinite", .infinity)]
+    for (label, side) in offers {
+        let size = host.sizeThatFits(in: CGSize(width: side, height: side))
+        let finite = size.width.isFinite && size.height.isFinite
+        r.record(key + "." + label, [Double(size.width), Double(size.height)], as: finite ? .geometry : .value)
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TextFields_layout_widths(_ r: Recorder) {
     let journal = Journal()
@@ -149,4 +163,10 @@ func probe_SwiftUI_TextFields_layout_widths(_ r: Recorder) {
     }.frame(width: 300))
     read(r, "fields", stage)
     r.record("frames", journal.frames, as: .geometry)
+    let bare = Journal()
+    bare.second = "Some held text"
+    offered(r, "empty", TextField("Title", text: bare.binding, prompt: Text("A longer prompt")))
+    offered(r, "filled", TextField("Title", text: bare.other))
+    offered(r, "secureEmpty", SecureField("Title", text: bare.binding, prompt: Text("A longer prompt")))
+    offered(r, "secureFilled", SecureField("Title", text: bare.other))
 }

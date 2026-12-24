@@ -104,7 +104,11 @@ session it reads its placeholder as value, no label, bit 18 of the traits, and b
 
 ## Oracle answers
 
-Probe names are those under `conformance/probes/SwiftUI/TextFields/`.
+Probe names are those under `conformance/probes/SwiftUI/TextFields/`. The system font's answers are read as values
+(frame, text, point size, in `field_system_font`): the target's probe host records the text of a snapshot node for
+`UILabel` only. A probe that names a Liberation face registers it first; the rounded height under a 34 point system
+font, the three-line vertical field in it and those faces await a fresh oracle answer, and the figures below that
+rest on them may change.
 
 Layout and drawing:
 
@@ -179,8 +183,9 @@ Accessibility:
 
 - Whether the return key keeps the focus, and what it runs: the app recording of `Tests/TextFieldsApp` shows both.
 - A secure field with text under a client (the same recording).
-- A field's width with no width offered, and the rounded height for fonts above the default.
-- A field in a `Form`, a vertical field under `lineLimit` or with more than one line in the default font.
+- A field's size under a `nil` width proposal: the target has no `fixedSize`, so `layout_widths` records what
+  `UIHostingController.sizeThatFits(in:)` answers for a zero, the greatest finite and an infinite offer.
+- A field in a `Form`, and a vertical field under `lineLimit`.
 
 ## Declarations
 

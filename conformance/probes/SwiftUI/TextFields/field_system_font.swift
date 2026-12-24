@@ -139,6 +139,17 @@ private func look(_ r: Recorder, _ key: String, _ stage: Stage) {
     r.record(key + ".alignments", fields.map { $0.textAlignment.rawValue })
 }
 
+private extension View {
+    func measured(_ journal: Journal, _ name: String) -> some View {
+        background {
+            GeometryReader { proxy in
+                let _ = journal.frames[name] = coordinates(proxy.frame(in: .global))
+                Color.clear
+            }
+        }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TextFields_field_system_font(_ r: Recorder) {
     let journal = Journal()
@@ -148,5 +159,18 @@ func probe_SwiftUI_TextFields_field_system_font(_ r: Recorder) {
     stage.mount(TextField("Name", text: journal.binding).textFieldStyle(.roundedBorder).frame(width: 220), testFont: false)
     read(r, "fields", stage)
     look(r, "look", stage)
-    if let field = stage.field() { r.snapshotCurrent("tree", field) }
+    let large = Journal()
+    large.second = "Hello"
+    stage.mount(VStack(spacing: 12) {
+        TextField("Name", text: large.binding).textFieldStyle(.roundedBorder).measured(large, "empty")
+        TextField("Name", text: large.other).textFieldStyle(.roundedBorder).measured(large, "filled")
+    }.font(.system(size: 34)).frame(width: 300), testFont: false)
+    read(r, "large", stage)
+    look(r, "largeLook", stage)
+    r.record("largeFrames", large.frames, as: .geometry)
+    let tall = Journal()
+    tall.text = "a\nb\nc"
+    stage.mount(TextField("Notes", text: tall.binding, axis: .vertical).measured(tall, "lines").frame(width: 220), testFont: false)
+    read(r, "vertical", stage)
+    r.record("verticalFrames", tall.frames, as: .geometry)
 }
