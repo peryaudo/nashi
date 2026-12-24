@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/TextFields/placeholder_empty_title",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [0.0, 410.0, 402.0, 22.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "<nil>"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [0.0, 440.0, 402.0, 22.0]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.1.placeholder",
+      "kind": "value",
+      "value": "Only prompt"
+    },
+    {
+      "key": "fields.1.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.2.frame",
+      "kind": "geometry",
+      "value": [0.0, 470.0, 402.0, 22.0]
+    },
+    {
+      "key": "fields.2.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.2.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.2.placeholder",
+      "kind": "value",
+      "value": "<nil>"
+    },
+    {
+      "key": "fields.2.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.2.first",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c21e477c892e4ce084b782a204c6eab54b42cb6d6ad78871c13461a316f55e3"
+}

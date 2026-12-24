@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/keyboard_arrives_for_state",
+  "records": [
+    {
+      "key": "rest.shown",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "focused.shown",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "focused.height",
+      "kind": "geometry",
+      "value": 335.0
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c5d14ba49c4f668ef4e284cb6797466fc738396187a9c54f83ad988c93004ad"
+}

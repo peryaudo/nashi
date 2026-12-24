@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/submit_label_nested",
+  "records": [
+    {
+      "key": "labels.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "labels.keyboard",
+      "kind": "value",
+      "value": ["default", "default", "default"]
+    },
+    {
+      "key": "labels.returnKey",
+      "kind": "value",
+      "value": ["join", "send", "join"]
+    },
+    {
+      "key": "labels.capitalization",
+      "kind": "value",
+      "value": ["sentences", "sentences", "sentences"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12d46e7796b95fc1dd013e0756a3af231acd974df19d1d9c422481d6208a5001"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TextFields/focus_unset_at_mount",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "mount.shown",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44405bd6242ca989559c8ac1d0d10fed668b87b21efb0f0b3af45d98d9b897c3"
+}

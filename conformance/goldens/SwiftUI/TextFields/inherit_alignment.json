@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/TextFields/inherit_alignment",
+  "records": [
+    {
+      "key": "look.styles",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "look.pointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0, 17.0]
+    },
+    {
+      "key": "look.colors",
+      "kind": "color",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "look.alignments",
+      "kind": "value",
+      "value": [4, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75fc63ea3ddc4bc09f21ddb741ca7bfcb725922ffdfad14e1e6474f796b046b3"
+}

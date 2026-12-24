@@ -1,0 +1,104 @@
+{
+  "probe": "SwiftUI/TextFields/axis_horizontal_like_none",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [101.0, 427.333333, 200.0, 18.666667]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "Across"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [101.0, 456.0, 200.0, 18.666667]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+    },
+    {
+      "key": "fields.1.placeholder",
+      "kind": "value",
+      "value": "Plain"
+    },
+    {
+      "key": "fields.1.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "look.styles",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "look.pointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "look.colors",
+      "kind": "color",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "look.alignments",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "horizontal": [101.0, 427.333333, 200.0, 18.666667],
+        "none": [101.0, 456.0, 200.0, 18.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9304b7bc8929062084eb904eb9f0e893dbdf4386289b40cd48b7dec6aa1c335"
+}

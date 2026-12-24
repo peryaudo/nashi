@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TextFields/focus_on_container",
+  "records": [
+    {
+      "key": "field0",
+      "kind": "value",
+      "value": "true,false"
+    },
+    {
+      "key": "field1",
+      "kind": "value",
+      "value": "true,true"
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": "false,false"
+    },
+    {
+      "key": "byGroup",
+      "kind": "value",
+      "value": "true,false"
+    },
+    {
+      "key": "byGroupFirst",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e69f30720b21f036c6899c81663d79eb19f1ba83ae1a239c95e28a3f5e7caceb"
+}

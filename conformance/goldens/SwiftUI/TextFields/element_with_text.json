@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/element_with_text",
+  "records": [
+    {
+      "key": "rest.classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rest.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rest.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rest.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "548b98dd994f70f9730241e1764ed1793ee481fa8054e495b67a0055a38abfab"
+}

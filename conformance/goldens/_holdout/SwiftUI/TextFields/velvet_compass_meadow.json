@@ -1,0 +1,104 @@
+{
+  "probe": "SwiftUI/TextFields/velvet_compass_meadow",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [41.0, 434.0, 154.0, 34.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": "Walnut"
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "P"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [207.0, 441.666667, 154.0, 18.666667]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": "Walnut"
+    },
+    {
+      "key": "fields.1.placeholder",
+      "kind": "value",
+      "value": "R"
+    },
+    {
+      "key": "fields.1.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "look.styles",
+      "kind": "value",
+      "value": [3, 0]
+    },
+    {
+      "key": "look.pointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "look.colors",
+      "kind": "color",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "look.alignments",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "plain": [207.0, 441.666667, 154.0, 18.666667],
+        "round": [41.0, 434.0, 154.0, 34.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "265e3456d8cc6e9d1b76eb9c91b865edf90abf48ceb1fb10a8e029954fb2461a"
+}

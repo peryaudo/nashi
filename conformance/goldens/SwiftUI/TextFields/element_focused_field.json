@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TextFields/element_focused_field",
+  "records": [
+    {
+      "key": "focused.classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "focused.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "focused.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "focused.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "typed.classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "typed.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "typed.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "typed.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e18602be3969a4ee093e082999ad438f22a5762ee63ae97a337f66654ec4343"
+}

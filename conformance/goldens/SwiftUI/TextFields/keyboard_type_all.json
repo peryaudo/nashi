@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/keyboard_type_all",
+  "records": [
+    {
+      "key": "types.count",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "types.keyboard",
+      "kind": "value",
+      "value": ["default", "asciiCapable", "numbersAndPunctuation", "URL", "numberPad", "phonePad", "namePhonePad", "emailAddress", "decimalPad", "twitter", "webSearch", "asciiCapableNumberPad"]
+    },
+    {
+      "key": "types.returnKey",
+      "kind": "value",
+      "value": ["default", "default", "default", "default", "default", "default", "default", "default", "default", "default", "default", "default"]
+    },
+    {
+      "key": "types.capitalization",
+      "kind": "value",
+      "value": ["sentences", "sentences", "sentences", "sentences", "sentences", "sentences", "sentences", "sentences", "sentences", "sentences", "sentences", "sentences"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34f8d3cefc92c773f2c0a564879a98e1db21ff056e237941c62195337926d5b7"
+}

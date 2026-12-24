@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/typing_secure",
+  "records": [
+    {
+      "key": "became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": ["", "", "pa", "pa", "pass", "pass", "pas", "pas"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "pas"
+    },
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df55e3b35b225a2e13d81919fabbbb1a9fd545c65e1b64de2d3788ea8d5820a5"
+}

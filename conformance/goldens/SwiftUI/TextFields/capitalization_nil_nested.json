@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TextFields/capitalization_nil_nested",
+  "records": [
+    {
+      "key": "modes.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "modes.keyboard",
+      "kind": "value",
+      "value": ["default", "default", "default"]
+    },
+    {
+      "key": "modes.returnKey",
+      "kind": "value",
+      "value": ["default", "default", "default"]
+    },
+    {
+      "key": "modes.capitalization",
+      "kind": "value",
+      "value": ["allCharacters", "none", "words"]
+    },
+    {
+      "key": "bare.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bare.keyboard",
+      "kind": "value",
+      "value": ["default"]
+    },
+    {
+      "key": "bare.returnKey",
+      "kind": "value",
+      "value": ["default"]
+    },
+    {
+      "key": "bare.capitalization",
+      "kind": "value",
+      "value": ["sentences"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f97419a6b6b0d6177d088c6d4165b1d618152ca5bcb8cc8f6a2ea2e03f6e90f"
+}

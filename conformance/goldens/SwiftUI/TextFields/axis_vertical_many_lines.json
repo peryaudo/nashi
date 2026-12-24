@@ -1,0 +1,61 @@
+{
+  "probe": "SwiftUI/TextFields/axis_vertical_many_lines",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [101.0, 390.666667, 200.0, 51.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextView"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": "First\nSecond\nThird"
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [101.0, 451.666667, 200.0, 60.0]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextView"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "lines": [101.0, 390.5, 200.0, 51.0],
+        "overflow": [101.0, 451.5, 200.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f5ccee85d1c25f461856dc39e9e7bb2ac6406099bcbe9490b3db262fbc8b28f"
+}

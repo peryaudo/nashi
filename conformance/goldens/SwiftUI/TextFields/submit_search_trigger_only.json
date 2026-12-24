@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextFields/submit_search_trigger_only",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33830b25e4ad8884ccdac68ddf6b613895581a8f7549d7896c2e5940a6c4b8b5"
+}

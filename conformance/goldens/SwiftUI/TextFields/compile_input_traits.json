@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextFields/compile_input_traits",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d0c854f15026f445bdb92010e498d40ed253234ca53644de8e1c150b7a7605d"
+}

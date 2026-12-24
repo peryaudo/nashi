@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/TextFields/placeholder_prompt_over_title",
+  "records": [
+    {
+      "key": "empty.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "empty.0.frame",
+      "kind": "geometry",
+      "value": [0.0, 440.0, 402.0, 22.0]
+    },
+    {
+      "key": "empty.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "empty.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "empty.0.placeholder",
+      "kind": "value",
+      "value": "name@example.org"
+    },
+    {
+      "key": "empty.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "filled.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "filled.0.frame",
+      "kind": "geometry",
+      "value": [0.0, 441.666667, 402.0, 18.666667]
+    },
+    {
+      "key": "filled.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "filled.0.text",
+      "kind": "value",
+      "value": "typed"
+    },
+    {
+      "key": "filled.0.placeholder",
+      "kind": "value",
+      "value": "name@example.org"
+    },
+    {
+      "key": "filled.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "filled.0.first",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47f27ec1c0feeb1cdf780814562fc76d32412039bed4113a2ed2c3e4677069fa"
+}

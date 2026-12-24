@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TextFields/binding_rejects_typed",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "keptx"
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": ["kept", "kept", "keptx", "keptx"]
+    },
+    {
+      "key": "afterResign",
+      "kind": "value",
+      "value": "kept"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa5a6f7c29685a49084f0503a0aa6574beb5d8b3ba28e737a1d5469f6c212f4e"
+}

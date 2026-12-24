@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TextFields/submit_delegate_return",
+  "records": [
+    {
+      "key": "focus.shown",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "focus.height",
+      "kind": "geometry",
+      "value": 335.0
+    },
+    {
+      "key": "hasDelegate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "after.shown",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb158c70afbe0eb812ff7e1f7e0f330ceb66503bb7ab41143c44fe6b822a5217"
+}

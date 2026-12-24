@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/rustic_feather_summit",
+  "records": [
+    {
+      "key": "labels.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "labels.keyboard",
+      "kind": "value",
+      "value": ["default", "default", "default", "default"]
+    },
+    {
+      "key": "labels.returnKey",
+      "kind": "value",
+      "value": ["search", "route", "default", "done"]
+    },
+    {
+      "key": "labels.capitalization",
+      "kind": "value",
+      "value": ["sentences", "sentences", "sentences", "sentences"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dcc1dccc9810afba07e52583f1d19486360e570bd3981596950cfe5766614ca"
+}

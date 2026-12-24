@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/brisk_pebble_lagoon",
+  "records": [
+    {
+      "key": "modes.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "modes.keyboard",
+      "kind": "value",
+      "value": ["default", "default", "default", "URL"]
+    },
+    {
+      "key": "modes.returnKey",
+      "kind": "value",
+      "value": ["default", "default", "default", "default"]
+    },
+    {
+      "key": "modes.capitalization",
+      "kind": "value",
+      "value": ["words", "sentences", "none", "none"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57e0c622dc6a0f1b5e44b586b18f25d7a164a565983407ec970b958a24dc7f24"
+}

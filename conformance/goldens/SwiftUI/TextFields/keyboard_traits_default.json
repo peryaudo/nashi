@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/keyboard_traits_default",
+  "records": [
+    {
+      "key": "bare.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bare.keyboard",
+      "kind": "value",
+      "value": ["default", "default"]
+    },
+    {
+      "key": "bare.returnKey",
+      "kind": "value",
+      "value": ["default", "default"]
+    },
+    {
+      "key": "bare.capitalization",
+      "kind": "value",
+      "value": ["sentences", "sentences"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e66dc1c2073b7a812a4b23a870e446660485a9372a6c1e3ad14d1fabc34ff3b"
+}

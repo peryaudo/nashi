@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/TextFields/copper_thistle_window",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [0.0, 412.666667, 402.0, 17.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "Paste here"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [0.0, 437.666667, 402.0, 22.0]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.1.placeholder",
+      "kind": "value",
+      "value": "City"
+    },
+    {
+      "key": "fields.1.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.2.frame",
+      "kind": "geometry",
+      "value": [0.0, 467.666667, 402.0, 22.0]
+    },
+    {
+      "key": "fields.2.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.2.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.2.placeholder",
+      "kind": "value",
+      "value": "00000"
+    },
+    {
+      "key": "fields.2.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.2.first",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91a2c16ae45e17197c0be5387a53fbf1c6480462af82a0b57841ab99644ff5ce"
+}

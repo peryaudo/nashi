@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TextFields/hollow_pepper_glacier",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "12345"
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": ["", "", "12345", "12345"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dc738ff0519802b37099e5fbfca856e3591525df15ed1f9cd3dd351f3301125"
+}

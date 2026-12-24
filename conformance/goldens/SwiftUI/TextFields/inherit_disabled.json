@@ -1,0 +1,46 @@
+{
+  "probe": "SwiftUI/TextFields/inherit_disabled",
+  "records": [
+    {
+      "key": "look.styles",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "look.pointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0]
+    },
+    {
+      "key": "look.colors",
+      "kind": "color",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "look.alignments",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "enabled",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "became",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4a5fcbfeda89020b1c433f3c6e6af55deff485e43fd643877a8e66757dc0072"
+}

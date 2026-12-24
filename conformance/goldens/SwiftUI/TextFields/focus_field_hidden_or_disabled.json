@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextFields/focus_field_hidden_or_disabled",
+  "records": [
+    {
+      "key": "hide.before",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "hide.state",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "hide.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "disable.before",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "disable.state",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "disable.first",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6a7860d56d41b78ab09b1e3b81ebfae29cd8c0dd1d8355965cbe7f02006c147"
+}

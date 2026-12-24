@@ -1,0 +1,81 @@
+{
+  "probe": "SwiftUI/TextFields/amber_lantern_harbor",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [111.0, 423.666667, 180.0, 22.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "Q"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [111.0, 459.666667, 180.0, 18.666667]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": "A considerably longer sentence than the narrow column can ever hold"
+    },
+    {
+      "key": "fields.1.placeholder",
+      "kind": "value",
+      "value": "W"
+    },
+    {
+      "key": "fields.1.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "first": [111.0, 423.666667, 180.0, 22.0],
+        "second": [111.0, 459.666667, 180.0, 18.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ca8332cae0b02ab8bd74227e1c62c8aeee435ed094f2d8400cb733904e1c823"
+}

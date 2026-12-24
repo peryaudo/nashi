@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TextFields/typing_vertical_writes",
+  "records": [
+    {
+      "key": "became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": ["", "", "ab", "ab", "a", "a"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e66bfe10940b1613bb2111a472c2b30d3871ed365b12b758eb89b4c69205b413"
+}

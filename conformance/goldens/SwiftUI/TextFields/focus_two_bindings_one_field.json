@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextFields/focus_two_bindings_one_field",
+  "records": [
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": "true,7"
+    },
+    {
+      "key": "flag.first",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": "false,nil"
+    },
+    {
+      "key": "off.first",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "spot",
+      "kind": "value",
+      "value": "true,7"
+    },
+    {
+      "key": "spot.first",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07210b58de5b869c7845cd9b3ca961881cf0aab323436ddffe30653433a02aae"
+}

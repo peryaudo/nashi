@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/element_prompt_and_label",
+  "records": [
+    {
+      "key": "rest.classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rest.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rest.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rest.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0002617a9ba01134589813a2c9b6df959d2dba91fa56cce10f2520c25b3b3c49"
+}

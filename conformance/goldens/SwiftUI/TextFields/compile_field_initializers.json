@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextFields/compile_field_initializers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7e2c9df01a02fae479565834d09ed3d0e175c64e81134f5e05138da41cb7f2c"
+}

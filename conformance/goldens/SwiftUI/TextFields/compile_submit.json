@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextFields/compile_submit",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c99bde7c6efe2c717e021c39d4a56f011fee7039977713b490d85fdd0c40d60"
+}

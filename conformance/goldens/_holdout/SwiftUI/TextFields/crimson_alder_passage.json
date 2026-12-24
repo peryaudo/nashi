@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TextFields/crimson_alder_passage",
+  "records": [
+    {
+      "key": "tapped.spot",
+      "kind": "value",
+      "value": "second"
+    },
+    {
+      "key": "tapped.first",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "byState.spot",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "byState.first",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "resigned.spot",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "resigned.first",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "changes",
+      "kind": "value",
+      "value": ["nil>second", "second>first", "first>nil"]
+    },
+    {
+      "key": "all.shown",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "all.height",
+      "kind": "geometry",
+      "value": 335.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31bb70d520c71e6e830e610ede905cc042c527bc78caf203bc0372ad4ebbe67c"
+}

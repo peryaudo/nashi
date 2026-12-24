@@ -1,0 +1,81 @@
+{
+  "probe": "SwiftUI/TextFields/layout_cramped",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [181.0, 391.666667, 40.0, 18.666667]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": "Some words here"
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "Narrow"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [71.0, 451.666667, 260.0, 18.666667]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": "Some words here"
+    },
+    {
+      "key": "fields.1.placeholder",
+      "kind": "value",
+      "value": "Tall"
+    },
+    {
+      "key": "fields.1.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "narrow": [181.0, 396.0, 40.0, 10.0],
+        "tall": [71.0, 416.0, 260.0, 90.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e24c980cefb2d8a52ce4a8c60e03d055ae7b3682992062802a7535cf931bfe1"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/TextFields/focus_moves_between_fields",
+  "records": [
+    {
+      "key": "first.spot",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "first.first",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "first.shown",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "first.height",
+      "kind": "geometry",
+      "value": 335.0
+    },
+    {
+      "key": "second.spot",
+      "kind": "value",
+      "value": "second"
+    },
+    {
+      "key": "second.first",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "second.shown",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "second.height",
+      "kind": "geometry",
+      "value": 335.0
+    },
+    {
+      "key": "none.spot",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "none.first",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "changes",
+      "kind": "value",
+      "value": ["nil>first", "first>second", "second>nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0f1a1a3abe8558b3adfdd4836a8db5fefd4b92a9dd4cc736620563557b93d89"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/mellow_cobalt_trail",
+  "records": [
+    {
+      "key": "types.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "types.keyboard",
+      "kind": "value",
+      "value": ["decimalPad", "decimalPad", "webSearch"]
+    },
+    {
+      "key": "types.returnKey",
+      "kind": "value",
+      "value": ["default", "default", "default"]
+    },
+    {
+      "key": "types.capitalization",
+      "kind": "value",
+      "value": ["sentences", "sentences", "sentences"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58657874773c95063bc6f7ada7088a1a205ce57c0d2fcee377412b18f3d50d91"
+}

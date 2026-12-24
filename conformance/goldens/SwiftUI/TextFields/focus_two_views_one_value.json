@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TextFields/focus_two_views_one_value",
+  "records": [
+    {
+      "key": "byState",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "tap0",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "tapFirst0",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "tap1",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "tapFirst1",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c8a6b3f9004225f73efd2b8372c2d3f343bdabe1545c091682d366daa52e24d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextFields/compile_axis_initializers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17377953b2425b631ab713f96087987a19cacfed65c3c3513af729950cf2b25e"
+}

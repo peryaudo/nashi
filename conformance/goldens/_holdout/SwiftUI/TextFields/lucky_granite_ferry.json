@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/TextFields/lucky_granite_ferry",
+  "records": [
+    {
+      "key": "look.styles",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "look.pointSizes",
+      "kind": "value",
+      "value": [22.0, 22.0]
+    },
+    {
+      "key": "look.colors",
+      "kind": "color",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "look.alignments",
+      "kind": "value",
+      "value": [2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52468ebe031f05423151d93bf357d5aa92831011781d6ec3b52632baf2704c41"
+}

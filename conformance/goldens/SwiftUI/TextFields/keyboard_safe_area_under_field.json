@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/TextFields/keyboard_safe_area_under_field",
+  "records": [
+    {
+      "key": "rest.area",
+      "kind": "geometry",
+      "value": [402.0, 778.0, 34.0]
+    },
+    {
+      "key": "rest.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rest.0.frame",
+      "kind": "geometry",
+      "value": [0.0, 818.0, 402.0, 22.0]
+    },
+    {
+      "key": "rest.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "rest.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "rest.0.placeholder",
+      "kind": "value",
+      "value": "Name"
+    },
+    {
+      "key": "rest.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rest.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "on.area",
+      "kind": "geometry",
+      "value": [402.0, 477.0, 335.0]
+    },
+    {
+      "key": "on.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "on.0.frame",
+      "kind": "geometry",
+      "value": [0.0, 520.333333, 402.0, 18.666667]
+    },
+    {
+      "key": "on.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "on.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "on.0.placeholder",
+      "kind": "value",
+      "value": "Name"
+    },
+    {
+      "key": "on.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "on.0.first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "off.area",
+      "kind": "geometry",
+      "value": [402.0, 778.0, 34.0]
+    },
+    {
+      "key": "off.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "off.0.frame",
+      "kind": "geometry",
+      "value": [0.0, 821.333333, 402.0, 18.666667]
+    },
+    {
+      "key": "off.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "off.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "off.0.placeholder",
+      "kind": "value",
+      "value": "Name"
+    },
+    {
+      "key": "off.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "off.0.first",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "094d3a5045d2ad50b9b01b4b05d2b0d768c89ccca7f47abeaf6d8293be9fad7b"
+}

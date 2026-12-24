@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/submit_label_values",
+  "records": [
+    {
+      "key": "labels.count",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "labels.keyboard",
+      "kind": "value",
+      "value": ["default", "default", "default", "default", "default", "default", "default", "default", "default"]
+    },
+    {
+      "key": "labels.returnKey",
+      "kind": "value",
+      "value": ["continue", "done", "go", "join", "next", "default", "route", "search", "send"]
+    },
+    {
+      "key": "labels.capitalization",
+      "kind": "value",
+      "value": ["sentences", "sentences", "sentences", "sentences", "sentences", "sentences", "sentences", "sentences", "sentences"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f80c07f24a1c2fcd4749e8b13836eedca221a541fd47c8ea523ae53ba898a63f"
+}

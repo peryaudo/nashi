@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/TextFields/element_secure_field",
+  "records": [
+    {
+      "key": "empty.classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "focused.classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "focused.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "focused.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "focused.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6a79a5c53aac30f1aeb0627da5d5f0f78f83c0a50dbd164ba8959510c6caf19"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TextFields/binding_rewrites_typed",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": ["", "", "ab", "ab", "abc", "abc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01c7c811bb006513af7cdc0673ab77c09d180a59eea6db8831cb201405e1c295"
+}

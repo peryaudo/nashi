@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/TextFields/silent_maple_orchard",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [71.0, 408.666667, 260.0, 85.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextView"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": "alpha\nbeta\ngamma\ndelta\nepsilon"
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "tall": [71.0, 408.5, 260.0, 85.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9279412fa1bcf4ad82057d7786f007cfcd619946f48abec4befd0570c4d331e"
+}

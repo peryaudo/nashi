@@ -1,0 +1,72 @@
+{
+  "probe": "SwiftUI/TextFields/inherit_font",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [71.0, 434.0, 260.0, 34.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": "Sized"
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "Name"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "look.styles",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "look.pointSizes",
+      "kind": "value",
+      "value": [28.0]
+    },
+    {
+      "key": "look.colors",
+      "kind": "color",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "look.alignments",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "field": [71.0, 434.0, 260.0, 34.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37ab6cfbfeee8c2d694ea815792cc5f7497ef9e4678f96cdb6c000f2e3fdbd38"
+}

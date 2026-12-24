@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TextFields/element_vertical_field",
+  "records": [
+    {
+      "key": "empty.classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.traits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "filled.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b5137a9f71f60d28bcc25960f4e3f7e4e780e81dc68f723c261dd02b00bb0b3"
+}

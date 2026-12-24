@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/plucky_ivory_lantern",
+  "records": [
+    {
+      "key": "rest.classes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rest.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rest.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rest.traits",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdc5602de5642d5f46a29f367b6b85505b746edd77e640fba9cfd1def3729860"
+}

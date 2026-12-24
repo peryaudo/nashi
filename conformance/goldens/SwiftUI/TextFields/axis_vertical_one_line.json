@@ -1,0 +1,61 @@
+{
+  "probe": "SwiftUI/TextFields/axis_vertical_one_line",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [51.0, 429.0, 300.0, 17.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextView"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": "One line"
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [51.0, 456.0, 300.0, 17.0]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextView"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "empty": [51.0, 456.0, 300.0, 17.0],
+        "filled": [51.0, 429.0, 300.0, 17.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a6991070929e7fc69fb5059e639b20c358af549542ff964d2f824cc3b358e18"
+}

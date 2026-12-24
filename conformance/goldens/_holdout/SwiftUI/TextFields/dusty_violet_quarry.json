@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/dusty_violet_quarry",
+  "records": [
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "443c5879887ff4609b0ba3b217f010372c654e792b47ba1fcd240b908e6b1166"
+}

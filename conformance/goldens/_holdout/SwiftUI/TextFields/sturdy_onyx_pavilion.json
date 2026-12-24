@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TextFields/sturdy_onyx_pavilion",
+  "records": [
+    {
+      "key": "area",
+      "kind": "geometry",
+      "value": [477.0, 335.0]
+    },
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 17.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "Key"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55e27098b9b07330e5327badefbffdf3d1c44ef878b874dca29646b7a880ac89"
+}

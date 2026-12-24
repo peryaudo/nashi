@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/TextFields/placeholder_label_views",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [0.0, 395.0, 402.0, 22.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "Text label"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [0.0, 425.0, 402.0, 22.0]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.1.placeholder",
+      "kind": "value",
+      "value": "Left"
+    },
+    {
+      "key": "fields.1.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.2.frame",
+      "kind": "geometry",
+      "value": [0.0, 455.0, 402.0, 22.0]
+    },
+    {
+      "key": "fields.2.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.2.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.2.placeholder",
+      "kind": "value",
+      "value": "<nil>"
+    },
+    {
+      "key": "fields.2.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.2.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.3.frame",
+      "kind": "geometry",
+      "value": [0.0, 485.0, 402.0, 22.0]
+    },
+    {
+      "key": "fields.3.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.3.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.3.placeholder",
+      "kind": "value",
+      "value": "Prompted"
+    },
+    {
+      "key": "fields.3.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.3.first",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eef677131e5dd4f44f4de4bee28d60ddf1a02fb99216c5d07e8017900a101834"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TextFields/focus_field_removed",
+  "records": [
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39d57af093dad3ba9b456dd689ce63eb02e832bebb85fa851ce33e1525b25097"
+}

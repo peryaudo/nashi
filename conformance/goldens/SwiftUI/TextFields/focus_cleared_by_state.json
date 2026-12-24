@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextFields/focus_cleared_by_state",
+  "records": [
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "on.shown",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "on.height",
+      "kind": "geometry",
+      "value": 335.0
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "off.shown",
+      "kind": "value",
+      "value": [false, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a0618783ab7e5afcc06ba0b076ff22cd202269371c81009b8a800284eaf1220"
+}

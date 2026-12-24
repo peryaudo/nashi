@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextFields/trigger_and_axis_values",
+  "records": [
+    {
+      "key": "rawType",
+      "kind": "value",
+      "value": "Int"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "textContainsSearch",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "axes",
+      "kind": "value",
+      "value": ["horizontal", "vertical"]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46b2eb142fdc8795fa821b7a11f023deb49d603b747f0d99fc1f2e00698f3b2c"
+}

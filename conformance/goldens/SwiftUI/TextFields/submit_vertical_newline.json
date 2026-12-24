@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TextFields/submit_vertical_newline",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": ["", "", "a", "a", "a\n", "a\n"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff5999cf43fa87b9dfacd37731023e8d0bfce438532e1e480daca7b1e54c6c32"
+}

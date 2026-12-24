@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/focus_follows_responder",
+  "records": [
+    {
+      "key": "became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focusedState",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "resigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blurredState",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee69ef982a7e48a2dbb160ecb4647fe12aff0d3eb9637405a9b25bbb0842685b"
+}

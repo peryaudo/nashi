@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/keyboard_type_nested",
+  "records": [
+    {
+      "key": "types.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "types.keyboard",
+      "kind": "value",
+      "value": ["emailAddress", "phonePad", "default", "emailAddress"]
+    },
+    {
+      "key": "types.returnKey",
+      "kind": "value",
+      "value": ["default", "default", "default", "default"]
+    },
+    {
+      "key": "types.capitalization",
+      "kind": "value",
+      "value": ["sentences", "sentences", "sentences", "sentences"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73fd93f5de09e29be12f459d09c0d4cbc14f7f863f049a5c2e76b7e1833fc25a"
+}

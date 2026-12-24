@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TextFields/binding_set_by_app",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": "start"
+    },
+    {
+      "key": "unfocused",
+      "kind": "value",
+      "value": "from app"
+    },
+    {
+      "key": "became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": "while focused"
+    },
+    {
+      "key": "stillFirst",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7d845f2d715e9df3aaa4bb8d07d2739fbc658427b709410f9762070b7a8f487"
+}

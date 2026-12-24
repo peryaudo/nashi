@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TextFields/capitalization_typed_text",
+  "records": [
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "text1",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "bound",
+      "kind": "value",
+      "value": ["abc", "abc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99424d07ebefcce204e2e885823c1dcd1451d5f25bc99f1a1ca26d8b7d4db14f"
+}

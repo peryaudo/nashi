@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TextFields/focus_set_at_appear",
+  "records": [
+    {
+      "key": "atMount",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "stateAtMount",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "stateLater",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["inAppear:false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e03f44446b02165d6755f72f2d394b0cdfc1fa4f38045414141d5ac7db8cc1c7"
+}

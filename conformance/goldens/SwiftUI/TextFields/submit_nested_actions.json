@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextFields/submit_nested_actions",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25b3c1805639f2e52b1830f7ec89ed3972a93bfdcd794c24c8809ac25f284058"
+}

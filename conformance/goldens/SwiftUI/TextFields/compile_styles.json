@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextFields/compile_styles",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f81b773cdd6812ed5d2419de51fd0773ac263b633a72395667332ca972b88397"
+}

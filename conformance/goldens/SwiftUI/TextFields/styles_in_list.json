@@ -1,0 +1,158 @@
+{
+  "probe": "SwiftUI/TextFields/styles_in_list",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [32.0, 112.0, 338.0, 22.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "Auto"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [32.0, 164.0, 338.0, 22.0]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.1.placeholder",
+      "kind": "value",
+      "value": "Plain"
+    },
+    {
+      "key": "fields.1.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.2.frame",
+      "kind": "geometry",
+      "value": [32.0, 216.0, 338.0, 34.0]
+    },
+    {
+      "key": "fields.2.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.2.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.2.placeholder",
+      "kind": "value",
+      "value": "Round"
+    },
+    {
+      "key": "fields.2.secure",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.2.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.3.frame",
+      "kind": "geometry",
+      "value": [32.0, 282.666667, 338.0, 17.0]
+    },
+    {
+      "key": "fields.3.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.3.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.3.placeholder",
+      "kind": "value",
+      "value": "Secret"
+    },
+    {
+      "key": "fields.3.secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fields.3.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "look.styles",
+      "kind": "value",
+      "value": [0, 0, 3, 0]
+    },
+    {
+      "key": "look.pointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0, 17.0, 17.0]
+    },
+    {
+      "key": "look.colors",
+      "kind": "color",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "look.alignments",
+      "kind": "value",
+      "value": [4, 4, 4, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fe20dd8cc577abdfca48416468063254c7f29f2228bef52ad038ca7d807aa07"
+}

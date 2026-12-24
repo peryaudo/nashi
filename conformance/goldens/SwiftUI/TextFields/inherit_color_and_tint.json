@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/TextFields/inherit_color_and_tint",
+  "records": [
+    {
+      "key": "look.styles",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "look.pointSizes",
+      "kind": "value",
+      "value": [17.0, 17.0, 17.0]
+    },
+    {
+      "key": "look.colors",
+      "kind": "color",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "look.alignments",
+      "kind": "value",
+      "value": [4, 4, 4]
+    },
+    {
+      "key": "tints",
+      "kind": "color",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b15f320292cd2d2d28a80aceb264ccf97ad5bc3300be0862fc225e8c2dfb7a14"
+}

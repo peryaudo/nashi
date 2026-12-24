@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/capitalization_values",
+  "records": [
+    {
+      "key": "modes.count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "modes.keyboard",
+      "kind": "value",
+      "value": ["default", "default", "default", "default", "default"]
+    },
+    {
+      "key": "modes.returnKey",
+      "kind": "value",
+      "value": ["default", "default", "default", "default", "default"]
+    },
+    {
+      "key": "modes.capitalization",
+      "kind": "value",
+      "value": ["none", "words", "sentences", "allCharacters", "words"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3e97909d3b2d4bff9c21c95b25818251012666a5824b1f4ff24199385bf3f08"
+}

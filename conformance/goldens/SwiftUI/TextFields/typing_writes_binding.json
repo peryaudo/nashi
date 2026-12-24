@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextFields/typing_writes_binding",
+  "records": [
+    {
+      "key": "became",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterTwo",
+      "kind": "value",
+      "value": ["", "", "ab", "ab"]
+    },
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": ["", "", "ab", "ab", "abc", "abc", "ab", "ab", "ab", "ab"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ab"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2119c3fcc957a23270a7ae675c3fdf7f6c13df31690d6d32e643c480a548833c"
+}

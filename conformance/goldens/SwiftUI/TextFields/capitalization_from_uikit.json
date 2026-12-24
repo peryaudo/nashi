@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextFields/capitalization_from_uikit",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dd342328fa58340e2b46ec087493d926c324777067f92cc09c8648a779fcf0d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TextFields/gentle_river_anvil",
+  "records": [
+    {
+      "key": "writes",
+      "kind": "value",
+      "value": ["ox", "ox", "oxen", "oxen", "oxe", "oxe", "ox", "ox"]
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ox"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f8e5f176ef1464de24a0cef8f0d9a351a837b633564b1f3d2dc1f2eb8026c2a"
+}

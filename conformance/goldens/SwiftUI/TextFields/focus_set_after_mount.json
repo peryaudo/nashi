@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextFields/focus_set_after_mount",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "immediateState",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "oneTurn",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "laterState",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "bodies",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15dd1fdec6e8c1933610a5a72084bb054cd245e751a18f45855766ebc177ae96"
+}

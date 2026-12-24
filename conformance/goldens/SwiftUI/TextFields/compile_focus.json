@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextFields/compile_focus",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09558e8955f282a38a6386bfae4f912172c9a5b892479484db5b747ae42de11b"
+}

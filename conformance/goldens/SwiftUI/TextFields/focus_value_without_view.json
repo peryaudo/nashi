@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TextFields/focus_value_without_view",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "fromNone.spot",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "fromNone.first",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "fromFirst.spot",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "fromFirst.first",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70ee8e9fd7415d9508699dc1743af4250b09c1dd33c72d7dee112b5f73863a54"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TextFields/submit_secure_field",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c561e23a0355a5b80f7908f87184e3f80014f3bf660f5bd5ddcc55763fa4f4c8"
+}

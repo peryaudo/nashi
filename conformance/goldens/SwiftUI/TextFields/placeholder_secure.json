@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/TextFields/placeholder_secure",
+  "records": [
+    {
+      "key": "fields.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fields.0.frame",
+      "kind": "geometry",
+      "value": [0.0, 417.666667, 402.0, 17.0]
+    },
+    {
+      "key": "fields.0.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.0.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.0.placeholder",
+      "kind": "value",
+      "value": "Password"
+    },
+    {
+      "key": "fields.0.secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fields.0.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.1.frame",
+      "kind": "geometry",
+      "value": [0.0, 442.666667, 402.0, 17.0]
+    },
+    {
+      "key": "fields.1.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.1.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.1.placeholder",
+      "kind": "value",
+      "value": "Required"
+    },
+    {
+      "key": "fields.1.secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fields.1.first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fields.2.frame",
+      "kind": "geometry",
+      "value": [0.0, 467.666667, 402.0, 17.0]
+    },
+    {
+      "key": "fields.2.class",
+      "kind": "value",
+      "value": "UITextField"
+    },
+    {
+      "key": "fields.2.text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields.2.placeholder",
+      "kind": "value",
+      "value": "Passcode"
+    },
+    {
+      "key": "fields.2.secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fields.2.first",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "441c519a51bc31412e4f199e397d223ad3238a46fb38c2ad7af3118f3bbea3cb"
+}

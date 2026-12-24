@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TextFields/tidy_walnut_beacon",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e2a71dc5de0c6fe1a6a75f1e6e215c1068d264608cc4d666cceccdfe6ef623c"
+}
