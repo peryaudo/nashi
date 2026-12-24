@@ -135,6 +135,21 @@ class DescribedAppTests(unittest.TestCase):
                           "org.nashi.LaunchDemo"))
         self.assertNotIn("CODE_SIGN_ENTITLEMENTS", settings)
 
+    def test_the_oracle_launched_the_items_app_with_its_argument_package_and_settings(self):
+        report = json.loads((DEMO / "recorded-trees.json").read_text())
+        _, data = app_scenario.manifest(DEMO)
+        self.assertEqual((report["ok"], report["scenario_sha256"], report["missing_files"]),
+                         (True, app_scenario.run.sha256(data), ["Art/Built"]))
+
+        def texts(node):
+            own = [node["text"]["string"]] if "text" in node else []
+            return own + [text for child in node["children"] for text in texts(child)]
+
+        [step] = report["steps"]
+        # The first is the local package's answer to the launch argument, the second the setting of
+        # the .xcconfig file as the generated Info.plist holds it.
+        self.assertEqual(texts(step["tree"]), ["Good evening", "from the settings file"])
+
     def test_an_environment_variable_of_the_daemon_is_not_read_into_the_project(self):
         daemon = load("environment_daemon", ROOT / "harness/oracle-daemon")
         app = described_app(self.root)
