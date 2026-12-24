@@ -226,3 +226,4 @@ Security/GenericPasswords
 SwiftUI/TabView
 SwiftUI/ObservableEnvironment
 NashiHost/Orientation
+SwiftUI/CustomFonts

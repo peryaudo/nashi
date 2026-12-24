@@ -38,7 +38,6 @@ Unless marked "declared", the name has no declaration on the target. "Declared" 
 - The default tail truncation of a text cut by a proposed height, as far as
   `baseline_under_small_proposal` and `wrapped_text_cut_by_height` show it. Truncation modes and line limits stay
   uncovered ([Text](Text.md)).
-- `Color.blue` as a shape style, the system blue, which the baseline probes paint with.
 
 ## Probes the setting's faces cannot meet
 
@@ -55,6 +54,15 @@ stay as recorded:
 What does not depend on the faces is observed apart, by `fonts_weights_agree_with_uikit` and
 `fonts_fixed_digits_equalize_only_digits`, and for `italic()` by `custom_italic_without_italic_face` and
 `system_font_value_equality` of `SwiftUI/CustomFonts/`.
+
+## Probes that see an earlier probe's fonts
+
+The probes of an area run in one process on the target, and their helper unregisters the test fonts only under
+`canImport(Darwin)`, so a bold face an earlier probe registered stays. These two public probes, which expect none,
+fail in a run of the area and pass when run alone:
+
+- `custom_bold_without_bold_face`
+- `custom_italic_without_italic_face`
 
 ## Not settled by any probe of this item
 
