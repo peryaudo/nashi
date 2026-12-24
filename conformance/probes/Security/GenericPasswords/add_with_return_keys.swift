@@ -71,5 +71,31 @@ func probe_Security_GenericPasswords_add_with_return_keys(_ r: Recorder) {
     r.record("attributes", added("c", [retAttrs: true]))
     r.record("both", added("d", [retData: true, retAttrs: true]))
     r.record("nil_pointer", add(item([svc: s, acct: "e", retData: true])))
+    let ref = kSecReturnRef as String
+    let persistent = kSecReturnPersistentRef as String
+    func shaped(_ result: CFTypeRef?) -> Any {
+        guard let value = result else { return "nil" }
+        if let list = value as? [Any] {
+            return list.map { element -> Any in
+                if let fields = element as? [String: Any] { return fields.mapValues { kind($0) } }
+                return kind(element)
+            }
+        }
+        if let fields = value as? [String: Any] { return fields.mapValues { kind($0) } }
+        return kind(value)
+    }
+    func referenced(_ account: String, _ extra: [String: Any]) -> [String: Any] {
+        var result: CFTypeRef?
+        let request = item([svc: s, acct: account, val: bytes("secret")]).merging(extra) { $1 }
+        let status = SecItemAdd(request as CFDictionary, &result)
+        return ["status": Int(status), "result": shaped(result)]
+    }
+    r.record("ref", referenced("f", [ref: true]))
+    r.record("ref_and_data", referenced("g", [ref: true, retData: true]))
+    r.record("ref_and_attributes", referenced("h", [ref: true, retAttrs: true]))
+    r.record("persistent", referenced("i", [persistent: true]))
+    r.record("persistent_and_data", referenced("j", [persistent: true, retData: true]))
+    r.record("persistent_and_attributes", referenced("k", [persistent: true, retAttrs: true]))
+    r.record("both_references", referenced("l", [ref: true, persistent: true]))
     wipe([s])
 }

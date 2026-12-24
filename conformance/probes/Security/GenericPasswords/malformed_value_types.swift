@@ -79,5 +79,23 @@ func probe_Security_GenericPasswords_malformed_value_types(_ r: Recorder) {
     r.record("update_number_account", update(item([svc: s, acct: "w"]), [acct: 8]))
     r.record("delete_number_account", delete(item([svc: s, acct: 9])))
     r.record("stored", copy(item([svc: s, retAttrs: true, limit: kSecMatchLimitAll])))
+    r.record("search_seven_string", copy(item([svc: s, acct: "7", retData: true])))
+    r.record("search_seven_bytes", copy(item([svc: s, acct: Data([7, 0, 0, 0]), retData: true])))
     wipe([s])
+    // Numbers that are no 32-bit integer, each under a service of its own.
+    let accounts: [(String, Any)] = [
+        ("bool", true), ("fraction", 1.5), ("beyond_int32", 4294967303),
+    ]
+    for (name, account) in accounts {
+        let t = s + "." + name
+        wipe([t])
+        r.record("add_" + name, add(item([svc: t, acct: account, val: bytes(name)])))
+        var result: CFTypeRef?
+        let request = item([svc: t, acct: account, retAttrs: true])
+        let status = SecItemCopyMatching(request as CFDictionary, &result)
+        let stored = (result as? [String: Any])?[acct]
+        r.record("search_" + name, ["status": Int(status), "kind": stored.map { kind($0) } ?? "nil",
+                                    "number": (stored as? NSNumber)?.doubleValue ?? -1])
+        wipe([t])
+    }
 }

@@ -73,4 +73,32 @@ func probe_Security_GenericPasswords_match_all_with_data(_ r: Recorder) {
     r.record("no_return_key", copy(query))
     r.record("data_number_2", copy(item([svc: s, retData: true, limit: 2])))
     wipe([s])
+    // Two items, one of them without data, under each return key alone.
+    let t = "probe.match_all_with_data.mixed"
+    wipe([t])
+    r.record("add_with", add(item([svc: t, acct: "with", val: bytes("1")])))
+    r.record("add_bare", add(item([svc: t, acct: "bare"])))
+    func shaped(_ result: CFTypeRef?) -> Any {
+        guard let value = result else { return "nil" }
+        if let list = value as? [Any] {
+            return list.map { element -> Any in
+                if let fields = element as? [String: Any] { return fields.mapValues { kind($0) } }
+                return kind(element)
+            }
+        }
+        if let fields = value as? [String: Any] { return fields.mapValues { kind($0) } }
+        return kind(value)
+    }
+    let returns: [(String, CFString)] = [
+        ("data", kSecReturnData), ("attributes", kSecReturnAttributes),
+        ("ref", kSecReturnRef), ("persistent", kSecReturnPersistentRef),
+    ]
+    for (name, key) in returns {
+        var result: CFTypeRef?
+        let request = item([svc: t, limit: kSecMatchLimitAll, key as String: true])
+        let status = SecItemCopyMatching(request as CFDictionary, &result)
+        r.record("mixed_" + name, ["status": Int(status), "count": (result as? [Any])?.count ?? -1,
+                                   "result": shaped(result)])
+    }
+    wipe([t])
 }

@@ -171,6 +171,23 @@ At most 40 public probes for the area; one probe can record several of these.
 - Q15. Return keys given as `true` and as the number 1: same result?
 - Q16. Does `Data` come back from `result` through `as? Data`, attributes through `as? [String: Any]` and an array through
   `as? [[String: Any]]`? (A compile probe and any value probe answer it together.)
+- Q17. The `sha1` of a result: its length, whether two items with equal data differ in it, and whether an update of the
+  data or of the account changes it (`return_attributes_only`).
+
+## Inputs added after the first recording of the keychain
+
+Not answered yet; the choices under "Not probed" hold until then.
+
+- `add_with_return_keys`: an add with each kind of reference, alone, with data and with attributes, and both kinds.
+- `return_persistent_ref`: a persistent reference with data and attributes, and with a reference, without and with data.
+- `match_order_after_update`: one account under five services, searched by account with all.
+- `match_all_with_data`: each of the four return keys alone with all, over two items of which one has no data.
+- `malformed_value_types`: the account 7 searched as the string "7" and as its four bytes; a boolean, 1.5 and a number
+  beyond `Int32` as the account.
+- `malformed_limit_or_return_value`: the limits 1.5, NaN and `true`; an add with a limit.
+- `update_second_dictionary`: an empty and a faulty second dictionary for a missing item; a return key `false` in the
+  query; two faults at once.
+- `return_attributes_only`: Q17.
 
 ## Oracle run
 
@@ -224,6 +241,7 @@ Each choice below holds until the named inputs are recorded.
 - Locked devices and passcodes.
 - `errSecParam` for: an add with a match limit; a match limit that is not a whole number (NaN and infinity among them);
   an account or service that is a boolean or a number that is no `SInt32`; `false` as a return key of an update query.
+  All but infinity are among the added inputs.
 - An empty second dictionary for an item that does not exist gives -25300, and it changes no date.
 - Order among items of one account: by the SHA-1 of the service, the index's next column. Inputs: the same account under
   several services, searched by account.

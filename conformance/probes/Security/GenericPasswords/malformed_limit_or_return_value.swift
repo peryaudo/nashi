@@ -74,5 +74,21 @@ func probe_Security_GenericPasswords_malformed_limit_or_return_value(_ r: Record
     r.record("return_string", copy(item([svc: s, retData: "yes"])))
     r.record("delete_zero", delete(item([svc: s, limit: 0])))
     r.record("left", copy(query.merging([limit: kSecMatchLimitAll]) { $1 }))
+    r.record("fraction", copy(query.merging([limit: 1.5]) { $1 }))
+    r.record("not_a_number", copy(query.merging([limit: Double.nan]) { $1 }))
+    r.record("boolean", copy(query.merging([limit: true]) { $1 }))
     wipe([s])
+    // An add with a match limit, and whether it stored the item.
+    let limits: [(String, Any)] = [
+        ("number", 1), ("one", kSecMatchLimitOne), ("all", kSecMatchLimitAll), ("zero", 0),
+    ]
+    for (name, value) in limits {
+        let t = s + ".add_" + name
+        wipe([t])
+        r.record("add_limit_" + name, add(item([svc: t, acct: "a", limit: value])))
+        var result: CFTypeRef?
+        let status = SecItemCopyMatching(item([svc: t]) as CFDictionary, &result)
+        r.record("after_add_limit_" + name, Int(status))
+        wipe([t])
+    }
 }

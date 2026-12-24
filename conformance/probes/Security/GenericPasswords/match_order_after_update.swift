@@ -75,4 +75,17 @@ func probe_Security_GenericPasswords_match_order_after_update(_ r: Recorder) {
     r.record("first", copy(item([svc: s, retAttrs: true])))
     r.record("all", copy(item([svc: s, retAttrs: true, limit: kSecMatchLimitAll])))
     wipe([s])
+    // One account under several services, added in an order that is not that of their names.
+    let shared = "probe.order.account"
+    let services = ["kilo", "alpha", "delta", "bravo", "echo"].map { "probe.order." + $0 }
+    wipe(services)
+    for service in services {
+        r.record("add_" + service, add(item([svc: service, acct: shared, val: bytes(service)])))
+    }
+    var found: CFTypeRef?
+    let request = item([acct: shared, retAttrs: true, limit: kSecMatchLimitAll])
+    let status = SecItemCopyMatching(request as CFDictionary, &found)
+    r.record("account_status", Int(status))
+    r.record("account_services", (found as? [[String: Any]])?.compactMap { $0[svc] as? String })
+    wipe(services)
 }

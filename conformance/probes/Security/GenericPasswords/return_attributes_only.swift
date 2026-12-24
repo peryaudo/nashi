@@ -68,5 +68,22 @@ func probe_Security_GenericPasswords_return_attributes_only(_ r: Recorder) {
     let query = item([svc: s, acct: "hana"])
     r.record("add", add(query.merging([val: bytes("secret")]) { $1 }))
     r.record("attributes", copy(query.merging([retAttrs: true]) { $1 }))
+    func digest(_ account: String) -> Data? {
+        var result: CFTypeRef?
+        _ = SecItemCopyMatching(item([svc: s, acct: account, retAttrs: true]) as CFDictionary, &result)
+        return (result as? [String: Any])?["sha1"] as? Data
+    }
+    r.record("add_same_data", add(item([svc: s, acct: "iris", val: bytes("secret")])))
+    r.record("add_other_data", add(item([svc: s, acct: "juri", val: bytes("another secret, longer than twenty bytes")])))
+    let first = digest("hana")
+    r.record("sha1_length", first?.count ?? -1)
+    r.record("sha1_length_other_data", digest("juri")?.count ?? -1)
+    r.record("sha1_equal_for_equal_data", first != nil && first == digest("iris"))
+    r.record("sha1_equal_for_other_data", first != nil && first == digest("juri"))
+    r.record("update_data", Int(SecItemUpdate(query as CFDictionary, [val: bytes("changed")] as CFDictionary)))
+    let updated = digest("hana")
+    r.record("sha1_changed_by_data", updated != first)
+    r.record("update_account", Int(SecItemUpdate(query as CFDictionary, [acct: "kana"] as CFDictionary)))
+    r.record("sha1_changed_by_account", digest("kana") != updated)
     wipe([s])
 }

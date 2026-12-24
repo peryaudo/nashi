@@ -57,5 +57,9 @@ func probe_Security_GenericPasswords_return_persistent_ref(_ r: Recorder) {
     r.record("alone", shape([ref: true]))
     r.record("with_data", shape([ref: true, retData: true]))
     r.record("with_attributes", shape([ref: true, retAttrs: true]))
+    let object = kSecReturnRef as String
+    r.record("with_data_and_attributes", shape([ref: true, retData: true, retAttrs: true]))
+    r.record("with_reference", shape([ref: true, object: true]))
+    r.record("with_reference_and_data", shape([ref: true, object: true, retData: true]))
     wipe([s])
 }
