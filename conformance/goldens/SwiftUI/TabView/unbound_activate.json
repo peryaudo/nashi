@@ -1,0 +1,124 @@
+{
+  "probe": "SwiftUI/TabView/unbound_activate",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1
+      }
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap0Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap0Events",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "tap0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1
+      }
+    },
+    {
+      "key": "tap0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap1Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap1Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap1Events",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "tap1Counts",
+      "kind": "value",
+      "value": {
+        "one": 1
+      }
+    },
+    {
+      "key": "tap1ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap1ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap1ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap1ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c39ad759ecbcc0491dfb7c9d80e3db8ec176f5953fdee078726538692a90b284"
+}

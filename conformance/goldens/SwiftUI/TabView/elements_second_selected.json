@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TabView/elements_second_selected",
+  "records": [
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcb7aa8785cad80adef78de7202429ab71d795e666c9f3f5b366cae9904ea059"
+}

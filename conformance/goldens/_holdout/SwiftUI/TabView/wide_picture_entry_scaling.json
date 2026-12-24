@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/TabView/wide_picture_entry_scaling",
+  "records": [
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [104.833333, 836.0],
+        [105.5, 836.0],
+        [201.0, 836.0]
+      ]
+    },
+    {
+      "key": "mountedImages",
+      "kind": "value",
+      "value": ["64x32 mode 0", "16x16 mode 0", "30x30 mode 0"]
+    },
+    {
+      "key": "mountedImageCenters",
+      "kind": "geometry",
+      "value": [
+        [105.0, 815.0],
+        [201.0, 815.0],
+        [297.0, 822.0]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21103b828a969d90331c7f63c8d0785eaedab68491c4dac9d49bc0161d32b690"
+}

@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/TabView/activate_after_code_change",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    },
+    {
+      "key": "tap0Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap0Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "tap0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "612cccf88b7c237a92c4671aa76250a99a7fd8ce327cc363e07d84d1738a01d2"
+}

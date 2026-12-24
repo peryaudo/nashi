@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/TabView/activate_selected_item",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "tap0Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap0Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap0Events",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "tap0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65ac71125c8a631d50822f891fec0b321f938788d695adabb02e857492747229"
+}

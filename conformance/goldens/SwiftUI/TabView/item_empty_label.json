@@ -1,0 +1,96 @@
+{
+  "probe": "SwiftUI/TabView/item_empty_label",
+  "records": [
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["Two"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "mountedImages",
+      "kind": "value",
+      "value": ["29x29 mode 0"]
+    },
+    {
+      "key": "mountedImageCenters",
+      "kind": "geometry",
+      "value": [
+        [244.5, 814.833333]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0Labels",
+      "kind": "value",
+      "value": ["Two"]
+    },
+    {
+      "key": "step0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "step0Images",
+      "kind": "value",
+      "value": ["29x29 mode 0"]
+    },
+    {
+      "key": "step0ImageCenters",
+      "kind": "geometry",
+      "value": [
+        [244.5, 814.833333]
+      ]
+    },
+    {
+      "key": "step0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3416fa4e6ff97995a6f2cc3b63a10de9405ddbba461b0db45c2d194e6fe62841"
+}

@@ -1,0 +1,80 @@
+{
+  "probe": "SwiftUI/TabView/visit_three_tabs",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:three", "disappear:one"]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "three": 1
+      }
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:three", "disappear:one", "appear:two", "disappear:three"]
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 3,
+        "three": 1,
+        "two": 1
+      }
+    },
+    {
+      "key": "step2Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:three", "disappear:one", "appear:two", "disappear:three", "appear:one", "disappear:two"]
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 4,
+        "three": 1,
+        "two": 1
+      }
+    },
+    {
+      "key": "step3Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:three", "disappear:one", "appear:two", "disappear:three", "appear:one", "disappear:two", "appear:three", "disappear:one"]
+    },
+    {
+      "key": "step3Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 5,
+        "three": 1,
+        "two": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f85a218fd3d4c6028046a2df29a98178971e5e3c552b51e899e3a32fba6f056b"
+}

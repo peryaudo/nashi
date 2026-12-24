@@ -1,0 +1,62 @@
+{
+  "probe": "SwiftUI/TabView/old_form_optional_selection",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "step0Labels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "step0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one", "appear:one", "disappear:two"]
+    },
+    {
+      "key": "step1Labels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "step1LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94756ffa817737b64d64bad17dc9a69446edf0adbf1b664f693952faff34569e"
+}

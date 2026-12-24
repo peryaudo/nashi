@@ -1,0 +1,82 @@
+{
+  "probe": "SwiftUI/TabView/constant_binding_activate",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1
+      }
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap0Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap0Events",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "tap0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1
+      }
+    },
+    {
+      "key": "tap0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b1218fa487a19e2be7f04f744c546c45639417c16477c39fcd105bfd45611c3"
+}

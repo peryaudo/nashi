@@ -1,0 +1,136 @@
+{
+  "probe": "SwiftUI/TabView/frames_under_three_entries",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "draft": [0.0, 62.0, 402.0, 729.0]
+      }
+    },
+    {
+      "key": "mountedInsets",
+      "kind": "geometry",
+      "value": {
+        "draft": [62.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "mountedImages",
+      "kind": "value",
+      "value": ["26x28 mode 0", "25x25 mode 0", "29x25 mode 0"]
+    },
+    {
+      "key": "mountedImageCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 815.0],
+        [200.666667, 815.0],
+        [287.333333, 815.166667]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "draft": [0.0, 62.0, 402.0, 729.0],
+        "sent": [0.0, 62.0, 402.0, 729.0]
+      }
+    },
+    {
+      "key": "step0Insets",
+      "kind": "geometry",
+      "value": {
+        "draft": [62.0, 0.0, 83.0, 0.0],
+        "sent": [62.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Labels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "step0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "step0Images",
+      "kind": "value",
+      "value": ["26x28 mode 0", "25x25 mode 0", "29x25 mode 0"]
+    },
+    {
+      "key": "step0ImageCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 815.0],
+        [200.666667, 815.0],
+        [287.333333, 815.166667]
+      ]
+    },
+    {
+      "key": "step0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41df548bb04dacb387f488becc4389095470be9c64391300858e452d91437de0"
+}

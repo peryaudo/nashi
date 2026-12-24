@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/TabView/string_values",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:two"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "two": 1
+      }
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:two", "appear:one", "disappear:two"]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1ecb00d72a29136e6f6f17e8d315415a658ea98caf76d236ddf2ec5478a31da"
+}

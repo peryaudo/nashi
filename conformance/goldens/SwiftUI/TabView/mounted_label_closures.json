@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/TabView/mounted_label_closures",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "labelOne": 1,
+        "labelThree": 1,
+        "labelTwo": 1,
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "labelOne": 2,
+        "labelThree": 2,
+        "labelTwo": 2,
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e723a476584116e8bb15241e32e949a685bf1570c1083d4f355a3dfd3161fd72"
+}

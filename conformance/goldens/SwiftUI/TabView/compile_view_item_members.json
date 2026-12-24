@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TabView/compile_view_item_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c19ee687197ec99bf6dc7d175bb90a7a6e1de0713b1924b8b58d30f8777918d9"
+}

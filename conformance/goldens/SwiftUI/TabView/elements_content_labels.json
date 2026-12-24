@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TabView/elements_content_labels",
+  "records": [
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e150e8c0bcb5fe4d54f1528539b9b054085cac7e7e5f9c9c756e0bfcaa56b3c1"
+}

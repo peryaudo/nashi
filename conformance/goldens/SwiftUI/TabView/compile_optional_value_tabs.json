@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TabView/compile_optional_value_tabs",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2884b3013ba14fc6264156ab34761d1679d7c4df0c8b564ab6612b2759c42e32"
+}

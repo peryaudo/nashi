@@ -1,0 +1,148 @@
+{
+  "probe": "SwiftUI/TabView/constant_choice_ignores_touch",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:draft"]
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap0Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap0Events",
+      "kind": "value",
+      "value": ["appear:draft"]
+    },
+    {
+      "key": "tap0Labels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "tap0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "tap0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap1Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap1Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap1Events",
+      "kind": "value",
+      "value": ["appear:draft"]
+    },
+    {
+      "key": "tap1Labels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "tap1LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "tap1ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap1ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap1ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap1ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efc8f0b8bcbc9eb02273364f402671ec225a3582ac3f39432e34cad7066b2831"
+}

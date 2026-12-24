@@ -1,0 +1,129 @@
+{
+  "probe": "SwiftUI/TabView/old_form_untagged",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "Two", "Three"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 836.0],
+        [201.333333, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    },
+    {
+      "key": "step0Labels",
+      "kind": "value",
+      "value": ["One", "Two", "Three"]
+    },
+    {
+      "key": "step0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 836.0],
+        [201.333333, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one", "appear:one", "disappear:two"]
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 3,
+        "two": 1
+      }
+    },
+    {
+      "key": "step1Labels",
+      "kind": "value",
+      "value": ["One", "Two", "Three"]
+    },
+    {
+      "key": "step1LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 836.0],
+        [201.333333, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "tap0Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap0Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one", "appear:one", "disappear:two"]
+    },
+    {
+      "key": "tap0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 3,
+        "two": 1
+      }
+    },
+    {
+      "key": "tap0Labels",
+      "kind": "value",
+      "value": ["One", "Two", "Three"]
+    },
+    {
+      "key": "tap0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 836.0],
+        [201.333333, 836.0],
+        [286.666667, 836.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0bab0709fe6f5d0171f9a763565d6e7ad3c58506bfc30ba3ca442c548b35b78"
+}

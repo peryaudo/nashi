@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/TabView/mounted_content_first",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a19247884e365104fa4241444c5bfc12171f4b8cdcd56f30007c743cd78355d0"
+}

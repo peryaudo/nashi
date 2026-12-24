@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftUI/TabView/optional_value_tabs",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one", "appear:one", "disappear:two"]
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 3,
+        "two": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6a447f416fe9f7e557f86e73e68d96623a7aae7ead573579aea6b5719beac3b"
+}

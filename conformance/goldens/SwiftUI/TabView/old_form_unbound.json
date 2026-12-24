@@ -1,0 +1,94 @@
+{
+  "probe": "SwiftUI/TabView/old_form_unbound",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap0Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap0Events",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "tap0Labels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "tap0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "tap0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tap0ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bee66e8f99aa07531ede5255c4c18e68645850648dba1714fd1f2c3f6d620ea"
+}

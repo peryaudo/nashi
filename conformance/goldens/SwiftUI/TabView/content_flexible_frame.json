@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TabView/content_flexible_frame",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "one": [0.0, 62.0, 402.0, 729.0]
+      }
+    },
+    {
+      "key": "mountedInsets",
+      "kind": "geometry",
+      "value": {
+        "one": [62.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "one": [0.0, 62.0, 402.0, 729.0],
+        "two": [0.0, 62.0, 402.0, 729.0]
+      }
+    },
+    {
+      "key": "step0Insets",
+      "kind": "geometry",
+      "value": {
+        "one": [62.0, 0.0, 83.0, 0.0],
+        "two": [62.0, 0.0, 83.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d2535dab6e98aadb00339a487d13fe6e4bb6573617e07816dbc2fd9ff14157b"
+}

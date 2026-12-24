@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TabView/unbound_selection_type",
+  "records": [
+    {
+      "key": "tabContent",
+      "kind": "value",
+      "value": "Never"
+    },
+    {
+      "key": "views",
+      "kind": "value",
+      "value": "Int"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b7f6e1dce2b23e5dd60ffb17ef1358374ac50cd973161f4609b76529fd0498b"
+}

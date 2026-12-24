@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/TabView/title_colors_light",
+  "records": [
+    {
+      "key": "mountedBlue",
+      "kind": "value",
+      "value": {
+        "One": true,
+        "Two": true
+      }
+    },
+    {
+      "key": "mountedDarkGray",
+      "kind": "value",
+      "value": {
+        "One": true,
+        "Two": true
+      }
+    },
+    {
+      "key": "switchedBlue",
+      "kind": "value",
+      "value": {
+        "One": true,
+        "Two": true
+      }
+    },
+    {
+      "key": "switchedDarkGray",
+      "kind": "value",
+      "value": {
+        "One": true,
+        "Two": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be8596e83088d6fe0fc9adcd660b23d23006a661aeef50a28ca9f0ce676625b9"
+}

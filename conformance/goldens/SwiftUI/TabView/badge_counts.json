@@ -1,0 +1,45 @@
+{
+  "probe": "SwiftUI/TabView/badge_counts",
+  "records": [
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "1", "Two", "100", "Three", "7"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 836.0],
+        [134.5, 806.166667],
+        [201.333333, 836.0],
+        [225.833333, 806.166667],
+        [286.666667, 836.0],
+        [307.5, 806.166667]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17fee4f73f91d2325f5ed3db8d185593c27c6a14846a96511928c923000ff82a"
+}

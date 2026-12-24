@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/TabView/navigation_paths_per_tab",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:first"]
+    },
+    {
+      "key": "mountedStates",
+      "kind": "value",
+      "value": {
+        "first": 0,
+        "firstDepth": 0
+      }
+    },
+    {
+      "key": "pushedEvents",
+      "kind": "value",
+      "value": ["appear:first", "appear:firstDetail", "disappear:first"]
+    },
+    {
+      "key": "pushedStates",
+      "kind": "value",
+      "value": {
+        "first": 0,
+        "firstDepth": 1,
+        "firstDetail": 0
+      }
+    },
+    {
+      "key": "awayEvents",
+      "kind": "value",
+      "value": ["appear:first", "appear:firstDetail", "disappear:first", "appear:second", "disappear:firstDetail"]
+    },
+    {
+      "key": "awayStates",
+      "kind": "value",
+      "value": {
+        "first": 0,
+        "firstDepth": 1,
+        "firstDetail": 0,
+        "second": 0,
+        "secondDepth": 0
+      }
+    },
+    {
+      "key": "backEvents",
+      "kind": "value",
+      "value": ["appear:first", "appear:firstDetail", "disappear:first", "appear:second", "disappear:firstDetail", "appear:firstDetail", "disappear:second"]
+    },
+    {
+      "key": "backStates",
+      "kind": "value",
+      "value": {
+        "first": 0,
+        "firstDepth": 1,
+        "firstDetail": 0,
+        "second": 0,
+        "secondDepth": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "537a62e0a161c15c50ca4aa55fb98bbbf7aeffe2755eae7d980f575d410289d0"
+}

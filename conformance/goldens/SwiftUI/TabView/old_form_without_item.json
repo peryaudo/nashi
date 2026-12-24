@@ -1,0 +1,84 @@
+{
+  "probe": "SwiftUI/TabView/old_form_without_item",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "Three"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "step0Labels",
+      "kind": "value",
+      "value": ["One", "Three"]
+    },
+    {
+      "key": "step0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "step0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "897507ee5cda5eb6a61ce41df0a53611363b7902d852daad9a0a84730c069ba6"
+}

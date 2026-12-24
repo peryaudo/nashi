@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/TabView/old_form_tags",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    },
+    {
+      "key": "step0Labels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "step0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "tap0Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap0Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "tap0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    },
+    {
+      "key": "tap0Labels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "tap0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "703ec9df8bc97e0ad2cf9026944e485f1598d9d347f57ad178db53d8721afb2d"
+}

@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/TabView/title_changes_shown",
+  "records": [
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "revisedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2
+      }
+    },
+    {
+      "key": "revisedLabels",
+      "kind": "value",
+      "value": ["Renamed", "Two"]
+    },
+    {
+      "key": "revisedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.333333, 836.0],
+        [244.333333, 836.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cc7ab5fe631fdb07d56895af6ffb09498b03dcc77be076b788e04e2774f1d37"
+}

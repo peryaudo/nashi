@@ -1,0 +1,42 @@
+{
+  "probe": "SwiftUI/TabView/badge_old_form_nil",
+  "records": [
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "Two", "Three"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 836.0],
+        [201.333333, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47951b993189e77173156e2a1b69fb87d32c606b1a0dbf2d17e6edf661e73b32"
+}

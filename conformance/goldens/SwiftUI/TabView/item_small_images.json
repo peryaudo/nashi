@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/TabView/item_small_images",
+  "records": [
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedImages",
+      "kind": "value",
+      "value": ["20x12 mode 0", "24x24 mode 0"]
+    },
+    {
+      "key": "mountedImageCenters",
+      "kind": "geometry",
+      "value": [
+        [158.0, 822.0],
+        [244.0, 822.0]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "defdcfde685fc6dd94d56d9c8bd826585e37bb662ecfe309bcb0a351f6579f34"
+}

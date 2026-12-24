@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/TabView/bar_two_items",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "one": [0.0, 62.0, 402.0, 729.0]
+      }
+    },
+    {
+      "key": "mountedInsets",
+      "kind": "geometry",
+      "value": {
+        "one": [62.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "mountedImages",
+      "kind": "value",
+      "value": ["30x28 mode 0", "29x29 mode 0"]
+    },
+    {
+      "key": "mountedImageCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 814.166667],
+        [244.5, 814.833333]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e366ddcae4f6c7a982f31428cc52fd2fb7c9f0beb1bbc0f3c25d093522845463"
+}

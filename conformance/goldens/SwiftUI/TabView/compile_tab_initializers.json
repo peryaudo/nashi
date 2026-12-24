@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TabView/compile_tab_initializers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad6eb51f1ebdfe1c1c0b08cf3fb53717eaaea4d0ad794d9861fcd644eec7f718"
+}

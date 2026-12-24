@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/TabView/missing_value_after_change",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one", "appear:one", "disappear:two"]
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 3,
+        "two": 1
+      }
+    },
+    {
+      "key": "step2Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one", "appear:one", "disappear:two"]
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 4,
+        "two": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2316c8c15714ee944e73026c02be66f779761ca3aa70004f721f08ceb39106b"
+}

@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/TabView/starting_at_last_tab_mounts",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:sent"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "sent": 1
+      }
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:sent", "appear:draft", "disappear:sent"]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "draft": 1,
+        "owner": 2,
+        "sent": 1
+      }
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": ["appear:sent", "appear:draft", "disappear:sent", "appear:inbox", "disappear:draft"]
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "draft": 1,
+        "inbox": 1,
+        "owner": 3,
+        "sent": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f15a2ac9e6e34774b3bdd650c5c7d2ec5609f5abebe0273ea94f8f2ca3b941c9"
+}

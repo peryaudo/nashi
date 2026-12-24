@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftUI/TabView/hidden_pages_receive_new_input",
+  "records": [
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "mountedStates",
+      "kind": "value",
+      "value": {
+        "inbox": 0
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 2,
+        "sent": 1
+      }
+    },
+    {
+      "key": "step0States",
+      "kind": "value",
+      "value": {
+        "inbox": 0,
+        "sent": 0
+      }
+    },
+    {
+      "key": "revisedCounts",
+      "kind": "value",
+      "value": {
+        "inbox": 2,
+        "owner": 3,
+        "sent": 2
+      }
+    },
+    {
+      "key": "revisedStates",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "sent": 1
+      }
+    },
+    {
+      "key": "twiceCounts",
+      "kind": "value",
+      "value": {
+        "inbox": 3,
+        "owner": 4,
+        "sent": 3
+      }
+    },
+    {
+      "key": "twiceStates",
+      "kind": "value",
+      "value": {
+        "inbox": 2,
+        "sent": 2
+      }
+    },
+    {
+      "key": "backCounts",
+      "kind": "value",
+      "value": {
+        "draft": 1,
+        "inbox": 3,
+        "owner": 5,
+        "sent": 3
+      }
+    },
+    {
+      "key": "backStates",
+      "kind": "value",
+      "value": {
+        "draft": 2,
+        "inbox": 2,
+        "sent": 2
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d57c70159f4a86b3f85dfdc96db07cccc891060c7f05647fa9c63fb9e2977e76"
+}

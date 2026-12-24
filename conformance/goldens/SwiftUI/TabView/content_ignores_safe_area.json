@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/TabView/content_ignores_safe_area",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "one": [0.0, 0.0, 402.0, 874.0]
+      }
+    },
+    {
+      "key": "mountedInsets",
+      "kind": "geometry",
+      "value": {
+        "one": [0.0, 0.0, 0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1fb57099c7787a63550ebc430f1e847052596c8c0920078f24c00ae91d70ee4"
+}

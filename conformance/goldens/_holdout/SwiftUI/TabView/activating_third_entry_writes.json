@@ -1,0 +1,90 @@
+{
+  "probe": "SwiftUI/TabView/activating_third_entry_writes",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:inbox"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "tap0Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap0Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap0Events",
+      "kind": "value",
+      "value": ["appear:inbox"]
+    },
+    {
+      "key": "tap0Counts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "tap1Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap1Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap1Events",
+      "kind": "value",
+      "value": ["appear:inbox"]
+    },
+    {
+      "key": "tap1Counts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "tap2Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap2Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap2Events",
+      "kind": "value",
+      "value": ["appear:inbox"]
+    },
+    {
+      "key": "tap2Counts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88b275c37692102b197f5ca5d133e9a6b3ce74d7d93d46021919b7a0f7ace023"
+}

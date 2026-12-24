@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TabView/compile_tab_badges",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f8fc6740308da9e7b2f3c8c15774e9a1a0b308117d9a21d43da2483aefe7d92"
+}

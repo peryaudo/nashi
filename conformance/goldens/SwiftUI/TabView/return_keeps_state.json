@@ -1,0 +1,92 @@
+{
+  "probe": "SwiftUI/TabView/return_keeps_state",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "mountedStates",
+      "kind": "value",
+      "value": {
+        "one": 0
+      }
+    },
+    {
+      "key": "changedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "changedCounts",
+      "kind": "value",
+      "value": {
+        "one": 2,
+        "owner": 1
+      }
+    },
+    {
+      "key": "changedStates",
+      "kind": "value",
+      "value": {
+        "one": 100
+      }
+    },
+    {
+      "key": "awayEvents",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "awayCounts",
+      "kind": "value",
+      "value": {
+        "one": 2,
+        "owner": 2,
+        "two": 1
+      }
+    },
+    {
+      "key": "awayStates",
+      "kind": "value",
+      "value": {
+        "one": 100,
+        "two": 0
+      }
+    },
+    {
+      "key": "backEvents",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one", "appear:one", "disappear:two"]
+    },
+    {
+      "key": "backCounts",
+      "kind": "value",
+      "value": {
+        "one": 2,
+        "owner": 3,
+        "two": 1
+      }
+    },
+    {
+      "key": "backStates",
+      "kind": "value",
+      "value": {
+        "one": 100,
+        "two": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20bfe4347a28255ec5dbdda5a5e87c91725671ac444edcc180f76a84afd9e17a"
+}

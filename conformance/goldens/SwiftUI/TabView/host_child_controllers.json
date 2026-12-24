@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TabView/host_child_controllers",
+  "records": [
+    {
+      "key": "hostHasChildren",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71aa3a940f10205f76f586b979701bc5c0d765a5a05656b904757458e6e64923"
+}

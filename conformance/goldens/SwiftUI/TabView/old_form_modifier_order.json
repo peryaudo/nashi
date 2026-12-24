@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TabView/old_form_modifier_order",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "4", "Two", "5"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [163.166667, 806.166667],
+        [244.333333, 836.0],
+        [249.166667, 806.166667]
+      ]
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one"]
+    },
+    {
+      "key": "step0Labels",
+      "kind": "value",
+      "value": ["One", "4", "Two", "5"]
+    },
+    {
+      "key": "step0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [163.166667, 806.166667],
+        [244.333333, 836.0],
+        [249.166667, 806.166667]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab946e89df00faef68aa271a915cbda7c8dafd6047cdcee066e48930321ce886"
+}

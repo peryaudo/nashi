@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/TabView/fresh_optional_choice_starts_empty",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:inbox"]
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:draft", "disappear:inbox"]
+    },
+    {
+      "key": "step0Labels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "step0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "step0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:draft", "disappear:inbox", "appear:inbox", "disappear:draft"]
+    },
+    {
+      "key": "step1Labels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "step1LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "step1ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step1ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step1ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step1ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7f421690b15ea40b536a505acb8e7a6c2973fcc80388f36940116f460479666"
+}

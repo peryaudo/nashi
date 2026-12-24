@@ -1,0 +1,114 @@
+{
+  "probe": "SwiftUI/TabView/leaving_and_coming_back_twice",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:inbox"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "mountedStates",
+      "kind": "value",
+      "value": {
+        "inbox": 0
+      }
+    },
+    {
+      "key": "changedEvents",
+      "kind": "value",
+      "value": ["appear:inbox"]
+    },
+    {
+      "key": "changedCounts",
+      "kind": "value",
+      "value": {
+        "inbox": 2,
+        "owner": 1
+      }
+    },
+    {
+      "key": "changedStates",
+      "kind": "value",
+      "value": {
+        "inbox": 100
+      }
+    },
+    {
+      "key": "awayEvents",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:sent", "disappear:inbox"]
+    },
+    {
+      "key": "awayCounts",
+      "kind": "value",
+      "value": {
+        "inbox": 2,
+        "owner": 2,
+        "sent": 1
+      }
+    },
+    {
+      "key": "awayStates",
+      "kind": "value",
+      "value": {
+        "inbox": 100,
+        "sent": 0
+      }
+    },
+    {
+      "key": "backEvents",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:sent", "disappear:inbox", "appear:inbox", "disappear:sent"]
+    },
+    {
+      "key": "backCounts",
+      "kind": "value",
+      "value": {
+        "inbox": 2,
+        "owner": 3,
+        "sent": 1
+      }
+    },
+    {
+      "key": "backStates",
+      "kind": "value",
+      "value": {
+        "inbox": 100,
+        "sent": 0
+      }
+    },
+    {
+      "key": "againEvents",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:sent", "disappear:inbox", "appear:inbox", "disappear:sent", "appear:sent", "disappear:inbox"]
+    },
+    {
+      "key": "againCounts",
+      "kind": "value",
+      "value": {
+        "inbox": 2,
+        "owner": 4,
+        "sent": 1
+      }
+    },
+    {
+      "key": "againStates",
+      "kind": "value",
+      "value": {
+        "inbox": 100,
+        "sent": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "321db8fbc61789d28eea184a061284719978cab9c9aeb357b1764a9518d3b694"
+}

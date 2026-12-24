@@ -1,0 +1,82 @@
+{
+  "probe": "SwiftUI/TabView/counts_attached_to_entries",
+  "records": [
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "42", "Draft", "-1", "Sent"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [135.0, 806.166667],
+        [201.0, 836.0],
+        [218.166667, 806.166667],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0Labels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "42", "Draft", "-1", "Sent"]
+    },
+    {
+      "key": "step0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [135.0, 806.166667],
+        [201.0, 836.0],
+        [218.166667, 806.166667],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "step0ElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0ElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "902816568eef5ec12e9175092a90473968cde032619386f8b770b523f3ff9ece"
+}

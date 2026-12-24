@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/TabView/badge_changes_shown",
+  "records": [
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "Two"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "revisedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2
+      }
+    },
+    {
+      "key": "revisedLabels",
+      "kind": "value",
+      "value": ["One", "1", "Two"]
+    },
+    {
+      "key": "revisedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [177.5, 806.166667],
+        [244.333333, 836.0]
+      ]
+    },
+    {
+      "key": "againCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 3
+      }
+    },
+    {
+      "key": "againLabels",
+      "kind": "value",
+      "value": ["One", "2", "Two"]
+    },
+    {
+      "key": "againLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [177.5, 806.166667],
+        [244.333333, 836.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d48cc7f99bd8c3f05d1fcf6e34b7a0a0d7f19869734bdb03ca0e8658fdff002b"
+}

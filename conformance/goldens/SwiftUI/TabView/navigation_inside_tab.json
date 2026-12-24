@@ -1,0 +1,36 @@
+{
+  "probe": "SwiftUI/TabView/navigation_inside_tab",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "mountedInsets",
+      "kind": "geometry",
+      "value": {
+        "first": [168.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["first", "One", "Two"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [48.166667, 140.0],
+        [158.166667, 836.0],
+        [244.333333, 836.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e9b7a74f0d4b6b23dfe163cd4f312f6caf1186730f330e9818d6219532e547c"
+}

@@ -1,0 +1,46 @@
+{
+  "probe": "SwiftUI/TabView/bar_five_items",
+  "records": [
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["One", "One", "Two", "Three", "Four", "Four", "Five"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [63.166667, 836.0],
+        [64.0, 836.0],
+        [132.083333, 836.0],
+        [201.166667, 836.0],
+        [269.416667, 836.0],
+        [269.75, 836.0],
+        [338.333333, 836.0]
+      ]
+    },
+    {
+      "key": "mountedElementLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementTraits",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedElementFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00d2e57f632b877312c6906cd6534c0a850af06b164b0fd81aee17880591f284"
+}

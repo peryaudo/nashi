@@ -1,0 +1,74 @@
+{
+  "probe": "SwiftUI/TabView/hidden_tab_own_state",
+  "records": [
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "mountedStates",
+      "kind": "value",
+      "value": {
+        "one": 0
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    },
+    {
+      "key": "step0States",
+      "kind": "value",
+      "value": {
+        "one": 0,
+        "two": 0
+      }
+    },
+    {
+      "key": "changedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    },
+    {
+      "key": "changedStates",
+      "kind": "value",
+      "value": {
+        "one": 0,
+        "two": 0
+      }
+    },
+    {
+      "key": "backCounts",
+      "kind": "value",
+      "value": {
+        "one": 2,
+        "owner": 3,
+        "two": 1
+      }
+    },
+    {
+      "key": "backStates",
+      "kind": "value",
+      "value": {
+        "one": 100,
+        "two": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01a321a52904bb9bb850b66ece727d4ec33fb43a17d1c67cc24ad3bdd080bf5c"
+}

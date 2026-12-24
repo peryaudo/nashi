@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/TabView/content_fixed_frame",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "one": [151.0, 396.5, 100.0, 60.0]
+      }
+    },
+    {
+      "key": "mountedInsets",
+      "kind": "geometry",
+      "value": {
+        "one": [0.0, 0.0, 0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f12df4c5b5c3eb4af46819c34deddd414f152f5a5c8687b364644c42ef95afe"
+}

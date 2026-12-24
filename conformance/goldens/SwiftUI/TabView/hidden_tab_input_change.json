@@ -1,0 +1,74 @@
+{
+  "probe": "SwiftUI/TabView/hidden_tab_input_change",
+  "records": [
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "mountedStates",
+      "kind": "value",
+      "value": {
+        "one": 0
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "owner": 2,
+        "two": 1
+      }
+    },
+    {
+      "key": "step0States",
+      "kind": "value",
+      "value": {
+        "one": 0,
+        "two": 0
+      }
+    },
+    {
+      "key": "revisedCounts",
+      "kind": "value",
+      "value": {
+        "one": 2,
+        "owner": 3,
+        "two": 2
+      }
+    },
+    {
+      "key": "revisedStates",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "two": 1
+      }
+    },
+    {
+      "key": "backCounts",
+      "kind": "value",
+      "value": {
+        "one": 2,
+        "owner": 4,
+        "two": 2
+      }
+    },
+    {
+      "key": "backStates",
+      "kind": "value",
+      "value": {
+        "one": 1,
+        "two": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "727052338c766807436e5b31403540aa7d49046f2ae574372346d9af42e2acd2"
+}

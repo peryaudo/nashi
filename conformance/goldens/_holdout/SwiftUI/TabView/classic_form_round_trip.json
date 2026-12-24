@@ -1,0 +1,172 @@
+{
+  "probe": "SwiftUI/TabView/classic_form_round_trip",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:inbox"]
+    },
+    {
+      "key": "mountedCounts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "mountedLabels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "mountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "step0Events",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:sent", "disappear:inbox"]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 2,
+        "sent": 1
+      }
+    },
+    {
+      "key": "step0Labels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "step0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:sent", "disappear:inbox", "appear:inbox", "disappear:sent"]
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 3,
+        "sent": 1
+      }
+    },
+    {
+      "key": "step1Labels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "step1LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "tap0Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap0Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap0Events",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:sent", "disappear:inbox", "appear:inbox", "disappear:sent"]
+    },
+    {
+      "key": "tap0Counts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 3,
+        "sent": 1
+      }
+    },
+    {
+      "key": "tap0Labels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "tap0LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "tap1Matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tap1Returned",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tap1Events",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:sent", "disappear:inbox", "appear:inbox", "disappear:sent"]
+    },
+    {
+      "key": "tap1Counts",
+      "kind": "value",
+      "value": {
+        "inbox": 1,
+        "owner": 3,
+        "sent": 1
+      }
+    },
+    {
+      "key": "tap1Labels",
+      "kind": "value",
+      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+    },
+    {
+      "key": "tap1LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [114.833333, 836.0],
+        [115.5, 836.0],
+        [201.0, 836.0],
+        [286.666667, 836.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fed41acfa95408615810cc47a92ee24b870e1e28331d536347fe149d0571522"
+}

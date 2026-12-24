@@ -1,0 +1,168 @@
+{
+  "probe": "SwiftUI/TabView/stack_pages_keep_depth_apart",
+  "records": [
+    {
+      "key": "mountedEvents",
+      "kind": "value",
+      "value": ["appear:inbox"]
+    },
+    {
+      "key": "mountedStates",
+      "kind": "value",
+      "value": {
+        "inbox": 0,
+        "inboxDepth": 0
+      }
+    },
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "inbox": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "mountedInsets",
+      "kind": "geometry",
+      "value": {
+        "inbox": [168.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "awayEvents",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:draft", "disappear:inbox"]
+    },
+    {
+      "key": "awayStates",
+      "kind": "value",
+      "value": {
+        "draft": 0,
+        "draftDepth": 0,
+        "inbox": 0,
+        "inboxDepth": 0
+      }
+    },
+    {
+      "key": "awayFrames",
+      "kind": "geometry",
+      "value": {
+        "draft": [0.0, 168.0, 402.0, 623.0],
+        "inbox": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "awayInsets",
+      "kind": "geometry",
+      "value": {
+        "draft": [168.0, 0.0, 83.0, 0.0],
+        "inbox": [168.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "pushedEvents",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:draft", "disappear:inbox", "appear:draftDetail", "disappear:draft"]
+    },
+    {
+      "key": "pushedStates",
+      "kind": "value",
+      "value": {
+        "draft": 0,
+        "draftDepth": 1,
+        "draftDetail": 0,
+        "inbox": 0,
+        "inboxDepth": 0
+      }
+    },
+    {
+      "key": "pushedFrames",
+      "kind": "geometry",
+      "value": {
+        "draft": [0.0, 168.0, 402.0, 623.0],
+        "draftDetail": [0.0, 116.0, 402.0, 675.0],
+        "inbox": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "pushedInsets",
+      "kind": "geometry",
+      "value": {
+        "draft": [168.0, 0.0, 83.0, 0.0],
+        "draftDetail": [116.0, 0.0, 83.0, 0.0],
+        "inbox": [168.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "backEvents",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:draft", "disappear:inbox", "appear:draftDetail", "disappear:draft", "appear:inbox", "disappear:draftDetail"]
+    },
+    {
+      "key": "backStates",
+      "kind": "value",
+      "value": {
+        "draft": 0,
+        "draftDepth": 1,
+        "draftDetail": 0,
+        "inbox": 0,
+        "inboxDepth": 0
+      }
+    },
+    {
+      "key": "backFrames",
+      "kind": "geometry",
+      "value": {
+        "draft": [0.0, 168.0, 402.0, 623.0],
+        "draftDetail": [0.0, 116.0, 402.0, 675.0],
+        "inbox": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "backInsets",
+      "kind": "geometry",
+      "value": {
+        "draft": [168.0, 0.0, 83.0, 0.0],
+        "draftDetail": [116.0, 0.0, 83.0, 0.0],
+        "inbox": [168.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "againEvents",
+      "kind": "value",
+      "value": ["appear:inbox", "appear:draft", "disappear:inbox", "appear:draftDetail", "disappear:draft", "appear:inbox", "disappear:draftDetail", "appear:draftDetail", "disappear:inbox"]
+    },
+    {
+      "key": "againStates",
+      "kind": "value",
+      "value": {
+        "draft": 0,
+        "draftDepth": 1,
+        "draftDetail": 0,
+        "inbox": 0,
+        "inboxDepth": 0
+      }
+    },
+    {
+      "key": "againFrames",
+      "kind": "geometry",
+      "value": {
+        "draft": [0.0, 168.0, 402.0, 623.0],
+        "draftDetail": [0.0, 116.0, 402.0, 675.0],
+        "inbox": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "againInsets",
+      "kind": "geometry",
+      "value": {
+        "draft": [168.0, 0.0, 83.0, 0.0],
+        "draftDetail": [116.0, 0.0, 83.0, 0.0],
+        "inbox": [168.0, 0.0, 83.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "516af09544b1b07c0d890ce9c5624869c8438e33b9911d15e614031d68073855"
+}
