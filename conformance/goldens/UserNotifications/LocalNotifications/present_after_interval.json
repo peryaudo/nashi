@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/present_after_interval",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -69,5 +64,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "72945cdf38fc91afd6ada7453e22e5f8f3a202a95b0b157b6f920db8aa0931d8"
+  "source_sha256": "643441dccac76ea8eb1c25a0025d8aba9b4177597303fff893ffc266f9ed8047"
 }

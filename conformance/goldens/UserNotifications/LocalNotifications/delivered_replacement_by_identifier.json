@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/delivered_replacement_by_identifier",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "old_answered",
       "kind": "value",
       "value": true
@@ -58,5 +53,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "54a6c6ea2133ef89980169bdbb1227dcc8cb45af3f1ff048e9460bf13fcc7e56"
+  "source_sha256": "24ca2ea4982add32960514959e36d4a75b9ded391463648c069cb574b99595df"
 }

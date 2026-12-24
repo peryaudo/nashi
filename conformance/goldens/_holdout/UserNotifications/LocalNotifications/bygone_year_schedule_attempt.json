@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/bygone_year_schedule_attempt",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -49,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2494381d70fec6253ea27618232e3fe522c55d6b2cb6552817a8b8e89de39843"
+  "source_sha256": "a4928b30d718dbe2908381f99a5a4af890526355904c77b78a148f4cface93f9"
 }

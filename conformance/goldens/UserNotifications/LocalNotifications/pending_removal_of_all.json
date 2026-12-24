@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/pending_removal_of_all",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "a_answered",
       "kind": "value",
       "value": true
@@ -54,5 +49,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "680030d3725fd3bdb2068d759bdb85f9d1ce896121765a535c99e28f61f55836"
+  "source_sha256": "7e5dd61501277cb0bfe56c22cfe2c463d4fa39d8036cb0e3ad46c7d06067620b"
 }

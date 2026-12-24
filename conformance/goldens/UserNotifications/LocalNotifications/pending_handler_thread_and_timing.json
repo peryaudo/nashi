@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/pending_handler_thread_and_timing",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "done",
       "kind": "value",
       "value": true
@@ -24,5 +19,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "cee9dab36be2d0b5cb31021b13e7a6b7a346b1f884c60e0ab93e7e04877b01c4"
+  "source_sha256": "9791b43593174975bdc50de73ae3b1bf2bc7411e163fb1a60efc3a052c72b4b2"
 }

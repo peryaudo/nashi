@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/quiet_choice_leaves_center_contents",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -41,5 +36,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e4ea632d0fe549feb627cacf618727b3a0cd7ebffea927d225e4fa843438f66d"
+  "source_sha256": "7119907f4674d36ee94de61164c2c1868fac0a80bada2acb00aaa573a76967a0"
 }

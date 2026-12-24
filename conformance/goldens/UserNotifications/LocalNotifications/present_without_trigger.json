@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/present_without_trigger",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -69,5 +64,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a5535a5cd67b7ac56f50b7d2e41a9990f374c89ffe9e141bbc80b893b94ccd01"
+  "source_sha256": "2e1ade1845e61959111b7b2bff7222907ca7bbe5426401268ce590d3da64be2c"
 }

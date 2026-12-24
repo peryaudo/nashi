@@ -17,9 +17,19 @@
       "value": 1
     },
     {
-      "key": "hour",
+      "key": "hourIsCallHour",
       "kind": "value",
-      "value": 1
+      "value": true
+    },
+    {
+      "key": "minuteIsCallMinute",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondIsCallSecond",
+      "kind": "value",
+      "value": true
     },
     {
       "key": "leapYear",
@@ -34,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "60cf84df49f9fc9e3be4cdf0adfb10d03a09616ba646790585685cdd3c455ffe"
+  "source_sha256": "04e611d47e8247e8aed38c9dd4725e360e5dff6931ba8d3e66e63179d347e0c1"
 }

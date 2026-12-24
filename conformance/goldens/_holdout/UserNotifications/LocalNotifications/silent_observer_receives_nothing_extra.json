@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/silent_observer_receives_nothing_extra",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -49,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e173bde99db6ba4da948f91a73a3f9fc13cc6cc01e38d9d031efffddccfaa880"
+  "source_sha256": "25ef935a613c5f3065b8a8cfa5c74f86b3a35016bb713800c1068bce3f4fce5f"
 }

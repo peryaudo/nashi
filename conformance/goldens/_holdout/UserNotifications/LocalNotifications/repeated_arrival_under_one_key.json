@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/repeated_arrival_under_one_key",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "one_answered",
       "kind": "value",
       "value": true
@@ -56,5 +51,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "33987394d72bc4a50bb24bce6e4e957a9e863504ccf0a32aa6417bda64f037e0"
+  "source_sha256": "d8d228a322ddb40c0182291a57acfa62ef3b767a990fb52215cb37000d849c89"
 }

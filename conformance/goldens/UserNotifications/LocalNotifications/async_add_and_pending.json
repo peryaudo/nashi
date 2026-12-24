@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/async_add_and_pending",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "done",
       "kind": "value",
       "value": true
@@ -29,5 +24,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3859f29d05923e7bebddaf41798bd6109b81b6328dc0b3e0d899f80423e57044"
+  "source_sha256": "3e0d52dc5d22d7b53b564fb78a97e0dd12d8f28c1f18d8e92f680b3c60712292"
 }

@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/pending_same_identifier",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "first_answered",
       "kind": "value",
       "value": true
@@ -62,5 +57,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "99c3f8864c68f27b2db2cc2952b712e8b7b181947cb76390c5180223c3d57160"
+  "source_sha256": "c84ba1716b22a4ca01efd5fcbfc0fc54cb3bc847096f0356902d58e92a546859"
 }

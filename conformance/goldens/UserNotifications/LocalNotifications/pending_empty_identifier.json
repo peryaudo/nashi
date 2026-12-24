@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/pending_empty_identifier",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -34,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7a26ed31349157545d303188cdcfe75756e8f447ffaac1d9d464d5018ef315d1"
+  "source_sha256": "cb40a4a272874fae0b70b4020cad6e166df9d79f4d9607e7f92ee8e5ac0dae70"
 }

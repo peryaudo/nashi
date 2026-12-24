@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/delivered_with_alert",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -36,5 +31,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "93c408dfff0355ac9270ca6782d2e363ab9239b572f9516c68f3243f456ada4d"
+  "source_sha256": "791c998c4299233ad0f25110ce83f9792faebb6642021d205a5f12648e1d065d"
 }

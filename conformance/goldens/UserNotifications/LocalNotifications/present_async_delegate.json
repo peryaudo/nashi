@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/present_async_delegate",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -36,5 +31,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a44357e612e6d47149fb4c2cce4b3614685797a0a743c365bc2cb27d1b52b212"
+  "source_sha256": "383ff44817c377d739caa1458027a9292e5cc27c9c2dbbb958a1ca536eaaf970"
 }

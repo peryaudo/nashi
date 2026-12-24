@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/delivered_delegate_without_method",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -34,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6347d1e628275fd9c47e560df541fbac128aec723b3fc523606bed71e28a3436"
+  "source_sha256": "e8b50fcb1fcabf8e144264ba5b27bb300fdd43549f64452028e1c594b59c5419"
 }

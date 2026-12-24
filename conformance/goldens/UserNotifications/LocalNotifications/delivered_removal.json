@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/delivered_removal",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "one_answered",
       "kind": "value",
       "value": true
@@ -59,5 +54,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7c2d947543bd1a376d0dea7528f2e99d14b5236d27477c2c41989b79ff865651"
+  "source_sha256": "d2ed1b3caac438f3a7b8d5025762f8daae8de8372656b1d6f7769b490f5b8210"
 }

@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/add_future_request",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -27,12 +22,12 @@
       "value": ["future"]
     },
     {
-      "key": "statusAfter",
+      "key": "statusUnchanged",
       "kind": "value",
-      "value": 2
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f59559b6721cb531c95919acb82e179bf684ad788b1c753fe45c0445c245bbaa"
+  "source_sha256": "28e46196a8a57a1ed0ba5da492d85e3116eb4c6a67f7a08797b27ad0d167af91"
 }

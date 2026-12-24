@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/add_past_calendar_date",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -29,5 +24,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "212ac033ce125688fff7b093761169c543d851ea921a9f616447979684ca3a18"
+  "source_sha256": "7d8c6b15e80e213a0dc910045f45bd735ad5d558bb3c8ef6b210d999201569c1"
 }

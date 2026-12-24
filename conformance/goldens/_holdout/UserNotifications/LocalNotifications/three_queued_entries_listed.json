@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/three_queued_entries_listed",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "last_answered",
       "kind": "value",
       "value": true
@@ -69,5 +64,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5875168dd5928bc45b05f43341742c854622c5c7ddd8b3a99189b506456bb44a"
+  "source_sha256": "1f1bbd9f15993f5f8bb8fa6cca8ad666ea9c2f7c9234f274c0cc562d8cb40dd9"
 }

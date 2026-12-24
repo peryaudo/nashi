@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/foreground_arrival_reports_details",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -48,5 +43,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ed1443dd29cb6a68f553e1cf77dbc3a75dace138493dcc5830363089808c4cb0"
+  "source_sha256": "9ee347352cab1ab0966f5eddb12c020df016ec4f54d10662b0738fb3d57a4317"
 }

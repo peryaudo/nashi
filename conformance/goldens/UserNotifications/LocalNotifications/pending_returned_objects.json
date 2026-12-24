@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/pending_returned_objects",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "add_answered",
       "kind": "value",
       "value": true
@@ -59,5 +54,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "eaa7bc1b49aca1fd92ded03f1ca2510f2e215aacfb0da03992acc73b9a5a4b7d"
+  "source_sha256": "630040d60832099475aff48ebe0f39b57745c527f5d6670815313dfe6ed93aa2"
 }

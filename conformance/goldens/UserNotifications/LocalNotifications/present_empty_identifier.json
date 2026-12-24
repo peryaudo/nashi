@@ -1,0 +1,43 @@
+{
+  "probe": "UserNotifications/LocalNotifications/present_empty_identifier",
+  "records": [
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "delivered",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fa235951428d4b4b87ff2431a374b03394d44f309112987276edbdaabfcb927"
+}

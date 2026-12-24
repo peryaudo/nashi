@@ -2,11 +2,6 @@
   "probe": "UserNotifications/LocalNotifications/interval_next_date_pending",
   "records": [
     {
-      "key": "status",
-      "kind": "value",
-      "value": 2
-    },
-    {
       "key": "once_answered",
       "kind": "value",
       "value": true
@@ -49,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "46ab7c2eea70b135e9c3feda3acadcf460c2a1d7d01a73741731549a0ee4a1c8"
+  "source_sha256": "e99c866686e80a3bec786434ce4eaeabb75ebd91e107135afcd05b60fc740b0f"
 }
