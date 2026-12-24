@@ -314,6 +314,7 @@ extension UIViewController {
         if let view = viewIfLoaded { return view.traitCollection }
         var values = TraitValues.device
         InterfaceGeometry.apply(&values)
+        if overrideUserInterfaceStyle != .unspecified { values.userInterfaceStyle = overrideUserInterfaceStyle }
         return UITraitCollection(values: values)
     }
 

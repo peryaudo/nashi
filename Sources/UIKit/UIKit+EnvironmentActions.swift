@@ -3,14 +3,6 @@
 // What SwiftUI's environment actions need of UIKit (docs/spec/SwiftUI/EnvironmentActions.md).
 
 import Foundation
-internal import NashiRuntime
-
-extension UIViewController {
-    var viewTraits: UITraitCollection {
-        guard let view = viewIfLoaded else { nashiUnimplemented("UIViewController.traitCollection") }
-        return view.traitCollection
-    }
-}
 
 extension UIView {
     // The controller's override stands for a view without one of its own.
