@@ -45,6 +45,46 @@ private struct Page: View {
 }
 
 @MainActor
+private func subtree(_ view: UIView) -> [UIView] {
+    if view.isHidden || view.alpha < 0.01 { return [] }
+    return [view] + view.subviews.flatMap { subtree($0) }
+}
+
+@MainActor
+private func windowRect(_ view: UIView, _ window: UIWindow) -> [Double] {
+    let rect = view.convert(view.bounds, to: window)
+    return [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
+}
+
+private struct Mark {
+    let text: String
+    let center: [Double]
+}
+
+// The bar's titles, badges and images: the contents under test draw no label and no image view.
+@MainActor
+private func distinct(_ marks: [Mark]) -> [Mark] {
+    var seen: Set<String> = []
+    var kept: [Mark] = []
+    for mark in marks {
+        let key = mark.text + "@" + String(Int(mark.center[0].rounded())) + "," + String(Int(mark.center[1].rounded()))
+        if seen.insert(key).inserted { kept.append(mark) }
+    }
+    return kept.sorted { ($0.center[0], $0.center[1], $0.text) < ($1.center[0], $1.center[1], $1.text) }
+}
+
+@MainActor
+private func recordLabels(_ r: Recorder, _ key: String, _ window: UIWindow) {
+    let marks = distinct(subtree(window).compactMap { view -> Mark? in
+        guard let label = view as? UILabel, let text = label.text, !text.isEmpty else { return nil }
+        let rect = windowRect(label, window)
+        return Mark(text: text, center: [rect[0] + rect[2] / 2, rect[1] + rect[3] / 2])
+    })
+    r.record(key + "Labels", marks.map { $0.text })
+    r.record(key + "LabelCenters", marks.map { $0.center }, as: marks.isEmpty ? .value : .geometry)
+}
+
+@MainActor
 private func settle(_ window: UIWindow) {
     window.layoutIfNeeded()
     ProbeRunLoop.run(for: 0.1)
@@ -112,6 +152,18 @@ func probe_SwiftUI_TabView_content_flexible_frame(_ r: Recorder) {
         settle(window)
         r.record("step0" + "Frames", journal.frames, as: journal.frames.isEmpty ? .value : .geometry)
         r.record("step0" + "Insets", journal.insets, as: journal.insets.isEmpty ? .value : .geometry)
+        // The field stands outside the SwiftUI tree; only its focus matters.
+        let field = UITextField(frame: CGRect(x: 20, y: 100, width: 120, height: 30))
+        controller.view.addSubview(field)
+        r.record("fieldFocused", field.becomeFirstResponder())
+        ProbeRunLoop.run(for: 0.5)
+        window.layoutIfNeeded()
+        r.record("keyboardFrames", journal.frames, as: journal.frames.isEmpty ? .value : .geometry)
+        r.record("keyboardInsets", journal.insets, as: journal.insets.isEmpty ? .value : .geometry)
+        recordLabels(r, "keyboard", window)
+        field.resignFirstResponder()
+        ProbeRunLoop.run(for: 0.2)
+        field.removeFromSuperview()
         journal.actions.removeAll()
     }
 }

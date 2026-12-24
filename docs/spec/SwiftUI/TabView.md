@@ -143,7 +143,7 @@ From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the conten
 - Item middles, from the screen's middle, by their number: 0; ∓43; 0 and ∓85.67; ∓42.17 and ∓126.83; −137.83, −68.75, 0.17, 68.42 and 137.67. The fourth of four is not recorded by an image: it mirrors the first, a choice.
 - An image needs its width and 32, and so does a title (the 32 around a title is a choice). While the widest need fits every item, all are that wide (`item_large_image`, `elements_second_selected`).
   Else an item that needs more than its place keeps its need and the others share the rest of the screen's width less 58 (`elements_content_labels` records that the gaps beside the long title are the wider ones).
-- A keyboard leaves the bar at the bottom, under it, and the content ends above the keyboard as content outside a tab view does. Not probed: the least change from the bar at rest.
+- A keyboard leaves the bar at the bottom, under it, and the content ends above the keyboard as content outside a tab view does. This is a choice until the `keyboard*` records of `content_flexible_frame` have a golden. They focus a `UITextField` of the window, and whether the simulator then shows its software keyboard is the host's setting.
 - A title's center is 45 below the bar's top. A picture's center is 24 below it over a title and 31 alone; its left edge rests on a whole point.
 - A symbol's image view has its own size by name (`bar_two_items`, `bar_five_items`, `bar_symbol_sizes`; the table is in `TabBar.swift`), its middle 24 below the bar's top (`star` 23.17, `gear` 23.83).
   `gear.fill`, `magnifyingglass.fill`, `calendar.fill` and `list.bullet.fill` show no image (`bar_symbol_sizes`). A name without a recording takes 29 by 29, a choice of the target's look.
@@ -161,7 +161,8 @@ From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the conten
 Each takes the behavior that assumes the least.
 
 - A tap on an item writes the tab's value, the selected item's too (D2); a tab without a value of the selection's type is not selected by a tap. Settled by a real touch with a binding that records its writes.
-- With a keyboard up the bar stays where it rests. Settled by a probe that focuses a field in a tab and records the titles' frames.
+- With a keyboard up the bar stays where it rests. Asked by the `keyboard*` records of `content_flexible_frame`.
+- A `tag` or `badge` written inside the body of a tab's view, with `tabItem` outside. Asked by the `inside*` records of `old_form_modifier_order`.
 - An item's rectangle is its share of the bar's width. Settled by touches beside and between items.
 - Under an accessibility client each item is an element with its title as label, its badge as value and the traits button and, if selected, selected. Settled by a recording under a client.
 - A count is formatted by the current locale; a locale written into the environment is not followed. Settled by a probe under another locale.

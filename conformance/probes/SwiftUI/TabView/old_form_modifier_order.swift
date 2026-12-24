@@ -148,6 +148,14 @@ private struct Owner<Root: View>: View {
     }
 }
 
+private struct TaggedInside: View {
+    let journal: Journal
+
+    var body: some View {
+        Page(journal: journal, name: "home").tag(2).badge(3)
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TabView_old_form_modifier_order(_ r: Recorder) {
     let journal = Journal()
@@ -169,5 +177,21 @@ func probe_SwiftUI_TabView_old_form_modifier_order(_ r: Recorder) {
         r.record("step1" + "Events", journal.events)
         recordLabels(r, "step1", window)
         journal.actions.removeAll()
+    }
+    let inner = Journal()
+    let nested = Owner(journal: inner, selection: 1, root: { selection, revision in
+        TabView(selection: selection) {
+            Page(journal: inner, name: "one").tabItem { Text("One") }.tag(1)
+            TaggedInside(journal: inner).tabItem { Text("Home") }
+        }
+    })
+    host(nested) { window, controller in
+        r.record("insideMountedEvents", inner.events)
+        recordLabels(r, "insideMounted", window)
+        inner.actions["select2"]?()
+        settle(window)
+        r.record("insideSelectedEvents", inner.events)
+        recordLabels(r, "insideSelected", window)
+        inner.actions.removeAll()
     }
 }
