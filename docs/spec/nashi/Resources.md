@@ -34,6 +34,12 @@ reference keeps its name and inner paths; no catalog is in the bundle; a
 JSON, text, CSV and JPEG files and a PNG inside the folder reference keep their
 length and first bytes.
 
+Every build, of a package or of a project, also stages the default faces and
+their licenses into `.nashi-system-fonts` and `.nashi-fallback-fonts` of the
+bundle (`stage_fonts` of `nashi`, ADR-0271), so that an app draws text with no
+font variable set. `Tests/NashiBuildTests/test_project_fonts.py` checks this for
+a project description and an Xcode project.
+
 This is Nashi's bundle representation. The producer is `compile_resources` in
 `nashi`. The resource lookup test in `Tests/NashiBuildTests/test_build.py`
 consumes it through UIKit's named color lookup and Foundation's localized string

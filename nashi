@@ -1653,6 +1653,20 @@ def compile_resources(resources, bundle, info):
         info.setdefault("CFBundleDevelopmentRegion", next(iter(languages)))
 
 
+def stage_fonts(bundle):
+    # The default faces that the runtime finds beside the executable (ADR-0271).
+    faces = [f"LiberationSans-{style}.ttf" for style in ("Regular", "Bold", "Italic", "BoldItalic")]
+    faces += [f"LiberationMono-{style}.ttf" for style in ("Regular", "Bold", "Italic", "BoldItalic")]
+    for directory, source, filenames in (
+            (".nashi-system-fonts", "liberation-fonts", faces),
+            (".nashi-fallback-fonts", "biz-udgothic", ["BIZUDGothic-Regular.ttf", "BIZUDGothic-Bold.ttf"])):
+        source = Path(__file__).resolve().parent / "ThirdParty" / source
+        destination = bundle / directory
+        destination.mkdir()
+        for filename in (*filenames, "LICENSE.txt"):
+            shutil.copyfile(regular_file(source / filename), destination / filename)
+
+
 def target_flags():
     flags_path = Path(__file__).resolve().parent / ".build/nashi-target/flags.json"
     flags = json.loads(regular_file(flags_path).read_bytes())
@@ -1751,19 +1765,7 @@ def build_app(args, *, quiet=False):
         staged = Path(scratch) / bundle.name
         staged.mkdir()
         compile_resources(resources, staged, info)
-        font_source = Path(__file__).resolve().parent / "ThirdParty/liberation-fonts"
-        font_bundle = staged / ".nashi-system-fonts"
-        font_bundle.mkdir()
-        for filename in ("LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf",
-                         "LiberationSans-Italic.ttf", "LiberationSans-BoldItalic.ttf",
-                         "LiberationMono-Regular.ttf", "LiberationMono-Bold.ttf",
-                         "LiberationMono-Italic.ttf", "LiberationMono-BoldItalic.ttf", "LICENSE.txt"):
-            shutil.copyfile(regular_file(font_source / filename), font_bundle / filename)
-        fallback_source = Path(__file__).resolve().parent / "ThirdParty/biz-udgothic"
-        fallback_bundle = staged / ".nashi-fallback-fonts"
-        fallback_bundle.mkdir()
-        for filename in ("BIZUDGothic-Regular.ttf", "BIZUDGothic-Bold.ttf", "LICENSE.txt"):
-            shutil.copyfile(regular_file(fallback_source / filename), fallback_bundle / filename)
+        stage_fonts(staged)
         command = [flags["swiftc"], "-target", flags["triple"], "-module-name", target["c99name"],
                    "-swift-version", language_mode,
                    "-O" if args.configuration == "release" else "-Onone",
@@ -2013,6 +2015,7 @@ def build_xcode_app(args, project, *, quiet=False):
         staged = scratch / bundle.name
         staged.mkdir()
         compile_resources(resources, staged, info)
+        stage_fonts(staged)
         copy_files(package, target.get("copy_files", []), settings, staged)
         if name.casefold() in {entry.name.casefold() for entry in staged.iterdir()}:
             raise ValueError(f"a resource has the bundle path of the executable {name}")
