@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/Animations/equality_curves",
+  "records": [
+    {
+      "key": "linearTwice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDefaultDuration",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "easeInDefaultDuration",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "easeOutDefaultDuration",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "easeInOutDefaultDuration",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "easeInAgainstOut",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "easeInAsTimingCurve",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timingSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDurationDiffers",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a09f2b20dd75539bb8a8ab551ff469d7a4a767219f4a2cccfb0585315e8220a7"
+}

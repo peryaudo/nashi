@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/chosen_animation_for_sliding_change",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac27c8966d86a576ab14b3954b1755365ff1f96f8e21f20ba1063008a2958383"
+}

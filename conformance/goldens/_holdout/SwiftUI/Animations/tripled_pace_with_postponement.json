@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/Animations/tripled_pace_with_postponement",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "after": [0.0, 0.0, 0.3, 0.5, null, null],
+        "before": [0.0, 0.0, 0.0, 0.0, 0.4, 0.5, null]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd22ecfbaf6032e7b325a2784b922e05b40b42d93d8cd287fea4360c60710987"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Animations/rest_repeat_forever_model",
+  "records": [
+    {
+      "key": "measured",
+      "kind": "geometry",
+      "value": [110.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a850462c161739b49a52fd671238c40d68084246dea60a3b34ec8a8f9b19b584"
+}

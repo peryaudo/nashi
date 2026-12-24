@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/Animations/four_plays_there_and_back",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "alternate": [0.57088, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+        "fresh": [0.57088, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1296d4439713c4a98d40a0451b9a822e7ecd537ac1bbced0de33a1cad83b8cb0"
+}

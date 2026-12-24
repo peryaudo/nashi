@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/Animations/heavier_load_on_physical_spring",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "loaded": [0.269174, 0.795099, 1.363845, 1.082543, 0.867774, 1.047994],
+        "pushed": [0.409717, 0.951144, 1.366917, 1.025198, 0.865515, 1.04924],
+        "timed": [0.098935, 0.427983, 0.889618, 1.009403, 1.012087, 1.000119]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b0cc2d3a855f72f200b1aa2af38f41579fcbef3d275ed9c37ebe3a6bb998db6"
+}

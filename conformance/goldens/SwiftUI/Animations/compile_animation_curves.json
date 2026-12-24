@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Animations/compile_animation_curves",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "471b35335cc7f8a0321b1fc6ccc1c46476eb6c5e1c81b622e15970a00a0d083b"
+}

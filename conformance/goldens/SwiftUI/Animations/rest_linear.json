@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Animations/rest_linear",
+  "records": [
+    {
+      "key": "opacity",
+      "kind": "sample",
+      "value": [1.0, 0.6, 0.6, 1.0]
+    },
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [90.0, 70.0, 30.0, 30.0]
+    },
+    {
+      "key": "scale",
+      "kind": "geometry",
+      "value": [20.0, 120.0, 45.0, 45.0]
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [20.0, 170.0, 110.0, 30.0]
+    },
+    {
+      "key": "color",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "measured",
+      "kind": "geometry",
+      "value": [110.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03740505be32da087cd7d0d91368a4275eb5a24bb0ff8cb2c8548110ef31c584"
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/Animations/curve_ease_in_out",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "oneSecond": [0.0, 0.019722, 0.129162, 0.5, 0.870838, 0.980278, 1.0],
+        "property": [0.0, 0.129162, 0.5, 0.870838, 1.0],
+        "twoSeconds": [0.0, 0.129162, 0.5, 0.870838, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63ef83eb2f81db45c66531b3ed23b3203a3de9e21bdd74bb55c93dfb3f1da97b"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Animations/spring_duration_bounce",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "bounce_half": [0.539235, 0.798124, 0.962523],
+        "bounce_most": [0.145211, 0.2681, 0.466782],
+        "bounce_none": [0.823335, 0.984469, null],
+        "long": [0.708336, 1.241023, 1.11454, 0.946973],
+        "some": [0.0, 0.567259, 0.985244, 1.040078, 1.013297, 0.998521, null],
+        "still": [0.0, 0.470753, 0.823335, 0.946315, 0.984469, 0.998854, null],
+        "undamped": [0.0, 1.000115, 1.999995, 0.999655, -0.00001, 1.999985, 0.00002]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1af24d688e9f8f79b2330fa46233cee5d9f35f73768447795a96d20bd0704e41"
+}

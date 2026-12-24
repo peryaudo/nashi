@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Animations/applies_nil_modifier",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "147d307f1c289ccd3b4bb4236f77754887b27d371092f6d2a410f330f18a6ed4"
+}

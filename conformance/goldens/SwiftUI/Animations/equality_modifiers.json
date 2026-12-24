@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Animations/equality_modifiers",
+  "records": [
+    {
+      "key": "delaySame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delayHashSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delayZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "delayDiffers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "speedOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "speedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "speedAsDuration",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeatDefaultReverses",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatReverseDiffers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "foreverDefaultReverses",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "foreverAgainstCount",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aca5221e1f47488d94901bfb340105251a46d58206b2aa1bc8102bfeae170a76"
+}

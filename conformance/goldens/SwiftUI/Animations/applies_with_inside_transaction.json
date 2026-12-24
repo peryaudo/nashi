@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/applies_with_inside_transaction",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c568a2d014b7a6b4d8bea1b47d097145825365d37451557b934bcdeca84e0686"
+}

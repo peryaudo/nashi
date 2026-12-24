@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Animations/compile_transaction",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a650eeee2bd658a9b2c98903fefb8a886f4a4be843b2f00adbdd96300221737"
+}

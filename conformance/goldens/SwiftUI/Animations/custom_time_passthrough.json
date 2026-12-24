@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/custom_time_passthrough",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "delayed_delayed": [0.0, 0.0, 0.25, 0.75, null],
+        "plain": [0.0, 0.25, 0.5, 1.0, null],
+        "speeded_fast": [0.25, 0.5, 1.0, null],
+        "speeded_slow": [0.25, 0.5, 1.0, null]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f6efe7d82e7a356df314a97a03662b9736fd03c52ce2dfd7a32660f2cdea913"
+}

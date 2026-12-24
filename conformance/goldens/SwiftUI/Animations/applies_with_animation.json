@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Animations/applies_with_animation",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06693ee677895eb4a874a0836ab86bca46edfd79e8ab28bcedffd7e11ad4bc08"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/modifier_speed",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "double": [0.0, 0.25, 0.5, 0.75, 1.0, null],
+        "eased": [0.129162, 0.5, 0.870838],
+        "half": [0.25, 0.5, 0.75, 1.0, null],
+        "stacked": [0.3, 0.6, 0.9, null]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3def3c94fe7a75fe0b9fc4283441d66b91c1fb47f2c968ab290409c30987269a"
+}

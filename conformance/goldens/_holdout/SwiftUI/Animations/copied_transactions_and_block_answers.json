@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Animations/copied_transactions_and_block_answers",
+  "records": [
+    {
+      "key": "originalStill",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "animationKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "inner"
+    },
+    {
+      "key": "optional",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e4c90cfd9e9b352419f82d43832705721948fce09f532c2fee77f395354d561"
+}

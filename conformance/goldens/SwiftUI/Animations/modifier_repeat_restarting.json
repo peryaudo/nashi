@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/Animations/modifier_repeat_restarting",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "thrice": [0.25, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+        "twice": [0.25, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "772597131006eff9e913a850373f255edc949b0538775776d907eb8d3ae5300d"
+}

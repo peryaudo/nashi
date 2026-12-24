@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/modifier_delay",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "eased": [0.0, 0.093465, 0.315357, 0.621861],
+        "half": [0.0, 0.0, 0.0, 0.25, 0.5, 0.75, 1.0, null],
+        "twice": [0.0, 0.0, 0.25, 0.5],
+        "zero": [0.0, 0.5]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a6ae010710410c5591cfdb1677f02ae318729945d260eeefeefe140eb1c1f09"
+}

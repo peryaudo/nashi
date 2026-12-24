@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/Animations/endless_cycle_far_ahead",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "alternate": [0.129162, 1.0, 1.0, 1.0],
+        "fresh": [0.129162, 1.0, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0ee0961cb0d93999fd3f03df330ab978d62a8e4f47776f1862edf9f6b64ac63"
+}

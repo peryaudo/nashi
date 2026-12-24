@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Animations/transaction_properties",
+  "records": [
+    {
+      "key": "plainAnimationIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainDisables",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setAnimation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setDisables",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "madeAnimation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "madeDisables",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "madeWithNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyIsIndependent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81e6a20b4e9bf869cd0062375186b675c1ed372268b8352792af7dfd6926c496"
+}

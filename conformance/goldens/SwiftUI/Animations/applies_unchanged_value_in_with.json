@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/applies_unchanged_value_in_with",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e00c1a629908155afbfb045abfba9f391b5aad0bb8a0e3c4c9b52f39e33c2dfe"
+}

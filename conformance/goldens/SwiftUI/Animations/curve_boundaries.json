@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Animations/curve_boundaries",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "duration_easeInOut": [null, null, null],
+        "duration_linear": [null, null, null],
+        "easeIn": [0.998286, 1.0, null, null, null],
+        "easeInOut": [0.999998, 1.0, null, null, null],
+        "easeOut": [0.999998, 1.0, null, null, null],
+        "linear": [0.999, 1.0, null, null, null],
+        "start_easeInOut": [0.0, 0.0],
+        "start_linear": [0.0, 0.0],
+        "timing": [1.002663, 1.0, null, null, null]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c271406e129289a6e843574b68a7289e25cc266e6dac67c057868cadee153893"
+}

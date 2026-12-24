@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/applies_value_modifier_over_with",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c72a0456e8f52a5c102ab3ee7bffe165082c68420a6aec32480390c62a39044e"
+}

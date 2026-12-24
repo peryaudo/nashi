@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/curve_timing_named",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "in": [0.0, 0.093465, 0.315357, 0.621861, 1.0],
+        "inOut": [0.0, 0.129162, 0.5, 0.870838, 1.0],
+        "out": [0.0, 0.378139, 0.684643, 0.906535, 1.0],
+        "straight": [0.0, 0.25, 0.5, 0.75, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7900a94218bdb1e2399d52157f79c6b8fcf2fb899b80ce7ad59bb3c6f65eb4f1"
+}

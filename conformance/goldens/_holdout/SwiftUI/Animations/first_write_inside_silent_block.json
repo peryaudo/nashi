@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/first_write_inside_silent_block",
+  "records": [
+    {
+      "key": "upper",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "lower",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dd1bbb9e4e68725ecb4f06dd049955d13fb2da086c708adf95f1200e988c5fd"
+}

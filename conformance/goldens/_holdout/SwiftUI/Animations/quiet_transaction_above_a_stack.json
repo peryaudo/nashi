@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Animations/quiet_transaction_above_a_stack",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e2420586a928cb1a0295cac70561322f67b125449cbd7d19291365ec07540e1"
+}

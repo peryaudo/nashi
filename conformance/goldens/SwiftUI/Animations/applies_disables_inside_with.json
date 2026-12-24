@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Animations/applies_disables_inside_with",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92178b68a0e5aceb05571edcf9dd57ba251141f38555b6896587e4e3a02e85d8"
+}

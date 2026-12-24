@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Animations/applies_modifier_under_effect",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef563a09ff2d526fd6258b4e761c9d91669dd26e6257be2c49264521e2aec30e"
+}

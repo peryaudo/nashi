@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/applies_disables_key_path",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c5bfaae45767d49e0aea80459f474432faf8c1cf39009dbb126843dc898fb67"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/modifier_repeat_reversing",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "eased": [0.093465, 0.621861, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+        "once": [0.25, 0.75, 1.0, null, null, null, null, null, null, null],
+        "thrice": [0.25, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+        "twice": [0.25, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05e167d164db24297f6ac51580e0d697e1fd5af27fc722c6fdff70794c486f68"
+}

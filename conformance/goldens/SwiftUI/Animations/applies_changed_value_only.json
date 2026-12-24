@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Animations/applies_changed_value_only",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f882a69201286c4241f36d65c497e0761afd2f16cc81aab7c9cbb7edc1a3dec0"
+}

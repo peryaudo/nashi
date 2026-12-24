@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/spring_unargumented",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "default": [0.0, 0.470753, 0.823335, 0.946315, 0.984469, 0.998854, null],
+        "interactiveSpring": [0.0, 0.994882, 1.000077, null, null, null, null],
+        "interpolatingSpring": [0.0, 0.465584, 0.821026, 0.948684, 0.986399, 0.999159, null],
+        "spring": [0.0, 0.470753, 0.823335, 0.946315, 0.984469, 0.998854, null]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3d71f6873d99f77e518f11757c23638efc8a6090aef06400b43b528fbb4dc53"
+}

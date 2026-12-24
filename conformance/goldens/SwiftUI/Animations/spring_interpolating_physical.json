@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/Animations/spring_interpolating_physical",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "massive": [0.0, 0.301066, 0.842651, 1.218187, 1.300436, 1.018482, 0.912287],
+        "overdamped": [0.0, 0.355364, 0.712703, 0.888291, 0.959572, 0.995299, null],
+        "soft": [0.0, 0.47599, 1.02336, 1.161862, 1.074591, 0.974152, 1.00217]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e8f2eb7b7a5dd605124815b11246419e52badb268fbaa13dc3c72ab323b0034"
+}

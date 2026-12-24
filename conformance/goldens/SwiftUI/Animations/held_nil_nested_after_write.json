@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/held_nil_nested_after_write",
+  "records": [
+    {
+      "key": "upper",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "lower",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54b6d2b67fc26b7ffbf21a356ec6ddcffc0cd31979a2bb5bb09f11c6d17f7bfd"
+}

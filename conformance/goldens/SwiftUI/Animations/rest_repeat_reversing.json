@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Animations/rest_repeat_reversing",
+  "records": [
+    {
+      "key": "opacity",
+      "kind": "sample",
+      "value": [1.0, 0.6, 0.6, 1.0]
+    },
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [90.0, 70.0, 30.0, 30.0]
+    },
+    {
+      "key": "scale",
+      "kind": "geometry",
+      "value": [20.0, 120.0, 45.0, 45.0]
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [20.0, 170.0, 110.0, 30.0]
+    },
+    {
+      "key": "color",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "measured",
+      "kind": "geometry",
+      "value": [110.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16f33639c4e1d941949f52ece5904efb24079b2f61fe769aea9f575e6db896ac"
+}

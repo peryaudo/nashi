@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/Animations/ending_times",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bouncyFirstEndStep",
+      "kind": "value",
+      "value": 38
+    },
+    {
+      "key": "bouncyLastValue",
+      "kind": "value",
+      "value": 0.998436
+    },
+    {
+      "key": "interpolatingFirstEndStep",
+      "kind": "value",
+      "value": 74
+    },
+    {
+      "key": "interpolatingLastValue",
+      "kind": "value",
+      "value": 0.999296
+    },
+    {
+      "key": "linearFirstEndStep",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "linearLastValue",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "persistentFirstEndStep",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "persistentLastValue",
+      "kind": "value",
+      "value": 1.006037
+    },
+    {
+      "key": "unargumentedFirstEndStep",
+      "kind": "value",
+      "value": 41
+    },
+    {
+      "key": "unargumentedLastValue",
+      "kind": "value",
+      "value": 0.999317
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a07b9edb808387330c22997d9d785b7b3199dfa902f074409a8b91a5596e3524"
+}

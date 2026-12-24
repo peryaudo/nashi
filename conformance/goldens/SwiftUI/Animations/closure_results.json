@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Animations/closure_results",
+  "records": [
+    {
+      "key": "transaction",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "keyPath",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "keyPathAnimation",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "animation",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "animationNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transactionThrew",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "keyPathThrew",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "animationThrew",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2334b3e5041cef444cd0c075a79fe883f88954f9b6b8fb20522c8e8534748fc0"
+}

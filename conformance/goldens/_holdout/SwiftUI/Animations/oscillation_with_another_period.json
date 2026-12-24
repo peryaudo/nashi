@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/oscillation_with_another_period",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "dragged": [0.16485, 0.378175, 0.665863, 0.823202, 0.907457, 0.006353],
+        "response": [0.228246, 0.611426, 1.053545, 1.071557, 1.008178, 0.006635],
+        "timed": [0.209695, 0.53423, 0.920044, 1.010177, null, 0.006566],
+        "touch": [0.774928, 1.038507, 0.998672, 1.000041, null, 0.043875]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54824db3689cde70f9aac1b2def10eeb5d79aa59a882abc0d38fce95a494bb49"
+}

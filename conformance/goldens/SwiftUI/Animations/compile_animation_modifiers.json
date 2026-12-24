@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Animations/compile_animation_modifiers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c848f9d3011091458d75529ac785d0cf8bb2fa248ad8bbb64b916044f9a71e4"
+}

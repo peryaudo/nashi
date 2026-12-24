@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Animations/applies_key_path_animation",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da869851b44fc686348f5dde8aec1b91f1f1ba719dee4b7d82a4cfed23bacc76"
+}

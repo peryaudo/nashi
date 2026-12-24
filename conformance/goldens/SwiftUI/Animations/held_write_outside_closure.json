@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/held_write_outside_closure",
+  "records": [
+    {
+      "key": "upper",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "lower",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac35e9c3b6a98121cea51a8fac65608c68f5120f12024129bced15b9304fd96f"
+}

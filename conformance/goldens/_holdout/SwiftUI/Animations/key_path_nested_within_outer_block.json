@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/key_path_nested_within_outer_block",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42e9ab8dd57026ca60fb75de63430f3bda085ffe0d06d553c7183c346404af66"
+}

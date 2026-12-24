@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Animations/pairs_judged_same_or_distinct",
+  "records": [
+    {
+      "key": "slowStartLengths",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "slowFinishAsCurve",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "springDampings",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "springForms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "snappyForms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "postponedPaced",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "playCounts",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ed5de47ba3b5ef48b9b689206ee813a3a8901911fa07d1bda34706a60bc603e"
+}

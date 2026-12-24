@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/Animations/modifier_repeat_forever",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "restarting": [0.25, 1.0, 1.0, 1.0, 1.0, 1.0],
+        "reversing": [0.25, 1.0, 1.0, 1.0, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dbad74de0d3e23bf6adf125aeb9a05904574fcea4950014c81aee7601f408d8"
+}

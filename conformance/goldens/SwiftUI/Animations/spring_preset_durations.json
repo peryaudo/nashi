@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/Animations/spring_preset_durations",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "bounce_bouncy": [0.0, 0.65336, 1.14093, 1.094513, 0.989669, 0.998658, 1.000971],
+        "bounce_smooth": [0.0, 0.53138, 0.923904, 1.009091, 1.00891, 1.000054, null],
+        "bounce_snappy": [0.0, 0.586851, 1.019506, 1.054989, 1.012337, null, null],
+        "bouncy": [0.568677, 0.982211, 1.04194, 1.013563],
+        "smooth": [0.471557, 0.819394, 0.947937, 0.985685],
+        "snappy": [0.515972, 0.892734, 0.995084, 1.005163]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3ea69e9b9cb8b2cc9481adba1afd0b2b7b08beeb0be165c10f212867bf780ef"
+}

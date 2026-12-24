@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Animations/compile_custom_animation",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6602ac3a3653cb186449d384d781eb3b85ac681a53dec3406d1f710ba28299a1"
+}

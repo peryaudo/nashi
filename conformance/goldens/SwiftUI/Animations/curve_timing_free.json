@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/Animations/curve_timing_free",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "defaultAfterEnd": [null, null],
+        "defaultDuration": [0.0, 0.40851, 0.802403, 0.960459, 1.0],
+        "steep": [0.0, 0.049108, 0.5, 0.950892, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a40ef8123a72b2fe698319d557c369ba4a287863b4535d0c9b2dbda60d51f7c1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/spring_interactive_forms",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "duration": [0.0, 0.994882, 1.000077, null, null, null, null],
+        "extra": [0.0, 0.607665, 1.056594, 1.069229, 1.00858, 0.997038, null],
+        "response": [0.0, 0.992645, 1.000079, null, null, null, null],
+        "slow": [0.0, 0.607665, 1.056594, 1.069229, 1.00858, 0.997038, null]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3324bc2ee7ec9f0c5442a8a42e28fad2aea0008f49d0f6d6dbbdc7f08942302"
+}

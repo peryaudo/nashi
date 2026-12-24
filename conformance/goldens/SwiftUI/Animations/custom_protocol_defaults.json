@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/Animations/custom_protocol_defaults",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": {
+        "merges": false,
+        "velocityIsNil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85126395da0d5c752064ef49776687f977d4f24c83f14ef85a5401923beb502f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Animations/applies_disables_own_animation",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fcbbb9032696dd8a38bb4053021c1cbce3f2e693d24752af2aaf3cdb3692d93"
+}

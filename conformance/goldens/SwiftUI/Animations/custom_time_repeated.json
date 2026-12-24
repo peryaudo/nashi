@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/Animations/custom_time_repeated",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "restarting": [0.25, 0.75, 1.0, 1.0, 1.0],
+        "reversing": [0.25, 0.75, 1.0, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de58bf9cf548ac4b11fecd6f29d550f3403d97ca15b27b81757b347a198bf004"
+}

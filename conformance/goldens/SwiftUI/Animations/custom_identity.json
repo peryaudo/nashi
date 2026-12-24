@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Animations/custom_identity",
+  "records": [
+    {
+      "key": "sameId",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherId",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "againstLinear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "delayed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c5cec2976249ce4c5a35f7c96a7df26327b9fc7c3980802cf06bbe2688b61e3"
+}

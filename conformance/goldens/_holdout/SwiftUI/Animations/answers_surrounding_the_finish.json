@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/Animations/answers_surrounding_the_finish",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "eased": [0.0, 0.999992, 1.0, null, null],
+        "steady": [0.998, 1.0, null, null]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c73b06102ce915ed57b03b39cf598f7acb793f1b87e6dfb6aacb70adea436af"
+}

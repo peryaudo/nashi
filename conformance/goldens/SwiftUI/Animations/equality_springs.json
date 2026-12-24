@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftUI/Animations/equality_springs",
+  "records": [
+    {
+      "key": "callIsResponseForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "callIsDurationForm",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "propertyIsResponseForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "propertyIsDurationForm",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interactiveCallIsResponseForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "interactiveCallIsDurationForm",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interactivePropertyIsResponseForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "smoothIsStillSpring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "smoothCall",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "snappyCall",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bouncyCall",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bouncyAsSpring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultSelf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultAsSpring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "interpolatingPropertyIsTimed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolatingSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blendDiffers",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a58a4465a7991b90eb63675db0661feeab75a38f7350bbcd22ed50ca5cf536e"
+}

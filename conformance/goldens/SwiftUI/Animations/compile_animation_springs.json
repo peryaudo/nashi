@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Animations/compile_animation_springs",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc9c4ac09aa354cabc9e597b8a5910913b947975a5b0eb3867ca2f8d1c011c89"
+}

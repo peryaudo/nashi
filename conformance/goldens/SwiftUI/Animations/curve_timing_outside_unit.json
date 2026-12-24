@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/Animations/curve_timing_outside_unit",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "over": [0.0, 1.054428, 1.475, 1.443467, 1.0],
+        "under": [0.0, -0.443467, -0.475, -0.054428, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7688412756112985b4d2a9b4aba06031eab414c55586e2a17a7d683e754cea93"
+}

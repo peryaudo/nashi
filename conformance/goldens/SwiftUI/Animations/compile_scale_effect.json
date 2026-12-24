@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Animations/compile_scale_effect",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4945effc66c6db8cc13f380d2f02327c19ad5523c5647fa7b6e251e731d586df"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/Animations/bezier_handles_chosen_freely",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "first": [0.007733, 0.098953, 0.77018, 0.992267],
+        "second": [0.57909, 0.942804, 1.091301, 1.094731, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71e13d51157e57d7bcfe019e88f55495a575aaad78037d00c4f739471a16a693"
+}

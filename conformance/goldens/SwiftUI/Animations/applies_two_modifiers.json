@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/applies_two_modifiers",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b1c58f726825e0ee31e41942d2705661d2ff6ac48d282c30be5d0347ab9c78d"
+}

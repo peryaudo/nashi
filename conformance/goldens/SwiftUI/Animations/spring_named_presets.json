@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/Animations/spring_named_presets",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "bouncy": [0.0, 0.567259, 0.985244, 1.040078, 1.013297, 0.998521, null],
+        "smooth": [0.0, 0.470753, 0.823335, 0.946315, 0.984469, 0.998854, null],
+        "snappy": [0.0, 0.514935, 0.8963, 0.993336, 1.00435, 1.00039, null]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96240310b44ce7b24ffe515a4afeb3c3c046f39b9b5623d3cf25c165a53d1ddc"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Animations/vector_double",
+  "records": [
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "negated",
+      "kind": "value",
+      "value": -1.5
+    },
+    {
+      "key": "squared",
+      "kind": "value",
+      "value": 2.25
+    },
+    {
+      "key": "zeroed",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "zeroSquared",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9f5a3d300abf23de5f99b8407f97a56c8ab934ce255f27bef0e44107ebb4eb3"
+}

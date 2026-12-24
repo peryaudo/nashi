@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Animations/applies_transaction_value",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "outerAsked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cad0f2b1fc6419f8b7e55e976c14b63a1aa2e35f5f514782ee237af7eed305b"
+}

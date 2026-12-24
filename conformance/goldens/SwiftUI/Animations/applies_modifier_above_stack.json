@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Animations/applies_modifier_above_stack",
+  "records": [
+    {
+      "key": "end",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "innerAsked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e86baa9bd083dc64b702fce7bfc4877793f0eac897d261b1b240c0626f30e52"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/Animations/handed_down_clock_readings",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "mixed": [0.0, 0.2, 0.6, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5199c28302027b1b1fe80987d472417b963a6dab3a01c143231bb5c760b90d3"
+}

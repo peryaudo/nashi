@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/Animations/preset_family_with_added_bounce",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "calm": [0.201304, 0.50193, 0.866312, 0.978229, 0.999373, 0.006532],
+        "lively": [0.721252, 0.996514, 1.001075, null, null, 0.043267],
+        "quick": [0.214102, 0.551831, 0.94978, 1.026058, 1.012249, 0.006583]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07cfb6365eec31c5fdd75796e6459c79ad65b4daca4464ffbf4df753c2fcfe1e"
+}
