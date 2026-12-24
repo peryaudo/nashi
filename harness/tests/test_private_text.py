@@ -29,6 +29,9 @@ QUOTE = "paper lanterns drift"
 JAPANESE = "灯台が光る夜"
 MIXED = ("残り7灯です", "Lampの明かり", "灯りは 3 個")
 NOTES = "灯台が光る夜に\n" + "".join('"%s"\n' % text for text in MIXED)
+SYMBOLS = ("灯を点灯中…", "※灯を確認せよ", "朝の灯―夜の灯", "港→灯台まで", "灯りは×③です",
+           "彼の“灯”です")
+NOTES += "".join('"%s"\n' % text for text in SYMBOLS)
 NOTES += "run()  // 丸い石\n"
 ON_MAIN = """shared first line of everyone
 shared second line of everyone
@@ -96,7 +99,7 @@ class CommitTests(unittest.TestCase):
         status, errors = self.commit(*args, **kwargs)
         self.assertNotEqual(status, 0)
         self.assertIn("private-text: %s: lines %s: %s\n" % (place, lines, reason), errors)
-        for text in (FIRST.strip(), SECOND.strip(), THIRD.strip(), QUOTE, JAPANESE[:6], "灯台", *MIXED):
+        for text in (FIRST.strip(), SECOND.strip(), THIRD.strip(), QUOTE, JAPANESE[:6], "灯台", *MIXED, *SYMBOLS):
             self.assertNotIn(text, errors)
 
     def test_ordinary_code_passes(self):
@@ -177,6 +180,13 @@ class CommitTests(unittest.TestCase):
                 self.assertGreaterEqual(len(text), 6)
                 self.assertRefused("Sources/j%d" % number, "1", "Japanese text of the app", 'say("%s")\n' % text,
                                    path="Sources/j%d" % number)
+
+    def test_japanese_with_punctuation_or_symbols_is_refused(self):
+        for number, text in enumerate(SYMBOLS):
+            with self.subTest(text):
+                self.assertGreaterEqual(len(text), 6)
+                self.assertRefused("Sources/s%d" % number, "1", "Japanese text of the app", 'say("%s")\n' % text,
+                                   path="Sources/s%d" % number)
 
     def test_code_before_a_short_comment_is_not_part_of_its_text(self):
         self.assertPasses('stop()  // 丸い窓\n')

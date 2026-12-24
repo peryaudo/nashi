@@ -30,10 +30,11 @@ QUOTED = [re.compile(p) for p in (r'"((?:\\.|[^"\\])*)"', r"'((?:\\.|[^'\\])*)'"
 # each mark that no letter or digit precedes is also paired with the next that none follows.
 MARKS = [(re.compile(r"(?<![A-Za-z0-9_\\])" + mark), re.compile(r"(?<!\\)" + mark + r"(?![A-Za-z0-9_])"))
          for mark in "\"'`"]
-LETTERS = "\u3041-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f"
-# Japanese text with what prose mixes into it. Code's punctuation and comment markers end a text:
-# with them a comment of a few characters would pass for one of six.
-JAPANESE_RUN = re.compile("[ !%%&'()+,./0-9:?@A-Za-z~%s\\-\u3000-\u303f\uff01-\uff65]+" % LETTERS)
+LETTERS = "\u3041-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f\U00020000-\U0003ffff"
+# Japanese text with what prose mixes into it: any character past ASCII, and the ASCII of prose.
+# Code's punctuation and comment markers end a text: with them a comment of a few characters would
+# pass for one of six.
+JAPANESE_RUN = re.compile(r"""[^\x00-\x1f\x7f"#$*;<=>\[\\\]^_`{|}]+""")
 COMMENT_MARKER = re.compile(r"//+|/\*|\*/")
 JAPANESE_LETTER = re.compile("[%s]" % LETTERS)
 # main in the order it is searched: the product's code, which holds most ordinary lines, then the
