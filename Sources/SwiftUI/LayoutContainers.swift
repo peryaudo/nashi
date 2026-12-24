@@ -13,7 +13,8 @@ extension GeometryReader: LayoutView {
         let owner = closureOwner?.value
         return ViewLayout(count: 1, draw: { rect, _ in
             let insets = engine.geometryInsets(for: rect, environment: environment)
-            let global = rect.applying(engine.effectTransform)
+            // `applying` recomputes the size from the corners, which rounds it even under the identity.
+            let global = engine.effectTransform.isIdentity ? rect : rect.applying(engine.effectTransform)
             if node.dirty || node.geometry != rect || node.effectGeometry != global || node.updateValue as? EdgeInsets != insets || node.body == nil || node.inputRevision != revision {
                 node.dirty = false
                 node.inputRevision = revision
