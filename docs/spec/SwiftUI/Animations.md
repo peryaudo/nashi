@@ -141,8 +141,8 @@ The questions the documentation left open (U1 to U14), and what the simulator an
   wins; it reaches the views below it and none of the effects applied to it afterwards (`applies_*`).
 - U12. `Transaction()` has no animation and does not disable animations. `disablesAnimations` stops `animation(_:value:)` and not the transaction's own animation
   (`transaction_properties`, `applies_disables_*`).
-- U13. The innermost `withAnimation` or `withTransaction` around a write decides; each write keeps its own, so one made before a nested closure or after a closure ends is
-  not moved by it (`applies_transaction_inside_with`, `applies_with_inside_transaction`, `held_write_outside_closure`, `held_nil_nested_after_write`).
+- U13. The innermost `withAnimation` or `withTransaction` around a write decides; each write keeps its own, so one made before a closure, or in an outer closure before a
+  nested one, is not moved by it (`applies_transaction_inside_with`, `applies_with_inside_transaction`, `held_write_outside_closure`, `held_nil_nested_after_write`).
 - U14. An animation that does not merge leaves the earlier ones running: each in turn is asked for the change from where the ones before it have got to the sum of all
   changes up to its own. One that merges takes the last one's place and is asked for that whole sum, from where the change began. A change without animation moves the
   end and leaves what is under way (`retarget_further`, `retarget_merging`, `retarget_plain_write`).
@@ -168,7 +168,12 @@ Both rules below are fitted to the recorded values and agree with all of them (`
 
 ## Not probed
 
-The target takes the least it can for each; the inputs would settle it.
+The inputs named would settle each.
+
+- A write after a top-level `withAnimation` closure has returned, before the view is drawn: the target moves it with the closure's animation, since it draws once for
+  both, as `Appearance/with_animation_consecutive` needs of two closures. Probe: `withAnimation(a) { lower = true }; upper = true` with a held animation.
+- The deprecated `animation(_:)` with an animation: the target applies it to every change drawn below it. With `nil` it stops the animation
+  (`Appearance/animation_nil_update`).
 
 - A negative or unbounded delay or duration, a speed of 0 or below, a repeat count below 1, a spring with response, mass or stiffness of 0 or below or a damping below 0,
   a timing curve with x outside 0...1, a negative scale: trapped.

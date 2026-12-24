@@ -27,7 +27,7 @@ None: all 78 public probes of the area pass.
 
 - Declared and trapping: `Animation.description`, `debugDescription`, `customMirror`.
 - `CustomAnimation.velocity` of the built-in animations is not used; a spring takes over position and velocity only from a spring.
-- The deprecated `animation(_:)` changes nothing in motion ([Appearance](Appearance.md)).
+- The deprecated `animation(_:)` is followed as the memo says under "Not probed"; only its `nil` form is recorded ([Appearance](Appearance.md)).
 - Only the values the memo names move; the frame of a modifier over several views, a sibling's reflow, text and symbol colors, shape paths and strokes' widths move at once.
 - A scale that is not 1 traps over a control or a shaped tap area, and a negative scale traps.
 
