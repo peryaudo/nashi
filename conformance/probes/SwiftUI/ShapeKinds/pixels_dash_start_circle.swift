@@ -107,6 +107,6 @@ func probe_SwiftUI_ShapeKinds_pixels_dash_start_circle(_ r: Recorder) {
         Circle().strokeBorder(ink, style: StrokeStyle(lineWidth: 8, dash: [22, 1000], dashPhase: 1000)).frame(width: 80, height: 50).measured("shifted")
         Circle().inset(by: 4).stroke(ink, style: StrokeStyle(lineWidth: 8, dash: [22, 1000])).frame(width: 80, height: 50).measured("stroked")
     }
-    let points: [(Int, Int)] = [(40, 4), (52, 6), (59, 14), (61, 25), (59, 36), (52, 44), (40, 46), (28, 44), (21, 36), (19, 25), (21, 14), (28, 6)]
+    let points: [(Int, Int)] = [(40, 4), (52, 6), (59, 14), (60, 29), (59, 36), (54, 42), (40, 46), (26, 42), (21, 36), (19, 25), (21, 14), (28, 6)]
     sample(r, "shot", root, samples: [("start", points), ("shifted", points), ("stroked", points)])
 }

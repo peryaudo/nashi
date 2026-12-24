@@ -107,6 +107,6 @@ func probe_SwiftUI_ShapeKinds_hare_through_barley(_ r: Recorder) {
         Capsule().strokeBorder(ink, style: StrokeStyle(lineWidth: 8, dash: [30, 1000], dashPhase: 12)).frame(width: 80, height: 50).measured("capsule")
         Ellipse().inset(by: 4).stroke(ink, style: StrokeStyle(lineWidth: 8, dash: [30, 1000])).frame(width: 80, height: 50).measured("ellipse")
     }
-    let points: [(Int, Int)] = [(40, 4), (52, 6), (59, 14), (61, 25), (59, 36), (40, 46), (19, 25), (28, 6), (4, 25), (20, 5), (72, 13), (76, 25), (60, 45), (8, 37)]
+    let points: [(Int, Int)] = [(40, 4), (52, 6), (59, 14), (60, 29), (59, 36), (40, 46), (19, 25), (28, 6), (4, 25), (20, 5), (72, 13), (76, 25), (60, 45), (8, 37)]
     sample(r, "shot", root, samples: [("circle", points), ("capsule", points), ("ellipse", points)])
 }

@@ -110,6 +110,11 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - U15. A negative `strokeBorder` width draws nothing (`pixels_stroke_border_negative`).
 - U16. An inset of an uneven rectangle reduces the given radius, then limits it (`uneven_inset_oversized`).
 
+## Unspecified: asked, awaiting the oracle
+
+- U17. Where a dash ends along a curve: the outline of a dashed, inset circle, with and without a phase (`stroked_style_dashed_path`).
+- U18. Containment of an interior point level with a joint of a stroked rectangle or with a middle vertex of a closed polygon (`ellipse_path_containment`).
+
 ## Not probed
 
 - The child evaluation counts after a state change for these shapes are outside the goal.

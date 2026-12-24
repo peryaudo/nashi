@@ -46,4 +46,10 @@ func probe_SwiftUI_ShapeKinds_stroked_style_dashed_path(_ r: Recorder) {
     let rect = CGRect(x: 5, y: 7, width: 100, height: 60)
     let path = Rectangle().stroke(style: StrokeStyle(lineWidth: 6, dash: [30, 20])).path(in: rect)
     r.record("path", values(path))
+    let circle = Circle().inset(by: 4)
+    let frame = CGRect(x: 0, y: 0, width: 80, height: 50)
+    let dashed = StrokeStyle(lineWidth: 8, dash: [22, 1000])
+    let shifted = StrokeStyle(lineWidth: 8, dash: [22, 1000], dashPhase: 1000)
+    r.record("circle", values(circle.stroke(style: dashed).path(in: frame)))
+    r.record("circleShifted", values(circle.stroke(style: shifted).path(in: frame)))
 }
