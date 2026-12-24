@@ -2,7 +2,7 @@
 # DeviceCheck/AppAttest
 
 Spec memo for `DCAppAttestService`, `DCDevice` and `DCError`: what an app gets on a simulator, where no key can be made and
-no token had. No probe and no golden exists yet, so nothing below is an oracle answer.
+no token had. No golden exists yet, so nothing below is an oracle answer.
 
 ## Sources
 
@@ -84,3 +84,10 @@ the other four unknown.
   `DCError` with `as?`.
 - U8. Whether a main-actor function of a Swift 6 app may call the `async` forms on `shared` and `current` without a
   diagnostic. A compile probe tells: it compiles, or it names a sendability error.
+
+## Probes
+
+The probes are under `conformance/probes/DeviceCheck/AppAttest/`, at most 20 of them (the item's limit), so the compile
+probes group symbols. For U3 a completion-handler probe records whether the handler ran inside the call on the calling
+thread. Whether a handler on another thread runs before or after the call returns depends on scheduling and is not recorded.
+No probe changes process-wide state.
