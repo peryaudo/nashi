@@ -10,6 +10,7 @@
         "owner": [""],
         "passer": [""],
         "reader": ["a"],
+        "redirected": ["name:s"],
         "switcher": ["name:a"]
       }
     },
@@ -22,6 +23,7 @@
         "owner": [""],
         "passer": [""],
         "reader": ["a", "b"],
+        "redirected": ["name:s"],
         "switcher": ["name:a", "name:b"]
       }
     },
@@ -34,6 +36,7 @@
         "owner": [""],
         "passer": [""],
         "reader": ["a", "b", "c"],
+        "redirected": ["name:s"],
         "switcher": ["name:a", "name:b", "name:c"]
       }
     },
@@ -46,6 +49,7 @@
         "owner": [""],
         "passer": [""],
         "reader": ["a", "b", "c"],
+        "redirected": ["name:s"],
         "switcher": ["name:a", "name:b", "name:c", "other:0"]
       }
     },
@@ -58,6 +62,7 @@
         "owner": [""],
         "passer": [""],
         "reader": ["a", "b", "c", "d"],
+        "redirected": ["name:s"],
         "switcher": ["name:a", "name:b", "name:c", "other:0"]
       }
     },
@@ -70,6 +75,7 @@
         "owner": [""],
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e"],
+        "redirected": ["name:s"],
         "switcher": ["name:a", "name:b", "name:c", "other:0"]
       }
     },
@@ -82,6 +88,7 @@
         "owner": [""],
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e"],
+        "redirected": ["name:s"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     },
@@ -94,6 +101,7 @@
         "owner": [""],
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e"],
+        "redirected": ["name:s"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     },
@@ -106,6 +114,7 @@
         "owner": [""],
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e", "f"],
+        "redirected": ["name:s"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     },
@@ -118,11 +127,64 @@
         "owner": [""],
         "passer": [""],
         "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "redirected": ["name:s"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "redirected",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "redirected": ["name:s", "other:0"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "redirectedDroppedChanged",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "redirected": ["name:s", "other:0", "other:0"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "redirectedDroppedChangedAgain",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "redirected": ["name:s", "other:0", "other:0"],
+        "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
+      }
+    },
+    {
+      "key": "redirectedTakenChanged",
+      "kind": "value",
+      "value": {
+        "flagged": ["a", "b", "c", "d", "e", "", ""],
+        "holder": [""],
+        "owner": [""],
+        "passer": [""],
+        "reader": ["a", "b", "c", "d", "e", "f", "g"],
+        "redirected": ["name:s", "other:0", "other:0", "other:1"],
         "switcher": ["name:a", "name:b", "name:c", "other:0", "other:1"]
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "525db5ef813a3514b2a6f6f5400eb3ff9d4ed0c39230a7ddd3a21c85adbf5243"
+  "source_sha256": "30832dc2ecd54f6477340c21d4a30461a8e25b4729f43e0c9be3930a2dc30106"
 }
