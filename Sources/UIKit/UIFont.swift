@@ -117,6 +117,11 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
 
     public convenience init?(name fontName: String, size fontSize: CGFloat) {
+        // The system font by its family name (UIKit/SystemFont/named_app_font_metrics).
+        if fontName == Self.systemFamilyName {
+            self.init(size: fontSize < 0 ? 12 : fontSize, weight: .regular, face: SystemFontFaces.regular, isSystem: true)
+            return
+        }
         guard let face = fontRegistry.lookup(fontName) else { return nil }
         self.init(size: fontSize < 0 ? 12 : fontSize, weight: Self.weight(of: face), face: face, isSystem: false)
     }
@@ -207,7 +212,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
     fileprivate func faceRuns(_ text: String) -> [(face: FontFace, text: String)]? {
         let member = "UIFont.init(descriptor:size:)"
-        var later = isSystem ? SystemFontFaces.cascade(bold: weight >= .semibold) : []
+        var later = isSystem || face.isStandIn ? SystemFontFaces.cascade(bold: weight >= .semibold) : []
         if let cascade = adjustment.cascadeList {
             guard let listed = cascade.value as? [UIFontDescriptor] else { nashiUnimplemented(member) }
             later = listed.map { descriptor in { descriptor.listedFace(member) } }
@@ -283,7 +288,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open class func fontNames(forFamilyName familyName: String) -> [String] {
         fontRegistry.listedFaces(family: familyName).map(\.postScript)
     }
+    internal static let systemFamilyName = ".AppleSystemUIFont"
     open var familyName: String {
+        if isSystem && design == .proportional { return Self.systemFamilyName }
         guard !isSystem else { nashiUnimplemented("UIFont.familyName") }
         return face.family
     }

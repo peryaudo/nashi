@@ -57,6 +57,16 @@ final class Delegate: UIResponder, UIApplicationDelegate {
         controller.addChild(hosting)
         controller.view.addSubview(hosting.view)
 
+        // HelveticaNeue, whose substitute lacks kana: the system font's fallback serves them.
+        let neue = UIFont(name: "Helvetica Neue", size: 30)!
+        precondition(neue.fontName == "HelveticaNeue")
+        precondition(UIFont(name: ".AppleSystemUIFont", size: 30)!.familyName == ".AppleSystemUIFont")
+        let field = UITextField(frame: CGRect(x: 20, y: 420, width: 360, height: 60))
+        field.font = neue
+        field.textColor = .black
+        field.text = sample
+        controller.view.addSubview(field)
+
         window.rootViewController = controller
         self.window = window
         window.makeKeyAndVisible()

@@ -355,3 +355,9 @@ Five `fonts_` probes fail on glyphs the setting's faces (Liberation Sans, regula
 - `fonts_fixed_digits_sized`: the face's digits are all of one width, so plain `111111` is wider than the oracle's.
 - `fonts_fixed_digits_styles_and_orders`: `heavy` digits are as wide as regular ones.
 - `fonts_italic_forms` and `fonts_italic_with_bold`: italic advances equal upright ones, so the sizes do not differ.
+
+## Fonts of iOS asked for by name
+
+`named_app_font_text_sizes`, `named_round_gothic_text_sizes`, `named_round_gothic_text_scaled` and
+`named_round_gothic_text_styles` stay failing for the substitutes' widths; their heights match. The values are in
+[the gaps of NamedSystemFonts](NamedSystemFonts.md).

@@ -16,7 +16,7 @@ precondition(CTFontManagerRegisterFontsForURL(expectedURL, .process, nil))
 let expected = CTFontCreateWithName(expectedURL.lastPathComponent == "BIZUDGothic-Regular.ttf"
     ? "BIZUDGothic-Regular" : "LiberationSans" + (style == "Regular" ? "" : "-" + style), 17, nil)
 let name = CTFontCopyPostScriptName(expected) as String
-precondition(name != "NashiSystemFont-Regular")
+precondition(name != "NashiSystemFont-Regular" && name != "Helvetica")
 let named = UIFont(name: name, size: 17)!
 precondition(system.fontDescriptor.symbolicTraits.contains(.traitItalic) ==
              named.fontDescriptor.symbolicTraits.contains(.traitItalic))

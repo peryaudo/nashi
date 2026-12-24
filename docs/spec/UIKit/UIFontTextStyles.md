@@ -177,15 +177,18 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   No other face or host font directory is tried. The trap comes where the font is asked for, not at its first metric or measurement.
   The files given are not registered: a lookup by name does not find them.
   UIKit and CoreText share the process font registry and the HarfBuzz shaper through the private backend of ADR-0267.
-- T7. `fontName` and `familyName` of a system font are not matched: the target has another font. `fontName` gives
-  `NashiSystemFont-` and the style of the face, as T8 does for `CTFont`, since
-  [UIFontDescriptor](UIFontDescriptor.md) reaches it through a descriptor; `familyName` traps until an area needs it.
+- T7. `fontName` of a system font is not matched: the target has another font. It gives `NashiSystemFont-` and the style
+  of the face, since [UIFontDescriptor](UIFontDescriptor.md) reaches it through a descriptor. `familyName` gives
+  `.AppleSystemUIFont` for the proportional design, the name an app reads to ask for the system font again
+  (`UIKit/SystemFont/named_app_font_metrics`, [NamedSystemFonts](../SwiftUI/NamedSystemFonts.md) R4); it traps for the
+  other designs.
 - T8. `CTFontCreateWithName` always gives a font (D1 of [LineMeasure](../CoreText/LineMeasure.md)). For a name that matches none it
   gives the regular face resolved by T6.
-  This font is the system font and not the face of that name, so `CTFontCopyPostScriptName` gives `NashiSystemFont-Regular` and
-  `CTFontCopyFamilyName` gives `NashiSystemFont`, whatever file is set. The golden `font_name_matching` of that area records
-  that the fallback is none of the test faces. The oracle's fallback is Helvetica (`UIKit/SystemFont/japanese_ctline_17`,
-  A4 of [system-font-fallback](system-font-fallback.md)); these names are Nashi's.
+  The oracle's fallback is Helvetica (`UIKit/SystemFont/japanese_ctline_17`, A4 of
+  [system-font-fallback](system-font-fallback.md); `named_font_name_lookup`), so `CTFontCopyPostScriptName` and
+  `CTFontCopyFamilyName` give `Helvetica` and the vertical metrics are Helvetica's, whatever file is set. A name with a
+  leading dot, and the `NashiSystemFont-` names, stay the system font's. The golden `font_name_matching` of that area
+  records that the fallback is none of the test faces.
 - T9. The sources of the backend under `Sources/ObjCRuntime` use no `NSLock`, `FileManager` or other Foundation-only API where the value types are built
   without Foundation, or lie outside that build.
 - T10. Who gives the setting: for probes the environment of the probe host (`conformance/ProbeKit/Linux`, all four faces), for unit tests the test

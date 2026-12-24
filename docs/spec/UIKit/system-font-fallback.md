@@ -56,7 +56,8 @@ The face is BIZ UDGothic (ADR-0295); this is a choice of Nashi's, not an observa
 is listed in [the gaps of SystemFont](../../known-gaps/UIKit/SystemFont.md).
 
 - The system font (`UIFont`'s system factories and text styles, SwiftUI's system `Font`), and a `CTFont` whose name finds
-  no registered font, which on the simulator is Helvetica and not the system font (A4) but takes the same faces here, draws each character with Liberation Sans if it has it, else with BIZ UDGothic. A SwiftUI named font
+  no registered font, which on the simulator is Helvetica and not the system font (A4) and takes the same faces here with
+  Helvetica's names and vertical metrics ([NamedSystemFonts](../SwiftUI/NamedSystemFonts.md) R5), draws each character with Liberation Sans if it has it, else with BIZ UDGothic. A SwiftUI named font
   goes to its own face, then Liberation Sans, then BIZ UDGothic. A `UIFont` or `CTFont` by name does not cascade.
 - Semibold and heavier weights take BIZ UDGothic Bold, the others Regular; a `CTFont` takes Regular.
 - A width is the sum of the widths of the runs, each shaped in its own face. No kerning or shaping crosses two faces.

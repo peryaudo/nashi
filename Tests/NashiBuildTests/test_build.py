@@ -693,9 +693,9 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 return json.loads(result.stdout)
 
             bundle = Path(command("build")["bundle"])
-            for name in ("ZenMaruGothic-Regular.ttf", "LICENSE.txt"):
-                self.assertEqual((bundle / ".nashi-named-fonts" / name).read_bytes(),
-                                 (REPOSITORY / "ThirdParty/zen-maru-gothic" / name).read_bytes())
+            for name in ("m-plus-rounded-1c/MPLUSRounded1c-Regular.ttf", "m-plus-rounded-1c/LICENSE.txt"):
+                self.assertEqual((bundle / ".nashi-named-fonts" / Path(name).name).read_bytes(),
+                                 (REPOSITORY / "ThirdParty" / name).read_bytes())
             session = command("run")["session"]
             pid = int((package / ".nashi/sessions" / session / "pid").read_text())
             try:
@@ -730,8 +730,11 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertAlmostEqual(other[2] - other[0], boxes[0][2] - boxes[0][0], delta=1, msg=boxes)
                 self.assertAlmostEqual(other[3] - other[1], boxes[0][3] - boxes[0][1], delta=1, msg=boxes)
             self.assertNotEqual(field, system)
+            left, top, right, bottom = box(ink(420))
+            self.assertTrue(20 <= left < 30 and 8 < top < 30 and 30 < bottom < 52 and 100 < right - left < 180,
+                            (left, top, right, bottom))
             # Nothing is drawn between the bands' texts.
-            for y in (90, 170, 250, 330, 420):
+            for y in (90, 170, 250, 330, 410, 490):
                 self.assertEqual([x for x in range(402 * 3) if max(pixel(x, y * 3)) < 128], [], y)
 
     def test_appearance_at_launch_and_changed_in_a_session(self):

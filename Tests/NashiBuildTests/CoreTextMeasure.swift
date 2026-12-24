@@ -25,8 +25,8 @@ func testMeasurement() {
     precondition(scopes.allSatisfy { CTFontManagerScope(rawValue: $0.rawValue)?.hashValue == $0.hashValue })
     precondition(CommandLine.arguments.count == 3)
     let fallback = CTFontCreateWithName("MissingFont", 17, nil)
-    precondition(CTFontCopyPostScriptName(fallback) == "NashiSystemFont-Regular")
-    precondition(CTFontCopyFamilyName(fallback) == "NashiSystemFont")
+    precondition(CTFontCopyPostScriptName(fallback) == "Helvetica")
+    precondition(CTFontCopyFamilyName(fallback) == "Helvetica")
     precondition(UIFont(name: "LiberationSans", size: 17) == nil)
     precondition(UIFont.systemFont(ofSize: 17).pointSize == 17)
     precondition(UIFont.boldSystemFont(ofSize: 17).pointSize == 17)
@@ -164,7 +164,7 @@ func testMeasurement() {
     precondition(tabLines.count == 1 && CTLineGetOffsetForStringIndex(tabLines[0], 2, nil) == 28)
 
     precondition(CTFontManagerUnregisterFontsForURL(url, .process, nil))
-    precondition(CTFontCopyPostScriptName(CTFontCreateWithName("LiberationSans", 16, nil)) == "NashiSystemFont-Regular")
+    precondition(CTFontCopyPostScriptName(CTFontCreateWithName("LiberationSans", 16, nil)) == "Helvetica")
     precondition(width("AV") == 20.15625, "a font made before keeps its face")
     precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
     precondition(CTFontCopyPostScriptName(CTFontCreateWithName("LiberationSans", 16, nil)) == "LiberationSans")
@@ -374,7 +374,7 @@ func testUnsupported(_ mode: String) {
     case "tabLine", "tabFrame":
         // Tabs with the system font are not recorded.
         let system = CTFontCreateWithName("NoSuchFont", 16, nil)
-        precondition(CTFontCopyPostScriptName(system) == "NashiSystemFont-Regular")
+        precondition(CTFontCopyPostScriptName(system) == "Helvetica")
         let text = NSAttributedString(string: "A\tB", attributes: [key: system])
         if mode == "tabFrame" {
             _ = CTFramesetterCreateWithAttributedString(text)

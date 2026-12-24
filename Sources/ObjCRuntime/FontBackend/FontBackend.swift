@@ -14,8 +14,8 @@ public final class FontFace: @unchecked Sendable {
     public private(set) var postScript: String
     public private(set) var family: String
     public private(set) var fullName: String
-    /// Whether the face answers to the names of a font it stands in for.
-    private(set) var isStandIn = false
+    /// The metrics of the font the face stands in for; nil when it is itself.
+    private(set) var stated: StatedMetrics?
     public let subfamily: String
     public let units: UInt32
     /// The face that serves ASCII digits in place of this one.
@@ -40,9 +40,9 @@ public final class FontFace: @unchecked Sendable {
     }
 
     // Called before the face is shared.
-    func standsFor(postScript: String, family: String, fullName: String) {
+    func standsFor(postScript: String, family: String, fullName: String, metrics: StatedMetrics) {
         (self.postScript, self.family, self.fullName) = (postScript, family, fullName)
-        isStandIn = true
+        stated = metrics
     }
 
     private static func isDigit(_ character: Character) -> Bool { ("0"..."9").contains(character) }
@@ -112,6 +112,7 @@ public final class FontFace: @unchecked Sendable {
     }
 
     private func metric(_ tag: hb_ot_metrics_tag_t) -> CGFloat {
+        if let thousandths = stated?[tag] { return thousandths * CGFloat(units) / 1000 }
         var value: hb_position_t = 0
         hb_ot_metrics_get_position_with_fallback(font, tag, &value)
         return CGFloat(value)

@@ -84,7 +84,7 @@ public class CTFont: Hashable {
     internal func runs(_ text: String) -> [(face: FontFace, text: String)]? {
         // Layout with a restricted set, a fixed advance or a cascade list is not established.
         guard options == FontOptions() else { return nil }
-        return face.runs(text, then: isSystem ? SystemFontFaces.cascade(bold: false) : []) {
+        return face.runs(text, then: isSystem || face.isStandIn ? SystemFontFaces.cascade(bold: false) : []) {
             [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
         }
     }
@@ -113,8 +113,12 @@ public func CTFontCreateWithName(
     let face = fontRegistry.lookup(name)
     return CTFont(face: face ?? SystemFontFaces.regular, size: size > 0 ? size : 12,
                   matrix: transform, isSystem: face == nil,
-                  isHelvetica: face == nil && name.lowercased() == "helvetica")
+                  isHelvetica: face == nil && isUnknownName(name))
 }
+
+// A name no font has gives Helvetica (UIKit/SystemFont/named_font_name_lookup). Names with a
+// leading dot are the system font's, as is the one Nashi reports for it.
+private func isUnknownName(_ name: String) -> Bool { !name.hasPrefix(".") && !name.hasPrefix("NashiSystem") }
 
 // Glyph paths show that the matrix's translation does not move them (LineDrawing U10).
 internal func fontMatrix(_ matrix: CGAffineTransform, _ member: String) -> CGAffineTransform {
@@ -154,11 +158,14 @@ public func CTFontGetXHeight(_ font: CTFont) -> CGFloat {
 }
 public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString {
     guard font.isSystem else { return font.face.postScript }
+    if font.isHelvetica && font.face === SystemFontFaces.regular { return "Helvetica" }
     let selection = font.face.styleFields?.selection ?? 0
     let style = (selection & 0x20 != 0 ? "Bold" : "") + (selection & 0x01 != 0 ? "Italic" : "")
     return "NashiSystemFont-" + (style.isEmpty ? "Regular" : style)
 }
-public func CTFontCopyFamilyName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont" : font.face.family }
+public func CTFontCopyFamilyName(_ font: CTFont) -> CFString {
+    font.isHelvetica ? "Helvetica" : font.isSystem ? "NashiSystemFont" : font.face.family
+}
 public let kCTFontAttributeName: CFString = "NSFont"
 
 private func tableValue<Value>(_ value: Value?, _ member: String) -> Value {

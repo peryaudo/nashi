@@ -5,35 +5,43 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NamedSystemFon
 
 ## Cannot be matched
 
-- The glyphs and widths of Apple's fonts. Zen Maru Gothic stands for Hiragino Maru Gothic ProN.
+The glyphs and widths of Apple's fonts. M PLUS Rounded 1c stands for Hiragino Maru Gothic ProN, Liberation Sans for
+Helvetica Neue and for SF Pro. These public probes record widths and stay failing for them alone; their heights and
+other records match. Recorded and given widths, in points:
 
-## Not covered
+| Probe (`SystemFont/`) | iOS | Target |
+|---|---|---|
+| `UIKit` `named_round_gothic_label_sizes`, Latin at 17 and 28 | 123, 202.33 | 114.67, 188.33 |
+| the same, digits at 17 and 28 | 111, 182.67 | 105.67, 173.67 |
+| `UIKit` `named_app_font_metrics`, labels at 17 and 100 | 155, 910.67 | 154.33, 906.33 |
+| `SwiftUI` `named_round_gothic_text_sizes`, one line at 17 and 28 | 197.67, 325.67 | 190.33, 313.33 |
+| `SwiftUI` `named_round_gothic_text_scaled`, large and accessibility3 | 197.67, 430.33 | 190.33, 414.33 |
+| `SwiftUI` `named_round_gothic_text_styles`, all four | 286.67 | 274.33 |
+| `SwiftUI` `named_app_font_text_sizes`, system and family name | 155.33 | 154.33 |
+| the same, bold | 166.67 | 162.67 |
 
-- Fonts of iOS other than `HiraMaruProN-W4`: `UIFont(name:size:)` gives nil for them, `Font.custom` the system font
-  and `CTFontCreateWithName` the substitute for the system font.
-- The font by its family or full name.
-- The font in lists: `UIFont.familyNames`, `UIFont.fontNames(forFamilyName:)`,
-  `CTFontManagerCopyAvailablePostScriptNames`, `CTFontManagerCopyAvailableFontFamilyNames`, and descriptors matched
-  by family.
-- Characters Zen Maru Gothic lacks, such as emoji: no other face serves them, and laying them out traps, as for
-  any font but the system font.
-- Metrics beyond names and sizes (bounding box, underline, traits and tables) are Zen Maru Gothic's.
+`named_app_font_metrics` also records `.SFUI-Regular` as the system font's `fontName`; the target gives
+`NashiSystemFont-Regular` ([UIFontTextStyles](../../spec/UIKit/UIFontTextStyles.md) T7).
 
 ## Waiting
 
-- `UIKit/SystemFont/named_round_gothic_label_two_lines` does not build for the target: `UILabel.numberOfLines` is
-  not declared.
+- `UIKit/SystemFont/named_round_gothic_label_two_lines` does not build for the target: `UILabel.numberOfLines`, a
+  member beside this area, is not declared.
 
-## Open, not verified against the oracle
+## Not covered
 
-- The probes the [memo](../../spec/SwiftUI/NamedSystemFonts.md) lists have no golden yet. The vertical metrics, line
-  heights and name lookup of the target are assumptions until they do.
-- `HelveticaNeue`, `SFProText-Medium`, `SF Pro` and the system font's family name, which apps pass, are not in the
-  table.
+- Fonts of iOS other than those of the memo's R2 and R4, among them the other weights of Helvetica Neue:
+  `UIFont(name:size:)` gives nil for them, `Font.custom` what an unknown name gives, and `CTFontCreateWithName` gives
+  them the name and metrics of Helvetica.
+- The table fonts in lists: `UIFont.familyNames`, `UIFont.fontNames(forFamilyName:)`,
+  `CTFontManagerCopyAvailablePostScriptNames`, `CTFontManagerCopyAvailableFontFamilyNames`, and descriptors matched
+  by family.
+- Characters that neither a substitute nor the system font's fallback has, such as emoji: laying them out traps.
 
 ## Traps
 
 - `CTFontCopyName` for a key other than the family, full and PostScript names (`CTFontCopyName(_:_:)`).
+- `UILabel.sizeThatFits(_:)` of an empty, broken or cut text.
 
 ## Beside the item
 

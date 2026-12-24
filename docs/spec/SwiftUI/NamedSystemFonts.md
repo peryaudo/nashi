@@ -1,25 +1,45 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # SwiftUI/NamedSystemFonts
 
-A font that iOS has and Nashi may not carry, asked for by its PostScript name in UIKit (`UIFont(name:size:)`),
-SwiftUI (`Font.custom`) or Core Text (`CTFontCreateWithName`). The app's own fonts are in
-[CustomFonts](CustomFonts.md), the system font in [UIFontTextStyles](../UIKit/UIFontTextStyles.md). What is left out
-is in [the gaps file](../../known-gaps/SwiftUI/NamedSystemFonts.md).
+A font that iOS has and Nashi may not carry, asked for by name in UIKit (`UIFont(name:size:)`), SwiftUI
+(`Font.custom`) or Core Text (`CTFontCreateWithName`), and what a name that finds no font gives. The app's own fonts
+are in [CustomFonts](CustomFonts.md), the system font in [UIFontTextStyles](../UIKit/UIFontTextStyles.md). What is left
+out is in [the gaps file](../../known-gaps/SwiftUI/NamedSystemFonts.md).
 
 ## Sources
 
 - S1: https://developer.apple.com/fonts/system-fonts/ (read 2026-12-24): "Hiragino Maru Gothic ProN W4" is a
   system font of iOS; "Hiragino Maru Gothic Pro W4" comes only for documents.
+- The goldens of the `named_*` probes of `UIKit/SystemFont` and `SwiftUI/SystemFont`.
 
-## Nashi's rules
+## Rules
 
 - R1. A name is looked up among the registered fonts first, then in the table of `NamedSystemFonts.swift`, so an
-  app's own font of the same name wins. Letters' case does not matter, as for a registered face
-  ([CustomFonts](CustomFonts.md) O4).
-- R2. The table holds `HiraMaruProN-W4`, family "Hiragino Maru Gothic ProN", full name
-  "Hiragino Maru Gothic ProN W4" (S1), drawn with Zen Maru Gothic Regular (ADR-0329). The face answers to these
-  names. Its glyphs, widths and vertical metrics are Zen Maru Gothic's.
-- R3. No bold or italic is made up: the table has one weight of the family.
+  app's own font of the same name wins. The PostScript, family and full names find the font, in any case of letters
+  (`named_font_name_lookup`). An unknown name gives nil from `UIFont(name:size:)`.
+- R2. A table font answers to iOS's names and has iOS's vertical metrics, in thousandths of the size
+  (`named_round_gothic_metrics`, `named_round_gothic_core_text`, `named_app_font_metrics`). Its glyphs and widths are
+  the substitute's. A line is as high as `ascender - descender`; the leading is not added
+  (`named_round_gothic_label_sizes`, `named_round_gothic_text_sizes`).
+
+  | Name | Substitute | ascender | descender | leading | capHeight | xHeight |
+  |---|---|---|---|---|---|---|
+  | `HiraMaruProN-W4` | M PLUS Rounded 1c Regular (ADR-0329) | 880 | -120 | 500 | 771 | 547 |
+  | `HelveticaNeue` | Liberation Sans Regular, the system font's file | 952 | -213 | 28 | 714 | 517 |
+
+- R3. No bold or italic is made up: the table has one weight of each family, and `bold()`, `weight(_:)` and `italic()`
+  change no size of a text in the round gothic (`named_round_gothic_text_styles`).
+- R4. `.AppleSystemUIFont`, the `familyName` of the system font, names the system font: `UIFont(name:size:)` gives it,
+  and `Font.custom` takes it with any weight (`named_app_font_metrics`, `named_app_font_text_sizes`). `SF Pro` and
+  `SFProText-Medium` give nil (`named_app_font_metrics`).
+- R5. `CTFontCreateWithName` of a name that finds no font gives Helvetica's PostScript name and vertical metrics
+  (`named_font_name_lookup`, `japanese_ctline_17`).
+- R6. SwiftUI draws a plain text in a name that finds no font with Helvetica's widths, which Liberation Sans shares, on
+  a line of 1.15 sizes (`unknown_face`, `named_app_font_text_sizes`). With a weight, `bold()`, `italic()` or
+  `monospacedDigit()` it takes the system font, as before.
+- R7. A table font takes the system font's fallback for the characters its substitute lacks.
+- R8. A `UILabel` asked with `sizeThatFits(_:)` for one line that fits is as wide as its text and as high as the
+  font's line, each rounded up to a pixel (`named_round_gothic_label_sizes`, `named_app_font_metrics`).
 
 ## Names the apps pass
 
@@ -29,24 +49,16 @@ A survey of the sources under `apps/` for names passed to `UIFont(name:size:)`, 
 read from `UIFont.systemFont(ofSize:)` (pocket-casts-ios). Names that reach a call only through a variable may be
 missing.
 
-## Probes
+## Ended the process
 
-Ten public probes, with no golden yet, so none of R1 to R3 is verified against the oracle. There are no holdout
-probes: the set is closed to what the goal counts.
-
-| Probe (`SystemFont/`) | Records |
-|---|---|
-| `UIKit` `named_round_gothic_metrics` | `UIFont` names and vertical metrics at 17 and 100 |
-| `UIKit` `named_round_gothic_core_text` | Core Text vertical metrics and names at 100 |
-| `UIKit` `named_round_gothic_label_sizes` | `UILabel` sizes of one line at 17 and 28: Japanese, Latin, digits |
-| `UIKit` `named_round_gothic_label_two_lines` | `UILabel` size of two lines |
-| `UIKit` `named_font_name_lookup` | family name, full name, other case and an unknown name |
-| `UIKit` `named_app_font_metrics` | what the other names above give, and their metrics |
-| `SwiftUI` `named_round_gothic_text_sizes` | `Text` of one and three lines at fixed 17 and 28 |
-| `SwiftUI` `named_round_gothic_text_scaled` | `relativeTo: .body` at large and accessibility3 |
-| `SwiftUI` `named_round_gothic_text_styles` | `bold()`, `weight(.bold)`, `italic()` beside the plain text |
-| `SwiftUI` `named_app_font_text_sizes` | `Text` in `SF Pro` and the system family name beside the system font |
+`UILabel.sizeThatFits(_:)` of an empty or broken text, or of a line that does not fit the proposal, reaches
+`nashiUnimplemented`: none is recorded.
 
 ## Not probed
 
-- Widths of other strings and sizes than the probes', and the underline, bounding box, traits and tables.
+- R6: the baseline of an unknown name (Nashi: Liberation Sans's ascender, 0.905 sizes, the rest of the 1.15 below),
+  and an unknown name with a weight or a style.
+- R7: which face iOS takes for Japanese text in `HelveticaNeue`.
+- R8 for a system font.
+- Lookup of `HelveticaNeue` by its family name (Nashi: R1).
+- Underline, bounding box, traits and tables of a table font (Nashi: the substitute's).

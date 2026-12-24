@@ -59,7 +59,11 @@ if mode == "named" {
     let japaneseMetrics = metrics(line(japanese, "BIZUDGothic-Regular"))
     precondition(latinMetrics != japaneseMetrics)
     precondition(metrics(line(japanese, "no font of this name")) == japaneseMetrics)
-    precondition(metrics(system) == zip(latinMetrics, japaneseMetrics).map { max($0, $1) })
+    // The Latin part of an unknown name has Helvetica's metrics (japanese_ctline_17), not the face's.
+    let helvetica = metrics(line(latin, "no font of this name"))
+    precondition(zip(helvetica, [13.090332, 3.909668, 0]).allSatisfy { close($0, $1) })
+    precondition(helvetica != latinMetrics)
+    precondition(metrics(system) == zip(helvetica, japaneseMetrics).map { max($0, $1) })
     MainActor.assumeIsolated {
         let host = UIHostingController(rootView: Text(mixed).font(.body))
         let fitted = host.sizeThatFits(in: CGSize(width: 1000, height: 1000))

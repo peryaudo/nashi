@@ -1003,6 +1003,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
     }
     open func sizeThatFits(_ size: CGSize) -> CGSize {
+        if let label = self as? UILabel { return label.nashiSizeThatFits(size) }
         guard let view = self as? UIImageView else { nashiUnimplemented("UIView.sizeThatFits(_:)") }
         return view.sizingImage?.size ?? .zero
     }

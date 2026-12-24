@@ -137,6 +137,7 @@ private func nashiStyleFont(_ base: UIFont, weight: UIFont.Weight, italic: Bool,
         var emphasis = false
         var italic = false
         var digits = false
+        var isPlain: Bool { weight == nil && !emphasis && !italic && !digits }
     }
 
     private var request: Request {
@@ -174,7 +175,9 @@ private func nashiStyleFont(_ base: UIFont, weight: UIFont.Weight, italic: Bool,
                 let traits = UITraitCollection(preferredContentSizeCategory: categories[category])
                 size = UIFontMetrics(forTextStyle: style.uiStyle).scaledValue(for: size, compatibleWith: traits).rounded()
             }
-            guard let named = UIFont(name: name, size: size) else {
+            // The system font's family name takes the system font, with any weight.
+            guard name != ".AppleSystemUIFont", let named = UIFont(name: name, size: size)
+                    ?? (request.isPlain ? UIFont(name: ".NashiUnknownFontName", size: size) : nil) else {
                 let weight = request.weight ?? (request.emphasis ? .semibold : .regular)
                 return Font.systemFont(size: size, weight: weight, design: nil, request: request)
             }

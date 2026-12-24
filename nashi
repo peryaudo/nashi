@@ -186,7 +186,7 @@ def nashi_inputs():
     for compiler in (flags["swiftc"], flags.get("clang"), "swift", "plutil"):
         if isinstance(compiler, str):
             inputs.add("program", compiler)
-    for fonts in ("liberation-fonts", "biz-udgothic", "zen-maru-gothic"):
+    for fonts in ("liberation-fonts", "biz-udgothic", "m-plus-rounded-1c"):
         inputs.add("path", repository / "ThirdParty" / fonts)
     return inputs, flags
 
@@ -1812,7 +1812,7 @@ def stage_fonts(bundle):
     for directory, source, filenames in (
             (".nashi-system-fonts", "liberation-fonts", faces),
             (".nashi-fallback-fonts", "biz-udgothic", ["BIZUDGothic-Regular.ttf", "BIZUDGothic-Bold.ttf"]),
-            (".nashi-named-fonts", "zen-maru-gothic", ["ZenMaruGothic-Regular.ttf"])):
+            (".nashi-named-fonts", "m-plus-rounded-1c", ["MPLUSRounded1c-Regular.ttf"])):
         source = Path(__file__).resolve().parent / "ThirdParty" / source
         destination = bundle / directory
         destination.mkdir()
