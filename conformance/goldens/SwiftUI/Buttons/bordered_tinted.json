@@ -10,13 +10,17 @@
       "key": "step0Frames",
       "kind": "geometry",
       "value": {
-        "borderedDestructive": [159.0, 557.0, 84.0, 34.0],
-        "borderedFill": [144.0, 265.0, 114.0, 42.0],
-        "borderedTitle": [129.0, 373.0, 144.0, 54.0],
-        "borderlessTitle": [141.0, 505.0, 120.0, 40.0],
-        "prominentDestructive": [159.0, 603.0, 84.0, 34.0],
-        "prominentFill": [144.0, 319.0, 114.0, 42.0],
-        "prominentTitle": [129.0, 439.0, 144.0, 54.0]
+        "automaticRoleShape": [171.0, 617.0, 60.0, 20.0],
+        "automaticRoleTitle": [141.0, 565.0, 120.0, 40.0],
+        "borderedDestructive": [159.0, 473.0, 84.0, 34.0],
+        "borderedFill": [144.0, 181.0, 114.0, 42.0],
+        "borderedTitle": [129.0, 289.0, 144.0, 54.0],
+        "borderlessRoleShape": [171.0, 701.0, 60.0, 20.0],
+        "borderlessRoleTitle": [141.0, 649.0, 120.0, 40.0],
+        "borderlessTitle": [141.0, 421.0, 120.0, 40.0],
+        "prominentDestructive": [159.0, 519.0, 84.0, 34.0],
+        "prominentFill": [144.0, 235.0, 114.0, 42.0],
+        "prominentTitle": [129.0, 355.0, 144.0, 54.0]
       }
     },
     {
@@ -55,6 +59,34 @@
       ]
     },
     {
+      "key": "step0Samples_automaticRoleTitle",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_automaticRoleShape",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderlessRoleTitle",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_borderlessRoleShape",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    },
+    {
       "key": "step0Samples_borderedDestructive",
       "kind": "sample",
       "value": [
@@ -73,5 +105,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7e93bc9ce9b52a2d87d65f5293de5c0110bb1f72dfc01c36c7202ca6811954b2"
+  "source_sha256": "518ed7a7e26551bb11bedb8b75dbbd209ff5f19fa8dbb0503511b2c7040ee142"
 }
