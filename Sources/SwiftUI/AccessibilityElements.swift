@@ -16,7 +16,7 @@ internal struct HostedElement {
     var label: String?
     var value: String?
     var traits: UIAccessibilityTraits = .none
-    // A shape is an element only once a modifier reaches it, a segmented picker once a label does.
+    // A shape is an element only once a modifier reaches it.
     var latent = false
     var hidden = false
     var modal = false
@@ -74,13 +74,14 @@ internal struct HostedElement {
 
     // The spinner of a `ProgressView()`: an animating indicator.
     func progress(enabled: Bool, in rect: CGRect) {
-        if !enabled { unsupported("a disabled ProgressView") }
-        add(HostedElement(kind: .progress, frame: rect, value: "1", traits: .updatesFrequently))
+        add(HostedElement(kind: .progress, frame: rect, value: "1",
+                          traits: enabled ? .updatesFrequently : [.updatesFrequently, .notEnabled]))
     }
 
-    // What the hosting view lists for a segmented picker is known only where a label is written.
-    func picker(in rect: CGRect) {
-        add(HostedElement(kind: .picker, frame: rect, latent: true))
+    // A segmented picker is one entry here; its control lists the segments.
+    func picker(enabled: Bool, in rect: CGRect) {
+        if !enabled { unsupported("a disabled Picker") }
+        add(HostedElement(kind: .picker, frame: rect))
     }
 
     func container(in rect: CGRect) {
@@ -119,8 +120,7 @@ internal struct HostedElement {
         if listed.count > 1 && (isHeader || listed.contains(where: { $0.kind != .text })) {
             unsupported("a list row of several elements")
         }
-        if listed.contains(where: { [.image, .shape, .progress, .picker, .container].contains($0.kind) })
-            || made.contains(where: { $0.kind == .picker }) {
+        if listed.contains(where: { [.image, .shape, .progress, .picker, .container].contains($0.kind) }) {
             unsupported("a list row holding an image, shape, indicator, picker or container")
         }
         if isHeader && listed.contains(where: { $0.kind != .text }) { unsupported("a list section header of no text") }
@@ -229,7 +229,7 @@ internal struct HostedElement {
             }
         }
         if changes { changed = true }
-        if made.count > 1 && !combines(writes) && made.contains(where: { $0.latent && $0.kind != .picker }) {
+        if made.count > 1 && !combines(writes) && made.contains(where: \.latent) {
             nashiUnimplemented("an accessibility modifier on an empty text beside other content")
         }
         if made.contains(where: { $0.kind == .picker }) && writes.contains(where: { write in
@@ -246,13 +246,9 @@ internal struct HostedElement {
     }
 
     private func apply(_ write: AccessibilityWrite, to made: inout [HostedElement], environment: EnvironmentValues) {
-        let labels = switch write {
-        case .label, .labelResource: true
-        default: false
-        }
         func each(_ change: (inout HostedElement) -> Void) {
             for index in made.indices {
-                if made[index].kind != .picker || labels { made[index].latent = false }
+                made[index].latent = false
                 change(&made[index])
             }
         }
@@ -352,11 +348,8 @@ internal struct HostedElement {
             nashiSetHostedElements(host, nil)
             return
         }
-        let unlabelled = ([elements] + screens + rows.map(\.elements)).joined()
-            .contains { $0.kind == .picker && $0.latent && !$0.hidden }
         // A modal element is listed without its siblings, whatever they are.
-        if let unknown = unknown ?? (unlabelled ? "an unlabelled Picker" : nil),
-           !elements.contains(where: { $0.modal && $0.isListed }) {
+        if let unknown, !elements.contains(where: { $0.modal && $0.isListed }) {
             if changed { nashiUnimplemented("the accessibility elements of \(unknown)") }
             // Only hints and identifiers were written: the tree reads as it does without them.
             nashiSetHostedElements(host, nil)

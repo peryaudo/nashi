@@ -301,7 +301,7 @@ extension Picker: LayoutView {
         let ideal = max(32, (titleWidth + 20).rounded(.up))
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
-            engine.accessibility.picker(in: rect)
+            engine.accessibility.picker(enabled: environment.isEnabled, in: rect)
             let control = UISegmentedControl(frame: .zero)
             let width = options.isEmpty ? 0 : rect.width / CGFloat(options.count)
             let segments = options.indices.map { index in

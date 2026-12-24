@@ -191,8 +191,9 @@ hints and identifiers, which a tree does not.
   content: its elements follow the others on the outer view, each set filtered for modals apart. The navigation bar's
   list of its title is UIKit's and is not on the target.
 - **Picker and ProgressView.** The hosting view lists a `ProgressView()` with value `"1"` and `updatesFrequently`,
-  modified or not, and a segmented `Picker` that has a written label with that label, no trait and the control's frame
-  in the layout. Neither label reaches the segments or the indicator's view (pages 29, 30).
+  adding 256 when disabled, and a segmented `Picker` as one entry with no value or trait, the written label if there is
+  one and the control's frame in the layout, modified or not. Neither label reaches the segments or the indicator's view
+  (pages 29, 30).
 
 The target lists these elements only on a hosting view whose content has one of the modifiers; every other SwiftUI
 screen lists none, as before. `Tests/NashiBuildTests/test_accessibility_modifiers.py` drives pages 2 and 4 to 30 of the
@@ -201,13 +202,10 @@ enabled again, which loses bit 256.
 
 ## Not probed
 
-Each case below ends the process under a client on the target, except as said. Page 29 of the app asks the oracle for
-the first two; the target leaves them out until they are recorded.
+Each case below ends the process under a client on the target, except as said.
 
-- What the hosting view lists for a segmented `Picker` without a written label, in content with a modifier other than
-  `accessibilityIdentifier` or `accessibilityHint` and no modal element listed. With only those two the hosting view
-  lists nothing, as it does without them.
-- The same for a disabled `ProgressView`.
+- A disabled `Picker`, in content with a modifier other than `accessibilityIdentifier` or `accessibilityHint` and no
+  modal element listed. With only those two the hosting view lists nothing, as it does without them.
 - A trait, value or element behavior reaching a `Picker`, and `combine` of a `Picker` or `ProgressView`.
 - `accessibilityElement(children:)` around a color or shape beside other content.
 - A modifier reaching a color or shape beside two or more other elements that it does not cover, or beside an image,
