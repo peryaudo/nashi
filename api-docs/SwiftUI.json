@@ -33439,46 +33439,6 @@
       "compileProbe": "SwiftUI/Canvas/compile_blend_modes"
     },
     {
-      "name": "GraphicsContext.BlendMode.rawValue",
-      "kind": "property",
-      "declaration": "let rawValue: Int",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_blend_modes",
-      "requirementOf": "RawRepresentable",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
-    },
-    {
-      "name": "GraphicsContext.BlendMode.init(rawValue:)",
-      "kind": "init",
-      "declaration": "init(rawValue: Int)",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_blend_modes",
-      "requirementOf": "RawRepresentable",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
-    },
-    {
       "name": "GraphicsContext.ClipOptions",
       "kind": "struct",
       "declaration": "@frozen struct ClipOptions",
@@ -33658,46 +33618,6 @@
       "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions/inverse",
       "area": "SwiftUI/Canvas",
       "compileProbe": "SwiftUI/Canvas/compile_options"
-    },
-    {
-      "name": "GraphicsContext.ClipOptions.rawValue",
-      "kind": "property",
-      "declaration": "let rawValue: Int",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_options",
-      "requirementOf": "RawRepresentable",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
-    },
-    {
-      "name": "GraphicsContext.ClipOptions.init(rawValue:)",
-      "kind": "init",
-      "declaration": "init(rawValue: Int)",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_options",
-      "requirementOf": "OptionSet",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
     },
     {
       "name": "GraphicsContext.GradientOptions",
@@ -33917,46 +33837,6 @@
       "compileProbe": "SwiftUI/Canvas/compile_options"
     },
     {
-      "name": "GraphicsContext.GradientOptions.rawValue",
-      "kind": "property",
-      "declaration": "let rawValue: Int",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_options",
-      "requirementOf": "RawRepresentable",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
-    },
-    {
-      "name": "GraphicsContext.GradientOptions.init(rawValue:)",
-      "kind": "init",
-      "declaration": "init(rawValue: Int)",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_options",
-      "requirementOf": "OptionSet",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
-    },
-    {
       "name": "GraphicsContext.FilterOptions",
       "kind": "struct",
       "declaration": "@frozen struct FilterOptions",
@@ -34136,46 +34016,6 @@
       "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions/linearcolor",
       "area": "SwiftUI/Canvas",
       "compileProbe": "SwiftUI/Canvas/compile_options"
-    },
-    {
-      "name": "GraphicsContext.FilterOptions.rawValue",
-      "kind": "property",
-      "declaration": "let rawValue: Int",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_options",
-      "requirementOf": "RawRepresentable",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
-    },
-    {
-      "name": "GraphicsContext.FilterOptions.init(rawValue:)",
-      "kind": "init",
-      "declaration": "init(rawValue: Int)",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_options",
-      "requirementOf": "OptionSet",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
     },
     {
       "name": "GraphicsContext.BlurOptions",
@@ -34375,46 +34215,6 @@
       "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions/dithersresult",
       "area": "SwiftUI/Canvas",
       "compileProbe": "SwiftUI/Canvas/compile_options"
-    },
-    {
-      "name": "GraphicsContext.BlurOptions.rawValue",
-      "kind": "property",
-      "declaration": "let rawValue: Int",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_options",
-      "requirementOf": "RawRepresentable",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
-    },
-    {
-      "name": "GraphicsContext.BlurOptions.init(rawValue:)",
-      "kind": "init",
-      "declaration": "init(rawValue: Int)",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_options",
-      "requirementOf": "OptionSet",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
     },
     {
       "name": "GraphicsContext.ShadowOptions",
@@ -34650,46 +34450,6 @@
       "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions/disablesgroup",
       "area": "SwiftUI/Canvas",
       "compileProbe": "SwiftUI/Canvas/compile_options"
-    },
-    {
-      "name": "GraphicsContext.ShadowOptions.rawValue",
-      "kind": "property",
-      "declaration": "let rawValue: Int",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_options",
-      "requirementOf": "RawRepresentable",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
-    },
-    {
-      "name": "GraphicsContext.ShadowOptions.init(rawValue:)",
-      "kind": "init",
-      "declaration": "init(rawValue: Int)",
-      "availability": {
-        "iOS": "15.0",
-        "iPadOS": "15.0",
-        "macCatalyst": "15.0",
-        "macOS": "12.0",
-        "tvOS": "15.0",
-        "visionOS": "1.0",
-        "watchOS": "8.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
-      "area": "SwiftUI/Canvas",
-      "compileProbe": "SwiftUI/Canvas/compile_options",
-      "requirementOf": "OptionSet",
-      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
     },
     {
       "name": "Angle",
@@ -35639,6 +35399,246 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/resolve(_:)-28u0d",
       "area": "SwiftUI/GraphicsContext"
+    },
+    {
+      "name": "GraphicsContext.BlendMode.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: Int32",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.BlendMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int32)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/blendmode-swift.struct",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_blend_modes",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.ClipOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt32",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.ClipOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/clipoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "OptionSet",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.GradientOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt32",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.GradientOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/gradientoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "OptionSet",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.FilterOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt32",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.FilterOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/filteroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "OptionSet",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.BlurOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt32",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.BlurOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/bluroptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "OptionSet",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt32",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "RawRepresentable",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
+    },
+    {
+      "name": "GraphicsContext.ShadowOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/graphicscontext/shadowoptions",
+      "area": "SwiftUI/Canvas",
+      "compileProbe": "SwiftUI/Canvas/compile_options",
+      "requirementOf": "OptionSet",
+      "note": "The page lists the conformance but none for this member; the raw type Int is a placeholder that no source gives, for the compile witness to settle."
     }
   ]
 }

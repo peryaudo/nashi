@@ -39,7 +39,7 @@ The largest difference, in levels of 255:
 | `blur_spread` | blurred edge | 68 | 72 | 4 |
 | `conic_sweep` | seam of the sweep | 204 | 236 | 33 |
 | `context_copy_keeps_original` | corner of two fills | 211 | 192 | 19 |
-| `filter_later_drawing_order` | blurred edge | 20 | 25 | 5 |
+| `filter_later_drawing_order` | fringe of an opaque blur, black in the recording | 0 | 255 (blue) | 255 |
 | `image_at_anchor_points` | between two colors of an image | 62 | 27 | 35 |
 | `image_shading_assigned` | gradient | 68 | 71 | 3 |
 | `layer_filter_as_whole` | edge of a shape over a shadow | 29 | 20 | 9 |
@@ -52,6 +52,9 @@ The largest difference, in levels of 255:
 | `stroke_under_scale` | edge of a line | 208 | 246 | 38 |
 | `style_shading_unit_rectangle` | gradient | 224 | 227 | 3 |
 | `text_at_anchor_points` | edge of a glyph | 66 | 27 | 39 |
+
+In `filter_later_drawing_order` the one pixel is where the blur's alpha all but ends and divides a color of nothing (documented as undefined for input that is not
+opaque); the other cells differ by at most 6 levels. In `shadow_offset_under_transform` the soft shadows under a scale differ by at most 18 levels.
 
 ## Members of other areas
 

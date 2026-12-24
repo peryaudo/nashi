@@ -112,6 +112,20 @@ private func write(_ pixels: Pixels, to context: CGContext) {
         return read(context, pixelBounds)
     }
 
+    /// The bounds, in the canvas' coordinates, of the pixels of the whole layer that hold anything.
+    func bounds(of pixels: Pixels) -> CGRect {
+        var left = width, top = height, right = 0, bottom = 0
+        for row in 0..<height {
+            for column in 0..<width where pixels.data[(row * width + column) * 4 + 3] > 0 {
+                (left, right) = (min(left, column), max(right, column + 1))
+                (top, bottom) = (min(top, row), max(bottom, row + 1))
+            }
+        }
+        guard left < right else { return .null }
+        return CGRect(x: CGFloat(left) / scale, y: CGFloat(top) / scale,
+                      width: CGFloat(right - left) / scale, height: CGFloat(bottom - top) / scale)
+    }
+
     /// A bitmap of `region` that draws in user space.
     func drawingContext(_ device: CGAffineTransform, region: PixelRect) -> CGContext? {
         guard let context = bitmap(region.width, region.height) else { return nil }
@@ -225,6 +239,12 @@ internal struct CanvasFilter {
     let transform: CGAffineTransform
 }
 
+/// One of the layers a filtered drawing is made of, and how it lies on those below.
+private struct FilteredLayer {
+    let pixels: Pixels
+    let mode: GraphicsContext.BlendMode
+}
+
 /// What a copy of a context has of its own.
 @usableFromInline internal struct CanvasState {
     var environment: EnvironmentValues
@@ -236,7 +256,6 @@ internal struct CanvasFilter {
     var mask: [UInt8]?
     /// The bounds of the clips, in the canvas' coordinates.
     var clipBounds: CGRect
-    var clipBoundsKnown = true
 
     init(environment: EnvironmentValues, bounds: CGRect) {
         self.environment = environment
@@ -451,25 +470,23 @@ extension GraphicsContext {
         return found
     }
 
-    /// How many pixels a standard deviation of a filter's `radius` is, under the current transform.
-    private func deviation(_ radius: CGFloat, _ filter: CanvasFilter) -> Double {
-        guard radius > 0 else { return 0 }
-        let t = state.transform
-        // Only a turn or a mirroring leaves the radius as it is; what a scale does to it is not known.
-        guard abs(t.a * t.a + t.b * t.b - 1) < 1e-9, abs(t.c * t.c + t.d * t.d - 1) < 1e-9,
-              abs(t.a * t.c + t.b * t.d) < 1e-9, radius * surface.scale <= 1024 else {
+    /// The standard deviations in pixels, across and down, of a filter's `radius` under the transform
+    /// the filter was added under.
+    private func deviations(_ radius: CGFloat, _ filter: CanvasFilter) -> (x: Double, y: Double) {
+        guard radius > 0 else { return (0, 0) }
+        let t = filter.transform
+        let x = radius * surface.scale * hypot(t.a, t.c), y = radius * surface.scale * hypot(t.b, t.d)
+        // A shear, or unequal scales that are then turned, would blur along other axes than these.
+        guard t.isFinite, abs(t.a * t.b + t.c * t.d) <= 1e-9 * hypot(t.a, t.c) * hypot(t.b, t.d), x <= 1024, y <= 1024 else {
             nashiUnimplemented("GraphicsContext.addFilter(_:options:)")
         }
-        return Double(radius * surface.scale)
+        return (Double(x), Double(y))
     }
 
+    /// A shadow's offset in pixels, by the transform the shadow was added under.
     private func shadowOffset(_ offset: CGSize, _ filter: CanvasFilter) -> (x: Int, y: Int) {
         guard offset != .zero else { return (0, 0) }
-        let t = state.transform, added = filter.transform
-        // Which of the two transforms the offset follows is not known.
-        guard (t.a, t.b, t.c, t.d) == (added.a, added.b, added.c, added.d) else {
-            nashiUnimplemented("GraphicsContext.addFilter(_:options:)")
-        }
+        let t = filter.transform
         let x = ((offset.width * t.a + offset.height * t.c) * surface.scale).rounded()
         let y = ((offset.width * t.b + offset.height * t.d) * surface.scale).rounded()
         guard abs(x) <= 4096, abs(y) <= 4096 else { nashiUnimplemented("GraphicsContext.addFilter(_:options:)") }
@@ -477,76 +494,87 @@ extension GraphicsContext {
     }
 
     private func reach(_ filter: CanvasFilter) -> Int {
+        func spread(_ radius: CGFloat) -> Int {
+            let sigma = deviations(radius, filter)
+            return Int((3 * max(sigma.x, sigma.y)).rounded(.up))
+        }
         switch filter.filter.kind {
         case let .blur(radius, _):
-            return Int((3 * deviation(radius, filter)).rounded(.up))
+            return spread(radius)
         case let .shadow(_, radius, offset, _, _):
             let moved = shadowOffset(offset, filter)
-            return Int((3 * deviation(radius, filter)).rounded(.up)) + max(abs(moved.x), abs(moved.y))
+            return spread(radius) + max(abs(moved.x), abs(moved.y))
         }
     }
 
-    /// The layers one filtered layer becomes, bottom first; a shadow not grouped with its object stays apart.
-    private func apply(_ filter: CanvasFilter, to source: Pixels, paintAlpha: Double) -> [Pixels] {
-        let (width, height) = (source.rect.width, source.rect.height)
+    /// The layers that filtered layers of one object become, bottom first. A blur takes each by itself,
+    /// a shadow takes them as one object.
+    private func apply(_ filter: CanvasFilter, to layers: [FilteredLayer], paintAlpha: Double) -> [FilteredLayer] {
         switch filter.filter.kind {
         case let .blur(radius, opaque):
-            var result = source
-            let sigma = deviation(radius, filter)
-            for channel in 0..<4 {
-                let plane = blurred((0..<source.rect.count).map { Float(source.data[$0 * 4 + channel]) }, width, height, sigma: sigma)
-                for index in 0..<source.rect.count { result.data[index * 4 + channel] = UInt8(min(255, max(0, plane[index].rounded()))) }
-            }
-            guard opaque else { return [result] }
-            for index in 0..<source.rect.count {
-                let a = Int(result.data[index * 4 + 3])
-                guard a > 0 else { continue }
-                for channel in 0..<3 {
-                    result.data[index * 4 + channel] = UInt8(min(255, (Int(result.data[index * 4 + channel]) * 255 + a / 2) / a))
-                }
-                result.data[index * 4 + 3] = 255
-            }
-            return [result]
+            return layers.map { FilteredLayer(pixels: blur($0.pixels, radius, opaque, filter), mode: $0.mode) }
         case let .shadow(color, radius, offset, mode, options):
-            var mask = (0..<source.rect.count).map { Float(source.data[$0 * 4 + 3]) }
-            if options.contains(.invertsAlpha) {
-                let full = Float(paintAlpha * 255)
-                mask = mask.map { max(0, full - $0) }
-            }
-            mask = blurred(mask, width, height, sigma: deviation(radius, filter))
-            let moved = shadowOffset(offset, filter)
-            let tint = components(color, state.environment)
-            var shadow = Pixels(source.rect)
-            for row in 0..<height {
-                for column in 0..<width {
-                    let x = column - moved.x, y = row - moved.y
-                    // Beyond the region the mask goes on as at its edge.
-                    let alpha = Double(mask[min(height - 1, max(0, y)) * width + min(width - 1, max(0, x))]) * tint.w
-                    let index = (row * width + column) * 4
-                    for channel in 0..<3 { shadow.data[index + channel] = UInt8((alpha * tint[channel]).rounded()) }
-                    shadow.data[index + 3] = UInt8(alpha.rounded())
-                }
-            }
-            if options.contains(.shadowOnly) { return [merged([(shadow, mode)])] }
-            let above = options.contains(.shadowAbove)
-            if options.contains(.disablesGroup) {
-                // Composited apart, each takes the context's mode and opacity by itself.
-                guard mode == .normal else { nashiUnimplemented("GraphicsContext.ShadowOptions.disablesGroup") }
-                return above ? [source, shadow] : [shadow, source]
-            }
-            return [merged(above ? [(source, .normal), (shadow, mode)] : [(shadow, mode), (source, .normal)])]
+            let object = FilteredLayer(pixels: layers.count == 1 ? layers[0].pixels : merged(layers), mode: .normal)
+            let shadow = FilteredLayer(pixels: shadow(of: object.pixels, color, radius, offset, options, filter, paintAlpha: paintAlpha), mode: mode)
+            if options.contains(.shadowOnly) { return [shadow] }
+            return options.contains(.shadowAbove) ? [object, shadow] : [shadow, object]
         }
+    }
+
+    private func blur(_ source: Pixels, _ radius: CGFloat, _ opaque: Bool, _ filter: CanvasFilter) -> Pixels {
+        let (width, height) = (source.rect.width, source.rect.height)
+        var result = source
+        let sigma = deviations(radius, filter)
+        for channel in 0..<4 {
+            let plane = blurred((0..<source.rect.count).map { Float(source.data[$0 * 4 + channel]) }, width, height, sigma: sigma)
+            for index in 0..<source.rect.count { result.data[index * 4 + channel] = UInt8(min(255, max(0, plane[index].rounded()))) }
+        }
+        guard opaque else { return result }
+        for index in 0..<source.rect.count {
+            let a = Int(result.data[index * 4 + 3])
+            guard a > 0 else { continue }
+            for channel in 0..<3 {
+                result.data[index * 4 + channel] = UInt8(min(255, (Int(result.data[index * 4 + channel]) * 255 + a / 2) / a))
+            }
+            result.data[index * 4 + 3] = 255
+        }
+        return result
+    }
+
+    private func shadow(of source: Pixels, _ color: Color, _ radius: CGFloat, _ offset: CGSize, _ options: ShadowOptions,
+                        _ filter: CanvasFilter, paintAlpha: Double) -> Pixels {
+        let (width, height) = (source.rect.width, source.rect.height)
+        var mask = (0..<source.rect.count).map { Float(source.data[$0 * 4 + 3]) }
+        if options.contains(.invertsAlpha) {
+            let full = Float(paintAlpha * 255)
+            mask = mask.map { max(0, full - $0) }
+        }
+        mask = blurred(mask, width, height, sigma: deviations(radius, filter))
+        let moved = shadowOffset(offset, filter)
+        let tint = components(color, state.environment)
+        var shadow = Pixels(source.rect)
+        for row in 0..<height {
+            for column in 0..<width {
+                let x = column - moved.x, y = row - moved.y
+                // Beyond the region the mask goes on as at its edge.
+                let alpha = Double(mask[min(height - 1, max(0, y)) * width + min(width - 1, max(0, x))]) * tint.w
+                let index = (row * width + column) * 4
+                for channel in 0..<3 { shadow.data[index + channel] = UInt8((alpha * tint[channel]).rounded()) }
+                shadow.data[index + 3] = UInt8(alpha.rounded())
+            }
+        }
+        return shadow
     }
 
     /// Layers of one rectangle composited onto a transparent one, in order.
-    private func merged(_ layers: [(Pixels, BlendMode)]) -> Pixels {
-        let rect = layers[0].0.rect
-        guard let context = bitmap(rect.width, rect.height) else { return layers[0].0 }
-        for (layer, mode) in layers {
+    private func merged(_ layers: [FilteredLayer]) -> Pixels {
+        let rect = layers[0].pixels.rect
+        guard let context = bitmap(rect.width, rect.height) else { return layers[0].pixels }
+        for layer in layers {
             guard let source = bitmap(rect.width, rect.height) else { continue }
-            write(layer, to: source)
+            write(layer.pixels, to: source)
             guard let image = source.makeImage() else { nashiUnimplemented("GraphicsContext") }
-            context.setBlendMode(mode.cgBlendMode)
+            context.setBlendMode(layer.mode.cgBlendMode)
             context.draw(image, in: CGRect(x: 0, y: 0, width: rect.width, height: rect.height))
         }
         return read(context, rect)
@@ -578,9 +606,20 @@ extension GraphicsContext {
         for index in 0..<paint.rect.count {
             for channel in 0..<4 { drawn.data[index * 4 + channel] = product(drawn.data[index * 4 + channel], coverage[index]) }
         }
-        var layers = [drawn]
-        for filter in state.filters { layers = layers.flatMap { apply(filter, to: $0, paintAlpha: paintAlpha) } }
-        for layer in layers { surface.composite(layer, coverage: clip, mode: mode, alpha: opacity) }
+        // The filter added last acts first (SwiftUI/Canvas/filter_later_drawing_order).
+        var layers = [FilteredLayer(pixels: drawn, mode: .normal)]
+        var apart = false
+        for filter in state.filters.reversed() {
+            layers = apply(filter, to: layers, paintAlpha: paintAlpha)
+            if case let .shadow(_, _, _, shadowMode, options) = filter.filter.kind, options.contains(.disablesGroup) {
+                // Composited apart, each takes the context's mode and opacity by itself.
+                guard shadowMode == .normal else { nashiUnimplemented("GraphicsContext.ShadowOptions.disablesGroup") }
+                apart = true
+            }
+        }
+        for layer in apart ? layers.map(\.pixels) : [merged(layers)] {
+            surface.composite(layer, coverage: clip, mode: mode, alpha: opacity)
+        }
     }
 
     @MainActor internal func draw(_ path: Path, _ operation: ShapeOperation, _ shading: Shading) {
@@ -683,15 +722,17 @@ extension GraphicsContext.BlendMode {
 
 /// Three box blurs, which approximate a Gaussian of this deviation in pixels
 /// (https://www.w3.org/TR/SVG11/filters.html#feGaussianBlurElement); the edges are held beyond.
-private func blurred(_ plane: [Float], _ width: Int, _ height: Int, sigma: Double) -> [Float] {
-    let size = Int((sigma * 3 * (2 * Double.pi).squareRoot() / 4 + 0.5).rounded(.down))
-    guard size > 1 else { return plane }
-    let half = size / 2
-    // Each box as the distances it reaches back and ahead.
-    let boxes = size % 2 == 1 ? [(half, half), (half, half), (half, half)] : [(half, half - 1), (half - 1, half), (half, half)]
+private func blurred(_ plane: [Float], _ width: Int, _ height: Int, sigma: (x: Double, y: Double)) -> [Float] {
+    // Each box as the distances it reaches back and ahead; none for a deviation too small to spread.
+    func boxes(_ sigma: Double) -> [(Int, Int)] {
+        let size = Int((sigma * 3 * (2 * Double.pi).squareRoot() / 4 + 0.5).rounded(.down))
+        guard size > 1 else { return [] }
+        let half = size / 2
+        return size % 2 == 1 ? [(half, half), (half, half), (half, half)] : [(half, half - 1), (half - 1, half), (half, half)]
+    }
     var result = plane
     var line = [Float]()
-    func pass(start: Int, step: Int, count: Int) {
+    func pass(_ boxes: [(Int, Int)], start: Int, step: Int, count: Int) {
         for (back, ahead) in boxes {
             line = (0..<count).map { result[start + $0 * step] }
             func value(_ index: Int) -> Float { line[min(count - 1, max(0, index))] }
@@ -704,7 +745,8 @@ private func blurred(_ plane: [Float], _ width: Int, _ height: Int, sigma: Doubl
             }
         }
     }
-    for row in 0..<height { pass(start: row * width, step: 1, count: width) }
-    for column in 0..<width { pass(start: column, step: width, count: height) }
+    let across = boxes(sigma.x), down = boxes(sigma.y)
+    for row in 0..<height { pass(across, start: row * width, step: 1, count: width) }
+    for column in 0..<width { pass(down, start: column, step: width, count: height) }
     return result
 }

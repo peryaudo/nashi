@@ -85,8 +85,6 @@ extension Canvas: LayoutView {
         set { state.transform = newValue }
     }
     public var clipBoundingRect: CGRect {
-        // A layer's mask has no path to take bounds from.
-        guard state.clipBoundsKnown else { nashiUnimplemented("GraphicsContext.clipBoundingRect") }
         guard !state.clipBounds.isNull else { return .null }
         guard state.transform.isInvertible else { nashiUnimplemented("GraphicsContext.clipBoundingRect") }
         return state.clipBounds.applying(state.transform.inverted())
@@ -117,8 +115,9 @@ extension Canvas: LayoutView {
             let value = UInt8((Double(pixels.data[index * 4 + 3]) * factor).rounded())
             mask[index] = inverse ? 255 - value : value
         }
+        // The bounds narrow to what the layer drew into; an inverted mask leaves them.
+        if !inverse { state.clipBounds = state.clipBounds.intersection(layer.surface.bounds(of: pixels)) }
         state.clip(with: mask)
-        state.clipBoundsKnown = false
     }
     public mutating func addFilter(_ filter: GraphicsContext.Filter, options: GraphicsContext.FilterOptions = GraphicsContext.FilterOptions()) {
         guard options.rawValue == 0 else { nashiUnimplemented("GraphicsContext.addFilter(_:options:)") }
@@ -129,7 +128,6 @@ extension Canvas: LayoutView {
         var layer = GraphicsContext(surface: CanvasSurface(size: surface.size, scale: surface.scale), environment: state.environment)
         layer.state.transform = state.transform
         layer.state.clipBounds = state.clipBounds
-        layer.state.clipBoundsKnown = state.clipBoundsKnown
         return layer
     }
     public func drawLayer(content: (inout GraphicsContext) throws -> Void) rethrows {
@@ -284,8 +282,8 @@ extension Canvas: LayoutView {
     }
 
     @frozen public struct BlendMode: BitwiseCopyable, Equatable, RawRepresentable, Sendable {
-        public let rawValue: Int
-        public init(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int32
+        public init(rawValue: Int32) { self.rawValue = rawValue }
         public static var normal: GraphicsContext.BlendMode { BlendMode(rawValue: 0) }
         public static var darken: GraphicsContext.BlendMode { BlendMode(rawValue: 4) }
         public static var multiply: GraphicsContext.BlendMode { BlendMode(rawValue: 1) }
@@ -317,35 +315,35 @@ extension Canvas: LayoutView {
     }
 
     @frozen public struct ClipOptions: BitwiseCopyable, OptionSet, Sendable {
-        public let rawValue: Int
-        public init(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: UInt32
+        public init(rawValue: UInt32) { self.rawValue = rawValue }
         public static var inverse: GraphicsContext.ClipOptions { ClipOptions(rawValue: 1) }
     }
 
     @frozen public struct GradientOptions: BitwiseCopyable, OptionSet, Sendable {
-        public let rawValue: Int
-        public init(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: UInt32
+        public init(rawValue: UInt32) { self.rawValue = rawValue }
         public static var `repeat`: GraphicsContext.GradientOptions { GradientOptions(rawValue: 1) }
         public static var mirror: GraphicsContext.GradientOptions { GradientOptions(rawValue: 2) }
         public static var linearColor: GraphicsContext.GradientOptions { GradientOptions(rawValue: 4) }
     }
 
     @frozen public struct FilterOptions: BitwiseCopyable, OptionSet, Sendable {
-        public let rawValue: Int
-        public init(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: UInt32
+        public init(rawValue: UInt32) { self.rawValue = rawValue }
         public static var linearColor: GraphicsContext.FilterOptions { FilterOptions(rawValue: 1) }
     }
 
     @frozen public struct BlurOptions: BitwiseCopyable, OptionSet, Sendable {
-        public let rawValue: Int
-        public init(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: UInt32
+        public init(rawValue: UInt32) { self.rawValue = rawValue }
         public static var opaque: GraphicsContext.BlurOptions { BlurOptions(rawValue: 1) }
         public static var dithersResult: GraphicsContext.BlurOptions { BlurOptions(rawValue: 2) }
     }
 
     @frozen public struct ShadowOptions: BitwiseCopyable, OptionSet, Sendable {
-        public let rawValue: Int
-        public init(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: UInt32
+        public init(rawValue: UInt32) { self.rawValue = rawValue }
         public static var shadowAbove: GraphicsContext.ShadowOptions { ShadowOptions(rawValue: 1) }
         public static var shadowOnly: GraphicsContext.ShadowOptions { ShadowOptions(rawValue: 2) }
         public static var invertsAlpha: GraphicsContext.ShadowOptions { ShadowOptions(rawValue: 4) }

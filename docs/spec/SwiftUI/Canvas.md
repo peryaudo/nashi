@@ -120,11 +120,12 @@ Probe names are those of `SwiftUI/Canvas`.
 - O3 (E4). Where nothing is drawn the views behind show, with `opaque` true as with false (`background_where_empty`).
 - O4 (E5). The renderer runs once at first, again when the body passes a new closure or size, and again when an observed property it read changes, without the body.
   A change of a property nobody read runs neither (`renders_after_captured_change`, `renders_after_change_read_inside`).
-- O5 (E6). `.color` shadings of sRGB and sRGBLinear components are those colors. A Display P3 shading gives the pixels of the same numbers taken as linear sRGB
-  (`color_shading_spaces`, one input). `.foreground` is the environment's foreground style, not the tint, except in a button's label, where `.color(.primary)` stays the
-  label color (`color_shading_semantic`, `foreground_shading`).
+- O5 (E6). `.color` shadings of sRGB and sRGBLinear components are those colors. The components of a Display P3 shading are taken as linear sRGB ones, with no change of
+  gamut, while a Display P3 `Color` given to `.color(_:)` is converted (`color_shading_spaces`). `.foreground` is the environment's foreground style, not the tint,
+  except in a button's label, where `.color(.primary)` stays the label color (`color_shading_semantic`, `foreground_shading`).
 - O6 (E7). A gradient given to `style` has its unit points in the path's bounding rectangle, not the clip's or the canvas', and mixes colors as a gradient on a shape
-  does (`style_shading_unit_rectangle`). The secondary level under a foreground color is that color at half opacity (`style_shading_hierarchical`).
+  does (`style_shading_unit_rectangle`). The secondary level under a foreground color is that color at half its opacity, in both styles
+  (`style_shading_hierarchical`). `style_shading_lower_levels` records the levels below, which the target does not declare.
 - O7 (E8, E9). A shading gradient mixes in encoded sRGB, holds its end colors outside its range, and takes `repeat`, `mirror` (which wins) and `linearColor` as D12 says.
   The conic sweep turns clockwise on the screen from `angle`. Its geometry is in the user space current at the drawing (`linear_outside_range`,
   `linear_repeat_and_mirror`, `radial_radii`, `conic_sweep`, `gradient_across_transform`).
@@ -137,8 +138,9 @@ Probe names are those of `SwiftUI/Canvas`.
 - O11 (E15). Blend modes combine with what the canvas holds, not with the views behind it (`blend_over_opaque`, `blend_over_half_transparent`,
   `blend_against_views_behind`).
 - O12 (E16, E17). With no clip `clipBoundingRect` is the canvas' bounds; disjoint clips give the null rectangle; an inverse clip does not change it; a path's clip gives its
-  bounding rectangle. A clip keeps the transform of the time it was set (`clip_bounding_rect`, `clip_time_transform`, `clip_inverse_and_style`). `clipToLayer`
-  masks with the layer's alpha times `opacity`, inverted on `inverse` (`clip_to_layer_mask`).
+  bounding rectangle. A clip keeps the transform of the time it was set. `clipToLayer` masks with the layer's alpha times `opacity`, inverted on `inverse`; without
+  `inverse` it narrows the bounds to what its layer drew, a faint drawing as an opaque one and nothing to the null rectangle (`clip_bounding_rect`,
+  `clip_time_transform`, `clip_inverse_and_style`, `clip_to_layer_mask`).
 - O13 (E18). A resolved image's size is the image's in points and its baseline the height; only a template has a shading. Drawing into a rectangle stretches the image,
   resizable or not; `anchor` places that unit point of the image at the point. A shading colors an image by its alpha (`resolved_image_values`,
   `image_into_rectangle`, `image_at_anchor_points`, `image_shading_assigned`).
@@ -147,36 +149,35 @@ Probe names are those of `SwiftUI/Canvas`.
   `text_into_rectangle`, `text_at_anchor_points`, `text_color_and_shading`, `text_takes_canvas_font`).
 - O15 (E21, E22). A shadow's standard deviation is its `radius`, as a blur's is (`shadow_falloff`, `blur_spread`). An opaque blur of an opaque fill is solid past
   its edge.
-- O16 (E23). A shadow's offset is in user space: scales and turns move it (`shadow_offset_under_transform`).
-- O17 (shadow options). `shadowAbove`, `shadowOnly` and `disablesGroup` are as D25 says. Under `invertsAlpha` the shadow of a color of alpha a has, before the shadow
-  color's alpha, a less what the object covers there (`shadow_option_members`).
-- O18 (E24, E25). The raw values: blend modes as `CGBlendMode`'s; `inverse` 1; `repeat` 1, `mirror` 2, `linearColor` 4; filter `linearColor` 1; `opaque` 1,
-  `dithersResult` 2; `shadowAbove` 1, `shadowOnly` 2, `invertsAlpha` 4, `disablesGroup` 8. `BlendMode.init(rawValue:)` takes any number and does not fail. `Angle`
-  converts by π/180, `init()` is `zero`, `<` compares radians (`raw_values_of_members`, `compile_blend_modes`).
-
-E20, the order of two filters, stays open: `filter_later_drawing_order` samples where both orders give the same.
+- O16 (E23). A filter takes the transform that is current at `addFilter`, whatever the transform of the drawing: a shadow's offset is in that user space, and a
+  radius is scaled by it, across and down by the scales of those axes (`shadow_offset_under_transform`).
+- O17 (shadow options). `shadowAbove`, `shadowOnly` and `disablesGroup` are as D25 says. Under `invertsAlpha` the shadow has, before the shadow color's alpha, the
+  alpha of a color shading less what the object covers there; for a gradient or an image it has 1 less the object's alpha (`shadow_option_members`).
+- O18 (E24, E25). The raw values: blend modes as `CGBlendMode`'s, of type `Int32`; `inverse` 1; `repeat` 1, `mirror` 2, `linearColor` 4; filter `linearColor` 1;
+  `opaque` 1, `dithersResult` 2; `shadowAbove` 1, `shadowOnly` 2, `invertsAlpha` 4, `disablesGroup` 8, the options' of type `UInt32`. `BlendMode.init(rawValue:)` takes
+  any number and does not fail. `Angle` converts by π/180, `init()` is `zero`, `<` compares radians (`raw_values_of_members`, `compile_blend_modes`).
+- O19 (E20). The filter added last acts first: a blur added before a shadow takes the object and its shadow each by itself (`filter_later_drawing_order`, its
+  opaque blurs).
+- O20. A right-to-left layout does not mirror the canvas' coordinates or its drawing (`origin_and_axis`).
 
 ## Drawing
 
-The canvas is one bitmap of the frame's pixels. Each operation makes its coverage and its colors over the pixels it can reach, passes them through the filters in the order
-they were added, and composites them with the clip's mask, the opacity and the blend mode; without filters the mode acts only where the object covers. A blur is three box
-blurs, which approximate the Gaussian. A turned or mirrored context keeps a filter's radius.
+The canvas is one bitmap of the frame's pixels. Each operation makes its coverage and its colors over the pixels it can reach, passes them through the filters, the last added
+first, and composites them with the clip's mask, the opacity and the blend mode; without filters the mode acts only where the object covers. A blur is three box
+blurs, which approximate the Gaussian.
 
 ## Not probed
 
 Each of these takes what is named here, or traps with the member's name.
 
 - Accessibility of a canvas (D3): none is made. `rendersAsynchronously` draws at once.
-- A right-to-left layout: the canvas is not mirrored. A canvas with a mirrored right-to-left recording would settle it.
-- The order of two filters (E20): the order of addition. A shadow of radius 0 with an opaque blur, sampled at the shadow, in both orders would settle it.
 - Gradient colors of unequal alpha: mixed premultiplied.
-- Display P3 shadings (O5): more inputs, with components that differ and with `white`, would settle the rule.
-- The secondary level in the dark style and deeper levels; levels under a gradient trap.
-- A filter's radius under a scale or shear, a shadow's offset where the transform changed between `addFilter` and the drawing, `FilterOptions.linearColor`,
-  `BlurOptions.dithersResult`, `disablesGroup` with a mode other than normal: trap.
-- `clipBoundingRect` after `clipToLayer`, the baseline of a symbol image, `draw(_:in:style:)` of an image without antialiasing, the color modes other than
-  `nonLinear`: trap.
-- The raw type of `BlendMode` and the option sets: `Int`, which no source gives.
+- A second shadow takes the layers before it as one object.
+- `clipBoundingRect` after a mask that covers parts of pixels only: the bounds of the pixels it touches.
+- Levels below the secondary of a color, and levels under a gradient: trap.
+- A filter's radius under a shear, or under unequal scales that are turned; `FilterOptions.linearColor`, `BlurOptions.dithersResult`, `disablesGroup` with a mode other
+  than normal: trap.
+- The baseline of a symbol image, `draw(_:in:style:)` of an image without antialiasing, the color modes other than `nonLinear`: trap.
 
 ## Unspecified: confirm with a probe
 
