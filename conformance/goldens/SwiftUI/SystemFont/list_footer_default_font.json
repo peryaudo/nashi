@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/SystemFont/list_footer_default_font",
+  "records": [
+    {
+      "key": "insetGroupedFrames",
+      "kind": "geometry",
+      "value": {
+        "body": [32.0, 112.833333, 145.0, 20.333333],
+        "footer": [32.0, 261.0, 115.333333, 15.666667],
+        "footnote": [32.0, 167.166667, 115.333333, 15.666667],
+        "subheadline": [32.0, 218.0, 130.666667, 18.0]
+      }
+    },
+    {
+      "key": "insetGroupedInkbody",
+      "kind": "geometry",
+      "value": [33.0, 116.666667, 142.666667, 16.0]
+    },
+    {
+      "key": "insetGroupedInkfootnote",
+      "kind": "geometry",
+      "value": [32.666667, 170.0, 113.333333, 12.333333]
+    },
+    {
+      "key": "insetGroupedInksubheadline",
+      "kind": "geometry",
+      "value": [32.666667, 221.333333, 128.666667, 14.0]
+    },
+    {
+      "key": "insetGroupedInkfooter",
+      "kind": "geometry",
+      "value": [32.666667, 263.666667, 113.333333, 12.0]
+    },
+    {
+      "key": "plainFrames",
+      "kind": "geometry",
+      "value": {
+        "body": [16.0, 77.833333, 145.0, 20.333333],
+        "footer": [16.0, 233.833333, 145.0, 20.333333],
+        "footnote": [16.0, 132.166667, 115.333333, 15.666667],
+        "subheadline": [16.0, 183.0, 130.666667, 18.0]
+      }
+    },
+    {
+      "key": "plainInkbody",
+      "kind": "geometry",
+      "value": [17.0, 81.666667, 142.666667, 16.0]
+    },
+    {
+      "key": "plainInkfootnote",
+      "kind": "geometry",
+      "value": [16.666667, 135.0, 113.333333, 12.333333]
+    },
+    {
+      "key": "plainInksubheadline",
+      "kind": "geometry",
+      "value": [16.666667, 186.333333, 128.666667, 14.0]
+    },
+    {
+      "key": "plainInkfooter",
+      "kind": "geometry",
+      "value": [17.0, 237.666667, 142.666667, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f25ad6f4d87ef19b2495287fa32d35d2aef8c818021b23ad1db2b083b84f10b"
+}
