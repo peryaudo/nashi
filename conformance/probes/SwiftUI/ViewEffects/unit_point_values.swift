@@ -76,6 +76,6 @@ func probe_SwiftUI_ViewEffects_unit_point_values(_ r: Recorder) {
     let points: [UnitPoint] = [.init(), .zero, .center, .leading, .trailing, .top, .bottom, .topLeading, .topTrailing,
                                .bottomLeading, .bottomTrailing, UnitPoint(x: -0.5, y: 2)]
     r.record("points", points.map { [Double($0.x), Double($0.y)] })
-    r.record("equal", [UnitPoint.zero == .topLeading, .center == UnitPoint(x: 0.5, y: 0.5), .top == .bottom])
+    r.record("equal", [UnitPoint.zero == .topLeading, .center == UnitPoint(x: 0.5, y: 0.5), UnitPoint.top == .bottom])
     r.record("set", Set(points).count)
 }

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import CoreText
 import Foundation
 import UIKit
 import SwiftUI

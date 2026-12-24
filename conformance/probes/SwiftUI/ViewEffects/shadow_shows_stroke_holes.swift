@@ -113,7 +113,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journ
 
 @MainActor
 func probe_SwiftUI_ViewEffects_shadow_shows_stroke_holes(_ r: Recorder) {
-    observe(r, Rectangle().stroke(paint(0.2, 0.6, 0.4), lineWidth: 10).frame(width: 80, height: 80)
+    observe(r, Rectangle().stroke(paint(0.2, 0.6, 0.4), style: StrokeStyle(lineWidth: 10)).frame(width: 80, height: 80)
         .shadow(color: paint(0.6, 0.1, 0.5), radius: 0, x: 30, y: 30)
         .measured("ring").padding(.leading, 80).padding(.top, 100),
         points: [(80, 100), (120, 140), (110, 130), (150, 170), (190, 160), (140, 160), (160, 110)])

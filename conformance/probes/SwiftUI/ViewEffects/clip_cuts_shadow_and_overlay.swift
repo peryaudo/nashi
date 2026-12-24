@@ -116,11 +116,11 @@ func probe_SwiftUI_ViewEffects_clip_cuts_shadow_and_overlay(_ r: Recorder) {
     observe(r, ZStack(alignment: .topLeading) {
         box(paint(0.2, 0.6, 0.4), 60, 40)
             .shadow(color: paint(0.6, 0.1, 0.5), radius: 0, x: 20, y: 0)
-            .overlay(alignment: .bottom) { box(paint(0.9, 0.6, 0.1), 20, 20).offset(y: 10) }
+            .overlay(box(paint(0.9, 0.6, 0.1), 20, 20).offset(y: 10), alignment: .bottom)
             .clipped().measured("inside").padding(.leading, 60).padding(.top, 100)
         box(paint(0.2, 0.6, 0.4), 60, 40).clipped()
             .shadow(color: paint(0.6, 0.1, 0.5), radius: 0, x: 20, y: 0)
-            .overlay(alignment: .bottom) { box(paint(0.9, 0.6, 0.1), 20, 20).offset(y: 10) }
+            .overlay(box(paint(0.9, 0.6, 0.1), 20, 20).offset(y: 10), alignment: .bottom)
             .measured("outside").padding(.leading, 60).padding(.top, 220)
         box(paint(0.2, 0.6, 0.4), 60, 40)
             .shadow(color: paint(0.6, 0.1, 0.5), radius: 0, x: 20, y: 0)
