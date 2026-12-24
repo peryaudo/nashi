@@ -71,6 +71,11 @@
       "value": [25.0, 5.0, 60.0, 30.0]
     },
     {
+      "key": "layer_diamondMask",
+      "kind": "value",
+      "value": [20.200001, 10.6, 41.299999, 33.700005]
+    },
+    {
       "key": "layer_empty",
       "kind": "value",
       "value": ["+Infinity", "+Infinity", 0.0, 0.0]
@@ -84,6 +89,26 @@
       "key": "layer_faint",
       "kind": "value",
       "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "layer_fraction",
+      "kind": "value",
+      "value": [10.1, 20.450001, 30.4, 40.200001]
+    },
+    {
+      "key": "layer_fractionFaint",
+      "kind": "value",
+      "value": [10.1, 20.450001, 30.4, 40.200001]
+    },
+    {
+      "key": "layer_fractionPath",
+      "kind": "value",
+      "value": [10.1, 20.450001, 30.4, 40.200001]
+    },
+    {
+      "key": "layer_fractionScaled",
+      "kind": "value",
+      "value": [10.1, 20.450001, 30.4, 23.028259]
     },
     {
       "key": "layer_inverse",
@@ -101,6 +126,16 @@
       "value": [100.0, 100.0]
     },
     {
+      "key": "layer_strokedBox",
+      "kind": "value",
+      "value": [8.450001, 18.800001, 33.700001, 43.5]
+    },
+    {
+      "key": "layer_strokedSlant",
+      "kind": "value",
+      "value": [11.7, 22.1, 47.5, 47.700005]
+    },
+    {
       "key": "layer_translated",
       "kind": "value",
       "value": [10.0, 20.0, 30.0, 40.0]
@@ -108,5 +143,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "95951dfbbc1b358e47454768457b5a966e2fb21b14f139705e64fe510d1c33eb"
+  "source_sha256": "c853ba98a7df6a02472d649eab238323f5264e23c1be4a5ec0041121742d29f8"
 }
