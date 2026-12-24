@@ -357,8 +357,18 @@ emptied ends the run.
 `Tests/KeychainApp` is the app whose launch log records that `SecItemAdd`, `SecItemCopyMatching`
 and `SecItemDelete` work (`Tests/KeychainApp.recorded-launch.json`: each gives 0, and a read before
 the add or after the delete gives -25300). It also leaves an item behind, which a later recording
-must not find. The live app-tree judge records the calls in an app built as the host variant is
-linked.
+must not find. The live app-tree judge records the calls in the probe host itself, with a host probe
+(below), and in an app-tree app built as that host is linked.
+
+`harness/oracle-request --kind host-probe --app-source <probe.swift>` runs one probe source in the
+host variant of the first listed area, under the id `<area>/hostRecording`, on the Mac as any probe
+runs, three times. The source declares `probe_<Module>_<Area>_hostRecording`. The job has
+`kind: "host-probe"`, `probes: []`, `worktree` and `source` (the text read when queued). No probe
+of the worktree is sent, and no golden, quarantine line or cache entry is written. A success is
+`{"result": 1, "ok": true, "exit": 0, "source_sha256", "oracle_env_sha256", "document"}`, where
+`document` is the result document a golden would hold (`tools/comparator/README.md`). A probe
+without a golden, or a run in the ordinary host, fails the job. Failures and `--checkout-daemon`
+are as for an app tree ("App tree").
 
 ## Not here yet
 

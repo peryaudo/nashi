@@ -6,6 +6,7 @@ Usage:
   harness/oracle-request --kind ping|env [--timeout <seconds>]
   harness/oracle-request --kind app-launch --app-source <directory> [--checkout-daemon]
   harness/oracle-request --kind app-tree --app-source <file.swift> [--keychain] [--timeout <seconds>] [--checkout-daemon]
+  harness/oracle-request --kind host-probe --app-source <probe.swift> [--timeout <seconds>] [--checkout-daemon]
   harness/oracle-request --kind app-scenario (--app <name> [--fixture] | --source-directory <path>) [--steps <count>] [--timeout <seconds>] [--checkout-daemon]
   harness/oracle-request <probe-id>... [--timeout <seconds>]
   harness/oracle-request --area <Module>/<Area> [--timeout <seconds>] [--unreachable <seconds>]
@@ -158,6 +159,8 @@ def app_job_fields(args, worktree):
     fields = {"worktree": worktree}
     if args.kind == "app-launch":
         fields["source_dir"] = args.app_source
+    elif args.kind == "host-probe":
+        fields["source"] = args.app_source_text
     elif args.kind == "app-tree":
         fields["source"] = args.app_source_text
         if getattr(args, "keychain", False):
@@ -187,7 +190,7 @@ def publish(queue, job_id, worktree, args):
         if args.kind == "run":
             check_tree(worktree)
             job["worktree"] = worktree
-        if args.kind in ("app-tree", "app-scenario", "app-launch"):
+        if args.kind in ("app-tree", "app-scenario", "app-launch", "host-probe"):
             job.update(app_job_fields(args, worktree))
         if args.area is not None:
             job.update(area=args.area, probes=area_probes(worktree, args.area))
@@ -248,7 +251,7 @@ def new_job_id():
 
 def arguments(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--kind", choices=["ping", "env", "run", "app-tree", "app-scenario", "app-launch"], default="run")
+    parser.add_argument("--kind", choices=["ping", "env", "run", "app-tree", "app-scenario", "app-launch", "host-probe"], default="run")
     parser.add_argument("--app-source")
     parser.add_argument("--app")
     parser.add_argument("--keychain", action="store_true",
@@ -267,9 +270,9 @@ def arguments(argv=None):
     args = parser.parse_args(argv)
     if args.timeout is None:
         args.timeout = RUN_WAIT_SECONDS if args.kind == "run" else WAIT_SECONDS
-    if args.kind == "app-tree":
+    if args.kind in ("app-tree", "host-probe"):
         if not args.app_source or args.probes or args.area is not None:
-            parser.error("--kind app-tree requires --app-source and takes no probe ids or area")
+            parser.error("--kind %s requires --app-source and takes no probe ids or area" % args.kind)
         args.app_source_text = app_source(args.app_source)
     elif args.kind == "app-launch":
         if not args.app_source or args.probes or args.area is not None:
@@ -385,7 +388,7 @@ def main():
         time.sleep(0.2)
     with open(result_path) as f:
         result = json.load(f)
-    if (args.kind in ("app-tree", "app-scenario", "app-launch") and result.get("ok") is False and result.get("id") == job_id
+    if (args.kind in ("app-tree", "app-scenario", "app-launch", "host-probe") and result.get("ok") is False and result.get("id") == job_id
             and result.get("kind") == args.kind and result.get("error") == "unknown job kind %r" % args.kind
             and "exit" not in result):
         # An already-running pre-app-tree daemon consumed the request. Use the checkout's
@@ -401,7 +404,7 @@ def main():
     if result.get("ok") is True:
         return 0
     status = result.get("exit")
-    if args.kind in ("run", "app-tree", "app-scenario", "app-launch") and type(status) is int and status in (1, 2, 3, 4):
+    if args.kind in ("run", "app-tree", "app-scenario", "app-launch", "host-probe") and type(status) is int and status in (1, 2, 3, 4):
         return status
     # A run job without a status of its table was not answered by the run job: the machinery failed.
     return 1 if args.kind != "run" else 4

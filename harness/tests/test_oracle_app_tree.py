@@ -462,13 +462,37 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 """
 
 
-def request_tree(text, *options):
+def keychain_probe():
+    """The probe the live judge runs in the probe host of a listed area: it adds, reads, and
+    deletes a generic password of its own."""
+    return """// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+import Security
+
+func probe_Security_GenericPasswords_hostRecording(_ r: Recorder) {
+    let item: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                               kSecAttrService as String: "org.nashi.KeychainHost", kSecAttrAccount as String: "account"]
+    var attributes = item
+    attributes[kSecValueData as String] = Data("secret".utf8)
+    var query = item
+    query[kSecReturnData as String] = true
+    var found: CFTypeRef?
+    r.record("add", Int(SecItemAdd(attributes as CFDictionary, nil)))
+    r.record("read", Int(SecItemCopyMatching(query as CFDictionary, &found)))
+    r.record("same", (found as? Data) == Data("secret".utf8))
+    r.record("delete", Int(SecItemDelete(item as CFDictionary)))
+}
+"""
+
+
+def request_tree(text, *options, kind="app-tree"):
     """The daemon's answer for an app, or None when the oracle did not answer."""
     with tempfile.TemporaryDirectory() as scratch:
         source = Path(scratch) / "main.swift"
         source.write_text(text)
         try:
-            done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-tree", "--app-source", str(source), *options,
+            done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", kind, "--app-source", str(source), *options,
                                    "--checkout-daemon", "--timeout", str(24 * HANG_LIMIT)], capture_output=True, text=True, timeout=25 * HANG_LIMIT)
         except subprocess.TimeoutExpired:
             print("oracle app-tree: no result within the verification deadline")
@@ -480,7 +504,8 @@ def request_tree(text, *options):
         testcase.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         result = json.loads(done.stdout)
         testcase.assertTrue(result["ok"])
-        testcase.assertEqual(result["schema"], 1)
+        if kind == "app-tree":
+            testcase.assertEqual(result["schema"], 1)
         return result
 
 
@@ -503,6 +528,12 @@ def live_test():
         return 6
     statuses = {node["frame"][1]: node["frame"][0] for node in descendants(kept["tree"]) if node["frame"][2:] == [7, 5]}
     testcase.assertEqual(statuses, {0: 0, 10: 0, 20: 0, 30: 0})
+    # And the probe host itself, in the variant the listed areas get.
+    host = request_tree(keychain_probe(), kind="host-probe")
+    if host is None:
+        return 6
+    recorded = {record["key"]: record["value"] for record in host["document"]["records"]}
+    testcase.assertEqual(recorded, {"add": 0, "read": 0, "same": True, "delete": 0})
     print("oracle app-tree: PASS (source %s, environment %s)" % (result["source_sha256"], result["oracle_env_sha256"]))
     return 0
 

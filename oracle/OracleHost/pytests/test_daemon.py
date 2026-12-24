@@ -603,6 +603,48 @@ class Cache(DaemonCase):
         self.assertEqual(self.read(elsewhere), b"")
 
 
+class HostProbe(DaemonCase):
+    """oracle/README.md, "The keychain": one probe of the request, run by the keychain host."""
+    IDENTIFIER = "Security/GenericPasswords/hostRecording"
+
+    def source(self):
+        path = os.path.join(self.tmp, "recording.swift")
+        with open(path, "w") as f:
+            f.write("import ProbeKit\nfunc probe_Security_GenericPasswords_hostRecording(_ r: Recorder) {}\n")
+        return path
+
+    def test_the_probe_is_run_by_the_keychain_host_and_nothing_is_written(self):
+        other = self.probe("Security/GenericPasswords/add")  # a probe of the worktree is not sent
+        path = self.source()
+        self.assertEqual(self.ask("--kind", "host-probe", "--app-source", path), 0, self.stderr + self.daemon_log())
+        digest_of_source = digest(self.read(path))
+        self.assertEqual(self.result["source_sha256"], digest_of_source)
+        self.assertEqual(self.result["document"], json.loads(document(self.IDENTIFIER, digest_of_source, 1)))
+        links = [c["args"] for c in self.calls("xcrun", "--sdk", "iphonesimulator", "swiftc") if "__entitlements" in c["args"]]
+        self.assertEqual(len(links), 1)
+        self.assertEqual([os.path.basename(s) for s in links[0] if "/conformance/" in s], ["hostRecording.swift"])
+        self.assertEqual(len(self.launches()), 3)
+        self.assertEqual(len(self.calls("xcrun", "simctl", "keychain")), 3)
+        for identifier in (self.IDENTIFIER, other):
+            self.assertFalse(os.path.lexists(self.golden_file(identifier)))
+        self.assertEqual(self.files(os.path.join(self.main, "oracle", "cache"), ".json"), [])
+
+    def test_a_probe_without_a_golden_fails_the_job(self):
+        self.machine["probes"] = {self.IDENTIFIER: {"crash_on": [1, 2, 3]}}
+        self.assertEqual(self.ask("--kind", "host-probe", "--app-source", self.source()), 4, self.stderr + self.daemon_log())
+        self.assertIn("no golden (crash)", self.result["error"])
+
+    def test_an_answer_of_the_ordinary_host_fails_the_job(self):
+        path = os.path.join(self.root, "oracle", "OracleHost", "run.py")
+        with open(path) as f:
+            source = f.read()
+        self.assertIn("self.keychain = area_of(identifier) in KEYCHAIN_AREAS", source)
+        with open(path, "w") as f:
+            f.write(source.replace("self.keychain = area_of(identifier) in KEYCHAIN_AREAS", "self.keychain = False"))
+        self.assertEqual(self.ask("--kind", "host-probe", "--app-source", self.source()), 4, self.stderr + self.daemon_log())
+        self.assertIn("not in the keychain host", self.result["error"])
+
+
 class OtherSet(DaemonCase):
     """oracle/OracleHost/README.md, "What is written": the daemon writes through run.write_golden, so
     a public probe moved out of the holdout gets its golden in place of the holdout golden of its id,

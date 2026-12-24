@@ -1080,6 +1080,70 @@ def job_app_tree(job):
         return {"result": 1, "ok": False, "exit": EXIT_FAILED, "error": str(error)}
 
 
+HOST_PROBE_NAME = "hostRecording"
+
+
+def job_host_probe(job):
+    """Host probe version 1, oracle/README.md: one probe source of the request, run by the probe host
+    of the first listed keychain area. Nothing is written to the worktree or the cache."""
+    run = run_module()
+    scratch = None
+    try:
+        worktree = asking_worktree(job)
+        source = job.get("source")
+        if not isinstance(source, str) or not source or len(source.encode("utf-8")) > run.MAX_FILE:
+            raise Refused(EXIT_UNUSABLE, "the probe source must be nonempty UTF-8 of at most 16 MiB")
+        if job.get("probes") != [] or "area" in job:
+            raise Refused(EXIT_UNUSABLE, "a host-probe job names no probe or area")
+        body = source.encode("utf-8")
+        area = run.KEYCHAIN_AREAS[0]
+        probe = Probe("%s/%s" % (area, HOST_PROBE_NAME), False, run.sha256(body))
+        probe.keychain = True
+        scratch = tempfile.mkdtemp(prefix="host-probe-")
+        archive_path = os.path.join(scratch, "tree.tar")
+        digests = snapshot(run, worktree, archive_path, FUZZ_SYNCED)
+        environment = digests["oracle/ORACLE_ENV.json"]
+        # The one probe of the tree the Mac gets, and no probe of either set.
+        with tarfile.open(archive_path, "a") as archive:
+            module = area.split("/")[0]
+            for directory in ("conformance/probes", "conformance/holdout", "conformance/probes/" + module,
+                              "conformance/probes/" + area):
+                info = tarfile.TarInfo(directory)
+                info.type, info.mode = tarfile.DIRTYPE, 0o755
+                archive.addfile(info)
+            add(archive, "conformance/probes/%s.swift" % probe.id, body)
+        report, fetched = on_mac(run, [probe], archive_path, scratch)
+        if report["error"] is not None:
+            raise Refused(report["exit"] if report["exit"] in (2, 3) else EXIT_FAILED, report["error"])
+        if report.get("oracle_env_sha256") != environment:
+            raise ValueError("the run read another ORACLE_ENV.json than the one sent")
+        entries = [entry for entry in report["probes"] if isinstance(entry, dict) and entry.get("id") == probe.id]
+        if len(entries) != 1:
+            raise ValueError("the report of the run does not have the probe once")
+        entry = entries[0]
+        if entry.get("source_sha256") != probe.digest or entry.get("holdout") is not False:
+            raise ValueError("the run was of another source than the one sent")
+        if entry.get("keychain") is not True:
+            raise ValueError("the run was not in the keychain host")
+        if entry.get("status") != "golden":
+            raise ValueError("the probe has no golden (%s): %s" % (entry.get("status"), entry.get("detail")))
+        with tarfile.open(fetched, "r:") as archive:
+            members = {os.path.normpath(info.name): info for info in archive}
+            document = member(archive, members, "out/" + probe.golden_path(), run.MAX_FILE, "the golden")
+        run.check_document(document, probe)
+        return {"result": 1, "ok": True, "exit": 0, "source_sha256": probe.digest, "oracle_env_sha256": environment,
+                "document": run.strict_json(document, "the golden")}
+    except Refused as error:
+        return {"result": 1, "ok": False, "exit": error.status, "error": str(error)}
+    except Unreachable:
+        raise
+    except (ValueError, OSError, UnicodeError, tarfile.TarError) as error:
+        return {"result": 1, "ok": False, "exit": EXIT_FAILED, "error": str(error)}
+    finally:
+        if scratch is not None:
+            shutil.rmtree(scratch, ignore_errors=True)
+
+
 def check_app_node(node, path="tree"):
     def number(value):
         # ProbeKit encodes non-finite floating-point values as strings (ProbeKit/README.md).
@@ -1269,7 +1333,8 @@ def job_app_launch(job):
         return {"result": 1, "ok": False, "exit": EXIT_FAILED, "error": str(error)}
 
 
-KINDS = {"ping": job_ping, "env": job_env, "run": job_run, "app-tree": job_app_tree, "app-scenario": job_app_scenario, "app-launch": job_app_launch}
+KINDS = {"ping": job_ping, "env": job_env, "run": job_run, "app-tree": job_app_tree, "app-scenario": job_app_scenario, "app-launch": job_app_launch,
+         "host-probe": job_host_probe}
 
 
 def write_result(job, result):
@@ -1518,7 +1583,7 @@ def checkout_app_tree_check(unreachable_limit):
     os.makedirs(STATE, exist_ok=True)
     run = run_module()
     job = run.strict_json(sys.stdin.buffer.read(6 * run.MAX_FILE + 4096), "the checkout app-tree job")
-    if (not isinstance(job, dict) or job.get("kind") not in ("app-tree", "app-scenario", "app-launch") or not isinstance(job.get("id"), str)
+    if (not isinstance(job, dict) or job.get("kind") not in ("app-tree", "app-scenario", "app-launch", "host-probe") or not isinstance(job.get("id"), str)
             or not re.fullmatch(r"[A-Za-z0-9_-]+", job["id"])):
         raise ValueError("invalid checkout app-tree job")
     with service_lock("oracle-handoff.lock") as turn, service_lock("oracle.lock") as lock:
@@ -1535,7 +1600,8 @@ def checkout_app_tree_check(unreachable_limit):
         away_since = None
         while True:
             try:
-                handler = {"app-tree": job_app_tree, "app-scenario": job_app_scenario, "app-launch": job_app_launch}[job["kind"]]
+                handler = {"app-tree": job_app_tree, "app-scenario": job_app_scenario, "app-launch": job_app_launch,
+                           "host-probe": job_host_probe}[job["kind"]]
                 result = handler(job)
                 reached()
                 break
