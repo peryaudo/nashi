@@ -21,8 +21,6 @@ import time
 import uuid
 from xml.parsers.expat import ExpatError
 
-import nashi_notifications
-
 
 class SessionNotFound(ValueError):
     pass
@@ -2683,6 +2681,7 @@ def main():
     appearance.add_argument("value", choices=("light", "dark"))
     orientation = settings.add_parser("orientation", help="hold the device upright or on its side")
     orientation.add_argument("orientation", choices=("portrait", "landscape"))
+    import nashi_notifications  # Here, so that loading this file for its functions needs no other.
     notification_commands = nashi_notifications.add_commands(commands, positive_seconds)
     for command in (tree, screenshot, tap, type_text, lifecycle, network, appearance, orientation,
                     *notification_commands):
