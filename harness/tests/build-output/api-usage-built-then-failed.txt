@@ -1,0 +1,6 @@
+warning: 'harness_build-output-units': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /home/tetsui/nashi/.worktrees/harness_build-output-units/tools/api-usage/Tests/test_coverage.py
+Building for debugging...
+[Computing dependencies]
+Build complete! (2.41 secs)
+api-usage: /tmp/bou-rec/api-usage.md does not list the apps and commits that apps/PINS.json pins

@@ -57,6 +57,21 @@ only, and a chain of tracebacks that of the last one. An exception's line
 is a unit even when it states an elapsed time, with each such number
 written `<n>`; both judges write a lint's that way.
 
+### Build output
+
+A command that builds a Swift package first prints the build's lines before
+its own. SwiftPM's package warnings (`warning: '<package>': ...`, with the
+indented paths under them), its notice that it waits for another instance
+and its progress lines, bracketed ones included, are never units or error
+lines. In output that holds a `Build ... complete!` line, the compiler's
+warnings, notes and remarks before it, with their source excerpts and
+footnotes, are none either. A build that failed keeps its error lines.
+`tools/check` drops these lines and the terminal escapes from a failed
+command's output before truncating it, except from the live app-scenario
+command's, and the signature reader and failure replay apply the same rules.
+`harness/tests/build-output/` holds recorded outputs, which
+`harness/tests/test_check.py` tests against.
+
 ### Error line
 
 A failed command other than a lint that names no test, probe or area has

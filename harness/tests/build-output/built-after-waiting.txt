@@ -1,0 +1,6 @@
+Another instance of SwiftPM is already running using '/tmp/bou-rec/pkg/.build', waiting until that process has finished execution...warning: 'pkg': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/bou-rec/pkg/Sources/demo/notes.py
+Building for debugging...
+[Computing dependencies]
+[Starting]
+Build complete! (1.21 secs)

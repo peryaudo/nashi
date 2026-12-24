@@ -107,7 +107,7 @@ def without_unittest_chatter(lines):
 TIMED = r"(\b(?:in|after|took) |\()\d+(?:\.\d+)?( ?(?:s|secs?|seconds?|ms|minutes?)\b)"
 # A line that states how far a build is or how long something took differs from run to run.
 PROGRESS = re.compile(
-    r"\s*(?:\[\d+/\d+\]|Building for (?:debugging|production)\.\.\.|Planning build\b|Build [^:]*complete!"
+    r"\s*(?:\[\d+\s?/\s?\d+\]|\[[A-Z][A-Za-z-]*(?: [A-Za-z-]+)*(?: \d+\s/\s\d+)?\]\s*$|Building for (?:debugging|production)\.\.\.|Planning build\b|Build [^:]*complete!"
     r"|conform: \d+ parts? built and run\b|conform: \d+ probes are more than one build holds\b"
     r"|.*" + TIMED + ")")
 TRACEBACK = "Traceback (most recent call last):"
@@ -117,6 +117,35 @@ TRACEBACK_CHAIN = {"During handling of the above exception, another exception oc
 BUILD_SUMMARY = re.compile(r"tools/build: (?:ok|tests failed|build failed) \(")
 # A compiler's or linker's line that says what is wrong, not only that a step failed.
 DIAGNOSED = re.compile(r"(?:[^:\s][^:]*:\d+:\d+: (?:fatal )?error: |.*(?:undefined reference to|multiple definition of) )")
+
+
+# What SwiftPM and the compiler print of a build, beside its errors (Swift 6.4, recorded in
+# harness/tests/build-output/). Terminal escapes color and link the compiler's words.
+ESCAPES = re.compile(r"\x1b(?:\[[0-9;]*m|\]8;;[^\x1b]*\x1b\\)")
+# The notice of a build that waits for another ends without a newline.
+WAITING = re.compile(r"^Another instance of SwiftPM .*?waiting until that process has finished execution\.\.\.")
+PACKAGE_WARNING = re.compile(r"warning: '[^']+': ")
+PACKAGE_WARNING_PATH = re.compile(r"\s+/")
+BUILT = re.compile(r"Build [^:]*complete!")
+COMPILER_WARNING = re.compile(r"(?:[^:\s][^:]*:\d+:\d+: (?:warning|note|remark): |\s*\d*\s*\||\[#\w+\]: <)")
+
+
+def command_output(lines):
+    """`lines` without what a Swift package's build said on the way to the command's own report.
+
+    SwiftPM's package warnings go with the paths under them; the compiler's warnings go only from a
+    build that succeeded, so the lines of a failed one stay."""
+    kept = []
+    listing = False
+    for line in lines:
+        line = WAITING.sub("", ESCAPES.sub("", line))
+        if PACKAGE_WARNING.match(line):
+            listing = True
+        elif not (listing and PACKAGE_WARNING_PATH.match(line)):
+            listing = False
+            kept.append(line)
+    built = max((index for index, line in enumerate(kept) if BUILT.match(line)), default=0)
+    return [line for line in kept[:built] if not COMPILER_WARNING.match(line)] + kept[built:]
 
 
 def timeless(line):
@@ -179,7 +208,7 @@ def last_exception(lines):
 
 def error_line(lines):
     """The line that stands for a failure that names no test, probe or area, or None."""
-    lines = [line for line in without_unittest_chatter(lines) if not BUILD_SUMMARY.match(line)]
+    lines = [line for line in without_unittest_chatter(command_output(lines)) if not BUILD_SUMMARY.match(line)]
     # Output after the last traceback does not replace its exception.
     if exception := last_exception(lines):
         return exception
@@ -238,7 +267,7 @@ def details(command, lines, preland):
         return oracle_live_details(lines)
     if lint_lines(command, preland):
         return {(case[1] if (case := UNITTEST.fullmatch(line)) else line.strip())
-                for line in without_tracebacks(without_unittest_chatter(lines))
+                for line in without_tracebacks(without_unittest_chatter(command_output(lines)))
                 if line.strip() and not PROGRESS.match(line)
                 and not (command == "tools/api-docs-check --check"
                          and line.startswith(("api-docs-check: main: ", "api-docs-check: later than oracle: ")))
@@ -277,6 +306,9 @@ def details(command, lines, preland):
 
 def failed_output(command, text, held):
     """Keep complete failure lines before the tail (harness/check-signature.md, version 1)."""
+    if command != APP_SCENARIO_LIVE:
+        # Before truncation can part a package warning's paths from it.
+        text = "\n".join(command_output(text.split("\n")))
     if lint_lines(command, False):
         # Normalize the transcript before redaction or truncation splits it.
         text = "\n".join(without_unittest_chatter(text.split("\n")))

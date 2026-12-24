@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -111,6 +112,60 @@ class CheckOwners(unittest.TestCase):
             self.assertEqual(CHECK["tool_tests"]([path], False).count(judge), 1)
         self.assertEqual(check_owner(judge), "implementer")
         validate({judge: []}, CHECK)
+
+    def test_a_failure_after_a_build_counts_only_by_what_the_command_reported(self):
+        api_usage = CHECK["API_USAGE"]
+        report = "demo: 1 count differs from docs/demo.md"
+        usage = "api-usage: /tmp/bou-rec/api-usage.md does not list the apps and commits that apps/PINS.json pins"
+        for recording, command, expected in (
+                ("built-then-failed", api_usage, [report]),
+                ("built-then-failed", CHECK["BUILD"], [report]),
+                ("api-usage-built-then-failed", api_usage, [usage]),
+                ("built-after-waiting", api_usage, []),
+                ("built-after-waiting", CHECK["BUILD"], [])):
+            with self.subTest(recording=recording, command=command):
+                for units in self.units(command, recording):
+                    self.assertEqual(units, [[command, line] for line in expected] or [[command]])
+
+    def test_a_failed_build_keeps_its_errors_as_units(self):
+        error = "main.swift:1:14: error: cannot convert value of type 'String' to specified type 'Int'"
+        command = CHECK["API_USAGE"]
+        for units in self.units(command, "build-failed"):
+            lines = [unit[1] for unit in units]
+            self.assertEqual(lines.count("/tmp/bou-rec/pkg/Sources/demo/" + error), 1)
+            self.assertIn("error: Build failed", lines)
+            self.assertEqual([line for line in lines if "unhandled" in line or "notes.py" in line.split()[-1]
+                              or line.startswith(("[", "Building for"))], [])
+        command = CHECK["BUILD"]
+        for units in self.units(command, "build-failed"):
+            self.assertEqual(units, [[command, "<path>/" + error]])
+
+    def test_a_long_failure_does_not_leave_the_paths_of_a_package_warning_behind_the_cut(self):
+        warning = self.recorded("api-usage-built-then-failed").split("\n")[:2]
+        paths = [f"{warning[1]}.{number}" for number in range(400)]
+        command = CHECK["API_USAGE"]
+        for units in self.units_of(command, "\n".join([warning[0], *paths, "api-usage: stale"])):
+            self.assertEqual(units, [[command, "api-usage: stale"]])
+
+    def recorded(self, name):
+        return (ROOT / "harness/tests/build-output" / (name + ".txt")).read_text(encoding="utf-8")
+
+    def units(self, command, recording):
+        return self.units_of(command, self.recorded(recording))
+
+    def units_of(self, command, output):
+        """The units check-signature reads from tools/check's report and from a replay's whole output."""
+        from check_details import failed_output
+        held = CHECK["HoldoutNames"](str(ROOT))
+        for body in (failed_output(command, output, held), output.rstrip("\n")):
+            with tempfile.TemporaryDirectory() as root:
+                report = Path(root) / "report"
+                report.write_text(f"$ {command}\n{body}\nmake check: FAILED (status 1): {command}\n"
+                                  f"make check: FAILED: {command}\n", encoding="utf-8")
+                done = subprocess.run([str(ROOT / "harness/check-signature"), str(report)], cwd=ROOT,
+                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            yield json.loads(done.stdout)["units"]
 
     def test_the_live_scenario_judge_names_what_it_failed_on(self):
         from check_details import details
