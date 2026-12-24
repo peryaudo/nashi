@@ -205,8 +205,8 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
   data first (`bare_first`) and between two others (`bare_between`): for data alone, that item is left out
   wherever it stands, and the items after it still come; with attributes, or data with a reference or a
   persistent reference, it stays, without `v_Data`. A number limit counts items before any is left out: 2
-  over an item with data, one without and one with data gives one element (all and -1 give two). Where no
-  item taken has data (`none_data_*` with all, -1 and 2; `late_data_two`, 2 over two without and then one
+  over an item with data, one without and one with data gives one element (all and -1 give two, -2 and -5 one). Where no
+  item taken has data (`none_data_*` with all, -1, 2, -2 and -5; `late_data_two`, 2 over two without and then one
   with), data alone gives 0 and an empty array.
 - Q10 `query_breadth`, `value_data_in_query`: a query matches on what it names; `v_Data` in a search, update or delete
   query has no effect, which D2's narrowing does not hold for.
@@ -221,8 +221,9 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
 - Q14 `malformed_missing_class`, `malformed_unknown_class_or_key`, `malformed_value_types`,
   `malformed_limit_or_return_value`: no class -50; a string that is no class -25306; a key that is no key -50, in an
   update's second dictionary -25303; data that is no data -50. Account and service may be numbers or data (D2 says
-  strings), and data matches a string of the same bytes. A limit of 0 finds nothing (-25300), -1 all (other negative numbers:
-  see "Not probed"), another string -50; a delete with limit 0 -50; a return key that is a string -50.
+  strings), and data matches a string of the same bytes. A limit of 0 finds nothing (-25300), -1 all, another string -50; a delete with limit 0 -50; a return key that is a string -50.
+  Other negative numbers do not mean all (`match_all_with_data`, `negative_two` and `negative_five`): -2 and -5
+  give an array of the first item in search order alone, for data without it when it has none.
 - Q15 `return_keys_as_numbers`: a number is no return key: 1, 0 and 2 give -50.
 - Q16 `search_result_casts`: the three casts work.
 - Q17 `return_attributes_only`: `sha1` has 20 bytes, differs between items with equal data, and changes with an update
@@ -253,8 +254,7 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
 
 Each choice below holds until the named inputs are recorded.
 
-- A negative limit other than -1: taken as -1, which is not verified. `match_all_with_data` asks -2 and -5 over
-  several items (the `negative_two` and `negative_five` records); the oracle has not answered them yet.
+- Negative limits other than -1, -2 and -5: as -2. A negative one but -1 over a single match: an array of it.
 - Persistence and separation of apps (D14) are held by a test on the target; a probe runs in one process.
 - Locked devices and passcodes.
 - The statuses of other numbers: an infinite or fractional limit or account gives -26275 as 1.5 does; a whole number

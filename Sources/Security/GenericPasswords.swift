@@ -67,19 +67,20 @@ public func SecItemCopyMatching(_ query: CFDictionary, _ result: UnsafeMutablePo
     let request: Request
     do { request = try Request(query, in: function) } catch { return error.status }
     let matches = inIndexOrder(ItemStore.items().filter(request.matches))
-    // The limit counts items; one with nothing to give is then left out of the array.
-    let found: CFTypeRef?
+    let limited: ArraySlice<[String: Any]>
+    var asArray = true
     switch request.limit ?? .upTo(1) {
     case .upTo(let count):
-        let limited = matches.prefix(count)
-        guard let first = limited.first else { return errSecItemNotFound }
-        found = count == 1
-            ? request.returned(first, added: false)
-            : limited.compactMap { request.returned($0, added: false) } as NSArray
-    case .all:
-        if matches.isEmpty { return errSecItemNotFound }
-        found = matches.compactMap { request.returned($0, added: false) } as NSArray
+        limited = matches.prefix(count)
+        asArray = count != 1
+    case .all: limited = matches[...]
+    case .firstInArray: limited = matches.prefix(1)
     }
+    guard let first = limited.first else { return errSecItemNotFound }
+    // The limit counts items; one with nothing to give is then left out of the array.
+    let found: CFTypeRef? = asArray
+        ? limited.compactMap { request.returned($0, added: false) } as NSArray
+        : request.returned(first, added: false)
     if let found { result?.pointee = found }
     return errSecSuccess
 }
@@ -224,6 +225,7 @@ private func changedAttributes(_ dictionary: CFDictionary, in function: String) 
 private enum MatchLimit {
     case upTo(Int)
     case all
+    case firstInArray
 
     init(_ value: Any) throws(Refusal) {
         if let text = value as? String {
@@ -234,8 +236,9 @@ private enum MatchLimit {
             }
         } else if let number = value as? NSNumber, !isBoolean(number) {
             guard let count = wholeNumber(number) else { throw Refusal(status: undecodable) }
-            // A negative number asks for all of them, zero for none.
-            self = count < 0 ? .all : .upTo(Int(count))
+            // -1 asks for all of them, any other negative number for an array of the first one, zero
+            // for none.
+            self = count == -1 ? .all : count < 0 ? .firstInArray : .upTo(Int(count))
         } else {
             throw Refusal(status: errSecParam)
         }
