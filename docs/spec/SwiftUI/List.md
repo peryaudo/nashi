@@ -392,3 +392,13 @@ rows of other content heights in both layout directions; it does not sample the 
 Not probed: the mark's color in a disabled row under the dark style (the target halves it there too), the mark of a link that is a section's
 header, and of a link holding a `Text` beside other content. In the dark style `SwiftUI/Appearance/dark_lines_grounds_points` records
 a separator of (56, 56, 59) and a black empty list, as the target draws them.
+
+## The background in landscape (M14)
+
+A list's background (`systemGroupedBackground`, or `systemBackground` for the plain style and an empty list) goes on past the safe area on
+every side where the list meets it, to the edge of the screen or of the sheet that hosts it, while rows, titles and separators stay between the
+insets. This holds for a list alone, in a `NavigationStack`, on a pushed screen, in a tab and in a sheet. The target draws the part beside the
+list as a layer, so no view's frame changes. `backgroundReach` in `Sources/SwiftUI/SystemParts.swift` decides how far a background reaches.
+
+Not probed: a landscape picture of any of these. Pictures of a grouped and a plain list in both landscape orientations and both styles, alone,
+pushed, in a tab and in a sheet, over a presenter of another color, would settle the reach and the sheet's edges.

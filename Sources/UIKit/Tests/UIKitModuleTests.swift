@@ -3283,6 +3283,109 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    func testListBackgroundReachesEveryEdgeOfTheScreenInLandscape() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import UIKit
+            import SwiftUI
+            import Foundation
+            @MainActor var rowFrame = CGRect.null
+            struct Rows: View {
+                var body: some View {
+                    List {
+                        GeometryReader { proxy in
+                            rowFrame = proxy.frame(in: .global)
+                            return SwiftUI.Color.clear
+                        }.frame(height: 20)
+                    }
+                }
+            }
+            struct Root: View {
+                let screen: String
+                var body: some View {
+                    switch screen {
+                    case "list": Rows()
+                    case "stack": NavigationStack { Rows().navigationTitle("Title") }
+                    case "pushed":
+                        NavigationStack(path: .constant([1])) {
+                            Text("root").navigationDestination(for: Int.self) { _ in Rows().navigationTitle("Pushed") }
+                        }
+                    case "tab": TabView { NavigationStack { Rows() }.tabItem { Text("tab") } }
+                    case "sheet": Text("under").sheet(isPresented: .constant(true)) { Rows() }
+                    default: preconditionFailure("unknown screen")
+                    }
+                }
+            }
+            @MainActor func verify() {
+                let screen = CommandLine.arguments[1], dark = CommandLine.arguments[2] == "dark"
+                let side: UIInterfaceOrientationMask = CommandLine.arguments[3] == "left" ? .landscapeLeft : .landscapeRight
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.overrideUserInterfaceStyle = dark ? .dark : .light
+                let host = UIHostingController(rootView: Root(screen: screen))
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                // Whatever the list leaves bare shows red, in either style.
+                host.view.backgroundColor = .red
+                func settle() {
+                    for _ in 0..<30 {
+                        window.layoutIfNeeded()
+                        RunLoop.main.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01))
+                    }
+                }
+                settle()
+                window.windowScene!.requestGeometryUpdate(.iOS(interfaceOrientations: side))
+                settle()
+                precondition(window.windowScene!.effectiveGeometry.interfaceOrientation == (side == .landscapeLeft ? .landscapeLeft : .landscapeRight))
+                let width = Int(window.bounds.width), height = Int(window.bounds.height)
+                let safe = window.safeAreaInsets
+                precondition(width > height && safe.left > 0 && safe.right > 0)
+                let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                        bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.translateBy(x: 0, y: CGFloat(height))
+                context.scaleBy(x: 1, y: -1)
+                window.layer.render(in: context)
+                let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                func pixel(_ x: Int, _ y: Int) -> [Int] {
+                    (0..<3).map { Int(bytes[y * context.bytesPerRow + x * 4 + $0]) }
+                }
+                let ground = dark ? [0, 0, 0] : [242, 242, 247], row = dark ? [28, 28, 30] : [255, 255, 255]
+                for quarter in 1...3 {
+                    for x in [0, width - 1] {
+                        let found = pixel(x, height * quarter / 4)
+                        precondition(found == ground, "column \\(x): \\(found)")
+                    }
+                    for y in [0, height - 1] {
+                        let found = pixel(width * quarter / 4, y)
+                        precondition(found == ground, "row \\(y): \\(found)")
+                    }
+                }
+                // The row keeps the frame it has between the sides' insets, its margin and its padding.
+                precondition(rowFrame.minX == safe.left + 32 && rowFrame.maxX == CGFloat(width) - safe.right - 32, "\\(rowFrame)")
+                precondition(pixel(Int(rowFrame.minX) + 1, Int(rowFrame.midY)) == row
+                    && pixel(Int(rowFrame.maxX) - 2, Int(rowFrame.midY)) == row, "row \\(pixel(Int(rowFrame.midX), Int(rowFrame.midY)))")
+                precondition(pixel(Int(safe.left) + 2, Int(rowFrame.midY)) == ground)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "landscape-backgrounds", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        for screen in ["list", "stack", "pushed", "tab", "sheet"] {
+            for style in ["light", "dark"] {
+                for side in ["left", "right"] {
+                    let ended = try execute(["/usr/bin/env",
+                                             "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                             "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                             program.path, screen, style, side])
+                    XCTAssertTrue(ended.silentSuccess, "\(screen) \(style) \(side): \(ended.everything)")
+                }
+            }
+        }
+    }
+
     func testSheetDrawsDimmingAndCutTopCornersWhileItIsUp() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

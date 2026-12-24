@@ -638,6 +638,16 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             if let overscroll { scroll.contentOffset.y = overscroll }
             scroll.settleTitle()
             scroll.backgroundColor = sections.isEmpty ? environment.resolved(.systemBackground) : fill
+            // The background goes on under the sides' insets without moving the list's views.
+            // It is a layer: a tab's or a pushed screen's region ends before the screen does.
+            let reach = backgroundReach(viewport, host: host.convert(host.bounds, to: host.window),
+                                        safe: engine.detachedSheetInsets ?? host.safeAreaInsets)
+            if reach != viewport {
+                let ground = CALayer()
+                ground.frame = reach.offsetBy(dx: -viewport.minX, dy: -viewport.minY)
+                ground.backgroundColor = scroll.backgroundColor?.cgColor
+                wrapper.layer.insertSublayer(ground, at: 0)
+            }
             for child in scroll.subviews { child.removeFromSuperview() }
             @MainActor func decoration(_ frame: CGRect, on parent: UIView, color: UIColor? = nil) -> UIView {
                 let view = ListDecoration(frame: frame)
