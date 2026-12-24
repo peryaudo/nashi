@@ -17,6 +17,37 @@ import XCTest
 /// one that was still running on a fully loaded machine.
 private let hungProgramSeconds = 300
 
+/// A test program's connection to the request server of its own application, which opens
+/// `requests.sock` on the main thread and may do so after the asking thread runs. As
+/// `session_request` in `nashi` does, only absence and refusal are tried again. The bound leaves
+/// the program time to say what it waited for before its hang limit ends it.
+private let sessionConnection = """
+    func connectSession(_ descriptor: Int32, seconds: Int = \(hungProgramSeconds / 2),
+                        retried: (Int32) -> Void = { _ in }) -> Int32 {
+        let client = socket(AF_UNIX, Int32(SOCK_STREAM.rawValue), 0)
+        precondition(client >= 0)
+        var address = sockaddr_un()
+        address.sun_family = sa_family_t(AF_UNIX)
+        withUnsafeMutableBytes(of: &address.sun_path) {
+            $0.copyBytes(from: "/proc/self/fd/\\(descriptor)/requests.sock".utf8)
+        }
+        let deadline = DispatchTime.now() + .seconds(seconds)
+        while true {
+            let connected = withUnsafePointer(to: &address) {
+                $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                    connect(client, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
+                }
+            }
+            if connected == 0 { return client }
+            let error = errno
+            precondition(error == ENOENT || error == ECONNREFUSED, "connect: errno \\(error)")
+            precondition(DispatchTime.now() < deadline, "no request server: errno \\(error)")
+            retried(error)
+            usleep(20_000)
+        }
+    }
+    """
+
 private let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
     .deletingLastPathComponent().deletingLastPathComponent()
 private let moduleTool = repository.appendingPathComponent("Sources/UIKit/build-module").path
@@ -3354,6 +3385,79 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testSessionConnectionWaitsForTheServerToOpenAndFailsAtOnceOtherwise() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import Foundation
+            import Glibc
+            \(sessionConnection)
+            let descriptor = open(CommandLine.arguments[2], O_RDONLY | O_DIRECTORY)
+            precondition(descriptor >= 0)
+            switch CommandLine.arguments[1] {
+            case "late":
+                let listener = socket(AF_UNIX, Int32(SOCK_STREAM.rawValue), 0)
+                precondition(listener >= 0)
+                var address = sockaddr_un()
+                address.sun_family = sa_family_t(AF_UNIX)
+                withUnsafeMutableBytes(of: &address.sun_path) {
+                    $0.copyBytes(from: "/proc/self/fd/\\(descriptor)/requests.sock".utf8)
+                }
+                // The server opens a step each time the client has found it not open yet.
+                var found: [Int32] = []
+                let client = connectSession(descriptor) { error in
+                    found.append(error)
+                    if found.count == 1 {
+                        let bound = withUnsafePointer(to: &address) {
+                            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                                bind(listener, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
+                            }
+                        }
+                        precondition(bound == 0)
+                    } else {
+                        precondition(listen(listener, 1) == 0)
+                    }
+                }
+                precondition(found == [ENOENT, ECONNREFUSED], "\\(found)")
+                let accepted = accept(listener, nil, nil)
+                var sent: UInt8 = 2, received: UInt8 = 0
+                precondition(accepted >= 0 && send(client, &sent, 1, 0) == 1)
+                precondition(recv(accepted, &received, 1, 0) == 1 && received == 2)
+            case "never":
+                _ = connectSession(descriptor, seconds: 1)
+            case "loop":
+                precondition(symlinkat("requests.sock", descriptor, "requests.sock") == 0)
+                _ = connectSession(descriptor) { _ in
+                    print("tried again")
+                    exit(0)
+                }
+            default:
+                preconditionFailure("unknown case")
+            }
+            """
+        let (compiled, program) = try build.compile(source, name: "session-connection", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        // One directory for each case, which finds no socket in it.
+        let directories = FileManager.default.temporaryDirectory.appendingPathComponent("nashi-connect-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: directories) }
+        func run(_ name: String) throws -> Ended {
+            let directory = directories.appendingPathComponent(name)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            return try execute([program.path, name, directory.path])
+        }
+        let late = try run("late")
+        XCTAssertTrue(late.silentSuccess, late.everything)
+        let never = try run("never")
+        XCTAssertTrue(never.signalled, never.everything)
+        XCTAssertTrue(never.everything.contains("no request server: errno \(ENOENT)"), never.everything)
+        // A link to itself is neither absent nor refusing.
+        let loop = try run("loop")
+        XCTAssertTrue(loop.signalled, loop.everything)
+        XCTAssertTrue(loop.everything.contains("connect: errno \(ELOOP)"), loop.everything)
+        XCTAssertFalse(loop.everything.contains("tried again"), loop.everything)
+    }
+
     func testSessionScreenshotDrawsTheSystemStripsWithTheClocksTime() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
@@ -3363,22 +3467,13 @@ final class SwiftUIAppSceneTests: XCTestCase {
             import ImageIO
             import Foundation
             import Glibc
+            \(sessionConnection)
             func request(_ directory: String) -> [UInt8] {
                 let descriptor = open(directory, O_RDONLY | O_DIRECTORY)
-                let client = socket(AF_UNIX, Int32(SOCK_STREAM.rawValue), 0)
-                precondition(descriptor >= 0 && client >= 0)
-                var address = sockaddr_un()
-                address.sun_family = sa_family_t(AF_UNIX)
-                withUnsafeMutableBytes(of: &address.sun_path) {
-                    $0.copyBytes(from: "/proc/self/fd/\\(descriptor)/requests.sock".utf8)
-                }
-                let connected = withUnsafePointer(to: &address) {
-                    $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                        connect(client, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
-                    }
-                }
+                precondition(descriptor >= 0)
+                let client = connectSession(descriptor)
                 var screenshot: UInt8 = 2
-                precondition(connected == 0 && send(client, &screenshot, 1, 0) == 1)
+                precondition(send(client, &screenshot, 1, 0) == 1)
                 var response: [UInt8] = []
                 var chunk = [UInt8](repeating: 0, count: 65536)
                 while true {
@@ -3542,22 +3637,13 @@ final class SwiftUIAppSceneTests: XCTestCase {
             import ImageIO
             import Foundation
             import Glibc
+            \(sessionConnection)
             func request(_ directory: String) -> [UInt8] {
                 let descriptor = open(directory, O_RDONLY | O_DIRECTORY)
-                let client = socket(AF_UNIX, Int32(SOCK_STREAM.rawValue), 0)
-                precondition(descriptor >= 0 && client >= 0)
-                var address = sockaddr_un()
-                address.sun_family = sa_family_t(AF_UNIX)
-                withUnsafeMutableBytes(of: &address.sun_path) {
-                    $0.copyBytes(from: "/proc/self/fd/\\(descriptor)/requests.sock".utf8)
-                }
-                let connected = withUnsafePointer(to: &address) {
-                    $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                        connect(client, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
-                    }
-                }
+                precondition(descriptor >= 0)
+                let client = connectSession(descriptor)
                 var screenshot: UInt8 = 2
-                precondition(connected == 0 && send(client, &screenshot, 1, 0) == 1)
+                precondition(send(client, &screenshot, 1, 0) == 1)
                 var response: [UInt8] = []
                 var chunk = [UInt8](repeating: 0, count: 65536)
                 while true {
@@ -3706,23 +3792,14 @@ final class SwiftUIAppSceneTests: XCTestCase {
             import ImageIO
             import Foundation
             import Glibc
+            \(sessionConnection)
             // The session's picture, asked for over the socket `nashi screenshot` uses.
             func request(_ directory: String) -> [UInt8] {
                 let descriptor = open(directory, O_RDONLY | O_DIRECTORY)
-                let client = socket(AF_UNIX, Int32(SOCK_STREAM.rawValue), 0)
-                precondition(descriptor >= 0 && client >= 0)
-                var address = sockaddr_un()
-                address.sun_family = sa_family_t(AF_UNIX)
-                withUnsafeMutableBytes(of: &address.sun_path) {
-                    $0.copyBytes(from: "/proc/self/fd/\\(descriptor)/requests.sock".utf8)
-                }
-                let connected = withUnsafePointer(to: &address) {
-                    $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                        connect(client, $0, socklen_t(MemoryLayout<sockaddr_un>.size))
-                    }
-                }
+                precondition(descriptor >= 0)
+                let client = connectSession(descriptor)
                 var screenshot: UInt8 = 2
-                precondition(connected == 0 && send(client, &screenshot, 1, 0) == 1)
+                precondition(send(client, &screenshot, 1, 0) == 1)
                 var response: [UInt8] = []
                 var chunk = [UInt8](repeating: 0, count: 65536)
                 while true {
