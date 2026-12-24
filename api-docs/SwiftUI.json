@@ -20523,6 +20523,692 @@
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/prefershomeindicatorautohidden",
       "area": "SwiftUI/Orientation",
       "compileProbe": "NashiHost/Orientation/swiftui_system_overlays_hidden"
+    },
+    {
+      "name": "Font.custom(_:size:)",
+      "kind": "method",
+      "declaration": "static func custom(_ name: String, size: CGFloat) -> Font",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/custom(_:size:)",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.custom(_:size:relativeTo:)",
+      "kind": "method",
+      "declaration": "static func custom(_ name: String, size: CGFloat, relativeTo textStyle: Font.TextStyle) -> Font",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/custom(_:size:relativeto:)",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.system(_:design:weight:)",
+      "kind": "method",
+      "declaration": "static func system(_ style: Font.TextStyle, design: Font.Design? = nil, weight: Font.Weight? = nil) -> Font",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/system(_:design:weight:)",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.italic()",
+      "kind": "method",
+      "declaration": "func italic() -> Font",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/italic()",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.monospacedDigit()",
+      "kind": "method",
+      "declaration": "func monospacedDigit() -> Font",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/monospaceddigit()",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle",
+      "kind": "enum",
+      "declaration": "enum TextStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
+      "area": "SwiftUI/Font",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "Font.TextStyle:CaseIterable",
+      "kind": "conformance",
+      "declaration": "extension Font.TextStyle : CaseIterable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Font.TextStyle : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Font.TextStyle : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Font.TextStyle : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Font.TextStyle : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.largeTitle",
+      "kind": "case",
+      "declaration": "case largeTitle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/largetitle",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.title",
+      "kind": "case",
+      "declaration": "case title",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/title",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.title2",
+      "kind": "case",
+      "declaration": "case title2",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/title2",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.title3",
+      "kind": "case",
+      "declaration": "case title3",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/title3",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.headline",
+      "kind": "case",
+      "declaration": "case headline",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/headline",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.subheadline",
+      "kind": "case",
+      "declaration": "case subheadline",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/subheadline",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.body",
+      "kind": "case",
+      "declaration": "case body",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/body",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.callout",
+      "kind": "case",
+      "declaration": "case callout",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/callout",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.footnote",
+      "kind": "case",
+      "declaration": "case footnote",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/footnote",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.caption",
+      "kind": "case",
+      "declaration": "case caption",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/caption",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.caption2",
+      "kind": "case",
+      "declaration": "case caption2",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/textstyle/caption2",
+      "area": "SwiftUI/Font",
+      "compileProbe": null
+    },
+    {
+      "name": "Font.TextStyle.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: [Font.TextStyle] { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases",
+      "area": "SwiftUI/Font",
+      "compileProbe": null,
+      "requirementOf": "CaseIterable"
+    },
+    {
+      "name": "Text.bold(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func bold(_ isActive: Bool) -> Text",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/bold(_:)",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.italic()",
+      "kind": "method",
+      "declaration": "nonisolated func italic() -> Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/italic()",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.italic(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func italic(_ isActive: Bool) -> Text",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/italic(_:)",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "Text.monospacedDigit()",
+      "kind": "method",
+      "declaration": "nonisolated func monospacedDigit() -> Text",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/monospaceddigit()",
+      "area": "SwiftUI/TextType",
+      "compileProbe": null
+    },
+    {
+      "name": "View.bold(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func bold(_ isActive: Bool = true) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/bold(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.italic(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func italic(_ isActive: Bool = true) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/italic(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.monospacedDigit()",
+      "kind": "method",
+      "declaration": "nonisolated func monospacedDigit() -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/monospaceddigit()",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalAlignment.firstTextBaseline",
+      "kind": "property",
+      "declaration": "static let firstTextBaseline: VerticalAlignment",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticalalignment/firsttextbaseline",
+      "area": "SwiftUI/VerticalAlignment",
+      "compileProbe": null
+    },
+    {
+      "name": "VerticalAlignment.lastTextBaseline",
+      "kind": "property",
+      "declaration": "static let lastTextBaseline: VerticalAlignment",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/verticalalignment/lasttextbaseline",
+      "area": "SwiftUI/VerticalAlignment",
+      "compileProbe": null
+    },
+    {
+      "name": "Alignment.leadingFirstTextBaseline",
+      "kind": "property",
+      "declaration": "static var leadingFirstTextBaseline: Alignment { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/alignment/leadingfirsttextbaseline",
+      "area": "SwiftUI/Alignment",
+      "compileProbe": null
+    },
+    {
+      "name": "Alignment.centerFirstTextBaseline",
+      "kind": "property",
+      "declaration": "static var centerFirstTextBaseline: Alignment { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/alignment/centerfirsttextbaseline",
+      "area": "SwiftUI/Alignment",
+      "compileProbe": null
+    },
+    {
+      "name": "Alignment.trailingFirstTextBaseline",
+      "kind": "property",
+      "declaration": "static var trailingFirstTextBaseline: Alignment { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/alignment/trailingfirsttextbaseline",
+      "area": "SwiftUI/Alignment",
+      "compileProbe": null
+    },
+    {
+      "name": "Alignment.leadingLastTextBaseline",
+      "kind": "property",
+      "declaration": "static var leadingLastTextBaseline: Alignment { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/alignment/leadinglasttextbaseline",
+      "area": "SwiftUI/Alignment",
+      "compileProbe": null
+    },
+    {
+      "name": "Alignment.centerLastTextBaseline",
+      "kind": "property",
+      "declaration": "static var centerLastTextBaseline: Alignment { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/alignment/centerlasttextbaseline",
+      "area": "SwiftUI/Alignment",
+      "compileProbe": null
+    },
+    {
+      "name": "Alignment.trailingLastTextBaseline",
+      "kind": "property",
+      "declaration": "static var trailingLastTextBaseline: Alignment { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/alignment/trailinglasttextbaseline",
+      "area": "SwiftUI/Alignment",
+      "compileProbe": null
     }
   ]
 }
