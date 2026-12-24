@@ -15,3 +15,5 @@
 - A `UILabel` an app makes draws no text, in a sheet or elsewhere: the gap is that of the label, not of the level.
 - A third sheet, a sheet over a full-screen cover and the lower sheet under another are not recorded
   (`docs/spec/UIKit/ElevatedLevel.md`, "Not probed").
+- A review finding that names a holdout probe is open, not verified against the oracle: The levels that a child of a navigation controller presented as a page sheet reads in `viewDidLoad` and `viewWillAppear`, from its own traits and from `UITraitCollection.current`.
+- Review finding open, not verified against the oracle: `docs/spec/UIKit/ElevatedLevel.md`:62: For `present(_:animated:completion:)` from the window's root with `currentContext` or `overCurrentContext`: whether the presenter's view stays in the window, and which appearance callbacks the presenter gets on presentation and dismissal.
