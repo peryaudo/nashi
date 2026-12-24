@@ -39,8 +39,7 @@ https://developer.apple.com/documentation/swiftui. The names below have no decla
 
 ## Behavior not recorded
 
-The choices listed under "Not probed" in the memo: the default rounded radius, corner curves, a destructive role under a tint in the
-automatic and borderless styles (probed in `bordered_tinted`, to be recorded).
+The choices listed under "Not probed" in the memo: the default rounded radius, corner curves, a negative or NaN radius.
 
 ## Not verified against the oracle
 

@@ -120,7 +120,8 @@ Bordered styles
   the fill is the tint at about 0.18 opacity, 0.25 in the dark scheme (`bordered_platter_fills`, `bordered_content_colors`,
   `bordered_dark_scheme`, `bordered_over_ground`, `bordered_tinted`). Prominent: fill the accent, red when destructive, content white
   (`prominent_platter_fills`, `prominent_content_colors`). A tint wins over the destructive role in both: bordered content and fill, and the
-  prominent fill, are the tint's (`bordered_tinted`). Disabled, both fill with the secondary system fill and draw content (194, 194, 197),
+  prominent fill, are the tint's; without a border, automatic and borderless, a destructive title and shape stay the
+  system red under a tint (`bordered_tinted`). Disabled, both fill with the secondary system fill and draw content (194, 194, 197),
   dark (82, 82, 87), over it (`bordered_platter_disabled`, `prominent_platter_disabled`, `bordered_content_disabled`,
   `bordered_dark_scheme`).
 - A template image takes the content color, an original or automatic one its own (`image_label_by_style`).
@@ -143,8 +144,6 @@ Shapes and control sizes
   to between 12 and 19. The target takes 8 up to regular and 14 from large. Samples at finer offsets would fix it.
 - The corner curve of each shape (the target: continuous capsule, circular circle, continuous rounded rectangle).
 - A given radius that is negative (the target: zero) or NaN (the target traps with the member's name).
-- To be recorded: a destructive role's title and unfilled shape under a tint in the automatic and borderless styles (`bordered_tinted`; the
-  target: the system red).
 
 ## Not probed: the pressed state
 
