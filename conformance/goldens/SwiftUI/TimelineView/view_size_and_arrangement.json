@@ -25,9 +25,19 @@
       "key": "second",
       "kind": "geometry",
       "value": [85.0, 59.0, 30.0, 10.0]
+    },
+    {
+      "key": "first in stack",
+      "kind": "geometry",
+      "value": [181.0, 432.0, 40.0, 20.0]
+    },
+    {
+      "key": "second in stack",
+      "kind": "geometry",
+      "value": [186.0, 460.0, 30.0, 10.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "cb04064fb6af37ead1e22046ea68283132039192d5425779e122ac5b61b8690c"
+  "source_sha256": "a059704eb0be61494c3dfc486d704a1cf64c21afe17f85d2e2880987e795af35"
 }
