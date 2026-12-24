@@ -12,7 +12,7 @@ extension UIImage {
         guard let context = UIGraphicsGetCurrentContext(), nashiDraws(rect), let cgImage else { return }
         guard images == nil else { nashiUnimplemented("UIImage.drawAsPattern(in:)") }
         // D24 has a pattern ignore the fill color, which leaves an untinted template open.
-        guard renderingMode != .alwaysTemplate || nashiTint != nil else {
+        guard !nashiIsTemplate || nashiTint != nil else {
             nashiUnimplemented("UIImage.drawAsPattern(in:)")
         }
         let size = size

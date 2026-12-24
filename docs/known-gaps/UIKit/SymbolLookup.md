@@ -42,6 +42,8 @@ fitted data behind it, and may differ from iOS by pixels, more the farther from 
   standard images `UIImage.add` and its siblings, `UITraitCollection.imageConfiguration`,
   `UIImage.traitCollection`, and the symbol effects of `UIImageView`.
 
+- `drawAsPattern(in:)` of a template symbol without a tint traps, as for a template bitmap.
+
 ## Unverified
 
 - The points of the memo's "Unspecified: confirm with a probe".
