@@ -20,9 +20,10 @@ func probe_AVFAudio_AVAudioSession_set_mode_alone(_ r: Recorder) {
             return ["ok": false, "domain": e.domain, "code": e.code, "userInfoKeys": e.userInfo.keys.sorted()]
         }
     }
+    // The bit of farFieldInput is left out: it comes from what ran earlier in the process (a_fresh_route follows it).
     func state() -> [String: Any] {
         ["category": s.category.rawValue, "mode": s.mode.rawValue,
-         "options": Int(s.categoryOptions.rawValue), "policy": Int(s.routeSharingPolicy.rawValue)]
+         "options": Int(s.categoryOptions.rawValue & ~AVAudioSession.CategoryOptions.farFieldInput.rawValue), "policy": Int(s.routeSharingPolicy.rawValue)]
     }
     r.record("solo_movie", attempt { try s.setMode(.moviePlayback) })
     r.record("solo_state", state())

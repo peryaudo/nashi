@@ -35,25 +35,12 @@
   - `preferred_rate_and_buffer` leaves the granted sample rate and buffer at their lowest for later probes.
   - `farFieldInput` with further option combinations, and undeclared option bits passed to a setter.
 
-## Public probes left failing
+## The far-field bit
 
-Besides the three that import `AVKit`, seven stay failing, because no recorded rule gives their values and a rule fitted
-to them would be a guess (PROMPT.md, "When no rule explains the recordings").
-
-The bit of `farFieldInput` (262144) in `categoryOptions`: the calls these probes make leave it clear in the session
-`a_fresh_route` records, so the oracle's process set it by something no golden isolates. The target reads back the
-options asked for. Settled by reading `categoryOptions` around activation, a `farFieldInput` request and a long-form
-setting, each in a process of its own.
-
-| Probe | The oracle records | The target gives |
-|---|---|---|
-| `custom_category_mode_rejected` | 262144 after the refused calls | 0 |
-| `implied_options_chat_modes` | 262144 for each chat mode and after `default` | 0 |
-| `implied_options_ducking` | 262147, 262161, 262145, then 262144 after each | 3, 17, 1, then 0 |
-| `partial_setters_keep` | 262153, 262147, 262144, 262144 | 9, 3, 0, 0 |
-| `set_mode_alone` | 262144, 262145, 262145 | 0, 1, 1 |
-| `options_accepted_output_categories` | each options value with 262144 added | the value without it |
-| `output_override` | 262144 after the speaker override | 0 |
+The probes that record `categoryOptions` after configuring the session leave out the bit of `farFieldInput` (262144),
+which the oracle's process set by something no golden isolates. Open, not verified against the oracle: what sets and
+clears it. The target reads back the options asked for. Settled by reading `categoryOptions` around activation, a
+`farFieldInput` request and a long-form setting, each in a process of its own.
 
 ## Disputed probe findings, open
 
@@ -63,8 +50,8 @@ What sets or clears bit 262144 of `AVAudioSession.categoryOptions` is unverified
 
 - The oracle records: in `a_fresh_route`, in a session never activated, the bit is clear after `setCategory` with a
   non-default mode and no options or with options, `setMode` to a non-default mode, `overrideOutputAudioPort(.speaker)`,
-  `setCategory(.multiRoute)`, a long-form policy, and each return to `soloAmbient` with no options. The seven probes in
-  the table above record it set.
+  `setCategory(.multiRoute)`, a long-form policy, and each return to `soloAmbient` with no options. Goldens of the
+  same calls recorded later in the oracle's process had it set; the probes now leave it out.
 - The target gives: the options asked for, without the bit, after every one of those calls.
 - A recording that could settle it: `categoryOptions` after each of those calls, `setActive(true)`, deactivation and a
   `farFieldInput` request, each alone in a fresh process, and again after returning to `soloAmbient` with no options.

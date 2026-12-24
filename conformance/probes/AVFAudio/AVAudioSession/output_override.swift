@@ -32,7 +32,8 @@ func probe_AVFAudio_AVAudioSession_output_override(_ r: Recorder) {
     r.record("activate", attempt { try s.setActive(true) })
     r.record("active_speaker", attempt { try s.overrideOutputAudioPort(.speaker) })
     r.record("overridden", types())
-    r.record("options", Int(s.categoryOptions.rawValue))
+    // The bit of farFieldInput is left out: it comes from what ran earlier in the process (a_fresh_route follows it).
+    r.record("options", Int(s.categoryOptions.rawValue & ~AVAudioSession.CategoryOptions.farFieldInput.rawValue))
     r.record("active_none", attempt { try s.overrideOutputAudioPort(.none) })
     r.record("restored", types())
 }

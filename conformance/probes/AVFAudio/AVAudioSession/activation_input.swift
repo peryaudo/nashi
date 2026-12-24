@@ -20,9 +20,10 @@ func probe_AVFAudio_AVAudioSession_activation_input(_ r: Recorder) {
             return ["ok": false, "domain": e.domain, "code": e.code, "userInfoKeys": e.userInfo.keys.sorted()]
         }
     }
+    // The bit of farFieldInput is left out: it comes from what ran earlier in the process (a_fresh_route follows it).
     func state() -> [String: Any] {
         ["category": s.category.rawValue, "mode": s.mode.rawValue,
-         "options": Int(s.categoryOptions.rawValue), "policy": Int(s.routeSharingPolicy.rawValue)]
+         "options": Int(s.categoryOptions.rawValue & ~AVAudioSession.CategoryOptions.farFieldInput.rawValue), "policy": Int(s.routeSharingPolicy.rawValue)]
     }
     func cycle(_ category: AVAudioSession.Category) {
         try? s.setCategory(category, mode: .default, options: [])

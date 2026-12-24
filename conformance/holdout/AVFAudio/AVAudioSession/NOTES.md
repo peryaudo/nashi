@@ -15,3 +15,6 @@ re-checked against a target run here):
   restores its preferences to 0, leaving the granted values changed.
 
 Public goldens record none of the last three behaviors (R60 is not met for them).
+
+Review finding 13: every probe here that records `categoryOptions` through its state helper now leaves the far-field bit
+out, which answers the order dependence described above once the goldens are recorded again.

@@ -214,8 +214,8 @@ what it does not mention is still open.
 - `requestRecordPermission(_:)` and `prepareRouteSelectionForPlayback` with a long-form video policy may show a system
   prompt that no run answers.
 - What puts the far-field bit into `categoryOptions`. In a session never activated no call of `a_fresh_route` sets it,
-  while other goldens read it after the same calls. No rule is taken: Nashi reads back the options asked for, and the
-  probes that record the bit fail (the known-gaps file). Settled by reading `categoryOptions` before and after
+  while goldens of the same calls, recorded later in the oracle's process, read it. No rule is taken: Nashi reads back
+  the options asked for. The probes that configure the session leave the bit out of their records. Settled by reading `categoryOptions` before and after
   `setActive(true)`, after deactivation, around a `farFieldInput` request and under a long-form policy, each in a process
   of its own.
 - What a preferred sample rate between the recorded grants gets, such as 12000, 16000 and 24000. Taken: the highest of
@@ -236,8 +236,9 @@ the session.
 That restoring does not give back all of the standing state, so some records depend on which probes ran earlier in the
 process:
 
-- The far-field bit of `categoryOptions` is neither restored nor controlled by any probe. Where a record reads it or not,
-  that is a fact about the run's order, not about the call recorded.
+- The far-field bit of `categoryOptions` is neither restored nor controlled by any probe. The probes that record
+  `categoryOptions` after configuring the session therefore leave it out; `a_fresh_route` and `a_fresh_configuration`
+  record it, in a session nothing has configured before them.
 - Writing back a preferred sample rate and buffer duration of 0 restores the preferences only. 0 is itself a request,
   granted as the lowest rate and the shortest buffer (`preferred_rate_and_buffer`, `rate_zero` and `duration_zero`), so
   probes that run later read those granted values, not 48000 Hz and 480 frames. Requesting 48000 and the standing buffer
@@ -268,9 +269,8 @@ Answers, iOS 26.2 (the probe that records each is named):
 - U4, contradicting D8: `ambient` does not report `mixWithOthers`, and the chat modes add no option
   (`category_each_readback`, `implied_options_chat_modes`). `duckOthers` reports `mixWithOthers` too
   (`implied_options_ducking`).
-- The bit of `farFieldInput` (262144) reads in `categoryOptions` after some configurations although nothing asked for it
-  (`custom_category_mode_rejected`, `partial_setters_keep`, `set_mode_alone`), and not in others
-  (`category_each_readback`, `activation_playback`, `long_form_policy`).
+- The bit of `farFieldInput` (262144) has read in `categoryOptions` after some configurations although nothing asked
+  for it, depending on what ran earlier in the process; what sets it is not known.
 - U5, contradicting D7: every option but `farFieldInput` is accepted in every category, and
   `bluetoothHighQualityRecording` is never read back. `farFieldInput` throws -50 in `NSOSStatusErrorDomain`. Alone it
   applies the category first under `ambient`, `playback` and `playAndRecord` but not `record` or `multiRoute`; with

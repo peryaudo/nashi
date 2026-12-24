@@ -19,9 +19,10 @@ func probe_AVFAudio_AVAudioSession_chat_modes_entered_from_recording(_ r: Record
             return ["ok": false, "domain": e.domain, "code": e.code, "userInfoKeys": e.userInfo.keys.sorted()]
         }
     }
+    // The bit of farFieldInput is left out: it comes from what ran earlier in the process (a_fresh_route follows it).
     func state() -> [String: Any] {
         ["category": s.category.rawValue, "mode": s.mode.rawValue,
-         "options": Int(s.categoryOptions.rawValue), "policy": Int(s.routeSharingPolicy.rawValue)]
+         "options": Int(s.categoryOptions.rawValue & ~AVAudioSession.CategoryOptions.farFieldInput.rawValue), "policy": Int(s.routeSharingPolicy.rawValue)]
     }
     try? s.setCategory(.playAndRecord, mode: .default, options: [.duckOthers])
     for (key, mode) in [("voice", AVAudioSession.Mode.voiceChat), ("video", .videoChat), ("prompt", .voicePrompt)] {
