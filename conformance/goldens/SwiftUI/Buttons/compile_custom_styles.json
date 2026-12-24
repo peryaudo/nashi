@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Buttons/compile_custom_styles",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e24b5b13e8451d7b208f4f352a314d54c8605ffdad66e4f61b16ac17875c70f7"
+}
