@@ -56,6 +56,7 @@ PROBE_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_]
 DIAGNOSTIC = re.compile(r"(?P<path>/[^:\n]*):(?P<line>\d+):(?P<column>\d+): (?P<kind>error|warning|note): ")
 UNPLACED_ERROR = re.compile(r"(<unknown>:0: )?error: ")
 MAX_FILE = 16 * 1024 * 1024
+MAX_TABLE = 512 * 1024 * 1024  # the table of tools/gen-registry, which grows by some 250 bytes with each probe
 MAX_TEXT = 16000
 MAX_TIMEOUT = 600.0
 LAUNCH_ALLOWANCE = 120.0
@@ -162,7 +163,7 @@ def shorten(text):
     return "[...]\n" + kept
 
 
-def read_regular(path, what):
+def read_regular(path, what, limit=MAX_FILE):
     """The bytes of a regular file. A link, a directory, a FIFO, or a device is never opened."""
     try:
         info = os.lstat(path)
@@ -170,12 +171,12 @@ def read_regular(path, what):
         raise ValueError("%s: %s cannot be examined (%s)" % (path, what, type(error).__name__))
     if not stat.S_ISREG(info.st_mode):
         raise ValueError("%s: %s is not a regular file" % (path, what))
-    if info.st_size > MAX_FILE:
-        raise ValueError("%s: %s is larger than 16 MiB" % (path, what))
+    if info.st_size > limit:
+        raise ValueError("%s: %s is larger than %d MiB" % (path, what, limit // (1024 * 1024)))
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
         with os.fdopen(fd, "rb") as f:
-            return f.read(MAX_FILE + 1)
+            return f.read(limit + 1)
     except OSError as error:
         raise ValueError("%s: %s cannot be read (%s)" % (path, what, type(error).__name__))
 
@@ -476,7 +477,7 @@ def registry(root, python, work, held):
                 held.seal()
             raise Stop(EXIT_UNUSABLE, "tools/gen-registry refused the probe tree:\n%s" % said)
         try:
-            data = read_regular(path, "the table of tools/gen-registry")
+            data = read_regular(path, "the table of tools/gen-registry", MAX_TABLE)
         except ValueError as error:
             raise Stop(EXIT_FAILED, str(error))
     finally:

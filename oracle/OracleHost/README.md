@@ -408,6 +408,7 @@ regular file, and a name on the path that is there in another letter case make t
 the same for either quarantine list or a directory on its path (a link, a directory, a FIFO,
 another letter case) stops the run with status 4. `ORACLE_ENV.json`, a probe source, a test font, a journal, and a result document are read
 only when they are regular files of at most 16 MiB.
+The table of `tools/gen-registry`, which holds a row for every probe of the tree, may have 512 MiB.
 
 ## Plan
 

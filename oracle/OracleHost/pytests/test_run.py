@@ -1658,6 +1658,23 @@ class Requests(OracleRunCase):
         self.assertIn("gen-registry", self.report["error"])
         self.assert_nothing_ran()
 
+    def test_a_table_of_more_than_16_mib_is_read(self):
+        a = self.probe("Foundation/Data/count")
+        tool = os.path.join(self.root, "tools", "gen-registry")
+        with open(tool, encoding="utf-8") as f:
+            real = f.read()
+        os.remove(tool)
+        self.write("tools/gen-registry-real", real.encode("utf-8"))
+        self.write("tools/gen-registry", b"""import os, subprocess, sys
+status = subprocess.call([sys.executable, __file__ + "-real"] + sys.argv[1:])
+if status == 0 and "json" in sys.argv:
+    with open(sys.argv[sys.argv.index("--output") + 1], "a") as f:
+        f.write(" " * (17 * 1024 * 1024))
+sys.exit(status)
+""")
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        self.assertEqual(len(self.written()), 1)
+
     def test_an_api_list_that_cannot_be_read_ends_the_run(self):
         a = self.probe("Foundation/Data/count")
         self.write("api-docs/Foundation.json", b'{"symbols": [{"name": "NSObject"}]}')
