@@ -108,4 +108,15 @@ func probe_SwiftUI_TimelineView_view_size_and_arrangement(_ r: Recorder) {
     for key in ["timeline", "first", "second"] {
         r.record(key, journal.frames[key].map { $0.offsetBy(dx: -origin.x, dy: -origin.y) }, as: .geometry)
     }
+    let (stacked, _) = mount(HStack {
+        TimelineView(.everyMinute) { _ in
+            Color.red.frame(width: 40, height: 20).background(Spot(journal: journal, key: "first in stack"))
+            Color(UIColor.blue).frame(width: 30, height: 10).background(Spot(journal: journal, key: "second in stack"))
+        }
+    })
+    defer { unmount(stacked) }
+    ProbeRunLoop.run(for: 0.1)
+    for key in ["first in stack", "second in stack"] {
+        r.record(key, journal.frames[key], as: .geometry)
+    }
 }
