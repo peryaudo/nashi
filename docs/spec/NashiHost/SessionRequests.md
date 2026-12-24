@@ -49,7 +49,8 @@ the device's appearance; a value other than `light` and `dark` ends the app. Req
 sent by `nashi set appearance light|dark`, carry no payload and succeed with an empty one; an explicit host server has
 no appearance and answers with an error. Any other value of either command is a usage error, exit 2.
 
-The device's appearance is the style of every view that neither sets one nor has a superview that does, of
+The device's appearance is the style of `UIScreen.main.traitCollection`, of every view that neither sets one nor has
+a superview that does, of
 `UITraitCollection.current` outside callbacks, of the lookup of a catalog image without traits, and so of the picture's
 status bar and keyboard and of SwiftUI's `colorScheme`, the content of an open sheet included. What a view gets on a
 change is in [UIView](../UIKit/UIView.md#appearance-changes). No golden records a dark device: the probes run light.

@@ -15,4 +15,6 @@ open class UIScreen: NSObject {
     open var scale: CGFloat { /* docs/spec/UIKit/AppLaunch.md Q1: pinned device. */ 3 }
     open var nativeBounds: CGRect { CGRect(x: 0, y: 0, width: bounds.width * scale, height: bounds.height * scale) }
     open var nativeScale: CGFloat { scale }
+    // The device's traits, its appearance included (docs/spec/NashiHost/SessionRequests.md, "Appearance").
+    open var traitCollection: UITraitCollection { UITraitCollection(values: .device) }
 }

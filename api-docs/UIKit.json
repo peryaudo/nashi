@@ -11033,6 +11033,20 @@
       "compileProbe": "UIKit/AppLaunch/compile_UIScreen_nativeScale"
     },
     {
+      "name": "UIScreen.traitCollection",
+      "kind": "property",
+      "declaration": "var traitCollection: UITraitCollection { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollection",
+      "area": "UIKit/UIScreen"
+    },
+    {
       "name": "UIWindow.init()",
       "kind": "init",
       "declaration": "convenience init()",

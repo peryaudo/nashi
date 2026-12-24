@@ -88,6 +88,7 @@ let twoColors = UIColor { $0.userInterfaceStyle == .dark
 final class Drawing: UIView {
     override func draw(_ rect: CGRect) {
         note("draw " + name(UITraitCollection.current.userInterfaceStyle))
+        note("screen " + name(UIScreen.main.traitCollection.userInterfaceStyle))
         guard let context = UIGraphicsGetCurrentContext() else { return }
         context.setFillColor(twoColors.cgColor)
         context.fill(bounds)
@@ -136,7 +137,8 @@ class AppearanceDelegate: UIResponder, UIApplicationDelegate {
         self.window = window
         window.makeKeyAndVisible()
         note("launch " + name(controller.view.traitCollection.userInterfaceStyle) + " "
-             + name(UITraitCollection.current.userInterfaceStyle))
+             + name(UITraitCollection.current.userInterfaceStyle) + " "
+             + name(UIScreen.main.traitCollection.userInterfaceStyle))
         return true
     }
 
@@ -712,12 +714,13 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                     try:
                         command("set", "appearance", "sepia", status=2)
                         self.check_appearance(command, scratch, start)
-                        self.assertIn(f"launch {start} {start}\n", log.read_text())
+                        self.assertIn(f"launch {start} {start} {start}\n", log.read_text())
+                        self.assertIn(f"screen {start}\n", log.read_text())
                         log.write_text("")
                         self.assertEqual(command("set", "appearance", other), f"appearance: {other}\n")
                         self.check_appearance(command, scratch, other)
                         lines = log.read_text().splitlines()
-                        for call in ("draw", "layout", "tint"):
+                        for call in ("draw", "layout", "tint", "screen"):
                             self.assertIn(f"{call} {other}", lines)
                             self.assertNotIn(f"{call} {start}", lines)
                         self.assertIn(f"sheet {other}", lines)
