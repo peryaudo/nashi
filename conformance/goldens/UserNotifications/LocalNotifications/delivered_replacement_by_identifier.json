@@ -1,0 +1,62 @@
+{
+  "probe": "UserNotifications/LocalNotifications/delivered_replacement_by_identifier",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "old_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "old_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "old_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [
+        ["twice", "old"]
+      ]
+    },
+    {
+      "key": "new_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "new_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "new_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["old", "new"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [
+        ["twice", "new"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54a6c6ea2133ef89980169bdbb1227dcc8cb45af3f1ff048e9460bf13fcc7e56"
+}
