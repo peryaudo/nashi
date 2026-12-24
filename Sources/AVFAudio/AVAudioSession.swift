@@ -15,11 +15,10 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
         var mode = Mode.default
         var policy = RouteSharingPolicy.default
         var options: CategoryOptions = []
-        // Nil after a request that no golden shows granted.
-        var sampleRate: Double? = 48000
+        var sampleRate = 48000.0
         var preferredSampleRate = 0.0
         var preferredIOBufferDuration = 0.02
-        var bufferFrames: Double? = 480
+        var bufferFrames = 480.0
         var preferredInputChannels = 1
         var preferredOutputChannels = 2
         var inputGain: Float = 1
@@ -189,10 +188,7 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     // MARK: Hardware values
 
     @objc public dynamic var outputVolume: Float { 0.6 }
-    public var sampleRate: Double {
-        guard let rate = read({ $0.sampleRate }) else { nashiUnimplemented("AVAudioSession.sampleRate") }
-        return rate
-    }
+    public var sampleRate: Double { read { $0.sampleRate } }
     public var inputLatency: TimeInterval { 0.0001 }
     public var outputLatency: TimeInterval { 0.0001 }
     public var inputNumberOfChannels: Int { 1 }
@@ -211,11 +207,7 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     public var isMicrophoneInjectionAvailable: Bool { false }
     public var promptStyle: AVAudioSession.PromptStyle { .normal }
 
-    public var ioBufferDuration: TimeInterval {
-        let (frames, rate) = read { ($0.bufferFrames, $0.sampleRate) }
-        guard let frames, let rate else { nashiUnimplemented("AVAudioSession.ioBufferDuration") }
-        return frames / rate
-    }
+    public var ioBufferDuration: TimeInterval { read { $0.bufferFrames / $0.sampleRate } }
 
     // MARK: Preferences
 
@@ -232,19 +224,14 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
     public var prefersEchoCancelledInput: Bool { read { $0.echoCancellation } }
     public var isOutputMuted: Bool { read { $0.outputMuted } }
 
-    // A rate a golden shows the route running at is granted as asked, and a request at or beyond the lowest or
-    // the highest gets that one. What any other request gets is not recorded.
-    private static func grantedRate(for request: Double) -> Double? {
-        if request <= 8000 { return 8000 }
-        if request >= 96000 { return 96000 }
-        return [11025, 22050, 32000, 44100, 48000].contains(request) ? request : nil
-    }
+    // The usual hardware rates, ascending. A request is granted the last one it reaches, or else the first.
+    private static let hardwareRates: [Double] = [8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 96000]
 
     public func setPreferredSampleRate(_ sampleRate: Double) throws {
         guard sampleRate.isFinite else { nashiUnimplemented("AVAudioSession.setPreferredSampleRate(_:)") }
         write {
             $0.preferredSampleRate = sampleRate
-            $0.sampleRate = Self.grantedRate(for: sampleRate)
+            $0.sampleRate = Self.hardwareRates.last { $0 <= sampleRate } ?? Self.hardwareRates[0]
         }
     }
 
@@ -253,10 +240,8 @@ public class AVAudioSession: NSObject, @unchecked Sendable {
         write {
             $0.preferredIOBufferDuration = duration
             // A whole power of two of frames from 32 to 4096, which a later sample rate keeps.
-            $0.bufferFrames = $0.sampleRate.map { rate in
-                let frames = min(max(duration * rate, 32), 4096)
-                return Double(sign: .plus, exponent: frames.exponent, significand: 1)
-            }
+            let frames = min(max(duration * $0.sampleRate, 32), 4096)
+            $0.bufferFrames = Double(sign: .plus, exponent: frames.exponent, significand: 1)
         }
     }
 

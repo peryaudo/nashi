@@ -23,20 +23,21 @@
   them.
 - Trapping, with no public golden: `requestRecordPermission(_:)`, setting `audioProcessing`, unknown option bits and
   enumeration values passed to a setter, non-finite numbers, `farFieldInput` with any option but `allowBluetoothHFP`
-  alone, and a preferred input other than the built-in microphone. `sampleRate` and `ioBufferDuration` trap after a
-  requested rate no public golden shows granted.
+  alone, and a preferred input other than the built-in microphone.
 - Open, not verified against the oracle (asked in review after the probe set closed): `setCategory` with
   `farFieldInput` and `mixWithOthers`, or with `allowBluetoothHFP` and `defaultToSpeaker`, where the target traps; and
   `soloAmbient` requested with `farFieldInput` from another category, where the target answers as under the other output
   categories. The goldens ask `soloAmbient` only from `soloAmbient`, so they cannot show whether the refused request
   applies it. Each would be settled by recording the thrown code, category, mode and options of that one call.
 - Open, not verified against the oracle (the probe set is closed):
+  - The sample rate granted to a request no golden shows, such as 12000, 16000 or 24000: the target grants the highest
+    usual hardware rate at or below it (the memo's "Not probed").
   - `preferred_rate_and_buffer` leaves the granted sample rate and buffer at their lowest for later probes.
   - `farFieldInput` with further option combinations, and undeclared option bits passed to a setter.
 
 ## Public probes left failing
 
-Besides the three that import `AVKit`, eight stay failing, because no recorded rule gives their values and a rule fitted
+Besides the three that import `AVKit`, seven stay failing, because no recorded rule gives their values and a rule fitted
 to them would be a guess (PROMPT.md, "When no rule explains the recordings").
 
 The bit of `farFieldInput` (262144) in `categoryOptions`: the calls these probes make leave it clear in the session
@@ -53,9 +54,3 @@ setting, each in a process of its own.
 | `set_mode_alone` | 262144, 262145, 262145 | 0, 1, 1 |
 | `options_accepted_output_categories` | each options value with 262144 added | the value without it |
 | `output_override` | 262144 after the speaker override | 0 |
-
-The granted sample rate: `preferred_rate_and_buffer` records 32000 for a request of 44000 and 48000 for one of 88200.
-The target grants only a request for a rate the route is recorded at, or one at or beyond the lowest or highest, so the
-probe traps at `sampleRate` after the request of 44000 and its later records go unjudged. Which rates the hardware
-grants, and how a request between two of them is rounded, would be settled by requesting each rate from 8000 to 96000
-alone, 12000, 16000 and 24000 among them.

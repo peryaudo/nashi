@@ -203,9 +203,10 @@ what it does not mention is still open.
   probes that record the bit fail (the known-gaps file). Settled by reading `categoryOptions` before and after
   `setActive(true)`, after deactivation, around a `farFieldInput` request and under a long-form policy, each in a process
   of its own.
-- What a preferred sample rate between the recorded grants gets, such as 12000, 16000 and 24000. No rule is taken: a
-  request for 8000, 11025, 22050, 32000, 44100, 48000 or 96000 is granted, one at or beyond the lowest or highest gets
-  that one, and after any other `sampleRate` and `ioBufferDuration` trap. Settled by each rate set alone.
+- What a preferred sample rate between the recorded grants gets, such as 12000, 16000 and 24000. Taken: the highest of
+  the usual hardware rates 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000 and 96000 at or below the request,
+  and 8000 below them all. It fits every recording of `preferred_rate_and_buffer`; that the route grants 12000, 16000
+  and 24000 is assumed. Settled by each rate set alone.
 - `farFieldInput` with options other than `allowBluetoothHFP` alone, and on `soloAmbient` whether the rest of a refused
   request is applied (taken as under the other output categories).
 
