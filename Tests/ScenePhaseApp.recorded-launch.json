@@ -2,7 +2,7 @@
  "result": 1,
  "ok": true,
  "exit": 0,
- "source_sha256": "51eae7ef66889c4f8217ebd5a1ab8b5fcaed40108890aac9fd205d065d37f1f9",
+ "source_sha256": "e44c370f0cabc6ba068b1df4da78680037e7ab6dcdb852f9b83fac19f46966b5",
  "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
  "lines": [
   "app body phase=background",
@@ -21,10 +21,11 @@
   "view change active>inactive app=1 scene=1",
   "app body phase=background",
   "notification sceneDidEnterBackground app=2 scene=2",
+  "background after 1.0 s",
   "view body phase=background app=2 scene=2",
   "view change inactive>background app=2 scene=2",
   "end app=2 scene=2"
  ],
- "id": "001798094774561-df47cafa",
+ "id": "001798107894000-dc780c6d",
  "kind": "app-launch"
 }
