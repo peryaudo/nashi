@@ -1,0 +1,71 @@
+{
+  "probe": "AVFAudio/AVAudioSession/output_override",
+  "records": [
+    {
+      "key": "playback_speaker",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "playback_none",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "inactive_speaker",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "active_speaker",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "overridden",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 262144
+    },
+    {
+      "key": "active_none",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0bbb848f1b4222f509121508e3e220334f76c43a2951d470cf5a962a7a442c7"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "AVFAudio/AVAudioSession/other_preference_setters",
+  "records": [
+    {
+      "key": "aggregated",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": {
+        "actual": 0,
+        "ok": true,
+        "preferred": 4
+      }
+    },
+    {
+      "key": "injection",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "preferred": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f73c7fa8ee105808d76fe898505c970a82e232c29ffed781d9cc1797ad5accc"
+}

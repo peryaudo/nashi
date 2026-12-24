@@ -1,0 +1,35 @@
+{
+  "probe": "AVFAudio/AVAudioSession/numbers_outside_declared_enum_ranges",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "error_-50": -50,
+        "error_1": 1,
+        "error_560030580": 560030580,
+        "override_2": 2,
+        "override_5": 5,
+        "override_9": 9,
+        "permission_2": 2,
+        "permission_5": 5,
+        "permission_9": 9,
+        "policy_2": 2,
+        "policy_5": 5,
+        "policy_9": 9,
+        "reason_2": 2,
+        "reason_5": 5,
+        "reason_9": 9,
+        "rendering_-50": -50,
+        "rendering_1": 1,
+        "rendering_560030580": 560030580,
+        "type_2": 2,
+        "type_5": 5,
+        "type_9": 9
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8d53c92afb27cd2dacb07bd50348be5a8b0004784a792652535d7c1e9ddb379"
+}

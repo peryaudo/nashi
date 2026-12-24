@@ -1,0 +1,43 @@
+{
+  "probe": "AVFAudio/AVAudioSession/activation_options_passed",
+  "records": [
+    {
+      "key": "deactivate_never_activated",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "notify_never_activated",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "notify_on_activation",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "unknown_bits",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "notify_on_deactivation",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "114ba0b49c7958368cf946c3821b37d519e19fe84ac919b6824e14248a3d3af3"
+}

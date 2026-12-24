@@ -1,0 +1,72 @@
+{
+  "probe": "AVFAudio/AVAudioSession/switching_setup_between_activations",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "switch",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryRecord",
+        "mode": "AVAudioSessionModeMeasurement",
+        "options": 262144,
+        "policy": 0
+      }
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": []
+      }
+    },
+    {
+      "key": "stop",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "state_after_stop",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryRecord",
+        "mode": "AVAudioSessionModeMeasurement",
+        "options": 262144,
+        "policy": 0
+      }
+    },
+    {
+      "key": "types_after_stop",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "facf204e10ab845ab7d2b0c4037f9928525164ed9c2fe681f7191bd323fa4576"
+}

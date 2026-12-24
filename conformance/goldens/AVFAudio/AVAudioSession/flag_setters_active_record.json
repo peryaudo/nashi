@@ -1,0 +1,68 @@
+{
+  "probe": "AVFAudio/AVAudioSession/flag_setters_active_record",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "haptics",
+      "kind": "value",
+      "value": [
+        {
+          "asked": true,
+          "ok": true,
+          "read": true
+        },
+        {
+          "asked": false,
+          "ok": true,
+          "read": false
+        }
+      ]
+    },
+    {
+      "key": "echo",
+      "kind": "value",
+      "value": [
+        {
+          "asked": true,
+          "ok": true,
+          "read": true
+        },
+        {
+          "asked": false,
+          "ok": true,
+          "read": false
+        }
+      ]
+    },
+    {
+      "key": "mute",
+      "kind": "value",
+      "value": [
+        {
+          "asked": true,
+          "ok": true,
+          "read": true
+        },
+        {
+          "asked": false,
+          "ok": true,
+          "read": false
+        }
+      ]
+    },
+    {
+      "key": "echo_enabled",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e397787fa94d76925aabcfe4d43ae7604652df6473c5bdcc3e3f44e16ad4249"
+}

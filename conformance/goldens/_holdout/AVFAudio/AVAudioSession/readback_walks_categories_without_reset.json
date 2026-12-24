@@ -1,0 +1,86 @@
+{
+  "probe": "AVFAudio/AVAudioSession/readback_walks_categories_without_reset",
+  "records": [
+    {
+      "key": "AVAudioSessionCategoryMultiRoute",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryMultiRoute",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategorySoloAmbient",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategorySoloAmbient",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryPlayAndRecord",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryAmbient",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryAmbient",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryRecord",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryPlayback",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a83a7e4a113d87ef6e669f0b7a94a53f5190c24577fe2a2dd7049b358d5eef5"
+}

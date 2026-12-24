@@ -1,0 +1,49 @@
+{
+  "probe": "AVFAudio/AVAudioSession/hardware_values_active_input",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "channelLayouts": 0,
+        "echoCancelledInputAvailable": false,
+        "inputAvailable": true,
+        "inputChannels": 1,
+        "inputGain": 1.0,
+        "inputGainSettable": false,
+        "inputLatency": 0.0001,
+        "ioBufferDuration": 0.01,
+        "maximumInputChannels": 2,
+        "maximumOutputChannels": 2,
+        "microphoneInjectionAvailable": false,
+        "otherAudioPlaying": false,
+        "outputChannels": 2,
+        "outputLatency": 0.0001,
+        "outputVolume": 0.6,
+        "renderingMode": 0,
+        "sampleRate": 48000.0,
+        "secondaryShouldBeSilenced": false
+      }
+    },
+    {
+      "key": "available_modes",
+      "kind": "value",
+      "value": ["AVAudioSessionModeDefault", "AVAudioSessionModeVoiceChat", "AVAudioSessionModeVideoRecording", "AVAudioSessionModeMeasurement", "AVAudioSessionModeMoviePlayback", "AVAudioSessionModeVideoChat", "AVAudioSessionModeShortFormVideo", "AVAudioSessionModeSpokenAudio", "AVAudioSessionModeDualRoute", "AVAudioSessionModeVoicePrompt"]
+    },
+    {
+      "key": "available_categories",
+      "kind": "value",
+      "value": ["AVAudioSessionCategoryAmbient", "AVAudioSessionCategorySoloAmbient", "AVAudioSessionCategoryPlayback", "AVAudioSessionCategoryRecord", "AVAudioSessionCategoryPlayAndRecord", "AVAudioSessionCategoryMultiRoute"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aceea388c3ae2d47eae9f53c83f410a0fe41bf9ce41c728ce00e26e46e68c669"
+}

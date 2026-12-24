@@ -1,0 +1,67 @@
+{
+  "probe": "AVFAudio/AVAudioSession/route_ports_play_and_record_active",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "route",
+      "kind": "value",
+      "value": {
+        "inputs": [
+          {
+            "bluetoothMicrophone": false,
+            "channels": null,
+            "dataSources": null,
+            "name": "MicrophoneBuiltIn",
+            "preferredDataSource": null,
+            "selectedDataSource": null,
+            "spatial": false,
+            "type": "MicrophoneBuiltIn",
+            "uid": "MicrophoneBuiltIn",
+            "voiceProcessing": false
+          }
+        ],
+        "outputs": [
+          {
+            "bluetoothMicrophone": false,
+            "channels": null,
+            "dataSources": null,
+            "name": "Speaker",
+            "preferredDataSource": null,
+            "selectedDataSource": null,
+            "spatial": false,
+            "type": "Speaker",
+            "uid": "Speaker",
+            "voiceProcessing": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "available_inputs",
+      "kind": "value",
+      "value": [
+        {
+          "bluetoothMicrophone": false,
+          "channels": null,
+          "dataSources": null,
+          "name": "MicrophoneBuiltIn",
+          "preferredDataSource": null,
+          "selectedDataSource": null,
+          "spatial": false,
+          "type": "MicrophoneBuiltIn",
+          "uid": "MicrophoneBuiltIn",
+          "voiceProcessing": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c08d771fed4c6dea3f32d058dd5140d683de947939a45859a5cfd94552f59d2"
+}

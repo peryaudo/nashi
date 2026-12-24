@@ -1,0 +1,82 @@
+{
+  "probe": "AVFAudio/AVAudioSession/long_form_combined_with_input",
+  "records": [
+    {
+      "key": "record_audio",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "after_record",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategorySoloAmbient",
+        "mode": "AVAudioSessionModeDefault",
+        "options": 262144,
+        "policy": 0
+      }
+    },
+    {
+      "key": "spoken",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_spoken",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayback",
+        "mode": "AVAudioSessionModeSpokenAudio",
+        "options": 262144,
+        "policy": 1
+      }
+    },
+    {
+      "key": "then_plain",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_plain",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayback",
+        "mode": "AVAudioSessionModeSpokenAudio",
+        "options": 262144,
+        "policy": 0
+      }
+    },
+    {
+      "key": "video_category",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "after_video",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayback",
+        "mode": "AVAudioSessionModeSpokenAudio",
+        "options": 262144,
+        "policy": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "118b89162132a952d4b8d60217108e72e28e87d62a8eeea24f5de03daa54d858"
+}

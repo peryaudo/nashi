@@ -1,0 +1,56 @@
+{
+  "probe": "AVFAudio/AVAudioSession/activation_playback",
+  "records": [
+    {
+      "key": "AVAudioSessionCategoryPlayback",
+      "kind": "value",
+      "value": {
+        "activate": {
+          "ok": true
+        },
+        "activate_again": {
+          "ok": true
+        },
+        "deactivate": {
+          "ok": true
+        },
+        "deactivate_again": {
+          "ok": true
+        },
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryAmbient",
+      "kind": "value",
+      "value": {
+        "activate": {
+          "ok": true
+        },
+        "activate_again": {
+          "ok": true
+        },
+        "deactivate": {
+          "ok": true
+        },
+        "deactivate_again": {
+          "ok": true
+        },
+        "state": {
+          "category": "AVAudioSessionCategoryAmbient",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a07ee988b3d56e1fd44dcf6895e562a81fca786745c3a0c1325c0583fd94626"
+}

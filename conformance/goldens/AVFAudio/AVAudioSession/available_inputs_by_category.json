@@ -1,0 +1,48 @@
+{
+  "probe": "AVFAudio/AVAudioSession/available_inputs_by_category",
+  "records": [
+    {
+      "key": "AVAudioSessionCategoryAmbient",
+      "kind": "value",
+      "value": {
+        "inputAvailable": true,
+        "inputChannels": 1,
+        "inputs": ["MicrophoneBuiltIn"],
+        "modes": ["AVAudioSessionModeDefault", "AVAudioSessionModeVoiceChat", "AVAudioSessionModeVideoRecording", "AVAudioSessionModeMeasurement", "AVAudioSessionModeMoviePlayback", "AVAudioSessionModeVideoChat", "AVAudioSessionModeShortFormVideo", "AVAudioSessionModeSpokenAudio", "AVAudioSessionModeDualRoute", "AVAudioSessionModeVoicePrompt"]
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryPlayback",
+      "kind": "value",
+      "value": {
+        "inputAvailable": true,
+        "inputChannels": 1,
+        "inputs": ["MicrophoneBuiltIn"],
+        "modes": ["AVAudioSessionModeDefault", "AVAudioSessionModeVoiceChat", "AVAudioSessionModeVideoRecording", "AVAudioSessionModeMeasurement", "AVAudioSessionModeMoviePlayback", "AVAudioSessionModeVideoChat", "AVAudioSessionModeShortFormVideo", "AVAudioSessionModeSpokenAudio", "AVAudioSessionModeDualRoute", "AVAudioSessionModeVoicePrompt"]
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryRecord",
+      "kind": "value",
+      "value": {
+        "inputAvailable": true,
+        "inputChannels": 1,
+        "inputs": ["MicrophoneBuiltIn"],
+        "modes": ["AVAudioSessionModeDefault", "AVAudioSessionModeVoiceChat", "AVAudioSessionModeVideoRecording", "AVAudioSessionModeMeasurement", "AVAudioSessionModeMoviePlayback", "AVAudioSessionModeVideoChat", "AVAudioSessionModeShortFormVideo", "AVAudioSessionModeSpokenAudio", "AVAudioSessionModeDualRoute", "AVAudioSessionModeVoicePrompt"]
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryPlayAndRecord",
+      "kind": "value",
+      "value": {
+        "inputAvailable": true,
+        "inputChannels": 1,
+        "inputs": ["MicrophoneBuiltIn"],
+        "modes": ["AVAudioSessionModeDefault", "AVAudioSessionModeVoiceChat", "AVAudioSessionModeVideoRecording", "AVAudioSessionModeMeasurement", "AVAudioSessionModeMoviePlayback", "AVAudioSessionModeVideoChat", "AVAudioSessionModeShortFormVideo", "AVAudioSessionModeSpokenAudio", "AVAudioSessionModeDualRoute", "AVAudioSessionModeVoicePrompt"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "539240f4fd65721965337157ede6e5de124afd9acd6c3e9760998e1474fe4c47"
+}

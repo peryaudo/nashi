@@ -1,0 +1,74 @@
+{
+  "probe": "AVFAudio/AVAudioSession/implied_options_ducking",
+  "records": [
+    {
+      "key": "duck",
+      "kind": "value",
+      "value": {
+        "after": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        },
+        "next": {
+          "ok": true
+        },
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262147,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "spoken",
+      "kind": "value",
+      "value": {
+        "after": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        },
+        "next": {
+          "ok": true
+        },
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262161,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "mix",
+      "kind": "value",
+      "value": {
+        "after": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        },
+        "next": {
+          "ok": true
+        },
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262145,
+          "policy": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba84dac10895728bcd6db112072c9afc476a54ddfc3335023389752d9e7f2549"
+}

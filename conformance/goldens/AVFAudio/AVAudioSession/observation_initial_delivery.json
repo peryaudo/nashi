@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioSession/observation_initial_delivery",
+  "records": [
+    {
+      "key": "volume",
+      "kind": "value",
+      "value": ["volume 0.6000000238418579"]
+    },
+    {
+      "key": "route",
+      "kind": "value",
+      "value": ["route [\"Speaker\"]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adb158885e89360bafbf6fcd6375f6f6508e88e69bf5553ed78ebd69f74e9d9b"
+}

@@ -1,0 +1,44 @@
+{
+  "probe": "AVFAudio/AVAudioSession/input_gain_range",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "settable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": {
+        "gain": 0.5,
+        "ok": true
+      }
+    },
+    {
+      "key": "above",
+      "kind": "value",
+      "value": {
+        "gain": 2.0,
+        "ok": true
+      }
+    },
+    {
+      "key": "below",
+      "kind": "value",
+      "value": {
+        "gain": -1.0,
+        "ok": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a3199c80aca4a6720c79491fbbc3a1c94a26ac7b5615754fe6eec03b52c204e"
+}

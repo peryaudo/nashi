@@ -1,0 +1,123 @@
+{
+  "probe": "AVFAudio/AVAudioSession/preferred_rate_and_buffer",
+  "records": [
+    {
+      "key": "rate_usual",
+      "kind": "value",
+      "value": {
+        "actual": 44100.0,
+        "ok": true,
+        "preferred": 44100.0
+      }
+    },
+    {
+      "key": "rate_huge",
+      "kind": "value",
+      "value": {
+        "actual": 96000.0,
+        "ok": true,
+        "preferred": 1000000.0
+      }
+    },
+    {
+      "key": "rate_negative",
+      "kind": "value",
+      "value": {
+        "actual": 8000.0,
+        "ok": true,
+        "preferred": -1.0
+      }
+    },
+    {
+      "key": "rate_zero",
+      "kind": "value",
+      "value": {
+        "actual": 8000.0,
+        "ok": true,
+        "preferred": 0.0
+      }
+    },
+    {
+      "key": "duration_usual",
+      "kind": "value",
+      "value": {
+        "actual": 0.008,
+        "ok": true,
+        "preferred": 0.01
+      }
+    },
+    {
+      "key": "duration_huge",
+      "kind": "value",
+      "value": {
+        "actual": 0.512,
+        "ok": true,
+        "preferred": 10.0
+      }
+    },
+    {
+      "key": "duration_negative",
+      "kind": "value",
+      "value": {
+        "actual": 0.004,
+        "ok": true,
+        "preferred": -1.0
+      }
+    },
+    {
+      "key": "duration_zero",
+      "kind": "value",
+      "value": {
+        "actual": 0.004,
+        "ok": true,
+        "preferred": 0.0
+      }
+    },
+    {
+      "key": "set_before_activation",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "rate_active",
+      "kind": "value",
+      "value": [22050.0, 22050.0]
+    },
+    {
+      "key": "duration_set_active",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "duration_active",
+      "kind": "value",
+      "value": [0.02, 0.01161]
+    },
+    {
+      "key": "deactivate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": [22050.0, 0.02]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8cfbb584d3034f34011314b565bf5180325c57181161ae00fedd2f063142226"
+}

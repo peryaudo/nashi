@@ -1,0 +1,69 @@
+{
+  "probe": "AVFAudio/AVAudioSession/partial_setters_keep",
+  "records": [
+    {
+      "key": "full",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayAndRecord",
+        "mode": "AVAudioSessionModeSpokenAudio",
+        "options": 262153,
+        "policy": 0
+      }
+    },
+    {
+      "key": "options_only",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_options_only",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayAndRecord",
+        "mode": "AVAudioSessionModeSpokenAudio",
+        "options": 262147,
+        "policy": 0
+      }
+    },
+    {
+      "key": "category_only",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_category_only",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayback",
+        "mode": "AVAudioSessionModeSpokenAudio",
+        "options": 262144,
+        "policy": 0
+      }
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_back",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayAndRecord",
+        "mode": "AVAudioSessionModeSpokenAudio",
+        "options": 262144,
+        "policy": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9366c67e27d54f5456f57b9ca8ad211395df71fbf6fbf33e0772f24b85e5b5e4"
+}

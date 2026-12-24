@@ -1,0 +1,78 @@
+{
+  "probe": "AVFAudio/AVAudioSession/a_fresh_preferences",
+  "records": [
+    {
+      "key": "sample_rate",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "io_buffer_duration",
+      "kind": "value",
+      "value": 0.02
+    },
+    {
+      "key": "input_channels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "output_channels",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "has_preferred_input",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "input_orientation",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "microphone_injection_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "prompt_style",
+      "kind": "value",
+      "value": 1852992876
+    },
+    {
+      "key": "no_system_alert_interruptions",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "echo_cancelled_input",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "interruption_on_route_disconnect",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "haptics_during_recording",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "multichannel_content",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "output_muted",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b19acf0a3e9e410ed30bb6e22b4ad1c225916f4c05b0ac538680a37b375f701e"
+}

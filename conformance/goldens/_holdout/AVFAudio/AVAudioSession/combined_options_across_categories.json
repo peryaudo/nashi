@@ -1,0 +1,89 @@
+{
+  "probe": "AVFAudio/AVAudioSession/combined_options_across_categories",
+  "records": [
+    {
+      "key": "loud",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 44,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "quiet",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 99,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "capture",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "state": {
+          "category": "AVAudioSessionCategoryRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262149,
+          "policy": 0
+        },
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "routes",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryMultiRoute",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262163,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "background",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryAmbient",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262155,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "unknownBits",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4913f08a75afc2688d151d77326be603064992ce8b9964bf6fb37513871cb0b9"
+}

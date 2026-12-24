@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioSession/domain_category_mode_strings",
+  "records": [
+    {
+      "key": "categories",
+      "kind": "value",
+      "value": ["AVAudioSessionCategoryAmbient", "AVAudioSessionCategorySoloAmbient", "AVAudioSessionCategoryPlayback", "AVAudioSessionCategoryRecord", "AVAudioSessionCategoryPlayAndRecord", "AVAudioSessionCategoryMultiRoute", "AVAudioSessionCategoryAudioProcessing"]
+    },
+    {
+      "key": "modes",
+      "kind": "value",
+      "value": ["AVAudioSessionModeDefault", "AVAudioSessionModeVoiceChat", "AVAudioSessionModeVideoChat", "AVAudioSessionModeGameChat", "AVAudioSessionModeVideoRecording", "AVAudioSessionModeMeasurement", "AVAudioSessionModeMoviePlayback", "AVAudioSessionModeSpokenAudio", "AVAudioSessionModeVoicePrompt", "AVAudioSessionModeDualRoute", "AVAudioSessionModeShortFormVideo"]
+    },
+    {
+      "key": "same_string_equals",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom_mode_keeps_string",
+      "kind": "value",
+      "value": "Probe Mode"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17dab5cf691d4e36deea8f5d26b1f0f32e7f2683278094461df3ca64cc2b6459"
+}

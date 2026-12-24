@@ -1,0 +1,18 @@
+{
+  "probe": "AVFAudio/AVAudioSession/a_fresh_configuration",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategorySoloAmbient",
+        "mode": "AVAudioSessionModeDefault",
+        "options": 0,
+        "policy": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cd303bebb2848f78b6cf0c4a390e322370a9dbfc9f66740286081782517625f"
+}

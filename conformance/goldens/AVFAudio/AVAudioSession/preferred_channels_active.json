@@ -1,0 +1,87 @@
+{
+  "probe": "AVFAudio/AVAudioSession/preferred_channels_active",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "output_zero",
+      "kind": "value",
+      "value": {
+        "actual": 2,
+        "ok": true,
+        "preferred": 0
+      }
+    },
+    {
+      "key": "input_zero",
+      "kind": "value",
+      "value": {
+        "actual": 1,
+        "ok": true,
+        "preferred": 0
+      }
+    },
+    {
+      "key": "output_negative",
+      "kind": "value",
+      "value": {
+        "actual": 2,
+        "ok": true,
+        "preferred": 4294967295
+      }
+    },
+    {
+      "key": "input_negative",
+      "kind": "value",
+      "value": {
+        "actual": 1,
+        "ok": true,
+        "preferred": -1
+      }
+    },
+    {
+      "key": "output_one",
+      "kind": "value",
+      "value": {
+        "actual": 2,
+        "ok": true,
+        "preferred": 1
+      }
+    },
+    {
+      "key": "input_one",
+      "kind": "value",
+      "value": {
+        "actual": 1,
+        "ok": true,
+        "preferred": 1
+      }
+    },
+    {
+      "key": "output_above",
+      "kind": "value",
+      "value": {
+        "actual": 2,
+        "ok": true,
+        "preferred": 99
+      }
+    },
+    {
+      "key": "input_above",
+      "kind": "value",
+      "value": {
+        "actual": 1,
+        "ok": true,
+        "preferred": 99
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9356933f922b6b1e84b7b47af10934010561e0dd981080872c4a86f330863cc1"
+}

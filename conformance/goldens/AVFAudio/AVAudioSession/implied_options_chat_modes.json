@@ -1,0 +1,74 @@
+{
+  "probe": "AVFAudio/AVAudioSession/implied_options_chat_modes",
+  "records": [
+    {
+      "key": "video",
+      "kind": "value",
+      "value": {
+        "after": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        },
+        "mode_back_to_default": {
+          "ok": true
+        },
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeVideoChat",
+          "options": 262144,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "voice",
+      "kind": "value",
+      "value": {
+        "after": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        },
+        "mode_back_to_default": {
+          "ok": true
+        },
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeVoiceChat",
+          "options": 262144,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "game",
+      "kind": "value",
+      "value": {
+        "after": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 262144,
+          "policy": 0
+        },
+        "mode_back_to_default": {
+          "ok": true
+        },
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeGameChat",
+          "options": 262144,
+          "policy": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "485cd6cb75b137dabcdca1511fdb6bc607689abb63e74b36c552d157e068b18a"
+}

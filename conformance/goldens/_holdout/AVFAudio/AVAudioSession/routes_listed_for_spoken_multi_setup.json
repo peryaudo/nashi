@@ -1,0 +1,101 @@
+{
+  "probe": "AVFAudio/AVAudioSession/routes_listed_for_spoken_multi_setup",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "route",
+      "kind": "value",
+      "value": {
+        "inputs": [
+          {
+            "bluetoothMicrophone": false,
+            "channels": null,
+            "dataSources": null,
+            "name": "MicrophoneBuiltIn",
+            "preferredDataSource": null,
+            "selectedDataSource": null,
+            "spatial": false,
+            "type": "MicrophoneBuiltIn",
+            "uid": "MicrophoneBuiltIn",
+            "voiceProcessing": false
+          }
+        ],
+        "outputs": [
+          {
+            "bluetoothMicrophone": false,
+            "channels": null,
+            "dataSources": null,
+            "name": "Speaker",
+            "preferredDataSource": null,
+            "selectedDataSource": null,
+            "spatial": false,
+            "type": "Speaker",
+            "uid": "Speaker",
+            "voiceProcessing": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": [
+        {
+          "bluetoothMicrophone": false,
+          "channels": null,
+          "dataSources": null,
+          "name": "MicrophoneBuiltIn",
+          "preferredDataSource": null,
+          "selectedDataSource": null,
+          "spatial": false,
+          "type": "MicrophoneBuiltIn",
+          "uid": "MicrophoneBuiltIn",
+          "voiceProcessing": false
+        }
+      ]
+    },
+    {
+      "key": "video_route",
+      "kind": "value",
+      "value": {
+        "inputs": [
+          {
+            "bluetoothMicrophone": false,
+            "channels": null,
+            "dataSources": null,
+            "name": "MicrophoneBuiltIn",
+            "preferredDataSource": null,
+            "selectedDataSource": null,
+            "spatial": false,
+            "type": "MicrophoneBuiltIn",
+            "uid": "MicrophoneBuiltIn",
+            "voiceProcessing": false
+          }
+        ],
+        "outputs": [
+          {
+            "bluetoothMicrophone": false,
+            "channels": null,
+            "dataSources": null,
+            "name": "Speaker",
+            "preferredDataSource": null,
+            "selectedDataSource": null,
+            "spatial": false,
+            "type": "Speaker",
+            "uid": "Speaker",
+            "voiceProcessing": false
+          }
+        ]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "085285f0baa165ad3940986c95daec0da42e8eaec180f3335d712115340f2a81"
+}

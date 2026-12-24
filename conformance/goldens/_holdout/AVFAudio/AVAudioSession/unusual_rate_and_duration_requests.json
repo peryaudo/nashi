@@ -1,0 +1,78 @@
+{
+  "probe": "AVFAudio/AVAudioSession/unusual_rate_and_duration_requests",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "rate_low",
+      "kind": "value",
+      "value": {
+        "actual": 8000.0,
+        "ok": true,
+        "preferred": 8000.0
+      }
+    },
+    {
+      "key": "rate_odd",
+      "kind": "value",
+      "value": {
+        "actual": 12000.0,
+        "ok": true,
+        "preferred": 12345.0
+      }
+    },
+    {
+      "key": "rate_studio",
+      "kind": "value",
+      "value": {
+        "actual": 96000.0,
+        "ok": true,
+        "preferred": 96000.0
+      }
+    },
+    {
+      "key": "rate_tiny",
+      "kind": "value",
+      "value": {
+        "actual": 8000.0,
+        "ok": true,
+        "preferred": 1.0
+      }
+    },
+    {
+      "key": "duration_short",
+      "kind": "value",
+      "value": {
+        "actual": 0.004,
+        "ok": true,
+        "preferred": 0.001
+      }
+    },
+    {
+      "key": "duration_medium",
+      "kind": "value",
+      "value": {
+        "actual": 0.032,
+        "ok": true,
+        "preferred": 0.05
+      }
+    },
+    {
+      "key": "duration_second",
+      "kind": "value",
+      "value": {
+        "actual": 0.512,
+        "ok": true,
+        "preferred": 1.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "603bcf7fb4b483379cdf4078d31e5afe5e1f606b9555d163cebc483979d94947"
+}

@@ -1,0 +1,77 @@
+{
+  "probe": "AVFAudio/AVAudioSession/a_fresh_route",
+  "records": [
+    {
+      "key": "route",
+      "kind": "value",
+      "value": {
+        "inputs": [],
+        "outputs": [
+          {
+            "bluetoothMicrophone": false,
+            "channels": null,
+            "dataSources": null,
+            "name": "Speaker",
+            "preferredDataSource": null,
+            "selectedDataSource": null,
+            "spatial": false,
+            "type": "Speaker",
+            "uid": "Speaker",
+            "voiceProcessing": false
+          }
+        ]
+      }
+    },
+    {
+      "key": "available_inputs",
+      "kind": "value",
+      "value": [
+        {
+          "bluetoothMicrophone": false,
+          "channels": null,
+          "dataSources": null,
+          "name": "MicrophoneBuiltIn",
+          "preferredDataSource": null,
+          "selectedDataSource": null,
+          "spatial": false,
+          "type": "MicrophoneBuiltIn",
+          "uid": "MicrophoneBuiltIn",
+          "voiceProcessing": false
+        }
+      ]
+    },
+    {
+      "key": "available_categories",
+      "kind": "value",
+      "value": ["AVAudioSessionCategoryAmbient", "AVAudioSessionCategorySoloAmbient", "AVAudioSessionCategoryPlayback", "AVAudioSessionCategoryRecord", "AVAudioSessionCategoryPlayAndRecord", "AVAudioSessionCategoryMultiRoute"]
+    },
+    {
+      "key": "available_modes",
+      "kind": "value",
+      "value": ["AVAudioSessionModeDefault", "AVAudioSessionModeVoiceChat", "AVAudioSessionModeVideoRecording", "AVAudioSessionModeMeasurement", "AVAudioSessionModeMoviePlayback", "AVAudioSessionModeVideoChat", "AVAudioSessionModeShortFormVideo", "AVAudioSessionModeSpokenAudio", "AVAudioSessionModeDualRoute", "AVAudioSessionModeVoicePrompt"]
+    },
+    {
+      "key": "input_sources",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "output_sources",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "input_source",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "output_source",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a239aaf41b563e982d748a7e3f44f211c91af8f82f67f9b59ebed73e78631ed"
+}

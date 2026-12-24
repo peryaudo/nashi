@@ -1,0 +1,56 @@
+{
+  "probe": "AVFAudio/AVAudioSession/activation_input",
+  "records": [
+    {
+      "key": "AVAudioSessionCategoryPlayAndRecord",
+      "kind": "value",
+      "value": {
+        "activate": {
+          "ok": true
+        },
+        "activate_again": {
+          "ok": true
+        },
+        "deactivate": {
+          "ok": true
+        },
+        "deactivate_again": {
+          "ok": true
+        },
+        "state": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryRecord",
+      "kind": "value",
+      "value": {
+        "activate": {
+          "ok": true
+        },
+        "activate_again": {
+          "ok": true
+        },
+        "deactivate": {
+          "ok": true
+        },
+        "deactivate_again": {
+          "ok": true
+        },
+        "state": {
+          "category": "AVAudioSessionCategoryRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "983fc3da4395c21bda9df2bb14706c713a302c5663258fd18dc4cbf5eefb1a30"
+}

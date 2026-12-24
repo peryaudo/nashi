@@ -5,3 +5,7 @@ SwiftUI/SystemFont/nonbutton_item_capsule_points oracle: 3 runs did not agree
 SwiftUI/SystemFont/several_item_capsule_points oracle: 3 runs did not agree
 SwiftUI/SystemFont/drawn_label_capsule_points oracle: 3 runs did not agree
 SwiftUI/SystemFont/dark_search_field_points oracle: 3 runs did not agree
+AVFAudio/AVAudioSession/modes_accepted_input_categories oracle: 3 runs did not agree
+AVFAudio/AVAudioSession/modes_accepted_output_categories oracle: 3 runs did not agree
+AVFAudio/AVAudioSession/option_rejection_keeps_state oracle: 3 runs did not agree
+AVFAudio/AVAudioSession/options_accepted_input_categories oracle: 3 runs did not agree

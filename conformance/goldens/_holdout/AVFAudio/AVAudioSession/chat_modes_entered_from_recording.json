@@ -1,0 +1,64 @@
+{
+  "probe": "AVFAudio/AVAudioSession/chat_modes_entered_from_recording",
+  "records": [
+    {
+      "key": "voice",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeVoiceChat",
+          "options": 3,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "video",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeVideoChat",
+          "options": 3,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "prompt",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeVoicePrompt",
+          "options": 3,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "leave",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "left_state",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryRecord",
+        "mode": "AVAudioSessionModeVoicePrompt",
+        "options": 0,
+        "policy": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cecf656f56997dc7d20f9d572722901867f01907194e4dbe2a7bd33f47d0f65"
+}

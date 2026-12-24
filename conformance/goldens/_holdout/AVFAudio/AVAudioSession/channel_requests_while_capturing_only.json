@@ -1,0 +1,57 @@
+{
+  "probe": "AVFAudio/AVAudioSession/channel_requests_while_capturing_only",
+  "records": [
+    {
+      "key": "inactive_two",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "most",
+      "kind": "value",
+      "value": {
+        "asked": 2,
+        "ok": true,
+        "preferred": 2
+      }
+    },
+    {
+      "key": "over",
+      "kind": "value",
+      "value": {
+        "asked": 3,
+        "ok": true,
+        "preferred": 3
+      }
+    },
+    {
+      "key": "huge",
+      "kind": "value",
+      "value": {
+        "asked": 2147483647,
+        "ok": true,
+        "preferred": 2147483647
+      }
+    },
+    {
+      "key": "output_two",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "preferred": 2
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83b7d48764db727444ad9d37440ecf6be65ee910d82dd7bff6afc5880dfde8a3"
+}

@@ -1,0 +1,61 @@
+{
+  "probe": "AVFAudio/AVAudioSession/preferred_input_choice",
+  "records": [
+    {
+      "key": "nil_fresh",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "has_input",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "preferred_type",
+      "kind": "value",
+      "value": "MicrophoneBuiltIn"
+    },
+    {
+      "key": "equal_to_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "in_route",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "clear",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25825c2d50a5165915ce73c0da3dd31024ea837aad41ffd7b8f4839171ec7839"
+}

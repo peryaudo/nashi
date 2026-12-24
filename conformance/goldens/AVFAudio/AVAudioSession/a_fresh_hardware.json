@@ -1,0 +1,32 @@
+{
+  "probe": "AVFAudio/AVAudioSession/a_fresh_hardware",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "channelLayouts": 0,
+        "echoCancelledInputAvailable": false,
+        "inputAvailable": true,
+        "inputChannels": 1,
+        "inputGain": 1.0,
+        "inputGainSettable": false,
+        "inputLatency": 0.0001,
+        "ioBufferDuration": 0.01,
+        "maximumInputChannels": 2,
+        "maximumOutputChannels": 2,
+        "microphoneInjectionAvailable": false,
+        "otherAudioPlaying": false,
+        "outputChannels": 2,
+        "outputLatency": 0.0001,
+        "outputVolume": 0.6,
+        "renderingMode": 0,
+        "sampleRate": 48000.0,
+        "secondaryShouldBeSilenced": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2acb75e7130932d08d106e2a03da446963a22a4edf635bd907bd8f62dc85bba6"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "AVFAudio/AVAudioSession/speaker_override_then_cleared_types",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    },
+    {
+      "key": "force",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "forced",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    },
+    {
+      "key": "switch",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_switch",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc7fc043664a054541aafc62287ea7c98d16a20a90db31ed76760d7efa7d8fd1"
+}

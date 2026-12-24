@@ -1,0 +1,86 @@
+{
+  "probe": "AVFAudio/AVAudioSession/category_each_readback",
+  "records": [
+    {
+      "key": "AVAudioSessionCategoryPlayback",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayback",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryRecord",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryPlayAndRecord",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryPlayAndRecord",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryMultiRoute",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryMultiRoute",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryAmbient",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategoryAmbient",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        }
+      }
+    },
+    {
+      "key": "AVAudioSessionCategorySoloAmbient",
+      "kind": "value",
+      "value": {
+        "ok": true,
+        "state": {
+          "category": "AVAudioSessionCategorySoloAmbient",
+          "mode": "AVAudioSessionModeDefault",
+          "options": 0,
+          "policy": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8fd324aa8dde86985c1f0b093005a062ac577377db9a3fb0f7323ff3fc4316a"
+}

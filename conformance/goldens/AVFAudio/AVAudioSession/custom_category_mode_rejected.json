@@ -1,0 +1,58 @@
+{
+  "probe": "AVFAudio/AVAudioSession/custom_category_mode_rejected",
+  "records": [
+    {
+      "key": "category",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "empty_category",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "empty_mode",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayback",
+        "mode": "AVAudioSessionModeMoviePlayback",
+        "options": 262144,
+        "policy": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efe13cb850bd8cf38fc7edec51c04ba0105a05935e5fbe164174d3c7ad019775"
+}

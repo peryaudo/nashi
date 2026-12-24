@@ -1,0 +1,64 @@
+{
+  "probe": "AVFAudio/AVAudioSession/data_source_setters",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "input_nil",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "output_nil",
+      "kind": "value",
+      "value": {
+        "code": -50,
+        "domain": "NSOSStatusErrorDomain",
+        "ok": false,
+        "userInfoKeys": []
+      }
+    },
+    {
+      "key": "output_port_nil",
+      "kind": "value",
+      "value": [
+        {
+          "code": -50,
+          "domain": "NSOSStatusErrorDomain",
+          "ok": false,
+          "userInfoKeys": []
+        }
+      ]
+    },
+    {
+      "key": "input_port_nil",
+      "kind": "value",
+      "value": [
+        {
+          "code": -50,
+          "domain": "NSOSStatusErrorDomain",
+          "ok": false,
+          "userInfoKeys": []
+        }
+      ]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e1e8e6f93b6918393380ea288817db07fb7a59cdb3eb2745a200157eeb5cc4a"
+}

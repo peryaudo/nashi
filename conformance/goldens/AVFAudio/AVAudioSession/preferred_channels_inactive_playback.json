@@ -1,0 +1,35 @@
+{
+  "probe": "AVFAudio/AVAudioSession/preferred_channels_inactive_playback",
+  "records": [
+    {
+      "key": "output_two",
+      "kind": "value",
+      "value": {
+        "actual": 2,
+        "ok": true,
+        "preferred": 2
+      }
+    },
+    {
+      "key": "output_above",
+      "kind": "value",
+      "value": {
+        "actual": 2,
+        "ok": true,
+        "preferred": 99
+      }
+    },
+    {
+      "key": "input_one",
+      "kind": "value",
+      "value": {
+        "actual": 1,
+        "ok": true,
+        "preferred": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0a74aba4078f9d8dc20357642ebbe5a030c8467bfd0c73be838a6c5807e630f"
+}

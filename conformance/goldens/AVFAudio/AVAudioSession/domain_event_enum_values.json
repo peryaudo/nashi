@@ -1,0 +1,28 @@
+{
+  "probe": "AVFAudio/AVAudioSession/domain_event_enum_values",
+  "records": [
+    {
+      "key": "interruption_type",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "interruption_reason",
+      "kind": "value",
+      "value": [0, 1, 2, 4]
+    },
+    {
+      "key": "route_change_reason",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 6, 7, 8]
+    },
+    {
+      "key": "silence_hint",
+      "kind": "value",
+      "value": [1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94baaa11cf6cf4942a0ce9fd34c3c14f8652a5236dda108a140f7d3a8ae83099"
+}

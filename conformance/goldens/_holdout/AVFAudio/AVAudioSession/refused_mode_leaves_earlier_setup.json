@@ -1,0 +1,69 @@
+{
+  "probe": "AVFAudio/AVAudioSession/refused_mode_leaves_earlier_setup",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayback",
+        "mode": "AVAudioSessionModeSpokenAudio",
+        "options": 262147,
+        "policy": 0
+      }
+    },
+    {
+      "key": "game",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_game",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayback",
+        "mode": "AVAudioSessionModeGameChat",
+        "options": 262147,
+        "policy": 0
+      }
+    },
+    {
+      "key": "recording",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_recording",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryAmbient",
+        "mode": "AVAudioSessionModeVideoRecording",
+        "options": 262144,
+        "policy": 0
+      }
+    },
+    {
+      "key": "dual",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "after_dual",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryMultiRoute",
+        "mode": "AVAudioSessionModeDualRoute",
+        "options": 262148,
+        "policy": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5674fd0b1cb8312e0947088d06ca3b2f76c8ffe45ee6f7ec4d67d71c03af5530"
+}

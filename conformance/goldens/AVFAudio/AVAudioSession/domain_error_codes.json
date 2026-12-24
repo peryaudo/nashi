@@ -1,0 +1,50 @@
+{
+  "probe": "AVFAudio/AVAudioSession/domain_error_codes",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": {
+        "badParam": -50,
+        "cannotInterruptOthers": 560557684,
+        "cannotStartPlaying": 561015905,
+        "cannotStartRecording": 561145187,
+        "expiredSession": 561210739,
+        "incompatibleCategory": 560161140,
+        "insufficientPriority": 561017449,
+        "isBusy": 560030580,
+        "mediaServicesFailed": 1836282486,
+        "missingEntitlement": 1701737535,
+        "none": 0,
+        "resourceNotAvailable": 561145203,
+        "sessionNotActive": 1768841571,
+        "siriIsRecording": 1936290409,
+        "unspecified": 2003329396
+      }
+    },
+    {
+      "key": "round_trip",
+      "kind": "value",
+      "value": {
+        "badParam": true,
+        "cannotInterruptOthers": true,
+        "cannotStartPlaying": true,
+        "cannotStartRecording": true,
+        "expiredSession": true,
+        "incompatibleCategory": true,
+        "insufficientPriority": true,
+        "isBusy": true,
+        "mediaServicesFailed": true,
+        "missingEntitlement": true,
+        "none": true,
+        "resourceNotAvailable": true,
+        "sessionNotActive": true,
+        "siriIsRecording": true,
+        "unspecified": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "057b7f2c665fffa7f271a9a45deb5e6235d7f2eaa425270a74bdd9576c377dd5"
+}

@@ -1,0 +1,61 @@
+{
+  "probe": "AVFAudio/AVAudioSession/speaker_option_route",
+  "records": [
+    {
+      "key": "plain_inactive",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    },
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "plain_active",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "speaker_active",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    },
+    {
+      "key": "chat",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "chat_active",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1591456453c0e91bcb7b80f1005b1cfc7421db3fe71a66ecd61ae43eb69b5f2"
+}

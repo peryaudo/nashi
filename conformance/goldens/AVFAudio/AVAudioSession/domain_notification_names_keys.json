@@ -1,0 +1,43 @@
+{
+  "probe": "AVFAudio/AVAudioSession/domain_notification_names_keys",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": {
+        "availableInputsChange": "AVAudioSessionAvailableInputsChangeNotification",
+        "interruption": "AVAudioSessionInterruptionNotification",
+        "mediaServicesWereLost": "AVAudioSessionMediaServicesWereLostNotification",
+        "mediaServicesWereReset": "AVAudioSessionMediaServicesWereResetNotification",
+        "microphoneInjectionCapabilitiesChange": "AVAudioSessionMicrophoneInjectionCapabilitiesChangeNotification",
+        "outputMuteStateChange": "AVAudioSessionOutputMuteStateChangeNotification",
+        "renderingCapabilitiesChange": "AVAudioSessionRenderingCapabilitiesChangeNotification",
+        "renderingModeChange": "AVAudioSessionRenderingModeChangeNotification",
+        "routeChange": "AVAudioSessionRouteChangeNotification",
+        "silenceSecondaryAudioHint": "AVAudioSessionSilenceSecondaryAudioHintNotification",
+        "spatialPlaybackCapabilitiesChanged": "AVAudioSessionSpatialPlaybackCapabilitiesChangedNotification",
+        "userIntentToUnmuteOutput": "AVAudioSessionUserIntentToUnmuteOutputNotification"
+      }
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": {
+        "interruptionOption": "AVAudioSessionInterruptionOptionKey",
+        "interruptionReason": "AVAudioSessionInterruptionReasonKey",
+        "interruptionType": "AVAudioSessionInterruptionTypeKey",
+        "microphoneInjectionAvailable": "AVAudioSessionMicrophoneInjectionIsAvailableKey",
+        "muteState": "AVAudioSessionMuteStateKey",
+        "newRenderingMode": "AVAudioSessionRenderingModeNewRenderingModeKey",
+        "previousRoute": "AVAudioSessionRouteChangePreviousRouteKey",
+        "routeChangeReason": "AVAudioSessionRouteChangeReasonKey",
+        "silenceHintType": "AVAudioSessionSilenceSecondaryAudioHintTypeKey",
+        "spatialAudioEnabled": "AVAudioSessionSpatializationEnabledKey",
+        "wasSuspended": "AVAudioSessionInterruptionWasSuspendedKey"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27633746fe0af660f3f5e7ebefd7fc7ac5f9c2c8983e90ed1dde7ccf738cb473"
+}

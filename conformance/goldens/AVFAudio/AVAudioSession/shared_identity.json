@@ -1,0 +1,43 @@
+{
+  "probe": "AVFAudio/AVAudioSession/shared_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "route_identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "route_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "route_hash_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "port_identical",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "port_equal",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b36e3f17cd4657f274180120453faed24ba2d2833a6cb835876454079b43ea0c"
+}

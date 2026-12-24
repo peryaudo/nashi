@@ -1,0 +1,36 @@
+{
+  "probe": "AVFAudio/AVAudioSession/route_ports_playback_active",
+  "records": [
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "route",
+      "kind": "value",
+      "value": {
+        "inputs": [],
+        "outputs": [
+          {
+            "bluetoothMicrophone": false,
+            "channels": null,
+            "dataSources": null,
+            "name": "Speaker",
+            "preferredDataSource": null,
+            "selectedDataSource": null,
+            "spatial": false,
+            "type": "Speaker",
+            "uid": "Speaker",
+            "voiceProcessing": false
+          }
+        ]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c5821d78de69aaa6f80f568b68df0aba35b1c0de085dd4eece9409382b29504"
+}

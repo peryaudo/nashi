@@ -1,0 +1,33 @@
+{
+  "probe": "AVFAudio/AVAudioSession/domain_port_strings",
+  "records": [
+    {
+      "key": "ports",
+      "kind": "value",
+      "value": ["AirPlay", "AVB", "BluetoothA2DPOutput", "BluetoothHFP", "BluetoothLE", "MicrophoneBuiltIn", "Receiver", "Speaker", "CarAudio", "ContinuityMicrophone", "DisplayPort", "FireWire", "HDMIOutput", "Headphones", "MicrophoneWired", "LineIn", "LineOut", "PCI", "Thunderbolt", "USBAudio", "Virtual"]
+    },
+    {
+      "key": "orientations",
+      "kind": "value",
+      "value": ["Top", "Bottom", "Front", "Back", "Left", "Right"]
+    },
+    {
+      "key": "locations",
+      "kind": "value",
+      "value": ["Upper", "Lower"]
+    },
+    {
+      "key": "polar_patterns",
+      "kind": "value",
+      "value": ["Omnidirectional", "Cardioid", "Subcardioid", "Stereo"]
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": ["x", "y", "z", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7575265d5dd7699bc94c4850fec0abd3391ffe5ef0e8146cab78852dd01816cf"
+}

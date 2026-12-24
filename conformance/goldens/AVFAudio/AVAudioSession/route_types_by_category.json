@@ -1,0 +1,48 @@
+{
+  "probe": "AVFAudio/AVAudioSession/route_types_by_category",
+  "records": [
+    {
+      "key": "AVAudioSessionCategoryAmbient",
+      "kind": "value",
+      "value": {
+        "in": [],
+        "out": ["Speaker"]
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryPlayback",
+      "kind": "value",
+      "value": {
+        "in": [],
+        "out": ["Speaker"]
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryRecord",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": []
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryPlayAndRecord",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    },
+    {
+      "key": "AVAudioSessionCategoryMultiRoute",
+      "kind": "value",
+      "value": {
+        "in": ["MicrophoneBuiltIn"],
+        "out": ["Speaker"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "192cde0e3410a236795d6b7f29d98f22c40edfaa2203f9454940ab1870866447"
+}

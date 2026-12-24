@@ -1,0 +1,104 @@
+{
+  "probe": "AVFAudio/AVAudioSession/flag_setters_inactive",
+  "records": [
+    {
+      "key": "haptics",
+      "kind": "value",
+      "value": [
+        {
+          "asked": true,
+          "ok": true,
+          "read": true
+        },
+        {
+          "asked": false,
+          "ok": true,
+          "read": false
+        }
+      ]
+    },
+    {
+      "key": "multichannel",
+      "kind": "value",
+      "value": [
+        {
+          "asked": true,
+          "ok": true,
+          "read": true
+        },
+        {
+          "asked": false,
+          "ok": true,
+          "read": false
+        }
+      ]
+    },
+    {
+      "key": "system_alerts",
+      "kind": "value",
+      "value": [
+        {
+          "asked": true,
+          "ok": true,
+          "read": true
+        },
+        {
+          "asked": false,
+          "ok": true,
+          "read": false
+        }
+      ]
+    },
+    {
+      "key": "route_disconnect",
+      "kind": "value",
+      "value": [
+        {
+          "asked": true,
+          "ok": true,
+          "read": true
+        },
+        {
+          "asked": false,
+          "ok": true,
+          "read": false
+        }
+      ]
+    },
+    {
+      "key": "echo",
+      "kind": "value",
+      "value": [
+        {
+          "asked": true,
+          "ok": true,
+          "read": true
+        },
+        {
+          "asked": false,
+          "ok": true,
+          "read": false
+        }
+      ]
+    },
+    {
+      "key": "mute",
+      "kind": "value",
+      "value": [
+        {
+          "asked": true,
+          "ok": true,
+          "read": true
+        },
+        {
+          "asked": false,
+          "ok": true,
+          "read": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1905404e142f697fecafa9c13b7e1d1f2b8315689dabb731effdf9dbb4b98d1b"
+}

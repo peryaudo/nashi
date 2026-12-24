@@ -1,0 +1,59 @@
+{
+  "probe": "AVFAudio/AVAudioSession/set_mode_alone",
+  "records": [
+    {
+      "key": "solo_movie",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "solo_state",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategorySoloAmbient",
+        "mode": "AVAudioSessionModeMoviePlayback",
+        "options": 262144,
+        "policy": 0
+      }
+    },
+    {
+      "key": "playback_movie",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "playback_state",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayback",
+        "mode": "AVAudioSessionModeMoviePlayback",
+        "options": 262145,
+        "policy": 0
+      }
+    },
+    {
+      "key": "playback_voice_chat",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "kept_state",
+      "kind": "value",
+      "value": {
+        "category": "AVAudioSessionCategoryPlayback",
+        "mode": "AVAudioSessionModeVoiceChat",
+        "options": 262145,
+        "policy": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ebbebb8cb2c9138462af38a668a3243715a70823b2ad330ebed0b8d2a7df1b5"
+}

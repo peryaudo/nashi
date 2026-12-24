@@ -1,0 +1,55 @@
+{
+  "probe": "AVFAudio/AVAudioSession/gain_edges_before_and_during_use",
+  "records": [
+    {
+      "key": "idle_quarter",
+      "kind": "value",
+      "value": {
+        "gain": 0.25,
+        "ok": true
+      }
+    },
+    {
+      "key": "idle_over",
+      "kind": "value",
+      "value": {
+        "gain": 1.5,
+        "ok": true
+      }
+    },
+    {
+      "key": "activate",
+      "kind": "value",
+      "value": {
+        "ok": true
+      }
+    },
+    {
+      "key": "silent",
+      "kind": "value",
+      "value": {
+        "gain": 0.0,
+        "ok": true
+      }
+    },
+    {
+      "key": "full",
+      "kind": "value",
+      "value": {
+        "gain": 1.0,
+        "ok": true
+      }
+    },
+    {
+      "key": "slightly_over",
+      "kind": "value",
+      "value": {
+        "gain": 1.01,
+        "ok": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7419a2def3178301a36f8f520e746ed9685e9f749f59645c09b082384a4a9c94"
+}
