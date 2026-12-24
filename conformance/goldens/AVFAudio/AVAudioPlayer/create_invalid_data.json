@@ -18,9 +18,36 @@
         "created": false,
         "domain": "NSOSStatusErrorDomain"
       }
+    },
+    {
+      "key": "textHintedMP3",
+      "kind": "value",
+      "value": {
+        "code": 1685348671,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "textNamedMP3",
+      "kind": "value",
+      "value": {
+        "code": 1685348671,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "textNamedWave",
+      "kind": "value",
+      "value": {
+        "code": 1954115647,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a592d62a332af8949c572d48bb05193ecbd83418c35b3dd1d2de0f3b502d7d0e"
+  "source_sha256": "1de4c4d84a61123bfc53b583e759e4d5a96ccf9f690284a5e21fcf3b0c2c2570"
 }

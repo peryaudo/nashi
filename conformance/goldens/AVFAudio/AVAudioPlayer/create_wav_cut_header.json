@@ -18,9 +18,91 @@
         "created": true,
         "duration": 0.0
       }
+    },
+    {
+      "key": "formatWithoutData",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.0
+      }
+    },
+    {
+      "key": "formatChunkHeaderCut",
+      "kind": "value",
+      "value": {
+        "code": 1685348671,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "noChannels",
+      "kind": "value",
+      "value": {
+        "code": 1718449215,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "noRate",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": "+Infinity"
+      }
+    },
+    {
+      "key": "thirty_format",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "common": 0,
+        "interleaved": true,
+        "rate": 8000.0,
+        "standard": false
+      }
+    },
+    {
+      "key": "thirty_settings",
+      "kind": "value",
+      "value": {
+        "AVAudioFileTypeKey": 1463899717,
+        "AVEncoderBitRateKey": 0,
+        "AVFormatIDKey": 0,
+        "AVNumberOfChannelsKey": 0,
+        "AVSampleRateKey": 0.0
+      }
+    },
+    {
+      "key": "thirty_formatSettings",
+      "kind": "value",
+      "value": {
+        "AVFormatIDKey": 0,
+        "AVNumberOfChannelsKey": 1,
+        "AVSampleRateKey": 8000.0
+      }
+    },
+    {
+      "key": "thirty_prepare",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "thirty_play",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "thirty_playing",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "57fc8cb52bcc58fc1cea387838d4f04463b067d029f8226b54dbb35cf7818d6b"
+  "source_sha256": "fc56ce4af11a1970101f88691f0f3a344d30cca4c60022ddbf602afdba994893"
 }

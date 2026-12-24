@@ -18,9 +18,54 @@
         "created": false,
         "domain": "NSOSStatusErrorDomain"
       }
+    },
+    {
+      "key": "zerosFirst",
+      "kind": "value",
+      "value": {
+        "code": 1954115647,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "zerosFirstHinted",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.648
+      }
+    },
+    {
+      "key": "lettersFirst",
+      "kind": "value",
+      "value": {
+        "code": 1954115647,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "lettersFirstHinted",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.648
+      }
+    },
+    {
+      "key": "zerosFirstNamed",
+      "kind": "value",
+      "value": {
+        "channels": 1,
+        "created": true,
+        "duration": 0.648
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "eb5c32add32566fb470189ee4635634bbcb58b67b3d7dafa4775567132acf107"
+  "source_sha256": "5ec93617bf7dd26da3341f488f3df39493d128dea35837a8f929ebcdbf981c63"
 }

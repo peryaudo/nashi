@@ -19,7 +19,7 @@
     {
       "key": "duration",
       "kind": "value",
-      "value": 0.2
+      "value": 0.12
     },
     {
       "key": "callsInSecondPass",
@@ -35,9 +35,59 @@
       "key": "flags",
       "kind": "value",
       "value": [true]
+    },
+    {
+      "key": "calls_0",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extraPasses_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calls_1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extraPasses_1",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calls_2",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extraPasses_2",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls_3",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extraPasses_3",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "calls_5",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extraPasses_5",
+      "kind": "value",
+      "value": 4
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "86fb5aec69f776a4c85f817485c7802e5c71c93c05c1cbbff100120ec24bfbeb"
+  "source_sha256": "5a038636a1ac04928a4e0437b399ae55aaaa4269809b34fc43cd5e25e942737e"
 }

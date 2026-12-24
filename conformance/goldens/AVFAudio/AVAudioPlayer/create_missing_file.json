@@ -9,9 +9,27 @@
         "created": false,
         "domain": "NSOSStatusErrorDomain"
       }
+    },
+    {
+      "key": "directory",
+      "kind": "value",
+      "value": {
+        "code": 2003334207,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
+    },
+    {
+      "key": "unreadable",
+      "kind": "value",
+      "value": {
+        "code": -54,
+        "created": false,
+        "domain": "NSOSStatusErrorDomain"
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f4181911a928882a4748adbc2583b98f27c34f3776486fa22893ad8afa598724"
+  "source_sha256": "391a70aa8f64d4d966abce06483458403fcf3cf32175db41c5c6cb9f78cea775"
 }

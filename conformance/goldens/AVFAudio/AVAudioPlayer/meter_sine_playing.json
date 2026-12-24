@@ -10,9 +10,59 @@
       "key": "peak",
       "kind": "value",
       "value": -6.0
+    },
+    {
+      "key": "square",
+      "kind": "value",
+      "value": [-6.0, -6.0]
+    },
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": [-12.0, -12.0]
+    },
+    {
+      "key": "steppedLoud",
+      "kind": "value",
+      "value": [-2.0, -2.0]
+    },
+    {
+      "key": "halfVolume",
+      "kind": "value",
+      "value": [-6.0, -6.0]
+    },
+    {
+      "key": "pannedLeft",
+      "kind": "value",
+      "value": [-6.0, -6.0]
+    },
+    {
+      "key": "pannedRight",
+      "kind": "value",
+      "value": [-6.0, -6.0]
+    },
+    {
+      "key": "averageHeldSoonAfterStep",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "peakHeldSoonAfterStep",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "steppedLateAverageBand",
+      "kind": "value",
+      "value": -3.0
+    },
+    {
+      "key": "steppedLatePeakBand",
+      "kind": "value",
+      "value": 0.0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ffd37d889c1dd3466d612cc6050ee75af3b25a967cfa9ab6870afa4518321d23"
+  "source_sha256": "1356e475ca344b47c7d9f7a72b6f51648823cd47c5035419c6bd7de66d8b931f"
 }

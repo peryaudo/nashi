@@ -2,6 +2,46 @@
   "probe": "AVFAudio/AVAudioPlayer/rate_enabled_advance",
   "records": [
     {
+      "key": "one_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "half_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quarter_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneAndHalf_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "four_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "double",
       "kind": "value",
       "value": {
@@ -18,9 +58,124 @@
         "normal": false,
         "slow": true
       }
+    },
+    {
+      "key": "one_readBack",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "one_playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double_readBack",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "double_playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double_speed",
+      "kind": "value",
+      "value": "double"
+    },
+    {
+      "key": "half_readBack",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "half_playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "half_speed",
+      "kind": "value",
+      "value": "half"
+    },
+    {
+      "key": "quarter_readBack",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "quarter_playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quarter_speed",
+      "kind": "value",
+      "value": "quarter"
+    },
+    {
+      "key": "oneAndHalf_readBack",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "oneAndHalf_playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneAndHalf_speed",
+      "kind": "value",
+      "value": "oneAndHalf"
+    },
+    {
+      "key": "four_readBack",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "four_playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "four_speed",
+      "kind": "value",
+      "value": "fourfold"
+    },
+    {
+      "key": "zero_readBack",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "zero_playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero_speed",
+      "kind": "value",
+      "value": "still"
+    },
+    {
+      "key": "negative_readBack",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "negative_playing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative_speed",
+      "kind": "value",
+      "value": "still"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ae7b1814b461e0da91769a2c7640b1c9a42717f80fa87e9b8374c50756a00ac4"
+  "source_sha256": "11b5b1e75225944e5e685442826a4aa98d4fbad8bf5ca8b31f3123ef7a68343d"
 }
