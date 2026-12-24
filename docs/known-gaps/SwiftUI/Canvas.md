@@ -29,10 +29,10 @@ placeholder (memo E24).
 - A renderer that writes state: a write of `@State` is ignored, as one from `body` is, and a write of an observed property that it also reads redraws again.
 - Inputs that trap are listed under "Not probed" in the memo.
 
-## The quarantined redraw probe
+## Renderer runs after a change only the renderer reads
 
-`renders_after_change_read_inside` has no golden: three oracle runs did not agree (`conformance/quarantine.txt`). Redraws after a change that only the renderer reads,
-and after a change of the environment alone, are therefore checked by `Tests/NashiBuildTests/test_canvas.py` and no probe (memo "Not probed").
+No probe records how often the renderer runs after a `@State` or observed property that only it reads changes, or after the environment alone changes: the three oracle
+runs of a probe that recorded these counts did not agree, and it was discarded. `redraw_samples_after_change` records only the pictures and `body` counts.
 
 ## Differences in single pixels
 

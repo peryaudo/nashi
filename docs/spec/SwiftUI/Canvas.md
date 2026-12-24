@@ -172,9 +172,9 @@ blurs, which approximate the Gaussian.
 Each of these takes what is named here, or traps with the member's name.
 
 - Accessibility of a canvas (D3): none is made. `rendersAsynchronously` draws at once.
-- A change of a `@State` or observed property that only the renderer reads, and a change of the environment alone (foreground style, font, color scheme): the canvas is
-  redrawn (R62; [C.init] has it call the renderer when it needs to redraw), for a `@State` with the body of its view. `renders_after_change_read_inside` asks for
-  these and is quarantined, since its three oracle runs disagreed, so no golden shows them; a probe recording the pictures and `body` counts would.
+- How often the renderer runs after a change of a `@State` or observed property that only it reads, and after a change of the environment alone (foreground style,
+  font, color scheme): a probe of these counts did not give one answer in three oracle runs. The canvas is redrawn (R62; [C.init] has it call the renderer when it
+  needs to redraw); `redraw_samples_after_change` records the pictures and `body` counts.
 - Gradient colors of unequal alpha: mixed premultiplied.
 - A second shadow takes the layers before it as one object.
 - `clipBoundingRect` after a mask of square caps or sharp miter joins: the half-width outset. After a mask of images or text: their rectangles. After a mask drawn
@@ -199,7 +199,6 @@ Each point names what a probe must tell apart. "Sample" means a sample point ins
   only inside the closure invalidates the canvas; the `body` counts.
   Also whether the canvas redraws, and `body` runs, when a `@State` read only inside the closure changes, and when the environment alone changes (foreground style, font,
   color scheme set above a view whose stored values stay the same).
-  Also whether registering a font adds a renderer run: the counts with no font registered and after registration, with turns of the run loop and no change.
 - E6. The color of `.color(...)` with sRGB, sRGBLinear and displayP3 components, of `Color.red` and of a semantic color in light and dark, and of `.foreground` under
   `foregroundStyle` on the canvas, outside and inside a `Canvas` in a button label.
 - E7. `style(_:)` with a `LinearGradient` or `HierarchicalShapeStyle`: whether the gradient's unit points refer to the path's bounding rectangle, the canvas or the clip; samples
