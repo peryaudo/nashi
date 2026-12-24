@@ -20,3 +20,5 @@
   nobody has listened to it.
 - A decoding error during playback cannot happen, since the whole file is decoded at creation:
   `audioPlayerDecodeErrorDidOccur` is never called.
+- Review finding open, not verified against the oracle: `Sources/AVFAudio/AVAudioPlayer.swift`:103: When `audioPlayerDidFinishPlaying(_:successfully:)` is delivered while the main run loop is in the tracking mode (during a scroll or touch) is not verified.
+- Review finding open, not verified against the oracle: `Sources/AVFAudio/AVAudioPlayer.swift`:57: Whether a subclass of `AVAudioPlayer` can call `super.init(contentsOf:)`, `super.init(contentsOf:fileTypeHint:)`, `super.init(data:)` and `super.init(data:fileTypeHint:)` from its own initializer is not verified.
