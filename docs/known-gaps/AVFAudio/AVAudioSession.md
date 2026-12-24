@@ -25,3 +25,8 @@
   enumeration values passed to a setter, non-finite numbers, `farFieldInput` with any option but `allowBluetoothHFP`
   alone, and a preferred input other than the built-in microphone.
 - What puts the `farFieldInput` bit into `categoryOptions` is assumed, not recorded (the memo's "Not probed").
+- Open, not verified against the oracle (asked in review after the probe set closed): `setCategory` with
+  `farFieldInput` and `mixWithOthers`, or with `allowBluetoothHFP` and `defaultToSpeaker`, where the target traps; and
+  `soloAmbient` requested with `farFieldInput` from another category, where the target answers as under the other output
+  categories. The goldens ask `soloAmbient` only from `soloAmbient`, so they cannot show whether the refused request
+  applies it. Each would be settled by recording the thrown code, category, mode and options of that one call.
