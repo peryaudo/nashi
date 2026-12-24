@@ -2394,6 +2394,7 @@ def launch(root, args, name):
         if args.audio == "device":
             env["NASHI_AUDIO"] = "device"
         env["NASHI_APPEARANCE"] = args.appearance
+        env["NASHI_NETWORK"] = args.network
         if fixtures is not None:
             snapshot = directory / "network-fixtures.json"
             snapshot.write_text(json.dumps(fixtures), encoding="utf-8")
@@ -2653,7 +2654,10 @@ def main():
                      help="device: open a sound device and play what the app plays")
     run.add_argument("--appearance", choices=("light", "dark"), default="light",
                      help="the device's appearance at launch")
-    run.add_argument("--fixtures", type=Path, help="answer URL loads exclusively from this fixture directory")
+    run.add_argument("--fixtures", type=Path, help="answer URL loads from this fixture directory, "
+                     "and no others unless the network is live")
+    run.add_argument("--network", choices=("stub", "live"), default="stub",
+                     help="live sends the requests nothing else answers to their servers")
     tree = commands.add_parser("tree", help="print the session snapshot document")
     client = tree.add_mutually_exclusive_group()
     client.add_argument("--no-client", action="store_true",

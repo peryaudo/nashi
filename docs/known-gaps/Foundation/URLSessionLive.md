@@ -1,0 +1,17 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: Foundation/URLSessionLive
+
+See [the memo](../../spec/Foundation/URLSessionLive.md). The area has no probes. Of loads that
+reach a server the following is not covered.
+
+- HTTP authentication: a 401 with `Basic`, `Digest`, `NTLM` or `Negotiate` traps when a delegate
+  has a challenge method, and is otherwise delivered as the response. Proxy authentication.
+- `SecTrust`: certificate pinning and accepting a certificate the check refuses. Client
+  certificates, and -1205 and -1206.
+- `connectionProxyDictionary` traps. The proxy variables of the environment are followed, as
+  `libcurl` reads them.
+- HTTP cache freshness and revalidation; `httpMaximumConnectionsPerHost`; connection reuse (each
+  load opens its own).
+- App Transport Security; the cellular, expensive and constrained access switches;
+  `urlSession(_:task:didReceiveInformationalResponse:)`; resume data; background sessions.
+- Synchronous remote reads (`Data(contentsOf:)`) are not sent to a server.

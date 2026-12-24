@@ -1,0 +1,374 @@
+// SPDX-License-Identifier: Apache-2.0
+// The app of test_network_live.py. Its arguments are the mode and the servers' addresses, all
+// on the loopback address. Every check ends the process when it fails.
+
+import Foundation
+import NashiRuntime
+
+func check(_ condition: Bool, _ name: String, file: StaticString = #file, line: UInt = #line) {
+    precondition(condition, "failed: \(name)", file: file, line: line)
+}
+
+func say(_ text: String) {
+    print(text)
+    fflush(stdout)
+}
+
+final class Log: @unchecked Sendable {
+    private let lock = NSLock()
+    private var entries: [String] = []
+    func add(_ entry: String) { lock.lock(); entries.append(entry); lock.unlock() }
+    var all: [String] { lock.lock(); defer { lock.unlock() }; return entries }
+}
+
+final class Recorder: NSObject, URLSessionDataDelegate, URLSessionDownloadDelegate, @unchecked Sendable {
+    let log = Log()
+    let done = DispatchSemaphore(value: 0)
+    var refuseRedirects = false
+    var body = Data()
+    var failure: (any Error)?
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64,
+                    totalBytesSent: Int64, totalBytesExpectedToSend: Int64) {
+        if totalBytesSent == totalBytesExpectedToSend { log.add("sent \(totalBytesSent)") }
+    }
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
+        log.add("redirect \(response.statusCode) \(request.url!.path)")
+        completionHandler(refuseRedirects ? nil : request)
+    }
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive response: URLResponse,
+                    completionHandler: @escaping @Sendable (URLSession.ResponseDisposition) -> Void) {
+        log.add("response \((response as! HTTPURLResponse).statusCode)")
+        completionHandler(.allow)
+    }
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        if body.isEmpty { log.add("data") }
+        body.append(data)
+    }
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+        body = try! Data(contentsOf: location)
+        log.add("file")
+    }
+    func urlSession(_ session: URLSession, task: URLSessionTask,
+                    needNewBodyStream completionHandler: @escaping @Sendable (InputStream?) -> Void) {
+        completionHandler(InputStream(data: Data("streamed".utf8)))
+    }
+    func urlSession(_ session: URLSession, taskIsWaitingForConnectivity task: URLSessionTask) {
+        say("waiting")
+    }
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
+        failure = error
+        log.add("complete \((error as? URLError)?.code.rawValue ?? 0)")
+        done.signal()
+    }
+    func wait() { done.wait() }
+}
+
+final class Trust: NSObject, URLSessionDelegate, @unchecked Sendable {
+    let log = Log()
+    let disposition: URLSession.AuthChallengeDisposition
+    init(_ disposition: URLSession.AuthChallengeDisposition) { self.disposition = disposition }
+    func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
+                    completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+        log.add(challenge.protectionSpace.authenticationMethod)
+        completionHandler(disposition, nil)
+    }
+}
+
+final class Injected: URLProtocol, @unchecked Sendable {
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.path == "/injected" }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        client!.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: 299,
+                                                              httpVersion: "HTTP/1.1", headerFields: [:])!,
+                            cacheStoragePolicy: .notAllowed)
+        client!.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}
+
+struct Echo: Decodable {
+    let method: String
+    let path: String
+    let headers: [String: String]
+    let body: String
+}
+
+let arguments = Array(CommandLine.arguments.dropFirst())
+let mode = arguments[0]
+let base = URL(string: arguments[1])!
+func at(_ path: String) -> URL { URL(string: path, relativeTo: base)!.absoluteURL }
+func request(_ path: String, _ method: String = "GET", body: Data? = nil) -> URLRequest {
+    var request = URLRequest(url: at(path))
+    request.httpMethod = method
+    request.httpBody = body
+    return request
+}
+func echo(_ data: Data) -> Echo { try! JSONDecoder().decode(Echo.self, from: data) }
+func code(_ load: () async throws -> Void) async -> Int {
+    do {
+        try await load()
+        return 0
+    } catch {
+        check((error as NSError).domain == NSURLErrorDomain, "domain of \(error)")
+        return (error as NSError).code
+    }
+}
+func fetchCode(_ session: URLSession, _ request: URLRequest) async -> Int {
+    await code { _ = try await session.data(for: request) }
+}
+func status(_ response: URLResponse) -> Int { (response as! HTTPURLResponse).statusCode }
+func ephemeral(_ change: (URLSessionConfiguration) -> Void = { _ in }) -> URLSession {
+    let configuration = URLSessionConfiguration.ephemeral
+    change(configuration)
+    return URLSession(configuration: configuration)
+}
+
+switch mode {
+case "stub":
+    // Without the option no request leaves: the failure of a run with no network.
+    check(await fetchCode(.shared, request("/echo")) == -1002, "stub")
+
+case "requests":
+    let session = ephemeral {
+        $0.httpAdditionalHeaders = ["X-Session": "session", "X-Both": "session"]
+    }
+    var get = request("/echo?q=%E3%81%82")
+    get.setValue("request", forHTTPHeaderField: "X-Both")
+    get.setValue("", forHTTPHeaderField: "X-Empty")
+    let (data, response) = try await session.data(for: get)
+    var seen = echo(data)
+    check(status(response) == 200 && response.url == get.url, "status and url")
+    check(response.mimeType == "application/json" && response.expectedContentLength == Int64(data.count), "length")
+    check((response as! HTTPURLResponse).value(forHTTPHeaderField: "X-Twice") == "one, two", "joined fields")
+    check(seen.method == "GET" && seen.path == "/echo?q=%E3%81%82", "request line")
+    check(seen.headers["x-session"] == "session" && seen.headers["x-both"] == "request", "headers")
+    check(seen.headers["x-empty"] == "" && seen.body == "", "empty header and body")
+
+    for method in ["POST", "PUT", "PATCH", "DELETE"] {
+        let (data, _) = try await session.data(for: request("/echo", method, body: Data("body of \(method)".utf8)))
+        seen = echo(data)
+        check(seen.method == method && seen.body == "body of \(method)", method)
+    }
+    let (bare, _) = try await session.data(for: request("/echo", "POST"))
+    check(echo(bare).headers["content-length"] == "0", "empty post")
+    let (head, headResponse) = try await session.data(for: request("/echo", "HEAD"))
+    check(head.isEmpty && status(headResponse) == 200, "head")
+
+    let large = Data((0..<3_000_000).map { UInt8($0 % 251) })
+    let (uploaded, _) = try await session.upload(for: request("/length", "POST"), from: large)
+    check(String(decoding: uploaded, as: UTF8.self) == "\(large.count) \(large.reduce(0) { $0 + Int($1) })", "upload data")
+    let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try large.write(to: file)
+    let (fromFile, _) = try await session.upload(for: request("/length", "PUT"), fromFile: file)
+    check(fromFile == uploaded, "upload file")
+    try FileManager.default.removeItem(at: file)
+
+    let (place, placed) = try await session.download(from: at("/bytes/100000"))
+    let placedBytes = try Data(contentsOf: place)
+    check(status(placed) == 200 && placedBytes.count == 100_000, "download")
+    let (zipped, _) = try await session.data(from: at("/gzip"))
+    check(zipped == Data(String(repeating: "squeezed ", count: 200).utf8), "gzip")
+    let (missing, notFound) = try await session.data(from: at("/status/404"))
+    check(status(notFound) == 404 && missing == Data("status 404".utf8), "404 is a response")
+    let (_, bearer) = try await session.data(from: at("/status/401"))
+    check(status(bearer) == 401, "401 without a challenge scheme")
+
+    let caching = ephemeral()
+    var cached = request("/echo?cache")
+    cached.cachePolicy = .returnCacheDataDontLoad
+    check(await fetchCode(caching, cached) == -1008, "nothing cached")
+    cached.cachePolicy = .returnCacheDataElseLoad
+    let (stored, _) = try await caching.data(for: cached)
+    cached.cachePolicy = .returnCacheDataDontLoad
+    let (again, _) = try await caching.data(for: cached)
+    check(again == stored, "answered from the cache")
+
+    var unbounded = request("/echo")
+    unbounded.timeoutInterval = .infinity
+    check(await fetchCode(ephemeral { $0.timeoutIntervalForResource = .infinity }, unbounded) == 0, "no time limit")
+    var broken = request("/echo")
+    broken.setValue("one\r\nX-Smuggled: two", forHTTPHeaderField: "X-Broken")
+    let brokenCode = await fetchCode(session, broken)
+    check(brokenCode == -1000 || broken.value(forHTTPHeaderField: "X-Broken") == nil, "line break gave \(brokenCode)")
+
+    // An answer of the app's own comes before the server's.
+    let injected = ephemeral { $0.protocolClasses = [Injected.self] }
+    let (_, own) = try await injected.data(from: at("/injected"))
+    check(status(own) == 299, "protocol first")
+    let (_, server) = try await injected.data(from: at("/echo"))
+    check(status(server) == 200, "unclaimed by the protocol")
+
+case "delegates":
+    let recorder = Recorder()
+    let session = URLSession(configuration: .ephemeral, delegate: recorder, delegateQueue: nil)
+    var task: URLSessionTask = session.dataTask(with: request("/echo", "POST", body: Data("delegated".utf8)))
+    task.resume()
+    recorder.wait()
+    check(recorder.log.all == ["sent 9", "response 200", "data", "complete 0"], "order \(recorder.log.all)")
+    check(task.state == .completed && task.countOfBytesSent == 9 && task.countOfBytesExpectedToSend == 9, "counts")
+    check(task.countOfBytesReceived == Int64(recorder.body.count) && echo(recorder.body).body == "delegated", "body")
+
+    let upload = Recorder()
+    let uploading = URLSession(configuration: .ephemeral, delegate: upload, delegateQueue: OperationQueue())
+    uploading.uploadTask(with: request("/length", "POST"), from: Data(count: 500_000)).resume()
+    upload.wait()
+    check(upload.log.all == ["sent 500000", "response 200", "data", "complete 0"], "upload order \(upload.log.all)")
+
+    let stream = Recorder()
+    URLSession(configuration: .ephemeral, delegate: stream, delegateQueue: nil)
+        .uploadTask(withStreamedRequest: request("/echo", "POST")).resume()
+    stream.wait()
+    check(stream.log.all == ["response 200", "data", "complete 0"], "streamed order \(stream.log.all)")
+    check(echo(stream.body).body == "streamed", "streamed body")
+
+    let download = Recorder()
+    let downloading = URLSession(configuration: .ephemeral, delegate: download, delegateQueue: nil)
+    task = downloading.downloadTask(with: at("/bytes/70000"))
+    task.resume()
+    download.wait()
+    check(download.log.all == ["file", "complete 0"] && download.body.count == 70_000, "download delegate")
+
+    let answered = DispatchSemaphore(value: 0)
+    ephemeral().dataTask(with: at("/echo")) { data, response, error in
+        check(error == nil && status(response!) == 200 && echo(data!).method == "GET", "completion handler")
+        answered.signal()
+    }.resume()
+    answered.wait()
+
+case "redirects":
+    let recorder = Recorder()
+    let session = URLSession(configuration: .ephemeral, delegate: recorder, delegateQueue: nil)
+    for (code, method, body) in [(301, "GET", ""), (302, "GET", ""), (303, "GET", ""), (307, "POST", "kept"),
+                                 (308, "POST", "kept")] {
+        var post = request("/redirect/\(code)", "POST", body: Data("kept".utf8))
+        post.setValue("secret", forHTTPHeaderField: "Authorization")
+        let (data, response) = try await session.data(for: post)
+        let seen = echo(data)
+        check(seen.method == method && seen.body == body && response.url?.path == "/echo", "redirect \(code)")
+        check(seen.headers["authorization"] == "secret", "same origin keeps Authorization")
+    }
+    var away = request("/redirect/away")
+    away.setValue("secret", forHTTPHeaderField: "Authorization")
+    let (data, _) = try await session.data(for: away)
+    check(echo(data).headers["authorization"] == nil, "another host gets no Authorization")
+    let delegated = Recorder()
+    let following = URLSession(configuration: .ephemeral, delegate: delegated, delegateQueue: nil)
+    following.dataTask(with: at("/redirect/302")).resume()
+    delegated.wait()
+    check(delegated.log.all == ["redirect 302 /echo", "response 200", "data", "complete 0"], "\(delegated.log.all)")
+    let refusing = Recorder()
+    refusing.refuseRedirects = true
+    let staying = URLSession(configuration: .ephemeral, delegate: refusing, delegateQueue: nil)
+    staying.dataTask(with: at("/redirect/302")).resume()
+    refusing.wait()
+    check(refusing.log.all == ["redirect 302 /echo", "response 302", "data", "complete 0"], "\(refusing.log.all)")
+    check(refusing.body == Data("moved".utf8), "the redirect's own body")
+    check(await fetchCode(ephemeral(), request("/loop")) == -1007, "too many redirects")
+
+case "cookies":
+    let session = ephemeral()
+    _ = try await session.data(from: at("/cookies"))
+    let (data, _) = try await session.data(from: at("/echo"))
+    let sent = echo(data).headers["cookie"]?.components(separatedBy: "; ").sorted()
+    check(sent == ["first=1", "second=2"], "cookies \(String(describing: sent))")
+    check(session.configuration.httpCookieStorage?.cookies?.count == 2, "stored")
+    var without = request("/echo")
+    without.httpShouldHandleCookies = false
+    let (plain, _) = try await session.data(for: without)
+    check(echo(plain).headers["cookie"] == nil, "request without cookies")
+    let never = ephemeral { $0.httpCookieAcceptPolicy = .never }
+    _ = try await never.data(from: at("/cookies"))
+    check(never.configuration.httpCookieStorage?.cookies?.isEmpty ?? true, "never accepted")
+
+case "failures":
+    let session = ephemeral()
+    // arguments[2] is a port nothing listens on.
+    check(await fetchCode(session, URLRequest(url: URL(string: "http://127.0.0.1:\(arguments[2])/")!)) == -1004, "refused")
+    let long = String(repeating: "a", count: 64)
+    check(await fetchCode(session, URLRequest(url: URL(string: "http://\(long).invalid/")!)) == -1003, "no host")
+    check(await fetchCode(session, request("/drop")) == -1005, "closed unanswered")
+    check(await fetchCode(session, request("/half")) == -1005, "closed midway")
+    check(await fetchCode(session, request("/garbage")) == -1017, "not HTTP")
+    check(await fetchCode(session, URLRequest(url: URL(string: "nashi-other://127.0.0.1/")!)) == -1002, "scheme")
+
+    var impatient = request("/stall")
+    impatient.timeoutInterval = 1
+    check(await fetchCode(session, impatient) == -1001, "request's timeout")
+    check(await fetchCode(ephemeral { $0.timeoutIntervalForRequest = 0.5 }, request("/stall")) == -1001, "configured timeout")
+    // Five pieces 0.4 seconds apart outlast a request timeout of one second, not a resource timeout of one.
+    let (slow, _) = try await ephemeral { $0.timeoutIntervalForRequest = 1 }.data(from: at("/dribble"))
+    check(slow == Data("aaaaa".utf8), "data rearms the request timeout")
+    check(await fetchCode(ephemeral { $0.timeoutIntervalForResource = 1 }, request("/dribble")) == -1001, "resource timeout")
+
+    let pending = Task { await fetchCode(session, request("/stall")) }
+    try await Task.sleep(nanoseconds: 300_000_000)
+    pending.cancel()
+    check(await pending.value == -999, "cancelled async load")
+    let recorder = Recorder()
+    let cancelling = URLSession(configuration: .ephemeral, delegate: recorder, delegateQueue: nil)
+    let task = cancelling.dataTask(with: at("/half-wait"))
+    task.resume()
+    while recorder.log.all.isEmpty { try await Task.sleep(nanoseconds: 20_000_000) }
+    task.cancel()
+    recorder.wait()
+    check(recorder.log.all.last == "complete -999", "cancelled midway \(recorder.log.all)")
+
+case "zero-timeout":
+    var immediate = request("/echo")
+    immediate.timeoutInterval = 0
+    _ = await fetchCode(ephemeral(), immediate)
+    preconditionFailure("a timeout of zero was taken")
+
+case "tls":
+    // arguments: the trusted server, then one address and expected code for each other server.
+    let session = ephemeral()
+    var index = 2
+    while index < arguments.count {
+        let code = await fetchCode(session, URLRequest(url: URL(string: arguments[index])!))
+        check(code == Int(arguments[index + 1])!, "\(arguments[index]) gave \(code)")
+        index += 2
+    }
+    let (data, response) = try await session.data(from: at("/echo"))
+    check(status(response) == 200 && echo(data).method == "GET", "trusted")
+    for (disposition, expected) in [(URLSession.AuthChallengeDisposition.performDefaultHandling, 0),
+                                    (.cancelAuthenticationChallenge, -999)] {
+        let trust = Trust(disposition)
+        let asked = URLSession(configuration: .ephemeral, delegate: trust, delegateQueue: nil)
+        check(await fetchCode(asked, request("/echo")) == expected, "after the challenge \(expected)")
+        check(trust.log.all == [NSURLAuthenticationMethodServerTrust], "asked \(trust.log.all)")
+    }
+
+case "connectivity":
+    let transport = try SessionTransport(response: { _ in .failure("not a UI app") })!
+    Thread { while true { _ = try? transport.serveNextRequest(timeoutMilliseconds: -1) } }.start()
+    let session = ephemeral()
+    let recorder = Recorder()
+    let interrupted = URLSession(configuration: .ephemeral, delegate: recorder, delegateQueue: nil)
+    interrupted.dataTask(with: at("/half-wait")).resume()
+    while recorder.log.all.isEmpty { try await Task.sleep(nanoseconds: 20_000_000) }
+    say("loading")
+    recorder.wait()
+    check(recorder.log.all.last == "complete -1005", "lost midway \(recorder.log.all)")
+    check(await fetchCode(session, request("/echo")) == -1009, "offline")
+    let brief = ephemeral { $0.waitsForConnectivity = true; $0.timeoutIntervalForResource = 0.5 }
+    check(await fetchCode(brief, request("/echo")) == -1001, "resource timeout while waiting")
+    let waiter = Recorder()
+    let configuration = URLSessionConfiguration.ephemeral
+    configuration.waitsForConnectivity = true
+    let waiting = URLSession(configuration: configuration, delegate: waiter, delegateQueue: nil)
+    waiting.dataTask(with: at("/echo")).resume()
+    waiter.wait()
+    check(waiter.log.all == ["response 200", "data", "complete 0"], "after the wait \(waiter.log.all)")
+
+case "fixtures":
+    let (data, response) = try await URLSession.shared.data(from: at("/injected"))
+    check(status(response) == 201 && data == Data("fixture".utf8), "fixture first")
+    let (echoed, _) = try await URLSession.shared.data(from: at("/echo"))
+    check(echo(echoed).method == "GET", "no fixture goes to the server")
+
+default:
+    preconditionFailure("unknown mode \(mode)")
+}
+say("\(mode) verified")

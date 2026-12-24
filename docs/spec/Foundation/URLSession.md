@@ -10,9 +10,9 @@ overloads that take a `URLSessionDataTask`; the URLCache memo owns their entries
 Everything below is written in our own words. Pages are cited by URL and not quoted. The pinned oracle is
 iOS 26.2 (`oracle/ORACLE_ENV.json`).
 
-Nashi has no network access (PROMPT.md §8, L2 `URLSession`). Sessions launched with
-`nashi run --fixtures` use the exclusive fixture transport described in
-[NetworkStub](../NashiHost/NetworkStub.md). Otherwise every load in this area, on the
+Nashi reaches a server only in a run started with `--network live`
+([URLSessionLive.md](URLSessionLive.md)). Sessions launched with `nashi run --fixtures` use the
+fixture transport described in [NetworkStub](../NashiHost/NetworkStub.md). Otherwise every load in this area, on the
 simulator and on the target, is answered by a `URLProtocol` subclass. The subclass is listed in
 `URLSessionConfiguration.protocolClasses` or registered with `URLProtocol.registerClass(_:)` for
 the shared session. The URLProtocol memo ([URLProtocol.md](URLProtocol.md)) specifies that seam.

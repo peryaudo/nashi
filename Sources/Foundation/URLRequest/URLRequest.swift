@@ -11,6 +11,9 @@ public struct URLRequest: ReferenceConvertible, Hashable, Sendable {
 
     private var state: RequestState
 
+    /// The timeout the app gave this request, if it gave one.
+    internal var explicitTimeout: TimeInterval? { state.hasExplicitTimeout ? state.timeoutInterval : nil }
+
     internal init(state: RequestState) {
         self.state = state
     }

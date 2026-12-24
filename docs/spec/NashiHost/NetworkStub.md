@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Network fixtures (version 1)
 
-`nashi run <app> --fixtures <directory>` enables exclusive fixture loading for
-the new session. This is a Nashi interface for PROMPT.md §8 and §9.1.
+`nashi run <app> --fixtures <directory>` enables fixture loading for
+the new session, exclusive unless the run also has `--network live`. This is a Nashi interface for PROMPT.md §8 and §9.1.
 
 The directory may be the scenario's app directory or its `fixtures/` child.
 The app directory contains `scenario.json`, using the oracle's App scenario
@@ -39,7 +39,9 @@ string to the snapshot keys and delivers the HTTP
 response and bytes through the normal URLSession transfer machinery. Fixture
 mode takes precedence over user protocol classes and never consults the network
 or cache. Response headers use the existing HTTPURLResponse representation.
-Unmatched URLs fail with an NSURLErrorDomain resource-unavailable error whose
+With `--network live` an unmatched URLSession request goes on to the session's
+protocol classes and then to the server
+([URLSessionLive.md](../Foundation/URLSessionLive.md)). Otherwise unmatched URLs fail with an NSURLErrorDomain resource-unavailable error whose
 description and failing URL information identify the request. Synchronous remote
 Data reads (including NSData and String readers) use GET and the same snapshot
 and missing-fixture error. Unreadable

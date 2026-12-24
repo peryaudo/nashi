@@ -24,16 +24,21 @@ private enum NetworkFixtures {
 
     static var enabled: Bool { fixtures != nil }
 
+    /// The injected response of the request; a failure when there is none.
     static func load(url: URL?, method: String) throws -> Fixture {
+        guard let fixture = try find(url: url, method: method) else {
+            throw failure(url: url, description: "No network fixture for \(method) \(url?.absoluteString ?? "<missing URL>")")
+        }
+        return fixture
+    }
+
+    static func find(url: URL?, method: String) throws -> Fixture? {
         let name = url?.absoluteString ?? "<missing URL>"
         let fixture: Fixture?
         do {
             fixture = try fixtures?.get()[name]?[method]
         } catch {
             throw failure(url: url, description: "Cannot read network fixtures for \(method) \(name): \(error)")
-        }
-        guard let fixture else {
-            throw failure(url: url, description: "No network fixture for \(method) \(name)")
         }
         return fixture
     }
@@ -85,6 +90,10 @@ internal final class SessionTransfer: @unchecked Sendable {
         case redirect(URLRequest, URLResponse)
         case cached(CachedURLResponse)
         case challenge(URLAuthenticationChallenge)
+        /// A server's redirect and its body, which the task gets when the redirect is refused.
+        case serverRedirect(URLRequest, HTTPURLResponse, Data)
+        /// The body bytes sent to a server so far.
+        case sent(Int64)
     }
 
     private let session: URLSession
@@ -103,6 +112,9 @@ internal final class SessionTransfer: @unchecked Sendable {
     private var policy: URLCache.StoragePolicy = .notAllowed
     private var downloadFile: URL?
     private var redirects = 0
+    private var live: LiveLoad?
+    private var resourceTimer: DispatchWorkItem?
+    private var refusedRedirect: (response: HTTPURLResponse, body: Data)?
 
     init(session: URLSession, body: Body, handler: Handler?) {
         self.session = session
@@ -189,27 +201,37 @@ internal final class SessionTransfer: @unchecked Sendable {
         task.status.withLock { $0.currentRequest = request }
 
         if NetworkFixtures.enabled {
-            // Fixture mode owns all loads, including sessions with custom protocols.
+            // Fixture mode owns all loads, including sessions with custom protocols. In a live run
+            // it owns only those it has a response for.
             let url = request.url
+            let method = request.httpMethod ?? "GET"
             do {
-                let fixture = try NetworkFixtures.load(url: url, method: request.httpMethod ?? "GET")
-                if let url,
-                   let response = HTTPURLResponse(url: url, statusCode: fixture.status,
-                                                  httpVersion: "HTTP/1.1", headerFields: fixture.headers) {
-                    task.status.withLock { $0.expectedToSend = 0 }
-                    pending.append(contentsOf: [.response(response, .notAllowed), .data(fixture.body), .finish])
-                    drain()
+                if let fixture = try LiveNetwork.allowed
+                    ? NetworkFixtures.find(url: url, method: method)
+                    : NetworkFixtures.load(url: url, method: method) {
+                    if let url,
+                       let response = HTTPURLResponse(url: url, statusCode: fixture.status,
+                                                      httpVersion: "HTTP/1.1", headerFields: fixture.headers) {
+                        task.status.withLock { $0.expectedToSend = 0 }
+                        pending.append(contentsOf: [.response(response, .notAllowed), .data(fixture.body), .finish])
+                        drain()
+                        return
+                    }
+                    complete(task, error: urlError(.badServerResponse, task: task))
                     return
                 }
-                complete(task, error: urlError(.badServerResponse, task: task))
             } catch {
                 complete(task, error: error)
+                return
             }
-            return
         }
 
         guard let type = session.loadingProtocols.first(where: { $0.canInit(with: task) }) else {
-            complete(task, error: urlError(.unsupportedURL, task: task))
+            if let url = request.url, LiveNetwork.carries(url) {
+                startLive(task, request: request, url: url)
+            } else {
+                complete(task, error: urlError(.unsupportedURL, task: task))
+            }
             return
         }
         let canonical = type.canonicalRequest(for: request)
@@ -224,6 +246,55 @@ internal final class SessionTransfer: @unchecked Sendable {
         self.client = client
         self.loader = loader
         session.protocolThread.sync { loader.startLoading() }
+    }
+
+    private func startLive(_ task: URLSessionTask, request: URLRequest, url: URL) {
+        startResourceTimer(task)
+        if let body = request.httpBody, request.value(forHTTPHeaderField: "Content-Length") == nil {
+            task.status.withLock { $0.expectedToSend = Int64(body.count) }
+        } else if case .data(let data) = bodySource, request.httpMethod != "GET" {
+            task.status.withLock { $0.expectedToSend = Int64(data?.count ?? 0) }
+        } else if case .file(let file) = bodySource,
+                  let size = (try? FileManager.default.attributesOfItem(atPath: file.path))?[.size] as? NSNumber {
+            task.status.withLock { $0.expectedToSend = size.int64Value }
+        }
+        let client = SessionProtocolClient(self)
+        let load = LiveLoad(session: session, task: task, request: request, url: url, client: client,
+                            isAwaitingDelegate: { self.awaitingDecision })
+        self.client = client
+        live = load
+        load.start()
+    }
+
+    /// The limit on the whole load, its waits and redirects included.
+    private func startResourceTimer(_ task: URLSessionTask) {
+        guard resourceTimer == nil,
+              let deadline = LiveNetwork.deadline(session.settings.timeoutIntervalForResource,
+                                                  "URLSessionConfiguration.timeoutIntervalForResource")
+        else { return }
+        let item = DispatchWorkItem { [weak self] in
+            guard let self, let current = self.task else { return }
+            self.complete(current, error: self.urlError(.timedOut, task: current))
+        }
+        resourceTimer = item
+        session.work.asyncAfter(deadline: .now() + deadline, execute: item)
+    }
+
+    private func sent(_ total: Int64, task: URLSessionTask) {
+        let previous = task.status.withLock {
+            let previous = $0.sent
+            $0.sent = total
+            return previous
+        }
+        task.updateProgress()
+        let report = task.delegate?.urlSession(_:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:)
+            ?? (session.delegate as? any URLSessionTaskDelegate)?
+            .urlSession(_:task:didSendBodyData:totalBytesSent:totalBytesExpectedToSend:)
+        if let report {
+            session.deliver {
+                report(self.session, task, total - previous, total, task.countOfBytesExpectedToSend)
+            }
+        }
     }
 
     private func stop(_ loader: URLProtocol?) {
@@ -273,6 +344,11 @@ internal final class SessionTransfer: @unchecked Sendable {
                 pending.insert(contentsOf: [.data(cached.data), .finish], at: pending.startIndex)
             case .challenge(let challenge):
                 received(challenge, task: task)
+            case .serverRedirect(let request, let response, let body):
+                refusedRedirect = (response, body)
+                redirect(task, to: request, response: response)
+            case .sent(let total):
+                sent(total, task: task)
             }
         }
         if pending.isEmpty { pending = [] }
@@ -500,14 +576,21 @@ internal final class SessionTransfer: @unchecked Sendable {
     private func continueRedirect(_ task: URLSessionTask, request: URLRequest?) {
         guard awaitingDecision, task.state != .canceling, task.state != .completed else { return }
         awaitingDecision = false
+        let refused = refusedRedirect
+        refusedRedirect = nil
         if let request {
             let previous = loader
             loader = nil
+            live?.cancel()
+            live = nil
             client = nil
             pending.removeAll()
             stop(previous)
             startLoader(task, request: request)
         } else {
+            if let refused {
+                pending.append(contentsOf: [.response(refused.response, .notAllowed), .data(refused.body), .finish])
+            }
             drain()
         }
     }
@@ -552,6 +635,10 @@ internal final class SessionTransfer: @unchecked Sendable {
         originalTask?.status.withLock { $0.state = .completed; $0.error = error }
         let finishedLoader = loader
         loader = nil
+        live?.cancel()
+        live = nil
+        resourceTimer?.cancel()
+        resourceTimer = nil
         client = nil
         pending.removeAll()
         stop(finishedLoader)
@@ -595,12 +682,16 @@ internal final class SessionTransfer: @unchecked Sendable {
     }
 }
 
-private final class SessionProtocolClient: NSObject, URLProtocolClient, @unchecked Sendable {
+internal final class SessionProtocolClient: NSObject, URLProtocolClient, @unchecked Sendable {
     private weak var transfer: SessionTransfer?
 
     init(_ transfer: SessionTransfer) {
         self.transfer = transfer
         super.init()
+    }
+
+    func submit(_ event: SessionTransfer.Event) {
+        transfer?.submit(event, from: self)
     }
 
     func urlProtocol(_ loader: URLProtocol, didReceive response: URLResponse,

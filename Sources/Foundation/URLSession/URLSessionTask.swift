@@ -27,6 +27,7 @@ open class URLSessionTask: NSObject, NSCopying, ProgressReporting, @unchecked Se
         var response: URLResponse?
         var delegate: (any URLSessionTaskDelegate)?
         var received: Int64 = 0
+        var sent: Int64 = 0
         var expectedToSend: Int64 = 0
         var state: State = .suspended
         var error: (any Error)?
@@ -57,7 +58,7 @@ open class URLSessionTask: NSObject, NSCopying, ProgressReporting, @unchecked Se
     open var response: URLResponse? { status.withLock { $0.response } }
     open var countOfBytesReceived: Int64 { status.withLock { $0.received } }
     // Custom protocol transfers record zero bytes sent (docs/spec/Foundation/URLSession.md U21).
-    open var countOfBytesSent: Int64 { 0 }
+    open var countOfBytesSent: Int64 { status.withLock { $0.sent } }
     open var countOfBytesExpectedToSend: Int64 { status.withLock { $0.expectedToSend } }
     open var countOfBytesExpectedToReceive: Int64 { response?.expectedContentLength ?? 0 }
     open var state: State { status.withLock { $0.state } }

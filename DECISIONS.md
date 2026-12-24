@@ -2051,3 +2051,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Not refused: a call of `main()` of `tools/conform` or `tools/check` from a test that has loaded the file, because the judges' tests of this tree run so with stand-ins for everything that locks. The lock of `tools/build-harfbuzz` is held only while it builds, and a unit test runs that tool. A `--fuzz` run of a judge's test (`NASHI_CONFORM_SELFTEST`) is stopped by the runner before it takes a lock.
 - Rejected: a refusal at the moment the lock is found held (a test run alone would pass); a refusal inside the lock-taking functions alone (`tools/conform --ratchet` would first run the judges' tests for minutes).
 - Reversal: delete `tests_env` and `refused_under_tests` with their callers.
+
+## ADR-0325 — Live requests: one `libcurl` handle and thread for each load, timed in real time
+
+- Purpose: record how `Foundation/URLSessionLive` carries out ADR-0313 (1) and (2). Source: the item's goal; `docs/spec/Foundation/URLSessionLive.md`.
+- Decision (1): a load is one blocking `curl_easy_perform` on a thread of its own, and feeds the events a `URLProtocol` feeds, so that both deliver in one order. Redirects, cookies and the cache stay in Foundation. Rejected: the multi interface with a driver thread, which buys connection reuse the goal does not ask for.
+- Decision (2): the request and resource timeouts are Dispatch timers in real time. A server is outside the virtual clock, which does not advance while the app waits for it, so a timeout on that clock would never end a load. No stub run starts a timer, so tests of R17's kind stay repeatable.
+- Decision (3): `NASHI_NETWORK_CA_FILE` names the certificates a live run trusts, which tests of a TLS server of their own need and which stands for a device's installed root. Rejected: a switch that turns the check off.
+- Consequence: the shim names OpenSSL's verification results itself, so that building needs no OpenSSL headers.

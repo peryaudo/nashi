@@ -176,7 +176,7 @@ internal struct ChallengeDelegate {
 
 /// The sender of the challenge a delegate is given. A delegate answers through its handler, and
 /// the sender is for information only (memo D7).
-private final class SessionChallengeSender: NSObject, URLAuthenticationChallengeSender, @unchecked Sendable {
+internal final class SessionChallengeSender: NSObject, URLAuthenticationChallengeSender, @unchecked Sendable {
     func use(_ credential: URLCredential, for challenge: URLAuthenticationChallenge) {
         nashiUnimplemented("URLAuthenticationChallengeSender.use(_:for:)")
     }
