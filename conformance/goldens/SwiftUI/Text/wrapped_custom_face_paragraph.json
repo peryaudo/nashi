@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Text/wrapped_custom_face_paragraph",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "narrow": [151.0, 351.333333, 100.0, 112.0],
+        "wide": [140.333333, 483.333333, 121.333333, 67.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79776bdd89c5dc65e595c1de1bf581a91899b44837c6e0235f8195ea08145aee"
+}
