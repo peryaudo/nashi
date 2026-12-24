@@ -20096,7 +20096,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/environment(_:)",
-      "area": "SwiftUI/View"
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_environment_object"
     },
     {
       "name": "Scene.environment(_:)",
@@ -20113,7 +20114,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scene/environment(_:)",
-      "area": "SwiftUI/Scene"
+      "area": "SwiftUI/Scene",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_environment_object"
     },
     {
       "name": "Environment.init(_:)",
@@ -20131,7 +20133,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environment/init(_:)",
       "area": "SwiftUI/Environment",
-      "note": "Listed as an other declaration on the page of the key-path initializer; availability is that of the Observable protocol."
+      "note": "Listed as an other declaration on the page of the key-path initializer; availability is that of the Observable protocol.",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_environment_object"
     },
     {
       "name": "Environment.init(_:)",
@@ -20149,7 +20152,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environment/init(_:)",
       "area": "SwiftUI/Environment",
-      "note": "Listed as an other declaration on the page of the key-path initializer; availability is that of the Observable protocol."
+      "note": "Listed as an other declaration on the page of the key-path initializer; availability is that of the Observable protocol.",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_environment_object"
     },
     {
       "name": "Bindable",
@@ -20167,7 +20171,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/bindable",
       "area": "SwiftUI/ObservableEnvironment",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_Bindable"
     },
     {
       "name": "Bindable.init(_:)",
@@ -20185,7 +20190,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/bindable/init(_:)",
       "area": "SwiftUI/ObservableEnvironment",
-      "where": "Value : Observable"
+      "where": "Value : Observable",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_Bindable"
     },
     {
       "name": "Bindable.init(wrappedValue:)",
@@ -20203,7 +20209,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/bindable/init(wrappedvalue:)",
       "area": "SwiftUI/ObservableEnvironment",
-      "where": "Value : Observable"
+      "where": "Value : Observable",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_Bindable"
     },
     {
       "name": "Bindable.init(projectedValue:)",
@@ -20221,7 +20228,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/bindable/init(projectedvalue:)",
       "area": "SwiftUI/ObservableEnvironment",
-      "where": "Value : Observable"
+      "where": "Value : Observable",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_Bindable"
     },
     {
       "name": "Bindable.wrappedValue",
@@ -20238,7 +20246,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/bindable/wrappedvalue",
-      "area": "SwiftUI/ObservableEnvironment"
+      "area": "SwiftUI/ObservableEnvironment",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_Bindable"
     },
     {
       "name": "Bindable.projectedValue",
@@ -20255,7 +20264,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/bindable/projectedvalue",
-      "area": "SwiftUI/ObservableEnvironment"
+      "area": "SwiftUI/ObservableEnvironment",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_Bindable"
     },
     {
       "name": "Bindable.subscript(dynamicMember:)",
@@ -20272,7 +20282,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/bindable/subscript(dynamicmember:)",
-      "area": "SwiftUI/ObservableEnvironment"
+      "area": "SwiftUI/ObservableEnvironment",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_Bindable"
     },
     {
       "name": "Bindable:Identifiable",
@@ -20291,7 +20302,8 @@
       "url": "https://developer.apple.com/documentation/swiftui/bindable",
       "area": "SwiftUI/ObservableEnvironment",
       "where": "Value : Identifiable",
-      "note": "The type page lists the conformance without a condition; the condition is unconfirmed."
+      "note": "The type page lists the conformance without a condition; the condition is unconfirmed.",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_conformances_Bindable"
     },
     {
       "name": "Bindable.id",
@@ -20309,7 +20321,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/identifiable/id-8t2ws",
       "area": "SwiftUI/ObservableEnvironment",
-      "note": "SwiftUI has no page for this member; the page is that of the Identifiable requirement. Availability and condition are those of the entry Bindable:Identifiable."
+      "note": "SwiftUI has no page for this member; the page is that of the Identifiable requirement. Availability and condition are those of the entry Bindable:Identifiable.",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_conformances_Bindable"
     },
     {
       "name": "Bindable:Sendable",
@@ -20328,7 +20341,8 @@
       "url": "https://developer.apple.com/documentation/swiftui/bindable",
       "area": "SwiftUI/ObservableEnvironment",
       "where": "Value : Sendable",
-      "note": "The type page lists the conformance without a condition; the condition is unconfirmed."
+      "note": "The type page lists the conformance without a condition; the condition is unconfirmed.",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_conformances_Bindable"
     },
     {
       "name": "Bindable:SendableMetatype",
@@ -20345,7 +20359,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/bindable",
-      "area": "SwiftUI/ObservableEnvironment"
+      "area": "SwiftUI/ObservableEnvironment",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_conformances_Bindable"
     },
     {
       "name": "Bindable:Copyable",
@@ -20362,7 +20377,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/bindable",
-      "area": "SwiftUI/ObservableEnvironment"
+      "area": "SwiftUI/ObservableEnvironment",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_conformances_Bindable"
     },
     {
       "name": "Bindable:Escapable",
@@ -20379,7 +20395,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/bindable",
-      "area": "SwiftUI/ObservableEnvironment"
+      "area": "SwiftUI/ObservableEnvironment",
+      "compileProbe": "SwiftUI/ObservableEnvironment/compile_conformances_Bindable"
     }
   ]
 }

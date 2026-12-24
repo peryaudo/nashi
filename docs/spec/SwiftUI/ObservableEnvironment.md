@@ -107,6 +107,12 @@ S stands for `https://developer.apple.com/documentation/swiftui`.
   conforms to the protocol (compile probes).
 - U16. Whether a parent can pass `$bindable` to a child's `@Bindable` parameter, and `Bindable(projectedValue:)` (compile probe).
 
-## Not probed
+## Probes and what they leave open
 
-No golden is recorded for this area yet. Every point above is open.
+The probes are under `conformance/probes/SwiftUI/ObservableEnvironment/`. No golden is recorded yet, so every point above is open.
+
+- U14 has a compile probe only: a probe mounts views and cannot run a scene, so which object wins under `Scene.environment(_:)`
+  needs an app recording.
+- U13 is probed with a sheet (inside and outside the modifier) and a pushed destination. A full-screen cover is not probed: its
+  modifier is not declared on the target and is not a member of this area.
+- U1 is probed only by the declared and never read property. A read with no object is the documented exception (D5) and has no probe.
