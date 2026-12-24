@@ -384,8 +384,8 @@ observed.
 
 ## Not probed
 
-- The fill, the magnifier's tint and the placeholder's color in the dark style: `SwiftUI/SystemFont/dark_search_field_points` asked for
-  them; the oracle's runs did not agree and it is discarded.
+- The fill, the magnifier's tint and the placeholder's color in the dark style: `SwiftUI/SystemFont/dark_search_field_points` asks for
+  them and the oracle's runs did not agree.
 - The drawn baseline of the placeholder.
 - What sets the time at which the test runner's client arrives. Recordings of apps whose list comes at several times between 0.2 and 3 seconds
   after the first screen would bound it for one oracle run.

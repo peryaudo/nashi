@@ -517,7 +517,7 @@ the tint, and under `UINavigationBar.tintColor` in either style; the darkest or 
 (251, 251, 255) or (252, 252, 255). The rule above gives 50 for the swatch. For the two buttons it gives one shape that ends at 386 as
 recorded and is 107.666667 wide, since the replacement font draws the two texts narrower.
 
-Three probes asked the simulator what these two goldens leave open, and all three are discarded: three oracle runs did not agree. No golden
+Three probes ask the simulator what these two goldens leave open, and all three are quarantined: three oracle runs did not agree. No golden
 holds a value of theirs. The table is historical and unverified: it is what a golden of the first form of `drawn_label_capsule_points` held
 (`source_sha256` d2950319d0d940b85d6fecac535a729e488b719f55b6e5f2bb4e6b979086c5a2), which made its image's rendering mode with
 `Image.renderingMode(_:)`, before the quarantine of the repaired probe removed it. One button each:

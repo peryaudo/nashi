@@ -303,8 +303,6 @@ and glyph extents of the replacement font; their color samples agree. See [List]
 `return_mark_ink_default` and `sheet_close_capsule_points` were quarantined and are discarded with `tools/conform --discard`; where the
 text above calls one of them quarantined, it is history. What the last two asked is asked again by `return_mark_dark_standing` and
 `sheet_close_fill_settled`, which wait longer before reading; why the earlier runs disagreed is not known.
-`drawn_label_capsule_points`, `nonbutton_item_capsule_points`, `several_item_capsule_points` and `dark_search_field_points` are
-discarded the same way, and nothing asks their questions again.
 
 ## The shapes behind the bar's buttons
 
@@ -313,7 +311,7 @@ discarded the same way, and nothing asks their questions again.
   against 43.666667 for the text in the replacement font; no golden records the oracle's text width or font there.
 - `paired_text_capsule_points` fails on `shapeFrames` alone: the oracle's shape around `Edit` and `Add` is 112 wide at x 274, the target's
   107.666667 at 278.333333, from the replacement font's text widths.
-- `drawn_label_capsule_points` was discarded after three disagreeing oracle runs and has no golden. Unit tests read the shapes around an image,
+- `drawn_label_capsule_points` is quarantined (three oracle runs did not agree) and has no golden. Unit tests read the shapes around an image,
   a path 100 wide and a stack.
 - The target declares no `Circle`, of the area `SwiftUI/Shapes`, so no shape around a circle label is read.
 - Open for `SwiftUI/ControlIcons`: `return_mark_dark_standing` fails on the mark's color, (25, 25, 29) on the oracle and the tint on the target.
@@ -327,9 +325,9 @@ is asked:
   widths of those texts as `Text(t).font(.body.weight(w))` for regular, medium and semibold. The label's font and the padding around it are
   therefore not established, and 28 points is the target's choice.
 - Two or more toolbar items. `paired_text_capsule_points` records one shape around `Edit` and `Add` from two `toolbar` modifiers.
-  `several_item_capsule_points`, which asked for other titles and three buttons, was discarded after three disagreeing oracle runs, and no probe asks
+  `several_item_capsule_points`, which asks for other titles and three buttons, is quarantined (three oracle runs did not agree), and no probe asks
   for a `ToolbarItemGroup`.
-- Items that are not buttons. `nonbutton_item_capsule_points` was discarded after three disagreeing oracle runs, so the shape around a
+- Items that are not buttons. `nonbutton_item_capsule_points` is quarantined (three oracle runs did not agree), so the shape around a
   `NavigationLink`, a `Text` or a view, and its padding, are the target's own.
 - An image label. Its padding is not verified: the one observation, an image 30 by 20 in a shape 44 wide, is from a golden since removed
   ([memo](../../spec/SwiftUI/NavigationStack.md#several-items-and-a-label-that-is-not-a-text)); the target pads an image by 4 to at least 44.
@@ -341,7 +339,7 @@ The answers are in [the Appearance memo](../../spec/SwiftUI/Appearance.md#dark-s
 
 - Open, not verified against the oracle: the back button under `tint(.red)`; `View.tint(_:)` around a `NavigationStack` traps on
   the target. No probe asks it now.
-- `dark_search_field_points` was discarded: the oracle's runs did not agree.
+- `dark_search_field_points` is quarantined: the oracle's runs did not agree.
 
 ## Discarded quarantined probes
 
