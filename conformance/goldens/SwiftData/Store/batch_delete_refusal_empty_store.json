@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/batch_delete_refusal_empty_store",
+  "records": [
+    {
+      "key": "call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "storedParentCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "storedChildCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "393a14fce550becd3ea7674aec40c3d2a978d9de47af8afea7a1e5df5160c2ca"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftData/Store/batch_delete_many_to_many",
+  "records": [
+    {
+      "key": "batch.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.called.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.stored.tags",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "batch.stored.items",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "batch.stored.tagMembers",
+      "kind": "value",
+      "value": [
+        [1, 2]
+      ]
+    },
+    {
+      "key": "batch.stored.itemMembers",
+      "kind": "value",
+      "value": [
+        [2],
+        [2]
+      ]
+    },
+    {
+      "key": "single.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.called.hasChanges",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.stored.tags",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "single.stored.items",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "single.stored.tagMembers",
+      "kind": "value",
+      "value": [
+        [1, 2]
+      ]
+    },
+    {
+      "key": "single.stored.itemMembers",
+      "kind": "value",
+      "value": [
+        [2],
+        [2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71a2400e1284404752b80e14e7f8d99ae7a673c904f161913628a20aaa34ef53"
+}

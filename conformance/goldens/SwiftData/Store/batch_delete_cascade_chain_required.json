@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftData/Store/batch_delete_cascade_chain_required",
+  "records": [
+    {
+      "key": "batch.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.called.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.stored.roots",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "batch.stored.middles",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "batch.stored.leaves",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "batch.stored.middleLinked",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "single.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.called.hasChanges",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.stored.roots",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "single.stored.middles",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "single.stored.leaves",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "single.stored.middleLinked",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e213028551193b136c98ac6c9fe49cd9433bdcecd5183c69ab81e1d615cecceb"
+}
