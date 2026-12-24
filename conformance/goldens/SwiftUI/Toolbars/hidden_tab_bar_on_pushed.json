@@ -1,0 +1,120 @@
+{
+  "probe": "SwiftUI/Toolbars/hidden_tab_bar_on_pushed",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "contentRoot": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "contentRoot": [168.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "pushedFrames",
+      "kind": "geometry",
+      "value": {
+        "contentPushed": [0.0, 116.0, 402.0, 724.0],
+        "contentRoot": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "pushedOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "contentPushed": [116.0, 0.0, 34.0, 0.0],
+        "contentRoot": [168.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "pushedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "pushedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "pushedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "poppedFrames",
+      "kind": "geometry",
+      "value": {
+        "contentPushed": [0.0, 116.0, 402.0, 724.0],
+        "contentRoot": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "poppedOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "poppedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "contentPushed": [116.0, 0.0, 34.0, 0.0],
+        "contentRoot": [168.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "poppedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "poppedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "poppedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfd3bdf6b63a39e944b24b42a54673ed40801881624033fee9943d6b6e84da40"
+}

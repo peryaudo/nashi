@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Toolbars/compile_toolbar_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ced7e58abe56b81393dbff353430e178d97a85a294692e48c7719f41c455ed07"
+}

@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/Toolbars/trailing_group_three",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "one": [234.0, 74.0, 20.0, 20.0],
+        "three": [330.0, 74.0, 52.0, 20.0],
+        "two": [278.0, 74.0, 36.0, 20.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["one", "two", "three"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2091db8906742e0895319b91ee3fa573fe0d59c73ab9ec658c63f7d3f2497e86"
+}

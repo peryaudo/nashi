@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Toolbars/sheet_cancel_and_confirm",
+  "records": [
+    {
+      "key": "presentedFrames",
+      "kind": "geometry",
+      "value": {
+        "cancel": [20.0, 90.0, 44.0, 20.0],
+        "confirm": [350.0, 90.0, 28.0, 20.0],
+        "content": [0.0, 132.0, 402.0, 708.0]
+      }
+    },
+    {
+      "key": "presentedOrder",
+      "kind": "value",
+      "value": ["cancel", "confirm"]
+    },
+    {
+      "key": "presentedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [70.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "presentedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "presentedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 78.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "presentedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "presentedTitles",
+      "kind": "value",
+      "value": ["Sheet"]
+    },
+    {
+      "key": "presentedTitleRows",
+      "kind": "geometry",
+      "value": [
+        [100.0, 20.666667]
+      ]
+    },
+    {
+      "key": "presentedTitleCentred",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "presentedTitleLeadingEdges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e1449973c9f559d2ee07836329eec206047dc0d3cbd822b61071432b3fda1e5"
+}

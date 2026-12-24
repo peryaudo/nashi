@@ -1,0 +1,69 @@
+{
+  "probe": "SwiftUI/Toolbars/pushed_navigation_item",
+  "records": [
+    {
+      "key": "pushedFrames",
+      "kind": "geometry",
+      "value": {
+        "contentPushed": [0.0, 116.0, 402.0, 724.0],
+        "contentRoot": [0.0, 168.0, 402.0, 672.0],
+        "item": [346.0, 74.0, 36.0, 20.0]
+      }
+    },
+    {
+      "key": "pushedOrder",
+      "kind": "value",
+      "value": ["item"]
+    },
+    {
+      "key": "pushedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "contentPushed": [116.0, 0.0, 34.0, 0.0],
+        "contentRoot": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "pushedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "pushedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "pushedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "pushedTitles",
+      "kind": "value",
+      "value": ["Pushed"]
+    },
+    {
+      "key": "pushedTitleRows",
+      "kind": "geometry",
+      "value": [
+        [84.0, 20.666667]
+      ]
+    },
+    {
+      "key": "pushedTitleCentred",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "pushedTitleLeadingEdges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9b16cbb8c61188ae81699ec8b79a4866e30e6fa10b04929746f419dcffd2238"
+}

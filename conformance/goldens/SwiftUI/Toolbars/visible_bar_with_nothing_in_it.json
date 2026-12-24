@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/Toolbars/visible_bar_with_nothing_in_it",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "496d8e4a6cd3a357aa0cf2b95b0b155647e74c41588c63be187eb24c217d75bb"
+}

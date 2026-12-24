@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Toolbars/keyboard_item_without_focus",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "above": [-30.0, -10.0, 60.0, 20.0],
+        "content": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["above"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1023b0d070e462b03488ff08cae47a0317d586fe5bd2b5ed901797b4afb6d680"
+}

@@ -1,0 +1,124 @@
+{
+  "probe": "SwiftUI/Toolbars/cancellation_and_destructive_shapes",
+  "records": [
+    {
+      "key": "cancellationFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "label": [26.0, 74.0, 56.0, 20.0]
+      }
+    },
+    {
+      "key": "cancellationOrder",
+      "kind": "value",
+      "value": ["label"]
+    },
+    {
+      "key": "cancellationContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "cancellationBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "cancellationBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "cancellationNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "cancellationShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [16.0, 91.0]
+      ]
+    },
+    {
+      "key": "cancellationShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [62.0, 105.0]
+        ]
+      ]
+    },
+    {
+      "key": "cancellationShapeFills",
+      "kind": "value",
+      "value": ["other"]
+    },
+    {
+      "key": "destructiveFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "label": [320.0, 74.0, 56.0, 20.0]
+      }
+    },
+    {
+      "key": "destructiveOrder",
+      "kind": "value",
+      "value": ["label"]
+    },
+    {
+      "key": "destructiveContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "destructiveBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "destructiveBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "destructiveNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "destructiveShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [310.0, 385.0]
+      ]
+    },
+    {
+      "key": "destructiveShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [62.0, 105.0]
+        ]
+      ]
+    },
+    {
+      "key": "destructiveShapeFills",
+      "kind": "value",
+      "value": ["other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87c0c3b0c7fae8eb21d468a0b5dcbcabd9554a4b2dd0104d6149726f174fd956"
+}

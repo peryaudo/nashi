@@ -1,0 +1,130 @@
+{
+  "probe": "SwiftUI/Toolbars/next_room_borrows_heading_style",
+  "records": [
+    {
+      "key": "firstFrames",
+      "kind": "geometry",
+      "value": {
+        "contentRoom1": [0.0, 116.0, 402.0, 724.0],
+        "contentRoot": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "firstOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "firstContentInsets",
+      "kind": "geometry",
+      "value": {
+        "contentRoom1": [116.0, 0.0, 34.0, 0.0],
+        "contentRoot": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "firstBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "firstBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "firstNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "firstTitles",
+      "kind": "value",
+      "value": ["Attic 1"]
+    },
+    {
+      "key": "firstTitleRows",
+      "kind": "geometry",
+      "value": [
+        [84.0, 20.666667]
+      ]
+    },
+    {
+      "key": "firstTitleCentred",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "firstTitleLeadingEdges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "secondFrames",
+      "kind": "geometry",
+      "value": {
+        "contentRoom1": [0.0, 116.0, 402.0, 724.0],
+        "contentRoom2": [0.0, 116.0, 402.0, 724.0],
+        "contentRoot": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "secondOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "secondContentInsets",
+      "kind": "geometry",
+      "value": {
+        "contentRoom1": [116.0, 0.0, 34.0, 0.0],
+        "contentRoom2": [116.0, 0.0, 34.0, 0.0],
+        "contentRoot": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "secondBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "secondBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "secondNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "secondTitles",
+      "kind": "value",
+      "value": ["Attic 2"]
+    },
+    {
+      "key": "secondTitleRows",
+      "kind": "geometry",
+      "value": [
+        [84.0, 20.666667]
+      ]
+    },
+    {
+      "key": "secondTitleCentred",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "secondTitleLeadingEdges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e59fca9611d031cfc20980779fa1f61679044ee9919598d3b501ad8afdf7563"
+}

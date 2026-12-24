@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/Toolbars/popup_room_with_two_doors",
+  "records": [
+    {
+      "key": "presentedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 184.0, 402.0, 656.0],
+        "eastDoor": [328.0, 90.0, 54.0, 20.0],
+        "lamp": [168.0, 90.0, 66.0, 20.0],
+        "westDoor": [28.0, 90.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "presentedOrder",
+      "kind": "value",
+      "value": ["westDoor", "lamp", "eastDoor"]
+    },
+    {
+      "key": "presentedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [122.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "presentedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "presentedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 78.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "presentedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aeccfccb9c7718adaed45fd82abd70ff84990acf7365444c057baefb87cfa31"
+}

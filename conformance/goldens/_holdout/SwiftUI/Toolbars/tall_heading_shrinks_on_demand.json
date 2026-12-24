@@ -1,0 +1,126 @@
+{
+  "probe": "SwiftUI/Toolbars/tall_heading_shrinks_on_demand",
+  "records": [
+    {
+      "key": "inlineFrames",
+      "kind": "geometry",
+      "value": {
+        "basket": [352.0, 74.0, 24.0, 20.0],
+        "content": [0.0, 116.0, 402.0, 724.0]
+      }
+    },
+    {
+      "key": "inlineOrder",
+      "kind": "value",
+      "value": ["basket"]
+    },
+    {
+      "key": "inlineContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "inlineBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "inlineBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "inlineNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "inlineTitles",
+      "kind": "value",
+      "value": ["Orchard"]
+    },
+    {
+      "key": "inlineTitleRows",
+      "kind": "geometry",
+      "value": [
+        [84.0, 20.666667]
+      ]
+    },
+    {
+      "key": "inlineTitleCentred",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "inlineTitleLeadingEdges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "largeFrames",
+      "kind": "geometry",
+      "value": {
+        "basket": [352.0, 74.0, 24.0, 20.0],
+        "content": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "largeOrder",
+      "kind": "value",
+      "value": ["basket"]
+    },
+    {
+      "key": "largeContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "largeBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "largeBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "largeNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "largeTitles",
+      "kind": "value",
+      "value": ["Orchard"]
+    },
+    {
+      "key": "largeTitleRows",
+      "kind": "geometry",
+      "value": [
+        [140.0, 40.666667]
+      ]
+    },
+    {
+      "key": "largeTitleCentred",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "largeTitleLeadingEdges",
+      "kind": "geometry",
+      "value": [16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2aedfcd2eb81a13b01e53fc2964a83d076d8a63c334d1c8f2ab721fff1ed2ea"
+}

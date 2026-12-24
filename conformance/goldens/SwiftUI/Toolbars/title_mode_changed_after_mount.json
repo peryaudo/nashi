@@ -1,0 +1,182 @@
+{
+  "probe": "SwiftUI/Toolbars/title_mode_changed_after_mount",
+  "records": [
+    {
+      "key": "largeFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "largeOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "largeContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "largeBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "largeBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "largeNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "largeTitles",
+      "kind": "value",
+      "value": ["Title"]
+    },
+    {
+      "key": "largeTitleRows",
+      "kind": "geometry",
+      "value": [
+        [140.0, 40.666667]
+      ]
+    },
+    {
+      "key": "largeTitleCentred",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "largeTitleLeadingEdges",
+      "kind": "geometry",
+      "value": [16.0]
+    },
+    {
+      "key": "inlineFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0]
+      }
+    },
+    {
+      "key": "inlineOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inlineContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "inlineBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "inlineBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "inlineNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "inlineTitles",
+      "kind": "value",
+      "value": ["Title"]
+    },
+    {
+      "key": "inlineTitleRows",
+      "kind": "geometry",
+      "value": [
+        [84.0, 20.666667]
+      ]
+    },
+    {
+      "key": "inlineTitleCentred",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "inlineTitleLeadingEdges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "largeAgainFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "largeAgainOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "largeAgainContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "largeAgainBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "largeAgainBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "largeAgainNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "largeAgainTitles",
+      "kind": "value",
+      "value": ["Title"]
+    },
+    {
+      "key": "largeAgainTitleRows",
+      "kind": "geometry",
+      "value": [
+        [140.0, 40.666667]
+      ]
+    },
+    {
+      "key": "largeAgainTitleCentred",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "largeAgainTitleLeadingEdges",
+      "kind": "geometry",
+      "value": [16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dba84e408d5b433b4beb1ed5359b72494245169d0356db18d4a69b5db53d9da8"
+}

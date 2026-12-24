@@ -1,0 +1,66 @@
+{
+  "probe": "SwiftUI/Toolbars/title_mode_inline_root",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "mountedTitles",
+      "kind": "value",
+      "value": ["Title"]
+    },
+    {
+      "key": "mountedTitleRows",
+      "kind": "geometry",
+      "value": [
+        [84.0, 20.666667]
+      ]
+    },
+    {
+      "key": "mountedTitleCentred",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "mountedTitleLeadingEdges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb8f9b47fb4b38985d7716e27c972715166646ec7499417f5d0395698c8123f2"
+}

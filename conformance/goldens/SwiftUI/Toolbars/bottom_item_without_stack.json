@@ -1,0 +1,45 @@
+{
+  "probe": "SwiftUI/Toolbars/bottom_item_without_stack",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 730.0],
+        "lost": [176.0, 806.0, 50.0, 20.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["lost"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 82.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["toolbar shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 792.0, 402.0, 48.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "300577bc207614fbc7b28b8619294aaec4d5fb4459d092bada059515d32b17ca"
+}

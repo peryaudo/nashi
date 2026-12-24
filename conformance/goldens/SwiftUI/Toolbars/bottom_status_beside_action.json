@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/Toolbars/bottom_status_beside_action",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "action": [37.0, 812.0, 30.0, 20.0],
+        "content": [0.0, 62.0, 402.0, 726.0],
+        "state": [161.0, 812.0, 80.0, 20.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["action", "state"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 86.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "595dde1c9b32f23172d5d454e864590939b36a1ea9efd0898bcc0616396d4f13"
+}

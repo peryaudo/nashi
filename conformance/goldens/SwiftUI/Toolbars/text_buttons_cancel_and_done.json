@@ -1,0 +1,66 @@
+{
+  "probe": "SwiftUI/Toolbars/text_buttons_cancel_and_done",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "shapeCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "outerEdges",
+      "kind": "geometry",
+      "value": [22.0, 379.0]
+    },
+    {
+      "key": "leadingHeight",
+      "kind": "geometry",
+      "value": [
+        [62.0, 105.0]
+      ]
+    },
+    {
+      "key": "fills",
+      "kind": "value",
+      "value": ["other", "other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbbcfafdc8c8ddb3179fd59a85a9721f28aedeb01d769100b06fa72361cd1dc8"
+}

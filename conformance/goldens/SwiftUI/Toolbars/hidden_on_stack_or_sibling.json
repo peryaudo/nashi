@@ -1,0 +1,79 @@
+{
+  "probe": "SwiftUI/Toolbars/hidden_on_stack_or_sibling",
+  "records": [
+    {
+      "key": "stackFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "item": [349.0, 74.0, 30.0, 20.0]
+      }
+    },
+    {
+      "key": "stackOrder",
+      "kind": "value",
+      "value": ["item"]
+    },
+    {
+      "key": "stackContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "stackBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "stackBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "stackNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "siblingFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 738.0]
+      }
+    },
+    {
+      "key": "siblingOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "siblingContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "siblingBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "siblingBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "siblingNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa82dda1d1415d37748e3c4fc173aea13583c0273b1ddee50f5139dd43469d3f"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Toolbars/two_bars_hidden_at_once",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "bottom": [-15.0, -10.0, 30.0, 20.0],
+        "content": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["bottom"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c29a7dcb71c938e94335407a3ec956d4e36637a3675650619164ec8182238540"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Toolbars/floor_shelf_is_put_away",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 778.0],
+        "crate": [-36.0, -10.0, 72.0, 20.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["crate"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cba9d6b6ac7ae212689efe91763605323a12809da998cd1bab2b0b45a95e7f1"
+}

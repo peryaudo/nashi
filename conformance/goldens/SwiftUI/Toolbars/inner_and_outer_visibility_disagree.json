@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Toolbars/inner_and_outer_visibility_disagree",
+  "records": [
+    {
+      "key": "innerHiddenFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "innerHiddenOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "innerHiddenContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "innerHiddenBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "innerHiddenBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "innerHiddenNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "innerVisibleFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "innerVisibleOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "innerVisibleContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "innerVisibleBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "innerVisibleBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "innerVisibleNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c0122aaf188a6a6a41090fc3d0f2f5b4d4a9a35bcbbce29c41af77dea86bcf9"
+}

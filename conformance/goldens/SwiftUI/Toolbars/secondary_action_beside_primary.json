@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/Toolbars/secondary_action_beside_primary",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "primary": [295.0, 74.0, 30.0, 20.0],
+        "secondary": [-24.0, -10.0, 48.0, 20.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["secondary", "primary"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "mountedShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [288.0, 385.0]
+      ]
+    },
+    {
+      "key": "mountedShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [62.0, 105.0]
+        ]
+      ]
+    },
+    {
+      "key": "mountedShapeFills",
+      "kind": "value",
+      "value": ["other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c5246934833774706ce4e74a6ff076e16c000954510a694b995084a6247c993"
+}

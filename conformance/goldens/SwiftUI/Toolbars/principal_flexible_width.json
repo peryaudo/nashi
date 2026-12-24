@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/Toolbars/principal_flexible_width",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 168.0, 402.0, 672.0],
+        "left": [20.0, 74.0, 50.0, 20.0],
+        "middle": [196.0, 74.0, 10.0, 20.0],
+        "right": [349.0, 74.0, 30.0, 20.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["left", "middle", "right"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a588186f93b70b327f44ba47a08da3baea7bbda7812d393570830174640b52b"
+}

@@ -1,0 +1,143 @@
+{
+  "probe": "SwiftUI/Toolbars/conditional_item_appears_and_leaves",
+  "records": [
+    {
+      "key": "offFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "stays": [349.0, 74.0, 30.0, 20.0]
+      }
+    },
+    {
+      "key": "offOrder",
+      "kind": "value",
+      "value": ["stays"]
+    },
+    {
+      "key": "offContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "offBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "offBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "offNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "offCounts",
+      "kind": "value",
+      "value": {
+        "stays": 1
+      }
+    },
+    {
+      "key": "onFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "optional": [338.0, 74.0, 44.0, 20.0],
+        "stays": [289.0, 74.0, 30.0, 20.0]
+      }
+    },
+    {
+      "key": "onOrder",
+      "kind": "value",
+      "value": ["stays", "optional"]
+    },
+    {
+      "key": "onContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "onBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "onBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "onNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "onCounts",
+      "kind": "value",
+      "value": {
+        "optional": 1,
+        "stays": 1
+      }
+    },
+    {
+      "key": "offAgainFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "stays": [349.0, 74.0, 30.0, 20.0]
+      }
+    },
+    {
+      "key": "offAgainOrder",
+      "kind": "value",
+      "value": ["stays"]
+    },
+    {
+      "key": "offAgainContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "offAgainBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "offAgainBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "offAgainNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "offAgainCounts",
+      "kind": "value",
+      "value": {
+        "optional": 1,
+        "stays": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dfc5b1a065ecd2230ece3d86f22fdaa5751c3d0aa78ac1b83d4807791efb99f"
+}

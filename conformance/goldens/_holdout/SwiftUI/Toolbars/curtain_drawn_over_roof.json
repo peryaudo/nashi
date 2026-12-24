@@ -1,0 +1,76 @@
+{
+  "probe": "SwiftUI/Toolbars/curtain_drawn_over_roof",
+  "records": [
+    {
+      "key": "namedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "namedOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "namedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "namedBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "namedBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "namedNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "automaticFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "automaticOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "automaticContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "automaticBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "automaticBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "automaticNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fcbe969da565cefce7624a4fa270c3682ed91f529594074fa0ee426a3a945c7"
+}

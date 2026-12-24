@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/Toolbars/toolbars_on_same_and_nested_views",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "innerFirst": [352.0, 74.0, 24.0, 20.0],
+        "innerSecond": [295.0, 74.0, 34.0, 20.0],
+        "outer": [234.0, 74.0, 44.0, 20.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["outer", "innerSecond", "innerFirst"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0e667f9dcb4594143fe891691427222040c78249156dc6a2b9970e9c39c58ef"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Toolbars/lantern_hangs_over_heading",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 168.0, 402.0, 672.0],
+        "gate": [21.0, 74.0, 34.0, 20.0],
+        "lantern": [136.0, 70.0, 130.0, 28.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["gate", "lantern"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "mountedTitles",
+      "kind": "value",
+      "value": ["Meadow"]
+    },
+    {
+      "key": "mountedTitleRows",
+      "kind": "geometry",
+      "value": [
+        [140.0, 40.666667]
+      ]
+    },
+    {
+      "key": "mountedTitleCentred",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "mountedTitleLeadingEdges",
+      "kind": "geometry",
+      "value": [16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15788a3130469e6092aac0b58148581828dd770ec83b8e12f80c841c750b519f"
+}

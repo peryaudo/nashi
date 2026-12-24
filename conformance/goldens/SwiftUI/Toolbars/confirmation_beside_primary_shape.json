@@ -1,0 +1,124 @@
+{
+  "probe": "SwiftUI/Toolbars/confirmation_beside_primary_shape",
+  "records": [
+    {
+      "key": "primaryFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "label": [336.0, 74.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "primaryOrder",
+      "kind": "value",
+      "value": ["label"]
+    },
+    {
+      "key": "primaryContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "primaryBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "primaryBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "primaryNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "primaryShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [326.0, 385.0]
+      ]
+    },
+    {
+      "key": "primaryShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [62.0, 105.0]
+        ]
+      ]
+    },
+    {
+      "key": "primaryShapeFills",
+      "kind": "value",
+      "value": ["other"]
+    },
+    {
+      "key": "confirmationFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "label": [336.0, 74.0, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "confirmationOrder",
+      "kind": "value",
+      "value": ["label"]
+    },
+    {
+      "key": "confirmationContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "confirmationBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "confirmationBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "confirmationNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "confirmationShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [326.0, 385.0]
+      ]
+    },
+    {
+      "key": "confirmationShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [62.0, 105.0]
+        ]
+      ]
+    },
+    {
+      "key": "confirmationShapeFills",
+      "kind": "value",
+      "value": ["other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2334580e08ff4e88bf9a4b545a0097d672d22788fc0a793a2525c8d2330bebcb"
+}

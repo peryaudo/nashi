@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Toolbars/compile_plain_view_branches",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85be6959b370fafff727526db24325d8166dd6cae06de417fd31632d28a0ac67"
+}

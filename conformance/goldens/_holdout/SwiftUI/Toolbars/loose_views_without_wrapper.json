@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/Toolbars/loose_views_without_wrapper",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "coral": [351.0, 74.0, 26.0, 20.0],
+        "kelp": [268.0, 74.0, 62.0, 20.0],
+        "shell": [225.0, 74.0, 18.0, 20.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["shell", "kelp", "coral"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "mountedShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [212.0, 385.0]
+      ]
+    },
+    {
+      "key": "mountedShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [62.0, 105.0]
+        ]
+      ]
+    },
+    {
+      "key": "mountedShapeFills",
+      "kind": "value",
+      "value": ["other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1faa47127bd68054ba4ee4f17248ef04e375c49dec57753eeac03ac8da8fdd51"
+}

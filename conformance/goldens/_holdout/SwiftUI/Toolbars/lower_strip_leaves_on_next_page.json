@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/Toolbars/lower_strip_leaves_on_next_page",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "contentRoot": [0.0, 62.0, 402.0, 729.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "contentRoot": [62.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "pushedFrames",
+      "kind": "geometry",
+      "value": {
+        "contentPushed": [0.0, 62.0, 402.0, 778.0],
+        "contentRoot": [0.0, 62.0, 402.0, 729.0]
+      }
+    },
+    {
+      "key": "pushedOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "contentPushed": [62.0, 0.0, 34.0, 0.0],
+        "contentRoot": [62.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "pushedBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pushedNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d3eb260c206f2f1fde5ea503aa171b341152fa3c51356c65ea09ff5057b007c"
+}

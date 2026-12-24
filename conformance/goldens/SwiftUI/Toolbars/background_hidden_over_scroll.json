@@ -1,0 +1,66 @@
+{
+  "probe": "SwiftUI/Toolbars/background_hidden_over_scroll",
+  "records": [
+    {
+      "key": "restFrames",
+      "kind": "geometry",
+      "value": {
+        "item": [349.0, 74.0, 30.0, 20.0]
+      }
+    },
+    {
+      "key": "restOrder",
+      "kind": "value",
+      "value": ["item"]
+    },
+    {
+      "key": "restContentInsets",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "restBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "restBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "restNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "restSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "scrolledSamples",
+      "kind": "sample",
+      "value": [
+        [0.988235, 0.839216, 0.839216, 1.0],
+        [0.988235, 0.721569, 0.721569, 1.0],
+        [0.992157, 0.992157, 0.992157, 1.0],
+        [0.996078, 0.211765, 0.211765, 1.0],
+        [1.0, 0.066667, 0.066667, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b31b7ee077b2ca78c4dee320a3561223dc4d864d84558889785c22d8d215460a"
+}

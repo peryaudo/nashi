@@ -1,0 +1,124 @@
+{
+  "probe": "SwiftUI/Toolbars/title_mode_on_view_or_stack",
+  "records": [
+    {
+      "key": "viewFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 116.0, 402.0, 724.0]
+      }
+    },
+    {
+      "key": "viewOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "viewContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "viewBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "viewBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "viewNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "viewTitles",
+      "kind": "value",
+      "value": ["Title"]
+    },
+    {
+      "key": "viewTitleRows",
+      "kind": "geometry",
+      "value": [
+        [84.0, 20.666667]
+      ]
+    },
+    {
+      "key": "viewTitleCentred",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "viewTitleLeadingEdges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "stackFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "stackOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "stackContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "stackBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "stackBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "stackNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "stackTitles",
+      "kind": "value",
+      "value": ["Title"]
+    },
+    {
+      "key": "stackTitleRows",
+      "kind": "geometry",
+      "value": [
+        [140.0, 40.666667]
+      ]
+    },
+    {
+      "key": "stackTitleCentred",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "stackTitleLeadingEdges",
+      "kind": "geometry",
+      "value": [16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40f0402a72135b11e11006ae7c405d2c78da7261a13cc420042c993bd0243904"
+}

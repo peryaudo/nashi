@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Toolbars/compile_drawer_of_spare_parts",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bdf2b5adeb7f1546829f20dd89ceae19ec22cc67a5c0bbae4d7a44ece5865cc"
+}

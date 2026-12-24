@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/Toolbars/principal_between_unequal_items",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 168.0, 402.0, 672.0],
+        "left": [20.0, 74.0, 120.0, 20.0],
+        "middle": [156.0, 74.0, 100.0, 20.0],
+        "right": [354.0, 74.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["left", "middle", "right"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [168.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "621b7dc2de381f6453d51a987da901572e9ca786ba5d225c6bfd62080a53c3f9"
+}

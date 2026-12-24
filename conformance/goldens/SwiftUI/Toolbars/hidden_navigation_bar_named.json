@@ -1,0 +1,62 @@
+{
+  "probe": "SwiftUI/Toolbars/hidden_navigation_bar_named",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "mountedTitles",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedTitleRows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedTitleCentred",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mountedTitleLeadingEdges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad43af5736fc9f7c565d3ec90ea19cec739a02e1ff6cb6bb7e753b423f40b8c3"
+}

@@ -1,0 +1,70 @@
+{
+  "probe": "SwiftUI/Toolbars/trailing_placements_mixed",
+  "records": [
+    {
+      "key": "mountedFrames",
+      "kind": "geometry",
+      "value": {
+        "automatic": [144.0, 74.0, 24.0, 20.0],
+        "confirmation": [348.0, 74.0, 32.0, 20.0],
+        "content": [0.0, 116.0, 402.0, 724.0],
+        "destructive": [298.0, 74.0, 28.0, 20.0],
+        "primary": [242.0, 74.0, 36.0, 20.0],
+        "trailing": [198.0, 74.0, 20.0, 20.0]
+      }
+    },
+    {
+      "key": "mountedOrder",
+      "kind": "value",
+      "value": ["automatic", "trailing", "primary", "destructive", "confirmation"]
+    },
+    {
+      "key": "mountedContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [116.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "mountedBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "mountedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "mountedNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "mountedShapeSpans",
+      "kind": "geometry",
+      "value": [
+        [134.0, 385.0]
+      ]
+    },
+    {
+      "key": "mountedShapeHeights",
+      "kind": "geometry",
+      "value": [
+        [
+          [62.0, 105.0]
+        ]
+      ]
+    },
+    {
+      "key": "mountedShapeFills",
+      "kind": "value",
+      "value": ["other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7289c56f960025d9a418aa495c9519a684a3730b55d032655d4ddc4fc5007d40"
+}
