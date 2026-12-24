@@ -36,6 +36,12 @@ compile on the target.
 - `SwiftUI/Toolbars/bottom_item_without_stack` records a view whose class reflects as `UIToolbar`. The target declares no such class (it is not in
   `api-docs/UIKit.json`), so it records no bar; frames and safe area are the recorded ones.
 
+## Probes that record the system font's width
+
+- `SwiftUI/Toolbars/title_mode_on_view_or_stack`, in its two phases with a `TabView`, records the leading edges of the tab bar's titles
+  `One` and `Two`: 148 and 234, where the target gives 148.667 and 234.667, since the replacement system font draws them narrower
+  (SwiftUI/SystemFont). The bar, the content, the safe area and the navigation title are as recorded.
+
 ## Probes that differ only in single pixels (PROMPT.md §7.6)
 
 The plate stays (251, 251, 255) over a red backdrop, where the glass takes its color from what is behind it. These record a shape's fill as

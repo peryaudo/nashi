@@ -74,12 +74,12 @@ private struct Tabbed: View {
             TabView {
                 Tab("One", systemImage: "star") {
                     Color.white
-                        .navigationTitle("Heading")
-                        .navigationBarTitleDisplayMode(.inline)
                         .toolbarBackground(Color(.sRGB, red: 0, green: 0.25, blue: 0.75), for: .navigationBar)
                         .toolbarBackground(.visible, for: .navigationBar)
                 }
             }
+            .navigationTitle("Heading")
+            .navigationBarTitleDisplayMode(.inline)
         }
     }
 }

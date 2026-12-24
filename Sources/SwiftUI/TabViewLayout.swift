@@ -397,9 +397,11 @@ extension TabView: LayoutView {
             if let layout {
                 let oldRegion = engine.navigationRegion
                 let oldInsets = engine.tabInsets
+                // Under a stack's bar the content keeps the bar in its safe area.
+                let top = oldRegion.flatMap { rect.minY == $0.frame.minY + $0.insets.top ? $0.frame.minY : nil } ?? reach.minY
                 engine.navigationRegion = NavigationRegion(
-                    frame: CGRect(x: rect.minX, y: reach.minY, width: rect.width, height: reach.height),
-                    insets: UIEdgeInsets(top: contentTop - reach.minY, left: 0, bottom: reach.maxY - contentBottom, right: 0),
+                    frame: CGRect(x: rect.minX, y: top, width: rect.width, height: reach.maxY - top),
+                    insets: UIEdgeInsets(top: contentTop - top, left: 0, bottom: reach.maxY - contentBottom, right: 0),
                     hasLargeTitle: false, title: nil, replacesNonScrollingTitle: false, isPushed: false)
                 engine.tabInsets = UIEdgeInsets(top: contentTop - hostFrame.minY, left: 0, bottom: hostFrame.maxY - barTop, right: 0)
                 preferences = layout.render(in: placed(layout.size(region.size), in: region, alignment: .center, environment: environment))

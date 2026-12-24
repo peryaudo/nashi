@@ -198,8 +198,9 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 - Visibility (U14 to U18). Hidden navigation bar: absent, `isNavigationBarHidden` true, its items not evaluated, also with no bar named. The
   modifier counts inside a screen, not on the stack; outer beats inner; `visible` shows an empty bar. A screen's word on the tab bar holds while
   it shows. A hidden bottom bar's items are evaluated at the origin.
-  What a tab's content asks of the navigation bar reaches the screen around its tab view, as its items do; this is asked by the probes of U15 and
-  not yet recorded.
+  A `Tab`'s content reaches the navigation bar of the stack around its `TabView` with its visibility (`hidden_on_stack_or_sibling`) and its
+  background (`background_of_tab_and_bottom_bars`), as with its items, but not with its title display mode: an `inline` there leaves the large
+  bar (`title_mode_on_view_or_stack`). The content of a tab under the stack's bar has the bar in its top safe area (the same probe).
 - Background (U19 to U21). A color of the navigation bar shows with `visible`, and with `automatic` once content is scrolled under the bar, from
   the screen's top to the bar's end; of two styles the outer one. No color shows on the tab bar or the bottom toolbar.
 - Title mode (U22 to U24). `inline` gives the 54-point bar, `large` the 106-point one; a pushed screen without a mode takes the one before it;

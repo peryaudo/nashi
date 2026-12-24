@@ -180,13 +180,13 @@ public struct NavigationBarItem: Sendable {
 
     func hides(_ bar: ToolbarPlacement.Bar) -> Bool { visibility[bar] == .hidden }
 
-    /// What a tab's content asked of the bars that are not the tab view's own goes to the screen
-    /// or tab around the tab view, where nothing farther out has spoken.
+    /// What a tab's content asked of the visibility and background of the bars that are not the tab
+    /// view's own goes to the screen or tab around the tab view, where nothing farther out has
+    /// spoken. Its title display mode does not.
     func pass(to outer: ToolbarScope) {
         outer.visibility.merge(visibility.filter { $0.key != .tab }) { first, _ in first }
         outer.backgroundVisibility.merge(backgroundVisibility.filter { $0.key != .tab }) { first, _ in first }
         outer.backgroundStyle.merge(backgroundStyle.filter { $0.key != .tab }) { first, _ in first }
-        outer.titleMode = outer.titleMode ?? titleMode
     }
 }
 
