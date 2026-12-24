@@ -119,7 +119,9 @@ Probe names are those of `SwiftUI/Canvas`.
   (`drawing_beyond_frame`).
 - O3 (E4). Where nothing is drawn the views behind show, with `opaque` true as with false (`background_where_empty`).
 - O4 (E5). The renderer runs once at first and again when the body passes a new closure or size. A write that leaves the value as it was runs neither the body nor the
-  renderer (`renders_after_captured_change`). What else redraws is under "Not probed".
+  renderer (`renders_after_captured_change`). The picture also follows a change that no `body` passes on: of an observed property only the renderer reads, without the
+  body; of such a `@State`, with the body of its view; and of the foreground style, the font or the color scheme above a view whose stored values stay the same, without
+  that view's body (`redraw_samples_after_change`). How often the renderer runs for these is under "Not probed".
 - O5 (E6). `.color` shadings of sRGB and sRGBLinear components are those colors. The components of a Display P3 shading are taken as linear sRGB ones, with no change of
   gamut, while a Display P3 `Color` given to `.color(_:)` is converted (`color_shading_spaces`). `.foreground` is the environment's foreground style, not the tint,
   except in a button's label, where `.color(.primary)` stays the label color (`color_shading_semantic`, `foreground_shading`).
@@ -173,8 +175,7 @@ Each of these takes what is named here, or traps with the member's name.
 
 - Accessibility of a canvas (D3): none is made. `rendersAsynchronously` draws at once.
 - How often the renderer runs after a change of a `@State` or observed property that only it reads, and after a change of the environment alone (foreground style,
-  font, color scheme): a probe of these counts did not give one answer in three oracle runs. The canvas is redrawn (R62; [C.init] has it call the renderer when it
-  needs to redraw); `redraw_samples_after_change` records the pictures and `body` counts.
+  font, color scheme): a probe of these counts did not give one answer in three oracle runs. The target runs it once for each change.
 - Gradient colors of unequal alpha: mixed premultiplied.
 - A second shadow takes the layers before it as one object.
 - `clipBoundingRect` after a mask of square caps or sharp miter joins: the half-width outset. After a mask of images or text: their rectangles. After a mask drawn
