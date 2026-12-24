@@ -120,7 +120,7 @@ Scene phase:
   `background` and reads `inactive` before `UIScene.willEnterForegroundNotification`, `active` before `didActivateNotification`, `inactive` before
   `willDeactivateNotification` and `background` before `didEnterBackgroundNotification`, each ahead of the app's own observers. A view's first
   evaluation reads `inactive`; its later ones and its `onChange(of:)` come after the notification. The change to the background reports
-  `inactive` as the old value.
+  `inactive` as the old value. After `open` of the Settings URL the app reaches the background 1 s after it resigns, timed to half a second.
 - Q6. A written value is read beneath it and stays over the posted notifications (`phase_environment_override`, `phase_override_after_posted_change`).
 
 `dismiss`:
@@ -171,8 +171,6 @@ Preferred color scheme:
 
 ## Not probed
 
-- How long after `open` of the Settings URL a scene app reaches the background: the target takes 2 s, between the 1 s and 3 s that two
-  recordings bound ([UIApplication](../UIKit/UIApplication.md)). `Tests/ScenePhaseApp` times it in its next recording.
 - Q5 for the return from the background to the foreground: the recording ends in the background. The target follows the same notifications back.
 - The rule by which readers of `dismiss` are evaluated again (Q11). The counts are recorded but not derived from anything the target models, and
   a table of them would fit only the recorded cases, so the target evaluates such a reader only when its presentation changes. Push and pop in a

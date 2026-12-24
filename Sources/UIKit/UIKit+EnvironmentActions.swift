@@ -29,12 +29,12 @@ extension UIApplication {
         }
     }
 
-    // An app with scenes was still inactive 1 s after it left for Settings (Tests/LaunchResignApp)
-    // and in the background within 3 s (Tests/ScenePhaseApp); no recording times it closer.
+    // An app with scenes that left for Settings was in the background 1 s after it resigned, timed
+    // to half a second (Tests/ScenePhaseApp).
     func enterBackgroundAfterSettings() {
         settingsDepartures += 1
         let departure = settingsDepartures
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
             MainActor.assumeIsolated {
                 if departure == self.settingsDepartures && self.isAway { self.enterBackground() }
             }

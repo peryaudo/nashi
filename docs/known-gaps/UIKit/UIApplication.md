@@ -72,8 +72,8 @@ cycle (these are never called).
 - `open` of `openSettingsURLString` leaves an active app, and nothing shows Settings. An app without scenes goes to the
   background; one with scenes resigns and waits for the host. In other states, or with `universalLinksOnly`, it ends in
   `nashiUnimplemented`.
-- With scenes, the time from that resignation to the background is not measured: the recordings only bound it (see
-  "Not probed" in the memo).
+- With scenes, the time from that resignation to the background is known to half a second, from one recording: the
+  target takes 1 s.
 - `canOpenURL(_:)` and `open` end in `nashiUnimplemented` for a scheme the app declares in `CFBundleURLTypes` and for
   `http`, `https`, `mailto`, `tel`, `sms`, `facetime` and `facetime-audio`, which system apps handle. Any other scheme
   is one nobody handles, system apps' undocumented ones included.
