@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Gradients/value_equality",
+  "records": [
+    {
+      "key": "points",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "pointHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stops",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "stopHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameOrder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameOrderHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "colorsAgainstStops",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneColorAgainstTwo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clampedAgainstOutside",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56bd5f80c08f588def381c87c5fc76cbd34df8cce6fe39cde92d5d008d204c51"
+}

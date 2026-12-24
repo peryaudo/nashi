@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/Gradients/degenerate_linear_axis",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "ramp": [141.0, 431.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples_ramp",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.011765, 1.0, 1.0],
+        [0.0, 0.007843, 1.0, 1.0],
+        [0.0, 0.011765, 1.0, 1.0],
+        [0.0, 0.007843, 1.0, 1.0],
+        [0.0, 0.011765, 1.0, 1.0],
+        [0.0, 0.011765, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cc18ab6b04470db37aeb0b5aed54eb793ae32c15f54e0ef2324e299c3afd3de"
+}

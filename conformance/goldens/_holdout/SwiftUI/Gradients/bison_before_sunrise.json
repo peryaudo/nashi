@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Gradients/bison_before_sunrise",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "ramp": [121.0, 431.0, 160.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples_ramp",
+      "kind": "sample",
+      "value": [
+        [0.011765, 0.0, 0.011765, 1.0],
+        [0.203922, 0.0, 0.203922, 1.0],
+        [0.4, 0.0, 0.403922, 1.0],
+        [0.603922, 0.003922, 0.603922, 1.0],
+        [0.788235, 0.0, 0.788235, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0874bb8352f9d0ca632b28e2a3d70b5006e70f53217254d631af4aeffa24d05"
+}

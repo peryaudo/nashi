@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Gradients/compile_any_shape_style_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5622ee9aae176dba103848df8684d4b886227e63777cdb010e28f2288fb6946a"
+}

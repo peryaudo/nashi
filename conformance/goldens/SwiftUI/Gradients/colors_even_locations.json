@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Gradients/colors_even_locations",
+  "records": [
+    {
+      "key": "locations0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "colorsKept0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations1",
+      "kind": "value",
+      "value": [0.0]
+    },
+    {
+      "key": "colorsKept1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations2",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "colorsKept2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations3",
+      "kind": "value",
+      "value": [0.0, 0.5, 1.0]
+    },
+    {
+      "key": "colorsKept3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations4",
+      "kind": "value",
+      "value": [0.0, 0.333333, 0.666667, 1.0]
+    },
+    {
+      "key": "colorsKept4",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b93c5c1f71f50713af1bae2b5c28bd1e723ea285c0355a30298f75ca41eba749"
+}

@@ -1,0 +1,74 @@
+{
+  "probe": "SwiftUI/Gradients/button_label_foreground",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "disabledInside": [61.0, 461.0, 80.0, 30.0],
+        "disabledOutside": [161.0, 461.0, 80.0, 30.0],
+        "disabledPlain": [261.0, 461.0, 80.0, 30.0],
+        "enabledInside": [61.0, 411.0, 80.0, 30.0],
+        "enabledOutside": [161.0, 411.0, 80.0, 30.0],
+        "enabledPlain": [261.0, 411.0, 80.0, 30.0]
+      }
+    },
+    {
+      "key": "step0Samples_enabledInside",
+      "kind": "sample",
+      "value": [
+        [0.964706, 0.113725, 0.164706, 1.0],
+        [0.545098, 0.32549, 0.639216, 1.0],
+        [0.011765, 0.121569, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_enabledOutside",
+      "kind": "sample",
+      "value": [
+        [0.964706, 0.117647, 0.172549, 1.0],
+        [0.545098, 0.32549, 0.643137, 1.0],
+        [0.011765, 0.117647, 0.972549, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_enabledPlain",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_disabledInside",
+      "kind": "sample",
+      "value": [
+        [0.964706, 0.113725, 0.164706, 1.0],
+        [0.545098, 0.32549, 0.643137, 1.0],
+        [0.015686, 0.121569, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_disabledOutside",
+      "kind": "sample",
+      "value": [
+        [0.964706, 0.117647, 0.172549, 1.0],
+        [0.545098, 0.32549, 0.643137, 1.0],
+        [0.011765, 0.117647, 0.972549, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_disabledPlain",
+      "kind": "sample",
+      "value": [
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f181241c1e2d6cbf7a04c2fe0258973d3d8bf0f47c700c416e92cf4eb89c47d"
+}

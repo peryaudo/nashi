@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Gradients/compile_conformances_LinearGradient",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9911a049e38524862c77572eb2b3d5bc63ccb59d8176a69a69812ff4416e64f5"
+}

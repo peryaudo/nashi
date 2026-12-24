@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Gradients/compile_radial_gradient_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2014e336c563d1ea0ebfd6a7dac38e1462814017003551560fdb9e6682b5cf96"
+}

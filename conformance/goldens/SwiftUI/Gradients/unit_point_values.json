@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/Gradients/unit_point_values",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "topLeading",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": [0.5, 0.0]
+    },
+    {
+      "key": "topTrailing",
+      "kind": "value",
+      "value": [1.0, 0.0]
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": [0.0, 0.5]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "trailing",
+      "kind": "value",
+      "value": [1.0, 0.5]
+    },
+    {
+      "key": "bottomLeading",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": [0.5, 1.0]
+    },
+    {
+      "key": "bottomTrailing",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "made",
+      "kind": "value",
+      "value": [0.125, -3.5]
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": [-3.5, 0.125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f7965eb4d2206977f02af9d661b13b3429d06f85498f60bd0e6387f4c676f72"
+}

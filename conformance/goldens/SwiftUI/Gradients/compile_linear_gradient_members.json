@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Gradients/compile_linear_gradient_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf280350ed6b3bdadd5ef995cc7218c0ab1feb34dc5c42e0ad6a8758ce85b9fd"
+}

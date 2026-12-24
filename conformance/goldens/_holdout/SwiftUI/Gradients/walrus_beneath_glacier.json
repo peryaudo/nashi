@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/Gradients/walrus_beneath_glacier",
+  "records": [
+    {
+      "key": "locations0",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "colorsKept0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations1",
+      "kind": "value",
+      "value": [0.0]
+    },
+    {
+      "key": "colorsKept1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations2",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "colorsKept2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations3",
+      "kind": "value",
+      "value": [0.0, 0.5, 1.0]
+    },
+    {
+      "key": "colorsKept3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations4",
+      "kind": "value",
+      "value": [0.0, 0.333333, 0.666667, 1.0]
+    },
+    {
+      "key": "colorsKept4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations5",
+      "kind": "value",
+      "value": [0.0, 0.25, 0.5, 0.75, 1.0]
+    },
+    {
+      "key": "colorsKept5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations6",
+      "kind": "value",
+      "value": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    },
+    {
+      "key": "colorsKept6",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "locations7",
+      "kind": "value",
+      "value": [0.0, 0.166667, 0.333333, 0.5, 0.666667, 0.833333, 1.0]
+    },
+    {
+      "key": "colorsKept7",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e6bd7624928219d37a736f7b3d2479cf83c220377f7ac92c40230f49101f5b5"
+}

@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/Gradients/stack_foreground_mapping",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [161.0, 391.0, 80.0, 50.0],
+        "second": [161.0, 461.0, 80.0, 50.0],
+        "stack": [161.0, 391.0, 80.0, 120.0]
+      }
+    },
+    {
+      "key": "step0Samples_first_0",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.4, 0.4, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [0.4, 0.4, 0.4, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_first_1",
+      "kind": "sample",
+      "value": [
+        [0.043137, 0.043137, 0.043137, 1.0],
+        [0.917647, 0.917647, 0.917647, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second_2",
+      "kind": "sample",
+      "value": [
+        [0.403922, 0.4, 0.403922, 1.0],
+        [0.403922, 0.403922, 0.403922, 1.0],
+        [0.403922, 0.4, 0.4, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second_3",
+      "kind": "sample",
+      "value": [
+        [0.043137, 0.043137, 0.043137, 1.0],
+        [0.917647, 0.917647, 0.917647, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c2ddf33bd6b8f8abd53b5e0b8c95d12aaabd09f9bbcad47c48face92ee920a7"
+}

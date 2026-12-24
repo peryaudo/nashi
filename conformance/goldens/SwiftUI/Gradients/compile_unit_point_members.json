@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Gradients/compile_unit_point_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a06d1193ad4f912a3f4e765b98dd446cc3dc440687ceba3291812fa1b1d6d4ff"
+}

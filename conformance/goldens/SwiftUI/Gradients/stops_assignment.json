@@ -1,0 +1,61 @@
+{
+  "probe": "SwiftUI/Gradients/stops_assignment",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [
+        {
+          "color": 0.0,
+          "location": 0.25
+        }
+      ]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [
+        {
+          "color": 1.0,
+          "location": 0.75
+        }
+      ]
+    },
+    {
+      "key": "appended",
+      "kind": "value",
+      "value": [
+        {
+          "color": 2.0,
+          "location": 0.0
+        },
+        {
+          "color": 1.0,
+          "location": 0.75
+        }
+      ]
+    },
+    {
+      "key": "edited",
+      "kind": "value",
+      "value": [
+        {
+          "color": 2.0,
+          "location": 0.5
+        },
+        {
+          "color": 1.0,
+          "location": 0.75
+        }
+      ]
+    },
+    {
+      "key": "emptied",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "787d7c03f4c06da5bafe9157482f22babde59c88ba05b60570221a768c12eb3d"
+}

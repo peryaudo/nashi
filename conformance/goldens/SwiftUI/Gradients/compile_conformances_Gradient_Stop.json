@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Gradients/compile_conformances_Gradient_Stop",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b51ad1b9ba4182e280a3fe4590bc5fee1ebb0131879d15c8f3d59b9d8cc568e8"
+}

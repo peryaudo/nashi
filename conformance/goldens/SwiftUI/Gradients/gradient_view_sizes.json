@@ -1,0 +1,124 @@
+{
+  "probe": "SwiftUI/Gradients/gradient_view_sizes",
+  "records": [
+    {
+      "key": "finiteLinear",
+      "kind": "value",
+      "value": [120.0, 70.0]
+    },
+    {
+      "key": "finiteRadial",
+      "kind": "value",
+      "value": [120.0, 70.0]
+    },
+    {
+      "key": "finiteColor",
+      "kind": "value",
+      "value": [120.0, 70.0]
+    },
+    {
+      "key": "zeroLinear",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "zeroRadial",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "zeroColor",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "unboundedLinear",
+      "kind": "value",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "unboundedRadial",
+      "kind": "value",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "unboundedColor",
+      "kind": "value",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "color": [217.666667, 401.0, 73.333333, 100.0],
+        "fixed": [301.0, 436.0, 50.0, 30.0],
+        "linear": [51.0, 401.0, 73.333333, 100.0],
+        "radial": [134.333333, 401.0, 73.333333, 100.0]
+      }
+    },
+    {
+      "key": "step0Samples_fixed",
+      "kind": "sample",
+      "value": [
+        [0.121569, 0.121569, 0.121569, 1.0],
+        [0.411765, 0.407843, 0.411765, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_radial",
+      "kind": "sample",
+      "value": [
+        [0.596078, 0.596078, 0.596078, 1.0]
+      ]
+    },
+    {
+      "key": "linearTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "colorTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "016eb6ff617faa2c3743636d7ee4c1d3f2096022aa0677ddc698dff0ba1dd320"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/Gradients/stops_kept_as_given",
+  "records": [
+    {
+      "key": "stops",
+      "kind": "value",
+      "value": [
+        {
+          "color": 0.0,
+          "location": 1.5
+        },
+        {
+          "color": 1.0,
+          "location": -0.5
+        },
+        {
+          "color": 2.0,
+          "location": 0.5
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fa41b1a4761947b3d54c2186c6aac0a9965f1b6f5b3df8f195e5f216d739c69"
+}

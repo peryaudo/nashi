@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Gradients/compile_gradient_stop_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65031cbb053c2fa0c4b7829c4bcaf9c4b211e5ecd671f9bdc65d0c4cfe020c4e"
+}

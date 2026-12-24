@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/Gradients/empty_stops_painting",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "linear": [171.0, 406.0, 60.0, 40.0],
+        "radial": [171.0, 456.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples_linear",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_radial",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "765869038fca5d953d830147a43d6f6db4f5e752da1ecdb38ee946c5cbb0f112"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Gradients/lynx_under_aspen",
+  "records": [
+    {
+      "key": "points",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "pointHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stops",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "stopHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameOrder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameOrderHashes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherOrder",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "colorsAgainstStops",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oneColorAgainstTwo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clampedAgainstOutside",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d23dcd635b789c8b2f320dec50b6dd749c8804ad2a376c5cbca772133fe686c7"
+}

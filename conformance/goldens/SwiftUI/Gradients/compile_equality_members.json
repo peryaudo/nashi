@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Gradients/compile_equality_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9bad360cf03dfb29602f681a8749ec698823ffe7195380065f53573e8d7407f"
+}

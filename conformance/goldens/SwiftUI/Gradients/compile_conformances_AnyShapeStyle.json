@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Gradients/compile_conformances_AnyShapeStyle",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "046890cfdd709209f91657f9073c132084f734d1a54da569526fad3b92ac88eb"
+}
