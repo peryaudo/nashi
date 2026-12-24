@@ -164,6 +164,10 @@ scale 3:
 - A14, sets: the template intent draws in the foreground style, and as it is under `.original` or `nil`; the original
   intent and no intent draw as they are, the original one in the foreground style under `.template`.
 - A12: a template's color reads as through half floats (0.1 as 25 of 255, 0.7 as 179).
+- A8, A16, a found image made by name (a 12 by 8 set in a 40 by 24 frame): `resizable()` gives 40 by 24,
+  `scaledToFit()` 36 by 24, `scaledToFill()` 40 by 26.667, a ratio of 2 fitted 40 by 20, a square filled 40 by 40, and
+  `scaledToFit()` without `resizable()` keeps 12 by 8. An enlarged pair of pixels is mixed without a level and at
+  `.low`, `.medium` and `.high` alike, and not at `.none`.
 
 ### Controls
 
@@ -224,8 +228,6 @@ scale 3:
 - `.high` reducing by more than 10, and two axes reduced by different factors. Bar rows at 60 to 3 and a two-axis
   pattern reduced 60 by 60 to 30 by 12 would settle them; the target keeps the spread of one source pixel and spreads
   each axis by its own factor.
-- A found image made by name under `resizable()`, `scaledToFit()`, `scaledToFill()`, `aspectRatio(_:contentMode:)` and
-  `interpolation(_:)` has its lines in `Tests/AssetImagesApp`; its recording has to answer them.
 - An image set found in a bundle other than the main one. It takes a second bundle with a catalog Xcode compiled, which
   `nashi build` does not make; the target looks in that bundle as it does in the main one.
 - A catalog set with no intent or the original intent in the label of a control: the probes' host has no catalog, and
