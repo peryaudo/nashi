@@ -1,0 +1,122 @@
+{
+  "probe": "SwiftData/Store/batch_delete_cascade_saved",
+  "records": [
+    {
+      "key": "batch.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.called.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.called.parentsDeleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "batch.called.childrenDeleted",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "batch.called.deletedModels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "batch.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.saved.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.stored.parents",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "batch.stored.members",
+      "kind": "value",
+      "value": [
+        [3]
+      ]
+    },
+    {
+      "key": "batch.stored.children",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "batch.stored.links",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "single.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.called.hasChanges",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.called.parentsDeleted",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "single.called.childrenDeleted",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "single.called.deletedModels",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "single.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.saved.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.stored.parents",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "single.stored.members",
+      "kind": "value",
+      "value": [
+        [3]
+      ]
+    },
+    {
+      "key": "single.stored.children",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "single.stored.links",
+      "kind": "value",
+      "value": ["b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dca66467423b5457d77bd5f73b79ff59fdaaa8c74afc515596f97fc86155c461"
+}

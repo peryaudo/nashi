@@ -1,0 +1,183 @@
+{
+  "probe": "SwiftData/Store/batch_delete_all_rollback",
+  "records": [
+    {
+      "key": "otherInitial",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "initial.fetch",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "initial.stored",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "initial.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "initial.otherType",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial.deletedModels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial.heldListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial.heldDeleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial.heldAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial.heldDetached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called.fetch",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "called.stored",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "called.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "called.otherType",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "called.deletedModels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "called.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called.heldListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called.heldDeleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called.heldAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "called.heldDetached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called.otherFetch",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rolledBack.fetch",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rolledBack.stored",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rolledBack.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "rolledBack.otherType",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rolledBack.deletedModels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "rolledBack.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rolledBack.heldListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rolledBack.heldDeleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rolledBack.heldAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rolledBack.heldDetached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rolledBack.otherFetch",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rolledBack.freshFetch",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89e97321bd09be92947071a44bb4d8a583639de47cd57a2f54a5ff37d1e5bd1f"
+}

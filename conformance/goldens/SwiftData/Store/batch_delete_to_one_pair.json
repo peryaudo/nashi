@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftData/Store/batch_delete_to_one_pair",
+  "records": [
+    {
+      "key": "batch.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.called.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.called.badgesDeleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "batch.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.stored.people",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "batch.stored.badgeLinks",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "batch.stored.badges",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "single.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.called.hasChanges",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.called.badgesDeleted",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "single.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.stored.people",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "single.stored.badgeLinks",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "single.stored.badges",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b59447afde2af0bb2f1723923bf8ba24863212e35c7c5eb12522ad99c37023d1"
+}

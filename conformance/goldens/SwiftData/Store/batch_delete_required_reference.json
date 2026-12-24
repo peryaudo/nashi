@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftData/Store/batch_delete_required_reference",
+  "records": [
+    {
+      "key": "call.threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "call.errorType",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "call.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "call.errorCode",
+      "kind": "value",
+      "value": 134050
+    },
+    {
+      "key": "called",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "storedParentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "storedChildCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "storedMemberCounts",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedLinks",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1de980ffe79734ca37e450beca888450e5eee53a0271b85a705baa673488fb3a"
+}

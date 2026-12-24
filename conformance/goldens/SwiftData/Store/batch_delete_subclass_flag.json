@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftData/Store/batch_delete_subclass_flag",
+  "records": [
+    {
+      "key": "including.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "including.called.fetch",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "including.called.stored",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "including.called.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "including.called.otherType",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "including.called.deletedModels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "including.called.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "including.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "including.freshFetch",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "excluding.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "excluding.called.fetch",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "excluding.called.stored",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "excluding.called.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "excluding.called.otherType",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "excluding.called.deletedModels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "excluding.called.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "excluding.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "excluding.freshFetch",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a35c73ed5ac9f994f61389d947198efe62c3e4cd8ec4374b770b6467cab4c0e9"
+}

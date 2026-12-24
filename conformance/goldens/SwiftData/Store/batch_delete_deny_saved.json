@@ -1,0 +1,138 @@
+{
+  "probe": "SwiftData/Store/batch_delete_deny_saved",
+  "records": [
+    {
+      "key": "batch.call.threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "batch.call.errorType",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "batch.call.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "batch.call.errorCode",
+      "kind": "value",
+      "value": 134060
+    },
+    {
+      "key": "batch.called.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.called.parentsDeleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "batch.called.childrenDeleted",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "batch.called.deletedModels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "batch.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.saved.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "batch.stored.parents",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "batch.stored.members",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        [3]
+      ]
+    },
+    {
+      "key": "batch.stored.children",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "batch.stored.links",
+      "kind": "value",
+      "value": ["a", "a", "b"]
+    },
+    {
+      "key": "single.call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.called.hasChanges",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single.called.parentsDeleted",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "single.called.childrenDeleted",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "single.called.deletedModels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "single.save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.saved.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "single.stored.parents",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "single.stored.members",
+      "kind": "value",
+      "value": [
+        [3]
+      ]
+    },
+    {
+      "key": "single.stored.children",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "single.stored.links",
+      "kind": "value",
+      "value": ["nil", "nil", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d74b52d4c8bd05b4a64b91f84e02868e2db1591fc23916dc4a8d780bcdcfe962"
+}

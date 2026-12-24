@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftData/Store/batch_delete_empty_store",
+  "records": [
+    {
+      "key": "otherInitial",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial.fetch",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial.stored",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial.otherType",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial.deletedModels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called.fetch",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "called.stored",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "called.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "called.otherType",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "called.deletedModels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "called.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called.otherFetch",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved.fetch",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "saved.stored",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "saved.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "saved.otherType",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "saved.deletedModels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "saved.hasChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved.otherFetch",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "saved.freshFetch",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fed9390369f3ff81e6fd83103c83207fd8ea4d9a006a999ecd215bcb5377b60"
+}

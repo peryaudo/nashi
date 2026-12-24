@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/batch_delete_query_listing",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0295f3c70bf1f6da80125f350cf93568fe8e3dda43c3be6077184b1fbc06cde0"
+}

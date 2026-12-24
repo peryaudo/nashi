@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftData/Store/batch_delete_unpaired_reference",
+  "records": [
+    {
+      "key": "call.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "called.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "called.nilReference",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "save.threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedReferenceNil",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "storedTargetIdentity",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "storedTargetCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbe28462c1f7b3e7022cb15ba3c8da4196690769e93b0349f094a11d4d9f536f"
+}
