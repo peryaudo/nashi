@@ -412,6 +412,7 @@ class RunUpToDateTests(unittest.TestCase):
         flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
         root.mkdir()
         shutil.copy2(REPOSITORY / "nashi", root / "nashi")
+        shutil.copy2(REPOSITORY / "nashi_notifications.py", root / "nashi_notifications.py")
         for fonts in ("liberation-fonts", "biz-udgothic"):
             shutil.copytree(REPOSITORY / "ThirdParty" / fonts, root / "ThirdParty" / fonts)
         compiler = root / "swiftc"
