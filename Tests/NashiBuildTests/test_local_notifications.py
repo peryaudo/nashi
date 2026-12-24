@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """`nashi permission`, `nashi clock advance` and `nashi notification tap` on a running app."""
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -47,12 +48,28 @@ func report(_ label: String) {
 class NotificationDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     let watcher = Watcher()
+    let asyncResponder = AsyncResponder()
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let window = UIWindow(frame: UIScreen.main.bounds)
         window.rootViewController = UIViewController()
         self.window = window
         window.makeKeyAndVisible()
+        let mode = CommandLine.arguments.dropFirst().first
+        if mode == "late" {
+            // The center is first asked for in applicationDidEnterBackground's later work.
+            note("launched")
+            return true
+        }
         let center = UNUserNotificationCenter.current()
+        if mode == "provisional" {
+            center.delegate = asyncResponder
+            center.requestAuthorization(options: [.provisional]) { granted, error in
+                note("answered granted=\(granted) error=\(error == nil ? "none" : "some")")
+                add("quiet", 30)
+                report("answered")
+            }
+            return true
+        }
         center.delegate = watcher
         center.requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
             note("answered granted=\\(granted) error=\\(error == nil ? "none" : "some")")
@@ -64,7 +81,14 @@ class NotificationDelegate: UIResponder, UIApplicationDelegate {
         note("launched")
         return true
     }
-    func applicationDidEnterBackground(_ application: UIApplication) { report("background") }
+    func applicationDidEnterBackground(_ application: UIApplication) {
+        guard CommandLine.arguments.dropFirst().first == "late" else { return report("background") }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [watcher] in
+            UNUserNotificationCenter.current().delegate = watcher
+            add("late", 30)
+            note("scheduled")
+        }
+    }
     func applicationDidBecomeActive(_ application: UIApplication) { note("active") }
 }
 
@@ -80,12 +104,25 @@ final class Watcher: NSObject, UNUserNotificationCenterDelegate, @unchecked Send
         completionHandler()
     }
 }
+// The other spelling of each method.
+final class AsyncResponder: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void) {
+        note("present \(notification.request.identifier)")
+        completionHandler([.list])
+    }
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        note("tapped async \(response.notification.request.identifier) \(response.actionIdentifier)")
+    }
+}
 UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(NotificationDelegate.self))
 """
 
 
 class LocalNotificationTests(unittest.TestCase):
-    def test_permission_clock_and_tap(self):
+    @contextlib.contextmanager
+    def session(self, *arguments):
+        """The app built and running; gives the `nashi` command and the reader of its log."""
         with tempfile.TemporaryDirectory(prefix="nashi-notifications-") as scratch:
             package = test_build.BuildTests.make_package(self, scratch)
             log = Path(scratch) / "notifications.log"
@@ -107,41 +144,78 @@ class LocalNotificationTests(unittest.TestCase):
                 return found
 
             command("build")
-            command("run")
+            command("run", *[part for argument in arguments for part in ("--arg", argument)])
             command("tree")
             try:
-                self.assertEqual([line for line in lines("launched") if line != "active"], ["launched"])
-                self.assertIn("unimplemented", command("permission", "camera", "grant", status=4))
-                command("permission", "notifications", "grant")
-                answered = lines("answered status=")
-                self.assertIn("answered granted=true error=none", answered)
-                self.assertIn("answered status=2 alert=2 badge=2 pending=later,sooner,often delivered=", answered)
-
-                command("clock", "advance", "29")
-                self.assertFalse(log.read_text())
-                command("clock", "advance", "91")
-                # By due time: 30, 60, 100, and the repeating request's second period at 120.
-                self.assertEqual(log.read_text().splitlines(),
-                                 ["present sooner", "present often", "present later", "present often"])
-                log.write_text("")
-
-                self.assertIn("no notification to tap", command("notification", "tap", "absent", status=1))
-                command("lifecycle", "background")
-                self.assertEqual(lines("background status=")[-1],
-                                 "background status=2 alert=2 badge=2 pending=often delivered=sooner,later,often")
-                command("notification", "tap", "sooner")
-                tapped = lines("tapped")
-                self.assertIn("active", tapped)
-                self.assertEqual(tapped[-1], "tapped sooner com.apple.UNNotificationDefaultActionIdentifier")
-
-                command("permission", "notifications", "deny")
-                command("clock", "advance", "600")
-                self.assertFalse(log.read_text())
-                for value in ("0", "-1", "nan", "inf", "1e12"):
-                    command("clock", "advance", value, status=1)
+                yield command, lines, log
             finally:
                 latest = package / ".nashi/sessions/latest"
                 os.kill(int((latest / "pid").read_text()), signal.SIGKILL)
+
+    def test_permission_clock_and_tap(self):
+        with self.session() as (command, lines, log):
+            self.assertEqual([line for line in lines("launched") if line != "active"], ["launched"])
+            self.assertIn("unimplemented", command("permission", "camera", "grant", status=4))
+            command("permission", "notifications", "grant")
+            answered = lines("answered status=")
+            self.assertIn("answered granted=true error=none", answered)
+            self.assertIn("answered status=2 alert=2 badge=2 pending=later,sooner,often delivered=", answered)
+
+            command("clock", "advance", "29")
+            self.assertFalse(log.read_text())
+            command("clock", "advance", "91")
+            # By due time: 30, 60, 100, and the repeating request's second period at 120.
+            self.assertEqual(log.read_text().splitlines(),
+                             ["present sooner", "present often", "present later", "present often"])
+            log.write_text("")
+
+            self.assertIn("no notification to tap", command("notification", "tap", "absent", status=1))
+            command("lifecycle", "background")
+            self.assertEqual(lines("background status=")[-1],
+                             "background status=2 alert=2 badge=2 pending=often delivered=sooner,later,often")
+            command("notification", "tap", "sooner")
+            tapped = lines("tapped")
+            self.assertIn("active", tapped)
+            self.assertEqual(tapped[-1], "tapped sooner com.apple.UNNotificationDefaultActionIdentifier")
+
+            command("permission", "notifications", "deny")
+            command("clock", "advance", "600")
+            self.assertFalse(log.read_text())
+            for value in ("0", "-1", "nan", "inf", "1e12"):
+                command("clock", "advance", value, status=1)
+
+    def test_deny_answers_a_waiting_request(self):
+        with self.session() as (command, lines, log):
+            lines("launched")
+            command("permission", "notifications", "deny")
+            answered = lines("answered status=")
+            self.assertIn("answered granted=false error=none", answered)
+            self.assertIn("answered status=1 alert=1 badge=1 pending=later,sooner,often delivered=", answered)
+            command("clock", "advance", "120")
+            self.assertEqual(log.read_text(), "")
+
+    def test_provisional_and_the_async_tap(self):
+        with self.session("provisional") as (command, lines, log):
+            # No answer is given: provisional authorization does not wait for one.
+            started = lines("answered status=")
+            self.assertIn("answered granted=true error=none", started)
+            self.assertIn("answered status=3 alert=0 badge=0 pending=quiet delivered=", started)
+            command("clock", "advance", "30")
+            self.assertIn("present quiet", lines("present quiet"))
+            command("notification", "tap", "quiet")
+            self.assertEqual(lines("tapped")[-1],
+                             "tapped async quiet com.apple.UNNotificationDefaultActionIdentifier")
+
+    def test_center_first_used_in_the_background(self):
+        with self.session("late") as (command, lines, log):
+            lines("launched")
+            command("lifecycle", "background")
+            lines("scheduled")
+            command("clock", "advance", "30")
+            self.assertEqual(log.read_text(), "")
+            command("lifecycle", "foreground")
+            command("notification", "tap", "late")
+            self.assertEqual(lines("tapped")[-1], "tapped late com.apple.UNNotificationDefaultActionIdentifier")
 
 
 if __name__ == "__main__":

@@ -12,7 +12,8 @@ final class LocalNotificationService: @unchecked Sendable {
 
     private struct Scheduled {
         let request: UNNotificationRequest
-        var due: Date
+        /// Nil for a repeating request with no next date: it stays pending and never fires.
+        var due: Date?
     }
 
     private let queue = UNUserNotificationCenter.responseQueue
@@ -24,7 +25,6 @@ final class LocalNotificationService: @unchecked Sendable {
     private var waiting: [@Sendable (Bool, (any Error)?) -> Void] = []
     private var waitingOptions: UInt = 0
     private var decision = LocalNotificationSession.Decision(status: .notDetermined, options: 0)
-    private var inBackground = false
     private var timer: (any DispatchSourceTimer)?
     /// Due in the foreground and not yet given to the delegate, in order of delivery.
     private var backlog: [UNNotification] = []
@@ -34,13 +34,6 @@ final class LocalNotificationService: @unchecked Sendable {
 
     func start(_ center: UNUserNotificationCenter) {
         self.center = center
-        // UIKit is above this module, so its notifications are named here by their raw values.
-        for (name, away) in [("UIApplicationDidEnterBackgroundNotification", true),
-                             ("UIApplicationWillEnterForegroundNotification", false)] {
-            _ = NotificationCenter.default.addObserver(forName: Notification.Name(name), object: nil, queue: nil) { _ in
-                self.queue.async { self.inBackground = away }
-            }
-        }
         session?.serve { command, identifier, reply in
             self.queue.async { self.handle(command, identifier, reply) }
         }
@@ -113,7 +106,8 @@ final class LocalNotificationService: @unchecked Sendable {
             if !request.identifier.isEmpty {
                 let now = now()
                 scheduled.removeAll { $0.request.identifier == request.identifier }
-                if let due = request.trigger.map({ $0.date(after: now) }) ?? now {
+                let due = request.trigger.map({ $0.date(after: now) }) ?? now
+                if due != nil || request.trigger?.repeats == true {
                     scheduled.append(Scheduled(request: request, due: due))
                 }
             }
@@ -187,16 +181,17 @@ final class LocalNotificationService: @unchecked Sendable {
 
     private func deliverDue() {
         let now = now()
-        while let index = scheduled.indices.filter({ scheduled[$0].due <= now })
-                .min(by: { scheduled[$0].due < scheduled[$1].due }) {
-            let entry = scheduled[index]
-            if let trigger = entry.request.trigger, trigger.repeats,
-               let next = trigger.date(after: entry.due), next > entry.due {
-                scheduled[index].due = next
+        while let (index, due) = scheduled.indices
+                .compactMap({ index in scheduled[index].due.map { (index, $0) } })
+                .filter({ $0.1 <= now })
+                .min(by: { $0.1 < $1.1 }) {
+            let request = scheduled[index].request
+            if let trigger = request.trigger, trigger.repeats {
+                scheduled[index].due = trigger.date(after: due).flatMap { $0 > due ? $0 : nil }
             } else {
                 scheduled.remove(at: index)
             }
-            deliver(UNNotification(date: entry.due, request: entry.request))
+            deliver(UNNotification(date: due, request: request))
         }
         arm()
     }
@@ -206,7 +201,7 @@ final class LocalNotificationService: @unchecked Sendable {
         guard session == nil else { return }
         timer?.cancel()
         timer = nil
-        guard let due = scheduled.map(\.due).min() else { return }
+        guard let due = scheduled.compactMap(\.due).min() else { return }
         let source = DispatchSource.makeTimerSource(queue: queue)
         // A long wait is taken in parts, so any date is in the timer's range.
         source.schedule(deadline: .now() + min(max(due.timeIntervalSince(now()), 0), 3600))
@@ -223,7 +218,7 @@ final class LocalNotificationService: @unchecked Sendable {
 
     private func deliver(_ notification: UNNotification) {
         if current().status == .denied { return }
-        if inBackground {
+        if ApplicationPresence.isInBackground {
             list(notification)
             tappable[notification.request.identifier] = notification
             return

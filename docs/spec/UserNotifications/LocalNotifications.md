@@ -158,7 +158,8 @@ No Apple behavior is defined by these; they are the way PROMPT.md §8 injects a 
   one of the same identifier is replaced when the new one is listed. A request with an empty identifier is not kept.
   A non-repeating calendar trigger with no next
   date is not kept, and `add` reports no error. For a repeating one the target follows the golden of
-  `add_past_repeating_calendar_date` (Q-A3): a request listed there stays pending and is never delivered.
+  `add_past_repeating_calendar_date` (Q-A3): a request listed there stays pending and is never delivered. One
+  whose dates run out after a delivery stays pending in the same way (not probed).
 - Pending requests and delivered notifications do not outlast the app's process (Nashi's choice).
 - A request with an interval of 0 or less, or a repeating one under 60, traps with the initializer's name (Q-T1,
   "Ended the process"). A NaN interval traps as well; an infinite one is accepted and never fires.
@@ -207,7 +208,8 @@ Each cites its public probe; the recordings are of an authorized app (below).
 - Q-A1 to Q-A3: `add` reports no error; the pending list is in the order of adding (`add_future_request`,
   `pending_order`, `pending_same_identifier`); an empty identifier and a past
   calendar date of a non-repeating trigger are not listed
-  (`pending_empty_identifier`, `add_past_calendar_date`). The pending handler runs off the main thread
+  (`pending_empty_identifier`, `add_past_calendar_date`). A repeating trigger with no next date is listed as pending
+  and never delivered (`add_past_repeating_calendar_date`). The pending handler runs off the main thread
   (`pending_handler_thread_and_timing`).
 - Q-D1 to Q-D5: `willPresent` runs on the main thread after the request has left the pending list
   (`present_after_interval`, `present_without_trigger`); `list`, `banner` and `alert` list the notification, no

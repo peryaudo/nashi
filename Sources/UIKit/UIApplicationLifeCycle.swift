@@ -69,6 +69,7 @@ extension UIApplication {
     private func finishEnteringBackground() {
         guard hasLeft else { return }
         setState(.background, sceneState: .background)
+        ApplicationPresence.isInBackground = true
         if !usesScenes { delegate?.applicationDidEnterBackground?(self) }
         NotificationCenter.default.post(name: Self.didEnterBackgroundNotification, object: self)
         backgroundTasks.isRemainingTimeUnknown = hasLeft
@@ -82,6 +83,7 @@ extension UIApplication {
             return
         }
         hasLeft = false
+        ApplicationPresence.isInBackground = false
         backgroundTasks.isRemainingTimeUnknown = false
         if usesScenes, let scene = connectedScenes.first {
             scene.delegate?.sceneWillEnterForeground?(scene)
