@@ -21,3 +21,4 @@ no declaration on the target:
 
 - A closure keeps an observation for every object property it has read since the last change, so one that is given a new instance on each
   evaluation and never sees a write grows by one small record each time.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ShapeViews.swift`:34: Whether a write of an observable object's property that is read only in a custom Shape's path(in:) redraws the shape; the target does not track that read.
