@@ -182,6 +182,8 @@ regular face); its other weights take the font's weight as in 5 (`font_test_face
   configuration and no symbol configuration (`configuration_of_bitmap`). A lookup with traits
   of another display scale, horizontal size class or layout direction carries a configuration unequal
   to the default one; another interface level does not (`symbol_configuration_other_traits`).
+  Traits naming display scale 3, the compact horizontal size class or left to right give the default
+  one (`symbol_configuration_screen_traits`).
 - Every variant of a name in case or outer space that was asked is nil
   (`lookup_case_and_space_variants`).
 
@@ -213,8 +215,9 @@ regular face); its other weights take the font's weight as in 5 (`font_test_face
   `palette_three_colors`).
 - U14. Scale raw values are -1 (default), 0, 1, 2, 3, weights 0 to 9, modes 0 to 2; any other raw
   value is kept (`enum_*`). The automatic color rendering mode and variable value mode equal
-  `unspecified` and change nothing when applied; of two other modes the latter wins
-  (`equality_color_rendering_modes`, `equality_variable_value_modes`). Palettes with the same first
+  `unspecified` and change nothing when applied, over another mode either
+  (`applying_automatic_color_rendering_mode`, `applying_automatic_variable_value_mode`); of two other
+  modes the latter wins (`equality_color_rendering_modes`, `equality_variable_value_modes`). Palettes with the same first
   color, and hierarchical of that color, hash alike while unequal (`hash_palette_configurations`). `fontWeight()` and `symbolWeight()`: `weight_to_font_weight`,
   `font_weight_to_symbol_weight` (the heaviest symbol weight not above the font weight).
 - A plain configuration that applies a `SymbolConfiguration` keeps its class and takes none of its
@@ -244,15 +247,11 @@ The area's probes ask only inside the domain or no size, so the sizes below stay
 - Every size outside the domain (rules 1 to 6): a golden of the size beside the two neighbors would
   show how far the line is from it.
 - The size at point size 0, negative or NaN with a weight or scale given (rule 3). Equality records
-  17 with a weight; `equality_point_size_unusable_alone` asks `init(pointSize:)` of such a size
-  alone (no golden yet).
-- `applying(_:)` of the automatic color rendering mode or variable value mode over another mode:
-  Nashi keeps the other (`applying_automatic_color_rendering_mode`,
-  `applying_automatic_variable_value_mode`, no golden yet).
-- A lookup with traits that name the screen's own display scale, size class or direction: whether
-  its configuration equals the default one (`symbol_configuration_screen_traits`, no golden yet).
-  Nashi holds them as given, so it does not. Traits other
-  than those of `symbol_configuration_other_traits` are held as given too.
+  17 with a weight, and `init(pointSize:)` of such a size alone equals `init(pointSize: 17)`, not
+  `unspecified` (`equality_point_size_unusable_alone`); neither records the size.
+- Traits other than those of `symbol_configuration_other_traits` and
+  `symbol_configuration_screen_traits`: whether a lookup's configuration differs with them. Nashi
+  holds them as given.
 - `init(colorRenderingMode:)` and `init(variableValueMode:)`: what flat, gradient, color and draw
   change in drawing.
 - A name that is an image set of the app's catalog; `draw(in:)` of an automatic symbol without a

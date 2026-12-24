@@ -212,8 +212,11 @@ extension UIImage {
         var symbolValues: SymbolValues { values }
         /// A configuration holding `values` with the screen's traits under the given ones.
         static func nashiImageConfiguration(_ configuration: Configuration?) -> SymbolConfiguration {
-            let screen = UITraitCollection(traitsFrom: [UITraitCollection(userInterfaceStyle: .light),
-                                                       UITraitCollection(preferredContentSizeCategory: .large)])
+            // Traits naming these give the plain lookup's configuration (memo, U5).
+            let screen = UITraitCollection(traitsFrom: [
+                UITraitCollection(userInterfaceStyle: .light), UITraitCollection(preferredContentSizeCategory: .large),
+                UITraitCollection(displayScale: 3), UITraitCollection(horizontalSizeClass: .compact),
+                UITraitCollection(layoutDirection: .leftToRight)])
             // The interface level takes no part (memo, U5).
             let traits = merged(screen, configuration?.storedTraits)?
                 .modifyingTraits { $0.userInterfaceLevel = .unspecified }
