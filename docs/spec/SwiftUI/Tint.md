@@ -44,9 +44,10 @@ The documentation leaves these unspecified; each line is what the named probe re
   tint of (204, 51, 128) (`Tint/progress_spokes_tinted`).
 - A tint changes no pixel of a segmented picker: white selected segment, (238, 238, 239) track and black titles over white
   (`SystemFont/segmented_picker_tinted`).
-- The track of a `Toggle` that is on from the start is the tint, under a white thumb, in both styles. Off, the track is
-  (197, 197, 199) over white and (70, 70, 73) over black, tinted or not at the sampled points. The switch reports no tint
-  color; the view around it reports the tint, on or off (`Tint/toggle_track_at_rest`).
+- The track of a tinted `Toggle` that is on from the start is the tint, under a white thumb, in both styles. Off, the track
+  of a tinted one is (197, 197, 199) over white and (70, 70, 73) over black. The switch reports no tint color; the view
+  around it reports the tint, on or off (`Tint/toggle_track_at_rest`). An untinted off track is also (70, 70, 73) at the
+  sampled point in the dark style (`Appearance/dark_toggle_slider_points`).
 - Over a color foreground style the secondary level has half the color's opacity, the tertiary a quarter, and the quaternary and
   quinary 0.18 of it, in both styles, for shapes and text (`Tint/secondary_over_color`, `levels_over_color`,
   `SystemFont/secondary_text_over_color`).
