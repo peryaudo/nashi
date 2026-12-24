@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftUI/SystemFont/button_toolbar_label_ink",
+  "records": [
+    {
+      "key": "plainEnabledBarFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "plainEnabledLeadingExtreme",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "plainEnabledLeadingVivid",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "plainEnabledTrailingExtreme",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "plainEnabledTrailingVivid",
+      "kind": "sample",
+      "value": [0.992157, 0.992157, 0.996078, 1.0]
+    },
+    {
+      "key": "plainEnabledBarTint",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "tintedEnabledBarFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "tintedEnabledLeadingExtreme",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tintedEnabledLeadingVivid",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tintedEnabledTrailingExtreme",
+      "kind": "sample",
+      "value": [0.8, 0.2, 0.501961, 1.0]
+    },
+    {
+      "key": "tintedEnabledTrailingVivid",
+      "kind": "sample",
+      "value": [0.8, 0.2, 0.501961, 1.0]
+    },
+    {
+      "key": "tintedEnabledBarTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    },
+    {
+      "key": "plainDisabledBarFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "plainDisabledLeadingExtreme",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "plainDisabledLeadingVivid",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "plainDisabledTrailingExtreme",
+      "kind": "sample",
+      "value": [0.694118, 0.694118, 0.694118, 1.0]
+    },
+    {
+      "key": "plainDisabledTrailingVivid",
+      "kind": "sample",
+      "value": [0.992157, 0.992157, 0.996078, 1.0]
+    },
+    {
+      "key": "plainDisabledBarTint",
+      "kind": "color",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "tintedDisabledBarFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "tintedDisabledLeadingExtreme",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tintedDisabledLeadingVivid",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tintedDisabledTrailingExtreme",
+      "kind": "sample",
+      "value": [0.694118, 0.694118, 0.694118, 1.0]
+    },
+    {
+      "key": "tintedDisabledTrailingVivid",
+      "kind": "sample",
+      "value": [0.992157, 0.992157, 0.996078, 1.0]
+    },
+    {
+      "key": "tintedDisabledBarTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bd9094f22e4368296e6310d4e9e699be9bca4dfe8a4b4dd822770e424a36f53"
+}
