@@ -46,14 +46,15 @@ the function and the key.
 
 ## Keys of a result that are not members
 
-A result carries `agrp`, `sha1`, `sync`, `musr`, `tomb`, `accc`, `cdat`, `mdat`, and with a reference `UUID`, as the
+A result carries `agrp`, `sha1`, `sync`, `musr`, `tomb`, `accc`, `cdat`, `mdat`, and with a reference `UUID` or `persistref`, as the
 simulator's does. Their contents are Nashi's own (the memo, "On the target"), `accc` is an object with no member, and a
 query or second dictionary that names one of them traps.
 
 ## Inputs that trap
 
-- An add with `kSecReturnRef` or `kSecReturnPersistentRef` set.
-- `kSecReturnRef` and `kSecReturnPersistentRef` set together in a search.
+- `kSecReturnRef` and `kSecReturnPersistentRef` set together with `kSecReturnAttributes`, or in an add with
+  `kSecReturnData`.
+- An add with a match limit and a return key.
 
 ## Probes left failing
 

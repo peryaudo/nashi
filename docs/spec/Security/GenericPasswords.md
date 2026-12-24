@@ -174,21 +174,6 @@ At most 40 public probes for the area; one probe can record several of these.
 - Q17. The `sha1` of a result: its length, whether two items with equal data differ in it, and whether an update of the
   data or of the account changes it (`return_attributes_only`).
 
-## Inputs added after the first recording of the keychain
-
-Not answered yet; the choices under "Not probed" hold until then.
-
-- `add_with_return_keys`: an add with each kind of reference, alone, with data and with attributes, and both kinds.
-- `return_persistent_ref`: a persistent reference with data and attributes, and with a reference, without and with data.
-- `match_order_after_update`: one account under five services, searched by account with all.
-- `match_all_with_data`: each of the four return keys alone with all, over two items of which one has no data.
-- `malformed_value_types`: the account 7 searched as the string "7" and as its four bytes; a boolean, 1.5 and a number
-  beyond `Int32` as the account.
-- `malformed_limit_or_return_value`: the limits 1.5, NaN and `true`; an add with a limit.
-- `update_second_dictionary`: an empty and a faulty second dictionary for a missing item; a return key `false` in the
-  query; two faults at once.
-- `return_attributes_only`: Q17.
-
 ## Oracle run
 
 Recorded by the host variant of "Notes for the probes". The probe names are those of `Security/GenericPasswords`.
@@ -212,9 +197,11 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
 - Q8 `result_after_failure`, `add_with_return_keys`: `result` is untouched after a failure and after a success with
   nothing to give; a `nil` pointer is taken; an add with no return key gives nothing.
 - Q9 `match_limit_shapes`, `match_limit_single_item`, `match_order_after_update`: no limit, one and 1 give one item,
-  all and larger numbers an array, also of one. The order is not that of adding or changing; every recorded order is
-  that of the SHA-1 of the account, as the schema's index gives it. `match_all_with_data`: all with return data works,
-  which D8 says it does not; all with no return key gives an empty array.
+  all and larger numbers an array, also of one. The order is not that of adding or changing: it is that of the SHA-1
+  of the account, as the schema's index gives it; one account under five services comes in the order of adding
+  (`match_order_after_update`). `match_all_with_data`: all with return data works, which D8 says it does not; all with
+  no return key gives an empty array. With all over an item with data and one without, return data gives one element,
+  attributes two, persistent reference two, reference an empty array.
 - Q10 `query_breadth`, `value_data_in_query`: a query matches on what it names; `v_Data` in a search, update or delete
   query has no effect, which D2's narrowing does not hold for.
 - Q11 `accessibility_default`, `accessibility_values`, `accessibility_mismatch`, `accessibility_unknown_string`: `ak`
@@ -232,6 +219,23 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
   string -50; a delete with limit 0 -50; a return key that is a string -50.
 - Q15 `return_keys_as_numbers`: a number is no return key: 1, 0 and 2 give -50.
 - Q16 `search_result_casts`: the three casts work.
+- Q17 `return_attributes_only`: `sha1` has 20 bytes, differs between items with equal data, and changes with an update
+  of the data or of the account.
+- References of an add, `add_with_return_keys`: a reference alone gives nothing; with data or attributes, the add's
+  attributes with `class` and `v_Data`, without `UUID`; a persistent reference alone, data; with data, `v_Data` and
+  `v_PersistentRef` alone; with attributes, the attributes and `v_PersistentRef`; both references, the attributes
+  with `class`, `v_Data` and `v_PersistentRef`.
+- References of a search, `return_persistent_ref`: with data and attributes, the attributes, `v_Data` and
+  `v_PersistentRef`, `accc` not data; both references, every attribute with `class`, `UUID`, `v_Data`,
+  `v_PersistentRef` and `persistref`; both and data, the same without `persistref`.
+- Accounts of other types, `malformed_value_types`: the number 7 is not found by the string "7" and is found by its
+  four bytes; a boolean gives -50; 1.5 gives -26275 in an add and a search; a number beyond `Int32` is stored and
+  given back as it is.
+- Limits, `malformed_limit_or_return_value`: 1.5 and NaN give -26275, `true` -50. An add with a limit (1, one, all, 0)
+  gives 0 and stores nothing, which D4 does not say.
+- `update_second_dictionary`: for a missing item an empty second dictionary gives -25300 and one with the class
+  -25303; a return key `false` in the query is accepted; of two faults, the query's class, then its keys, come before
+  the second dictionary.
 
 ## Not probed
 
@@ -239,16 +243,14 @@ Each choice below holds until the named inputs are recorded.
 
 - Persistence and separation of apps (D14) are held by a test on the target; a probe runs in one process.
 - Locked devices and passcodes.
-- `errSecParam` for: an add with a match limit; a match limit that is not a whole number (NaN and infinity among them);
-  an account or service that is a boolean or a number that is no `SInt32`; `false` as a return key of an update query.
-  All but infinity are among the added inputs.
-- An empty second dictionary for an item that does not exist gives -25300, and it changes no date.
-- Order among items of one account: by the SHA-1 of the service, the index's next column. Inputs: the same account under
-  several services, searched by account.
-- A persistent reference with data and attributes: the attributes, `v_Data` and `v_PersistentRef`, `accc` not data.
-- Return keys with a limit above 1: each element is shaped as the single result; items with nothing to give are left out.
-- A dictionary with several faults: the class is checked first, then the keys in the order of their strings; an
-  update's query before its second dictionary.
-- An add that returns a reference or a persistent reference, both kinds of reference at once, the classes `inet`,
-  `apls`, `cert`, `keys` and `idnt`, the deprecated accessibility values, and every attribute or `m_`, `u_` or `v_` key
-  that the area does not declare: they trap, naming the function and the key.
+- The statuses of other numbers: an infinite or fractional limit or account gives -26275 as 1.5 does; a whole number
+  that 64 bits do not hold counts as fractional. A boolean account in an update gives -50.
+- A number account is known by the low 32 bits of its value, as `SecDbItem.c` reads it, so 4294967303 and 7 are one
+  key. Inputs: both added under one service.
+- An add with a match limit and a duplicate key gives 0. With a return key it traps.
+- An empty second dictionary changes no date.
+- A persistent reference with data and attributes in an add: the attributes, `v_Data` and `v_PersistentRef`.
+- Both references with attributes, in a search or an add, and with data in an add: they trap.
+- Return keys with a number limit above 1: as with all.
+- The classes `inet`, `apls`, `cert`, `keys` and `idnt`, the deprecated accessibility values, and every attribute or
+  `m_`, `u_` or `v_` key that the area does not declare: they trap, naming the function and the key.

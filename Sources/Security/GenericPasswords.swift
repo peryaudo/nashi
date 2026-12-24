@@ -44,10 +44,12 @@ public func SecItemAdd(_ attributes: CFDictionary, _ result: UnsafeMutablePointe
     let function = "SecItemAdd"
     let request: Request
     do { request = try Request(attributes, in: function) } catch { return error.status }
-    if request.limit != nil { return errSecParam }
-    for (name, constant) in referenceKeys where request.returns.contains(name) {
-        nashiUnimplemented("\(function): \(constant)")
+    if request.limit != nil {
+        // An add with a match limit succeeds and stores nothing.
+        if !request.returns.isEmpty { nashiUnimplemented("\(function): kSecMatchLimit with a return key") }
+        return errSecSuccess
     }
+    request.requireRecordedShape(added: true, in: function)
     var item = request.attributes
     for name in [kSecAttrService, kSecAttrAccount] where item[name] == nil { item[name] = "" }
     if item[kSecAttrAccessible] == nil { item[kSecAttrAccessible] = kSecAttrAccessibleWhenUnlocked }
@@ -67,9 +69,7 @@ public func SecItemCopyMatching(_ query: CFDictionary, _ result: UnsafeMutablePo
     let function = "SecItemCopyMatching"
     let request: Request
     do { request = try Request(query, in: function) } catch { return error.status }
-    if request.returns.isSuperset(of: referenceKeys.map(\.0)) {
-        nashiUnimplemented("\(function): kSecReturnRef with kSecReturnPersistentRef")
-    }
+    request.requireRecordedShape(added: false, in: function)
     let matches = inIndexOrder(ItemStore.items().filter(request.matches))
     let found: CFTypeRef?
     switch request.limit ?? .upTo(1) {
@@ -93,7 +93,7 @@ public func SecItemUpdate(_ query: CFDictionary, _ attributesToUpdate: CFDiction
     let changes: [String: Any]
     do {
         request = try Request(query, in: function)
-        if request.hasReturnKey || request.limit != nil { return errSecParam }
+        if !request.returns.isEmpty || request.limit != nil { return errSecParam }
         changes = try changedAttributes(attributesToUpdate, in: function)
     } catch { return error.status }
     return ItemStore.modify { items in
@@ -126,18 +126,16 @@ public func SecItemDelete(_ query: CFDictionary) -> OSStatus {
     }
 }
 
-/// The codes errSecNoSuchAttr and errSecNoSuchClass, whose constants the area does not declare.
+/// The codes errSecNoSuchAttr, errSecNoSuchClass and errSecDecode, whose constants the area does
+/// not declare.
 private let noSuchAttribute: OSStatus = -25303
 private let noSuchClass: OSStatus = -25306
+private let undecodable: OSStatus = -26275
 
 /// The fields of a stored item beside those of the constants above.
 private let creationDate = "cdat"
 private let modificationDate = "mdat"
 private let itemIdentifier = "UUID"
-
-private let referenceKeys = [
-    (kSecReturnRef, "kSecReturnRef"), (kSecReturnPersistentRef, "kSecReturnPersistentRef"),
-]
 
 /// The classes and attributes Apple's Security names that the area lacks.
 private let otherClasses: Set<String> = ["inet", "apls", "cert", "keys", "idnt"]
@@ -161,14 +159,18 @@ private func isBoolean(_ number: NSNumber) -> Bool {
     number === NSNumber(value: true) || number === NSNumber(value: false)
 }
 
+/// The number when it is a whole one that 64 bits hold.
+private func wholeNumber(_ number: NSNumber) -> Int64? {
+    Double(number.int64Value) == number.doubleValue ? number.int64Value : nil
+}
+
 /// The bytes an account or service is known by: the UTF-8 of a string, data as it is, a number as
-/// its four bytes. `nil` for a value that can be neither.
+/// the four bytes of its SInt32 value. `nil` for a value that can be none of these.
 private func keyBytes(_ value: Any?) -> Data? {
     if let text = value as? String { return Data(text.utf8) }
     if let data = value as? Data { return data }
-    guard let number = value as? NSNumber, !isBoolean(number),
-          let whole = Int32(exactly: number.doubleValue) else { return nil }
-    return withUnsafeBytes(of: whole.littleEndian) { Data($0) }
+    guard let number = value as? NSNumber, !isBoolean(number), let whole = wholeNumber(number) else { return nil }
+    return withUnsafeBytes(of: Int32(truncatingIfNeeded: whole).littleEndian) { Data($0) }
 }
 
 /// The value of one of the stored attributes, when its key can have it.
@@ -176,6 +178,7 @@ private func checked(_ value: Any, for name: String, in function: String) throws
     switch name {
     case kSecAttrService, kSecAttrAccount:
         if keyBytes(value) != nil { return value }
+        if let number = value as? NSNumber, !isBoolean(number) { throw Refusal(status: undecodable) }
     case kSecAttrAccessible:
         let values = [
             kSecAttrAccessibleWhenUnlocked, kSecAttrAccessibleAfterFirstUnlock,
@@ -225,20 +228,19 @@ private enum MatchLimit {
     case upTo(Int)
     case all
 
-    init?(_ value: Any) {
+    init(_ value: Any) throws(Refusal) {
         if let text = value as? String {
             switch text {
             case kSecMatchLimitOne: self = .upTo(1)
             case kSecMatchLimitAll: self = .all
-            default: return nil
+            default: throw Refusal(status: errSecParam)
             }
-        } else if let number = value as? NSNumber, !isBoolean(number),
-                  number.doubleValue.isFinite, number.doubleValue == number.doubleValue.rounded() {
+        } else if let number = value as? NSNumber, !isBoolean(number) {
+            guard let count = wholeNumber(number) else { throw Refusal(status: undecodable) }
             // A negative number asks for all of them, zero for none.
-            let count = number.doubleValue
-            self = count < 0 ? .all : .upTo(Int(exactly: count) ?? Int.max)
+            self = count < 0 ? .all : .upTo(Int(count))
         } else {
-            return nil
+            throw Refusal(status: errSecParam)
         }
     }
 }
@@ -247,7 +249,6 @@ private enum MatchLimit {
 private struct Request {
     /// The stored attributes and the data, by their keys.
     var attributes: [String: Any] = [:]
-    var hasReturnKey = false
     /// The return keys that are set.
     var returns: Set<String> = []
     var limit: MatchLimit?
@@ -269,11 +270,9 @@ private struct Request {
                 attributes[name] = try checked(value, for: name, in: function)
             case kSecReturnData, kSecReturnAttributes, kSecReturnRef, kSecReturnPersistentRef:
                 guard let number = value as? NSNumber, isBoolean(number) else { throw Refusal(status: errSecParam) }
-                hasReturnKey = true
                 if number.boolValue { returns.insert(name) }
             case kSecMatchLimit:
-                guard let limit = MatchLimit(value) else { throw Refusal(status: errSecParam) }
-                self.limit = limit
+                limit = try MatchLimit(value)
             default:
                 // The other search, use and value keys all start this way.
                 if otherAttributes.contains(name) || ["m_", "u_", "v_"].contains(where: name.hasPrefix) {
@@ -295,26 +294,41 @@ private struct Request {
         }
     }
 
+    /// Ends the process for return keys whose result the oracle has not recorded together.
+    func requireRecordedShape(added: Bool, in function: String) {
+        guard returns.contains(kSecReturnRef), returns.contains(kSecReturnPersistentRef) else { return }
+        if returns.contains(kSecReturnAttributes) || (added && returns.contains(kSecReturnData)) {
+            nashiUnimplemented("\(function): kSecReturnRef and kSecReturnPersistentRef with further return keys")
+        }
+    }
+
     /// What the return keys ask of an item; `nil` when there is nothing to give. An add gives
     /// fewer attributes than a search does.
     func returned(_ item: [String: Any], added: Bool) -> CFTypeRef? {
         let wantsData = returns.contains(kSecReturnData)
         let wantsAttributes = returns.contains(kSecReturnAttributes)
+        let wantsReference = returns.contains(kSecReturnRef)
+        let wantsPersistent = returns.contains(kSecReturnPersistentRef)
         let data = item[kSecValueData] as? Data
         var fields = shown(item, added: added)
-        if returns.contains(kSecReturnRef) {
-            // A reference to a password is not given by itself; with data or attributes it
-            // brings the whole item.
-            if !wantsData && !wantsAttributes { return nil }
+        if wantsReference {
+            // A reference to a password is not given by itself; with data, attributes or a
+            // persistent reference it brings the whole item.
+            if !wantsData && !wantsAttributes && !wantsPersistent { return nil }
             fields[kSecClass] = kSecClassGenericPassword
-            fields[itemIdentifier] = identifier(item)
             fields[kSecValueData] = data
-        } else if returns.contains(kSecReturnPersistentRef) {
+            if !added { fields[itemIdentifier] = identifier(item) }
+            if wantsPersistent {
+                fields["v_PersistentRef"] = persistentReference(item)
+                if !added && !wantsData { fields["persistref"] = persistentReference(item) }
+            }
+        } else if wantsPersistent {
             let reference = persistentReference(item)
             if !wantsData && !wantsAttributes { return reference as NSData }
+            if added && !wantsAttributes { fields = [:] }
+            if !added && !wantsAttributes { fields["accc"] = Data(accessibility(item).utf8) }
             fields["v_PersistentRef"] = reference
             if wantsData { fields[kSecValueData] = data }
-            if !wantsAttributes { fields["accc"] = Data(accessibility(item).utf8) }
         } else if wantsAttributes {
             if wantsData { fields[kSecValueData] = data }
         } else {
@@ -325,14 +339,14 @@ private struct Request {
 }
 
 /// The attributes of an item as a result carries them. What `sha1`, `accc` and `agrp` hold on the
-/// target is Nashi's own: the oracle records their types alone.
+/// target is Nashi's own: the oracle records no value of them.
 private func shown(_ item: [String: Any], added: Bool) -> [String: Any] {
     var fields: [String: Any] = [:]
     for name in [kSecAttrService, kSecAttrAccount, kSecAttrAccessible, creationDate, modificationDate] {
         fields[name] = item[name]
     }
     fields["agrp"] = Bundle.main.bundleIdentifier ?? ""
-    fields["sha1"] = sha1(Data(identifier(item).utf8))
+    fields["sha1"] = digest(item)
     fields["sync"] = NSNumber(value: 0)
     if !added {
         fields["accc"] = AccessControl()
@@ -340,6 +354,18 @@ private func shown(_ item: [String: Any], added: Bool) -> [String: Any] {
         fields["tomb"] = NSNumber(value: 0)
     }
     return fields
+}
+
+/// A digest of what tells an item from others and of what an update can change.
+private func digest(_ item: [String: Any]) -> Data {
+    let key = primaryKey(item)
+    var bytes = Data()
+    for part in [Data(identifier(item).utf8), key.account, key.service, Data(accessibility(item).utf8),
+                 item[kSecValueData] as? Data ?? Data()] {
+        withUnsafeBytes(of: UInt64(part.count).littleEndian) { bytes.append(contentsOf: $0) }
+        bytes.append(part)
+    }
+    return sha1(bytes)
 }
 
 /// Stands for the access control object of a result, which the area gives no member.
@@ -373,15 +399,12 @@ private func sameKeys(_ one: [String: Any], _ other: [String: Any]) -> Bool {
     primaryKey(one) == primaryKey(other)
 }
 
-/// The order a search gives items in: that of the index over the primary key, whose account and
-/// service columns hold the SHA-1 of the value.
+/// The order a search gives items in: by the SHA-1 of the account, which is what the database
+/// indexes, and among those of one account by the order they were added in.
 private func inIndexOrder(_ items: [[String: Any]]) -> [[String: Any]] {
-    items.map { item in
-        let key = primaryKey(item)
-        return (hash: sha1(key.account) + sha1(key.service), item: item)
-    }
-    .sorted { $0.hash.lexicographicallyPrecedes($1.hash) }
-    .map(\.item)
+    items.enumerated().map { (hash: sha1(primaryKey($0.element).account), added: $0.offset, item: $0.element) }
+        .sorted { $0.hash == $1.hash ? $0.added < $1.added : $0.hash.lexicographicallyPrecedes($1.hash) }
+        .map(\.item)
 }
 
 /// SHA-1 by the system's libcrypto (ADR-0322).
