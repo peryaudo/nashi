@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCacheLimits/compile_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a9006dd46289dd9c06185685cf2fc772ec5d26058add082470021259fc69ec8"
+}

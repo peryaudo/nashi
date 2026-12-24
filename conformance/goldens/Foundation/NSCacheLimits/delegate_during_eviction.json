@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCacheLimits/delegate_during_eviction",
+  "records": [
+    {
+      "key": "same_cache",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": ["watched"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0affd439a4afd60421abfeddabefcb28a200eb62275d45bb795f95671a26c6ea"
+}
