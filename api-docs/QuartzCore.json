@@ -9019,6 +9019,23 @@
       "url": "https://developer.apple.com/documentation/quartzcore/caframeraterange/default",
       "area": "QuartzCore/AnimationObjects",
       "compileProbe": "QuartzCore/AnimationObjects/compile_type_CAFrameRateRange"
+    },
+    {
+      "name": "CACurrentMediaTime()",
+      "kind": "function",
+      "declaration": "func CACurrentMediaTime() -> CFTimeInterval",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/cacurrentmediatime()",
+      "area": "QuartzCore/CATransaction",
+      "compileProbe": "QuartzCore/CATransaction/compile_CACurrentMediaTime"
     }
   ]
 }

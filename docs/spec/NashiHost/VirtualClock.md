@@ -12,6 +12,7 @@ time.
 ## What reads it
 
 - `Date()` and what is built on it, `ProcessInfo.systemUptime`, and so the timestamps of touches.
+- `CACurrentMediaTime()`, on the scale of the uptime.
 - `RunLoop` and `Timer`, `TimelineView`, Combine's `Timer.publish`, run-loop, operation-queue and dispatch-queue
   schedulers, and the trigger dates and deliveries of local notifications.
 - `DispatchQueue.asyncAfter` (deadline and wall deadline) and every form of `Task.sleep` and `Clock.sleep`. How long

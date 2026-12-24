@@ -281,3 +281,10 @@ Compile probes named in `api-docs/QuartzCore.json`: `compile_type_CATransaction`
 
 Holdout probes under `conformance/holdout/QuartzCore/CATransaction/` cover some of these behaviors with other
 inputs.
+
+## `CACurrentMediaTime()`
+
+`compile_CACurrentMediaTime` covers this function's entry
+(<https://developer.apple.com/documentation/quartzcore/cacurrentmediatime()>: the current absolute time in
+seconds, as a `CFTimeInterval`). It was added for [the virtual clock](../NashiHost/VirtualClock.md), which says
+what reads it in a session; no value of it is recorded on the oracle.

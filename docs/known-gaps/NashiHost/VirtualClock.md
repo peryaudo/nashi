@@ -3,8 +3,10 @@
 
 Behavior: [the virtual clock](../../spec/NashiHost/VirtualClock.md).
 
-- `CACurrentMediaTime()` is not declared: `api-docs/QuartzCore.json` has no entry for it, and no public symbol may be
-  exposed without one. It waits for that entry and its compile probe.
+- `CACurrentMediaTime()` has its entry and its compile probe
+  (`QuartzCore/CATransaction/compile_CACurrentMediaTime`), and the probe fails until the function is declared.
+  Its value is open, not verified against the oracle: no probe records which origin it counts from or how it
+  relates to `ProcessInfo.systemUptime`.
 - No animation is drawn over time yet (`SwiftUI/Animations`), so none reads the clock.
 - `DispatchSource.makeTimerSource` of an app, `DispatchTime.now()`, `DispatchWallTime.now()`, `ContinuousClock.now` and
   `SuspendingClock.now` read the machine's clock. The first is armed by `dispatch_source_set_timer` on a source that
