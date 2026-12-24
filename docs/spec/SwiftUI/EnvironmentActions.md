@@ -18,7 +18,8 @@ for a single case (PROMPT.md §7.6, "When no rule explains the recordings"). The
 ## Records of counts
 
 In the goldens of the five probes a record of counts is one whose value maps reader names to numbers. All their other records must be equal on the target, held
-by a unit test there, because a probe that fails guards nothing.
+by a unit test there, because a probe that fails guards nothing. The test builds and runs these five probes alone, not the area, and stays well inside its time
+limit on a loaded machine. A difference in one of those other records is a defect, not a gap.
 
 | Probe | Records of counts | Every other record |
 |---|---|---|
