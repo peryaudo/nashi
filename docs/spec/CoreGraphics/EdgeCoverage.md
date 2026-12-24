@@ -11,6 +11,8 @@ table "Bitmaps" with two candidate libraries and compares every pixel with them 
 purpose, against the advice of PROMPT.md §7.1 for other drawing probes. Drawing away from edges
 belongs to `CoreGraphics/BitmapContext`.
 
+The probes `c1_*` to `c6_*`, added later, are described in the CurveCoverage memo alone.
+
 State of this memo (2026-12-18): all 56 public probes have oracle goldens: the 17 bitmaps B1 to
 B17, the 10 controls A1 to A10, the 27 follow-up probes `u4_*` to `u17_*` and the 2 compile
 probes. The oracle answers below cite public goldens only. "Probe by probe" tells for each one
