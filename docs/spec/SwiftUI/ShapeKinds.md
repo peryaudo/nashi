@@ -118,12 +118,10 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
   U27). Nashi drawing and `stroke(style:)` use the shape's measure. The control points of the offset of a partial curve are not reproduced (see the gaps file).
 - U20. `boundingRect` of a stroked outline holds the path's bounds grown by half the width and the bounds of the outline without dashes, so that a miter past half the width counts
   (`stroked_style_rectangle_path`, `stroked_style_dashed_path`).
+- U21. The quadratics with M of 40 and 2000 end their dashes as 5 and 32 chords give (`stroked_style_dashed_path`). The oracle offsets the small one's dashed piece as one curve, where the
+  target's stroker cuts it where it bends most.
 - U18. At the height of an element's end, `contains` counts an edge at both its ends, for a stroked rectangle and a closed polygon as for a stroked circle, and a point outside the bounds is
   outside (`ellipse_path_containment`). Nashi applies this to paths built from elements and to stroked outlines.
-
-## Unspecified: asked, awaiting the oracle
-
-- U21. The chord count of dashed quadratics with M of 40 and 2000 (`stroked_style_dashed_path`).
 
 ## Not probed
 
