@@ -353,6 +353,7 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "nan-limit": stroke(2, limit: .nan)
         case "nan-path": AnyView(Path(CGRect(x: 0, y: CGFloat.nan, width: 10, height: 10)).fill(Color(red)).tile("t"))
         case "other-style": AnyView(Nested().fill(OtherStyle()).tile("t"))
+        case "tinted-tabs": AnyView(TabView { Nested().tabItem { Text("a") } }.tint(Color(red)))
         default: preconditionFailure("unknown input " + input)
         }
         mounted(view) { _, _ in }

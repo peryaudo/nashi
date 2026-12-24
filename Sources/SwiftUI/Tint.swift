@@ -71,6 +71,11 @@ extension EnvironmentValues {
     }
 }
 
+/// For a view that a tint reaches and the target cannot yet draw in it.
+@MainActor internal func requireNoTint(_ environment: EnvironmentValues) {
+    guard environment.tint == nil else { nashiUnimplemented("View.tint(_:)") }
+}
+
 /// Whether the view is in an item of a navigation bar.
 internal enum BarItemKey: EnvironmentKey {
     static let defaultValue = false
