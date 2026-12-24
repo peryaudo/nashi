@@ -71,11 +71,14 @@ public struct AccessibilityTraits: SetAlgebra, Sendable {
         formUnion(newMember)
         return (true, newMember)
     }
-    public mutating func remove(_ member: AccessibilityTraits) -> AccessibilityTraits? { nashiUnimplemented("AccessibilityTraits.remove(_:)") }
+    // Unlike a set's usual answers: remove(_:) answers what is left, and update(with:) adds nothing.
+    public mutating func remove(_ member: AccessibilityTraits) -> AccessibilityTraits? {
+        members &= ~member.members
+        return self
+    }
     public mutating func update(with newMember: AccessibilityTraits) -> AccessibilityTraits? {
-        let previous = intersection(newMember)
-        formUnion(newMember)
-        return previous.isEmpty ? nil : previous
+        let present = intersection(newMember)
+        return present.isEmpty ? nil : present
     }
     public func union(_ other: AccessibilityTraits) -> AccessibilityTraits { AccessibilityTraits(members: members | other.members) }
     public func intersection(_ other: AccessibilityTraits) -> AccessibilityTraits { AccessibilityTraits(members: members & other.members) }

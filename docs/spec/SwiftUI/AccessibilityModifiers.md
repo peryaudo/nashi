@@ -128,17 +128,24 @@ Without an accessibility client:
 - The seventeen trait constants are distinct, none empty or containing another (`trait_constants_relations`), and
   `union`, `intersection`, `symmetricDifference`, `subtracting` and `contains` behave as on a set
   (`trait_set_operations`). `ignore`, `combine` and `contain` are three distinct values (`child_behavior_equality`).
-- `trait_set_mutations` records that `remove(_:)` of a trait that is not a member does not answer nil, that removing a
-  member does not answer that member, and that later comparisons with literals are all false. The answers do not say
-  what `remove(_:)` returns or leaves behind. `trait_remove_absent`, `trait_remove_present` and `trait_remove_several`
-  ask that on fresh values, and `trait_form_operations` asks for the mutating set operations on values that never had
-  `remove(_:)` called; they have no golden yet.
+- `remove(_:)` takes the argument's traits out and answers what is left, not nil: with an absent trait that is the
+  unchanged value (`trait_remove_absent`, `trait_remove_present`, `trait_remove_several`). `insert(_:)` and
+  `formUnion(_:)` put a removed trait back. `formUnion`, `formIntersection` and `formSymmetricDifference` behave as on a
+  set (`trait_form_operations`). The documented set behavior [set] is contradicted for `remove(_:)`.
+- `update(with:)` answers nil for a trait that is not a member and the trait for a member. That it adds nothing is
+  inferred: in `trait_set_mutations`, after `update(with: .isModal)` and the removal of `isImage`, neither the value nor
+  what the later operations leave equals the literal it would equal had the update added the trait. This contradicts
+  the documented set behavior [set].
 
 ## Not probed
 
+- `remove(_:)` that leaves nothing: the target answers the empty value, not nil. Removing the only member of a value,
+  and removing from an empty value, would settle it.
+- `update(with:)`: the members of the value afterwards, read with `contains`, for an absent, a present and a partly
+  present argument. The target leaves the value as it was.
+- `insert(_:)` with an argument that overlaps the set in part: it answers as on a bit set.
 - Everything under an accessibility client: `Tests/AccessibilityModifiersApp` records it (U1 and U3 to U13). Until
   its recording is in, a modified view under a client traps.
-- `insert(_:)` and `update(with:)` with an argument that overlaps the set in part: they answer as on a bit set.
 
 ## Probe coverage
 
