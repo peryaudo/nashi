@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_form_operations",
+  "records": [
+    {
+      "key": "union.contains",
+      "kind": "value",
+      "value": [4, 6, 7]
+    },
+    {
+      "key": "union.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "union.equals",
+      "kind": "value",
+      "value": [false, true, false, false, false, false]
+    },
+    {
+      "key": "intersection.contains",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "intersection.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intersection.equals",
+      "kind": "value",
+      "value": [false, false, false, true, false, false]
+    },
+    {
+      "key": "difference.contains",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "difference.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "difference.equals",
+      "kind": "value",
+      "value": [false, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1395654ac651e026ba9d206ffeda917dd8d562e853080f5a48dc3c3f159661e7"
+}

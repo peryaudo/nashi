@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_remove_present",
+  "records": [
+    {
+      "key": "one.resultIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one.result.contains",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "one.result.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one.result.equals",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "one.remaining.contains",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "one.remaining.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one.remaining.equals",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "one.inserted.contains",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "one.inserted.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one.inserted.equals",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "one.united.contains",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "one.united.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one.united.equals",
+      "kind": "value",
+      "value": [true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c6d1622711f665594ef89384b1ec7e0d1270404e81e513e374cd5e612e14b73"
+}

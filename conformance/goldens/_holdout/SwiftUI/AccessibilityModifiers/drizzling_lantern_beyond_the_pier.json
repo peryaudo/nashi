@@ -1,0 +1,138 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/drizzling_lantern_beyond_the_pier",
+  "records": [
+    {
+      "key": "present.resultIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "present.result.contains",
+      "kind": "value",
+      "value": [9, 13]
+    },
+    {
+      "key": "present.result.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "present.result.equals",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "present.remaining.contains",
+      "kind": "value",
+      "value": [9, 13]
+    },
+    {
+      "key": "present.remaining.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "present.remaining.equals",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "present.inserted.contains",
+      "kind": "value",
+      "value": [9, 13, 15]
+    },
+    {
+      "key": "present.inserted.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "present.inserted.equals",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "present.united.contains",
+      "kind": "value",
+      "value": [9, 13, 15]
+    },
+    {
+      "key": "present.united.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "present.united.equals",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "absent.resultIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absent.result.contains",
+      "kind": "value",
+      "value": [8]
+    },
+    {
+      "key": "absent.result.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absent.result.equals",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "absent.remaining.contains",
+      "kind": "value",
+      "value": [8]
+    },
+    {
+      "key": "absent.remaining.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absent.remaining.equals",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "absent.inserted.contains",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "absent.inserted.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absent.inserted.equals",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "absent.united.contains",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "absent.united.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absent.united.equals",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5a04895dcb047d31f41949206c61d91d105b4019211e4ae66bf58d1d8bb2f7f"
+}

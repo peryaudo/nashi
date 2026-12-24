@@ -1,0 +1,138 @@
+{
+  "probe": "SwiftUI/AccessibilityModifiers/trait_remove_several",
+  "records": [
+    {
+      "key": "all.resultIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "all.result.contains",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "all.result.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "all.result.equals",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "all.remaining.contains",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "all.remaining.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "all.remaining.equals",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "all.inserted.contains",
+      "kind": "value",
+      "value": [3, 4, 7]
+    },
+    {
+      "key": "all.inserted.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "all.inserted.equals",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "all.united.contains",
+      "kind": "value",
+      "value": [3, 4, 7]
+    },
+    {
+      "key": "all.united.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "all.united.equals",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "some.resultIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "some.result.contains",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "some.result.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "some.result.equals",
+      "kind": "value",
+      "value": [false, true, false, false, false]
+    },
+    {
+      "key": "some.remaining.contains",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "some.remaining.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "some.remaining.equals",
+      "kind": "value",
+      "value": [false, true, false, false, false]
+    },
+    {
+      "key": "some.inserted.contains",
+      "kind": "value",
+      "value": [3, 4, 6, 7]
+    },
+    {
+      "key": "some.inserted.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "some.inserted.equals",
+      "kind": "value",
+      "value": [false, false, false, true, false]
+    },
+    {
+      "key": "some.united.contains",
+      "kind": "value",
+      "value": [3, 4, 6, 7]
+    },
+    {
+      "key": "some.united.isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "some.united.equals",
+      "kind": "value",
+      "value": [false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af5fa1e52991b46c68b9f4a7ff854d5a08475209abf24c761f80c8479590886c"
+}
