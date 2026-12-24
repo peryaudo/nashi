@@ -672,14 +672,21 @@ class ItemStart:
         done = self.steps.agent("nashi-implementer", delta, self.phase, label,
                                 HANDOFF_WORK, validate=validate,
                                 fresh_task=self.worker_handoff(task, exchanges.values(), IMPLEMENTER_GOAL))
+        refusal = self.steps.refusal
         self.sent_exchanges.update(exchanges)
         self.collect_implementer_disputes(done, before)
 
         def left_unmet():
-            return done.get("unmet") and not done.get("probeFindings")
+            # After a refused command, findings do not carry the unmet on (ADR-0219).
+            return done.get("unmet") and (refusal or not done.get("probeFindings"))
+
+        def give_up():
+            if refusal:
+                self.steps.stop_refused(refusal, done["unmet"])
+            self.stuck(done["unmet"])
 
         def ask_again(question, history):
-            nonlocal done, given
+            nonlocal done, given, refusal
             self.open_points.extend(open_points("implementer", done))
             given = given - self.disputed()
             retry_numbers = finding_number_task(RAISED_AGAIN, given)
@@ -690,23 +697,24 @@ class ItemStart:
                                     HANDOFF_WORK, validate=validate,
                                     fresh_task=self.worker_handoff(retry_task,
                                         [exchanges[number] for number in exchanges if number in given], IMPLEMENTER_GOAL))
+            refusal = self.steps.refusal
             self.collect_implementer_disputes(done, before)
 
-        if left_unmet():
+        if left_unmet() and not refusal:
             ask_again("Could a probe settle what you reported in unmet? "
                       "If so, return it in probeFindings. Otherwise, return the remaining unmet.",
                       f"Prior unmet:\n{done['unmet']}\n")
         # A repair that the stale rebase itself asked for leaves the verdict to the question after it.
         if left_unmet() and not self.stale_rebasing:
             if self.stale_asked or not self.steps.behind_main(self.wt):
-                self.stuck(done["unmet"])
+                give_up()
             unmet = done["unmet"]
             findings = self.rebase_stale()
             self.enter(phase)
             ask_again(MOVED_BASE.format(tip=self.steps.branch_tip(self.wt),
                                         main=self.steps.main_tip(self.wt), unmet=unmet), "")
             if left_unmet():
-                self.stuck(done["unmet"])
+                give_up()
             done = dict(done, probeFindings=[*findings, *done.get("probeFindings", [])])
         self.open_points.extend(open_points("implementer", done))
         if self.review_pending and not self.stale_rebasing:

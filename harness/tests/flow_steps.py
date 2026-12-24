@@ -9,6 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # flow_common, as 
 
 
 class Steps:
+    refusal = None
+
     def __init__(self, path):
         self.path = Path(path)
         self.events = []

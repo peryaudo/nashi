@@ -2164,6 +2164,48 @@ exit $code
         self.assertNotIn("drop any unintended", calls[2]["task"])
         self.assertEqual(git(self.root, "show", f"main:{wip}"), "unfinished\n")
 
+    def refusals(self):
+        journal = Path(self.root, "harness/state/dispatch/events.jsonl")
+        return [json.loads(line) for line in journal.read_text().splitlines()]
+
+    def refused(self, unmet, **turn):
+        return dict(unmet=unmet, hookRefusal="current", noWrite=True, **turn)
+
+    def test_unmet_after_a_hook_refusal_on_an_old_branch_asks_on_main(self):
+        first = dict(self.moves_main(), hookRefusal="current")
+        result = self.unmet_run(first, self.refused("still no Type"), {})
+        self.assertEqual(result["status"], "landed", result)
+        _, rule, moved = self.implementer_calls()
+        self.assertIn("The hook refused a tool call", rule["task"])
+        self.assertEqual(len(self.rebase_records()), 1)
+        self.assert_asked_on_main(moved, git(self.root, "log", "-1", "--format=%H", "--grep=concurrent edit",
+                                             "main").strip())
+
+    def test_hook_refusal_after_the_rebase_ends_stuck_with_the_rule(self):
+        first = dict(self.moves_main(), hookRefusal="current")
+        result = self.unmet_run(first, self.refused("still no Type"), self.refused("main lacks it"),
+                                self.refused("main lacks it too"))
+        last = self.refusals()[-1]
+        self.assertEqual((result["status"], result["reason"], result["step_id"]),
+                         ("stuck", "main lacks it too\nHook rule: " + last["message"], last["step_id"]))
+        self.assertEqual(len(self.implementer_calls()), 4)
+        self.assertEqual(len(self.rebase_records()), 1)
+
+    def test_hook_refusal_in_a_repair_of_the_rebase_does_not_end_the_run(self):
+        wip = "Sources/wip.txt"
+        result = self.unmet_run(
+            self.moves_main(write=wip, contents="unfinished\n", uncommitted=True),
+            {"unmet": "still no Type", "noWrite": True},
+            {"resolve": "commit", "write": wip, "unmet": "still no Type", "hookRefusal": "current"},
+            self.refused("still no Type"),
+            {"noWrite": True})
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.implementer_calls()
+        self.assertEqual(len(calls), 5)
+        self.assertIn("The hook refused a tool call", calls[3]["task"])
+        self.assert_asked_on_main(calls[4], git(self.root, "log", "-1", "--format=%H", "--grep=concurrent edit",
+                                                "main").strip())
+
     def test_fix_rebases_kept_branch(self):
         self.clean_start("fix", "behind")
 

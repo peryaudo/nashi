@@ -274,7 +274,7 @@ a new streak. Goal findings have the separate stopping rule below.
   recorded for that step, the flow asks once with the recorded rule
   message and the plain ways to read a file the role may read
   (ADR-0219). A second `unmet` stops the run with that answer and the
-  recorded message.
+  recorded message, except for [an old base](#an-old-base-under-unmet-work).
 - Otherwise, if the implementer returns `unmet` without `probeFindings`, the flow
   asks once in the same session whether a probe could settle the issue. If the second answer still has `unmet`
   without findings, the flow stops with that reason, except for [an old base](#an-old-base-under-unmet-work).
@@ -311,7 +311,8 @@ Review runs again before landing.
 
 ## An old base under unmet work
 
-When that second answer still has `unmet` without `probeFindings` and the
+When that second answer still has `unmet` without `probeFindings`, or `unmet`
+remains after a hook rule's message, and the
 branch lacks commits of main, the flow rebases the branch as
 [Start does](#rebase-kept-branches-before-the-first-build), with the same
 rebase records, dirty repairs, conflict owners and conflict limit. It then

@@ -111,6 +111,8 @@ class Driver:
         self.state_dir = Path(os.environ.get("NASHI_STATE_DIR") or ROOT / "harness/state").absolute()
         self.env["NASHI_STATE_DIR"] = str(self.state_dir)
         self.review_exchange = []
+        # The hook rule and step of the last agent answer, when its unmet outlived the rule's message.
+        self.refusal = None
         self.round_counts = dict.fromkeys(ROUND_LIMITS, 0)
         self.round_limits = {}
 
@@ -468,7 +470,13 @@ class Driver:
             raise HarnessDefect(f"could not read the hook refusal record: {error}") from error
         return message
 
+    def stop_refused(self, refusal, unmet):
+        """End the run on an unmet that names a refused command, under the refused step."""
+        message, self.worker_step_id = refusal
+        raise Stuck(f"{unmet}\nHook rule: {message}")
+
     def agent(self, agent_type, task, phase, label, schema=None, *, validate=None, fresh_task=None, owned=None, rebase_inputs=(), sealed=False):
+        self.refusal = None
         role = agent_type.removeprefix("nashi-")
         if not re.fullmatch("[a-z][a-z-]*", role):
             raise Stuck(f"a flow step names no role: {agent_type}")
@@ -591,9 +599,8 @@ class Driver:
             if not reason:
                 if work_step and answer.get("unmet") and not answer.get("raisedAgain"):
                     if hook_message:
-                        raise Stuck(f"{answer['unmet']}\nHook rule: {hook_message}")
-                    hook_message = self.work_hook_refusal(env["NASHI_WORK_STEP_ID"])
-                    if hook_message:
+                        self.refusal = hook_message, env["NASHI_WORK_STEP_ID"]
+                    elif hook_message := self.work_hook_refusal(env["NASHI_WORK_STEP_ID"]):
                         notice = (
                             f"The hook refused a tool call in this Work step. Hook rule: {hook_message}\n"
                             "Read a file your role may read with `cat`, `sed -n`, `grep` or `rg` on its path, "
