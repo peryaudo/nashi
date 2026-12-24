@@ -2,6 +2,88 @@
   "probe": "SwiftUI/EnvironmentActions/dismiss_stack_pushed_in_sheet",
   "records": [
     {
+      "key": "presentCounts",
+      "kind": "value",
+      "value": {
+        "innerRoot": 3,
+        "plain": 1,
+        "presenter": 2,
+        "reader": 3
+      }
+    },
+    {
+      "key": "coverCounts",
+      "kind": "value",
+      "value": {
+        "innerRoot": 5,
+        "plain": 1,
+        "presenter": 2,
+        "reader": 5
+      }
+    },
+    {
+      "key": "uncoverCounts",
+      "kind": "value",
+      "value": {
+        "innerRoot": 7,
+        "plain": 1,
+        "presenter": 2,
+        "reader": 7
+      }
+    },
+    {
+      "key": "pushCounts",
+      "kind": "value",
+      "value": {
+        "innerPushed": 2,
+        "innerRoot": 7,
+        "plain": 1,
+        "presenter": 2,
+        "pushedPlain": 1,
+        "pushedReader": 2,
+        "reader": 7
+      }
+    },
+    {
+      "key": "coverPushedCounts",
+      "kind": "value",
+      "value": {
+        "innerPushed": 2,
+        "innerRoot": 8,
+        "plain": 1,
+        "presenter": 2,
+        "pushedPlain": 1,
+        "pushedReader": 2,
+        "reader": 8
+      }
+    },
+    {
+      "key": "uncoverPushedCounts",
+      "kind": "value",
+      "value": {
+        "innerPushed": 2,
+        "innerRoot": 8,
+        "plain": 1,
+        "presenter": 2,
+        "pushedPlain": 1,
+        "pushedReader": 2,
+        "reader": 8
+      }
+    },
+    {
+      "key": "dismissPushedCounts",
+      "kind": "value",
+      "value": {
+        "innerPushed": 2,
+        "innerRoot": 9,
+        "plain": 1,
+        "presenter": 2,
+        "pushedPlain": 1,
+        "pushedReader": 2,
+        "reader": 9
+      }
+    },
+    {
       "key": "afterShown",
       "kind": "value",
       "value": true
@@ -16,17 +98,60 @@
       "kind": "value",
       "value": {
         "innerPushed": 2,
-        "innerRoot": 3,
-        "presenter": 2
+        "innerRoot": 9,
+        "plain": 1,
+        "presenter": 2,
+        "pushedPlain": 1,
+        "pushedReader": 2,
+        "reader": 9
       }
     },
     {
       "key": "afterPresented",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "push_againCounts",
+      "kind": "value",
+      "value": {
+        "innerPushed": 4,
+        "innerRoot": 9,
+        "plain": 1,
+        "presenter": 2,
+        "pushedPlain": 2,
+        "pushedReader": 4,
+        "reader": 9
+      }
+    },
+    {
+      "key": "popCounts",
+      "kind": "value",
+      "value": {
+        "innerPushed": 4,
+        "innerRoot": 9,
+        "plain": 1,
+        "presenter": 2,
+        "pushedPlain": 2,
+        "pushedReader": 4,
+        "reader": 9
+      }
+    },
+    {
+      "key": "closeCounts",
+      "kind": "value",
+      "value": {
+        "innerPushed": 4,
+        "innerRoot": 12,
+        "plain": 1,
+        "presenter": 3,
+        "pushedPlain": 2,
+        "pushedReader": 4,
+        "reader": 12
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "96c26757466668f9353daecb367c3f20aac4f50d3ca3e6889e03eaa8f98be943"
+  "source_sha256": "3bbb833f31d87085cd853d433554078bed72c12da4612e60b52902c86a1114a4"
 }

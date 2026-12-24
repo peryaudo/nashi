@@ -14,35 +14,157 @@
       "kind": "value",
       "value": {
         "plain": 1,
-        "reader": 5
+        "reader": 7
       }
+    },
+    {
+      "key": "presentPresented",
+      "kind": "value",
+      "value": true
     },
     {
       "key": "close",
       "kind": "value",
       "value": {
         "plain": 1,
-        "reader": 7
+        "reader": 9
       }
+    },
+    {
+      "key": "closePresented",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "push",
       "kind": "value",
       "value": {
         "plain": 1,
-        "reader": 7
+        "pushedPlain": 1,
+        "pushedReader": 2,
+        "reader": 9
       }
+    },
+    {
+      "key": "pushPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "presentPushed",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "pushedPlain": 1,
+        "pushedReader": 2,
+        "reader": 10
+      }
+    },
+    {
+      "key": "presentPushedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closePushed",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "pushedPlain": 1,
+        "pushedReader": 2,
+        "reader": 10
+      }
+    },
+    {
+      "key": "closePushedPresented",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "pop",
       "kind": "value",
       "value": {
         "plain": 1,
+        "pushedPlain": 1,
+        "pushedReader": 2,
+        "reader": 11
+      }
+    },
+    {
+      "key": "popPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unbound_mounted",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "reader": 3
+      }
+    },
+    {
+      "key": "unbound_present",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "reader": 5
+      }
+    },
+    {
+      "key": "unbound_presentPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unbound_close",
+      "kind": "value",
+      "value": {
+        "plain": 1,
         "reader": 7
       }
+    },
+    {
+      "key": "unbound_closePresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bare_mounted",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "reader": 3
+      }
+    },
+    {
+      "key": "bare_present",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "reader": 5
+      }
+    },
+    {
+      "key": "bare_presentPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bare_close",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "reader": 7
+      }
+    },
+    {
+      "key": "bare_closePresented",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "42796e3863cbcce5a2259048bf9752bd81c50f7ff9d0deb1b8fbac8031cd1ed1"
+  "source_sha256": "1697e976843fa0028c76145817fe384bed470f9ddc22ffb61a7fc84218a5ba8e"
 }

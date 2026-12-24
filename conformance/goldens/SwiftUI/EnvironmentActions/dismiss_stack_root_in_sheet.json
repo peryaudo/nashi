@@ -23,9 +23,81 @@
       "key": "afterPresented",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "unbound_presentCounts",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "presenter": 2,
+        "reader": 3
+      }
+    },
+    {
+      "key": "unbound_coverCounts",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "presenter": 2,
+        "reader": 5
+      }
+    },
+    {
+      "key": "unbound_uncoverCounts",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "presenter": 2,
+        "reader": 7
+      }
+    },
+    {
+      "key": "unbound_closeCounts",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "presenter": 3,
+        "reader": 10
+      }
+    },
+    {
+      "key": "bare_presentCounts",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "presenter": 2,
+        "reader": 2
+      }
+    },
+    {
+      "key": "bare_coverCounts",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "presenter": 2,
+        "reader": 4
+      }
+    },
+    {
+      "key": "bare_uncoverCounts",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "presenter": 2,
+        "reader": 6
+      }
+    },
+    {
+      "key": "bare_closeCounts",
+      "kind": "value",
+      "value": {
+        "plain": 1,
+        "presenter": 3,
+        "reader": 9
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4a802dca9f8162eadc82a0fac88e3c8a4359f54f9986cb3ac08b8cccc019a33e"
+  "source_sha256": "3c5ed3f3a4142b1ff9057df33a8ce1839f5bf374ce2a73b30e9b4b760fc04bc4"
 }
