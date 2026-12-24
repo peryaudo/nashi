@@ -47,3 +47,4 @@ other records match. Recorded and given widths, in points:
 
 - In UIKit a `UITextField` and Core Text draw the font; a `UILabel` draws no text on the target in any font.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UILabel+Sizing.swift`:17: UILabel.sizeThatFits(_:) of one line in a system font (UIFont.systemFont(ofSize: 17)), or of Japanese text in UIFont(name: "HelveticaNeue", size: 17): the target gives the text width and the font's lineHeight; iOS's size is not recorded.
+- Review finding open, not verified against the oracle: `Sources/CoreText/NamedFonts.swift`:14: CTFontCreateWithFontDescriptor with a name no font has and a bold or italic symbolic trait: the target gives the family name Helvetica with a NashiSystemFont- PostScript name; iOS's names and metrics are not recorded.
