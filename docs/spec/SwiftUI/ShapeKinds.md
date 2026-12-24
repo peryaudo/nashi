@@ -77,6 +77,11 @@ swapped axes or corners show. Read elements by `forEach` with `boundingRect` and
 stack beside another view, and unbounded (`fixedSize()`). Sample pixels at the screen's scale, so that no resampling changes
 them, away from every expected edge, plus samples that tell inner from centered strokes.
 
+Where a centered column puts its shapes among the pixels is observed by the `column_rows_*` probes, which are public only. A clear view under the shapes sets the
+height of a `VStack` so that its top falls on a whole pixel, on a half and on a third of one; each records the global frames without rounding to points and, from the
+view drawn at the screen's scale, the first and last painted pixel row of each shape in the column through its middle, with the colors of the two outermost rows. The
+shapes are filled and stroked circles, a gradient circle, the other basic shapes, and sizes that are no whole pixels. No text takes part.
+
 ## Unspecified: answered by the oracle
 
 Each answer names its public probes.
