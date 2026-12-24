@@ -170,7 +170,15 @@ func probe_SwiftUI_Tint_toggle_track_tinted(_ r: Recorder) {
                 r.record(label + name + "Samples", [0.15, 0.32, 0.68, 0.85].map {
                     canvas.point(Double(frame.minX + frame.width * $0), Double(frame.midY))
                 }, as: .sample)
-                r.record(label + name + "Tint", components(control.tintColor, control), as: .color)
+                // A switch may keep no tint color of its own; its container then holds the inherited one.
+                let own: UIColor? = control.tintColor
+                r.record(label + name + "HasTint", own != nil)
+                if let own {
+                    r.record(label + name + "Tint", components(own, control), as: .color)
+                }
+                if let container = control.superview {
+                    r.record(label + name + "ContainerTint", components(container.tintColor, container), as: .color)
+                }
             }
             writer.turnOn = nil
         }

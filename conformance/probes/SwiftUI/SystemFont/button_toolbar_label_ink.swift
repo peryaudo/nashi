@@ -130,7 +130,7 @@ private func components(_ color: UIColor?, _ view: UIView) -> [Double] {
     return [red, green, blue, alpha].map { (Double($0) * 1_000_000).rounded() / 1_000_000 }
 }
 
-// The title region lies below the first row of a large title bar; the items are in its first row.
+// The items are in the first row of the bar; an untitled bar has no row below it.
 @MainActor
 private func recordBar(_ r: Recorder, _ prefix: String, _ window: UIWindow, _ canvas: Canvas, light: Bool) {
     guard let bar = views(UINavigationBar.self, window).first else {
@@ -141,8 +141,7 @@ private func recordBar(_ r: Recorder, _ prefix: String, _ window: UIWindow, _ ca
     r.record(prefix + "BarFrame", box(frame), as: .geometry)
     let regions = [
         ("Leading", CGRect(x: frame.minX, y: frame.minY, width: 100, height: 54)),
-        ("Trailing", CGRect(x: frame.maxX - 120, y: frame.minY, width: 120, height: 54)),
-        ("Title", CGRect(x: frame.minX, y: frame.minY + 54, width: 250, height: max(frame.height - 54, 0)))
+        ("Trailing", CGRect(x: frame.maxX - 120, y: frame.minY, width: 120, height: 54))
     ]
     for (name, region) in regions {
         r.record(prefix + name + "Extreme", light ? canvas.darkest(region) : canvas.lightest(region), as: .sample)
