@@ -1,6 +1,6 @@
 # tools/api-usage
 
-Tallies what the 20 target apps (PROMPT.md §9.2) use of the frameworks: imports, type references,
+Tallies what the public target apps (PROMPT.md §9.2) use of the frameworks: imports, type references,
 member references, and per app the counts of `@objc`, `#selector`, `#if os(iOS)`, and Objective-C
 sources. The tally is `docs/api-usage.md` (PROMPT.md §9.1 M1); it orders the work of M2 to M5.
 
@@ -18,6 +18,9 @@ first: this tool reads the clones as they are and does not ask git whether they 
   with status `pinned` is tallied; an app with status `removed` is named under the table and not
   tallied; an `unpinned` app, another schema, a name outside `[A-Za-z0-9._-]`, or two names that
   differ only in case stop the run.
+  An app marked `"private": true` is left out: it is not tallied, its clone is never read,
+  present or not, and neither a report nor a failure names it (`docs/api-usage.md` has no row
+  for it, and `--check` expects none). A `private` that is not `true` stops the run.
 - `apps/<name>/src` for every pinned app: a directory, not a link to one. A pinned app without it
   stops the run, and so does a directory under `apps/` that the pins do not name.
 

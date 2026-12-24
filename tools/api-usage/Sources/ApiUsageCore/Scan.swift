@@ -75,15 +75,35 @@ public struct Pins: Equatable, Sendable {
     public static let schema = 1
     public static let maximumBytes = 1024 * 1024
 
-    /// In the order of their names.
+    /// In the order of their names; no private app is among them or among the removed.
     public var pinned: [App]
     public var removed: [String]
+    /// The apps marked private: never read, and never named in a report or a failure.
+    public var secret: [String] = []
 
     private struct File: Decodable {
         struct Entry: Decodable {
             var name: String
             var status: String
             var commit: String?
+            var isPrivate: Bool
+
+            enum CodingKeys: String, CodingKey {
+                case name, status, commit
+                case isPrivate = "private"
+            }
+
+            init(from decoder: any Decoder) throws {
+                let entry = try decoder.container(keyedBy: CodingKeys.self)
+                name = try entry.decode(String.self, forKey: .name)
+                status = try entry.decode(String.self, forKey: .status)
+                commit = try entry.decodeIfPresent(String.self, forKey: .commit)
+                isPrivate = entry.contains(.isPrivate)
+                // The mark is true where it is stated; anything else may not be read as public.
+                if isPrivate, try !entry.decode(Bool.self, forKey: .isPrivate) {
+                    throw DecodingError.dataCorruptedError(forKey: .isPrivate, in: entry, debugDescription: "private is not true")
+                }
+            }
         }
         var schema: Int
         var apps: [Entry]
@@ -102,27 +122,33 @@ public struct Pins: Equatable, Sendable {
             throw Failure("the list of pins \(path) has schema \(file.schema); this tool reads schema \(schema)")
         }
         var pins = Pins(pinned: [], removed: [])
-        var seen: [String: String] = [:]
+        var seen: [String: (name: String, isPrivate: Bool)] = [:]
         for entry in file.apps {
             guard entry.name.range(of: "^[A-Za-z0-9][A-Za-z0-9._-]*$", options: .regularExpression) != nil else {
                 throw Failure("the list of pins \(path) names an app outside [A-Za-z0-9._-] or starting with a punctuation mark")
             }
-            if let other = seen.updateValue(entry.name, forKey: entry.name.lowercased()) {
-                throw Failure("the list of pins \(path) names \(other) and \(entry.name), which are the same or differ only in case")
+            if let other = seen.updateValue((entry.name, entry.isPrivate), forKey: entry.name.lowercased()) {
+                let names = entry.isPrivate || other.isPrivate ? "a private app and another entry, whose names" : "\(other.name) and \(entry.name), which"
+                throw Failure("the list of pins \(path) names \(names) are the same or differ only in case")
             }
+            let shown = entry.isPrivate ? "a private app" : entry.name
             switch entry.status {
             case "pinned":
                 guard let commit = entry.commit, commit.range(of: "^[0-9a-f]{40}$", options: .regularExpression) != nil else {
-                    throw Failure("the list of pins \(path) gives the pinned app \(entry.name) no commit of 40 hexadecimal digits")
+                    let subject = entry.isPrivate ? shown : "the pinned app \(shown)"
+                    throw Failure("the list of pins \(path) gives \(subject) no commit of 40 hexadecimal digits")
                 }
-                pins.pinned.append(App(name: entry.name, commit: commit))
+                if !entry.isPrivate { pins.pinned.append(App(name: entry.name, commit: commit)) }
             case "removed":
-                pins.removed.append(entry.name)
+                if !entry.isPrivate { pins.removed.append(entry.name) }
             case "unpinned":
-                throw Failure("the list of pins \(path) has the app \(entry.name) unpinned; tools/clone-apps pins it")
+                let subject = entry.isPrivate ? shown : "the app \(shown)"
+                throw Failure("the list of pins \(path) has \(subject) unpinned; tools/clone-apps pins it")
             default:
-                throw Failure("the list of pins \(path) gives the app \(entry.name) a status that is not pinned, removed, or unpinned")
+                let subject = entry.isPrivate ? shown : "the app \(shown)"
+                throw Failure("the list of pins \(path) gives \(subject) a status that is not pinned, removed, or unpinned")
             }
+            if entry.isPrivate { pins.secret.append(entry.name) }
         }
         guard !pins.pinned.isEmpty else {
             throw Failure("the list of pins \(path) pins no app")
@@ -139,12 +165,14 @@ public enum Scan {
 
     /// One tally per pinned app, in the order of their names. Every pinned app must have its
     /// clone at `directory/<name>/src`, and every directory there must be an app the pins name.
+    /// Whatever stands there under a private app's name is left unexamined.
     public static func apps(in directory: String, pins: Pins) throws -> [AppTally] {
         guard try entryKind(directory) == .directory else {
             throw Failure("the apps directory \(directory) is not a directory")
         }
         let named = Set(pins.pinned.map(\.name)).union(pins.removed)
-        for name in try sortedEntries(directory) {
+        let secret = Set(pins.secret.map { $0.lowercased() })
+        for name in try sortedEntries(directory) where !secret.contains(name.lowercased()) {
             let path = directory + "/" + name
             switch try entryKind(path) {
             case .regular:

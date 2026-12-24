@@ -33,9 +33,10 @@ final class Tree {
     }
 
     /// Writes PINS.json with the apps named pinned, in that order, and then those removed.
-    func pin(_ names: [String], removed: [String] = []) throws {
+    func pin(_ names: [String], removed: [String] = [], secret: [String] = []) throws {
         var entries = names.enumerated().map { "{\"index\": \($0 + 1), \"name\": \"\($1)\", \"repository\": \"o/\($1)\", \"status\": \"pinned\", \"commit\": \"\(Self.commit($0))\"}" }
         entries += removed.map { "{\"index\": 9, \"name\": \"\($0)\", \"repository\": \"o/\($0)\", \"status\": \"removed\", \"reason\": \"gone\"}" }
+        entries += secret.map { "{\"index\": 8, \"name\": \"\($0)\", \"repository\": \"o/\($0)\", \"status\": \"pinned\", \"private\": true, \"commit\": \"\(Self.commit(7))\"}" }
         try write("PINS.json", "{\"schema\": 1, \"apps\": [" + entries.joined(separator: ", ") + "]}\n")
     }
 }
@@ -557,6 +558,27 @@ final class ApiUsagePinsTests: XCTestCase {
         XCTAssertEqual(try failure(file(entry("a", "Pinned"))), "the list of pins PINS gives the app a a status that is not pinned, removed, or unpinned")
     }
 
+    func testNoFailureNamesAPrivateApp() throws {
+        func secret(_ name: String, _ status: String = "pinned", mark: String = "true", commit: String? = Tree.commit(0)) -> String {
+            let commit = commit.map { ", \"commit\": \"\($0)\"" } ?? ""
+            return "{\"name\": \"\(name)\", \"status\": \"\(status)\", \"private\": \(mark)\(commit)}"
+        }
+        func file(_ entries: String...) -> String {
+            "{\"schema\": 1, \"apps\": [" + entries.joined(separator: ",") + "]}"
+        }
+        let commit = "the list of pins PINS gives a private app no commit of 40 hexadecimal digits"
+        XCTAssertEqual(try failure(file(entry("a"), secret("hidden", commit: "abc"))), commit)
+        XCTAssertEqual(try failure(file(entry("a"), secret("hidden", "unpinned", commit: nil))), "the list of pins PINS has a private app unpinned; tools/clone-apps pins it")
+        XCTAssertEqual(try failure(file(entry("a"), secret("hidden", "Pinned"))), "the list of pins PINS gives a private app a status that is not pinned, removed, or unpinned")
+        let same = "the list of pins PINS names a private app and another entry, whose names are the same or differ only in case"
+        XCTAssertEqual(try failure(file(entry("hidden"), secret("Hidden"))), same)
+        XCTAssertEqual(try failure(file(secret("hidden"), entry("Hidden"))), same)
+        XCTAssertEqual(try failure(file(secret("hidden"))), "the list of pins PINS pins no app")
+        for mark in ["false", "null", "1", "\"true\""] {
+            XCTAssertEqual(try failure(file(entry("a"), secret("hidden", mark: mark))), "the list of pins PINS is not JSON in the format tools/clone-apps documents", mark)
+        }
+    }
+
     func testWhatIsNotARegularFileOfBoundedSizeFails() throws {
         let tree = try Tree()
         func failure(_ path: String, file: StaticString = #filePath, line: UInt = #line) -> String {
@@ -698,6 +720,64 @@ final class ApiUsageCommandTests: XCTestCase {
             XCTAssertEqual(other.status, 1, "\(pinned)")
             XCTAssertEqual(other.diagnostics, "api-usage: \(out) does not list the apps and commits that \(moved.root)/PINS.json pins\n", "\(pinned)")
         }
+    }
+
+    func testAPrivateAppIsLeftOutAndNamedNowhereWithOrWithoutItsClone() throws {
+        let tree = try twoApps()
+        try tree.pin(["beta", "alpha"], secret: ["hidden"])
+        let out = tree.root + "/out.md"
+        let json = tree.root + "/out.json"
+        func leftOut(_ state: String) throws {
+            let written = run(["--apps", tree.root, "--out", out, "--json", json])
+            XCTAssertEqual(written.status, 0, state)
+            XCTAssertEqual(written.output, "api-usage: wrote \(out) (2 apps, 2 Swift files tallied, 1 not tallied)\n", state)
+            XCTAssertEqual(written.diagnostics, "api-usage: not tallied (syntax errors): \(tree.root)/beta/src/Bad.swift\n", state)
+            XCTAssertEqual(try String(contentsOfFile: out, encoding: .utf8), Self.expected, state)
+            XCTAssertFalse(try String(contentsOfFile: json, encoding: .utf8).contains("hidden"), state)
+            XCTAssertEqual(run(["--apps", tree.root, "--check", out]).status, 0, state)
+        }
+        try leftOut("no clone")
+        try tree.write("hidden/src/Secret.swift", "}")
+        try leftOut("a clone")
+        try FileManager.default.removeItem(atPath: tree.root + "/hidden")
+        try FileManager.default.createSymbolicLink(atPath: tree.root + "/hidden", withDestinationPath: "nowhere")
+        try leftOut("a link")
+        try FileManager.default.removeItem(atPath: tree.root + "/hidden")
+        try tree.write("Hidden/notes", "")
+        try leftOut("another case")
+    }
+
+    func testBesideAPrivateAppAPublicOneMissingOrMovedStillFailsTheCheck() throws {
+        let tree = try twoApps()
+        let out = tree.root + "/out.md"
+        XCTAssertEqual(run(["--apps", tree.root, "--out", out]).status, 0)
+        let failure = "api-usage: \(out) does not list the apps and commits that \(tree.root)/PINS.json pins\n"
+        let missing = Self.expected.split(separator: "\n", omittingEmptySubsequences: false).filter { !$0.hasPrefix("| beta |") }.joined(separator: "\n")
+        XCTAssertNotEqual(missing, Self.expected)
+        let moved = Self.expected.replacingOccurrences(of: Tree.commit(0), with: Tree.commit(5))
+        XCTAssertNotEqual(moved, Self.expected)
+        for secret in [[], ["hidden"]] {
+            try tree.pin(["beta", "alpha"], secret: secret)
+            for text in [missing, moved] {
+                try tree.write("out.md", text)
+                let result = run(["--apps", tree.root, "--check", out])
+                XCTAssertEqual(result.status, 1, "\(secret)")
+                XCTAssertEqual(result.diagnostics, failure, "\(secret)")
+            }
+        }
+    }
+
+    func testWithOnlyThePrivateCloneTheCheckComparesThePinsAlone() throws {
+        let tree = try twoApps()
+        let out = tree.root + "/out.md"
+        XCTAssertEqual(run(["--apps", tree.root, "--out", out]).status, 0)
+        let bare = try Tree()
+        try bare.pin(["beta", "alpha"], secret: ["hidden"])
+        try bare.write("hidden/src/Secret.swift", "")
+        let result = run(["--apps", bare.root, "--check", out])
+        XCTAssertEqual(result.status, 0)
+        XCTAssertEqual(result.output,
+                       "api-usage: \(out) lists the 2 apps and commits of \(bare.root)/PINS.json; no clone is under \(bare.root), so the counts were not compared\n")
     }
 
     func testWithoutAnyCloneTheCheckComparesThePinsAloneAndSaysSo() throws {
