@@ -51,3 +51,6 @@ Left failing: `animation_by_transaction`, `animation_inside_branch`, `animation_
 - A scale transition of UIKit content traps as `scaleEffect` of it does.
 - A leaving view keeps the opacity, scale and blur around it as they were when it was last drawn; a change of them during its removal does not reach it.
 - `ignoresSafeArea`, as under a color `background`, takes the screen's edge for the edge of a view moved past it, which shows under a scale around the view.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/OverlaysAndBackgrounds.swift`:98: Removal with an animation of the only view under `overlay(alignment:content:)`, where the overlay is applied to the conditional or to a Group around it: the leaving view's drawing and its `onDisappear`.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Transitions.swift`:403: `transition(_:)` on the only child of a ScrollView, lazy stack, grid, custom Layout or Button label that is the root of an `if` branch: whether the branch takes that transition or fades.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Transitions.swift`:349: A touch on a UIKit-backed control (a Toggle, a text field, a UIViewRepresentable) inside a view that is leaving with an animation.
