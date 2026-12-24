@@ -83,6 +83,18 @@ private struct Switcher: View {
     }
 }
 
+// Reads `name` only while its own state says so.
+private struct Flagged: View {
+    let journal: Journal
+    @Environment(Model.self) private var model: Model?
+    @State private var flag = true
+    var body: some View {
+        journal.actions["clearFlag"] = { flag = false }
+        journal.body("flagged", flag ? model?.name ?? "nil" : "")
+        return Color.clear
+    }
+}
+
 private struct Owner: View {
     let journal: Journal
     let model: Model
@@ -91,6 +103,7 @@ private struct Owner: View {
         return VStack {
             Holder(journal: journal)
             Switcher(journal: journal)
+            Flagged(journal: journal)
         }
         .environment(model)
     }
@@ -106,6 +119,9 @@ func probe_SwiftUI_ObservableEnvironment_counts_read_property(_ r: Recorder) {
         ("switched", { object.readsOther = true }),
         ("droppedChanged", { object.name = "d" }),
         ("droppedChangedAgain", { object.name = "e" }),
-        ("takenChanged", { object.other = 1 })
+        ("takenChanged", { object.other = 1 }),
+        ("flagCleared", { journal.actions["clearFlag"]?() }),
+        ("unflaggedChanged", { object.name = "f" }),
+        ("unflaggedChangedAgain", { object.name = "g" })
     ])
 }

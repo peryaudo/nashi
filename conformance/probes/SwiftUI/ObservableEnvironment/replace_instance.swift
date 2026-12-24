@@ -77,14 +77,15 @@ private struct Owner: View {
     }
 }
 
-// Puts three instances in, one after another, over one reader, with no write in between.
+// Puts its instances in, one after another, over one reader, with no write in between.
 private struct Sequence3: View {
     let journal: Journal
+    var label = "sequence"
     let models: [Model]
     @State private var index = 0
     var body: some View {
-        journal.actions["next"] = { index += 1 }
-        return Reader(journal: journal, label: "sequence").environment(models[index])
+        journal.actions[label] = { index += 1 }
+        return Reader(journal: journal, label: label).environment(models[index])
     }
 }
 
@@ -93,16 +94,21 @@ func probe_SwiftUI_ObservableEnvironment_replace_instance(_ r: Recorder) {
     let journal = Journal()
     let first = Model("first")
     let models = [Model("a"), Model("b"), Model("c")]
+    let pair = [Model("d"), Model("e")]
     mount(VStack {
         Owner(journal: journal, model: first)
         Sequence3(journal: journal, models: models)
+        Sequence3(journal: journal, label: "newFirst", models: pair)
     }, journal, r, steps: [
         ("swapped", { journal.actions["swap"]?() }),
         ("oldChanged", { first.name = "stale" }),
-        ("sequenceSecond", { journal.actions["next"]?() }),
-        ("sequenceThird", { journal.actions["next"]?() }),
+        ("sequenceSecond", { journal.actions["sequence"]?() }),
+        ("sequenceThird", { journal.actions["sequence"]?() }),
         ("firstOfThreeChanged", { models[0].name = "a2" }),
         ("secondOfThreeChanged", { models[1].name = "b2" }),
-        ("thirdOfThreeChanged", { models[2].name = "c2" })
+        ("thirdOfThreeChanged", { models[2].name = "c2" }),
+        ("pairSwapped", { journal.actions["newFirst"]?() }),
+        ("newWrittenFirst", { pair[1].name = "e2" }),
+        ("oldWrittenAfter", { pair[0].name = "d2" })
     ])
 }
