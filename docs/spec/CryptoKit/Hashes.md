@@ -117,11 +117,38 @@ Each names the answers to tell apart.
 - U14. Whether `import CryptoKit` alone gives `Data` to the file, or `import Foundation` is needed: a compile
   diagnostic of a file that imports only CryptoKit and names `Data`.
 
+## Probes
+
+The probes are under `conformance/probes/CryptoKit/Hashes/`: 9 compile probes and 40 others. The holdout covers
+behaviors of the public set with other inputs.
+
+| Item | Public probes |
+|---|---|
+| D1 to D4 (digest bytes) | `sha256_digest_bytes`, `sha384_sha512_digest_bytes`, `insecure_digest_bytes` |
+| D7 | `digest_iteration_order`, `code_iteration_order` |
+| U1 | `sha256_digest_description`, `sha384_sha512_digest_description`, `insecure_digest_description` |
+| U2 | `sha2_code_description`, `insecure_code_description` |
+| U3 | `byte_counts` |
+| U4 | `hasher_used_after_finalize`, `hmac_used_after_finalize` |
+| U5 | `copied_hasher_state`, `copied_hmac_state` |
+| U6 | `empty_parts`, `parts_across_block_sha256`, `parts_across_block_sha384_sha512`, `parts_across_block_insecure`, `input_container_kinds`, `hmac_parts_match_one_call` |
+| U7 | `digest_equality_same_type`, `digest_equality_with_bytes`, `code_equality_with_code_and_bytes` |
+| U8 | `equal_values_in_set` |
+| U9 | `hmac_sha256_key_lengths`, `hmac_sha512_key_lengths`, `hmac_sha1_key_lengths`, `hmac_sha384_md5_codes`, `hmac_empty_key` |
+| U10 | `key_size_of_eight_bits`, `key_size_of_zero_bits`, `key_size_of_twelve_bits` |
+| U11 | `random_key_of_size`, `key_size_constants` |
+| U12 | `validate_code_value`, `validate_code_over_raw_buffer`, `validate_code_as_bytes` |
+| U13 | `key_equality`, `key_from_bytes` |
+
+The multi-region input of `input_container_kinds` is a `DataProtocol` type of the probe's own, since the target's
+Foundation does not make `DispatchData` conform to `DataProtocol`.
+
 ## Not probed
 
-All of U1 to U14. The declarations take `byteCount` and `blockByteCount` as computed properties where the
-documentation shows `static let`, since a declaration without behavior may give no value; the implementation
-declares them as documented.
+- U14: the question is a compile diagnostic, and a probe that does not build would leave the area without an
+  oracle answer. Every probe imports Foundation.
+- U10 with a bit count of -8: 0 and 12 stand for the refused sizes, each in a probe of its own, since each may end
+  the process.
 
 ## Compile probes
 
