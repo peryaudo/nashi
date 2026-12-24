@@ -135,14 +135,13 @@ Without an accessibility client:
 - `update(with:)` answers nil for a trait that is not a member and the trait for a member. That it adds nothing is
   inferred: in `trait_set_mutations`, after `update(with: .isModal)` and the removal of `isImage`, neither the value nor
   what the later operations leave equals the literal it would equal had the update added the trait. This contradicts
-  the documented set behavior [set].
+  the documented set behavior [set]. `trait_update_absent`, `trait_update_present` and `trait_update_partial` ask what the
+  value holds afterwards; they have no golden yet.
+- What `remove(_:)` answers when it leaves nothing is asked by `trait_remove_only_member`, `trait_remove_all_members`
+  and `trait_remove_from_empty`, which have no golden yet. The target answers the empty value, not nil.
 
 ## Not probed
 
-- `remove(_:)` that leaves nothing: the target answers the empty value, not nil. Removing the only member of a value,
-  and removing from an empty value, would settle it.
-- `update(with:)`: the members of the value afterwards, read with `contains`, for an absent, a present and a partly
-  present argument. The target leaves the value as it was.
 - `insert(_:)` with an argument that overlaps the set in part: it answers as on a bit set.
 - Everything under an accessibility client: `Tests/AccessibilityModifiersApp` records it (U1 and U3 to U13). Until
   its recording is in, a modified view under a client traps.
@@ -173,8 +172,8 @@ The four `representable_…` probes read a `UIView` of their own and wait for th
 | U11 | `identifier_and_hint_read_back` (waits for `UIAccessibilityIdentification`) |
 | U12 | `element_frames_under_layout` (its scrolling container is a `List`) |
 | U13 | `state_dependent_writes` |
-| Value types | `trait_constants_relations`, `trait_set_operations`, `trait_set_mutations`, `trait_remove_absent`, `trait_remove_present`, `trait_remove_several`, `trait_form_operations`, `child_behavior_equality` |
+| Value types | `trait_constants_relations`, `trait_set_operations`, `trait_set_mutations`, `trait_remove_absent`, `trait_remove_present`, `trait_remove_several`, `trait_form_operations`, `trait_update_absent`, `trait_update_present`, `trait_update_partial`, `trait_remove_only_member`, `trait_remove_all_members`, `trait_remove_from_empty`, `child_behavior_equality` |
 
 The holdout covers repeated and empty writes, hint strings, trait addition and removal, the trait bits of seven
-constants, hidden flags, the three child behaviors, a state change, the set operations, removal of an absent and of a present trait and writes on a shape, a padded
+constants, hidden flags, the three child behaviors, a state change, the set operations, removal of an absent and of a present trait, removal of all members, an update with a partly present argument and writes on a shape, a padded
 control and a `Text`.
