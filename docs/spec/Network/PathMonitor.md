@@ -87,7 +87,28 @@ The host's simulator has a network, so a probe sees the online answers only.
 - U11. Compile probes: `currentPath` assigned to (D3); the handler's type as declared in D4;
   the conformances listed in `api-docs/Network.json`.
 
+## Probes
+
+Public probes are under `conformance/probes/Network/PathMonitor/`.
+
+| Point | Probes |
+|---|---|
+| U1 | `new_monitor_state` |
+| U2 | `first_delivery_count` |
+| U3 | `delivery_queue` |
+| U4, U10 | `status_after_delivery` |
+| U5 | `handler_set_after_start` |
+| U6 | `cancel_before_delivery`, `state_after_cancel` |
+| U7 | `cancel_without_start`, `cancel_twice` |
+| U8 | `start_after_cancel`, `start_twice_other_queue` |
+| U9 | `two_monitors` |
+| U11 | `compile_current_path_assignment`, `compile_monitor_members`, `compile_conformances` |
+
+`status_values` and `compile_status_cases` observe the cases of `NWPath.Status`. `compile_monitor_members_beside`,
+`compile_path_members_beside` and `compile_path_wifi_aware` check the signatures of the members out of scope.
+
+The probes drive the run loop and wait at most 0.8 s in real time. A count of calls is what arrived in that wait.
+
 ## Not probed
 
-No golden records anything of this area. The inputs that would settle each point are those of U1 to U11.
 The offline behavior (N2 to N4) is checked by tests of Nashi's own.

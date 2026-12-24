@@ -20,6 +20,13 @@ Each traps through `nashiUnimplemented`.
   `linkQuality` with `LinkQuality`, `unsatisfiedReason` with `UnsatisfiedReason`, `wifiAware`.
 - The types `NWInterface`, `NWInterface.InterfaceType` and `NWEndpoint`, which belong to no area yet.
 
+## Compile probes of members not declared
+
+`Network/PathMonitor/compile_monitor_members_beside`, `compile_path_members_beside` and `compile_path_wifi_aware`
+reference the members above and are not expected to build on the target until those are declared.
+`compile_path_members_beside` and `compile_monitor_members_beside` wait for `NWInterface` (and `NWEndpoint`),
+types of no area yet.
+
 ## Behavior
 
 - `nashi network offline|online` changes what the path monitor reports only. It says nothing here about whether

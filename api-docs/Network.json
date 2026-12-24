@@ -17,7 +17,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
       "area": "Network/PathMonitor",
-      "compileProbe": null,
+      "compileProbe": "Network/PathMonitor/compile_monitor_members",
       "membersTranscribed": true
     },
     {
@@ -36,7 +36,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_monitor_members_beside"
     },
     {
       "name": "NWPathMonitor:Copyable",
@@ -54,7 +54,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPathMonitor:CustomDebugStringConvertible",
@@ -72,7 +72,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPathMonitor:Escapable",
@@ -90,7 +90,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPathMonitor:Sendable",
@@ -108,7 +108,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPathMonitor:SendableMetatype",
@@ -126,7 +126,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPathMonitor.init()",
@@ -144,7 +144,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/init()",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_monitor_members"
     },
     {
       "name": "NWPathMonitor.init(requiredInterfaceType:)",
@@ -162,7 +162,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/init(requiredinterfacetype:)",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_monitor_members_beside"
     },
     {
       "name": "NWPathMonitor.init(prohibitedInterfaceTypes:)",
@@ -180,7 +180,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/init(prohibitedinterfacetypes:)",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_monitor_members_beside"
     },
     {
       "name": "NWPathMonitor.start(queue:)",
@@ -198,7 +198,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/start(queue:)",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_monitor_members"
     },
     {
       "name": "NWPathMonitor.cancel()",
@@ -216,7 +216,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/cancel()",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_monitor_members"
     },
     {
       "name": "NWPathMonitor.queue",
@@ -234,7 +234,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/queue",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_monitor_members_beside"
     },
     {
       "name": "NWPathMonitor.currentPath",
@@ -252,7 +252,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/currentpath",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_current_path_assignment"
     },
     {
       "name": "NWPathMonitor.pathUpdateHandler",
@@ -270,7 +270,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/pathupdatehandler",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_monitor_members"
     },
     {
       "name": "NWPathMonitor.debugDescription",
@@ -288,7 +288,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPathMonitor.ethernetChannel",
@@ -324,7 +324,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/iterator",
       "area": "Network/PathMonitor",
-      "compileProbe": null,
+      "compileProbe": "Network/PathMonitor/compile_monitor_members_beside",
       "membersTranscribed": false
     },
     {
@@ -343,7 +343,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/iterator",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_monitor_members_beside"
     },
     {
       "name": "NWPath",
@@ -361,7 +361,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath",
       "area": "Network/PathMonitor",
-      "compileProbe": null,
+      "compileProbe": "Network/PathMonitor/compile_monitor_members",
       "membersTranscribed": true
     },
     {
@@ -380,7 +380,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPath:Equatable",
@@ -398,7 +398,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPath:Sendable",
@@ -416,7 +416,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPath:SendableMetatype",
@@ -434,7 +434,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPath.==(_:_:)",
@@ -452,7 +452,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPath.debugDescription",
@@ -470,7 +470,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPath.status",
@@ -488,7 +488,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.property",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_monitor_members"
     },
     {
       "name": "NWPath.usesInterfaceType(_:)",
@@ -506,7 +506,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/usesinterfacetype(_:)",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.availableInterfaces",
@@ -524,7 +524,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/availableinterfaces",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.gateways",
@@ -542,7 +542,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/gateways",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.supportsIPv4",
@@ -560,7 +560,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/supportsipv4",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.supportsIPv6",
@@ -578,7 +578,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/supportsipv6",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.supportsDNS",
@@ -596,7 +596,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/supportsdns",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.isConstrained",
@@ -614,7 +614,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/isconstrained",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.isExpensive",
@@ -632,7 +632,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/isexpensive",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.localEndpoint",
@@ -650,7 +650,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/localendpoint",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.remoteEndpoint",
@@ -668,7 +668,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/remoteendpoint",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.isUltraConstrained",
@@ -686,7 +686,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/isultraconstrained",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.linkQuality",
@@ -704,7 +704,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.property",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.unsatisfiedReason",
@@ -722,7 +722,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.property",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.wifiAware",
@@ -740,7 +740,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/wifiaware",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_wifi_aware"
     },
     {
       "name": "NWPath.Status",
@@ -758,7 +758,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null,
+      "compileProbe": "Network/PathMonitor/compile_status_cases",
       "membersTranscribed": true
     },
     {
@@ -777,7 +777,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPath.Status:Hashable",
@@ -795,7 +795,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPath.Status:Sendable",
@@ -813,7 +813,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPath.Status:SendableMetatype",
@@ -831,7 +831,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_conformances"
     },
     {
       "name": "NWPath.Status.satisfied",
@@ -849,7 +849,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum/satisfied",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_status_cases"
     },
     {
       "name": "NWPath.Status.unsatisfied",
@@ -867,7 +867,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum/unsatisfied",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_status_cases"
     },
     {
       "name": "NWPath.Status.requiresConnection",
@@ -885,7 +885,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum/requiresconnection",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_status_cases"
     },
     {
       "name": "NWPath.LinkQuality",
@@ -903,7 +903,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null,
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside",
       "membersTranscribed": true
     },
     {
@@ -922,7 +922,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.LinkQuality:Hashable",
@@ -940,7 +940,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.LinkQuality:Sendable",
@@ -958,7 +958,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.LinkQuality:SendableMetatype",
@@ -976,7 +976,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.LinkQuality.good",
@@ -994,7 +994,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/good",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.LinkQuality.minimal",
@@ -1012,7 +1012,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/minimal",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.LinkQuality.moderate",
@@ -1030,7 +1030,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/moderate",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.LinkQuality.unknown",
@@ -1048,7 +1048,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/unknown",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.UnsatisfiedReason",
@@ -1066,7 +1066,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null,
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside",
       "membersTranscribed": true
     },
     {
@@ -1085,7 +1085,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.UnsatisfiedReason:Hashable",
@@ -1103,7 +1103,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.UnsatisfiedReason:Sendable",
@@ -1121,7 +1121,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.UnsatisfiedReason:SendableMetatype",
@@ -1139,7 +1139,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.UnsatisfiedReason.cellularDenied",
@@ -1157,7 +1157,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum/cellulardenied",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.UnsatisfiedReason.localNetworkDenied",
@@ -1175,7 +1175,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum/localnetworkdenied",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.UnsatisfiedReason.notAvailable",
@@ -1193,7 +1193,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum/notavailable",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.UnsatisfiedReason.vpnInactive",
@@ -1211,7 +1211,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum/vpninactive",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPath.UnsatisfiedReason.wifiDenied",
@@ -1229,7 +1229,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum/wifidenied",
       "area": "Network/PathMonitor",
-      "compileProbe": null
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     }
   ]
 }
