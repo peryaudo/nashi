@@ -65,7 +65,8 @@ PROJECT = '''// !$*UTF8*$!
     };
 }
 '''
-FONTS = {".nashi-system-fonts": "liberation-fonts", ".nashi-fallback-fonts": "biz-udgothic"}
+FONTS = {".nashi-system-fonts": "liberation-fonts", ".nashi-fallback-fonts": "biz-udgothic",
+         ".nashi-named-fonts": "m-plus-rounded-1c"}
 
 
 class ProjectFontsTests(unittest.TestCase):

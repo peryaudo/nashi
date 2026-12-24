@@ -37,7 +37,7 @@ A file is compared by its status and not its contents: rewriting it with the sam
 
 - The Nashi built against: the `nashi` script, `.build/nashi-target/flags.json`, every module,
   library, resource and plugin directory the flags name, `swiftc` and `clang` of the flags, `swift`
-  and `plutil` of `PATH`, and the two default font directories of `ThirdParty/`.
+  and `plutil` of `PATH`, and the three font directories that every build stages of `ThirdParty/`.
 - A SwiftPM package: the manifests, the executable targets' directories (the default ones when the
   manifest names none), the declared resources and `Info.plist`.
 - A project: the project file, or the description with its includes and configuration files and the

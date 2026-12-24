@@ -3806,10 +3806,11 @@ import CoreGraphics
                 return result.stdout
 
             bundle = Path(json.loads(command("build", source, "--json"))["bundle"])
-            # The app's own three faces, and those every build stages for the system font.
+            # The app's own three faces, and those every build stages for the system font and for fonts asked by name.
             self.assertEqual(sorted(path.relative_to(bundle).as_posix() for path in bundle.rglob("*.ttf")),
                              [".nashi-fallback-fonts/BIZUDGothic-Bold.ttf",
                               ".nashi-fallback-fonts/BIZUDGothic-Regular.ttf",
+                              ".nashi-named-fonts/MPLUSRounded1c-Regular.ttf",
                               ".nashi-system-fonts/LiberationMono-Bold.ttf",
                               ".nashi-system-fonts/LiberationMono-BoldItalic.ttf",
                               ".nashi-system-fonts/LiberationMono-Italic.ttf",

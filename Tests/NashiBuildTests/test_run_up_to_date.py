@@ -413,7 +413,7 @@ class RunUpToDateTests(unittest.TestCase):
         root.mkdir()
         shutil.copy2(REPOSITORY / "nashi", root / "nashi")
         shutil.copy2(REPOSITORY / "nashi_notifications.py", root / "nashi_notifications.py")
-        for fonts in ("liberation-fonts", "biz-udgothic"):
+        for fonts in ("liberation-fonts", "biz-udgothic", "m-plus-rounded-1c"):
             shutil.copytree(REPOSITORY / "ThirdParty" / fonts, root / "ThirdParty" / fonts)
         compiler = root / "swiftc"
         compiler.write_text(f'#!/bin/sh\nexec "{flags["swiftc"]}" "$@"\n')
@@ -438,7 +438,8 @@ class RunUpToDateTests(unittest.TestCase):
                 ("the target's flags", lambda: append(root / ".build/nashi-target/flags.json", "\n")),
                 ("a module added", lambda: (modules / "New.swiftmodule").write_text("new")),
                 ("a module removed", lambda: (modules / "New.swiftmodule").unlink()),
-                ("a default font", lambda: append(root / "ThirdParty/biz-udgothic/LICENSE.txt", "\n"))):
+                ("a default font", lambda: append(root / "ThirdParty/biz-udgothic/LICENSE.txt", "\n")),
+                ("a named font", lambda: append(root / "ThirdParty/m-plus-rounded-1c/LICENSE.txt", "\n"))):
             with self.subTest(name=name):
                 change()
                 self.assert_new_app(output)

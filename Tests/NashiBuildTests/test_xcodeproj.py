@@ -55,7 +55,7 @@ class PinnedAppPackageTests(unittest.TestCase):
         (self.root / ".build/nashi-target").mkdir(parents=True)
         shutil.copy(REPOSITORY / ".build/nashi-target/flags.json", self.root / ".build/nashi-target")
         # A build stages the default fonts from beside the command.
-        for fonts in ("liberation-fonts", "biz-udgothic"):
+        for fonts in ("liberation-fonts", "biz-udgothic", "m-plus-rounded-1c"):
             shutil.copytree(REPOSITORY / "ThirdParty" / fonts, self.root / "ThirdParty" / fonts)
         package = self.root / "apps/demo/packages/pkg"
         self.write(package / "Package.swift", '// swift-tools-version: 6.0\nimport PackageDescription\n'

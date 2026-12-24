@@ -36,7 +36,7 @@ length and first bytes.
 
 Every build, of a package or of a project, also stages the default faces and
 their licenses into `.nashi-system-fonts` and `.nashi-fallback-fonts` of the
-bundle (`stage_fonts` of `nashi`, ADR-0271), so that an app draws text with no
+bundle, and the faces for iOS fonts asked for by name into `.nashi-named-fonts` (`stage_fonts` of `nashi`, ADR-0271, ADR-0329), so that an app draws text with no
 font variable set. `Tests/NashiBuildTests/test_project_fonts.py` checks this for
 a project description and an Xcode project.
 
