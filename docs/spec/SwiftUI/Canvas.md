@@ -139,7 +139,8 @@ Probe names are those of `SwiftUI/Canvas`.
   `blend_against_views_behind`).
 - O12 (E16, E17). With no clip `clipBoundingRect` is the canvas' bounds; disjoint clips give the null rectangle; an inverse clip does not change it; a path's clip gives its
   bounding rectangle. A clip keeps the transform of the time it was set. `clipToLayer` masks with the layer's alpha times `opacity`, inverted on `inverse`; without
-  `inverse` it narrows the bounds to what its layer drew, a faint drawing as an opaque one and nothing to the null rectangle (`clip_bounding_rect`,
+  `inverse` it narrows the bounds to the geometry drawn into its layer, not to the pixels touched: a fill's path bounds, a stroke's path bounds outset by half the line
+  width (also on a slanted line), within the canvas; a faint drawing counts as an opaque one, and nothing gives the null rectangle (`clip_bounding_rect`,
   `clip_time_transform`, `clip_inverse_and_style`, `clip_to_layer_mask`).
 - O13 (E18). A resolved image's size is the image's in points and its baseline the height; only a template has a shading. Drawing into a rectangle stretches the image,
   resizable or not; `anchor` places that unit point of the image at the point. A shading colors an image by its alpha (`resolved_image_values`,
@@ -173,7 +174,8 @@ Each of these takes what is named here, or traps with the member's name.
 - Accessibility of a canvas (D3): none is made. `rendersAsynchronously` draws at once.
 - Gradient colors of unequal alpha: mixed premultiplied.
 - A second shadow takes the layers before it as one object.
-- `clipBoundingRect` after a mask that covers parts of pixels only: the bounds of the pixels it touches.
+- `clipBoundingRect` after a mask of square caps or sharp miter joins: the half-width outset. After a mask of images or text: their rectangles. After a mask drawn
+  through filters: trap.
 - Levels below the secondary of a color, and levels under a gradient: trap.
 - A filter's radius under a shear, or under unequal scales that are turned; `FilterOptions.linearColor`, `BlurOptions.dithersResult`, `disablesGroup` with a mode other
   than normal: trap.

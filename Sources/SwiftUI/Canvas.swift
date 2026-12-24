@@ -85,6 +85,8 @@ extension Canvas: LayoutView {
         set { state.transform = newValue }
     }
     public var clipBoundingRect: CGRect {
+        // How far a filter reaches in a mask's bounds is not known.
+        guard state.clipBoundsKnown else { nashiUnimplemented("GraphicsContext.clipBoundingRect") }
         guard !state.clipBounds.isNull else { return .null }
         guard state.transform.isInvertible else { nashiUnimplemented("GraphicsContext.clipBoundingRect") }
         return state.clipBounds.applying(state.transform.inverted())
@@ -115,8 +117,11 @@ extension Canvas: LayoutView {
             let value = UInt8((Double(pixels.data[index * 4 + 3]) * factor).rounded())
             mask[index] = inverse ? 255 - value : value
         }
-        // The bounds narrow to what the layer drew into; an inverted mask leaves them.
-        if !inverse { state.clipBounds = state.clipBounds.intersection(layer.surface.bounds(of: pixels)) }
+        // The bounds narrow to the geometry drawn into the layer; an inverted mask leaves them.
+        if !inverse {
+            state.clipBounds = state.clipBounds.intersection(layer.surface.drawn)
+            if layer.surface.drawnThroughFilter { state.clipBoundsKnown = false }
+        }
         state.clip(with: mask)
     }
     public mutating func addFilter(_ filter: GraphicsContext.Filter, options: GraphicsContext.FilterOptions = GraphicsContext.FilterOptions()) {
@@ -128,6 +133,7 @@ extension Canvas: LayoutView {
         var layer = GraphicsContext(surface: CanvasSurface(size: surface.size, scale: surface.scale), environment: state.environment)
         layer.state.transform = state.transform
         layer.state.clipBounds = state.clipBounds
+        layer.state.clipBoundsKnown = state.clipBoundsKnown
         return layer
     }
     public func drawLayer(content: (inout GraphicsContext) throws -> Void) rethrows {

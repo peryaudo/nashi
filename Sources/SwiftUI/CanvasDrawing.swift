@@ -85,6 +85,14 @@ private func write(_ pixels: Pixels, to context: CGContext) {
     let scale: CGFloat
     let width, height: Int
     private let context: CGContext?
+    /// The bounds, in the canvas' coordinates, of the geometry drawn into the layer.
+    private(set) var drawn = CGRect.null
+    private(set) var drawnThroughFilter = false
+
+    func note(_ bounds: CGRect, filtered: Bool) {
+        drawn = drawn.union(bounds)
+        if filtered && !bounds.isNull { drawnThroughFilter = true }
+    }
 
     init(size: CGSize, scale: CGFloat) {
         let columns = (size.width * scale).rounded(), rows = (size.height * scale).rounded()
@@ -110,20 +118,6 @@ private func write(_ pixels: Pixels, to context: CGContext) {
     func pixels() -> Pixels {
         guard let context else { return Pixels(pixelBounds) }
         return read(context, pixelBounds)
-    }
-
-    /// The bounds, in the canvas' coordinates, of the pixels of the whole layer that hold anything.
-    func bounds(of pixels: Pixels) -> CGRect {
-        var left = width, top = height, right = 0, bottom = 0
-        for row in 0..<height {
-            for column in 0..<width where pixels.data[(row * width + column) * 4 + 3] > 0 {
-                (left, right) = (min(left, column), max(right, column + 1))
-                (top, bottom) = (min(top, row), max(bottom, row + 1))
-            }
-        }
-        guard left < right else { return .null }
-        return CGRect(x: CGFloat(left) / scale, y: CGFloat(top) / scale,
-                      width: CGFloat(right - left) / scale, height: CGFloat(bottom - top) / scale)
     }
 
     /// A bitmap of `region` that draws in user space.
@@ -256,6 +250,7 @@ private struct FilteredLayer {
     var mask: [UInt8]?
     /// The bounds of the clips, in the canvas' coordinates.
     var clipBounds: CGRect
+    var clipBoundsKnown = true
 
     init(environment: EnvironmentValues, bounds: CGRect) {
         self.environment = environment
@@ -453,6 +448,11 @@ extension GraphicsContext {
         }
     }
 
+    /// Tells the surface what an operation on a user-space rectangle draws within the clips.
+    private func note(_ bounds: CGRect) {
+        surface.note(bounds.applying(state.transform).intersection(state.clipBounds), filtered: !state.filters.isEmpty)
+    }
+
     /// The pixels an operation on `bounds` has to make: with filters, all that can reach the layer.
     private func region(of bounds: CGRect) -> PixelRect {
         let device = surface.device(state.transform)
@@ -629,6 +629,9 @@ extension GraphicsContext {
         let bounds = CGRect(x: edges.minX, y: edges.minY, width: edges.maxX - edges.minX, height: edges.maxY - edges.minY)
         let area = region(of: bounds)
         guard !area.isEmpty else { return }
+        var geometry = path.boundingRect
+        if case .stroke(let style) = operation { geometry = geometry.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2) }
+        note(geometry)
         let coverage = surface.coverage(of: path, operation, device: device, region: area)
         let (pixels, alpha) = colors(paint(shading, bounds: path.boundingRect), device: device, region: area)
         composite(pixels, coverage: coverage, paintAlpha: alpha)
@@ -637,6 +640,8 @@ extension GraphicsContext {
     /// A layer drawn as one object.
     @MainActor internal func draw(_ layer: CanvasSurface) {
         let area = surface.pixelBounds
+        surface.note(layer.drawn.intersection(state.clipBounds),
+                     filtered: !state.filters.isEmpty || layer.drawnThroughFilter)
         // A transform without an inverse leaves a layer drawn under it with no area.
         guard !area.isEmpty, state.transform.isInvertible else { return }
         let pixels = layer.pixels()
@@ -661,6 +666,7 @@ extension GraphicsContext {
             nashiUnimplemented("GraphicsContext.draw(_:in:style:)")
         }
         guard device.isInvertible else { return }
+        note(rect)
         let area = region(of: rect)
         guard let context = surface.drawingContext(device, region: area) else { return }
         draw(context)
@@ -702,6 +708,7 @@ extension GraphicsContext {
         let device = surface.device(state.transform)
         guard [rect.minX, rect.minY].allSatisfy(\.isFinite) else { nashiUnimplemented("GraphicsContext.draw(_:in:)") }
         guard device.isInvertible else { return }
+        note(rect)
         let area = region(of: bounds)
         guard let context = surface.drawingContext(device, region: area) else { return }
         context.setFillColor(CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [1, 1, 1, 1])!)
