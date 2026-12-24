@@ -99,11 +99,10 @@ probe and an oracle request.
 
 ## Batch delete
 
-`delete(model:where:includeSubclasses:)` follows its documentation page only
-([memo](../../spec/SwiftData/Store.md#batch-delete)). The `batch_delete_*` probes are open, not
-verified against the oracle. The target does not declare the delete rules `cascade`, `deny` and
-`noAction`, so the probes that name them do not build until it does. `includeSubclasses` has nothing
-to select without model inheritance, and its behavior with subclasses is not probed.
+[The memo](../../spec/SwiftData/Store.md#batch-delete) lists the `batch_delete_*` probes. Open, not
+verified against the oracle: the refusing type with nothing to delete, two-level cascade chains,
+many-to-many pairs, and `query_listing` in its present source. `includeSubclasses` has nothing to
+select without model inheritance, and its behavior with subclasses is not probed.
 
 ## Probe status
 

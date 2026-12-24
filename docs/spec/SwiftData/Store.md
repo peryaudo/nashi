@@ -185,7 +185,12 @@ listed nowhere yet (`DECISIONS.md`, 2026-12-14, the decision on which area owns 
 predicate, or every model of the type when there is none, from persistent storage at the next save
 (https://developer.apple.com/documentation/swiftdata/modelcontext/delete(model:where:includesubclasses:),
 read 2026-12-23). The target does what `delete(_:)` on each result of a default fetch with that
-predicate does. No golden confirms it.
+predicate does.
+
+The goldens of the `batch_delete_*` probes differ from that reading, and they decide: a batch delete
+takes effect in the store at the call, so a second context no longer fetches the matches before a save
+and a rollback does not bring them back; `deletedModelsArray` stays empty and a held match keeps
+`isDeleted` false. Some inputs throw `NSCocoaErrorDomain` 134050 or 134060 and remove nothing.
 
 The delete rules `cascade`, `deny` and `noAction` delete related models, refuse the deletion while
 references remain, and leave related models unchanged
@@ -199,6 +204,9 @@ references remain, and leave related models unchanged
 | `query_listing` | what a `@Query` view lists |
 | `to_many_parents`, `to_many_children`, `to_one_pair`, `required_reference`, `unpaired_reference` | relationships under `nullify` |
 | `cascade_saved`, `cascade_pending`, `deny_saved`, `deny_pending`, `no_action_saved`, `no_action_pending` | the other delete rules, batch beside `delete(_:)` |
+| `refusal_no_match`, `refusal_empty_store` | the refusing type with nothing to delete (no golden yet) |
+| `cascade_chain`, `cascade_chain_denied`, `cascade_chain_required` | two levels of cascade, then `deny` or a required inverse below the middle type (no golden yet) |
+| `many_to_many` | array inverses on both sides (no golden yet) |
 | `subclass_flag` | `includeSubclasses` true and false on a schema without subclasses |
 
 ## Unspecified: confirm with a probe

@@ -17,8 +17,13 @@ private final class Journal {
 }
 
 private struct Leaf: View {
-    @Query(sort: \Row.number) private var rows: [Row]
+    @Query private var rows: [Row]
     let journal: Journal
+
+    init(_ journal: Journal) {
+        self.journal = journal
+        _rows = Query(sort: \Row.number)
+    }
 
     var body: some View {
         journal.listed = rows.map { $0.number }
@@ -51,7 +56,7 @@ func probe_SwiftData_Store_batch_delete_query_listing(_ r: Recorder) {
         for number in [1, 2, 3] { context.insert(Row(number)) }
         try context.save()
         let journal = Journal()
-        let host = UIHostingController(rootView: Leaf(journal: journal).modelContainer(container))
+        let host = UIHostingController(rootView: Leaf(journal).modelContainer(container))
         let window = UIWindow(frame: UIScreen.main.bounds)
         defer {
             window.isHidden = true
