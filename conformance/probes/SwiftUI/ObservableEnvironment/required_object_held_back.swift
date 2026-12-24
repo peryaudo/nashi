@@ -55,19 +55,27 @@ private struct Holder: View {
 
 private struct Owner: View {
     let journal: Journal
-    @State private var tick = 0
+    let object: Model
+    @State private var shown = false
     var body: some View {
-        journal.body("owner", String(tick))
-        journal.actions["tick"] = { tick += 1 }
+        journal.body("owner", String(shown))
+        journal.actions["show"] = { shown = true }
+        let holder = Holder(journal: journal)
         return VStack {
-            Text(String(tick))
-            Holder(journal: journal)
+            Text("owner")
+            if shown {
+                holder.environment(object)
+            }
         }
     }
 }
 
 @MainActor
-func probe_SwiftUI_ObservableEnvironment_required_object_unread(_ r: Recorder) {
+func probe_SwiftUI_ObservableEnvironment_required_object_held_back(_ r: Recorder) {
     let journal = Journal()
-    mount(Owner(journal: journal), journal, r, steps: [("ticked", { journal.actions["tick"]?() })])
+    let object = Model("present")
+    mount(Owner(journal: journal, object: object), journal, r, steps: [
+        ("shown", { journal.actions["show"]?() }),
+        ("changed", { object.name = "later" })
+    ])
 }

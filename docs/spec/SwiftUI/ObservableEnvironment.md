@@ -109,10 +109,22 @@ S stands for `https://developer.apple.com/documentation/swiftui`.
 
 ## Probes and what they leave open
 
-The probes are under `conformance/probes/SwiftUI/ObservableEnvironment/`. No golden is recorded yet, so every point above is open.
+The probes are under `conformance/probes/SwiftUI/ObservableEnvironment/`, their goldens under
+`conformance/goldens/SwiftUI/ObservableEnvironment/`. `required_object_held_back` still needs a golden.
 
 - U14 has a compile probe only: a probe mounts views and cannot run a scene, so which object wins under `Scene.environment(_:)`
   needs an app recording.
 - U13 is probed with a sheet (inside and outside the modifier) and a pushed destination. A full-screen cover is not probed: its
   modifier is not declared on the target and is not a member of this area.
-- U1 is probed only by the declared and never read property. A read with no object is the documented exception (D5) and has no probe.
+- U1: with no object, a declared and never read property already ends the process (below).
+
+## Ended the process
+
+- Oracle request `001798083194070-e115973c`: a probe mounted, with no object of type `Model` in the environment, a view that declares
+  a non-optional `@Environment(Model.self)` property and never reads it, under a parent that then changed its own state. The process
+  ended.
+  Precondition: a view with a non-optional observable `@Environment` property that is evaluated has an object of that type in its
+  environment, whether or not it reads the property. The probe was discarded through `tools/conform`.
+- `required_object_held_back` stops one step short: the same kind of view value is built with no object but not put in the hierarchy,
+  then mounted with an object it does not read. `optional_missing_object` observes the optional form with no object, and
+  `required_object_read` the non-optional form with one.
