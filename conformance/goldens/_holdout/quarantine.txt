@@ -1,5 +1,2 @@
 Foundation/UserDefaults/persistent_replacement_variant oracle: 3 runs did not agree
 SwiftUI/SystemFont/distant_orchard_harvest oracle: 3 runs did not agree
-SwiftUI/SystemFont/ginger_otter_bridge_pennants oracle: 3 runs did not agree
-SwiftUI/SystemFont/slate_curlew_orchard_ribbons oracle: 3 runs did not agree
-SwiftUI/SystemFont/walnut_sparrow_terrace_lamps oracle: 3 runs did not agree

@@ -341,6 +341,12 @@ The answers are in [the Appearance memo](../../spec/SwiftUI/Appearance.md#dark-s
   the target. No probe asks it now.
 - `dark_search_field_points` is quarantined: the oracle's runs did not agree.
 
+## Discarded quarantined probes
+
+The public probes `drawn_label_capsule_points`, `several_item_capsule_points`, `nonbutton_item_capsule_points` and
+`dark_search_field_points`, named as quarantined above and in the memos, are discarded (ADR-0059, ADR-0075). None
+had a golden. What they asked is given up.
+
 ## Font probes of SwiftUI/CustomFonts
 
 Five `fonts_` probes fail on glyphs the setting's faces (Liberation Sans, regular and bold, upright and italic) lack:
