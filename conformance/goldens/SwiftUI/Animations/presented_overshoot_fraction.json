@@ -30,9 +30,174 @@
       "key": "asked",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "shownScaled",
+      "kind": "geometry",
+      "value": [50.0, 40.0, 40.0, 40.0]
+    },
+    {
+      "key": "shownUpperLeft",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "shownUpperRight",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "shownLowerLeft",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "shownLowerRight",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "shownFrame",
+      "kind": "geometry",
+      "value": [50.0, 140.0, 40.0, 40.0]
+    },
+    {
+      "key": "shownChild",
+      "kind": "geometry",
+      "value": [40.0, 240.0, 30.0, 10.0]
+    },
+    {
+      "key": "shownGeometry",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    },
+    {
+      "key": "halfwayScaled",
+      "kind": "geometry",
+      "value": [60.0, 50.0, 20.0, 20.0]
+    },
+    {
+      "key": "halfwayUpperLeft",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "halfwayUpperRight",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "halfwayLowerLeft",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "halfwayLowerRight",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "halfwayFrame",
+      "kind": "geometry",
+      "value": [60.0, 150.0, 20.0, 20.0]
+    },
+    {
+      "key": "halfwayChild",
+      "kind": "geometry",
+      "value": [55.0, 250.0, 30.0, 10.0]
+    },
+    {
+      "key": "halfwayGeometry",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "oneAndHalfScaled",
+      "kind": "geometry",
+      "value": [60.0, 50.0, 20.0, 20.0]
+    },
+    {
+      "key": "oneAndHalfUpperLeft",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "oneAndHalfUpperRight",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "oneAndHalfLowerLeft",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "oneAndHalfLowerRight",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "oneAndHalfFrame",
+      "kind": "geometry",
+      "value": [80.0, 170.0, 20.0, 20.0]
+    },
+    {
+      "key": "oneAndHalfChild",
+      "kind": "geometry",
+      "value": [85.0, 270.0, 30.0, 10.0]
+    },
+    {
+      "key": "oneAndHalfGeometry",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "doubleScaled",
+      "kind": "geometry",
+      "value": [50.0, 40.0, 40.0, 40.0]
+    },
+    {
+      "key": "doubleUpperLeft",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "doubleUpperRight",
+      "kind": "sample",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "doubleLowerLeft",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "doubleLowerRight",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "doubleFrame",
+      "kind": "geometry",
+      "value": [90.0, 180.0, 40.0, 20.0]
+    },
+    {
+      "key": "doubleChild",
+      "kind": "geometry",
+      "value": [100.0, 280.0, 30.0, 10.0]
+    },
+    {
+      "key": "doubleGeometry",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "vanishingAsked",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a22fbc8e4b87483ad152faf76a8ed974ef8ce89db5eb4ae7952a9ffa51f242bf"
+  "source_sha256": "d2f5cd15d916eca12c1dc6c39dfe1c7c8686fb10573124998ce6ba1dec9173b7"
 }
