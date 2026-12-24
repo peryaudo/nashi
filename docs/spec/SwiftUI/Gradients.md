@@ -238,8 +238,9 @@ sRGB bitmap of one pixel per point, and record samples as `.sample` at offsets f
 
 ## Declarations
 
-- `api-docs/SwiftUI.json`: `LinearGradient`, `RadialGradient`, `Gradient.Stop` and `AnyShapeStyle` are whole under `SwiftUI/Gradients`. `UnitPoint` and `Gradient` are not whole
-  and are under `SwiftUI/UnitPoint` and `SwiftUI/Gradient`. The four static members are under `SwiftUI/Color`, where `ShapeStyle` is.
+- `api-docs/SwiftUI.json`: `LinearGradient`, `RadialGradient`, `Gradient.Stop` and `AnyShapeStyle` are whole under `SwiftUI/Gradients`. `Gradient` lists all the members of
+  its page under `SwiftUI/Gradient`, those left out ([gaps](../../known-gaps/SwiftUI/Gradients.md)) among them. `UnitPoint` is not whole and is under `SwiftUI/UnitPoint`.
+  The four static members are under `SwiftUI/ShapeStyle`, where `ShapeStyle` is.
 - `body` of the two gradient views is that of a `View` whose body is `Never`, with no declaration of its own. The documented body type [body] has no public name.
 - The entries name these compile probes: `compile_unit_point_members`, `compile_gradient_members`, `compile_gradient_stop_members`, `compile_linear_gradient_members`,
   `compile_radial_gradient_members`, `compile_any_shape_style_members`, `compile_equality_members`, and `compile_conformances_<Type>` for `UnitPoint`, `Gradient`,

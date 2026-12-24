@@ -17445,7 +17445,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/gradient",
       "area": "SwiftUI/Gradient",
       "compileProbe": "SwiftUI/Gradients/compile_gradient_members",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "Gradient.ColorSpace",
@@ -22491,6 +22491,58 @@
       "url": "https://developer.apple.com/documentation/swiftui/anyshapestyle/init(_:)",
       "area": "SwiftUI/Gradients",
       "compileProbe": "SwiftUI/Gradients/compile_any_shape_style_members"
+    },
+    {
+      "name": "Gradient:ShapeStyle",
+      "kind": "conformance",
+      "declaration": "extension Gradient : ShapeStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient",
+      "area": "SwiftUI/Gradient"
+    },
+    {
+      "name": "Gradient:ScaleRange",
+      "kind": "conformance",
+      "declaration": "extension Gradient : ScaleRange",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient",
+      "area": "SwiftUI/Gradient",
+      "note": "Availability is that of the Charts protocol ScaleRange."
+    },
+    {
+      "name": "Gradient.colorSpace(_:)",
+      "kind": "method",
+      "declaration": "func colorSpace(_ space: Gradient.ColorSpace) -> AnyGradient",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/colorspace(_:)",
+      "area": "SwiftUI/Gradient"
     }
   ]
 }
