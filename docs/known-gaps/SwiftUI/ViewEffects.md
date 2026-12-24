@@ -19,7 +19,10 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewEffects.md
 
 ## Not verified against the oracle
 
-The probes of touch record `hitTest(_:with:)` on represented views, which the target cannot build (below), and no probe delivers a touch to a gesture.
+The public probes of touch record `hitTest(_:with:)` on represented views, which the target cannot build (below), and no probe delivers a touch to a gesture.
+`Tests/ViewEffectTouchApp` taps gestures written outside these modifiers; its recording settles them. Before it, the target delivers a tap to the gesture
+around a view that disallows hit testing (on the view and in the padding or frame around it), at the corner of a `Circle` clip and in the empty space around a
+positioned view inside a frame.
 
 ## Single pixels (PROMPT.md §7.6)
 
@@ -51,10 +54,8 @@ Animated changes of these values other than a scale and its anchor ([Animations]
 
 ## Public probes waiting for names of other areas
 
-These do not build on the target until the named type or member is declared (ShapeKinds, ScrollContainers, the accessibility modifiers, and no area yet for the last two).
+These do not build on the target until the named type or member is declared (ScrollContainers, the accessibility modifiers, and no area yet for the last).
 
-- `Circle` (ShapeKinds; declared since this list was written, and whether these probes now build has not been checked): `clip_circle_oblong`, `frames_plain_modifiers`, `hit_clip_shape_corner`, `hit_content_shape_accessibility_kind`,
-  `hit_content_shape_interaction_kind`, `hit_content_shape_preview_kinds`, `hit_content_shape_region`, `hit_content_shape_several_kinds`, `hit_content_shape_twice`.
 - `ScrollView` (ScrollContainers): `position_scroll_proposal`.
 - The accessibility members of `NSObject`: `zindex_accessibility_order`.
 - `UIViewRepresentable`, which the probes use to put a named `UIView` under a touch: `hit_clip_shape_corner`, `hit_clipped_overflow`,
@@ -62,4 +63,5 @@ These do not build on the target until the named type or member is declared (Sha
   `hit_content_shape_region`, `hit_content_shape_several_kinds`, `hit_content_shape_twice`, `hit_disabled_container`, `hit_disabled_front_sibling`,
   `hit_follows_zindex`, `hit_gesture_content_clipped`, `hit_gesture_content_disallowed`, `hit_shadow_region`, `hit_toggle_allows`,
   `hit_under_position_and_offset`, `hit_under_rotation`, `hit_under_scale`.
+
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewEffects.swift`:112: Whether a tap gesture written after `.allowsHitTesting(false).padding()` or `.allowsHitTesting(false).frame(width:height:)` receives a touch; the target currently delivers it.

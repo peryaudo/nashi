@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "project": "MinimalApp.xcodeproj",
+  "target": "MinimalApp",
+  "fixtures": [],
+  "steps": [
+    {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "disallowed-padding-view", "action": "tap", "point": [0.5, 0.120137], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "disallowed-padding-space", "action": "tap", "point": [0.350746, 0.120137], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "disallowed-frame-view", "action": "tap", "point": [0.5, 0.200229], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "disallowed-frame-space", "action": "tap", "point": [0.300995, 0.200229], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "padding-space", "action": "tap", "point": [0.350746, 0.28032], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "circle-center", "action": "tap", "point": [0.5, 0.360412], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "circle-corner", "action": "tap", "point": [0.432836, 0.329519], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "clipped-inside", "action": "tap", "point": [0.5, 0.440503], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "clipped-overflow", "action": "tap", "point": [0.313433, 0.440503], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "scaled-center", "action": "tap", "point": [0.5, 0.520595], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "scaled-outside-drawn", "action": "tap", "point": [0.375622, 0.495423], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "rotated-only", "action": "tap", "point": [0.5, 0.572082], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "unrotated-only", "action": "tap", "point": [0.437811, 0.600686], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "scaled-padding-outside-drawn", "action": "tap", "point": [0.39801, 0.680778], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "positioned-child", "action": "tap", "point": [0.375622, 0.76087], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "positioned-space", "action": "tap", "point": [0.646766, 0.76087], "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+    {"id": "circle-padding-corner", "action": "tap", "point": [0.432836, 0.810069], "wait": {"snapshot": {"fixtures": [], "changed": false}}}
+  ]
+}

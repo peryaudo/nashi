@@ -185,3 +185,4 @@ Animations of any of these values; a feedback of a measured frame into `position
 with the modifier's name. Also open: whether a clip bounds the region of a gesture (a tap outside a circle on a clipped view with `onTapGesture`, delivered to the
 app). Likewise whether a tap gesture written after `.allowsHitTesting(false).padding()` or `.allowsHitTesting(false).frame(width:height:)` receives a tap on the
 view or on the space around it (D13): a delivered tap with a counter would tell the answers apart.
+`Tests/ViewEffectTouchApp` delivers these taps, and others on gestures outside a clip, a scale, a rotation and `position`, for the oracle to record.
