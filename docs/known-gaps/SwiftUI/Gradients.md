@@ -53,6 +53,15 @@ does not make. Each fails by that and by the ramp:
 sample 251 and 255. Its `ramp` cell differs by the ramp's colors. A capture of the same edge in two plain colors could settle whether the recorded blend
 comes from the capture or from the gradient.
 
+Review finding open, not verified against the oracle: whether the end columns and the hard edge above are coverage of the gradient fill. The blend at x = 0 is 69 for
+black at width 320 (`ramp_dense_black_white`) and 47 at width 200 (`ramp_dense_other_width`), so two widths do not give a rule, and no golden records the end
+column of a fill in a plain color. Shapes' goldens show the capture changing samples near painted edges
+([Shapes](../../spec/SwiftUI/Shapes.md)). Recordings of the first and last columns of rectangles 320 and 200 wide filled with one color, and with a gradient at
+further widths, would settle it. The target draws the edges as it draws those of any fill.
+
+Of stops that coincide at 0 or 1, that the outer color continues past that end is not recorded; it follows D7 and U14's last color. A gradient of the stops
+[red 0, green 1, blue 1] and one of [red 0, blue 0, green 1], sampled past both ends, would settle it.
+
 ## Without a page
 
 - `ShapeStyle.linearGradient(_:startPoint:endPoint:)` and `radialGradient(_:center:startRadius:endRadius:)` taking a `Gradient`. The pages of these names declare the

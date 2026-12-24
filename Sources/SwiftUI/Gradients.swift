@@ -95,6 +95,12 @@ extension ShapeStyle where Self == RadialGradient {
 }
 
 extension ForegroundPaint {
+    /// The paint of an erased or a gradient style; nil for another style.
+    static func wrappedOrGradient(_ style: some ShapeStyle) -> ForegroundPaint? {
+        if let erased = style as? AnyShapeStyle { return ForegroundPaint(erased.base) }
+        return gradient(of: style)
+    }
+
     /// The paint of a gradient style; nil for another style.
     static func gradient(of style: some ShapeStyle) -> ForegroundPaint? {
         if let linear = style as? LinearGradient { return .gradient(linear.gradientPaint) }
@@ -109,6 +115,31 @@ extension EnvironmentValues {
         guard case let .gradient(paint) = own?.over(foregroundPaint) ?? foregroundPaint else { return nil }
         return ResolvedGradient(paint, environment: self)
     }
+}
+
+extension EnvironmentValues {
+    /// The color text is rendered in: white where a gradient is to replace it.
+    internal func textMaskColor(own: ForegroundPaint?) -> UIColor {
+        foregroundGradient(own: own) == nil ? foregroundColor(own: own) : .white
+    }
+
+    /// Rendered text in its gradient, if it has one.
+    internal func paintedText(_ image: UIImage, own: ForegroundPaint?, visible: CGRect, mapping: CGRect) -> UIImage? {
+        guard let gradient = foregroundGradient(own: own) else { return image }
+        return gradient.image(over: image, visible: visible, mapping: mapping)
+    }
+}
+
+/// A gradient foreground wins over the tint (SwiftUI/Gradients/button_label_foreground).
+@MainActor internal func gradientForegroundPaint(_ environment: EnvironmentValues) -> ShapePaint? {
+    environment.foregroundGradient().map { ShapePaint(operation: .fill(FillStyle()), color: nil, gradient: $0) }
+}
+
+/// An unfilled shape in a disabled button's label, without a foreground style of its own
+/// (SwiftUI/Gradients/button_label_foreground); nil elsewhere.
+@MainActor internal func disabledLabelColor(_ environment: EnvironmentValues) -> UIColor? {
+    guard environment.isButtonLabel, !environment.isEnabled, environment.foregroundPaint == nil else { return nil }
+    return environment.resolved(.tertiaryLabel)
 }
 
 /// How a shape paints a style; nil for a style that has no drawing.

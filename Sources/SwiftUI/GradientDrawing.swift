@@ -49,6 +49,20 @@ internal nonisolated struct ResolvedGradient {
                 locations.append(location)
             }
         }
+        // Of stops that coincide at an end, the outer one colors that end and the area past it.
+        // It takes the end alone: Core Graphics gives a repeated location its incoming color and
+        // leaves the area before a repeated 0 unpainted (CoreGraphics/Gradients U5).
+        let atStart = stops.filter { $0.location == 0 }, atEnd = stops.filter { $0.location == 1 }
+        if atStart.count > 1 {
+            locations[0] = CGFloat.ulpOfOne
+            components.insert(contentsOf: atStart[0].color, at: 0)
+            locations.insert(0, at: 0)
+        }
+        if atEnd.count > 1 {
+            locations[locations.count - 1] = CGFloat(1).nextDown
+            components += atEnd[atEnd.count - 1].color
+            locations.append(1)
+        }
         return (components, locations)
     }
 
@@ -74,8 +88,7 @@ internal nonisolated struct ResolvedGradient {
             return p
         }
         func solid() {
-            let c = Array(components.suffix(4))
-            context.setFillColor(CGColor(colorSpace: space, components: c)!)
+            context.setFillColor(CGColor(colorSpace: space, components: stops[stops.count - 1].color)!)
             context.fill(region)
         }
         let options: CGGradientDrawingOptions = [.drawsBeforeStartLocation, .drawsAfterEndLocation]
@@ -101,6 +114,19 @@ internal nonisolated struct ResolvedGradient {
         let scale = text.scale
         let region = CGRect(origin: visible.origin, size: CGSize(width: CGFloat(mask.width) / scale, height: CGFloat(mask.height) / scale))
         return image(mask: mask, region: region, mapping: mapping, scale: scale).map { UIImage(cgImage: $0, scale: scale, orientation: .up) }
+    }
+}
+
+extension ShapePaint {
+    /// Whether there is a color or a gradient to draw.
+    var isResolved: Bool { color != nil || gradient != nil }
+
+    /// The pixels of `path`, which `region` covers, in the color or the gradient.
+    func image(of path: Path, region: CGRect, scale: CGFloat) -> CGImage? {
+        // A gradient takes the coverage of a mask of any opaque color.
+        guard let mask = path.image(operation, color: (color ?? .white).cgColor, region: region, scale: scale) else { return nil }
+        guard let gradient else { return mask }
+        return gradient.image(mask: mask, region: region, mapping: mapping, scale: scale)
     }
 }
 

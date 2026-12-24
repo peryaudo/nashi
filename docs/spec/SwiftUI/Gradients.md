@@ -203,7 +203,8 @@ rule is drawn, no table of colors taken from a golden is held under `Sources/`, 
 ## Drawing
 
 The colors are sampled from the Oklab mix (Björn Ottosson, https://bottosson.github.io/posts/oklab/) of the sRGB colors, with alpha premultiplied, into a
-`CGGradient` of the device space, which paints the covered pixels. Past an end of the unit ramp the color is that at 0 or 1.
+`CGGradient` of the device space, which paints the covered pixels. Past an end of the unit ramp the color is that at 0 or 1; of stops that coincide at 0 or 1, the outer one colors that end. Without an axis, or between equal radii,
+the area has the last stop's color (U14).
 
 ## Ended the process
 

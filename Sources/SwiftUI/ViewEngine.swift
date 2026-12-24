@@ -448,8 +448,7 @@ internal struct SafeArea {
         if let text = view as? Text {
             let content = text.resolvedContent(in: environment)
             let resolved = text.resolvedFont(in: environment)
-            let gradient = environment.foregroundGradient(own: text.foreground)
-            let color = gradient == nil ? environment.foregroundColor(own: text.foreground) : .white
+            let color = environment.textMaskColor(own: text.foreground)
             var layout = ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
@@ -459,7 +458,7 @@ internal struct SafeArea {
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
                 if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment) {
-                    if let painted = gradient == nil ? image : gradient?.image(over: image, visible: visible, mapping: rect) { self.drawImage(painted, in: visible) }
+                    if let painted = environment.paintedText(image, own: text.foreground, visible: visible, mapping: rect) { self.drawImage(painted, in: visible) }
                 }
                 return [:]
             })
@@ -595,13 +594,7 @@ internal struct SafeArea {
         maxY = (maxY * scale).rounded(.up) / scale
         guard minX < maxX, minY < maxY else { return }
         let region = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
-        let local = region.offsetBy(dx: -x, dy: -y)
-        // A gradient takes the coverage of a mask of any opaque color.
-        guard var image = path.image(paint.operation, color: (paint.color ?? .white).cgColor, region: local, scale: scale) else { return }
-        if let gradient = paint.gradient {
-            guard let painted = gradient.image(mask: image, region: local, mapping: paint.mapping, scale: scale) else { return }
-            image = painted
-        }
+        guard let image = paint.image(of: path, region: region.offsetBy(dx: -x, dy: -y), scale: scale) else { return }
         let layer = CALayer()
         layer.contents = image
         layer.contentsScale = scale

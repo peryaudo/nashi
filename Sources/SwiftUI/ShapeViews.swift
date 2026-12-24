@@ -50,14 +50,13 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
 /// A shape without a fill or a stroke takes the foreground color (Shapes D13), which in the label of
 /// an enabled button is the tint (Shapes `pixels_button_foreground`).
 @MainActor internal func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
-    // A gradient foreground wins over the tint (SwiftUI/Gradients/button_label_foreground).
-    if let gradient = environment.foregroundGradient() { return ShapePaint(operation: .fill(FillStyle()), color: nil, gradient: gradient) }
+    if let painted = gradientForegroundPaint(environment) { return painted }
     var color = environment.foregroundColor()
     if environment.isButtonLabel && environment.isEnabled {
         let tint = environment.tint?.uiColor ?? UIColor.systemBlue
         color = tint.resolvedColor(with: interfaceStyle(environment))
     }
-    if environment.isButtonLabel && !environment.isEnabled && environment.foregroundPaint == nil { color = environment.resolved(.tertiaryLabel) }
+    color = disabledLabelColor(environment) ?? color
     return ShapePaint(operation: .fill(FillStyle()), color: color)
 }
 

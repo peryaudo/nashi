@@ -892,10 +892,8 @@ extension ShapeStyle where Self == Color {
     case gradient(GradientPaint)
 
     init(_ style: some ShapeStyle) {
-        if let erased = style as? AnyShapeStyle {
-            self.init(erased.base)
-        } else if let gradient = Self.gradient(of: style) {
-            self = gradient
+        if let painted = Self.wrappedOrGradient(style) {
+            self = painted
         } else if let color = Color(style: style) {
             self = .color(color)
         } else if let style = style as? HierarchicalShapeStyle {
