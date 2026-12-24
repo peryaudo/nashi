@@ -1,0 +1,18 @@
+{
+  "probe": "DeviceCheck/AppAttest/simulator_support_flags",
+  "records": [
+    {
+      "key": "appAttest",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "device",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "165fd80c4234f8b60c1e1b0c9ea7378a62d76c77babb696688204f3ccbabffe1"
+}

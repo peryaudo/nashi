@@ -1,0 +1,68 @@
+{
+  "probe": "DeviceCheck/AppAttest/error_made_from_code",
+  "records": [
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userInfoKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equalSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalOther",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "com.apple.devicecheck.error"
+    },
+    {
+      "key": "bridgedCode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bridgedUserInfoKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "notedKeys",
+      "kind": "value",
+      "value": ["note"]
+    },
+    {
+      "key": "notedValue",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "notedBridgedValue",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "notedEqualPlain",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "769ab3e6195b08e8a1e5b2ea68cf9504476d2151e7c984b19fe295149b4a6360"
+}

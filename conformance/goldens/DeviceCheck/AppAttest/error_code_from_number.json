@@ -1,0 +1,48 @@
+{
+  "probe": "DeviceCheck/AppAttest/error_code_from_number",
+  "records": [
+    {
+      "key": "from-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "from0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "from1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "from2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "from3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "from4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "from5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "from6",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f49b6ffce4ceb5a5bb86c199de975fa42112d1bdf3039c9e1e90bc1b81a64e9b"
+}

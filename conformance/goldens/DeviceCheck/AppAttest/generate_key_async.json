@@ -1,0 +1,48 @@
+{
+  "probe": "DeviceCheck/AppAttest/generate_key_async",
+  "records": [
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "isDCError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "com.apple.devicecheck.error"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userInfoKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (com.apple.devicecheck.error error 1.)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81ce7aa2f510b8a7d21f3b3f48eb10853ad3be2d89a1848130aee557a18811a4"
+}

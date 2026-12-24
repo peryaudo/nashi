@@ -1,0 +1,88 @@
+{
+  "probe": "DeviceCheck/AppAttest/repeated_token_requests",
+  "records": [
+    {
+      "key": "first.answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first.returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first.type",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "first.isDCError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first.domain",
+      "kind": "value",
+      "value": "com.apple.devicecheck.error"
+    },
+    {
+      "key": "first.code",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first.userInfoKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first.description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (com.apple.devicecheck.error error 1.)"
+    },
+    {
+      "key": "second.answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second.returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second.type",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "second.isDCError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second.domain",
+      "kind": "value",
+      "value": "com.apple.devicecheck.error"
+    },
+    {
+      "key": "second.code",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "second.userInfoKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second.description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (com.apple.devicecheck.error error 1.)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2b04ba76ed0866c315655cb31b892076ee42665a9a70a5c61f7cbb4fe8c258d"
+}

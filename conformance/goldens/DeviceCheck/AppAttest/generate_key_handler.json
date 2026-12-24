@@ -1,0 +1,73 @@
+{
+  "probe": "DeviceCheck/AppAttest/generate_key_handler",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "insideCall",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mainThread",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "errorIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error.answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error.returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error.type",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "error.isDCError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error.domain",
+      "kind": "value",
+      "value": "com.apple.devicecheck.error"
+    },
+    {
+      "key": "error.code",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "error.userInfoKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error.description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (com.apple.devicecheck.error error 1.)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "505d1ea1116b24db9addde866a8cafc9d7d21c140609b4275946bdec5daa2b4f"
+}

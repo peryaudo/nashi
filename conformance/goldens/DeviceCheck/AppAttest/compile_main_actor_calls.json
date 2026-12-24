@@ -1,0 +1,13 @@
+{
+  "probe": "DeviceCheck/AppAttest/compile_main_actor_calls",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24a8994979b1fe447f74a8bc1120ea13fc37e89499a7e2d64bde8328dbba456e"
+}

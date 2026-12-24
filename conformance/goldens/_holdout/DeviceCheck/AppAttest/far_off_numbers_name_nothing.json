@@ -1,0 +1,33 @@
+{
+  "probe": "DeviceCheck/AppAttest/far_off_numbers_name_nothing",
+  "records": [
+    {
+      "key": "fromMinus9223372036854775808",
+      "kind": "value",
+      "value": -9223372036854775808
+    },
+    {
+      "key": "fromMinus100",
+      "kind": "value",
+      "value": -100
+    },
+    {
+      "key": "from7",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "from1000",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "from9223372036854775807",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a3084f0ce958bb630731b67402dd296c2a10b28f5f11b9c4477061c629e085f"
+}

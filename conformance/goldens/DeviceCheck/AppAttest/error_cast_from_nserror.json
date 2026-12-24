@@ -1,0 +1,33 @@
+{
+  "probe": "DeviceCheck/AppAttest/error_cast_from_nserror",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "castCode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unknownCast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknownCode",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "foreignCast",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e9f03141dc7ef4305057dbda21e1c50c491cc46d28128761f6af1ff75c8c276"
+}

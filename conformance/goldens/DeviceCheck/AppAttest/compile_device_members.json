@@ -1,0 +1,13 @@
+{
+  "probe": "DeviceCheck/AppAttest/compile_device_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03603113b1b8877fe39b4555b93890d3d671184ece55f2dcf60e903bed0463bb"
+}

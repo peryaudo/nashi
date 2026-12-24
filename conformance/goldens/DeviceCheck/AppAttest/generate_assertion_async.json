@@ -1,0 +1,88 @@
+{
+  "probe": "DeviceCheck/AppAttest/generate_assertion_async",
+  "records": [
+    {
+      "key": "empty.answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.type",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "empty.isDCError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.domain",
+      "kind": "value",
+      "value": "com.apple.devicecheck.error"
+    },
+    {
+      "key": "empty.code",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "empty.userInfoKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (com.apple.devicecheck.error error 1.)"
+    },
+    {
+      "key": "unknown.answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknown.returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknown.type",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "unknown.isDCError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknown.domain",
+      "kind": "value",
+      "value": "com.apple.devicecheck.error"
+    },
+    {
+      "key": "unknown.code",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unknown.userInfoKeys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unknown.description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (com.apple.devicecheck.error error 1.)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d066696a42741bb102c36e0b24e194e327252cc2a605da19f726dbc71024c2c"
+}

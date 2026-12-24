@@ -1,0 +1,28 @@
+{
+  "probe": "DeviceCheck/AppAttest/error_code_numbers",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "com.apple.devicecheck.error"
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "com.apple.devicecheck.error"
+    },
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    },
+    {
+      "key": "accessors",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab503a70e2461bb55fd65f165036d22f9e16e5c5eab5132e0d292062c8bad2f4"
+}

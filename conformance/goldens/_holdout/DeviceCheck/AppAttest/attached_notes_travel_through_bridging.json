@@ -1,0 +1,48 @@
+{
+  "probe": "DeviceCheck/AppAttest/attached_notes_travel_through_bridging",
+  "records": [
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "userInfoKeys",
+      "kind": "value",
+      "value": ["attempt", "where"]
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "com.apple.devicecheck.error"
+    },
+    {
+      "key": "bridgedCode",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bridgedUserInfoKeys",
+      "kind": "value",
+      "value": ["attempt", "where"]
+    },
+    {
+      "key": "attempt",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "backCode",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "backEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94c232cfec3bdd389e4899887ceb02c3a4ac2ac25160acde52392322f9479849"
+}

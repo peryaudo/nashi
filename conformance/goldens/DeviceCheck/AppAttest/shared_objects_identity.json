@@ -1,0 +1,18 @@
+{
+  "probe": "DeviceCheck/AppAttest/shared_objects_identity",
+  "records": [
+    {
+      "key": "serviceIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceIdentical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0496fc41ab278373426be897fc52be322bdb8a5c3eb5f731d8f3940a37c0a08"
+}
