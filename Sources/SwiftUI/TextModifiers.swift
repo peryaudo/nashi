@@ -143,10 +143,12 @@ public protocol TextSelectability {
 }
 
 public struct EnabledTextSelectability: TextSelectability {
+    // docs/spec/SwiftUI/TextModifiers.md, V1.
     public static var allowsSelection: Bool { true }
 }
 
 public struct DisabledTextSelectability: TextSelectability {
+    // docs/spec/SwiftUI/TextModifiers.md, V1.
     public static var allowsSelection: Bool { false }
 }
 
