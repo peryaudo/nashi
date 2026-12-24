@@ -98,7 +98,8 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
 - L2. 0 and -1 show one line (`line_limit_zero_and_negative`).
 - L3. The inner setting wins. The environment's `lineLimit` holds the upper bound as written, also 0 and -2: `nil` for `a...`, `b` for `...b`,
   `a...b` and either `reservesSpace` form (`line_limit_environment_value`, `environment_written_values`). The lower bound is kept apart: an inner plain
-  limit leaves an outer lower bound standing (`line_limit_inner_wins`, `line_limit_range_order`).
+  limit leaves an outer lower bound standing (`line_limit_inner_wins`, `line_limit_range_order`). A limit below that bound shows the limit's lines and reserves the bound's
+  height (`line_limit_range_order`).
 - L4-L5. A lower bound, and `reservesSpace: true`, give a non-empty text the height of that many lines, top aligned; the baselines are those of the
   lines shown; an empty string keeps its 14 points (`line_limit_from_bound`, `line_limit_reserves_space`, `line_limit_reserved_baselines`,
   `line_limit_range_empty_string`).
@@ -119,7 +120,8 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
   beside the ellipsis and the end what is left (`truncation_*_single_word`, `truncation_word_or_character`). The kept characters keep their kerning
   with what followed them (`tightening_slightly_narrow`).
 - T4-T5. A proposed height shows the lines it holds, at least one; a width below the ellipsis clips to the width; lines left out add an ellipsis
-  to the last one shown also when it fits (`truncation_offered_height`, `truncation_narrow_widths`, `truncation_explicit_breaks`).
+  to the last one shown under `tail` also when it fits, while `head` and `middle` leave a fitting one as it is (`truncation_offered_height`,
+  `truncation_narrow_widths`, `truncation_explicit_breaks`).
 
 ### Scaling
 
@@ -159,13 +161,6 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
 - V1. Selectability changes no frame and no view below the hosting view; `allowsSelection` is true for the enabled and false for the disabled type
   (`selection_*`).
 - E1. The defaults are `nil`, 0, 1, `tail` and `nil` (`environment_default_values`).
-
-## Asked, not yet recorded
-
-- A limit below an outer lower bound on a text with more lines than the limit: the target shows the limit's lines and reserves the lower bound's
-  height. `line_limit_range_order` reads the first and last baselines and the height under `lineLimit(1).lineLimit(3...)`.
-- Head and middle truncation where the shown paragraph fits and only later ones are left out: the target puts the ellipsis before the text under
-  `head` and after it under `middle`. `truncation_explicit_breaks` reads the width under each mode beside candidate strings.
 
 ## Not probed
 

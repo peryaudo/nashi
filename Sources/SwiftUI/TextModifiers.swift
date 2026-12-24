@@ -268,8 +268,9 @@ extension Text {
     }
 }
 
-/// Ends or starts `rest`, what is left of a paragraph, with an ellipsis so that it fits `limit`.
-/// Text that fits with an ellipsis after it is left whole, but under `head` gets it in front.
+/// The last line shown where lines are left out: `rest`, what is left of its paragraph, cut to fit
+/// `limit` with an ellipsis. Under `head` and `middle` a rest that fits gets none
+/// (SwiftUI/TextModifiers/truncation_explicit_breaks).
 @MainActor internal func truncatedLine(_ rest: Substring, mode: Text.TruncationMode, limit: CGFloat,
                                        width: (String) -> CGFloat) -> (String, CGFloat) {
     func measured(_ line: String) -> (String, CGFloat) { (line, width(line)) }
@@ -280,6 +281,10 @@ extension Text {
         return kept
     }
     func suffix(_ count: Int) -> Substring { rest.suffix(count).drop(while: \.isWhitespace) }
+    if mode != .tail {
+        let whole = measured(String(trimmedEnd(rest)))
+        if whole.1 <= limit { return whole }
+    }
     switch mode {
     case .tail:
         return truncatedTail(rest, limit: limit, width: width)
@@ -287,8 +292,6 @@ extension Text {
         let count = longest(rest.count) { width(ellipsis + suffix($0)) <= limit }
         return measured(ellipsis + suffix(count))
     case .middle:
-        let whole = trimmedEnd(rest) + ellipsis
-        if width(String(whole)) <= limit { return measured(String(whole)) }
         // The front takes what fits half the room beside the ellipsis, the end what is left
         // (SwiftUI/TextModifiers/truncation_middle_single_word).
         let half = (limit - width(ellipsis)) / 2
