@@ -39,7 +39,7 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
         if environment.layoutDirection == .rightToLeft { path = path.mirrored(width: width) }
         engine.drawShape(path, paint: paint, at: rect.origin)
         return [:]
-    })
+    }).textless()
 }
 
 /// A shape without a fill or a stroke takes the foreground color (Shapes D13), which in the label of

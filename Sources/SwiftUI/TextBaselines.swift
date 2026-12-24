@@ -4,6 +4,7 @@
 
 import Foundation
 import UIKit
+internal import NashiRuntime
 
 internal enum TextBaseline: UInt8, Sendable { case unaligned, first, last }
 
@@ -39,12 +40,6 @@ internal struct TextBaselines {
     subscript(_ baseline: TextBaseline) -> CGFloat { baseline == .first ? first : last }
 }
 
-/// The distance from one line's top to the next: a text style's system font adds the style's leading
-/// (SwiftUI/SystemFont/fonts_heights_of_explicit_lines); a named font's leading does not count.
-internal func lineStep(_ font: UIFont) -> CGFloat {
-    font.fontName.hasPrefix("NashiSystem") ? font.lineHeight + font.leading : font.lineHeight
-}
-
 extension ViewLayout {
     /// This layout with the baselines of `inner`, placed in the frame it gives a size.
     func withBaselines(of inner: ViewLayout, frame: (@MainActor (CGSize) -> CGRect)? = nil) -> ViewLayout {
@@ -57,24 +52,24 @@ extension ViewLayout {
         return result
     }
 
+    /// This layout as a view that shows no text, which a baseline alignment places by its bottom. A layout
+    /// without `baselines` at all is one whose text, if any, Nashi does not know.
+    func textless() -> ViewLayout {
+        var result = self
+        result.baselines = { _ in nil }
+        return result
+    }
+
     /// The tops that bring the chosen baselines of views of these sizes together, and the height they take.
     static func alignedTops(_ children: [ViewLayout], sizes: [CGSize], by baseline: TextBaseline) -> (tops: [CGFloat], height: CGFloat) {
-        let guides = zip(children, sizes).map { child, size in child.baselines?(size)?[baseline] ?? size.height }
+        let guides = zip(children, sizes).map { child, size in
+            guard let baselines = child.baselines else {
+                nashiUnimplemented(baseline == .first ? "VerticalAlignment.firstTextBaseline" : "VerticalAlignment.lastTextBaseline")
+            }
+            return baselines(size)?[baseline] ?? size.height
+        }
         let lowest = guides.max() ?? 0
         let tops = guides.map { lowest - $0 }
         return (tops, zip(tops, sizes).map { $0 + $1.height }.max() ?? 0)
-    }
-}
-
-/// The last line of a text that lines are cut from: the rest of its paragraph from the line's start,
-/// cut at any character to end in an ellipsis within `limit`
-/// (SwiftUI/CustomFonts/wrapped_text_cut_by_height).
-@MainActor internal func truncatedTail(_ line: String, limit: CGFloat, width: (String) -> CGFloat) -> String {
-    var kept = Substring(line)
-    while true {
-        while kept.last?.isWhitespace == true { kept.removeLast() }
-        let truncated = kept + "\u{2026}"
-        if kept.isEmpty || width(String(truncated)) <= limit { return String(truncated) }
-        kept.removeLast()
     }
 }

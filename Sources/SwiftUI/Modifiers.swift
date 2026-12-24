@@ -511,7 +511,7 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
             // Only `Button` tints the shapes of its label; a navigation link does not.
             let button = tintsShapes ? BarButton(isText: Content.self == Text.self, isImage: child.isImage) : nil
             if child.count == 0 {
-                return ViewLayout(barButton: button, count: 1, sizing: { _ in .zero }, zeroSpacingEdges: .all)
+                return ViewLayout(barButton: button, count: 1, sizing: { _ in .zero }, zeroSpacingEdges: .all).textless()
             }
             child.barButton = button
             child.count = 1

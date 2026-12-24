@@ -57,12 +57,6 @@ extension Text {
         layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction).size
     }
 
-    @MainActor internal static func baselines(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
-                                              alignment: TextAlignment, direction: LayoutDirection) -> TextBaselines? {
-        let lines = layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction).lines
-        return TextBaselines(lines: lines.count, font: font, scale: UIScreen.main.scale)
-    }
-
     // A named face falls back to the system font's Latin face, then both to its cascade.
     private static func runs(_ text: String, font: UIFont, face: FontFace) -> [(face: FontFace, text: String)]? {
         let bold = font.fontDescriptor.symbolicTraits.contains(.traitBold)
@@ -72,7 +66,7 @@ extension Text {
         }
     }
 
-    @MainActor private static func layout(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
+    @MainActor static func layout(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
                                           alignment: TextAlignment, direction: LayoutDirection) -> (size: CGSize, lines: [(String, CGRect)]) {
         let scale = UIScreen.main.scale
         func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
@@ -140,27 +134,15 @@ extension Text {
             }
             for part in wrapped { append(String(part), rest: line[part.startIndex...]) }
         }
-        let lineHeight = font.lineHeight, step = lineStep(font)
-        guard lineHeight.isFinite, lineHeight > 0, step.isFinite, step > 0 else { return (.zero, []) }
-        let count: Int
-        if proposal.height.isFinite {
-            let further = min(CGFloat(widths.count), max(0, (proposal.height - lineHeight) / step))
-            count = min(widths.count, 1 + Int(further))
-        } else {
-            count = widths.count
-        }
-        let truncated = count < widths.count
-        if truncated {
-            lines[count - 1] = truncatedTail(String(rests[count - 1]), limit: limit, width: width)
-            widths[count - 1] = (width(lines[count - 1]), width(lines[count - 1]))
-        }
-        let frames = alignedLineFrames(Array(widths.prefix(count)), lineHeight: step,
+        guard let stack = TextLineStack(font: font) else { return (.zero, []) }
+        let count = stack.count(of: widths.count, in: proposal.height)
+        let truncated = cutLastLine(of: count, lines: &lines, widths: &widths, rests: rests, limit: limit, width: width)
+        let frames = alignedLineFrames(Array(widths.prefix(count)), lineHeight: stack.step,
                                        alignment: alignment, direction: direction)
-            .map { CGRect(x: $0.minX, y: rounded($0.minY), width: $0.width, height: rounded(lineHeight)) }
-        var boundsWidth = frames.map(\.maxX).max() ?? 0
+            .map { CGRect(x: $0.minX, y: rounded($0.minY), width: $0.width, height: rounded(stack.lineHeight)) }
         // A breaking space does not take a cut text past its proposal.
-        if truncated { boundsWidth = min(boundsWidth, limit) }
-        return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(CGFloat(count - 1) * step + lineHeight)), Array(zip(lines, frames)))
+        let boundsWidth = min(frames.map(\.maxX).max() ?? 0, truncated ? limit : .greatestFiniteMagnitude)
+        return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(stack.height(of: count))), Array(zip(lines, frames)))
     }
 
     @MainActor internal static func image(_ text: String, font: UIFont, face: FontFace, rect: CGRect,

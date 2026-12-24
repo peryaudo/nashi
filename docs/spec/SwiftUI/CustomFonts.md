@@ -171,6 +171,8 @@ System font
 - Italic faces of a custom family; `fontWeight(_:)` after `bold(false)` on a `Text` (Nashi: the weight applies).
 - A scaled size that rounds to zero; zero, negative and non-finite sizes (`custom(_:size:)` and `relativeTo:` trap,
   as `system(size:)` does).
+- The baselines of controls, lists and hosted UIKit views: the text and field, toggle or picker of an `HStack`
+  aligned by each baseline, frames recorded. Nashi traps rather than take them for views without text (D11).
 - The leading of a text style whose font takes another weight (Nashi keeps the style's).
 - Baselines of the further lines of a text style (Nashi: O10 with the step of O16).
 

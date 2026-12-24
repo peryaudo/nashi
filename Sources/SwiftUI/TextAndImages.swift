@@ -51,6 +51,6 @@ extension Image: LayoutView {
         }, draw: { rect, _ in
             engine.drawImage(rendered, in: rect, scheme: environment.colorScheme)
             return [:]
-        })
+        }).textless()
     }
 }

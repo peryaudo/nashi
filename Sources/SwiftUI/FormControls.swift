@@ -159,7 +159,7 @@ extension Divider: LayoutView {
             line.origin = CGPoint(x: (rect.minX * scale).rounded() / scale, y: (rect.minY * scale).rounded() / scale)
             engine.drawColor(UIColor(red: 84.0 / 255, green: 84.0 / 255, blue: 88.0 / 255, alpha: 0.6), in: line)
             return [:]
-        })
+        }).textless()
     }
 }
 

@@ -50,7 +50,7 @@ extension Spacer: LayoutView {
                 !dimension.isNaN && dimension != .greatestFiniteMagnitude ? max(minimum, dimension) : minimum
             }
             return CGSize(width: axis == false ? 0 : length(offer.width), height: axis == true ? 0 : length(offer.height))
-        }, spacer: true, zeroSpacingEdges: .all)
+        }, spacer: true, zeroSpacingEdges: .all).textless()
     }
 }
 
@@ -100,10 +100,7 @@ internal enum dividerAxis {
             let measured = (primary.isEmpty ? children : primary).map { $0.size(offer) }
             let size = CGSize(width: measured.map(\.width).max() ?? 0, height: measured.map(\.height).max() ?? 0)
             let answers = children.map { $0.size(size) }
-            var height = size.height
-            if alignment.vertical.baseline != .unaligned {
-                height = ViewLayout.alignedTops(children, sizes: answers, by: alignment.vertical.baseline).height
-            }
+            let height = baselineHeight(children, sizes: answers, alignment: alignment) ?? size.height
             return (answers, children.map { _ in size }, CGSize(width: size.width, height: height))
         }
         func main(_ size: CGSize) -> CGFloat { axis ? size.width : size.height }
@@ -145,58 +142,27 @@ internal enum dividerAxis {
             result[index] = children[index].size(offers[index])
             remaining -= main(result[index])
         }
-        var breadth = result.map(cross).max() ?? 0
-        if axis, alignment.vertical.baseline != .unaligned {
-            breadth = ViewLayout.alignedTops(children, sizes: result, by: alignment.vertical.baseline).height
-        }
+        let breadth = (axis ? baselineHeight(children, sizes: result, alignment: alignment) : nil) ?? result.map(cross).max() ?? 0
         return (result, offers, make(result.map(main).reduce(gapTotal, +), breadth))
     }
     // A layered stack of one view asks what that view asks (FormControls memo, "Rows that contain text").
     let textSpacing = axis == true ? TextSpacing(row: children.compactMap(\.textSpacing),
                                                   onlyTexts: children.allSatisfy { $0.spacer || $0.textSpacing?.leading != nil })
         : axis == nil && children.count == 1 ? children[0].textSpacing : nil
-    func frames(in rect: CGRect, proposal: CGSize) -> ([CGRect], [CGSize]) {
+    func frames(_ answers: [CGSize], in rect: CGRect) -> [CGRect] {
+        stackFrames(children, sizes: answers, in: rect, axis: axis, alignment: alignment, environment: environment, gap: gap)
+    }
+    return ViewLayout(count: 1, sizing: { sizes($0).2 }, zeroSpacingEdges: zeroSpacingEdges, textSpacing: textSpacing, draw: { rect, proposal in
         var offer = rect.size
         if axis == true, proposal.height < offer.height { offer.height = proposal.height }
         if axis == false, proposal.width < offer.width { offer.width = proposal.width }
         let (answers, offers, _) = sizes(offer)
-        let baseline = axis == false ? .unaligned : alignment.vertical.baseline
-        let tops = baseline == .unaligned ? nil : ViewLayout.alignedTops(children, sizes: answers, by: baseline).tops
-        // The baselines place the views; the rest of the alignment places them across.
-        let across = tops == nil ? alignment : Alignment(horizontal: alignment.horizontal, vertical: .top)
-        let rtl = environment.layoutDirection == .rightToLeft
-        var offset: CGFloat = 0
-        let frames = children.indices.map { index in
-            let size = answers[index]
-            var childRect = placed(size, in: rect, alignment: across, environment: environment)
-            if let axis {
-                if axis { childRect.origin.x = rtl ? rect.maxX - offset - size.width : rect.minX + offset }
-                else { childRect.origin.y = rect.minY + offset }
-                offset += axis ? size.width : size.height
-                if index + 1 < children.count { offset += gap(after: index) }
-            }
-            if let tops { childRect.origin.y = rect.minY + tops[index] }
-            return childRect
-        }
-        return (frames, offers)
-    }
-    var layout = ViewLayout(count: 1, sizing: { sizes($0).2 }, zeroSpacingEdges: zeroSpacingEdges, textSpacing: textSpacing, draw: { rect, proposal in
-        let (frames, offers) = frames(in: rect, proposal: proposal)
         var preferences: Preferences = [:]
-        for index in children.indices {
-            merge(&preferences, children[index].render(in: frames[index], proposal: offers[index]))
+        for (index, frame) in frames(answers, in: rect).enumerated() {
+            merge(&preferences, children[index].render(in: frame, proposal: offers[index]))
         }
         return preferences
-    })
-    if children.contains(where: { $0.baselines != nil }) {
-        layout.baselines = { size in
-            let frames = frames(in: CGRect(origin: .zero, size: size), proposal: size).0
-            return TextBaselines.combined(zip(children, frames).compactMap { child, frame in
-                child.baselines?(frame.size)?.offset(by: frame.minY)
-            })
-        }
-    }
-    return layout
+    }).withStackBaselines(of: children) { frames(sizes($0).0, in: CGRect(origin: .zero, size: $0)) }
 }
 
 extension VStack: LayoutView {

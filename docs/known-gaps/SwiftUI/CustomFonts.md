@@ -29,6 +29,9 @@ Unless marked "declared", the name has no declaration on the target. "Declared" 
 ## Traps
 
 - A baseline alignment anywhere but in an `HStack` or `ZStack` (`frame(alignment:)`, `overlay`, `background`).
+- A stack aligned by a baseline that holds a view whose baselines Nashi does not know: controls (`Toggle`,
+  `Slider`, `Picker`), lists, navigation containers, `GeometryReader`, hosted UIKit views, gradients, and any
+  container of one of these. Text, shapes, colors, images, spacers and dividers are known.
 
 ## Added beside the item
 
@@ -58,5 +61,5 @@ What does not depend on the faces is observed apart, by `fonts_weights_agree_wit
 - The face shown for a name no font has ([Text](Text.md)).
 - Italic and bold-italic faces of a custom family: `conformance/fonts` has none.
 - Baselines through modifiers other than padding, frames, backgrounds and those that only draw or act.
-- Baselines of controls (`Button`, `Toggle`, `TextField`, `Label`), of lists and of hosted UIKit views.
+- Baselines of a `Button` (Nashi: those of its label).
 - Sizes that are zero, negative or not finite.

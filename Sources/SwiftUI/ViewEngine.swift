@@ -481,7 +481,7 @@ internal struct SafeArea {
                     self.colorLayers.append(layer)
                 }
                 return [:]
-            })
+            }).textless()
         }
         if let special = view as? any LayoutView {
             let discovering = isDiscoveringListRows
