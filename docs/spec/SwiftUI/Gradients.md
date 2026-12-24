@@ -1,0 +1,135 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/Gradients
+
+Spec memo for `LinearGradient` and `RadialGradient` with `Gradient`, its stops and `UnitPoint`, and for `AnyShapeStyle`, used as a fill, a foreground style, a
+background and a view. Shapes are in [Shapes](Shapes.md), and the painting itself in [CoreGraphics/Gradients](../CoreGraphics/Gradients.md). What is left out is in
+[the gaps file](../../known-gaps/SwiftUI/Gradients.md). No oracle golden is recorded for this area yet.
+
+## Scope
+
+What must match: the public values of the types; the frames of gradient views and of styled views; sampled pixels, within the tolerances of PROMPT.md §7.3.
+The bound is ordinary sizes and finite inputs, with at most 50 public probes. The gradients are drawn by the gradients of Core Graphics.
+The code is in `Sources/SwiftUI/Gradients.swift`; a shared file gets no more than a line that calls it.
+
+## Sources
+
+Fetched 2026-12-23, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`. S stands for
+`https://developer.apple.com/documentation/swiftui`.
+
+| Tag | Page |
+|---|---|
+| [LG] [LG.i] | S/lineargradient, and its `init(gradient:…)`, `init(colors:…)`, `init(stops:…)` |
+| [RG] [RG.i] | S/radialgradient, and its three initializers |
+| [G] [G.c] [G.s] | S/gradient, S/gradient/init(colors:), S/gradient/init(stops:) and S/gradient/stops |
+| [Stop] [loc] | S/gradient/stop with its `init(color:location:)` and `color`, S/gradient/stop/location |
+| [UP] [UP.m] | S/unitpoint, and the pages of `init()`, `init(x:y:)`, `x`, `y` and the ten named points |
+| [Any] | S/anyshapestyle, S/anyshapestyle/init(_:) |
+| [SS] | S/shapestyle |
+| [SS.lg] [SS.rg] | S/shapestyle/lineargradient(colors:startpoint:endpoint:) and (stops:…), S/shapestyle/radialgradient(colors:center:startradius:endradius:) and (stops:…) |
+| [body] [in] | S/shapestyle/body, S/shapestyle/in(_:) |
+| [fg] | S/view/foregroundstyle(_:) |
+| [AG] [CS] | S/anygradient, S/gradient/colorspace with `device` and `perceptual` |
+
+The pages describe a later SDK than the pinned oracle.
+
+## Documented behavior
+
+### Points
+
+- D1. A `UnitPoint` is a fraction of a view's width and height, measured from its origin: the point of a view of a size is (x · width, y · height). Components outside 0...1
+  give points outside the view [UP].
+- D2. The origin is at the top left, with y downward. In a right-to-left environment it is at the top right, with x leftward [UP] [UP.m].
+- D3. `init()` is the origin, as is `zero` [UP.m]. The named points are those of the alignments of the same names: the four corners, the middles of the four edges and the center
+  [UP] [UP.m]. So `topLeading` is (0, 0), `top` (0.5, 0), `trailing` (1, 0.5), `bottomTrailing` (1, 1), and the rest accordingly.
+
+### Gradient
+
+- D4. A gradient is an array of stops, each a color and a location [G] [Stop]. `stops` can be read and set [G.s]; `color` and `location` are variables [Stop].
+- D5. `init(colors:)` makes locations that space the colors evenly [G.c]. `init(stops:)` takes them as given [G.s].
+- D6. A location is in 0...1 [loc].
+
+### Linear and radial gradients
+
+- D7. A linear gradient applies its colors along the axis from the start point to the end point. The unit points are mapped into the bounding rectangle of each shape that is
+  filled with it [LG] [SS.lg].
+- D8. A radial gradient applies its colors by the distance from the center, scaled to fit between the start and end radius. The center is mapped into the bounding rectangle of
+  each filled shape [RG] [SS.rg]. The radii are lengths, not unit values [RG.i].
+- D9. `init(colors:…)` and `init(stops:…)` stand beside `init(gradient:…)` [LG.i] [RG.i].
+- D10. `ShapeStyle.linearGradient(colors:startPoint:endPoint:)`, `(stops:…)`, and the two `radialGradient` forms give a `LinearGradient` or a `RadialGradient` [SS.lg] [SS.rg].
+  These four have no default argument.
+- D11. Both types conform to `ShapeStyle` and `View` [LG] [RG]. As a view, such a style is a rectangle filled with it [body].
+
+### Using a style
+
+- D12. A style fills a shape (`fill`, `stroke`), is the foreground style of a view's text, shapes and template images, or is a background [SS] [fg].
+- D13. The innermost `foregroundStyle` decides the foreground. A hierarchical style such as `.primary` sets no style of its own; it modifies the innermost one around it [fg].
+- D14. `background(_:ignoresSafeAreaEdges:)` takes a `ShapeStyle`, with all edges ignored by default. A gradient is also a `View`; the form `background(_:alignment:)` for a view
+  is disfavored among the declarations here, so `.background(gradient)` uses the style form.
+
+### AnyShapeStyle
+
+- D15. `AnyShapeStyle(style)` erases the type of a style [Any].
+
+## Unspecified: confirm with a probe
+
+Probes use colors made from a `UIColor`, `Color.black`, `Color.white` or `Color.clear`: the other color names stop on the target ([gaps](../../known-gaps/SwiftUI/Gradients.md)).
+Each point names the inputs that tell the answers apart.
+
+Values
+- U1. The stored locations of `Gradient(colors:)` for zero, one, two, three and four colors (for one color 0, 0.5 or 1; for n colors i/(n−1) or another even spacing).
+- U2. Whether `Gradient(stops:)` keeps unordered, repeated and out-of-range locations as given, or sorts or clamps them: read `stops` of [1.5 red, −0.5 blue, 0.5 green].
+- U3. Equality of `UnitPoint`, `Gradient.Stop` and `Gradient`: field by field, or with order or normalization of stops (equal stops in another order; `Gradient(colors:)`
+  against the same stops written out). Hashes of equal values.
+- U4. The values of the ten named points and of `init()` (D3 by geometry; record all of them), and `x` and `y` after assignment.
+
+Color along the ramp
+- U5. The space of interpolation: device (encoded sRGB, as `CGGradient` with device or sRGB colors) or perceptual [CS]. Sample the middle and quarters of black to white, and of
+  saturated red to green.
+- U6. Alpha: opaque red to clear blue at the middle over white. Premultiplied interpolation gives no blue; separate interpolation gives some.
+- U7. Past the two ends (start and end points inside the shape): the end colors continue, or the area stays clear. Both sides, for linear and radial.
+- U8. Stops at one color only, one stop off 0 or 1 (e.g. single stop at 0.3), and an empty array: solid paint, nothing, or the process ends.
+- U9. Stops unordered, coincident (hard edge and which color at the tie) and outside 0...1: as `CGGradient` draws them (CoreGraphics/Gradients U3–U5: nil, sorted), or another rule.
+- U10. Whether samples equal those of `drawLinearGradient` and `drawRadialGradient` of Core Graphics at the same pixel positions, including its quantization of the ramp
+  (CoreGraphics/Gradients U15) and any dithering: a long ramp, samples every few pixels.
+- U11. Dynamic `UIColor` stops: resolved by the color scheme of the styled view's environment, after a change too.
+
+Geometry
+- U12. Diagonal axis on a non-square rectangle (200 by 50, `topLeading` to `bottomTrailing`): lines of one color are perpendicular to the axis in points, or follow the
+  unit square. In the second case the other two corners have the color of 0.5.
+- U13. A radial gradient on a non-square rectangle: circles or ellipses; the radii in points (D8) or scaled.
+- U14. Degenerate geometry: equal start and end points; `startRadius` equal to, or greater than, `endRadius`; `startRadius` > 0 (inside: the first color or clear).
+- U15. Which rectangle is "bounding" (D7): the frame or the path's bounds, for a custom shape whose path covers half its frame and one whose path reaches past it.
+- U16. With `stroke`: the rectangle of the path or that of the stroked outline; a stroke of width 20 on a rectangle.
+- U17. Whether the rectangle is rounded to pixels for a fractional frame.
+- U18. Right to left: whether the gradient mirrors (start `leading`, end `trailing`; also a radial center at `leading`), under `fill` and as a view.
+- U19. Unit points outside 0...1.
+
+Views and layout
+- U20. A gradient view's size in a proposal, in a stack with spacing, in a fixed frame, with an unbounded proposal, and its snapshot (the host's subviews and layers), compared
+  with a `Color`.
+- U21. A gradient view at the root, and `.background(gradient)` at the edge of the safe area: whether it paints into the safe area, and whether the gradient then maps to the
+  extended rectangle or to the frame; the same with `ignoresSafeAreaEdges: []`.
+
+Styles
+- U22. `foregroundStyle(gradient)` on a stack of two shapes: each shape maps the gradient into its own rectangle, or all share one.
+- U23. A gradient foreground on `Text` (one and two lines): the rectangle mapped (the frame of the text, a line, a glyph). Use large heavy glyphs and a hard-edged stop so that
+  samples inside strokes tell the answers apart. Likewise `Text.foregroundStyle(gradient)`.
+- U24. Over a gradient foreground: `.foregroundStyle(.primary)` inside it (keeps the gradient, D13), and an inner color (replaces it).
+- U25. A gradient foreground in the label of an enabled and a disabled button, and on an unfilled shape there (the gradient or the tint).
+- U26. `AnyShapeStyle` of a color, of a gradient, of `.primary` and of another `AnyShapeStyle`, as fill, stroke, foreground and background: the same pixels as the wrapped style;
+  whether a `.primary` inside it still follows the outer foreground style.
+- U27. Updates: a state change of the colors, stops, points, radii or of which style an `AnyShapeStyle` holds draws anew; the `body` counts for equal and changed input.
+
+## How to observe
+
+As the `pixels_*` probes of [Shapes](Shapes.md): mount in a hosting controller in a window, take global frames by preferences, draw the hosting view with `drawHierarchy` into an
+sRGB bitmap of one pixel per point, and record samples as `.sample` at offsets from measured frames, away from painted edges and from hard color steps.
+
+## Declarations
+
+- `api-docs/SwiftUI.json`: `LinearGradient`, `RadialGradient`, `Gradient.Stop` and `AnyShapeStyle` are whole under `SwiftUI/Gradients`. `UnitPoint` and `Gradient` are not whole
+  and are under `SwiftUI/UnitPoint` and `SwiftUI/Gradient`. The four static members are under `SwiftUI/Color`, where `ShapeStyle` is.
+- `body` of the two gradient views is declared with `Never`, as `Color`'s is. The documented body type [body] has no public name.
+- The entries name these compile probes: `compile_unit_point_members`, `compile_gradient_members`, `compile_gradient_stop_members`, `compile_linear_gradient_members`,
+  `compile_radial_gradient_members`, `compile_any_shape_style_members`, `compile_equality_members`, and `compile_conformances_<Type>` for `UnitPoint`, `Gradient`,
+  `Gradient_Stop`, `LinearGradient`, `RadialGradient` and `AnyShapeStyle`.

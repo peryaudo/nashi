@@ -17444,6 +17444,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/gradient",
       "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_gradient_members",
       "membersTranscribed": false
     },
     {
@@ -21209,6 +21210,1287 @@
       "url": "https://developer.apple.com/documentation/swiftui/alignment/trailinglasttextbaseline",
       "area": "SwiftUI/Alignment",
       "compileProbe": "SwiftUI/CustomFonts/compile_baseline_alignment_members"
+    },
+    {
+      "name": "UnitPoint",
+      "kind": "struct",
+      "declaration": "@frozen struct UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UnitPoint:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UnitPoint : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_UnitPoint"
+    },
+    {
+      "name": "UnitPoint:Copyable",
+      "kind": "conformance",
+      "declaration": "extension UnitPoint : Copyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_UnitPoint"
+    },
+    {
+      "name": "UnitPoint:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UnitPoint : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_UnitPoint"
+    },
+    {
+      "name": "UnitPoint:Escapable",
+      "kind": "conformance",
+      "declaration": "extension UnitPoint : Escapable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_UnitPoint"
+    },
+    {
+      "name": "UnitPoint:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UnitPoint : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_UnitPoint"
+    },
+    {
+      "name": "UnitPoint:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UnitPoint : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_UnitPoint"
+    },
+    {
+      "name": "UnitPoint:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UnitPoint : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_UnitPoint"
+    },
+    {
+      "name": "UnitPoint.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/init()",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.init(x:y:)",
+      "kind": "init",
+      "declaration": "init(x: CGFloat, y: CGFloat)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/init(x:y:)",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.x",
+      "kind": "property",
+      "declaration": "var x: CGFloat",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/x",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.y",
+      "kind": "property",
+      "declaration": "var y: CGFloat",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/y",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.zero",
+      "kind": "property",
+      "declaration": "static let zero: UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/zero",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.topLeading",
+      "kind": "property",
+      "declaration": "static let topLeading: UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/topleading",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.top",
+      "kind": "property",
+      "declaration": "static let top: UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/top",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.topTrailing",
+      "kind": "property",
+      "declaration": "static let topTrailing: UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/toptrailing",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.leading",
+      "kind": "property",
+      "declaration": "static let leading: UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/leading",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.center",
+      "kind": "property",
+      "declaration": "static let center: UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/center",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.trailing",
+      "kind": "property",
+      "declaration": "static let trailing: UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/trailing",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.bottomLeading",
+      "kind": "property",
+      "declaration": "static let bottomLeading: UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/bottomleading",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.bottom",
+      "kind": "property",
+      "declaration": "static let bottom: UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/bottom",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.bottomTrailing",
+      "kind": "property",
+      "declaration": "static let bottomTrailing: UnitPoint",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unitpoint/bottomtrailing",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_unit_point_members"
+    },
+    {
+      "name": "UnitPoint.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: UnitPoint, rhs: UnitPoint) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_equality_members",
+      "note": "The member has no page under the type; the page is that of the Equatable requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "UnitPoint.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "SwiftUI/UnitPoint",
+      "compileProbe": "SwiftUI/Gradients/compile_equality_members",
+      "note": "The member has no page under the type; the page is that of the Hashable requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "Gradient:Copyable",
+      "kind": "conformance",
+      "declaration": "extension Gradient : Copyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_Gradient"
+    },
+    {
+      "name": "Gradient:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Gradient : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_Gradient"
+    },
+    {
+      "name": "Gradient:Escapable",
+      "kind": "conformance",
+      "declaration": "extension Gradient : Escapable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_Gradient"
+    },
+    {
+      "name": "Gradient:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Gradient : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_Gradient"
+    },
+    {
+      "name": "Gradient:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Gradient : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_Gradient"
+    },
+    {
+      "name": "Gradient:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Gradient : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_Gradient"
+    },
+    {
+      "name": "Gradient.init(colors:)",
+      "kind": "init",
+      "declaration": "init(colors: [Color])",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/init(colors:)",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_gradient_members"
+    },
+    {
+      "name": "Gradient.init(stops:)",
+      "kind": "init",
+      "declaration": "init(stops: [Gradient.Stop])",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/init(stops:)",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_gradient_members"
+    },
+    {
+      "name": "Gradient.stops",
+      "kind": "property",
+      "declaration": "var stops: [Gradient.Stop]",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/stops",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_gradient_members"
+    },
+    {
+      "name": "Gradient.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Gradient, rhs: Gradient) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_equality_members",
+      "note": "The member has no page under the type; the page is that of the Equatable requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "Gradient.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "SwiftUI/Gradient",
+      "compileProbe": "SwiftUI/Gradients/compile_equality_members",
+      "note": "The member has no page under the type; the page is that of the Hashable requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "Gradient.Stop",
+      "kind": "struct",
+      "declaration": "@frozen struct Stop",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/stop",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_gradient_stop_members",
+      "membersTranscribed": true
+    },
+    {
+      "name": "Gradient.Stop:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Gradient.Stop : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/stop",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_Gradient_Stop"
+    },
+    {
+      "name": "Gradient.Stop:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Gradient.Stop : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/stop",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_Gradient_Stop"
+    },
+    {
+      "name": "Gradient.Stop:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Gradient.Stop : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/stop",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_Gradient_Stop"
+    },
+    {
+      "name": "Gradient.Stop:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Gradient.Stop : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/stop",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_Gradient_Stop"
+    },
+    {
+      "name": "Gradient.Stop.init(color:location:)",
+      "kind": "init",
+      "declaration": "init(color: Color, location: CGFloat)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/stop/init(color:location:)",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_gradient_stop_members"
+    },
+    {
+      "name": "Gradient.Stop.color",
+      "kind": "property",
+      "declaration": "var color: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/stop/color",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_gradient_stop_members"
+    },
+    {
+      "name": "Gradient.Stop.location",
+      "kind": "property",
+      "declaration": "var location: CGFloat",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/stop/location",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_gradient_stop_members"
+    },
+    {
+      "name": "Gradient.Stop.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Stop, rhs: Stop) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_equality_members",
+      "note": "The member has no page under the type; the page is that of the Equatable requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "Gradient.Stop.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_equality_members",
+      "note": "The member has no page under the type; the page is that of the Hashable requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "LinearGradient",
+      "kind": "struct",
+      "declaration": "@frozen nonisolated struct LinearGradient",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lineargradient",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_linear_gradient_members",
+      "membersTranscribed": true
+    },
+    {
+      "name": "LinearGradient:Sendable",
+      "kind": "conformance",
+      "declaration": "extension LinearGradient : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lineargradient",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_LinearGradient"
+    },
+    {
+      "name": "LinearGradient:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension LinearGradient : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lineargradient",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_LinearGradient"
+    },
+    {
+      "name": "LinearGradient:ShapeStyle",
+      "kind": "conformance",
+      "declaration": "extension LinearGradient : ShapeStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lineargradient",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_LinearGradient"
+    },
+    {
+      "name": "LinearGradient:View",
+      "kind": "conformance",
+      "declaration": "extension LinearGradient : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lineargradient",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_LinearGradient"
+    },
+    {
+      "name": "LinearGradient.init(gradient:startPoint:endPoint:)",
+      "kind": "init",
+      "declaration": "nonisolated init(gradient: Gradient, startPoint: UnitPoint, endPoint: UnitPoint)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lineargradient/init(gradient:startpoint:endpoint:)",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_linear_gradient_members"
+    },
+    {
+      "name": "LinearGradient.init(colors:startPoint:endPoint:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(colors: [Color], startPoint: UnitPoint, endPoint: UnitPoint)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lineargradient/init(colors:startpoint:endpoint:)",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_linear_gradient_members"
+    },
+    {
+      "name": "LinearGradient.init(stops:startPoint:endPoint:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(stops: [Gradient.Stop], startPoint: UnitPoint, endPoint: UnitPoint)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/lineargradient/init(stops:startpoint:endpoint:)",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_linear_gradient_members"
+    },
+    {
+      "name": "ShapeStyle.linearGradient(colors:startPoint:endPoint:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func linearGradient(colors: [Color], startPoint: UnitPoint, endPoint: UnitPoint) -> LinearGradient",
+      "where": "Self == LinearGradient",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shapestyle/lineargradient(colors:startpoint:endpoint:)",
+      "area": "SwiftUI/ShapeStyle",
+      "compileProbe": "SwiftUI/Gradients/compile_linear_gradient_members"
+    },
+    {
+      "name": "ShapeStyle.linearGradient(stops:startPoint:endPoint:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func linearGradient(stops: [Gradient.Stop], startPoint: UnitPoint, endPoint: UnitPoint) -> LinearGradient",
+      "where": "Self == LinearGradient",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shapestyle/lineargradient(stops:startpoint:endpoint:)",
+      "area": "SwiftUI/ShapeStyle",
+      "compileProbe": "SwiftUI/Gradients/compile_linear_gradient_members"
+    },
+    {
+      "name": "RadialGradient",
+      "kind": "struct",
+      "declaration": "@frozen nonisolated struct RadialGradient",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/radialgradient",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_radial_gradient_members",
+      "membersTranscribed": true
+    },
+    {
+      "name": "RadialGradient:Sendable",
+      "kind": "conformance",
+      "declaration": "extension RadialGradient : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/radialgradient",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_RadialGradient"
+    },
+    {
+      "name": "RadialGradient:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension RadialGradient : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/radialgradient",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_RadialGradient"
+    },
+    {
+      "name": "RadialGradient:ShapeStyle",
+      "kind": "conformance",
+      "declaration": "extension RadialGradient : ShapeStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/radialgradient",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_RadialGradient"
+    },
+    {
+      "name": "RadialGradient:View",
+      "kind": "conformance",
+      "declaration": "extension RadialGradient : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/radialgradient",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_RadialGradient"
+    },
+    {
+      "name": "RadialGradient.init(gradient:center:startRadius:endRadius:)",
+      "kind": "init",
+      "declaration": "nonisolated init(gradient: Gradient, center: UnitPoint, startRadius: CGFloat, endRadius: CGFloat)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/radialgradient/init(gradient:center:startradius:endradius:)",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_radial_gradient_members"
+    },
+    {
+      "name": "RadialGradient.init(colors:center:startRadius:endRadius:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(colors: [Color], center: UnitPoint, startRadius: CGFloat, endRadius: CGFloat)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/radialgradient/init(colors:center:startradius:endradius:)",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_radial_gradient_members"
+    },
+    {
+      "name": "RadialGradient.init(stops:center:startRadius:endRadius:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(stops: [Gradient.Stop], center: UnitPoint, startRadius: CGFloat, endRadius: CGFloat)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/radialgradient/init(stops:center:startradius:endradius:)",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_radial_gradient_members"
+    },
+    {
+      "name": "ShapeStyle.radialGradient(colors:center:startRadius:endRadius:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func radialGradient(colors: [Color], center: UnitPoint, startRadius: CGFloat, endRadius: CGFloat) -> RadialGradient",
+      "where": "Self == RadialGradient",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shapestyle/radialgradient(colors:center:startradius:endradius:)",
+      "area": "SwiftUI/ShapeStyle",
+      "compileProbe": "SwiftUI/Gradients/compile_radial_gradient_members"
+    },
+    {
+      "name": "ShapeStyle.radialGradient(stops:center:startRadius:endRadius:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func radialGradient(stops: [Gradient.Stop], center: UnitPoint, startRadius: CGFloat, endRadius: CGFloat) -> RadialGradient",
+      "where": "Self == RadialGradient",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shapestyle/radialgradient(stops:center:startradius:endradius:)",
+      "area": "SwiftUI/ShapeStyle",
+      "compileProbe": "SwiftUI/Gradients/compile_radial_gradient_members"
+    },
+    {
+      "name": "AnyShapeStyle",
+      "kind": "struct",
+      "declaration": "@frozen struct AnyShapeStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anyshapestyle",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_any_shape_style_members",
+      "membersTranscribed": true
+    },
+    {
+      "name": "AnyShapeStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AnyShapeStyle : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anyshapestyle",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_AnyShapeStyle"
+    },
+    {
+      "name": "AnyShapeStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension AnyShapeStyle : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anyshapestyle",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_AnyShapeStyle"
+    },
+    {
+      "name": "AnyShapeStyle:ShapeStyle",
+      "kind": "conformance",
+      "declaration": "extension AnyShapeStyle : ShapeStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anyshapestyle",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_conformances_AnyShapeStyle"
+    },
+    {
+      "name": "AnyShapeStyle.init(_:)",
+      "kind": "init",
+      "declaration": "init<S>(_ style: S) where S : ShapeStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anyshapestyle/init(_:)",
+      "area": "SwiftUI/Gradients",
+      "compileProbe": "SwiftUI/Gradients/compile_any_shape_style_members"
     }
   ]
 }
