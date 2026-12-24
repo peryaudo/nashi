@@ -1749,6 +1749,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Kept: ADR-0275, until the human answers; the question of moving a sealed probe to the public set, which is before the human and has no line.
 - Rejected: to let every dispute land (one about a crash, lost data or a wrong result in ordinary use has to stop); a refill now (14 items at work, load average about 70 on 32 cores).
 - Not verified: the grouping by cause is the planner's reading of the ends' reasons; that the two other disputes were of the same kind as that of `CoreText/Truncation`.
+- Amended 2026-12-23 (planner; `QuartzCore/LayerValueTypes`, stuck): the rule is applied to the contour of a `continuous` corner in a window drawing and to the edge pixels of a circular corner. Five public probes of the branch fail, four on the first and one on the second (the implementer's report, not repeated by me), after five rounds of denser recordings gave no rule. The branch's general curve stays and the probes are named gaps, so `SwiftUI/Sheet/drawn_mask_control` need not pass. Not decided here: whether a contour measured by the oracle may be held under `Sources/` as a table. The implementer's attempt to add one from a golden was refused by the automatic check, it touches PROMPT.md §2.3.1, and that reading is the human's; until the human allows it no item does it by another route. Not verified: how the difference shows on the screens of the human's app.
 
 ## ADR-0310 — A bar item that is no button has a shape too
 
