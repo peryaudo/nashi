@@ -20,6 +20,7 @@ extension NavigationLink: SingleListRow {}
 extension Text: SingleListRow {}
 extension Rectangle: SingleListRow {}
 extension Image: SingleListRow {}
+extension Label: SingleListRow {}
 extension Spacer: SingleListRow {}
 extension Divider: SingleListRow {}
 extension HStack: SingleListRow {}

@@ -40,6 +40,7 @@ extension Text: InitialInputRefresh {
 
 extension Image: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        if let symbol { return symbolLayout(symbol, engine: engine, environment: environment) }
         let image = resolvedImage(in: environment)
         let intrinsic = image.size
         let rendered = caps.map { image.resizableImage(withCapInsets: UIEdgeInsets(top: $0.top, left: $0.leading, bottom: $0.bottom, right: $0.trailing), resizingMode: mode == .stretch ? .stretch : .tile) } ?? image

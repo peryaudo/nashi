@@ -95,17 +95,39 @@ Not transcribed:
   symbol modifiers; `Image.renderingMode(_:)`.
 - Symbol image sets of the app's asset catalog.
 
-## Public probes waiting on other members
+## Public probes left failing
 
-Probes of `SwiftUI/SymbolImages` that name a member the target did not declare when they were
-written (2026-12-23). They stay unedited until the member is there.
+Waiting on members the target does not declare; they stay unedited until the member is there.
 
-- `first_baseline_tall_symbol`, `first_baseline_flat_symbol`, `last_baseline_large_symbol`:
-  `VerticalAlignment.firstTextBaseline` and `lastTextBaseline`.
-- `resizable_fixed_size`: `View.fixedSize()`.
+- `first_baseline_tall_symbol`, `first_baseline_flat_symbol`, `last_baseline_large_symbol`,
+  `label_first_baseline_row`: `VerticalAlignment.firstTextBaseline` and `lastTextBaseline`.
+- `resizable_fixed_size`: `View.fixedSize()`, and the natural size below.
 - `font_view_weight_modifier`: `View.fontWeight(_:)` and `View.bold()`.
 - `accessibility_symbol_images`: the accessibility members of `NSObject`, through which elements
   that are not views are read.
+
+Waiting on recordings:
+
+- `resizable_aspect_fit`, `resizable_aspect_fill`: the natural size of a resizable symbol, which
+  is one datum per name and configuration and is recorded for no name of the table.
+- `font_bold_modifiers`, `font_system_weights`, `image_scale_with_font`,
+  `size_category_small_category`: point sizes outside the closed domain of `UIKit/SymbolLookup`
+  (under another weight or scale), which the size approximation misses by one to five pixels.
+
+Waiting on a name of the table:
+
+- `color_resizable_foreground`: `square.fill`, which `SystemIconTable` lacks and whose size no
+  recording holds.
+
+Waiting on other areas:
+
+- `label_color_foreground`, `label_color_plain_dark`, `label_color_secondary`: the width of
+  "MMMMMM" in the system font at 34 points is 2 points short (`SwiftUI/SystemFont`).
+- `label_wrapping_title`: a wrapped text in a custom face is higher and wider than recorded
+  (`SwiftUI/Text`).
+- `label_title_key_against_string`: `Text` of a localized key shows its Markdown literally.
+- `label_in_toolbar_item`: the global position of a navigation bar item's content
+  (`SwiftUI/NavigationStack`); its size agrees.
 
 ## Drawing
 

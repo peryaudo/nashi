@@ -7,8 +7,9 @@ The names, the icons and the per-name sizes are those of
 [UIKit/SymbolLookup](../UIKit/SymbolLookup.md) (ADR-0299, ADR-0302). What is left out is in
 [the gaps file](../../known-gaps/SwiftUI/Image.md).
 
-State (2026-12-23): written from documentation. The oracle has not run for this area, so nothing
-below "Unspecified" records an observation of SwiftUI.
+State (2026-12-23): the oracle has recorded the area's probes. Documented behavior is followed by
+the recorded answers, then what is still not probed. Golden ids are those of
+`conformance/goldens/SwiftUI/SymbolImages/<id>.json`.
 
 ## Sources
 
@@ -66,57 +67,66 @@ Read 2026-12-23 on developer.apple.com, at most one page per second, in their JS
   that no recording knows traps. So the probe of "a name Apple does not have" has to use one of
   the former.
 
-## Sizes: what must be recorded whole
+## Recorded answers
 
-A symbol's size is one datum per name, configuration and no rule of the icon. `UIKit/SymbolLookup`
-records that domain whole for UIKit. SwiftUI may take that data as it is (U1, U2), in which case
-this area records only which configuration SwiftUI asks for; if instead its frames differ from
-UIKit's sizes by amounts that no rule gives from them, the frames have to be recorded for every
-name of `SystemIconTable` under each configuration in scope.
+"UIKit size" is that of `UIImage(systemName:withConfiguration:)` in `UIKit/SymbolLookup`.
 
-## Unspecified: confirm with a probe
+- U1. A plain symbol's frame is the UIKit size with the left and right alignment rect insets taken
+  off the width; the height keeps the top and bottom insets (`plain_frames_against_uikit`,
+  `table_frames_00` to `_09` for every name of the table). A larger or smaller proposal does not
+  change it (`frame_under_small_and_large_offers`).
+- U2. The size is that of the font's point size and weight: text styles, `.system(size:weight:)`
+  and `font(nil)` (body) (`font_text_styles_wide`, `_tall`, `font_on_container`,
+  `font_nil_and_inner_over_outer`); a custom face gives its point size at regular weight
+  (`font_custom_face`). `Font.bold()` and `weight(_:)` change it (`font_bold_modifiers`).
+  `View.fontWeight(_:)` and `View.bold()` do too (`font_view_weight_modifier`; not declared).
+- U3. The default image scale is medium, the innermost setting wins and a bitmap ignores it
+  (`environment_image_scale_default`, `_modifier`, `image_scale_cases_wide`,
+  `image_scale_inner_over_outer`, `image_scale_on_bitmap`).
+- U4. A text style follows the size category and `.system(size:)` does not
+  (`size_category_small_category`, `size_category_accessibility_category`).
+- U6. A stack puts 0 points above and below a symbol and 8 beside it
+  (`vstack_spacing_symbol_text`, `stack_spacing_two_symbols`, `hstack_spacing_symbol_text`,
+  `hstack_spacing_text_symbol`).
+- U7. A plain symbol has the label color of the scheme; a foreground color applies, the innermost
+  first; `.secondary` under red is red at half its opacity; in an enabled button the symbol has the
+  tint and in a disabled one the tertiary label color; `tint` alone changes nothing (`color_*`).
+- U8. A resizable symbol takes the size offered in both dimensions, with cap insets and `tile`
+  too, and `font` or `imageScale` do not change that (`resizable_fixed_frame`,
+  `resizable_cap_insets_and_tile`, `resizable_font_and_scale_in_frame`). Its natural size is
+  smaller than the plain one by an amount that differs between names (`resizable_aspect_fit`,
+  `_fill`, `resizable_fixed_size`).
+- U9. A name UIKit answers nil for is a view of no size that a stack still spaces as a child; a
+  resizable one takes the offer; a label keeps the 8 points before its title (`absent_name_*`).
+- U10. A label is the icon, 8 points and the title, with no reserved icon width; the title is
+  offered the rest of the width; it is as high as the title and what the icon stands out above it
+  (`label_parts_frames`, `label_icon_widths`, `label_font_sizes`, `label_image_scale`,
+  `label_wrapping_title`). Its vertical spacing is the title's (`label_default_stack_spacing`,
+  `label_vstack_default_spacing`).
+- U11. In a list row the title starts 40 points after the icon's column begins, the label is as
+  high as its title and the icon has the accent color (`label_in_list_row`). A navigation bar item
+  shows the icon alone at the large scale (`label_in_toolbar_item`).
+- U12. The three title forms give the same frames; a literal is a key, whose Markdown is applied,
+  and a `String` is verbatim (`label_title_forms`, `label_title_key_against_string`).
+- U13. None of the views of `accessibility_symbol_images` gave an element.
+- U14. Symbol images are equal when name and variable value agree and both are resizable or not;
+  one never equals `Image(uiImage:)` (`image_equality`).
+- U15. `variableValue` does not change the frame (`variable_value_frames`).
 
-Frames are global frames of the view. "UIKit size" is that of `UIImage(systemName:withConfiguration:)`
-in `UIKit/SymbolLookup`, with its alignment rect insets. Use names whose width and height and
-whose top and bottom insets differ (for example wide, tall and flat symbols), so that the answers
-can be told apart.
+## Nashi's choices beyond the recordings
 
-- U1. Frame of a plain `Image(systemName:)`: the UIKit size, the size less the alignment insets,
-  a box of the text line height, or another; and whether it follows the proposal (in a small and
-  in a large frame).
-- U2. Effect of `font`: each text style, `.system(size:)` with and without weight, a custom font,
-  `font(nil)`. Does the frame equal the UIKit size of the text-style configuration, or of the point
-  size and weight, or neither; does `Font.weight`, `bold()` or `fontWeight` count.
-- U3. Default `imageScale`: medium or large (compare plain frames with the three explicit ones and
-  read `EnvironmentValues.imageScale`); inner against outer `imageScale`; its effect on a bitmap
-  image.
-- U4. Sizes at another content size category (a text style and a fixed system size).
-- U5. Baseline: in a row that aligns on the first text baseline, a symbol beside a text: the
-  offset of each frame, against the UIKit baseline offset.
-- U6. Default spacing of `HStack` and `VStack` between a symbol and a `Text`, and between two
-  symbols.
-- U7. Color by the darkest point: plain in light and dark; `foregroundStyle` of a color on the
-  image and on a container; inner against outer; `.secondary`; inside a `Button` and under
-  `tint`; a disabled view.
-- U8. `resizable()`: frame in a fixed frame of another proportion, under `fixedSize()`, with
-  `aspectRatio(contentMode:)` fit and fill (the ratio being that of the UIKit size or of the
-  alignment rect), with cap insets and `tile`; whether `font` or `imageScale` still change the
-  natural size.
-- U9. A name UIKit answers nil for (`""`, `Trash`, `trash `): the frame (zero, the proposal,
-  another), its neighbors in a stack, the space beside it, and that the process goes on; the same
-  as the icon of a `Label`, and with `resizable()`.
-- U10. `Label(_:systemImage:)` in a stack: frames of the label, the icon and the title; spacing;
-  whether icons of different widths take one reserved width; vertical alignment of the icon
-  against a one-line and a wrapping title; effect of `font`, `imageScale` and `foregroundStyle` on
-  both parts.
-- U11. The default label style in a `List` row, a `Button` and a navigation bar item: which parts
-  appear and where.
-- U12. The three title forms give the same frames; a key is localized and a `String` is not.
-- U13. Snapshot and accessibility entries of a symbol image and of a label (whether the symbol is
-  an element and which label it gets).
-- U14. `==` of images: the same name twice; two names; `variableValue: nil` against
-  `init(systemName:)`; against `Image(uiImage:)` of the UIKit lookup; `resizable()` against not.
-- U15. `variableValue` of 0, 0.5, 1, below 0 and above 1: whether the frame changes.
+- The icon stands on the title's first baseline: its own baseline is the UIKit one.
+- In a list the icon is centered in the first 28 of the column's 40 points.
+- The variable value changes nothing in the drawing.
+
+## Not probed
+
+- The natural size of a resizable symbol, by name and configuration; Nashi traps where a layout
+  needs it (a dimension without an offer, or `aspectRatio` without a ratio).
+- Spacing beside a symbol in a `VStack` when the text comes first, and with a bitmap image.
+- The frame of a plain `Image` in a navigation bar item, and a label in a list section header.
+- `.secondary` of a `HierarchicalShapeStyle` below the second level, and the color of an icon in a
+  disabled list row.
 
 ## Scope of the implementation
 

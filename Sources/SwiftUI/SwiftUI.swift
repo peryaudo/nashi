@@ -412,7 +412,9 @@ public struct PlainListStyle: ListStyle {
     @usableFromInline internal var content: ImageContent
     @usableFromInline internal var caps: EdgeInsets?
     @usableFromInline internal var mode: ResizingMode = .stretch
-    public init(uiImage: UIImage) { content = ImageContent(source: .uiImage(uiImage)) }
+    @usableFromInline internal let symbol: SystemSymbol?
+    public init(uiImage: UIImage) { (content, symbol) = (ImageContent(source: .uiImage(uiImage)), nil) }
+    internal init(symbol: SystemSymbol) { (content, self.symbol) = (ImageContent(source: .uiImage(UIImage())), symbol) }
     public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Image.ResizingMode = .stretch) -> Image {
         var copy = self
         copy.caps = capInsets
@@ -420,7 +422,8 @@ public struct PlainListStyle: ListStyle {
         return copy
     }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.content == rhs.content && lhs.caps == rhs.caps && lhs.mode == rhs.mode
+        lhs.symbol == rhs.symbol && (lhs.symbol != nil || lhs.content == rhs.content)
+            && lhs.caps == rhs.caps && lhs.mode == rhs.mode
     }
 }
 
@@ -979,6 +982,11 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
     @usableFromInline internal var weight: Font.Weight? = nil
     @usableFromInline internal var foreground: ForegroundPaint? = nil
     @_disfavoredOverload public init<S>(_ content: S) where S: StringProtocol { self.init(verbatim: String(content)) }
+    internal var resource: LocalizedStringResource? = nil
+    internal init(resource: LocalizedStringResource) {
+        self.init(verbatim: String())
+        self.resource = resource
+    }
     public init(verbatim content: String) {
         self.content = content
         localized = nil

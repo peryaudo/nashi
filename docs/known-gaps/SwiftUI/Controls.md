@@ -21,7 +21,7 @@ The memo's section "Not probed: actions under a tap" says what is documented of 
 - Button styles: `buttonStyle(_:)`, `ButtonStyle`, `PrimitiveButtonStyle`, the built-in styles, `buttonBorderShape`, `controlSize`.
 - Button roles: `ButtonRole`, `Button.init(role:action:label:)`, `init(role:action:)` and the other forms with a role.
 - Determinate progress: `ProgressView.init(value:total:)` and its forms with labels, those for a `timerInterval`, and for a `Progress`.
-- Symbol images: `Image(systemName:)` and its form with a variable value, with symbol rendering, scale, and variants.
+- Symbol images: symbol rendering and variants (`docs/known-gaps/SwiftUI/Image.md`).
 - Asset images: `Image(_:variableValue:bundle:)`, `Image(_:)` for an `ImageResource`, and the `label:` and `decorative:` forms. `Image(_:bundle:)` is in [AssetImages](AssetImages.md).
 
 ## Not named by the goal

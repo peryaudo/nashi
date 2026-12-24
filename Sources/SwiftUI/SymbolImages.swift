@@ -1,14 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Declarations: docs/spec/SwiftUI/SymbolImages.md.
+// System symbol images and Label: docs/spec/SwiftUI/SymbolImages.md.
 
 import Foundation
+import UIKit
 internal import NashiRuntime
 
 // Give an opaque declaration a concrete result type while retaining its trap.
 private func nashiUnimplemented<Result>(_ api: String, returning: Result.Type,
                                         file: String = #fileID, line: UInt = #line) -> Result {
     NashiRuntime.nashiUnimplemented(api, file: file, line: line)
+}
+
+/// What an image of a system symbol asks for; the icon and size follow from the environment.
+@usableFromInline internal struct SystemSymbol: Equatable, Sendable {
+    let name: String
+    let variableValue: Double?
 }
 
 extension Image {
@@ -18,39 +25,153 @@ extension Image {
         case large
     }
 
-    public init(systemName: String) { nashiUnimplemented("Image.init(systemName:)") }
-    public init(systemName: String, variableValue: Double?) { nashiUnimplemented("Image.init(systemName:variableValue:)") }
+    public init(systemName: String) { self.init(symbol: SystemSymbol(name: systemName, variableValue: nil)) }
+    public init(systemName: String, variableValue: Double?) {
+        self.init(symbol: SystemSymbol(name: systemName, variableValue: variableValue))
+    }
+}
+
+private enum ImageScaleKey: EnvironmentKey {
+    static let defaultValue = Image.Scale.medium
+}
+
+/// Set for the items of a navigation bar, where a label shows its icon alone, at the large scale.
+internal enum BarItemKey: EnvironmentKey {
+    static let defaultValue = false
 }
 
 extension EnvironmentValues {
     public var imageScale: Image.Scale {
-        get { nashiUnimplemented("EnvironmentValues.imageScale") }
-        set { nashiUnimplemented("EnvironmentValues.imageScale") }
+        get { self[ImageScaleKey.self] }
+        set { self[ImageScaleKey.self] = newValue }
     }
 }
 
 public extension View {
     nonisolated func imageScale(_ scale: Image.Scale) -> some View {
-        return nashiUnimplemented("View.imageScale(_:)", returning: EmptyView.self)
+        environment(\.imageScale, scale)
+    }
+}
+
+extension EnvironmentValues {
+    fileprivate var symbolColor: UIColor {
+        guard foregroundPaint == nil, isButtonLabel else { return foregroundColor() }
+        guard isEnabled else { return resolved(.tertiaryLabel) }
+        // A tint without a value is a color that has no resolution yet.
+        return resolved(tint.map { $0.color ?? .systemRed } ?? .systemBlue)
+    }
+}
+
+extension Image {
+    @MainActor internal func symbolLayout(_ symbol: SystemSymbol, engine: ViewEngine,
+                                          environment: EnvironmentValues) -> ViewLayout {
+        let font = environment.font ?? (environment[ListHeaderKey.self] ? .headline : .body)
+        let (pointSize, weight) = font.symbolAttributes(environment.sizeCategory)
+        let scale: UIImage.SymbolScale
+        switch environment.imageScale {
+        case .small: scale = .small
+        case .medium: scale = .medium
+        case .large: scale = .large
+        }
+        let configuration = UIImage.SymbolConfiguration(pointSize: pointSize, weight: weight, scale: scale)
+            .applying(UIImage.SymbolConfiguration(paletteColors: [environment.symbolColor]))
+        // Nil for a name that Apple has no symbol of, which then takes no room.
+        let found = UIImage(systemName: symbol.name, withConfiguration: configuration)
+        let caps = caps, mode = mode
+        // The frame leaves out the horizontal alignment insets, which the drawing overhangs.
+        let insets = found?.alignmentRectInsets ?? .zero
+        let natural = found.map { CGSize(width: $0.size.width - insets.left - insets.right, height: $0.size.height) } ?? .zero
+        return ViewLayout(isImage: true, count: 1, sizing: { offer in
+            guard caps != nil else { return natural }
+            func dimension(_ value: CGFloat) -> CGFloat {
+                guard value.isNaN || value == .greatestFiniteMagnitude else { return max(0, value) }
+                // A resizable symbol's natural size is not its plain size and is not recorded by name.
+                guard found == nil else { nashiUnimplemented("Image.resizable() natural size of \(symbol.name)") }
+                return 0
+            }
+            return CGSize(width: dimension(offer.width), height: dimension(offer.height))
+        }, zeroSpacingEdges: [.top, .bottom],
+        firstBaseline: found.flatMap { image in image.baselineOffsetFromBottom.map { image.size.height - $0 } },
+        draw: { rect, _ in
+            guard var image = found, !rect.isEmpty else { return [:] }
+            if let caps {
+                image = image.resizableImage(withCapInsets: UIEdgeInsets(top: caps.top, left: caps.leading, bottom: caps.bottom, right: caps.trailing),
+                                             resizingMode: mode == .stretch ? .stretch : .tile)
+            }
+            let area = caps != nil ? rect : CGRect(x: rect.minX - insets.left, y: rect.minY,
+                                                   width: rect.width + insets.left + insets.right, height: rect.height)
+            engine.drawImage(image, in: area)
+            return [:]
+        })
     }
 }
 
 public nonisolated struct Label<Title, Icon>: View where Title : View, Icon : View {
+    internal let title: Title
+    internal let icon: Icon
     public nonisolated init(@ViewBuilder title: () -> Title, @ViewBuilder icon: () -> Icon) {
         nashiUnimplemented("Label.init(title:icon:)")
     }
+    internal init(title: Title, icon: Icon) { (self.title, self.icon) = (title, icon) }
     public var body: some View { return nashiUnimplemented("Label.body", returning: EmptyView.self) }
+}
+
+extension Label: InitialInputRefresh {
+    var requiresInitialRefresh: Bool { true }
+}
+
+extension Label: LayoutView {
+    /// The icon, 8 points, the title, on the title's first baseline. A list row gives the icon a
+    /// column of 40 points and is as high as the title (memo, "Label").
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let inBar = environment[BarItemKey.self]
+        let inList = !inBar && engine.isBuildingList && !environment[ListHeaderKey.self]
+        var iconEnvironment = environment
+        if inBar { iconEnvironment.imageScale = .large }
+        if inList && environment.foregroundPaint == nil && !environment.isButtonLabel && environment.isEnabled {
+            iconEnvironment.foregroundPaint = .fixed(environment.tint.map { $0.color ?? .systemRed } ?? .systemBlue)
+        }
+        let icon = engine.build(self.icon, node: node.child(0), environment: iconEnvironment, revision: revision)
+        if inBar { return icon }
+        let title = engine.build(self.title, node: node.child(1), environment: environment, revision: revision)
+        let rtl = environment.layoutDirection == .rightToLeft
+        @MainActor func parts(_ offer: CGSize) -> (icon: CGSize, lead: CGFloat, title: CGSize, ascent: CGFloat, size: CGSize) {
+            let iconSize = icon.size(CGSize(width: CGFloat.nan, height: .nan))
+            let lead: CGFloat = inList ? 40 : iconSize.width + 8
+            let titleSize = title.size(CGSize(width: max(0, offer.width - lead), height: offer.height))
+            let titleAscent = title.firstBaseline ?? titleSize.height
+            let iconAscent = icon.firstBaseline ?? iconSize.height
+            let ascent = inList ? titleAscent : max(titleAscent, iconAscent)
+            let descent = inList ? titleSize.height - titleAscent
+                : max(titleSize.height - titleAscent, iconSize.height - iconAscent)
+            return (iconSize, lead, titleSize, ascent, CGSize(width: lead + titleSize.width, height: ascent + descent))
+        }
+        return ViewLayout(count: 1, sizing: { parts($0).size }, textSpacing: title.textSpacing,
+                          firstBaseline: parts(CGSize(width: CGFloat.nan, height: .nan)).ascent, draw: { rect, proposal in
+            let (iconSize, lead, titleSize, ascent, _) = parts(rect.size)
+            // In a list the icon is centered in the first 28 points of its column.
+            let inset = inList ? (28 - iconSize.width) / 2 : 0
+            let iconTop = rect.minY + ascent - (icon.firstBaseline ?? iconSize.height)
+            let titleTop = rect.minY + ascent - (title.firstBaseline ?? titleSize.height)
+            var preferences = icon.render(in: CGRect(x: rtl ? rect.maxX - inset - iconSize.width : rect.minX + inset,
+                                                     y: iconTop, width: iconSize.width, height: iconSize.height))
+            merge(&preferences, title.render(in: CGRect(x: rtl ? rect.maxX - lead - titleSize.width : rect.minX + lead,
+                                                        y: titleTop, width: titleSize.width, height: titleSize.height),
+                                             proposal: proposal))
+            return preferences
+        })
+    }
 }
 
 extension Label where Title == Text, Icon == Image {
     public nonisolated init(_ titleKey: LocalizedStringKey, systemImage name: String) {
-        nashiUnimplemented("Label.init(_:systemImage:)")
+        self.init(title: Text(titleKey), icon: Image(systemName: name))
     }
     @_disfavoredOverload public nonisolated init<S>(_ title: S, systemImage name: String) where S : StringProtocol {
-        nashiUnimplemented("Label.init(_:systemImage:)")
+        self.init(title: Text(title), icon: Image(systemName: name))
     }
     @_disfavoredOverload public nonisolated init(_ titleResource: LocalizedStringResource, systemImage name: String) {
-        nashiUnimplemented("Label.init(_:systemImage:)")
+        self.init(title: Text(resource: titleResource), icon: Image(systemName: name))
     }
     public nonisolated init(_ titleKey: LocalizedStringKey, image name: String) {
         nashiUnimplemented("Label.init(_:image:)")

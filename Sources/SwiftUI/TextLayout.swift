@@ -10,6 +10,32 @@ internal import NashiRuntime
 @_silgen_name("_NashiFillGlyphOutlines")
 private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
 
+@_silgen_name("_NashiPreferredFont")
+private func nashiPreferredFont(forTextStyle style: UIFont.TextStyle, category: Int) -> UIFont
+
+extension Font {
+    private static var styles: [String: UIFont.TextStyle] {
+        [
+            "largeTitle": .largeTitle, "title": .title1, "title2": .title2, "title3": .title3,
+            "headline": .headline, "body": .body, "subheadline": .subheadline,
+            "callout": .callout, "footnote": .footnote, "caption": .caption1, "caption2": .caption2
+        ]
+    }
+
+    /// The point size and weight a symbol image takes from this font (UIKit/SymbolLookup, U8).
+    internal func symbolAttributes(_ sizeCategory: ContentSizeCategory) -> (CGFloat, UIImage.SymbolWeight) {
+        let size = fixedSize ?? nashiPreferredFont(forTextStyle: Self.styles[name]!,
+                                                   category: ContentSizeCategory.allCases.firstIndex(of: sizeCategory)!).pointSize
+        let weights: [Weight: UIImage.SymbolWeight] = [
+            .ultraLight: .ultraLight, .thin: .thin, .light: .light, .regular: .regular, .medium: .medium,
+            .semibold: .semibold, .bold: .bold, .heavy: .heavy, .black: .black
+        ]
+        if let explicitWeight { return (size, weights[explicitWeight]!) }
+        if emphasis { return (size, .bold) }
+        return (size, fixedSize == nil && name == "headline" ? .semibold : .regular)
+    }
+}
+
 /// Whether the view is in an item of a navigation bar under the dark style.
 internal enum DarkBarItemKey: EnvironmentKey {
     static let defaultValue = false
@@ -39,6 +65,10 @@ extension EnvironmentValues {
 
 extension Text {
     internal func resolvedContent(in environment: EnvironmentValues) -> String {
+        if var resource {
+            resource.locale = environment.locale
+            return String(localized: resource)
+        }
         guard let localized else { return content }
         let resource = LocalizedStringResource(String.LocalizationValue(localized.key), table: table,
                                                locale: environment.locale, bundle: bundle ?? .main)

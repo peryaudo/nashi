@@ -207,17 +207,22 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                 }).withBaselines(of: child) { CGRect(x: left, y: insets.top, width: max(0, $0.width - horizontal), height: max(0, $0.height - vertical)) }
             }
         case let .aspect(ratio, mode):
-            let ideal = child.size(CGSize(width: CGFloat.nan, height: CGFloat.nan))
-            let aspect = ratio ?? (ideal.height > 0 ? ideal.width / ideal.height : 1)
-            func proposed(_ offer: CGSize) -> CGSize {
+            // Asked only when needed: a resizable symbol has no natural size yet.
+            @MainActor func ideal() -> CGSize { child.size(CGSize(width: CGFloat.nan, height: CGFloat.nan)) }
+            @MainActor func proposed(_ offer: CGSize) -> CGSize {
+                let aspect: CGFloat
+                if let ratio { aspect = ratio } else {
+                    let natural = ideal()
+                    aspect = natural.height > 0 ? natural.width / natural.height : 1
+                }
                 guard aspect.isFinite && aspect > 0 else { return offer }
                 let absentWidth = offer.width.isNaN || offer.width == .greatestFiniteMagnitude
                 let absentHeight = offer.height.isNaN || offer.height == .greatestFiniteMagnitude
-                if absentWidth && absentHeight { return ideal }
+                if absentWidth && absentHeight { return ideal() }
                 if absentWidth && !absentHeight { return CGSize(width: offer.height * aspect, height: offer.height) }
                 if absentHeight && !absentWidth { return CGSize(width: offer.width, height: offer.width / aspect) }
-                let w = absentWidth ? ideal.width : offer.width
-                let h = absentHeight ? ideal.height : offer.height
+                let w = absentWidth ? ideal().width : offer.width
+                let h = absentHeight ? ideal().height : offer.height
                 let height = mode == .fit ? min(w / aspect, h) : max(w / aspect, h)
                 return CGSize(width: height * aspect, height: height)
             }

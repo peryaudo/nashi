@@ -236,3 +236,4 @@ SwiftUI/TimelineView
 SwiftUI/OverlaysAndBackgrounds
 SwiftUI/Animations
 UIKit/SymbolNames
+SwiftUI/SymbolImages
