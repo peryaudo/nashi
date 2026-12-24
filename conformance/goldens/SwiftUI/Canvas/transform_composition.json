@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/Canvas/transform_composition",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "shown_assigned",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 50.0, 50.0]
+    },
+    {
+      "key": "shown_concatenated",
+      "kind": "value",
+      "value": [1.755165, 1.438277, -0.081269, 3.351886, 18.938363, 20.487611]
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "shown_reset",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "shown_rotated",
+      "kind": "value",
+      "value": [1.755165, 1.438277, -0.958851, 2.632748, 10.0, 20.0]
+    },
+    {
+      "key": "shown_scaled",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, 3.0, 10.0, 20.0]
+    },
+    {
+      "key": "shown_translated",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 10.0, 20.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "rotationFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "rotation_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "rotationSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2de8c2b62d62c99ba974a62450998b04dcb506ee04de787abd9b6a02c5e31d38"
+}

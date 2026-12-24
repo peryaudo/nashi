@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/Canvas/image_into_rectangle",
+  "records": [
+    {
+      "key": "plainFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 120.0, 60.0]
+      }
+    },
+    {
+      "key": "plain_rendererSize",
+      "kind": "value",
+      "value": [120.0, 60.0]
+    },
+    {
+      "key": "plainSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "resizableFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 120.0, 60.0]
+      }
+    },
+    {
+      "key": "resizable_rendererSize",
+      "kind": "value",
+      "value": [120.0, 60.0]
+    },
+    {
+      "key": "resizableSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "resolvedFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 120.0, 60.0]
+      }
+    },
+    {
+      "key": "resolved_rendererSize",
+      "kind": "value",
+      "value": [120.0, 60.0]
+    },
+    {
+      "key": "resolvedSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e342832fe6b8bee4139d617ba34811ea4c0f0656bb769d6000e83c2c0bed570"
+}

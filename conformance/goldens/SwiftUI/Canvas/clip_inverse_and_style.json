@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/Canvas/clip_inverse_and_style",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [120.0, 40.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83fd30ffac2e9f4599682d52d7801851bae86e7381d13080abc6b8d0190c3dca"
+}

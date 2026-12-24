@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/Canvas/blend_against_views_behind",
+  "records": [
+    {
+      "key": "multiplySamples",
+      "kind": "sample",
+      "value": [
+        [0.780392, 0.541176, 0.341176, 1.0],
+        [0.301961, 0.701961, 0.898039, 1.0]
+      ]
+    },
+    {
+      "key": "differenceSamples",
+      "kind": "sample",
+      "value": [
+        [0.780392, 0.541176, 0.341176, 1.0],
+        [0.301961, 0.701961, 0.898039, 1.0]
+      ]
+    },
+    {
+      "key": "copySamples",
+      "kind": "sample",
+      "value": [
+        [0.780392, 0.541176, 0.341176, 1.0],
+        [0.301961, 0.701961, 0.898039, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d9a081bb055059a097cd9acd8a0ee32c921d9ce0fac393c3328566634efa1f7"
+}

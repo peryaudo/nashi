@@ -1,0 +1,54 @@
+{
+  "probe": "SwiftUI/Canvas/color_shading_semantic",
+  "records": [
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "light_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "lightSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "dark_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "darkSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.258824, 0.270588, 1.0],
+        [0.0, 0.568627, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.552941, 0.552941, 0.576471, 1.0],
+        [0.0, 0.568627, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d9193b03df62083186884b4fd6b861425196fd9dfe71f7bdc386a82ebee6ba9"
+}

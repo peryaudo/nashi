@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/Canvas/amber_lantern_drifts",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 143.0, 61.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [143.0, 61.0]
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": [4.0, 7.0]
+    },
+    {
+      "key": "tall",
+      "kind": "value",
+      "value": [19.0, 10.0]
+    },
+    {
+      "key": "sharedFrames",
+      "kind": "geometry",
+      "value": {
+        "row": [40.0, 160.0, 190.0, 47.0],
+        "side": [40.0, 160.0, 31.0, 47.0],
+        "taken": [77.0, 160.0, 153.0, 47.0]
+      }
+    },
+    {
+      "key": "shared_taken",
+      "kind": "value",
+      "value": [153.0, 47.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05961586a82fd332a1bb62a76d478afd7e96ef7b48780263f7df516ceaa198aa"
+}

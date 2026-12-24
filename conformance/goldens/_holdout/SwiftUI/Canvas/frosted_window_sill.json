@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/Canvas/frosted_window_sill",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.301961, 0.898039, 1.0],
+        [0.34902, 0.337255, 0.835294, 1.0],
+        [0.596078, 0.509804, 0.521569, 1.0],
+        [1.0, 0.839216, 0.0, 1.0],
+        [0.792157, 0.65098, 0.270588, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc2712ac24e2ee9558c0a2659fcd714ad8298b771c15cdab7ec20bff8aef4912"
+}

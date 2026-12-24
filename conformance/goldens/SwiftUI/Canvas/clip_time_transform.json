@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/Canvas/clip_time_transform",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0104ff9bf0f92796b1dace2364ca0bc0866260c6cfc48223e96011bc24e5619"
+}

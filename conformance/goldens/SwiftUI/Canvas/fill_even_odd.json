@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/Canvas/fill_even_odd",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0478a4044757f5d31196a42d58920c5ebc371beafa58421955afa5e4edc134bb"
+}

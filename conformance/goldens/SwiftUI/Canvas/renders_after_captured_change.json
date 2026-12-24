@@ -1,0 +1,104 @@
+{
+  "probe": "SwiftUI/Canvas/renders_after_captured_change",
+  "records": [
+    {
+      "key": "firstBody",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstRenderer",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "firstSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "tintedBody",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "tintedRenderer",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "tintedFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "tintedSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "sameTintBody",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sameTintRenderer",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sameTintFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "sameTintSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "resizedBody",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "resizedRenderer",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "resizedFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 90.0, 40.0]
+      }
+    },
+    {
+      "key": "resizedSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11845a7a418de1beebd953d7bddaf5e255ab825c63e62e31dbf528dfa6438b88"
+}

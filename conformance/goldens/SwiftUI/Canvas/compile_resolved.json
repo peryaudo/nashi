@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Canvas/compile_resolved",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff1c26e03e72c20d28d50a5fcf2e4356a3d0e38a9adcfa17aad361a160fa6079"
+}

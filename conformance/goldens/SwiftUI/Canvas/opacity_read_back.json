@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/Canvas/opacity_read_back",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "shown_read0",
+      "kind": "value",
+      "value": [-0.5]
+    },
+    {
+      "key": "shown_read1",
+      "kind": "value",
+      "value": [0.0]
+    },
+    {
+      "key": "shown_read2",
+      "kind": "value",
+      "value": [0.25]
+    },
+    {
+      "key": "shown_read3",
+      "kind": "value",
+      "value": [1.0]
+    },
+    {
+      "key": "shown_read4",
+      "kind": "value",
+      "value": [2.5]
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.74902, 0.74902, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ad6358505ba75fa8b86abd46281979f7867dc57fbece1c7a03629582f3b5b2a"
+}

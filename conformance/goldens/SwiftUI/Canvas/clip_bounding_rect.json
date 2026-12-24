@@ -1,0 +1,60 @@
+{
+  "probe": "SwiftUI/Canvas/clip_bounding_rect",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "shown_diamond",
+      "kind": "value",
+      "value": [20.0, 20.0, 40.0, 40.0]
+    },
+    {
+      "key": "shown_disjoint",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "shown_inverse",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "shown_none",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "shown_one",
+      "kind": "value",
+      "value": [10.0, 20.0, 50.0, 40.0]
+    },
+    {
+      "key": "shown_overlap",
+      "kind": "value",
+      "value": [30.0, 30.0, 30.0, 30.0]
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "shown_scaled",
+      "kind": "value",
+      "value": [2.5, 2.5, 25.0, 10.0]
+    },
+    {
+      "key": "shown_translated",
+      "kind": "value",
+      "value": [5.0, 10.0, 50.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8a48b8871d72fa51508adea6db92b4b25c84d65ddd386e80dd18a89d7f9b8e3"
+}

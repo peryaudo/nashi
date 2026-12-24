@@ -1,0 +1,42 @@
+{
+  "probe": "SwiftUI/Canvas/granite_step_shadows",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "shown_bounds",
+      "kind": "value",
+      "value": [20.0, 15.0, 40.0, 30.0]
+    },
+    {
+      "key": "shown_moved",
+      "kind": "value",
+      "value": [35.0, 30.0, 40.0, 30.0]
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b9c43edfc6223ba0147c0abeee028952602d69843e661e79c9938b6c02e5a9"
+}

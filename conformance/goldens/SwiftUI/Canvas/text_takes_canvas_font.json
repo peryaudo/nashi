@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Canvas/text_takes_canvas_font",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shown_inherited",
+      "kind": "value",
+      "value": [108.666667, 36.0]
+    },
+    {
+      "key": "shown_own",
+      "kind": "value",
+      "value": [47.666667, 15.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72b0cf40ac24189052199a369ba1ef0ec455d917d4a0a12f3a872b59d81c6244"
+}

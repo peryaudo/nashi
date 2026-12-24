@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/Canvas/gradient_across_transform",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 120.0, 60.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [120.0, 60.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.090196, 0.090196, 0.090196, 1.0],
+        [0.423529, 0.423529, 0.423529, 1.0],
+        [0.756863, 0.756863, 0.756863, 1.0],
+        [0.090196, 0.090196, 0.090196, 1.0],
+        [0.423529, 0.423529, 0.423529, 1.0],
+        [0.756863, 0.756863, 0.756863, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a5e8b80b6acab15cd5bab613bc7008203b511165f23e25997fb208e38254321"
+}

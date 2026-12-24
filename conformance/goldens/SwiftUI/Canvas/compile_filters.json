@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Canvas/compile_filters",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07d421c84ee53ad3b8bae7a1b9b513900488908b635969f461a12766a652a54a"
+}

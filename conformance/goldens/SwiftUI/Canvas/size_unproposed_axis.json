@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/Canvas/size_unproposed_axis",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "fixedSize": [40.0, 160.0, 10.0, 10.0],
+        "inRow": [130.0, 160.0, 10.0, 90.0],
+        "inScroll": [60.0, 160.0, 60.0, 10.0],
+        "row": [130.0, 160.0, 60.0, 90.0],
+        "scroll": [60.0, 160.0, 60.0, 90.0]
+      }
+    },
+    {
+      "key": "shown_fixedSize",
+      "kind": "value",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "shown_inRow",
+      "kind": "value",
+      "value": [10.0, 90.0]
+    },
+    {
+      "key": "shown_inScroll",
+      "kind": "value",
+      "value": [60.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ae742cd00c6e5cda65f9b77cc88aa9f6ceb75e705831484ffec3b61c1781417"
+}

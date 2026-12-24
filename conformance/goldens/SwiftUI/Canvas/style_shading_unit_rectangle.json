@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/Canvas/style_shading_unit_rectangle",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 60.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 60.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.015686, 0.015686, 0.015686, 1.0],
+        [0.396078, 0.396078, 0.396078, 1.0],
+        [0.878431, 0.878431, 0.878431, 1.0],
+        [0.133333, 0.133333, 0.133333, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "449675fc5e40498c819f193723e8528cafd98ca624af43f59fe791a4a9bae52d"
+}

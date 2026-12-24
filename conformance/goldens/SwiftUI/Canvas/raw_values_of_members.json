@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftUI/Canvas/raw_values_of_members",
+  "records": [
+    {
+      "key": "blendModes",
+      "kind": "value",
+      "value": [0, 4, 1, 7, 26, 5, 2, 6, 27, 3, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+    },
+    {
+      "key": "clipOptions",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "gradientOptions",
+      "kind": "value",
+      "value": [0, 1, 2, 4]
+    },
+    {
+      "key": "filterOptions",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "blurOptions",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "shadowOptions",
+      "kind": "value",
+      "value": [0, 1, 2, 4, 8]
+    },
+    {
+      "key": "unknownBlend",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "unknownClip",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "modeEquality",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "modeCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "degrees",
+      "kind": "value",
+      "value": [0.0, 0.0, 90.0, 180.0, -450.0, 57.29578]
+    },
+    {
+      "key": "radians",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.570796, 3.141593, -7.853982, 1.0]
+    },
+    {
+      "key": "equalZero",
+      "kind": "value",
+      "value": [true, true, false, false, false, false]
+    },
+    {
+      "key": "belowRight",
+      "kind": "value",
+      "value": [true, true, false, false, true, true]
+    },
+    {
+      "key": "afterDegrees",
+      "kind": "value",
+      "value": [180.0, 3.141593]
+    },
+    {
+      "key": "afterRadians",
+      "kind": "value",
+      "value": [57.29578, 1.0]
+    },
+    {
+      "key": "hashedCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aa428cd3ee430cc5a56f765c539b76d86ab4aec91662d54a4dd0b439a08a7c9"
+}

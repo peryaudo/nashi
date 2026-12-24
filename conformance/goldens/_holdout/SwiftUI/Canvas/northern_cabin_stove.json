@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/Canvas/northern_cabin_stove",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 120.0, 80.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [120.0, 80.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.6, 0.2, 1.0],
+        [0.8, 0.6, 0.2, 1.0],
+        [0.223529, 0.454902, 0.686275, 1.0],
+        [0.584314, 0.709804, 0.831373, 1.0],
+        [0.945098, 0.960784, 0.976471, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "softFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 120.0, 80.0]
+      }
+    },
+    {
+      "key": "soft_rendererSize",
+      "kind": "value",
+      "value": [120.0, 80.0]
+    },
+    {
+      "key": "softSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.843137, 0.921569, 0.843137, 1.0],
+        [0.482353, 0.741176, 0.482353, 1.0],
+        [0.168627, 0.588235, 0.168627, 1.0],
+        [0.521569, 0.760784, 0.521569, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e73b5e7191f25277bfb74493acb5bf491666518d5ddcb58beab90f313d23f0fe"
+}

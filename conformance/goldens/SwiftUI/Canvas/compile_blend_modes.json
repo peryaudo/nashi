@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Canvas/compile_blend_modes",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97db75da8ed0c83506ff769bc44ba6539d98b8ad24317b3bdd4da6cc1159ca16"
+}

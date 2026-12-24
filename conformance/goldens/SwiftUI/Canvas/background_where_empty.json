@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/Canvas/background_where_empty",
+  "records": [
+    {
+      "key": "clearlightSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.6, 0.2, 1.0]
+      ]
+    },
+    {
+      "key": "cleardarkSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.6, 0.2, 1.0]
+      ]
+    },
+    {
+      "key": "opaquelightSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.6, 0.2, 1.0]
+      ]
+    },
+    {
+      "key": "opaquedarkSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.6, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4cedab7975b517154a68b8fd91e6921e0cfbef00d79a5498c24d49ae0bb59c4"
+}

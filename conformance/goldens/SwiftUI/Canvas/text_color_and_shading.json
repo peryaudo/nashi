@@ -1,0 +1,57 @@
+{
+  "probe": "SwiftUI/Canvas/text_color_and_shading",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "light_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "lightSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.6, 0.301961, 1.0],
+        [0.8, 0.098039, 0.501961, 1.0],
+        [0.8, 0.098039, 0.501961, 1.0]
+      ]
+    },
+    {
+      "key": "darkFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "dark_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "darkSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.6, 0.301961, 1.0],
+        [0.8, 0.098039, 0.501961, 1.0],
+        [0.8, 0.098039, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38518e32e09ddb6562241a2efcd99baa55d79413ff21ca6edec46b42389b5b94"
+}

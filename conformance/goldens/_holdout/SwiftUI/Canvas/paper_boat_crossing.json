@@ -1,0 +1,46 @@
+{
+  "probe": "SwiftUI/Canvas/paper_boat_crossing",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "shown_composed",
+      "kind": "value",
+      "value": [0.5, 0.0, 0.0, 2.0, 30.0, 30.0]
+    },
+    {
+      "key": "shown_joined",
+      "kind": "value",
+      "value": [0.0, -2.0, 0.5, 0.0, 36.0, 46.0]
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "shown_turned",
+      "kind": "value",
+      "value": [0.0, -2.0, 0.5, 0.0, 30.0, 30.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f48bab8a02664ae595c4f8011f5d37b4c7327431608ce842a016c21aea187b6"
+}

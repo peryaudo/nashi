@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/Canvas/color_shading_spaces",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 120.0, 40.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [120.0, 40.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.4, 0.2, 1.0],
+        [0.737255, 0.537255, 0.34902, 1.0],
+        [0.905882, 0.666667, 0.486275, 1.0],
+        [0.501961, 0.501961, 0.501961, 1.0],
+        [0.839216, 0.839216, 0.839216, 1.0],
+        [0.596078, 0.8, 0.94902, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c1a6b6db7d42cc080efc14ad3454a3cc9e651f898d4d15e684fa122b352ec21"
+}

@@ -1,0 +1,54 @@
+{
+  "probe": "SwiftUI/Canvas/size_proposed",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": [75.0, 33.0]
+    },
+    {
+      "key": "unbounded",
+      "kind": "value",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": [10.0, 40.0]
+    },
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "limited": [40.0, 160.0, 45.0, 70.0]
+      }
+    },
+    {
+      "key": "shown_limited",
+      "kind": "value",
+      "value": [45.0, 70.0]
+    },
+    {
+      "key": "sharedFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 80.0],
+        "neighbor": [152.0, 160.0, 100.0, 80.0],
+        "stack": [40.0, 160.0, 212.0, 80.0]
+      }
+    },
+    {
+      "key": "shared_rendererSize",
+      "kind": "value",
+      "value": [100.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ba19e0d075497eccedc3fb368aa6121995d62d174484cecf125165dfd7bc6e1"
+}

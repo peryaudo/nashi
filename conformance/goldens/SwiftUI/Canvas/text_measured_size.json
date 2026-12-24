@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/Canvas/text_measured_size",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "shown_lineslow",
+      "kind": "value",
+      "value": [53.666667, 22.666667]
+    },
+    {
+      "key": "shown_linesnarrow",
+      "kind": "value",
+      "value": [45.666667, 67.333333]
+    },
+    {
+      "key": "shown_linesunbounded",
+      "kind": "value",
+      "value": [82.333333, 45.0]
+    },
+    {
+      "key": "shown_lineswide",
+      "kind": "value",
+      "value": [82.333333, 45.0]
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "shown_shortlow",
+      "kind": "value",
+      "value": [19.0, 22.666667]
+    },
+    {
+      "key": "shown_shortnarrow",
+      "kind": "value",
+      "value": [19.0, 22.666667]
+    },
+    {
+      "key": "shown_shortunbounded",
+      "kind": "value",
+      "value": [19.0, 22.666667]
+    },
+    {
+      "key": "shown_shortwide",
+      "kind": "value",
+      "value": [19.0, 22.666667]
+    },
+    {
+      "key": "shown_wordslow",
+      "kind": "value",
+      "value": [58.0, 22.666667]
+    },
+    {
+      "key": "shown_wordsnarrow",
+      "kind": "value",
+      "value": [55.666667, 112.0]
+    },
+    {
+      "key": "shown_wordsunbounded",
+      "kind": "value",
+      "value": [214.666667, 22.666667]
+    },
+    {
+      "key": "shown_wordswide",
+      "kind": "value",
+      "value": [214.666667, 22.666667]
+    },
+    {
+      "key": "shortViewFrames",
+      "kind": "geometry",
+      "value": {
+        "short": [40.0, 160.0, 19.0, 22.666667]
+      }
+    },
+    {
+      "key": "wordsViewFrames",
+      "kind": "geometry",
+      "value": {
+        "words": [40.0, 160.0, 214.666667, 22.666667]
+      }
+    },
+    {
+      "key": "linesViewFrames",
+      "kind": "geometry",
+      "value": {
+        "lines": [40.0, 160.0, 82.333333, 45.0]
+      }
+    },
+    {
+      "key": "baselinesFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "baselines_large",
+      "kind": "value",
+      "value": [42.666667, 42.666667]
+    },
+    {
+      "key": "baselines_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "baselines_single",
+      "kind": "value",
+      "value": [18.0, 18.0]
+    },
+    {
+      "key": "baselines_triple",
+      "kind": "value",
+      "value": [18.0, 63.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19fe8f822858b86e114482831b19d83a78e0fe76f7045e64c4eae18357f66cb8"
+}

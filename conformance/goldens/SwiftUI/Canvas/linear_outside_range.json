@@ -1,0 +1,57 @@
+{
+  "probe": "SwiftUI/Canvas/linear_outside_range",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.380392, 0.384314, 0.384314, 1.0],
+        [0.631373, 0.631373, 0.635294, 1.0],
+        [0.882353, 0.882353, 0.882353, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "interpolationFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "interpolation_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "interpolationSamples",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.101961, 0.101961, 1.0],
+        [0.505882, 0.501961, 0.501961, 1.0],
+        [0.901961, 0.901961, 0.901961, 1.0],
+        [0.352941, 0.352941, 0.352941, 1.0],
+        [0.737255, 0.737255, 0.737255, 1.0],
+        [0.956863, 0.956863, 0.956863, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1de36f7bda31483b29df33e8c7037334a934ac6be189bf67d9160e5ab4e81da"
+}

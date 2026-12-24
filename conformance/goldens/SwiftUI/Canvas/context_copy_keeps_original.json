@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/Canvas/context_copy_keeps_original",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "shown_original",
+      "kind": "value",
+      "value": [1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "shown_originalIsNormal",
+      "kind": "value",
+      "value": [1.0]
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.74902, 0.74902, 1.0],
+        [0.0, 0.827451, 0.0, 1.0],
+        [0.0, 0.992157, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec4aa8524f4e0181b00356018b66ba8b6ec1003e2eb5c056c731e4c7b45a4466"
+}

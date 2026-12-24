@@ -1,0 +1,104 @@
+{
+  "probe": "SwiftUI/Canvas/blur_spread",
+  "records": [
+    {
+      "key": "zeroFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 80.0, 80.0]
+      }
+    },
+    {
+      "key": "zero_rendererSize",
+      "kind": "value",
+      "value": [80.0, 80.0]
+    },
+    {
+      "key": "zeroSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "fourFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 80.0, 80.0]
+      }
+    },
+    {
+      "key": "four_rendererSize",
+      "kind": "value",
+      "value": [80.0, 80.0]
+    },
+    {
+      "key": "fourSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.266667, 0.266667, 1.0],
+        [1.0, 0.67451, 0.67451, 1.0],
+        [1.0, 0.933333, 0.933333, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "plainFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 80.0, 60.0]
+      }
+    },
+    {
+      "key": "plain_rendererSize",
+      "kind": "value",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "plainSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.266667, 0.266667, 1.0],
+        [1.0, 0.67451, 0.67451, 1.0],
+        [1.0, 0.890196, 0.890196, 1.0],
+        [1.0, 0.266667, 0.266667, 1.0]
+      ]
+    },
+    {
+      "key": "opaqueFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 80.0, 60.0]
+      }
+    },
+    {
+      "key": "opaque_rendererSize",
+      "kind": "value",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "opaqueSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c54d141d6dfd54bef2cfd87cc59baabf82292c96dc68b55b490037db61b35b14"
+}

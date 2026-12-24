@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/Canvas/hollow_cedar_drum",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.2, 0.301961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.098039, 0.2, 0.301961, 1.0],
+        [0.886275, 0.898039, 0.909804, 1.0],
+        [0.098039, 0.2, 0.301961, 1.0],
+        [0.054902, 0.164706, 0.270588, 1.0],
+        [0.098039, 0.2, 0.301961, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "scaledFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "scaled_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "scaledSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01f051569a4504e0a7e4908af06e37a295f4dd74d81a4c99bb41b8cbbbbbbc1a"
+}

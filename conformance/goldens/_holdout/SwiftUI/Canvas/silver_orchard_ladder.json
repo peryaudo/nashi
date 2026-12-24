@@ -1,0 +1,55 @@
+{
+  "probe": "SwiftUI/Canvas/silver_orchard_ladder",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "shownSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.8, 1.0],
+        [0.062745, 0.054902, 0.745098, 1.0],
+        [0.27451, 0.243137, 0.556863, 1.0],
+        [0.643137, 0.572549, 0.227451, 1.0],
+        [0.898039, 0.8, 0.0, 1.0],
+        [0.898039, 0.8, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "sweptFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "swept_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "sweptSamples",
+      "kind": "sample",
+      "value": [
+        [0.560784, 0.501961, 0.298039, 1.0],
+        [0.788235, 0.698039, 0.101961, 1.0],
+        [0.109804, 0.098039, 0.701961, 1.0],
+        [0.337255, 0.301961, 0.498039, 1.0],
+        [0.67451, 0.6, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92f505bd225ff7b0b08f20b5fbef1a629fa11b1a081b0197f715dfa2a27a53b3"
+}

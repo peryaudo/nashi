@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Canvas/compile_shading",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "000e5c2f778e505ee34c0f5eabdbf7a8229ec0d89a7d855eb1d211ff6bfdf485"
+}

@@ -1,0 +1,45 @@
+{
+  "probe": "SwiftUI/Canvas/resolved_image_values",
+  "records": [
+    {
+      "key": "shownFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 100.0]
+      }
+    },
+    {
+      "key": "shown_alwaysTemplate",
+      "kind": "value",
+      "value": [30.0, 20.0, 20.0, 1.0]
+    },
+    {
+      "key": "shown_one",
+      "kind": "value",
+      "value": [30.0, 20.0, 20.0, 0.0]
+    },
+    {
+      "key": "shown_rendererSize",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "shown_resizable",
+      "kind": "value",
+      "value": [30.0, 20.0, 20.0, 0.0]
+    },
+    {
+      "key": "shown_three",
+      "kind": "value",
+      "value": [17.0, 11.0, 11.0, 0.0]
+    },
+    {
+      "key": "shown_two",
+      "kind": "value",
+      "value": [30.0, 20.0, 20.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9accf2fee2225870e5b05b8be5c74a21405d16802646d25c976761db3ea66a45"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/Canvas/size_fixed_and_fractional",
+  "records": [
+    {
+      "key": "wholeFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 80.0]
+      }
+    },
+    {
+      "key": "whole_rendererSize",
+      "kind": "value",
+      "value": [100.0, 80.0]
+    },
+    {
+      "key": "fractionFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 50.5, 33.25]
+      }
+    },
+    {
+      "key": "fraction_rendererSize",
+      "kind": "value",
+      "value": [50.666667, 33.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc10d61bb075fdd8178e29b45db6c1b8baf2c9910ccef39386cf257541e6624c"
+}

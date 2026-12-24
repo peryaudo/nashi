@@ -1,0 +1,54 @@
+{
+  "probe": "SwiftUI/Canvas/quiet_harbor_morning",
+  "records": [
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "light_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "lightSamples",
+      "kind": "sample",
+      "value": [
+        [0.203922, 0.780392, 0.34902, 1.0],
+        [1.0, 0.552941, 0.156863, 1.0],
+        [0.556863, 0.556863, 0.576471, 1.0],
+        [0.666667, 0.666667, 0.666667, 1.0],
+        [0.247059, 0.854902, 0.584314, 1.0]
+      ]
+    },
+    {
+      "key": "darkFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 100.0, 40.0]
+      }
+    },
+    {
+      "key": "dark_rendererSize",
+      "kind": "value",
+      "value": [100.0, 40.0]
+    },
+    {
+      "key": "darkSamples",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.819608, 0.345098, 1.0],
+        [1.0, 0.572549, 0.188235, 1.0],
+        [0.556863, 0.556863, 0.576471, 1.0],
+        [0.466667, 0.466667, 0.466667, 1.0],
+        [0.247059, 0.854902, 0.584314, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "495f501f237ae2735e1aa4f00975d7a8cf11cacb9f386523a540f65a7e71bd04"
+}

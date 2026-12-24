@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/Canvas/foreground_shading",
+  "records": [
+    {
+      "key": "lightSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "styledSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.701961, 0.301961, 1.0]
+      ]
+    },
+    {
+      "key": "tintedSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "buttonFrames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [40.0, 160.0, 40.0, 40.0]
+      }
+    },
+    {
+      "key": "buttonSamples",
+      "kind": "sample",
+      "value": [
+        [0.701961, 0.098039, 0.6, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24d9b917dd01f81b7dda4c15d4e80dd8f635147c2d4e9d8d461e694ac9c105f0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Canvas/compile_angle",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "169790bc9a097cee11d6d2ea828824d2861e7bbafdac37940a0950b9cc18eb24"
+}
