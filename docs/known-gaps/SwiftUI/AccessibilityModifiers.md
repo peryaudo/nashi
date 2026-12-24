@@ -1,0 +1,24 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: SwiftUI/AccessibilityModifiers
+
+[The memo](../../spec/SwiftUI/AccessibilityModifiers.md) scopes the area. None of the members below is declared on the
+target, so code that uses one does not compile. The list is from https://developer.apple.com/documentation/swiftui/view-accessibility.
+
+- The `isEnabled:` forms: `accessibilityIdentifier(_:isEnabled:)`, `accessibilityLabel(_:isEnabled:)`,
+  `accessibilityValue(_:isEnabled:)`, `accessibilityHint(_:isEnabled:)`, `accessibilityHidden(_:isEnabled:)`, and
+  `accessibilityLabel(content:)`.
+- `accessibilityInputLabels`, `accessibilityLabeledPair`, `AccessibilityLabeledPairRole`.
+- Actions: `accessibilityAction` in every form, `accessibilityActions`, `accessibilityAdjustableAction`,
+  `accessibilityScrollAction`, `accessibilityScrollStatus`, `accessibilityZoomAction`, and their types.
+- `accessibilityActivationPoint`, `accessibilityDragPoint`, `accessibilityDropPoint`, `accessibilityDirectTouch`.
+- `accessibilityChildren`, `accessibilityRepresentation`, `accessibilityRespondsToUserInteraction`,
+  `accessibilityCustomContent`.
+- Rotors (`accessibilityRotor`, `accessibilityRotorEntry`), `accessibilityLinkedGroup`, `accessibilitySortPriority`,
+  focus (`accessibilityFocused`, `accessibilityDefaultFocus`, `AccessibilityFocusState`).
+- `accessibilityIgnoresInvertColors`, `accessibilityTextContentType`, `accessibilityHeading`, the `speech…` modifiers,
+  `accessibilityChartDescriptor`, `accessibilityShowsLargeContentViewer`, `accessibilityQuickAction`,
+  `assistiveAccessNavigationIcon`.
+- The accessibility members of `Text`, `Image` and other views, `AccessibilityTechnologies`, and the accessibility
+  values of `EnvironmentValues` other than `accessibilityEnabled`.
+- Reading an identifier or a hint on the target: `UIAccessibilityIdentification` and `accessibilityHint` of UIKit are
+  not declared ([UIKit/AccessibilityBasics](../UIKit/AccessibilityBasics.md)).

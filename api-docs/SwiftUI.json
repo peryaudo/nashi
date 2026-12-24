@@ -22543,6 +22543,1514 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/gradient/colorspace(_:)",
       "area": "SwiftUI/Gradient"
+    },
+    {
+      "name": "AccessibilityAttachmentModifier",
+      "kind": "struct",
+      "declaration": "nonisolated struct AccessibilityAttachmentModifier",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilityattachmentmodifier",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityAttachmentModifier:ViewModifier",
+      "kind": "conformance",
+      "declaration": "extension AccessibilityAttachmentModifier : ViewModifier",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilityattachmentmodifier",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityAttachmentModifier.Body",
+      "kind": "typealias",
+      "declaration": "typealias Body = Never",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/viewmodifier/body-swift.associatedtype",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "ViewModifier",
+      "note": "The member has no page under the type; the page is that of the ViewModifier requirement, and Never is what lets body(content:) come from the documented extension for Body == Never. Availability is that of the type."
+    },
+    {
+      "name": "AccessibilityChildBehavior",
+      "kind": "struct",
+      "declaration": "struct AccessibilityChildBehavior",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityChildBehavior:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AccessibilityChildBehavior : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityChildBehavior:Hashable",
+      "kind": "conformance",
+      "declaration": "extension AccessibilityChildBehavior : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityChildBehavior.ignore",
+      "kind": "property",
+      "declaration": "static let ignore: AccessibilityChildBehavior",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/ignore",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityChildBehavior.combine",
+      "kind": "property",
+      "declaration": "static let combine: AccessibilityChildBehavior",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/combine",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityChildBehavior.contain",
+      "kind": "property",
+      "declaration": "static let contain: AccessibilityChildBehavior",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitychildbehavior/contain",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityChildBehavior.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: AccessibilityChildBehavior, rhs: AccessibilityChildBehavior) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "Equatable",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityChildBehavior.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "Hashable",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityChildBehavior.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "Hashable",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits",
+      "kind": "struct",
+      "declaration": "struct AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits:Equatable",
+      "kind": "conformance",
+      "declaration": "extension AccessibilityTraits : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension AccessibilityTraits : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AccessibilityTraits : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension AccessibilityTraits : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension AccessibilityTraits : SetAlgebra",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.allowsDirectInteraction",
+      "kind": "property",
+      "declaration": "static let allowsDirectInteraction: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/allowsdirectinteraction",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.causesPageTurn",
+      "kind": "property",
+      "declaration": "static let causesPageTurn: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/causespageturn",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isButton",
+      "kind": "property",
+      "declaration": "static let isButton: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/isbutton",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isHeader",
+      "kind": "property",
+      "declaration": "static let isHeader: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/isheader",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isImage",
+      "kind": "property",
+      "declaration": "static let isImage: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/isimage",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isKeyboardKey",
+      "kind": "property",
+      "declaration": "static let isKeyboardKey: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/iskeyboardkey",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isLink",
+      "kind": "property",
+      "declaration": "static let isLink: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/islink",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isModal",
+      "kind": "property",
+      "declaration": "static let isModal: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/ismodal",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isSearchField",
+      "kind": "property",
+      "declaration": "static let isSearchField: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/issearchfield",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isSelected",
+      "kind": "property",
+      "declaration": "static let isSelected: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/isselected",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isStaticText",
+      "kind": "property",
+      "declaration": "static let isStaticText: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/isstatictext",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isSummaryElement",
+      "kind": "property",
+      "declaration": "static let isSummaryElement: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/issummaryelement",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isToggle",
+      "kind": "property",
+      "declaration": "static let isToggle: AccessibilityTraits",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/istoggle",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.playsSound",
+      "kind": "property",
+      "declaration": "static let playsSound: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/playssound",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.startsMediaSession",
+      "kind": "property",
+      "declaration": "static let startsMediaSession: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/startsmediasession",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.updatesFrequently",
+      "kind": "property",
+      "declaration": "static let updatesFrequently: AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/updatesfrequently",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.isTabBar",
+      "kind": "property",
+      "declaration": "static let isTabBar: AccessibilityTraits",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/istabbar",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null
+    },
+    {
+      "name": "AccessibilityTraits.Element",
+      "kind": "typealias",
+      "declaration": "typealias Element = AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/element",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/init()",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.contains(_:)",
+      "kind": "method",
+      "declaration": "func contains(_ member: AccessibilityTraits) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/contains(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.insert(_:)",
+      "kind": "method",
+      "declaration": "mutating func insert(_ newMember: AccessibilityTraits) -> (inserted: Bool, memberAfterInsert: AccessibilityTraits)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/insert(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.remove(_:)",
+      "kind": "method",
+      "declaration": "mutating func remove(_ member: AccessibilityTraits) -> AccessibilityTraits?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/remove(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.update(with:)",
+      "kind": "method",
+      "declaration": "mutating func update(with newMember: AccessibilityTraits) -> AccessibilityTraits?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/update(with:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.union(_:)",
+      "kind": "method",
+      "declaration": "func union(_ other: AccessibilityTraits) -> AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/union(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.intersection(_:)",
+      "kind": "method",
+      "declaration": "func intersection(_ other: AccessibilityTraits) -> AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/intersection(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.symmetricDifference(_:)",
+      "kind": "method",
+      "declaration": "func symmetricDifference(_ other: AccessibilityTraits) -> AccessibilityTraits",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/symmetricdifference(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.formUnion(_:)",
+      "kind": "method",
+      "declaration": "mutating func formUnion(_ other: AccessibilityTraits)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/formunion(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.formIntersection(_:)",
+      "kind": "method",
+      "declaration": "mutating func formIntersection(_ other: AccessibilityTraits)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/formintersection(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.formSymmetricDifference(_:)",
+      "kind": "method",
+      "declaration": "mutating func formSymmetricDifference(_ other: AccessibilityTraits)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/setalgebra/formsymmetricdifference(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "SetAlgebra",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "AccessibilityTraits.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: AccessibilityTraits, rhs: AccessibilityTraits) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "requirementOf": "Equatable",
+      "note": "The member has no page under the type; the page is that of the requirement. Availability is that of the conformance."
+    },
+    {
+      "name": "View.accessibilityIdentifier(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityIdentifier(_ identifier: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityidentifier(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityLabel(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityLabel(_ labelKey: LocalizedStringKey) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)-9ek2h",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityLabel(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityLabel(_ label: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)-5f0zj",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityLabel(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityLabel<S>(_ label: S) -> ModifiedContent<Self, AccessibilityAttachmentModifier> where S : StringProtocol",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)-1d7jv",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityLabel(_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) nonisolated func accessibilityLabel(_ label: LocalizedStringResource) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityValue(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityValue(_ valueKey: LocalizedStringKey) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)-8esl7",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityValue(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityValue(_ valueDescription: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)-z9mo",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityValue(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityValue<S>(_ value: S) -> ModifiedContent<Self, AccessibilityAttachmentModifier> where S : StringProtocol",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)-2bwuz",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityValue(_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) nonisolated func accessibilityValue(_ valueResource: LocalizedStringResource) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityHint(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityHint(_ hintKey: LocalizedStringKey) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:)-3i2vu",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityHint(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityHint(_ hint: Text) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:)-3rdgs",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityHint(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityHint<S>(_ hint: S) -> ModifiedContent<Self, AccessibilityAttachmentModifier> where S : StringProtocol",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:)-6gek2",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityHint(_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) nonisolated func accessibilityHint(_ hint: LocalizedStringResource) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityAddTraits(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityAddTraits(_ traits: AccessibilityTraits) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityRemoveTraits(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityRemoveTraits(_ traits: AccessibilityTraits) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityremovetraits(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "View.accessibilityHidden(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityHidden(_ hidden: Bool) -> ModifiedContent<Self, AccessibilityAttachmentModifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhidden(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "ModifiedContent.accessibilityIdentifier(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityIdentifier(_ identifier: String) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityidentifier(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityLabel(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityLabel(_ labelKey: LocalizedStringKey) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilitylabel(_:)-4hfls",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityLabel(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityLabel(_ label: Text) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilitylabel(_:)-2gu84",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityLabel(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityLabel<S>(_ label: S) -> ModifiedContent<Content, Modifier> where S : StringProtocol",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilitylabel(_:)-13e9w",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityLabel(_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) nonisolated func accessibilityLabel(_ label: LocalizedStringResource) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilitylabel(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityValue(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityValue(_ valueKey: LocalizedStringKey) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityvalue(_:)-6n7us",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityValue(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityValue(_ valueDescription: Text) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityvalue(_:)-1esu1",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityValue(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityValue<S>(_ value: S) -> ModifiedContent<Content, Modifier> where S : StringProtocol",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityvalue(_:)-cz8b",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityValue(_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) nonisolated func accessibilityValue(_ valueResource: LocalizedStringResource) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityvalue(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityHint(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityHint(_ hintKey: LocalizedStringKey) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityhint(_:)-9youc",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityHint(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityHint(_ hint: Text) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityhint(_:)-cuvd",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityHint(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityHint<S>(_ hint: S) -> ModifiedContent<Content, Modifier> where S : StringProtocol",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityhint(_:)-xrn9",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityHint(_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) nonisolated func accessibilityHint(_ hint: LocalizedStringResource) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityhint(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityAddTraits(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityAddTraits(_ traits: AccessibilityTraits) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityaddtraits(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityRemoveTraits(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityRemoveTraits(_ traits: AccessibilityTraits) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityremovetraits(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "ModifiedContent.accessibilityHidden(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityHidden(_ hidden: Bool) -> ModifiedContent<Content, Modifier>",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/accessibilityhidden(_:)",
+      "area": "SwiftUI/AccessibilityModifiers",
+      "compileProbe": null,
+      "where": "Modifier == AccessibilityAttachmentModifier"
+    },
+    {
+      "name": "View.accessibilityElement(children:)",
+      "kind": "method",
+      "declaration": "nonisolated func accessibilityElement(children: AccessibilityChildBehavior = .ignore) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
     }
   ]
 }

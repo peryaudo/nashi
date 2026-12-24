@@ -1,0 +1,116 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/AccessibilityModifiers
+
+Spec memo for `accessibilityIdentifier`, `accessibilityLabel`, `accessibilityValue`, `accessibilityHint`,
+`accessibilityAddTraits`, `accessibilityRemoveTraits`, `accessibilityHidden` and `accessibilityElement(children:)`,
+with `AccessibilityTraits`, `AccessibilityChildBehavior` and `AccessibilityAttachmentModifier`.
+
+No golden of this area exists yet. "Documented behavior" holds own-words summaries of the cited pages; everything the
+pages do not say is under "Unspecified".
+
+## Sources
+
+Read 2026-12-23, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`.
+`S` stands for `https://developer.apple.com/documentation/swiftui`.
+
+| Tag | Page |
+|---|---|
+| [index] | S/view-accessibility |
+| [identifier] | S/view/accessibilityidentifier(_:), S/modifiedcontent/accessibilityidentifier(_:) |
+| [label] | S/view/accessibilitylabel(_:) and `-9ek2h` (`LocalizedStringKey`), `-5f0zj` (`Text`), `-1d7jv` (`StringProtocol`); S/modifiedcontent/accessibilitylabel(_:) and `-4hfls`, `-2gu84`, `-13e9w` |
+| [value] | S/view/accessibilityvalue(_:) and `-8esl7`, `-z9mo`, `-2bwuz`; S/modifiedcontent/accessibilityvalue(_:) and `-6n7us`, `-1esu1`, `-cz8b` |
+| [hint] | S/view/accessibilityhint(_:) and `-3i2vu`, `-3rdgs`, `-6gek2`; S/modifiedcontent/accessibilityhint(_:) and `-9youc`, `-cuvd`, `-xrn9` |
+| [traitsMod] | S/view/accessibilityaddtraits(_:), S/view/accessibilityremovetraits(_:), and the same two under S/modifiedcontent |
+| [hidden] | S/view/accessibilityhidden(_:), S/modifiedcontent/accessibilityhidden(_:) |
+| [element] | S/view/accessibilityelement(children:) |
+| [behavior] | S/accessibilitychildbehavior and its `ignore`, `combine`, `contain` pages |
+| [traits] | S/accessibilitytraits and the page of each of its seventeen constants |
+| [modifier] | S/accessibilityattachmentmodifier |
+| [set] | https://developer.apple.com/documentation/swift/setalgebra |
+
+## Declarations
+
+- The modifiers named above other than `accessibilityElement` return
+  `ModifiedContent<Self, AccessibilityAttachmentModifier>` on `View`. On a `ModifiedContent` whose modifier is
+  `AccessibilityAttachmentModifier` the same names return the same type, so a chain of them does not nest
+  [identifier] [label] [value] [hint] [traitsMod] [hidden]. `accessibilityElement(children:)` returns `some View` and its
+  argument defaults to `.ignore` [element].
+- Label, value and hint each take `LocalizedStringKey`, `Text`, a `StringProtocol` value (iOS 14) or a
+  `LocalizedStringResource` (iOS 16). Nashi marks the last two disfavored so that a literal picks the key.
+- `AccessibilityAttachmentModifier` is a `ViewModifier` [modifier]. `AccessibilityChildBehavior` is `Equatable` and
+  `Hashable` [behavior]. `AccessibilityTraits` is `SetAlgebra`, `ExpressibleByArrayLiteral`, `Equatable` and `Sendable`,
+  and is not documented as an `OptionSet` and has no documented raw value [traits] [set]. `isToggle` and `isTabBar`
+  arrived in iOS 17, the other fifteen constants in iOS 13.
+- The static constants are declared on the target as read-only static properties.
+
+## Documented behavior
+
+- [index]: SwiftUI gives its standard elements (navigation views, lists, text fields, sliders, buttons and so on) labels
+  and values by itself; these modifiers add to or change that.
+- [identifier]: a string that identifies the view for testing; the user does not see it.
+- [label]: names what the view shows, mainly for views without text such as an icon; it should not repeat what a trait
+  already says (a button's label does not say "button").
+- [value]: describes the value the view holds, when that differs from the label (a volume slider's "60%").
+- [hint]: a short phrase for what happens after the view's action. On macOS only, a container without an action takes the
+  hint as its description [hint].
+- [traitsMod]: adds the given traits to the view, or takes them away.
+- [hidden]: says whether the view is hidden from the system's accessibility features.
+- [element]: makes a new accessibility element, or changes the child behavior of an element the view already has.
+- [behavior] `ignore`: the children become hidden; a new element is always created and starts with no properties, so
+  label and value come from further modifiers.
+- [behavior] `combine`: the properties of all children that are not hidden are merged into the new element; some are
+  changed or dropped (not every trait is merged, and a child's default action may become a named action). A new element
+  is created when the view holds several elements or none, or wraps a representable view; otherwise the existing
+  element's behavior changes.
+- [behavior] `contain`: the child elements become children of the new element, which is a container. A new element is
+  created when the view holds several elements or none, or a single element without children; otherwise the existing
+  element's behavior changes.
+- [traits]: each constant says what the element is or does: button, header, link, image, search field, keyboard key,
+  static text, toggle, tab bar, summary element, selected, modal (siblings that are not modal are ignored while it shows),
+  plays a sound, starts a media session, updates often, allows direct touch, turns the page.
+
+## What a tree records
+
+- The recorder writes a node's `accessibility` entry (`label`, `value`, `traits`, `frame`) when its view is an element,
+  and on the oracle an `accessibilityElements` list when the view lists elements of its own
+  ([AccessibilityBasics](../UIKit/AccessibilityBasics.md#the-accessibility-entry-of-a-tree-node)). Neither entry has a
+  member for an identifier or a hint.
+- The recorder's build for the target does not read `accessibilityElements` (`conformance/ProbeKit/Sources/UIKitSnapshot.swift`,
+  the `NASHI_TARGET_PROBE_HOST` branch).
+- A UIKit host window reads inactive defaults for standard views, and a launch under the scenario runner reads other
+  values (AccessibilityBasics, "Under an accessibility client"). Whether the same split holds for what these modifiers
+  write is not known.
+
+## Unspecified: confirm with a probe
+
+Each needs the answer in both settings: without a client (a probe in the host window) and under one (a standalone
+app recorded by the scenario runner).
+
+- **U1, carrier.** For a modified `Text`, `Image`, `Color` or shape, stack, `Button`, `Toggle`, `Slider` and
+  `UIViewRepresentable`: whether the result is on the node of the content's own view, in the `accessibilityElements`
+  of an ancestor (which class and child path), on a node that exists only because of the modifier, or nowhere. Record
+  the whole tree for each, beside the unmodified view.
+- **U2, without a client.** Whether a written label, value, traits or identifier can be read in the host window at all.
+  Record one modified and one unmodified view before any client.
+- **U3, element from nothing.** Whether a label, value, hint, trait or identifier alone on a view that has no element
+  (a `Color`, a plain stack) makes one, and whether a modifier on a stack goes to the stack or to each child.
+- **U4, override or append.** Label and value written on a `Text`, a `Button` with a text and a `Toggle`: replaced or
+  joined with the built-in string. Two writes of the same kind on one view: the inner or the outer wins, or both join.
+  An empty string.
+- **U5, strings.** For each of the four overloads, the recorded string for a key with and without a table entry, an
+  interpolated key, a plain `String` variable, a styled and a concatenated `Text`.
+- **U6, traits.** The bits each of the seventeen constants adds, recorded for all seventeen (R68: no rule generates the
+  mapping), on a `Text` and on a `Button`, including which of them add nothing to the number. Removing a built-in trait
+  (`isButton` from a `Button`, `isStaticText` from a `Text`); add then remove, and remove then add.
+- **U7, hidden.** `true` on a leaf and on a stack (are descendants gone, or present and not elements); `false` below a
+  hidden ancestor; `true` then `false` on one view; a hidden `UIViewRepresentable` (its own `isAccessibilityElement`,
+  and the ancestors'). Frames of the views are expected to stay; record them.
+- **U8, ignore.** The element's class, path, frame, traits and label after `ignore` with no further modifier, with a
+  label added, and a label written before the `accessibilityElement` call instead of after it.
+- **U9, combine.** For two texts, a text and a button, and an image and a text: the order and separator of the joined
+  labels, where values and hints go, which traits survive, and how a hidden child counts. For one child and for none.
+- **U10, contain.** The container's entry and its children's, its label, and the one-child and no-child cases.
+- **U11, identifier.** How it is read back (the public `UIAccessibilityIdentification` property of a view or of a listed
+  element), and whether one written on a stack reaches the children.
+- **U12, frames.** The frame of an element that is not a view, under padding, offset and in a scroll view.
+- **U13, updates.** A label, value, trait or hidden flag that depends on `@State`: the tree after the state changes.
