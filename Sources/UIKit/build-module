@@ -10,8 +10,9 @@ below the module being built. The package (Package.swift) is still built with th
 toolchain, so these frameworks are built here with Nashi's compilers.
 
 The sources are the regular files *.swift directly in --sources, by default Sources/<module>; there must be at least one.
-UIKit built from its own directory also takes the sources in SystemIcons/ there, and gets in
-lib/ the bundle of the icon set (ThirdParty/material-symbols), which the library reads from beside itself.
+UIKit built from its own directory also takes the sources in SystemIcons/ there and the MPL-2.0 file
+of ThirdParty/effective-tld-names, unmodified, and gets in lib/ the bundle of the icon set
+(ThirdParty/material-symbols), which the library reads from beside itself.
 
 --out is created, or emptied of what an earlier run of this tool made, and afterwards holds
 
@@ -42,6 +43,7 @@ FAILED = 1
 MADE = ("include", "lib", "symbols", "flags.json")
 FLAGS_VERSION = 1
 ICON_BUNDLE = "rounded-24px.svgs"
+SUFFIX_SOURCE = os.path.join("effective-tld-names", "EffectiveTLDNames.swift")
 FLAGS_LIMIT = 1 << 20
 TIMEOUT_LIMIT = 86400
 TEXT_KEYS = ("triple", "swiftc", "clang")
@@ -177,6 +179,10 @@ def build(frameworks, out, sources_directory, timeout, module):
         icons = os.path.join(HERE, "..", "..", "ThirdParty", "material-symbols", ICON_BUNDLE)
         if not os.path.lexists(icons) or not stat.S_ISREG(os.lstat(icons).st_mode):
             raise Failed("%s is not a regular file; it holds the icons" % icons)
+        suffixes = os.path.join(HERE, "..", "..", "ThirdParty", SUFFIX_SOURCE)
+        if not os.path.lexists(suffixes) or not stat.S_ISREG(os.lstat(suffixes).st_mode):
+            raise Failed("%s is not a regular file; it holds names the lookup reads" % suffixes)
+        sources.append(suffixes)
     if os.path.realpath(out) == os.path.realpath(frameworks):
         raise Failed("--out and --frameworks are the same directory, %s" % out)
     empty(out, module)

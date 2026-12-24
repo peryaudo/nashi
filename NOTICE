@@ -60,6 +60,11 @@ its own, beside Nashi's Apache-2.0 code:
   (ThirdParty/libpsl/LICENSE.MPL-2.0). The upstream notice is in
   ThirdParty/libpsl/public_suffix_list.dat. The compiled list in
   ThirdParty/libpsl/src/suffixes_dafsa.h is also covered by MPL-2.0.
+  EffectiveTLDNames.swift (ThirdParty/effective-tld-names/), a list of
+  domain suffixes, MPL-2.0 (ThirdParty/effective-tld-names/LICENSE),
+  unmodified, from BrowserKit/Sources/Common/Constants/ of
+  https://github.com/mozilla-mobile/firefox-ios at commit
+  d1d60f1066993896af9778130ce3fb56ee87cfdd.
 
   swift-foundation (ThirdParty/swift-foundation/) and swift-collections
   (ThirdParty/swift-collections/), Copyright Apple Inc. and the Swift
