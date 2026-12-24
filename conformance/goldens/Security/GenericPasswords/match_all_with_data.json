@@ -2090,9 +2090,148 @@
         "result": [],
         "status": 0
       }
+    },
+    {
+      "key": "only_add",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "only_data_negative",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "only_attributes_negative",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.only"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "only_data_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "only_attributes_negative_two",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data.only"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "far_add_x",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "far_add_with",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "far_data_int32_min",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "far_data_int_min",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
+    },
+    {
+      "key": "far_data_beyond_int32",
+      "kind": "value",
+      "value": {
+        "result": [
+          {
+            "data": [49]
+          }
+        ],
+        "status": 0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "80e8956abe268a3b83e83266521d4bf544c3d98a0b07c43de62ab5fdab109fc0"
+  "source_sha256": "321044d7bd7cea3cbbd8580a0561b52744b37b5fdaac03fc90dd11e29fdd2b42"
 }
