@@ -202,21 +202,22 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 ## Not probed
 
 - The order of `status`, several leading placements and several `status` or `principal` items declared in other orders.
-- The padding of a text alone or a button at the bottom (the top bar's values are used), and of an image label in a shared shape (4 is used).
+- A button with a system-font text label at the bottom; the bottom and image-label shapes are probed with a test-font text and one image the
+  probe draws.
 - The mode of two modifiers that disagree (the outer one is used), `large` without a title, and a bottom bar in a tab view or a sheet.
 - The overflow button's mark, label and menu.
 
 ## Probe coverage
 
-59 public probes and 15 holdout probes under `conformance/probes/SwiftUI/Toolbars/` and `conformance/holdout/SwiftUI/Toolbars/`.
+60 public probes and 15 holdout probes under `conformance/probes/SwiftUI/Toolbars/` and `conformance/holdout/SwiftUI/Toolbars/`.
 
 | Behavior | Public probes |
 |---|---|
 | Trailing order (U1, U2, D10) | two_trailing_items, trailing_group_three, toolbars_on_same_and_nested_views, trailing_placements_mixed, deprecated_bar_edge_names |
 | Leading places, titles, pushed screens, sheets (U4, U5, U7) | leading_cancellation_alone, leading_top_bar_leading_alone, leading_navigation_alone, two_leading_items, both_edges_inline_title, pushed_cancellation_item, pushed_top_bar_leading_item, pushed_navigation_item, sheet_cancel_and_confirm |
 | Principal (U6) | principal_without_title, principal_with_inline_title, principal_with_large_title, principal_flexible_width, principal_between_unequal_items |
-| Shapes (U3, U12) | confirmation_beside_primary_shape, cancellation_and_destructive_shapes, group_beside_separate_item_shapes, text_buttons_cancel_and_done |
-| Bottom, keyboard, secondary (U8 to U10) | bottom_one_item, bottom_two_items, bottom_three_with_spacers, bottom_status_beside_action, bottom_item_without_stack, keyboard_item_without_focus, keyboard_item_with_focus, secondary_action_beside_primary |
+| Shapes (U3, U12) | confirmation_beside_primary_shape, cancellation_and_destructive_shapes, group_beside_separate_item_shapes (also an image label beside a text label), text_buttons_cancel_and_done |
+| Bottom, keyboard, secondary (U8 to U10) | bottom_one_item, bottom_two_items, bottom_three_with_spacers, bottom_status_beside_action, bottom_button_shapes, bottom_item_without_stack, keyboard_item_without_focus, keyboard_item_with_focus, secondary_action_beside_primary |
 | Content forms (U11, U13, D3) | plain_single_view, plain_two_views, five_items_across_edges, conditional_item_appears_and_leaves |
 | Visibility (U14 to U18) | hidden_navigation_bar_named, hidden_bar_without_name, hidden_bar_on_pushed_then_popped, hidden_on_stack_or_sibling, inner_and_outer_visibility_disagree, visible_bar_with_nothing_in_it, hidden_tab_bar_at_root, hidden_tab_bar_on_pushed, hidden_bottom_bar_with_items, two_bars_hidden_at_once |
 | Background (U19 to U21) | background_colour_automatic, background_colour_visible, background_hidden_over_scroll, background_two_styles, background_of_tab_and_bottom_bars |
@@ -225,6 +226,9 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 
 The holdout covers trailing and leading order with shapes, principal beside a title, a pushed screen, a sheet, the bottom bar, plain views, a
 conditional item, hidden navigation, bottom and tab bars, a background over a list, the title mode and its inheritance, and the declarations.
+
+`trailing_placements_mixed` declares the five trailing placements in one order, in the reverse order and, three placements at a time, twice
+each, to tell the rank of a placement from the order of declaration.
 
 How the probes observe: item and content frames come from a `GeometryReader`; a bar is a `UINavigationBar`, or a view whose class or superclass
 reflects as `UIToolbar` (no type is named, since the target has none). A tab bar is told only by the content's frame and safe area. Shapes in a bar

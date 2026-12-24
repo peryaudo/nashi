@@ -2,6 +2,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import CoreText
 import ProbeKit
 
 private final class Journal: @unchecked Sendable {
@@ -339,6 +340,46 @@ private struct Toggled<Content: View>: View {
     }
 }
 
+// An image of 22 by 22 points drawn by the probe, so that the label's size is no symbol's.
+@MainActor
+private func square() -> UIImage {
+    let context = CGContext(data: nil, width: 66, height: 66, bitsPerComponent: 8, bytesPerRow: 0,
+                            space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    context.setFillColor(red: 0, green: 0, blue: 0, alpha: 1)
+    context.fill(CGRect(x: 0, y: 0, width: 66, height: 66))
+    return UIImage(cgImage: context.makeImage()!, scale: 3, orientation: .up)
+}
+
+@MainActor
+private func withFace(_ r: Recorder, _ observe: () -> Void) {
+    let name = "BIZUDGothic-Regular"
+    let manager = FileManager.default
+    var url = Bundle.main.url(forResource: name, withExtension: "ttf")
+    if url == nil {
+        var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
+        for _ in 0..<32 {
+            let candidate = directory.appendingPathComponent("conformance/fonts/" + name + ".ttf")
+            if manager.fileExists(atPath: candidate.path) { url = candidate; break }
+            let parent = directory.deletingLastPathComponent()
+            if parent == directory { break }
+            directory = parent
+        }
+    }
+    guard let url else { r.record("testFontAvailable", false); return }
+    let registered = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+    defer {
+        #if canImport(Darwin)
+        if registered { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
+        #endif
+    }
+    guard UIFont(name: name, size: 20)?.fontName == name else {
+        r.record("testFontAvailable", false); return
+    }
+    r.record("testFontAvailable", true)
+    observe()
+}
+
 @MainActor
 func probe_SwiftUI_Toolbars_group_beside_separate_item_shapes(_ r: Recorder) {
     let journal = Journal()
@@ -356,5 +397,22 @@ func probe_SwiftUI_Toolbars_group_beside_separate_item_shapes(_ r: Recorder) {
     }) { window, _ in
         capture(r, "mounted", journal, window)
         recordShapes(r, "mounted", window, row: 84)
+    }
+    withFace(r) {
+        let journal = Journal()
+        mount(NavigationStack {
+            Backdrop(journal: journal)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { } label: { Image(uiImage: square()).background { Marker(journal: journal, name: "image") } }
+                    }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { } label: { Text("Done").font(.custom("BIZUDGothic-Regular", fixedSize: 17)).background { Marker(journal: journal, name: "text") } }
+                    }
+                }
+        }) { window, _ in
+            capture(r, "imageBesideText", journal, window)
+            recordShapes(r, "imageBesideText", window, row: 84)
+        }
     }
 }

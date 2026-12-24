@@ -341,18 +341,67 @@ private struct Toggled<Content: View>: View {
 
 @MainActor
 func probe_SwiftUI_Toolbars_trailing_placements_mixed(_ r: Recorder) {
-    let journal = Journal()
-    mount(NavigationStack {
-        Backdrop(journal: journal)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "trailing", width: 20, height: 20) }
-                ToolbarItem(placement: .automatic) { Item(journal: journal, name: "automatic", width: 24, height: 20) }
-                ToolbarItem(placement: .destructiveAction) { Item(journal: journal, name: "destructive", width: 28, height: 20) }
-                ToolbarItem(placement: .confirmationAction) { Item(journal: journal, name: "confirmation", width: 32, height: 20) }
-                ToolbarItem(placement: .primaryAction) { Item(journal: journal, name: "primary", width: 36, height: 20) }
-            }
-    }) { window, _ in
-        capture(r, "mounted", journal, window)
-        recordShapes(r, "mounted", window, row: 84)
+    do {
+        let journal = Journal()
+        mount(NavigationStack {
+            Backdrop(journal: journal)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "trailing", width: 20, height: 20) }
+                    ToolbarItem(placement: .automatic) { Item(journal: journal, name: "automatic", width: 24, height: 20) }
+                    ToolbarItem(placement: .destructiveAction) { Item(journal: journal, name: "destructive", width: 28, height: 20) }
+                    ToolbarItem(placement: .confirmationAction) { Item(journal: journal, name: "confirmation", width: 32, height: 20) }
+                    ToolbarItem(placement: .primaryAction) { Item(journal: journal, name: "primary", width: 36, height: 20) }
+                }
+        }) { window, _ in
+            capture(r, "mounted", journal, window)
+            recordShapes(r, "mounted", window, row: 84)
+        }
+    }
+    do {
+        let journal = Journal()
+        mount(NavigationStack {
+            Backdrop(journal: journal)
+                .toolbar {
+                    ToolbarItem(placement: .primaryAction) { Item(journal: journal, name: "primary", width: 36, height: 20) }
+                    ToolbarItem(placement: .confirmationAction) { Item(journal: journal, name: "confirmation", width: 32, height: 20) }
+                    ToolbarItem(placement: .destructiveAction) { Item(journal: journal, name: "destructive", width: 28, height: 20) }
+                    ToolbarItem(placement: .automatic) { Item(journal: journal, name: "automatic", width: 24, height: 20) }
+                    ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "trailing", width: 20, height: 20) }
+                }
+        }) { window, _ in
+            capture(r, "reversed", journal, window)
+        }
+    }
+    do {
+        let journal = Journal()
+        mount(NavigationStack {
+            Backdrop(journal: journal)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "trailingOne", width: 20, height: 20) }
+                    ToolbarItem(placement: .automatic) { Item(journal: journal, name: "automaticOne", width: 21, height: 20) }
+                    ToolbarItem(placement: .primaryAction) { Item(journal: journal, name: "primaryOne", width: 22, height: 20) }
+                    ToolbarItem(placement: .primaryAction) { Item(journal: journal, name: "primaryTwo", width: 28, height: 20) }
+                    ToolbarItem(placement: .automatic) { Item(journal: journal, name: "automaticTwo", width: 27, height: 20) }
+                    ToolbarItem(placement: .topBarTrailing) { Item(journal: journal, name: "trailingTwo", width: 26, height: 20) }
+                }
+        }) { window, _ in
+            capture(r, "doubledFirst", journal, window)
+        }
+    }
+    do {
+        let journal = Journal()
+        mount(NavigationStack {
+            Backdrop(journal: journal)
+                .toolbar {
+                    ToolbarItem(placement: .destructiveAction) { Item(journal: journal, name: "destructiveOne", width: 20, height: 20) }
+                    ToolbarItem(placement: .confirmationAction) { Item(journal: journal, name: "confirmationOne", width: 21, height: 20) }
+                    ToolbarItem(placement: .primaryAction) { Item(journal: journal, name: "primaryOne", width: 22, height: 20) }
+                    ToolbarItem(placement: .primaryAction) { Item(journal: journal, name: "primaryTwo", width: 28, height: 20) }
+                    ToolbarItem(placement: .confirmationAction) { Item(journal: journal, name: "confirmationTwo", width: 27, height: 20) }
+                    ToolbarItem(placement: .destructiveAction) { Item(journal: journal, name: "destructiveTwo", width: 26, height: 20) }
+                }
+        }) { window, _ in
+            capture(r, "doubledSecond", journal, window)
+        }
     }
 }
