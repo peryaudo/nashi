@@ -18,7 +18,8 @@ private final class Log: NSObject, NSCacheDelegate {
 // The calls are recorded before the keys are read.
 private func finish(_ r: Recorder, _ tag: String, _ log: Log, _ cache: NSCache<NSString, Item>) {
     r.record("\(tag)_evicted", log.evicted)
-    r.record("\(tag)_held", ["a", "b", "c"].filter { cache.object(forKey: $0 as NSString) != nil })
+    let keys: [String] = ["a", "b", "c"]
+    r.record("\(tag)_held", keys.filter { cache.object(forKey: $0 as NSString) != nil })
     withExtendedLifetime(log) {}
 }
 

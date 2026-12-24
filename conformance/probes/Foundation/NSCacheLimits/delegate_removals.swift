@@ -28,6 +28,7 @@ func probe_Foundation_NSCacheLimits_delegate_removals(_ r: Recorder) {
     log.evicted = []
     cache.removeAllObjects()
     r.record("all", log.evicted.sorted())
-    r.record("held", ["a", "b", "c"].filter { cache.object(forKey: $0 as NSString) != nil })
+    let keys: [String] = ["a", "b", "c"]
+    r.record("held", keys.filter { cache.object(forKey: $0 as NSString) != nil })
     withExtendedLifetime(log) {}
 }
