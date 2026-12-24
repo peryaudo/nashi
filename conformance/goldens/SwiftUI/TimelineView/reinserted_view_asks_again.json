@@ -10,9 +10,29 @@
       "key": "first date is new",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "row ticked while shown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "list has a scroll view",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "row advanced while scrolled away",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "row date on return is current",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "48166b5393b704be4eb4f8228b232911dcc50370fcd9b77d704f7f72a6629dd2"
+  "source_sha256": "ea16954dc00253890a2da1ae1bff1150b58bfc0bdf384511b914698766c230f2"
 }

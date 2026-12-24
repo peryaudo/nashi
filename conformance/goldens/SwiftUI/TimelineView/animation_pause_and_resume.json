@@ -12,6 +12,16 @@
       "value": false
     },
     {
+      "key": "pause keeps the date shown before it",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shown date is later than the pause write",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "advanced after resume",
       "kind": "value",
       "value": true
@@ -24,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "724550cff03d556fb2293e7d54af18f6cb53620f345e0ed4fc164de856b4e1f5"
+  "source_sha256": "6df0c4a43c6778df748b4ae056c9924824383723dd181a0866279b5cabd5bab7"
 }
