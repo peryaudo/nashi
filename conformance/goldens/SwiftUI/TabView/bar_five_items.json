@@ -2,21 +2,29 @@
   "probe": "SwiftUI/TabView/bar_five_items",
   "records": [
     {
-      "key": "mountedLabels",
+      "key": "mountedTitles",
       "kind": "value",
-      "value": ["One", "One", "Two", "Three", "Four", "Four", "Five"]
+      "value": ["One", "Two", "Three", "Four", "Five"]
     },
     {
-      "key": "mountedLabelCenters",
+      "key": "mountedTitleRows",
+      "kind": "geometry",
+      "value": [836.0, 836.0, 836.0, 836.0, 836.0]
+    },
+    {
+      "key": "mountedImageSizes",
+      "kind": "value",
+      "value": ["30x28", "29x29", "33x28", "26x28", "25x25"]
+    },
+    {
+      "key": "mountedImageCenters",
       "kind": "geometry",
       "value": [
-        [63.166667, 836.0],
-        [64.0, 836.0],
-        [132.083333, 836.0],
-        [201.166667, 836.0],
-        [269.416667, 836.0],
-        [269.75, 836.0],
-        [338.333333, 836.0]
+        [63.166667, 814.166667],
+        [132.25, 814.833333],
+        [201.166667, 815.0],
+        [269.416667, 815.0],
+        [338.666667, 815.0]
       ]
     },
     {
@@ -42,5 +50,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "00d2e57f632b877312c6906cd6534c0a850af06b164b0fd81aee17880591f284"
+  "source_sha256": "1576ab955d1ad9d0bb6cd50bc239fede3cdbbf27297b67d3f1d4a6728e898e74"
 }

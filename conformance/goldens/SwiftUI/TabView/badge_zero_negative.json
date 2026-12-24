@@ -7,15 +7,18 @@
       "value": ["One", "Two", "-3", "Three", "2"]
     },
     {
-      "key": "mountedLabelCenters",
+      "key": "mountedTitleCenters",
       "kind": "geometry",
       "value": [
         [115.166667, 836.0],
         [201.333333, 836.0],
-        [221.833333, 806.166667],
-        [286.666667, 836.0],
-        [307.5, 806.166667]
+        [286.666667, 836.0]
       ]
+    },
+    {
+      "key": "mountedBadgeCenterRows",
+      "kind": "geometry",
+      "value": [806.166667, 806.166667]
     },
     {
       "key": "mountedElementLabels",
@@ -40,5 +43,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e5796b6c4dc273fca43caa02743f4f143efa684e1ca36b374befb2648b8cee77"
+  "source_sha256": "39d387de393e2ce7f6a1933927ba1903d72abec57e244e3a93320836d5a6241f"
 }

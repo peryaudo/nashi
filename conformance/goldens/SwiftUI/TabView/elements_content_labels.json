@@ -22,6 +22,32 @@
       "value": []
     },
     {
+      "key": "mountedTitles",
+      "kind": "value",
+      "value": ["One", "A considerably longer title", "Three", "Four", "Five"]
+    },
+    {
+      "key": "mountedTitleRows",
+      "kind": "geometry",
+      "value": [836.0, 836.0, 836.0, 836.0, 836.0]
+    },
+    {
+      "key": "mountedImageSizes",
+      "kind": "value",
+      "value": ["30x28", "29x29", "33x28", "26x28", "25x25"]
+    },
+    {
+      "key": "mountedImageCenters",
+      "kind": "geometry",
+      "value": [
+        [59.166667, 814.166667],
+        [152.3, 814.833333],
+        [245.266667, 815.0],
+        [293.566667, 815.0],
+        [342.866667, 815.0]
+      ]
+    },
+    {
       "key": "step0ElementLabels",
       "kind": "value",
       "value": []
@@ -40,9 +66,35 @@
       "key": "step0ElementFrames",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "step0Titles",
+      "kind": "value",
+      "value": ["One", "A considerably longer title", "Three", "Four", "Five"]
+    },
+    {
+      "key": "step0TitleRows",
+      "kind": "geometry",
+      "value": [836.0, 836.0, 836.0, 836.0, 836.0]
+    },
+    {
+      "key": "step0ImageSizes",
+      "kind": "value",
+      "value": ["30x28", "29x29", "33x28", "26x28", "25x25"]
+    },
+    {
+      "key": "step0ImageCenters",
+      "kind": "geometry",
+      "value": [
+        [59.166667, 814.166667],
+        [152.3, 814.833333],
+        [245.266667, 815.0],
+        [293.566667, 815.0],
+        [342.866667, 815.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e150e8c0bcb5fe4d54f1528539b9b054085cac7e7e5f9c9c756e0bfcaa56b3c1"
+  "source_sha256": "6ecd9e2d9218313b41e7a836c3274e9de9656cc1f73206dd9fafdd9fc7e32432"
 }

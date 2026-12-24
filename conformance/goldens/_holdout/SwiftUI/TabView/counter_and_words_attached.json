@@ -7,17 +7,19 @@
       "value": ["Inbox", "Inbox", "late", "Draft", "soon", "Sent", "12"]
     },
     {
-      "key": "mountedLabelCenters",
+      "key": "mountedTitleCenters",
       "kind": "geometry",
       "value": [
         [114.833333, 836.0],
         [115.5, 836.0],
-        [125.833333, 806.166667],
         [201.0, 836.0],
-        [215.166667, 806.166667],
-        [286.666667, 836.0],
-        [293.666667, 806.166667]
+        [286.666667, 836.0]
       ]
+    },
+    {
+      "key": "mountedBadgeCenterRows",
+      "kind": "geometry",
+      "value": [806.166667, 806.166667, 806.166667]
     },
     {
       "key": "mountedElementLabels",
@@ -42,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6052d86f5ab92eed6ac5b9f67e957272d9e0a211d3d6106b28aa15948c7cd647"
+  "source_sha256": "8ae3358038b7990047468c8c795e18c7596c7dbc9eb6c398cdc003af20577ea0"
 }

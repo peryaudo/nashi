@@ -40,9 +40,29 @@
         [244.333333, 836.0],
         [249.166667, 806.166667]
       ]
+    },
+    {
+      "key": "step1Events",
+      "kind": "value",
+      "value": ["appear:one", "appear:two", "disappear:one", "appear:one", "disappear:two"]
+    },
+    {
+      "key": "step1Labels",
+      "kind": "value",
+      "value": ["One", "4", "Two", "5"]
+    },
+    {
+      "key": "step1LabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.166667, 836.0],
+        [163.166667, 806.166667],
+        [244.333333, 836.0],
+        [249.166667, 806.166667]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ab946e89df00faef68aa271a915cbda7c8dafd6047cdcee066e48930321ce886"
+  "source_sha256": "876dba160552b964f748df807c4cc4a5fd60c0e5fcc37e22abf6c1f8829432ad"
 }

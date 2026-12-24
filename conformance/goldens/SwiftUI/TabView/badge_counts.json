@@ -37,9 +37,28 @@
       "key": "mountedElementFrames",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "largeLabels",
+      "kind": "value",
+      "value": ["One", "999", "Two", "1,000", "Three", "1,234,567"]
+    },
+    {
+      "key": "largeTitleCenters",
+      "kind": "geometry",
+      "value": [
+        [115.166667, 836.0],
+        [201.333333, 836.0],
+        [286.666667, 836.0]
+      ]
+    },
+    {
+      "key": "largeBadgeCenterRows",
+      "kind": "geometry",
+      "value": [806.166667, 806.166667, 806.166667]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "17fee4f73f91d2325f5ed3db8d185593c27c6a14846a96511928c923000ff82a"
+  "source_sha256": "c1e01cdc9ed705f935f2661e210060adb2591e44cc7472cdc4691e2e80e53832"
 }
