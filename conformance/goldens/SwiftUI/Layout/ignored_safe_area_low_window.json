@@ -2,12 +2,58 @@
   "probe": "SwiftUI/Layout/ignored_safe_area_low_window",
   "records": [
     {
+      "key": "frames20",
+      "kind": "geometry",
+      "value": {
+        "fixed": [0.0, 52.0, 40.0, 20.0],
+        "outer": [0.0, 52.0, 240.0, 20.0]
+      }
+    },
+    {
+      "key": "hostInsets20",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "windowInsets20",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
       "key": "frames36",
       "kind": "geometry",
       "value": {
         "fixed": [0.0, 44.0, 40.0, 20.0],
         "outer": [0.0, 44.0, 240.0, 36.0]
       }
+    },
+    {
+      "key": "hostInsets36",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "windowInsets36",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "frames48",
+      "kind": "geometry",
+      "value": {
+        "fixed": [0.0, -14.0, 40.0, 20.0],
+        "outer": [0.0, -14.0, 240.0, 48.0]
+      }
+    },
+    {
+      "key": "hostInsets48",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "windowInsets48",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
     },
     {
       "key": "frames60",
@@ -18,15 +64,89 @@
       }
     },
     {
+      "key": "hostInsets60",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "windowInsets60",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "frames62",
+      "kind": "geometry",
+      "value": {
+        "fixed": [0.0, 0.0, 40.0, 20.0],
+        "outer": [0.0, 0.0, 240.0, 62.0]
+      }
+    },
+    {
+      "key": "hostInsets62",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "windowInsets62",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
       "key": "frames64",
       "kind": "geometry",
       "value": {
         "fixed": [0.0, 0.0, 40.0, 20.0],
         "outer": [0.0, 0.0, 240.0, 64.0]
       }
+    },
+    {
+      "key": "hostInsets64",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "windowInsets64",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "frames70",
+      "kind": "geometry",
+      "value": {
+        "fixed": [0.0, 0.0, 40.0, 20.0],
+        "outer": [0.0, 0.0, 240.0, 70.0]
+      }
+    },
+    {
+      "key": "hostInsets70",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "windowInsets70",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "frames90",
+      "kind": "geometry",
+      "value": {
+        "fixed": [0.0, 0.0, 40.0, 20.0],
+        "outer": [0.0, 0.0, 240.0, 90.0]
+      }
+    },
+    {
+      "key": "hostInsets90",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "windowInsets90",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d1adda0851bb5a2a01d3f7f609bb240a900b87ee47399f089e758bf4f568a2e4"
+  "source_sha256": "3956c01a6df07cf0e90cc2f063476eb4045b3eaecb0112b3bff0a598289f17d8"
 }
