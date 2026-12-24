@@ -516,6 +516,8 @@ Every other member has an entry and, where its types exist, a declaration that t
 
 - D23. `safeAreaInsets` is zero for a view that is in no hierarchy or not yet visible. For a controller's root view it is made of the
   system's bars and the controller's `additionalSafeAreaInsets` [safeView].
+  A window with a root view controller that is lower than the screen's top exclusion still reports all of it: 62 at the top for windows 20 to 60
+  points high (`SwiftUI/Layout/ignored_safe_area_low_window`).
 - D24. For any other view it is the part of the view that is outside the safe area, so zero for a view wholly inside its superview's
   safe area [safeView].
 - D25. `additionalSafeAreaInsets` enlarges the insets of the controller's root view by the given amounts [additional].
