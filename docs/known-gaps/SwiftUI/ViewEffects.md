@@ -53,7 +53,7 @@ Animated changes of these values other than a scale and its anchor ([Animations]
 
 These do not build on the target until the named type or member is declared (ShapeKinds, ScrollContainers, the accessibility modifiers, and no area yet for the last two).
 
-- `Circle` (ShapeKinds): `clip_circle_oblong`, `frames_plain_modifiers`, `hit_clip_shape_corner`, `hit_content_shape_accessibility_kind`,
+- `Circle` (ShapeKinds; declared since this list was written, and whether these probes now build has not been checked): `clip_circle_oblong`, `frames_plain_modifiers`, `hit_clip_shape_corner`, `hit_content_shape_accessibility_kind`,
   `hit_content_shape_interaction_kind`, `hit_content_shape_preview_kinds`, `hit_content_shape_region`, `hit_content_shape_several_kinds`, `hit_content_shape_twice`.
 - `ScrollView` (ScrollContainers): `position_scroll_proposal`.
 - The accessibility members of `NSObject`: `zindex_accessibility_order`.
