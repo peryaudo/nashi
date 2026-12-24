@@ -29,6 +29,8 @@ public final class SessionClock: @unchecked Sendable {
     /// The real time the driver gives other threads before it moves the clock or rests.
     private static let quiet = 20_000_000
     private static let turn = 1_000_000
+    /// The turns a source is given to take what it is due for.
+    private static let patience = 2_000
 
     private struct Item {
         var deadline: Int64
@@ -257,11 +259,14 @@ public final class SessionClock: @unchecked Sendable {
             // What a source is due for is taken by its owner first, so that at one deadline a
             // timer of a run loop fires before a block of a queue. An owner that cannot take it
             // (a callout that runs the loop again) is given up on.
-            if let waiting, waiting <= uptime, spins < 2_000 {
-                spins += 1
-                return nil
+            if let waiting, waiting <= uptime {
+                if spins < Self.patience {
+                    spins += 1
+                    return nil
+                }
+            } else {
+                spins = 0
             }
-            spins = 0
             let count = items.firstIndex { $0.deadline > uptime } ?? items.count
             if count > 0 {
                 due = Array(items.prefix(count))
@@ -300,7 +305,7 @@ public final class SessionClock: @unchecked Sendable {
             for item in due { item.action() }
             for source in watchers { source.wake() }
             locked {
-                arm(spins > 0 ? Self.turn / 5 : quietDone ? Self.quiet : Self.turn)
+                arm(spins > 0 && spins < Self.patience ? Self.turn / 5 : quietDone ? Self.quiet : Self.turn)
             }
             return
         }
@@ -366,9 +371,9 @@ private struct Libdispatch: @unchecked Sendable {
 
 /// The nanoseconds from the machine's now to the `dispatch_time_t` `when`, to the nearest
 /// millisecond so that the time a caller takes to pass `.now() + d` on does not show; nil for
-/// `DISPATCH_TIME_FOREVER`. The encodings are those of libdispatch's shims/time.h
-/// (swiftlang/swift-corelibs-libdispatch): a clear top bit is uptime, the top two bits are wall
-/// time negated, the top bit alone is the monotonic clock.
+/// `DISPATCH_TIME_FOREVER`. The encodings, as the values of the pinned toolchain's libdispatch
+/// read: a clear top bit is uptime, the top two bits set are wall time negated, the top bit
+/// alone is the monotonic clock.
 private func delay(until when: UInt64) -> Int64? {
     if when == UInt64.max { return nil }
     if when == 0 { return 0 }

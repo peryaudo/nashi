@@ -2068,3 +2068,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision: the first line of kind `app` under the heading and every line it reaches by `after=` are of the first rank. While that `app` line stands, the priority and the reserved places of ADR-0279 are theirs alone; without it the heading decides as before. The number of items at work stays. A run keeps the priority it was started with (`harness/run-priority.md`).
 - Rationale: `after=` already states what the build waits for, so nothing new has to be kept by hand.
 - Rejected: a second heading or a mark on each line (kept by hand, and it goes stale); starting first-rank items first (the backlog's order stays the planner's); changing the niceness of a live run (no process may raise its priority again).
+
+## ADR-0338 — A session of `nashi run` has one virtual clock, which starts at a fixed date
+
+- Purpose: make the same commands give the same trees and dates, as PROMPT.md §8 asks (item `NashiHost/VirtualClock`; `docs/spec/NashiHost/VirtualClock.md`). Replaces ADR-0324 decision (2).
+- Decision (1): `nashi run` sets `NASHI_CLOCK=virtual`, and the clock in NashiRuntime starts at 2026-01-01T12:00:00Z whatever the day is, so that two runs read the same dates; midday gives the same calendar day in nearly every time zone. Rejected: starting at the launch's date (two runs differ); the variable of the session directory as the switch (tests and hosts set it without wanting the clock).
+- Decision (2): the settled clock moves only from deadline to deadline, at most 5 seconds past each input, and a command waits for it by a request of its own. Rejected: moving a flat 5 seconds (the next command would find every short timer and the date moved for nothing).
+- Decision (3): NashiRuntime defines `dispatch_after` and `dispatch_after_f`, which stand before libdispatch's, since `asyncAfter` and every sleep of Swift concurrency of the pinned toolchain end there (tried with a test program; the runtime's hooks for sleeping were not called). Rejected: a changed libdispatch in the toolchain.
+- Decision (4): a session with `--audio device` keeps the machine's clock, since its sound plays in real time; `NashiHost/RealtimeClock` may join the two.

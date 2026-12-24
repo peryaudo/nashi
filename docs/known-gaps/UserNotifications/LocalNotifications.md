@@ -39,7 +39,6 @@ Each has an `api-docs` entry under an area name that no item owns.
 - No banner or list is drawn, no sound is played and no icon badge changes; `UIApplication.applicationIconBadgeNumber`
   is not connected. Custom sound files are not looked up.
 - Only the default action exists: no custom or dismiss action is ever delivered. Remote notifications are not delivered.
-- `nashi permission ... reset`, other services, `nashi clock` without an argument, `clock set` and `clock mode` are
-  not supported. The virtual clock moves notifications only; timers and animations are not moved by it.
+- `nashi permission ... reset` and other services are not supported.
 - Settings properties that the memo does not list trap once authorization is decided or provisional.
 - A request with unrecognized option bits, or without `provisional` while the status is `provisional`, traps.

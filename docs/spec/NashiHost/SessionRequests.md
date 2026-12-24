@@ -61,6 +61,10 @@ Request bytes 12 and 13 (`nashi network offline|online`) carry no payload and su
 with a request server answers them ([PathMonitor](../Network/PathMonitor.md), N1 to N4). The answer is sent once the
 path monitors' handlers that the change calls have returned, so a command whose handler never runs times out.
 
+## Clock requests
+
+Request bytes 19 and 20 wait for and move the session's clock ([VirtualClock](VirtualClock.md#wire-format)).
+
 ## Orientation requests
 
 Request bytes 17 and 18 (`nashi set orientation portrait|landscape`) carry no payload and succeed with an empty

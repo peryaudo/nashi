@@ -1,0 +1,53 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# The virtual clock of a session (version 1)
+
+Nashi's own behavior (PROMPT.md §8 "Determinism" and §8.1). No Apple API behavior is defined here.
+
+## Which programs have it
+
+`nashi run` gives the app the variable `NASHI_CLOCK=virtual`. A program without it keeps the machine's time, probes
+and unit tests among them. So does a session run with `--audio device`, since a sound device plays in the machine's
+time.
+
+## What reads it
+
+- `Date()` and what is built on it, `ProcessInfo.systemUptime`, and so the timestamps of touches.
+- `RunLoop` and `Timer`, `TimelineView`, Combine's `Timer.publish`, run-loop, operation-queue and dispatch-queue
+  schedulers, and the trigger dates and deliveries of local notifications.
+- `DispatchQueue.asyncAfter` (deadline and wall deadline) and every form of `Task.sleep` and `Clock.sleep`. How long
+  is left is measured from the machine's clock at the call and rounded to a millisecond.
+
+The session begins at 2026-01-01T12:00:00Z; uptime begins at 1000 seconds.
+
+## Modes
+
+- `settled` (default). The clock moves only to a deadline something waits for. The launch and each input let it go at
+  most 5 seconds from where it then is: `tap`, `type`, `set`, `lifecycle`, `network`, `permission`,
+  `notification tap`, a finger lifted or a key pressed by a live client, and the arrival of the accessibility client.
+- `manual`. It moves only by `nashi clock advance` and `set`. What is due at once still runs.
+
+At one deadline a timer of a run loop fires before a block of a queue. An input command returns, and `tree` and
+`screenshot` read, only when nothing more is due within reach. The clock gives other threads 20 ms of real time before
+it says so. Work of another thread that takes longer and waits for no deadline is not waited for.
+
+A main run loop that is run with a limit from inside a block of the main queue moves a settled clock itself, since
+nothing else can while it blocks.
+
+## Commands
+
+- `nashi clock` prints `time: <ISO 8601>` and `mode: <mode>` (`--json`: `{"time", "mode"}`).
+- `nashi clock advance <seconds>`: finite, positive, at most 366 days. It stops at each deadline on the way; after
+  20,000 of them the rest is one step, and a repeating timer fires once for it. It ends the 5 seconds of an earlier
+  input, so the clock reads exactly that much later.
+- `nashi clock set <ISO 8601 with a zone>`, years 1970 to 2199. Forward is an advance. Backward changes what `Date()`
+  reads; what is waited for stays as far off as it was.
+- `nashi clock mode settled|manual`. `realtime` is not implemented.
+
+## Wire format
+
+Request bytes of `requests.sock` ([SessionRequests](SessionRequests.md)):
+
+- 19, no payload: answered with an empty success once the clock is at rest.
+- 20, a payload of at most 64 bytes: `status`, `advance <nanoseconds>`, `set <seconds since 2001-01-01T00:00:00Z>` or
+  `mode settled|manual`. The success payload is `<mode> <seconds since 2001-01-01>` once at rest. A server that does
+  not run the clock answers 19 with success and 20 with an error.

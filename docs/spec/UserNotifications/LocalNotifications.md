@@ -115,13 +115,12 @@ No Apple behavior is defined by these; they are the way PROMPT.md §8 injects a 
   would prompt receives it at once, and the status stays `notDetermined` until then. On an app that already has a decision
   it replaces the decision (L18). A recorded answer and a decision survive a relaunch with the same data container (L16).
   `reset` and other services are not supported and say so.
-- N2. `nashi clock advance <seconds>` moves the notification clock of the session by a finite positive amount of at most
-  366 days and returns
-  after every notification due by the new time has been delivered in order of due time, and its delegate calls made.
-- N3. The notification clock in a `nashi` session starts at the launch time and moves only by N2. In a process without a
-  session it follows real time, so a probe or test sees a short interval fire. `Date()` is not changed by either. Triggers'
-  `nextTriggerDate()`, due times and `UNNotification.date` use this clock. A repeating request fires once for each period
-  that an advance passes. `clock`, `clock set` and `clock mode` are not supported.
+- N2. `nashi clock advance <seconds>` moves the clock of the session ([VirtualClock](../NashiHost/VirtualClock.md)) and
+  returns after every notification due by the new time has been delivered in order of due time, and its delegate calls
+  made.
+- N3. Notifications have no clock of their own: triggers' `nextTriggerDate()`, due times and `UNNotification.date` use
+  the clock of `Date()`, in a `nashi` session the virtual one, otherwise the machine's. A repeating request fires once
+  for each period that an advance passes.
 - N4. `nashi notification tap <identifier>` taps the notification that was presented with that request identifier: the app
   comes to the foreground if it is in the background, and `didReceive` is called (L21). A notification is tappable if it
   was delivered while the app was in the background, without a delegate, or with `banner`, `list` or `alert` among the
@@ -169,8 +168,6 @@ No Apple behavior is defined by these; they are the way PROMPT.md §8 injects a 
 
 Nashi's own interface between the `nashi` command and the app (N1 to N4).
 
-- `<session>/notification-clock`: the sum of all advances in seconds, a decimal number and a newline. The clock is the
-  modification time of the link `<session>/app`, which is the launch, plus that sum. Without the file the sum is 0.
 - `<container>/Library/org.nashi.notification-answer`: `grant` or `deny` and a newline, the person's answer no
   request has received. The command writes it; the app removes it when it applies it.
 - `<container>/Library/org.nashi.notification-authorization`: the status's raw value, a space, the raw value of the
@@ -178,8 +175,8 @@ Nashi's own interface between the `nashi` command and the app (N1 to N4).
 - `<session>/notifications.sock`: a Unix stream socket, made when the app first asks for the current center. A
   request is one byte, `s` (read the files, deliver what is due, answer when the delegate calls are over), `f` (is the
   notification tappable) or `t` (tap it), then for `f` and `t` the identifier in UTF-8, ended by closing the sending
-  side. The reply is the byte 0, or the byte 1 and a diagnostic. Where the app has made no socket, `permission` and
-  `clock` only write their files.
+  side. The reply is the byte 0, or the byte 1 and a diagnostic. Where the app has made no socket, `permission`
+  only writes its file.
 
 ## Answered by the oracle
 
