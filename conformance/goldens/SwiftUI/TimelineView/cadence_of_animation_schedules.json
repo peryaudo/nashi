@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TimelineView/cadence_of_animation_schedules",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "sixty",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "paused",
+      "kind": "value",
+      "value": ["minutes false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b43678b1468e7c6d2d493afefcac55f9942a72f3fd8701e60778a9d07473ed01"
+}

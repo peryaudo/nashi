@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/cadence_of_minute_and_explicit",
+  "records": [
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "dense",
+      "kind": "value",
+      "value": ["minutes false"]
+    },
+    {
+      "key": "sparse",
+      "kind": "value",
+      "value": ["minutes false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36c10972f97334c86dad7fa1050c01da55f157a676a5f9b5aa41825188288875"
+}

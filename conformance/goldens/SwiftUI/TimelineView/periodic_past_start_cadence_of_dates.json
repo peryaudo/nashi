@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TimelineView/periodic_past_start_cadence_of_dates",
+  "records": [
+    {
+      "key": "intervals from start",
+      "kind": "value",
+      "value": [100.0, 101.0, 102.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5310a73d9839e60572bbad3eec33e6ec8a233450ba1049d9a64c185e54562f6"
+}

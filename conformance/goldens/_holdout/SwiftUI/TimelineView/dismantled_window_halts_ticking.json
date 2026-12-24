@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TimelineView/dismantled_window_halts_ticking",
+  "records": [
+    {
+      "key": "ticked while shown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "content runs afterwards",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72e8dc3adcc32af20eb9107f4d7114dee3267474f402239f3a6db632e4e2b596"
+}

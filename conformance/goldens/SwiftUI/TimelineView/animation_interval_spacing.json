@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TimelineView/animation_interval_spacing",
+  "records": [
+    {
+      "key": "spacing",
+      "kind": "value",
+      "value": [0.1, 0.1, 0.1, 0.1]
+    },
+    {
+      "key": "later spacing is exact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first date is current",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31fd4665f7a1855fb9969e941323422bb643bee36062a1cc59b6ab7b7d310852"
+}
