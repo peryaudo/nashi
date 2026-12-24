@@ -21,16 +21,32 @@ is in [the gaps file](../../known-gaps/SwiftUI/NamedSystemFonts.md).
   names. Its glyphs, widths and vertical metrics are Zen Maru Gothic's.
 - R3. No bold or italic is made up: the table has one weight of the family.
 
+## Names the apps pass
+
+A survey of the sources under `apps/` for names passed to `UIFont(name:size:)`, `Font.custom` and
+`CTFontCreateWithName`, without the fonts the apps bundle: `HiraMaruProN-W4`, which the item names; `HelveticaNeue`
+(dimeApp); `SFProText-Medium` (pocket-casts-ios); `SF Pro` (firefox-ios); and the family name of the system font,
+read from `UIFont.systemFont(ofSize:)` (pocket-casts-ios). Names that reach a call only through a variable may be
+missing.
+
+## Probes
+
+Ten public probes, with no golden yet, so none of R1 to R3 is verified against the oracle. There are no holdout
+probes: the set is closed to what the goal counts.
+
+| Probe (`SystemFont/`) | Records |
+|---|---|
+| `UIKit` `named_round_gothic_metrics` | `UIFont` names and vertical metrics at 17 and 100 |
+| `UIKit` `named_round_gothic_core_text` | Core Text vertical metrics and names at 100 |
+| `UIKit` `named_round_gothic_label_sizes` | `UILabel` sizes of one line at 17 and 28: Japanese, Latin, digits |
+| `UIKit` `named_round_gothic_label_two_lines` | `UILabel` size of two lines |
+| `UIKit` `named_font_name_lookup` | family name, full name, other case and an unknown name |
+| `UIKit` `named_app_font_metrics` | what the other names above give, and their metrics |
+| `SwiftUI` `named_round_gothic_text_sizes` | `Text` of one and three lines at fixed 17 and 28 |
+| `SwiftUI` `named_round_gothic_text_scaled` | `relativeTo: .body` at large and accessibility3 |
+| `SwiftUI` `named_round_gothic_text_styles` | `bold()`, `weight(.bold)`, `italic()` beside the plain text |
+| `SwiftUI` `named_app_font_text_sizes` | `Text` in `SF Pro` and the system family name beside the system font |
+
 ## Not probed
 
-No golden records any of the following, so each is an assumption:
-
-- The vertical metrics of `HiraMaruProN-W4` (`ascender`, `descender`, `leading`, `capHeight`, `xHeight`,
-  `lineHeight` at a large size), and the heights of a `Text` and a `UILabel` in it, one line and several. Nashi
-  takes Zen Maru Gothic's, which are not iOS's.
-- Widths of Latin, digit and Japanese strings.
-- `fontName`, `familyName` and the Core Text names; whether the family name, the full name or other case of letters
-  find the font.
-- `bold()`, `weight(_:)` and `italic()` on it.
-- Which other iOS fonts the apps name, and what a name no table and no iOS font has gives in `UIFont(name:size:)`
-  and `CTFontCreateWithName`.
+- Widths of other strings and sizes than the probes', and the underline, bounding box, traits and tables.

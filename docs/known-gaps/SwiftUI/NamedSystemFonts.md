@@ -19,6 +19,18 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NamedSystemFon
   any font but the system font.
 - Metrics beyond names and sizes (bounding box, underline, traits and tables) are Zen Maru Gothic's.
 
+## Waiting
+
+- `UIKit/SystemFont/named_round_gothic_label_two_lines` does not build for the target: `UILabel.numberOfLines` is
+  not declared.
+
+## Open, not verified against the oracle
+
+- The probes the [memo](../../spec/SwiftUI/NamedSystemFonts.md) lists have no golden yet. The vertical metrics, line
+  heights and name lookup of the target are assumptions until they do.
+- `HelveticaNeue`, `SFProText-Medium`, `SF Pro` and the system font's family name, which apps pass, are not in the
+  table.
+
 ## Traps
 
 - `CTFontCopyName` for a key other than the family, full and PostScript names (`CTFontCopyName(_:_:)`).
