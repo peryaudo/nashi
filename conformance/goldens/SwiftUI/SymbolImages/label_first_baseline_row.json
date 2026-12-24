@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_first_baseline_row",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "label": [217.833333, 448.120117, 65.333333, 24.879883],
+        "text": [118.833333, 423.0, 89.0, 56.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99f1fadd97ad06333ff95cf16d43332e5257cfa61f7f2148f8175b6d054e47b3"
+}

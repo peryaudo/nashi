@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SymbolImages/compile_Image_init_systemName_variableValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08c7ab3ebd9318779d894202dc2e675deaa3e6c6e17455fabc2951f0344df097"
+}

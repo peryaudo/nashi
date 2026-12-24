@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/SymbolImages/copper_sparrow_gliding",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "bell": [191.5, 470.666667, 19.0, 19.333333],
+        "bookmark": [192.333333, 410.666667, 17.333333, 20.0],
+        "doc": [192.0, 530.0, 18.0, 20.0],
+        "folder": [189.5, 353.333333, 23.0, 17.333333],
+        "gearshape": [190.666667, 293.333333, 20.666667, 20.0],
+        "magnifyingglass": [190.833333, 590.0, 20.333333, 18.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18338d4a8c8f7d7cb305ffdcc849e1d26517822f686d38d548510838b8234dcf"
+}

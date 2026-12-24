@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/SymbolImages/walnut_current_sleeping",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "above": [189.166667, 398.666667, 23.666667, 17.333333],
+        "below": [189.166667, 486.0, 23.666667, 17.333333],
+        "leadingSpace": [201.0, 436.0, 0.0, 0.0],
+        "offer": [176.0, 446.0, 50.0, 30.0],
+        "resizable": [176.0, 446.0, 50.0, 30.0],
+        "stack": [176.0, 398.666667, 50.0, 104.666667],
+        "upper": [201.0, 426.0, 0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35329d54e576d554f03c303fde2f2209b23ebd5c7b4a1133935e614edea8af5d"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/SymbolImages/frame_under_small_and_large_offers",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "free": [191.5, 323.166667, 19.0, 20.666667],
+        "large": [101.0, 428.833333, 200.0, 150.0],
+        "largeImage": [191.5, 493.5, 19.0, 20.666667],
+        "small": [199.0, 383.833333, 4.0, 5.0],
+        "smallImage": [191.5, 376.0, 19.0, 20.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dd9110bfc7b9b520c417d45d61e58de1f5f593678a58c08380c8ac778f63a30"
+}

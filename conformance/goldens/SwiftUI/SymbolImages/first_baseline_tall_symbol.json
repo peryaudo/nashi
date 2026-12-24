@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/SymbolImages/first_baseline_tall_symbol",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "symbol": [232.166667, 447.833333, 19.0, 20.666667],
+        "text": [150.833333, 428.5, 71.333333, 45.0]
+      }
+    },
+    {
+      "key": "uikitBaseline",
+      "kind": "geometry",
+      "value": 3.666667
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24eea10182c22bb8e3cbcb4fc5a268f55cb92c6f24fa317bfc205a1750df90cc"
+}

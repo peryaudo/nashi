@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/SymbolImages/last_baseline_large_symbol",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "symbol": [199.666667, 420.0, 84.0, 62.0],
+        "text": [118.333333, 436.0, 71.333333, 45.0]
+      }
+    },
+    {
+      "key": "uikitBaseline",
+      "kind": "geometry",
+      "value": 2.666667
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db632e96dd12aed79ecf78e2aec844ac1d6a016cc7b6b9b0fbca18c4862204c8"
+}

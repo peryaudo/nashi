@@ -1,0 +1,15 @@
+{
+  "probe": "SwiftUI/SymbolImages/environment_image_scale_default",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "plain": "medium"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05f67fb4cfafe2cf33ea24e0522e37a984a8726addc4418070d49803da3c5ff3"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_in_toolbar_item",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "label": [-12.166667, -14.0, 24.333333, 28.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd926176f2e87f4083e7af72ae570b15f79d982b40b5d48d9fe0f52b08a8d45a"
+}

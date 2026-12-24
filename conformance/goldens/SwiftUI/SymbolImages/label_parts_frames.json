@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_parts_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "icon": [190.166667, 482.439941, 21.666667, 24.666667],
+        "label": [157.166667, 394.893392, 87.666667, 24.879883],
+        "title": [172.0, 439.773275, 58.0, 22.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "928df12eb371b44f19961e72f6734db2f8b0767c62ceec060b3d2d14433ad295"
+}

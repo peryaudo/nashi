@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/resizable_aspect_fill",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "fillTall": [-10.499994, 446.0, 422.999988, 90.0],
+        "fillWide": [141.0, 317.428569, 120.0, 137.142861],
+        "tallOffer": [186.0, 446.0, 30.0, 90.0],
+        "wideOffer": [141.0, 366.0, 120.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddcfee7eeff6a07d668f867796fd26fbe33e6004af4fae601369b7beecf06bac"
+}

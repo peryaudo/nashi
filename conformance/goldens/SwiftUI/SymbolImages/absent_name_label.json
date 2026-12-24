@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SymbolImages/absent_name_label",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "absent": [171.333333, 375.666667, 59.333333, 22.666667],
+        "empty": [171.333333, 418.333333, 59.333333, 22.666667],
+        "present": [157.333333, 461.0, 87.333333, 22.666667],
+        "title": [175.333333, 503.666667, 51.333333, 22.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd365d6b592123f5046c641dde3c0440edfa86f58238a7f150688ad93cb93f48"
+}

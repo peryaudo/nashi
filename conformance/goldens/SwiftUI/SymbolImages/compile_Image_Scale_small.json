@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SymbolImages/compile_Image_Scale_small",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78c20881b4373846534f2e511e79b8e4cbef519d691bea515874866fc209cd42"
+}

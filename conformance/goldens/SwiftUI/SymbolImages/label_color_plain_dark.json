@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_color_plain_dark",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "label": [91.0, 430.666667, 220.0, 40.666667]
+      }
+    },
+    {
+      "key": "iconGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "iconHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "iconColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "titleGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "titleHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "titleColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b70ea1de24df49568b409dfc741dcfdf731ea0c4d2bce7cc23a0c8f6f3d12a7"
+}

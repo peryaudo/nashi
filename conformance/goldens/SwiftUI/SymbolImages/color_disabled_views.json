@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/SymbolImages/color_disabled_views",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [154.0, 466.0, 94.0, 90.666667],
+        "image": [154.0, 345.333333, 94.0, 90.666667]
+      }
+    },
+    {
+      "key": "imageGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "imageHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "imageColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "buttonGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "buttonHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonColor",
+      "kind": "sample",
+      "value": [0.772549, 0.772549, 0.780392, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee7b5a70bb043c9922c05cce6aa93052fbc6408e1f6289a24da8d658329b91e5"
+}

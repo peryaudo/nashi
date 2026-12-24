@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/SymbolImages/plain_frames_wide_flat_tall",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "chevron.down": [191.666667, 417.5, 18.666667, 10.333333],
+        "chevron.left": [194.666667, 511.5, 12.666667, 16.666667],
+        "ellipsis": [191.833333, 314.833333, 18.333333, 5.333333],
+        "line.3.horizontal.decrease.circle": [191.166667, 568.166667, 19.666667, 19.0],
+        "minus": [192.0, 467.833333, 18.0, 3.666667],
+        "rectangle": [189.166667, 360.166667, 23.666667, 17.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6389a853e6144c80ec3ee6e758998c22727528b0ef6a51330deb8d9f30a634d8"
+}

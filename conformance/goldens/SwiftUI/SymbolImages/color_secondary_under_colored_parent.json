@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/SymbolImages/color_secondary_under_colored_parent",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "secondary": [154.0, 405.666667, 94.0, 90.666667]
+      }
+    },
+    {
+      "key": "secondaryGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "secondaryHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondaryColor",
+      "kind": "sample",
+      "value": [1.0, 0.607843, 0.619608, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8c7f49068f6705aba0f859cac607a9761ca98b3c6a9f381d40c50bc9e6366d0"
+}

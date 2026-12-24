@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SymbolImages/compile_type_Label",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9f94e5b55e662c38bde3cd3d62f44285b11c4f1370b0ee7d2d9443e67d1d883"
+}

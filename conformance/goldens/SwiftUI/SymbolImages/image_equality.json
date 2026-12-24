@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/SymbolImages/image_equality",
+  "records": [
+    {
+      "key": "sameName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherName",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nilVariable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "variable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resizableAgainstPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resizableSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameVariable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherVariable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoAbsent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "againstUIImage",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33d76f1d1c79aee2f379f1e4935974ab6a298714a2552e22f32e02f3a3226d8c"
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/SymbolImages/amber_willow_humming",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "headline": [183.5, 439.5, 35.0, 30.666667],
+        "larger": [188.0, 490.166667, 26.0, 21.666667],
+        "plain": [184.0, 390.166667, 34.0, 29.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "492bce089a31a1fcccd98b5d2d6e7a058b7d7a894e8f1dd67d3673e35eb8dbd7"
+}

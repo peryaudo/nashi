@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/SymbolImages/hazel_glacier_turning",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "boxed": [179.0, 246.0, 44.0, 130.0],
+        "fill": [129.958329, 546.0, 142.083342, 110.0],
+        "filled": [166.0, 546.0, 70.0, 110.0],
+        "fit": [156.0, 424.684209, 90.0, 72.631582],
+        "fitted": [156.0, 416.0, 90.0, 90.0],
+        "inner": [179.0, 246.0, 44.0, 130.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ba102baf4c5817c926e59b5b115c535bcbeca496fe5e75a5c6d1fb01c1372de"
+}

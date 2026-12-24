@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/SymbolImages/image_scale_on_bitmap",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "large": [186.0, 441.0, 30.0, 20.0],
+        "plain": [186.0, 481.0, 30.0, 20.0],
+        "small": [186.0, 401.0, 30.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c44a9b9454154a26054d1e93031cb86aae9666dbd875233339078f5bc150e36c"
+}

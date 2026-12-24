@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/SymbolImages/velvet_harbour_drifting",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "caption2": [194.833333, 492.0, 12.333333, 3.666667],
+        "footnote": [194.0, 473.333333, 14.0, 4.666667],
+        "headline": [191.666667, 453.0, 18.666667, 6.333333],
+        "largeTitle": [182.5, 406.333333, 37.0, 11.0],
+        "title2": [188.833333, 431.333333, 24.333333, 7.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd6c0e8a2cb33bafdf5e1784ce053cfd1929ede711e310ba066b3a237347420b"
+}

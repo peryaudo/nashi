@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/SymbolImages/environment_image_scale_modifier",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "inherited": "large",
+        "large": "large",
+        "replaced": "medium",
+        "small": "small"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e8f2dc6de934698850e8b344036422e5fbc85321bfb65dd5b8b2b80d5800ce5"
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/SymbolImages/cinder_lagoon_folding",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "flat": [241.5, 453.666667, 18.0, 3.666667],
+        "symbol": [142.5, 434.666667, 43.333333, 32.0],
+        "text": [191.833333, 438.0, 43.666667, 29.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2387e35e75098c8501863164743440acb1fa675f614198cdd44af39dc7c8879"
+}

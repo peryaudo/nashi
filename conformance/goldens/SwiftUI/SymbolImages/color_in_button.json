@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/SymbolImages/color_in_button",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [154.0, 345.333333, 94.0, 90.666667],
+        "tinted": [154.0, 466.0, 94.0, 90.666667]
+      }
+    },
+    {
+      "key": "buttonGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "buttonHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonColor",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "tintedGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tintedHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tintedColor",
+      "kind": "sample",
+      "value": [0.203922, 0.780392, 0.34902, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b081b1f639103e6e521ad68f92a981ce097f028293199c709369f0698c946c9"
+}

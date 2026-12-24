@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/SymbolImages/hstack_spacing_text_symbol",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "symbol": [216.166667, 442.666667, 12.666667, 16.666667],
+        "text": [173.166667, 441.5, 35.0, 19.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f34b33024de16049bcdb8dbcfcba97543a7c4d2ca3f999fa2fdfaef169f8e337"
+}

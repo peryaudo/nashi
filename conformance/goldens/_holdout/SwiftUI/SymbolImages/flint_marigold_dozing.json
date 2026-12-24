@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/SymbolImages/flint_marigold_dozing",
+  "records": [
+    {
+      "key": "sameName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherName",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twoAbsent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b30fa2596826b82125f9059e99b1acabdece3e449694627ca25596f400d35fe4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/font_bold_modifiers",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "fontBold": [178.166667, 390.5, 45.666667, 63.333333],
+        "fontWeightValue": [175.833333, 465.833333, 50.333333, 67.333333],
+        "plain": [179.166667, 319.5, 43.666667, 59.0],
+        "styleWeight": [187.333333, 545.166667, 27.333333, 37.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a9e09da098aa1fe3473c424e2c19d5b418be2732dbb612b27f19a9c8ae8383d"
+}

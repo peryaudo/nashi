@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/absent_name_empty_stack",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "absent": [201.0, 451.0, 0.0, 0.0],
+        "after": [209.0, 442.333333, 23.666667, 17.333333],
+        "before": [169.333333, 442.333333, 23.666667, 17.333333],
+        "stack": [169.333333, 442.333333, 63.333333, 17.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96f08b250d98a4b152f316c8e8949ced718fd2d18f7d41f672ef1b220d71117c"
+}

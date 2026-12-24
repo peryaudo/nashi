@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SymbolImages/saffron_quarry_waiting",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "below": [185.0, 450.5, 32.0, 32.333333],
+        "symbol": [123.166667, 420.166667, 34.0, 29.333333],
+        "text": [165.166667, 419.166667, 75.0, 31.333333],
+        "trailing": [248.166667, 426.0, 30.666667, 17.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c9ee7305633f77425172bc15827e6e1f3604b61a0c1f3f81659d1ff605006dd"
+}

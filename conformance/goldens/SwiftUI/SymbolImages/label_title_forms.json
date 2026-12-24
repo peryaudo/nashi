@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_title_forms",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "key": [160.5, 393.680176, 81.0, 24.879883],
+        "resource": [160.5, 483.439941, 81.0, 24.879883],
+        "string": [160.5, 438.560059, 81.0, 24.879883]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f73509249a50934372da1ad97645f39156548b7abe1bc57fcf288c79230a939f"
+}

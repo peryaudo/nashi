@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/SymbolImages/plain_frames_common_names",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "checkmark": [191.833333, 352.833333, 18.333333, 16.333333],
+        "chevron.right": [194.666667, 587.833333, 12.666667, 16.666667],
+        "plus": [192.0, 469.833333, 18.0, 16.0],
+        "square.and.arrow.up": [191.5, 525.833333, 19.0, 22.0],
+        "trash": [191.5, 409.166667, 19.0, 20.666667],
+        "xmark": [192.333333, 297.5, 17.333333, 15.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f144a12bebe8004390a5fc1864698e33e884f11a2bacd1331f4a00b7d0c63784"
+}

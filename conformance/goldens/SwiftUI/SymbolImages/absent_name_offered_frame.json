@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/absent_name_offered_frame",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "offer": [161.0, 371.0, 80.0, 60.0],
+        "plain": [201.0, 401.0, 0.0, 0.0],
+        "resizable": [161.0, 451.0, 80.0, 60.0],
+        "styled": [201.0, 531.0, 0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10873a19fbd2cf0091d0d0a63929ee434b5bf7857d27991c7220f0d811a09721"
+}

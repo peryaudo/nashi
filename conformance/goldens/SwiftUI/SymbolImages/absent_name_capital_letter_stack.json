@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/absent_name_capital_letter_stack",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "absent": [201.0, 451.0, 0.0, 0.0],
+        "after": [209.0, 442.333333, 23.666667, 17.333333],
+        "before": [169.333333, 442.333333, 23.666667, 17.333333],
+        "stack": [169.333333, 442.333333, 63.333333, 17.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20ae77b62375f19a0014b2b54ff1a54bf74e7899f2e154acb2a2cce0878b0277"
+}

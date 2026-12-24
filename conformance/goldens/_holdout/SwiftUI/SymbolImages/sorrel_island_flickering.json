@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/SymbolImages/sorrel_island_flickering",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "high": [191.5, 441.333333, 19.0, 19.333333],
+        "low": [191.5, 402.0, 19.0, 19.333333],
+        "plain": [191.5, 480.666667, 19.0, 19.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1f2d84568b43f0b0e7b457b39fca2aa306b021b4124e575e37c20b14a82f31f"
+}

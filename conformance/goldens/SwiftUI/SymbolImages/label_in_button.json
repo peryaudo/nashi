@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_in_button",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "alone": [165.666667, 466.0, 70.666667, 20.989014],
+        "button": [165.666667, 415.010986, 70.666667, 20.989014],
+        "label": [165.666667, 415.010986, 70.666667, 20.989014]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8038b681eb7df71252823ed079ac71ecb103d03a00a8e9d2ec3d14f128f8310e"
+}

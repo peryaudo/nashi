@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/SymbolImages/russet_comet_sailing",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "gray": [149.166667, 466.0, 103.666667, 93.0],
+        "purple": [146.0, 343.0, 110.0, 93.0]
+      }
+    },
+    {
+      "key": "purpleGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "purpleHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "purpleColor",
+      "kind": "sample",
+      "value": [0.796078, 0.188235, 0.878431, 1.0]
+    },
+    {
+      "key": "grayGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "grayHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grayColor",
+      "kind": "sample",
+      "value": [0.34902, 0.34902, 0.34902, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0caf1fe2f14e08ad65a84afd87dbc2552aebbf35f23af39a73b8db4c302b744b"
+}

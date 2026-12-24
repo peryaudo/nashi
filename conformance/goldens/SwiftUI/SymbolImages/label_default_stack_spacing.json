@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_default_stack_spacing",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "first": [167.166667, 414.786784, 67.666667, 24.879883],
+        "second": [167.666667, 439.666667, 66.666667, 24.879883],
+        "third": [174.833333, 464.546549, 52.333333, 22.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ec3075acae4b44ed085f46750c0102bfd7f537ebfc3bc5619201ab5e2854c98"
+}

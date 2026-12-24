@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_icon_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "chevron.right": [170.166667, 462.106608, 61.666667, 22.666667],
+        "ellipsis": [166.666667, 376.773275, 68.666667, 22.666667],
+        "minus": [167.0, 504.773275, 68.0, 22.666667],
+        "rectangle": [163.5, 419.439941, 75.0, 22.666667],
+        "title": [181.5, 547.439941, 39.0, 22.666667],
+        "trash": [166.666667, 331.893392, 68.666667, 24.879883]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b8ee81397d2e87355b255ffa5917a0f7e071e5b81e8641b2e785cbd21181050"
+}

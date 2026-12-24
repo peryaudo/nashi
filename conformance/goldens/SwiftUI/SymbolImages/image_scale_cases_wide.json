@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/image_scale_cases_wide",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "large": [185.666667, 523.666667, 30.666667, 23.666667],
+        "medium": [189.166667, 466.333333, 23.666667, 17.333333],
+        "plain": [189.166667, 354.666667, 23.666667, 17.333333],
+        "small": [191.5, 412.0, 19.0, 14.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cd5e68169668246741a0d8d13ac45cf9aacf1ec084abaffe098a9faba06dc24"
+}

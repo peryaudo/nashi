@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SymbolImages/accessibility_symbol_images",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21a18dfcc23b57304b1326621894445c64a1357b6f6c64658311963755fde3f0"
+}

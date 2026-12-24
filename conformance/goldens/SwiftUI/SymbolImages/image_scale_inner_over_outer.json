@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/SymbolImages/image_scale_inner_over_outer",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "inner": [193.5, 408.666667, 15.0, 16.666667],
+        "innerLarge": [189.0, 465.333333, 24.0, 28.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d76b3607913a32c9550666aea6f03cd064800ad5097bb5d53547bae5e0a5069"
+}

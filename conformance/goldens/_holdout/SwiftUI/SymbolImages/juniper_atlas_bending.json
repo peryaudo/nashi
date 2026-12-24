@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/SymbolImages/juniper_atlas_bending",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "chevron.down": [153.5, 509.893921, 95.0, 30.333333],
+        "folder": [150.0, 363.772746, 102.0, 30.333333],
+        "gearshape": [151.833333, 313.439412, 98.333333, 32.333333],
+        "line.3.horizontal.decrease.circle": [152.5, 460.893921, 97.0, 31.0],
+        "magnifyingglass": [152.333333, 412.106079, 97.333333, 30.787842],
+        "title": [172.333333, 558.227254, 57.333333, 30.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11554643008d17774b8750dcac1ae23f2ed55b1d3c7450f92e60c152b3036ec6"
+}

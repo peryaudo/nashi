@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/SymbolImages/font_nil_and_inner_over_outer",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "inner": [192.666667, 472.166667, 16.666667, 12.333333],
+        "nilInside": [189.166667, 444.833333, 23.666667, 17.333333],
+        "outer": [189.166667, 417.5, 23.666667, 17.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec3536e926abca67b52dfda3625e88d1b167e0459e4d245f2255be983f9315e8"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/resizable_font_and_scale_in_frame",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "font": [176.0, 381.0, 50.0, 50.0],
+        "fontImage": [176.0, 381.0, 50.0, 50.0],
+        "scale": [176.0, 471.0, 50.0, 50.0],
+        "scaleImage": [176.0, 471.0, 50.0, 50.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abc3589f71ac6ad8c9e712de3058368f796f89652c854fbea1f6fd26a30aa1a5"
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_image_scale",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "large": [153.166667, 479.833333, 95.666667, 27.666667],
+        "plain": [157.333333, 437.166667, 87.333333, 22.666667],
+        "small": [160.166667, 394.5, 81.666667, 22.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "314298a7383ee476b23db9056540cf75bcfbe9f8457fdcb934f0b303fa2d0c26"
+}

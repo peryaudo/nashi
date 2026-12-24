@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_in_list_row",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "image": [32.0, 164.666667, 19.0, 20.666667],
+        "row": [32.0, 112.833333, 83.666667, 20.333333],
+        "second": [32.0, 268.833333, 75.0, 20.333333],
+        "text": [32.0, 216.833333, 43.666667, 20.333333]
+      }
+    },
+    {
+      "key": "leadingGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "leadingHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leadingColor",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "wholeGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "wholeHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wholeColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "589dbcfea9181720be6af4aaf045dbf4489e29136b182e8b9c77ccc83527d4c5"
+}

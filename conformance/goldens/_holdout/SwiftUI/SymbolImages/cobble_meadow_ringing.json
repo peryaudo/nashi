@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/cobble_meadow_ringing",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "fixed": [192.666666, 382.5, 16.666668, 15.333334],
+        "fixedStyled": [196.333333, 437.833333, 9.333334, 8.666667],
+        "stretched": [162.5, 486.5, 77.0, 33.0],
+        "tiled": [162.5, 486.5, 77.0, 33.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04e32fd0f1a7586384509a7d4be85a063b00b836f286ff64acaef3a9375f75d4"
+}

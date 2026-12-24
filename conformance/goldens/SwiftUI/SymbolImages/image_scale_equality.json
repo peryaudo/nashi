@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/SymbolImages/image_scale_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [
+        [true, false, false],
+        [false, true, false],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "distinctCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "358f495bc599c74ec1a756533726cef6a5a0b8ac82328f93e3ef7670f0ed6628"
+}

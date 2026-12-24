@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/absent_name_trailing_space_stack",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "absent": [201.0, 451.0, 0.0, 0.0],
+        "after": [209.0, 442.333333, 23.666667, 17.333333],
+        "before": [169.333333, 442.333333, 23.666667, 17.333333],
+        "stack": [169.333333, 442.333333, 63.333333, 17.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02e13fd3443e5ff82d3420633b38ead0130858ec0a394ce2978a17fda7e0baf0"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SymbolImages/lilac_summit_drumming",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "absent": [153.0, 457.833333, 96.0, 34.666667],
+        "large": [126.0, 368.833333, 150.0, 42.333333],
+        "small": [136.333333, 417.166667, 129.333333, 34.666667],
+        "title": [157.0, 498.5, 88.0, 34.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ac84581cfeb2bac47c6f0c3ce741a1ea8e479549c4f05b0a1ee2fb7e8824577"
+}

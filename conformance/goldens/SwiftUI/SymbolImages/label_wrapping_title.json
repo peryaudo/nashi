@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/SymbolImages/label_wrapping_title",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "text": [151.0, 462.106608, 100.0, 112.0],
+        "wrapped": [135.833333, 327.893392, 130.333333, 114.213216]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "401c0bf89535608d878d92d12b9c18c5624933d7cc50fe11f4b09e0a723afcce"
+}

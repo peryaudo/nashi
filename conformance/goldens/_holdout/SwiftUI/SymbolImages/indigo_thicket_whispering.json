@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/SymbolImages/indigo_thicket_whispering",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "plain": [149.166667, 466.0, 103.666667, 93.0],
+        "secondary": [146.0, 343.0, 110.0, 93.0]
+      }
+    },
+    {
+      "key": "secondaryGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "secondaryHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondaryColor",
+      "kind": "sample",
+      "value": [0.552941, 0.552941, 0.576471, 1.0]
+    },
+    {
+      "key": "plainGround",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "plainHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10e0719c3ea3f4e18c12279db7b0b302ee96d86d2f89252ce07065ddbc40d10c"
+}

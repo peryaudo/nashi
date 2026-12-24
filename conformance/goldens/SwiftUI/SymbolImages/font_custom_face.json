@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SymbolImages/font_custom_face",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "custom34": [177.0, 333.833333, 48.0, 35.333333],
+        "custom60": [159.0, 444.5, 84.0, 62.0],
+        "customTall34": [182.166667, 526.5, 37.666667, 41.666667],
+        "system34": [177.0, 389.166667, 48.0, 35.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9c033b557244c402bd5b70e829b78ab36e093d465a6d0f2d7ecad595eea6459"
+}

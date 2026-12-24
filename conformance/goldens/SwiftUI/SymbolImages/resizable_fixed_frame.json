@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/resizable_fixed_frame",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "tall": [186.0, 446.0, 30.0, 90.0],
+        "tallImage": [186.0, 446.0, 30.0, 90.0],
+        "wide": [141.0, 366.0, 120.0, 40.0],
+        "wideImage": [141.0, 366.0, 120.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de06b6c44a2485a82e840b4134ed95f9741eb84d47e6084807fdb5c95d09b23e"
+}

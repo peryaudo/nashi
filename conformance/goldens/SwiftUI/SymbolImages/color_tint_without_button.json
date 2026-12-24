@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/SymbolImages/color_tint_without_button",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "tinted": [154.0, 405.666667, 94.0, 90.666667]
+      }
+    },
+    {
+      "key": "tintedGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tintedHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tintedColor",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bd4ad1b03d5c7e9c05130f85e6d8dce4a5b00e3737fa5daf4249f415d280db2"
+}

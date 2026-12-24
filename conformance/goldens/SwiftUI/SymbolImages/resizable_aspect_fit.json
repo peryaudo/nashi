@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/resizable_aspect_fit",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "fitTall": [186.0, 479.305085, 30.0, 23.38983],
+        "fitWide": [183.500001, 366.0, 34.999999, 40.0],
+        "tallOffer": [186.0, 446.0, 30.0, 90.0],
+        "wideOffer": [141.0, 366.0, 120.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30360fe4c6db4a83dae87f9a7da4ed50ff384c81118778ab5f22219914c81276"
+}

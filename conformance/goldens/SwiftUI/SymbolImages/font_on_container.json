@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/font_on_container",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "inherits": [177.0, 379.833333, 48.0, 35.333333],
+        "innerNil": [189.166667, 467.5, 23.666667, 17.333333],
+        "innerWins": [192.666667, 435.166667, 16.666667, 12.333333],
+        "outside": [189.166667, 504.833333, 23.666667, 17.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aae81aa7f5bf8e9afb3c715ca146dfeb4231c5070488916e2e5fd8ee6cbcf022"
+}

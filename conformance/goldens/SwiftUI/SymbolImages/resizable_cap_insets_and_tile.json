@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/resizable_cap_insets_and_tile",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "capped": [151.0, 371.0, 100.0, 60.0],
+        "cappedImage": [151.0, 371.0, 100.0, 60.0],
+        "tiled": [151.0, 471.0, 100.0, 60.0],
+        "tiledImage": [151.0, 471.0, 100.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22651b7e9817af9a08a82640c15cf81521e7d1262c4b6f3444e895239db3f61c"
+}

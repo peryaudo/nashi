@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/size_category_small_category",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "fixed": [184.333333, 456.833333, 33.333333, 36.666667],
+        "large": [188.166667, 513.5, 25.666667, 19.666667],
+        "plain": [193.333333, 368.833333, 15.333333, 17.333333],
+        "title": [187.166667, 406.166667, 27.666667, 30.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "654c34467f14656d873d9780f87e6e33130252500df652c5d19577c0424c0f0c"
+}

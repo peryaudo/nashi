@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SymbolImages/stack_spacing_two_symbols",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "a": [178.333333, 430.166667, 19.0, 20.666667],
+        "b": [205.333333, 437.833333, 18.333333, 5.333333],
+        "c": [189.166667, 450.833333, 23.666667, 17.333333],
+        "d": [192.0, 468.166667, 18.0, 3.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a3c341d0a6615bcc0c6623b6612e3173b6848686a02256066d948633ec4c57c"
+}

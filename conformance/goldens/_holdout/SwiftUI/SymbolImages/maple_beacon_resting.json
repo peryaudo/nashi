@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/maple_beacon_resting",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "s0": [196.666667, 360.5, 8.666667, 12.0],
+        "s1": [194.0, 382.5, 14.0, 19.0],
+        "s2": [181.833333, 411.5, 38.333333, 51.333333],
+        "s3": [175.833333, 472.833333, 50.333333, 68.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09ff4d37a1f38e3f0de255c5bed9e0b7d5bfe4bf5b5dcbb85cc10379dce3cb4a"
+}

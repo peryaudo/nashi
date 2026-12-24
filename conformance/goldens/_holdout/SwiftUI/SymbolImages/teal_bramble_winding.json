@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/SymbolImages/teal_bramble_winding",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "markdown": [104.5, 478.5, 193.0, 27.0],
+        "resource": [111.833333, 437.5, 178.333333, 27.0],
+        "substring": [148.5, 396.5, 105.0, 27.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3b9b8577d8c3e98b2effbadc0c1aca43135b407236b7a22faa919d6041a6cae"
+}

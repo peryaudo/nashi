@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SymbolImages/compile_Label_init_titleResource_systemImage",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5e87a7fb27ef5e6d9fc2e75eae89cc9bb8ac91bd823342b0a704733445f1e45"
+}

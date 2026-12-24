@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/SymbolImages/color_resizable_foreground",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "orange": [156.0, 406.0, 90.0, 90.0]
+      }
+    },
+    {
+      "key": "orangeGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "orangeHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "orangeColor",
+      "kind": "sample",
+      "value": [1.0, 0.552941, 0.156863, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4dae95de678f70aa3b1e614bf7746c0d07ed35ff020bccb59ea6580768377a5"
+}

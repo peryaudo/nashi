@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/SymbolImages/resizable_fixed_size",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "font": [172.5, 415.666666, 57.0, 65.333336],
+        "plain": [192.833333, 356.999998, 16.333334, 18.666668],
+        "scale": [190.666666, 521.000002, 20.666668, 24.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d6d2b6b84c93535877a7eb5b25948372fdb97c2dae47da99ea3078cdfcbc6b6"
+}

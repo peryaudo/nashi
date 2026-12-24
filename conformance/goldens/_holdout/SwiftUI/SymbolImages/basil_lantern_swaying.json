@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/SymbolImages/basil_lantern_swaying",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "big": [32.0, 164.0, 149.333333, 33.666667],
+        "row": [32.0, 112.833333, 103.0, 20.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c1ce60f1c4b710ebe57c79a74d5520cae49208b4bd1cad44385dec9a91b5ec7"
+}

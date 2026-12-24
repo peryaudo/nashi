@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/SymbolImages/first_baseline_flat_symbol",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "symbol": [232.5, 456.166667, 18.333333, 5.333333],
+        "text": [151.166667, 428.5, 71.333333, 45.0]
+      }
+    },
+    {
+      "key": "uikitBaseline",
+      "kind": "geometry",
+      "value": -3.333333
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43e6557750a3197e88e3916d64453a62f67915e6d965452899cd4b4e4d04e7f4"
+}

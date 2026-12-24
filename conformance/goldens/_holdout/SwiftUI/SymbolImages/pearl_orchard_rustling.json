@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/SymbolImages/pearl_orchard_rustling",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "button": [146.0, 343.0, 110.0, 93.0],
+        "off": [146.0, 466.0, 110.0, 93.0]
+      }
+    },
+    {
+      "key": "buttonGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "buttonHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonColor",
+      "kind": "sample",
+      "value": [1.0, 0.552941, 0.156863, 1.0]
+    },
+    {
+      "key": "offGround",
+      "kind": "sample",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "offHasInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "offColor",
+      "kind": "sample",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "581ca935e533a887fdbd8ccdb75985b26c2868e5771b773c8cc7d86e3db85f59"
+}

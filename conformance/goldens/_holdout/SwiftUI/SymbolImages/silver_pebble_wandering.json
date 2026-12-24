@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SymbolImages/silver_pebble_wandering",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "large": [188.166667, 471.666667, 25.666667, 25.0],
+        "medium": [188.166667, 407.0, 25.666667, 24.666667],
+        "nested": [190.833333, 536.666667, 20.333333, 18.666667],
+        "small": [190.666667, 346.666667, 20.666667, 20.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92fb8f6a4b09ca13974f154909f92f3de8fbcdac76a0c75e5cd59e3d252011ec"
+}

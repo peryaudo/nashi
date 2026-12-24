@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/SymbolImages/center_alignment_symbol",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "symbol": [208.833333, 432.666667, 65.666667, 36.666667],
+        "text": [127.5, 428.5, 71.333333, 45.0]
+      }
+    },
+    {
+      "key": "uikitBaseline",
+      "kind": "geometry",
+      "value": -0.666667
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1f5d8be9f9a66757229ddb73c04ef5a70eb964b9c5d64c94f19550a37f7890c"
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/SymbolImages/environment_image_scale_write",
+  "records": [
+    {
+      "key": "framesCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "inherited": [185.666667, 478.166667, 30.666667, 23.666667],
+        "large": [185.666667, 434.5, 30.666667, 23.666667],
+        "small": [191.5, 400.166667, 19.0, 14.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc13680d6709db66bd4eeb0d828a43a3096675362a6bfa6d4b8c8f85af3b6a0e"
+}
