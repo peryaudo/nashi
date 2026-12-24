@@ -825,7 +825,7 @@ public struct Section<Parent, Content, Footer> {
     internal let header: Parent
     internal let content: Content
     internal var footer: Footer? = nil
-    public init(header: Parent, @ViewBuilder content: () -> Content) where Parent : View, Content : View, Footer == EmptyView { self.header = header; self.content = content() }
+    public init(header: Parent, @ViewBuilder content: () -> Content) where Parent : View, Content : View, Footer == EmptyView { self.header = header; self.content = content(); self.footer = EmptyView() }
     public init(@ViewBuilder content: () -> Content) where Parent == EmptyView, Content : View, Footer == EmptyView { self.init(header: EmptyView(), content: content) }
     public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent) where Parent : View, Content : View, Footer == EmptyView { self.init(header: header(), content: content) }
     public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) where Parent == Text, Content : View, Footer == EmptyView { self.init(header: Text(titleKey), content: content) }

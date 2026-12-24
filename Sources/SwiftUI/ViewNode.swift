@@ -46,6 +46,7 @@ internal import NashiRuntime
     var switchHasChanged = false
     var searchSession: SearchSession?
     var listScroll: ListScrollContainer?
+    var scrollIdentifier: AnyHashable?
     var listMeasuredSize: CGSize?
     var listMeasuredFrame: CGRect?
     var listRowVisible = false

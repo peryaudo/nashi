@@ -601,17 +601,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             if let carried { scroll.bringSubviewToFront(carried) }
             if let region = engine.navigationRegion, region.hasLargeTitle, let title = region.title {
                 // The expanded title scrolls with the list, while the inline title remains in the bar.
-                let font = UIFont.systemFont(ofSize: 34, weight: .bold)
-                let width = min(max(0, viewport.width - 32), ceilPixel((title as NSString).size(withAttributes: [.font: font]).width))
                 let titleBlock = ListDecoration(frame: CGRect(x: 0, y: -52, width: viewport.width, height: 52))
-                let label = nashiMakeNavigationLabel(CGRect(x: 16, y: 11 / 3, width: width, height: 122 / 3))
-                label.text = title
-                label.font = font
-                label.backgroundColor = .clear
-                label.isUserInteractionEnabled = false
-                // A pushed screen's scrolling title reads as static text as well as a header.
-                if region.isPushed { label.accessibilityTraits = [.header, .staticText] }
-                titleBlock.addSubview(label)
+                fillScrollingTitle(titleBlock, title: title, width: viewport.width, pushed: region.isPushed)
                 titleBlock.alpha = scroll.titleCollapsed ? 0 : 1
                 scroll.addSubview(titleBlock)
                 if scroll.contentOffset.y > -top, !HiddenLayout.active, let ground = scroll.backgroundColor {

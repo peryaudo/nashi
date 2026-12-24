@@ -238,6 +238,36 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 """
 
 
+SCROLL_APP = """import SwiftUI
+
+@main struct ScrollApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ScrollView {
+                LazyVStack(spacing: 0, pinnedViews: [.sectionHeaders, .sectionFooters]) {
+                    Section {
+                        ForEach(0..<30, id: \\.self) { index in
+                            VStack(alignment: .leading, spacing: 0) { Text("Row \\(index)").font(.system(size: 30)) }
+                                .frame(maxWidth: .infinity, minHeight: 100, maxHeight: 100, alignment: .leading)
+                                .background(Color(red: 1, green: 0, blue: 0))
+                        }
+                    } header: {
+                        Text("HEAD").font(.system(size: 40))
+                            .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60, alignment: .leading)
+                            .background(Color(red: 0, green: 0, blue: 1))
+                    } footer: {
+                        Text("FOOT").font(.system(size: 40))
+                            .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60, alignment: .leading)
+                            .background(Color(red: 0, green: 1, blue: 0))
+                    }
+                }
+            }
+        }
+    }
+}
+"""
+
+
 class Client:
     BEGAN, MOVED, ENDED, CANCELLED = 1, 2, 3, 4
 
@@ -651,6 +681,49 @@ class LiveSessionTests(unittest.TestCase):
             # The timer of that finger is still waited for.
             command("clock", "advance", "0.5")
             self.assertEqual(self.logged(session, 6)[5:], ["fired"])
+
+    def test_the_picture_of_a_scroll_view_holds_each_of_its_parts(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-live-scroll-") as scratch:
+            command, session, _ = self.launch(scratch, SCROLL_APP, name="ScrollApp.swift")
+            client = self.client(session)
+            client.settle()
+            red, green, blue = (255, 0, 0, 255), (0, 255, 0, 255), (0, 0, 255, 255)
+
+            def inked(left, top, width, height, ground):
+                """Whether something other than its ground is drawn in the rectangle: a text's glyphs."""
+                return any(client.pixel(x, y) != ground
+                           for x in range(left, left + width) for y in range(top, top + height))
+
+            def indicator():
+                """Whether a mark darker than what it lies on stands at the trailing edge."""
+                return any(sum(client.pixel(397.5, y)[:3]) < sum(client.pixel(393, y)[:3]) - 40 for y in range(70, 770, 4))
+
+            # At rest: the header at the safe area's top, the first row below it, the footer above the bottom inset.
+            self.assertEqual((client.pixel(300, 92), client.pixel(300, 172), client.pixel(300, 810)), (blue, red, green))
+            self.assertTrue(inked(0, 70, 110, 44, blue), "the header's text")
+            self.assertTrue(inked(0, 150, 90, 40, red), "the first row's text")
+            self.assertTrue(inked(0, 790, 110, 44, green), "the footer's text")
+            self.assertFalse(indicator())
+            client.touch(Client.BEGAN, 0, 200, 600)
+            for y in range(560, 310, -30):
+                client.touch(Client.MOVED, 0, 200, y)
+            client.touch(Client.ENDED, 0, 200, 320)
+            client.until(lambda: indicator())
+            client.settle()
+            # The rows moved by 280 points; the header and the footer kept their places over them.
+            self.assertEqual((client.pixel(300, 92), client.pixel(300, 172), client.pixel(300, 810)), (blue, red, green))
+            self.assertTrue(inked(0, 70, 110, 44, blue), "the pinned header's text")
+            self.assertTrue(inked(0, 790, 110, 44, green), "the pinned footer's text")
+            self.assertTrue(indicator())
+            # On its side, the screen's ground reaches the screen's edges beside the content.
+            command("set", "orientation", "landscape")
+            client.until(lambda: client.picture[0] > client.picture[1])
+            client.settle()
+            width, height, scale = client.picture[:3]
+            across, down = width // scale, height // scale
+            white = (255, 255, 255, 255)
+            for x, y in ((1, 1), (across - 2, 1), (1, down - 2), (across - 2, down - 2), (55, down // 2), (across - 20, down // 2)):
+                self.assertEqual(client.pixel(x, y), white, (x, y))
 
     def test_a_drag_scrolls_a_list(self):
         with tempfile.TemporaryDirectory(prefix="nashi-live-list-") as scratch:

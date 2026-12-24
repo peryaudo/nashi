@@ -174,8 +174,10 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
         func applyToMembers(_ transform: @MainActor (ViewLayout) -> ViewLayout) -> ViewLayout {
-            guard let members = child.members, members.count > 1 else { return transform(child).keepingListTraits(of: child) }
-            let modified = members.map { transform($0).keepingListTraits(of: $0) }
+            guard let members = child.members, members.count > 1 else {
+                return retagged(transform(child).keepingListTraits(of: child), like: child.members?.first ?? child, engine: engine)
+            }
+            let modified = members.map { retagged(transform($0).keepingListTraits(of: $0), like: $0, engine: engine) }
             let axis = EvaluationContext.overlaysContent.value ? nil : stackAxis.value ?? false
             var layout = stackLayout(modified, axis: axis, spacing: nil, alignment: .center, environment: environment)
             layout.members = modified

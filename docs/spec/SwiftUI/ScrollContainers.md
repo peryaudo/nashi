@@ -6,7 +6,8 @@ Spec memo for `ScrollView`, `LazyVStack` and `LazyHStack` with pinned section vi
 [Layout](Layout.md), the `UIScrollView` model in [UIScrollView](../UIKit/UIScrollView.md), `List` in [List](List.md). What is
 left out is in [the gaps file](../../known-gaps/SwiftUI/ScrollContainers.md).
 
-No oracle probe of this area has run. Everything under "Documented behavior" comes from the cited pages alone.
+"Documented behavior" comes from the cited pages; "Oracle answers" from the goldens of the area's public probes, which
+decide where the two differ.
 
 ## Sources
 
@@ -43,12 +44,10 @@ footers, their texts and a visible indicator are drawn is held by a unit test on
 
 ## Declarations
 
-- `Sources/SwiftUI/ScrollContainers.swift` declares every member of the area; all of them trap. The footer initializers of
-  `Section` are declared there too: a footer can only be pinned where a section has one. `Section` has no stored footer yet.
-  A `List` that is given a section with a footer is not part of this area and must trap with its name until
-  `SwiftUI/ListStyling`, never drop the footer silently.
-- `Axis` is declared here, being the type of `ScrollView.axes`. The raw types of `Axis`, `Axis.Set` (taken as `Int8`, as
-  `Edge` has it) and `PinnedScrollableViews` (taken as `UInt32`) are on no page; a compile witness settles each.
+- `Sources/SwiftUI/ScrollContainers.swift` holds the area. `Section` stores its footer; a `List` given a section with a
+  footer traps until `SwiftUI/ListStyling`.
+- `Axis` is declared here, being the type of `ScrollView.axes`. `Axis` and `Axis.Set` have `Int8` raw values and
+  `PinnedScrollableViews` `UInt32` ones (`compile_axis_and_option_sets`).
 - The pages show the builders as `ContentBuilder`; Nashi writes `ViewBuilder`, as elsewhere.
 
 ## Documented behavior
@@ -125,81 +124,80 @@ tab and in a sheet, whose background ends at the sheet's edges. A pinned header 
   with the offset at which it happened.
 - Use children of fixed size large enough that the alternatives below differ by more than a pixel.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-Unless a question says otherwise: the full portrait screen, a vertical `ScrollView`, rows 44 high.
+Probe names are those under `SwiftUI/ScrollContainers`. Lengths are points; the screen is 402 by 874 with insets 62 and 34.
 
-Scroll view layout
+The container
 
-- S1. Size on each axis: all of the proposal, or the content's size across the scroll axis. Content narrower than the screen:
-  the scroll view as wide as the screen or as the content; the content centered or at the leading edge. The same for a short
-  content along the axis (at the top or centered) and for a horizontal scroll view (its height, and the content's vertical
-  place).
-- S2. What the content is proposed: nil along the scroll axis and the width across, or other values. A `Color`, a `Spacer`, a
-  shape, a `GeometryReader` and a wrapping `Text` as content tell the candidates apart (10 points, 0, the viewport, the
-  ideal size). `fixedSize` and `frame(maxHeight: .infinity)` content likewise.
-- S3. Several children given to the builder without a stack: stacked vertically (horizontally for a horizontal view) with
-  default spacing, with zero spacing, or overlaid.
-- S4. `ScrollView([.horizontal, .vertical])` with content smaller and larger than the screen: proposal, content size, where
-  the content sits, initial offset. An empty axis set: scrolls vertically or not at all.
-- S5. An empty content: the content size and the scroll view's size.
-
-Safe area
-
-- S6. Whether the container is a `UIScrollView` by `as?` and how many; its frame: the whole screen with adjusted insets 62
-  and 34, or the region inside the safe area with zero insets. The first child's global y at rest (62 either way) and where a
-  child scrolled upward past y = 62 still is in the picture.
-- S7. A scroll view that does not touch a safe area edge (inside padding), and one in a `NavigationStack` with a large title:
-  insets, offset at rest, and whether the title collapses on scrolling.
-- S8. `GeometryReader` as content: the size and `safeAreaInsets` it reads. A `Color` behind the scroll view with
-  `ignoresSafeArea` shows through.
+- S6, S7. The scroll view is a `UIScrollView`. It reaches the screen's edge on every side where its region meets the safe
+  area, with adjusted insets on the axes it scrolls along only; the content rests at the region's place. A view that meets
+  no edge has its region as frame and no inset (`safe_area_at_rest_and_slid`, `padded_view_away_from_edges`,
+  `built_at_first_columns`, `nested_readers`). Under a large title the top inset is 168, and 116 once scrolled by 52 or more,
+  when the bar is 54 high (`large_title_over_scroll_view`).
+- S1. Across its axis the view is as large as its content, even wider than the screen, and along it takes the proposal
+  (`content_smaller_and_wider_than_view`). Short content sits at the start of the axis.
+- S2. The content is proposed nil along the scroll axis and the view's length across (`color_content_proposal`,
+  `unsized_content_proposals`, `geometry_reader_content`, `wrapping_text_content`). A `GeometryReader` there reads no insets
+  (S8). An empty content is 10 long (`empty_content`).
+- S3. Several children are stacked vertically with default spacing, in a horizontal view too
+  (`several_children_without_stack`).
+- S4. With both axes the content is proposed nil on both and centered while smaller (`both_axes_small_content`,
+  `both_axes_large_content`). With no axis the content's place and content size are the view's region
+  (`empty_axis_set`). An offset set by `setContentOffset` stays until a length changes.
 
 Lazy stacks
 
-- S9. Default spacing and alignment of rows, `Text` and `Color` rows, against `VStack` of the same children; the stack's width
-  (the proposal or the widest child) for narrow rows; the same for the height of `LazyHStack`. A lazy stack outside any
-  scroll view: all children built or those that fit.
-- S10. A pinned header: its global y once its section has scrolled past the top (the safe area top, or the screen's edge at
-  0), how the next header pushes it out, whether it is above the rows in z order, and whether a footer pins at the bottom
-  safe area edge already before its section's end is on screen. The same for `LazyHStack` at the leading and trailing
-  edges, and with both kinds pinned. Headers with nothing pinned scroll away. A non-`Section` child is never pinned.
-  `Section` in a `VStack` or a plain `ScrollView`: header, content and footer in a row and no pinning.
-- S11. Which rows are built and appear at first: only the rows that intersect the screen, those plus a fixed count, or plus a
-  distance; whether rows under the safe area count. 100 rows of 44 and of 200 points tell a count from a distance.
-- S12. On scrolling down and back: which rows appear and disappear and at what distance from the edge, whether an already
-  built row's `body` runs again, and whether its `@State` survives leaving the screen.
-- S13. Content size while rows are unbuilt, with rows of varying height (first rows short, later ones tall): the sum of all, an
-  estimate from the built ones (which mean), or a fixed number; the values after several steps of scrolling.
-- S14. A lazy stack that is not the only child: below another view inside the scroll view, and two lazy stacks in turn.
+- S9. A lazy stack takes the whole proposal across and its default spacing is that of the eager stack. Outside a scroll
+  view the screen is what shows (`lazy_stack_without_scroll_view`, `vertical_alignments`,
+  `horizontal_alignment_and_spacing`).
+- S11, S12. The rows that intersect the scroll view's bounds, safe areas included, appear; the others disappear. The first
+  two rows are built even when they are not seen. Scrolling on by an offset builds the rows passed; a row keeps its body
+  and state after leaving (`built_at_first_short_rows`, `built_at_first_tall_rows`, `rows_appear_and_disappear`,
+  `built_row_body_on_scrolling`, `row_state_after_leaving`, `lazy_stacks_after_other_content`).
+- S10. Sections are pinned at the edges of what no inset covers, over the rows. A header stays until its section's footer
+  pushes it out; a footer stands at the far edge until its section's header pushes it. A pinned view belongs to a section
+  that intersects the bounds, a footer only where it is itself seen; a header pushed out of the bounds is placed its own
+  length before its section (`pinned_headers_vertical`, `pinned_footers_vertical`, `pinned_both_vertical`,
+  `pinned_headers_horizontal`, `pinned_header_drawn_above_rows`). Outside a lazy stack a section does not pin and its
+  parts take the enclosing stack's spacing (`sections_outside_lazy_stacks`).
+- S13. Equal rows give the exact content size (`content_size_equal_rows`). Otherwise it is an estimate that no rule found
+  here gives; see the gaps file.
 
-scrollTo
+`scrollTo`
 
-- S15. Anchor `.top`, `.center`, `.bottom` and nil for a row below, above, partly visible and already visible: offsets. The
-  reference region with a safe area: the whole frame or the region inside the insets.
-- S16. Targets near either end: the offset stops at the end of the content, or goes past it. An anchor outside 0...1.
-  Horizontal anchors `.leading` and `.trailing`; `.top` in a horizontal view; an anchor in a view scrolling on both axes.
-- S17. A row of a lazy stack not built yet, far down, with rows of varying height: where it lands; which rows get built.
-- S18. An identifier that no view has, one that two views have, one given by `id(_:)` to a view inside a row, a `ForEach`
-  element id, the id of a section header, and a row of a `List`: the offset after each.
-- S19. Two scroll views in one reader with the same id in both, or only in the second; a reader inside a scroll view (the
-  reader contains none); nested readers.
-- S20. The offset at the moment `scrollTo` returns and after the run loop turns; a call from `onAppear`; a call in the same
-  step as the insertion of the target row.
+- S15, S16. The reference region is the view inside its insets. An anchor brings the point of the target to the same
+  unit point of the region; no anchor moves the least, a target longer than the region going to its far end. The offset
+  stops at the ends, anchors outside 0...1 included (`scroll_to_top_anchor`, `scroll_to_center_anchor`,
+  `scroll_to_bottom_anchor`, `scroll_to_without_anchor`, `scroll_to_near_the_ends`, `anchor_outside_unit_range`,
+  `scroll_to_horizontal_anchors`, `scroll_to_on_both_axes`).
+- S17. A far row of a lazy stack is reached by estimate; only the rows about the target are built, and those above it
+  that show move it before it rests (`scroll_to_unbuilt_lazy_row`).
+- S18. A missing identifier does nothing, a doubled one finds the first; `ForEach` elements, views with `id(_:)` inside a
+  row, a section header and rows of a `List` are found. A modifier around a `ForEach` is part of its elements
+  (`scroll_to_missing_and_duplicate_identifiers`, `scroll_to_inner_element_and_header`, `scroll_to_list_row`).
+- S19. The first scroll view in the reader that has the identifier scrolls; a reader with none in it scrolls the one around
+  it (`reader_with_two_scroll_views`, `nested_readers`, `reader_inside_scroll_view`).
+- S20. The offset changes after the call returns. A call from `onAppear` works; a row inserted in the same step is not
+  found (`offset_when_scroll_to_returns`, `scroll_to_from_on_appear`, `scroll_to_row_inserted_in_same_step`).
 
-Indicators
+Indicators and updates
 
-- S21. Presence, frame and visibility of the indicator views at rest and after a programmatic offset change: with the
-  defaults, with the initializer's indicator flag off, with each of the four visibilities, and with the flag off under a
-  modifier that asks for visible indicators. Whether
-  the geometry follows the one in [UIScrollView](../UIKit/UIScrollView.md), S23 (thickness 3, 3 from the edge, thumb at least 36).
+- S21, D6. The flag is true on the axes scrolled, false with the initializer's flag off or with `hidden` or `never`;
+  `visible` wins over the initializer. The thumbs are those of the `UIScrollView` memo, with 62 cleared at the screen's
+  bottom for both (`indicators_by_default`, `indicators_with_each_visibility`,
+  `indicators_initializer_off_modifier_visible`, `indicator_setting_in_nested_views`).
+- S22. The offset stays under outside changes and is clamped when content no longer reaches it. No body of the owner or
+  the reader runs for scrolling (`offset_after_outside_state_change`, `offset_after_row_inserted_above`,
+  `offset_after_rows_removed`, `bodies_run_while_scrolling`).
+- S23. The raw values are 0 and 1 for `Axis`, 1 and 2 for both option sets, and the four visibilities are unequal
+  (`compile_axis_and_option_sets`, `compile_reader_indicators_and_footers`).
 
-Updates
+## Not probed
 
-- S22. After a scroll, a change of state outside the scroll view, a row inserted above the visible region, rows removed so that
-  the content no longer reaches the offset: the offset after each. Whether `body` of the scroll view's owner or of a reader's
-  builder runs while scrolling.
+- The estimate of a lazy stack's content size: sizes of many built sets, with rows, headers and footers of distinct
+  lengths, read after each small step, would settle it.
+- A pinned footer pushed out of the bounds, a pinned header of a vertical view pushed wholly out: positions at offsets
+  within one header length of a section's end.
+- A non-finite anchor leaves the offset where it is.
 
-Declarations
-
-- S23. The raw values of `Axis.Set` and `PinnedScrollableViews` members, the raw values and order of `Axis`, its
-  `description`, the raw types (compile witness), and whether the four `ScrollIndicatorVisibility` values are all unequal.

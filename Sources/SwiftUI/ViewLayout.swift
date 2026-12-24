@@ -34,6 +34,7 @@ internal struct BarButton {
     var isModifierOutput = false
     var transition: AnyTransition?
     var isScrollingList = false
+    var scrollTag: ScrollTag?
     var sizing: ((CGSize) -> CGSize)? = nil
     var members: [ViewLayout]? = nil
     var listEntries: [ListEntry]? = nil

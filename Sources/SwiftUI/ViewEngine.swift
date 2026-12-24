@@ -54,6 +54,7 @@ internal struct SafeArea {
     var persistentViewDraws = 0
     private var indicatorViews: [IndicatorContainer] = []
     var listContainers: [UIView] = []
+    var scrollScope: ScrollScope?
     let accessibility = AccessibilityElements()
     let textEntry = TextEntry()
     /// Tells the list drawn under `point` of the window of a touch; its rows are drawn outside its scroll view.
@@ -437,6 +438,7 @@ internal struct SafeArea {
                 } else {
                     layout = build(child.view, node: childNode, environment: environment, revision: node.bodyRevision)
                 }
+                layout = scrollTagged(layout, container: container, child: child, node: childNode, engine: self)
                 if container.discoversChildrenBeforeLayout {
                     for index in layout.options.indices where layout.options[index].tag == nil {
                         layout.options[index].tag = child.key.base

@@ -252,3 +252,4 @@ SwiftUI/SafeAreaInsets
 SwiftUI/ViewEffects
 SwiftUI/Buttons
 SwiftUI/Covers
+SwiftUI/ScrollContainers

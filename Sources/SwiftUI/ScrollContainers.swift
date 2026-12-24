@@ -3,29 +3,26 @@
 // ScrollView, the lazy stacks and ScrollViewReader: docs/spec/SwiftUI/ScrollContainers.md.
 
 import Foundation
+import CoreGraphics
+import QuartzCore
+import UIKit
 internal import NashiRuntime
 
-// An opaque result needs a return of its own type beside its trap.
-private func nashiUnimplemented<Result>(_ api: String, returning: Result.Type,
-                                        file: String = #fileID, line: UInt = #line) -> Result {
-    NashiRuntime.nashiUnimplemented(api, file: file, line: line)
-}
-
-@frozen public enum Axis: BitwiseCopyable, CaseIterable, CustomStringConvertible, Equatable, Hashable, RawRepresentable, Sendable {
+@frozen public enum Axis: Int8, BitwiseCopyable, CaseIterable, CustomStringConvertible, Equatable, Hashable, Sendable {
     case horizontal, vertical
 
-    public typealias RawValue = Int8
-    public typealias AllCases = [Axis]
-    public static var allCases: [Axis] { nashiUnimplemented("Axis.allCases") }
-    public var rawValue: Int8 { nashiUnimplemented("Axis.rawValue") }
-    public init?(rawValue: Int8) { nashiUnimplemented("Axis.init(rawValue:)") }
-    public var description: String { nashiUnimplemented("Axis.description") }
+    public var description: String {
+        switch self {
+        case .horizontal: "horizontal"
+        case .vertical: "vertical"
+        }
+    }
 
     @frozen public struct Set: BitwiseCopyable, Equatable, OptionSet, Sendable {
         public let rawValue: Int8
-        public init(rawValue: Int8) { nashiUnimplemented("Axis.Set.init(rawValue:)") }
-        public static var horizontal: Axis.Set { nashiUnimplemented("Axis.Set.horizontal") }
-        public static var vertical: Axis.Set { nashiUnimplemented("Axis.Set.vertical") }
+        public init(rawValue: Int8) { self.rawValue = rawValue }
+        public static var horizontal: Axis.Set { Axis.Set(rawValue: 1) }
+        public static var vertical: Axis.Set { Axis.Set(rawValue: 2) }
     }
 }
 
@@ -35,11 +32,15 @@ public nonisolated struct ScrollView<Content> where Content : View {
     public var showsIndicators: Bool
 
     public nonisolated init(_ axes: Axis.Set = .vertical, @ViewBuilder content: () -> Content) {
-        nashiUnimplemented("ScrollView.init(_:content:)")
+        self.content = content()
+        self.axes = axes
+        self.showsIndicators = true
     }
 
     public nonisolated init(_ axes: Axis.Set = .vertical, showsIndicators: Bool = true, @ViewBuilder content: () -> Content) {
-        nashiUnimplemented("ScrollView.init(_:showsIndicators:content:)")
+        self.content = content()
+        self.axes = axes
+        self.showsIndicators = showsIndicators
     }
 }
 
@@ -47,17 +48,30 @@ extension ScrollView: View {
     public var body: some View { nashiUnimplemented("ScrollView.body", returning: EmptyView.self) }
 }
 
+// An opaque result needs a return of its own type beside its trap.
+private func nashiUnimplemented<Result>(_ api: String, returning: Result.Type,
+                                        file: String = #fileID, line: UInt = #line) -> Result {
+    NashiRuntime.nashiUnimplemented(api, file: file, line: line)
+}
+
 public struct PinnedScrollableViews: Equatable, OptionSet, Sendable {
     public let rawValue: UInt32
-    public init(rawValue: UInt32) { nashiUnimplemented("PinnedScrollableViews.init(rawValue:)") }
-    public static var sectionHeaders: PinnedScrollableViews { nashiUnimplemented("PinnedScrollableViews.sectionHeaders") }
-    public static var sectionFooters: PinnedScrollableViews { nashiUnimplemented("PinnedScrollableViews.sectionFooters") }
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public static var sectionHeaders: PinnedScrollableViews { PinnedScrollableViews(rawValue: 1) }
+    public static var sectionFooters: PinnedScrollableViews { PinnedScrollableViews(rawValue: 2) }
 }
 
 public nonisolated struct LazyVStack<Content> where Content : View {
+    internal let alignment: HorizontalAlignment
+    internal let spacing: CGFloat?
+    internal let pinned: PinnedScrollableViews
+    internal let content: Content
     public nonisolated init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil,
                             pinnedViews: PinnedScrollableViews = .init(), @ViewBuilder content: () -> Content) {
-        nashiUnimplemented("LazyVStack.init(alignment:spacing:pinnedViews:content:)")
+        self.alignment = alignment
+        self.spacing = spacing
+        self.pinned = pinnedViews
+        self.content = content()
     }
 }
 
@@ -66,9 +80,16 @@ extension LazyVStack: View {
 }
 
 public nonisolated struct LazyHStack<Content> where Content : View {
+    internal let alignment: VerticalAlignment
+    internal let spacing: CGFloat?
+    internal let pinned: PinnedScrollableViews
+    internal let content: Content
     public nonisolated init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil,
                             pinnedViews: PinnedScrollableViews = .init(), @ViewBuilder content: () -> Content) {
-        nashiUnimplemented("LazyHStack.init(alignment:spacing:pinnedViews:content:)")
+        self.alignment = alignment
+        self.spacing = spacing
+        self.pinned = pinnedViews
+        self.content = content()
     }
 }
 
@@ -80,7 +101,7 @@ extension LazyHStack: View {
     public var content: (ScrollViewProxy) -> Content
 
     public nonisolated init(@ViewBuilder content: @escaping (ScrollViewProxy) -> Content) {
-        nashiUnimplemented("ScrollViewReader.init(content:)")
+        self.content = content
     }
 }
 
@@ -89,33 +110,983 @@ extension ScrollViewReader: View {
 }
 
 public struct ScrollViewProxy {
+    internal let reader: WeakNode
+
     public func scrollTo<ID>(_ id: ID, anchor: UnitPoint? = nil) where ID : Hashable {
-        nashiUnimplemented("ScrollViewProxy.scrollTo(_:anchor:)")
+        // Called from an action or a callback of a view, on the main thread.
+        nonisolated(unsafe) let identifier = AnyHashable(id)
+        nonisolated(unsafe) let reader = reader
+        MainActor.assumeIsolated { scroll(to: identifier, anchor: anchor, from: reader) }
     }
 }
 
 public struct ScrollIndicatorVisibility: Equatable {
-    public static var automatic: ScrollIndicatorVisibility { nashiUnimplemented("ScrollIndicatorVisibility.automatic") }
-    public static var visible: ScrollIndicatorVisibility { nashiUnimplemented("ScrollIndicatorVisibility.visible") }
-    public static var hidden: ScrollIndicatorVisibility { nashiUnimplemented("ScrollIndicatorVisibility.hidden") }
-    public static var never: ScrollIndicatorVisibility { nashiUnimplemented("ScrollIndicatorVisibility.never") }
+    private let value: Int
+    public static var automatic: ScrollIndicatorVisibility { ScrollIndicatorVisibility(value: 0) }
+    public static var visible: ScrollIndicatorVisibility { ScrollIndicatorVisibility(value: 1) }
+    public static var hidden: ScrollIndicatorVisibility { ScrollIndicatorVisibility(value: 2) }
+    public static var never: ScrollIndicatorVisibility { ScrollIndicatorVisibility(value: 3) }
+}
+
+private struct IndicatorSettings: EnvironmentKey {
+    var vertical = ScrollIndicatorVisibility.automatic
+    var horizontal = ScrollIndicatorVisibility.automatic
+    static var defaultValue: IndicatorSettings { IndicatorSettings() }
+}
+
+private nonisolated struct ScrollIndicatorsView<Content: View>: View, LayoutView {
+    let content: Content
+    let visibility: ScrollIndicatorVisibility
+    let axes: Axis.Set
+    var body: Never { NashiRuntime.nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        var environment = environment
+        if axes.contains(.vertical) { environment[IndicatorSettings.self].vertical = visibility }
+        if axes.contains(.horizontal) { environment[IndicatorSettings.self].horizontal = visibility }
+        return engine.build(content, node: node.child(0), environment: environment, revision: revision)
+    }
 }
 
 public extension View {
     nonisolated func scrollIndicators(_ visibility: ScrollIndicatorVisibility,
                                       axes: Axis.Set = [.vertical, .horizontal]) -> some View {
-        nashiUnimplemented("View.scrollIndicators(_:axes:)", returning: Self.self)
+        ScrollIndicatorsView(content: self, visibility: visibility, axes: axes)
     }
 }
 
 public extension Section {
     init(@ViewBuilder content: () -> Content, @ViewBuilder footer: () -> Footer)
     where Parent == EmptyView, Content : View, Footer : View {
-        nashiUnimplemented("Section.init(content:footer:)")
+        self.header = EmptyView()
+        self.content = content()
+        self.footer = footer()
     }
 
     init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent, @ViewBuilder footer: () -> Footer)
     where Parent : View, Content : View, Footer : View {
-        nashiUnimplemented("Section.init(content:header:footer:)")
+        self.header = header()
+        self.content = content()
+        self.footer = footer()
+    }
+}
+
+// MARK: - Targets of scrollTo
+
+/// Marks the views a container identifies: a `ForEach` element and a view with `id(_:)`.
+@MainActor private protocol IdentifyingContainer {}
+extension ForEach: IdentifyingContainer where Content: View {}
+extension IdentityView: IdentifyingContainer {}
+
+internal struct ScrollTag {
+    let node: ObjectIdentifier
+    let id: AnyHashable
+}
+
+/// What a scroll view's content reports while it is laid out, and what its lazy stacks ask of it.
+@MainActor internal final class ScrollScope {
+    /// The part of the window that shows content, and the part of it that no inset covers.
+    var visible: CGRect
+    var pinning: CGRect?
+    /// A programmatic jump builds only what it shows, not the rows it passes.
+    var jumping = false
+    var targets: [(tag: ScrollTag, rect: CGRect)] = []
+    weak var state: ScrollState?
+    init(visible: CGRect, pinning: CGRect?) {
+        self.visible = visible
+        self.pinning = pinning
+    }
+}
+
+/// Called for each child a container builds: names the child and reports where an identified one is drawn.
+@MainActor internal func scrollTagged(_ layout: ViewLayout, container: any ContainerView, child: Child,
+                                      node: ViewNode, engine: ViewEngine) -> ViewLayout {
+    guard container is any IdentifyingContainer else { return layout }
+    node.scrollIdentifier = child.key
+    guard engine.scrollScope != nil else { return layout }
+    let tag = ScrollTag(node: ObjectIdentifier(node), id: child.key)
+    var result = tagged(layout, tag, engine: engine)
+    result.members = result.members?.map { tagged($0, tag, engine: engine) }
+    return result
+}
+
+/// A modifier around a tagged view is a part of the view that is scrolled to.
+@MainActor internal func retagged(_ layout: ViewLayout, like original: ViewLayout, engine: ViewEngine) -> ViewLayout {
+    guard let tag = original.scrollTag else { return layout }
+    return tagged(layout, tag, engine: engine)
+}
+
+@MainActor private func tagged(_ layout: ViewLayout, _ tag: ScrollTag, engine: ViewEngine) -> ViewLayout {
+    var result = layout
+    let draw = layout.draw
+    result.scrollTag = tag
+    result.draw = { [weak engine] rect, proposal in
+        engine?.scrollScope?.targets.append((tag, rect))
+        return draw(rect, proposal)
+    }
+    return result
+}
+
+// MARK: - The scroll view
+
+@MainActor internal final class ScrollState {
+    let container = ScrollViewContainer(frame: .zero)
+    /// The targets of the last pass, in the content's coordinates.
+    var targets: [(tag: ScrollTag, rect: CGRect)] = []
+    var pending: (id: AnyHashable, anchor: UnitPoint?)?
+    var installed = false
+
+    func contains(_ id: AnyHashable) -> Bool { targets.contains { $0.tag.id == id } }
+}
+
+/// The frame of the first view with `id`: its parts together.
+@MainActor private func targetFrame(of id: AnyHashable, in targets: [(tag: ScrollTag, rect: CGRect)]) -> CGRect? {
+    guard let first = targets.first(where: { $0.tag.id == id }) else { return nil }
+    return targets.filter { $0.tag.node == first.tag.node }.reduce(first.rect) { $0.union($1.rect) }
+}
+
+/// One axis of `scrollTo`. `lead` and `trail` are the insets and `length` the scroll view's length.
+private func scrolledOffset(_ offset: CGFloat, start: CGFloat, extent: CGFloat, anchor: CGFloat?,
+                            length: CGFloat, content: CGFloat, lead: CGFloat, trail: CGFloat) -> CGFloat {
+    var result = offset
+    if let anchor {
+        result = start + anchor * extent - (lead + anchor * (length - lead - trail))
+    } else if start + extent > offset + length - trail {
+        result = start + extent - (length - trail)
+    } else if start < offset + lead {
+        result = start - lead
+    }
+    guard result.isFinite else { return offset }
+    return min(max(result, -lead), max(-lead, content - length + trail))
+}
+
+@MainActor internal final class ScrollViewContainer: UIScrollView {
+    var insets = UIEdgeInsets.zero
+    /// The insets before a collapsed large title took its 52 points off the top one.
+    var expanded = UIEdgeInsets.zero
+    var axes = Axis.Set.vertical
+    var shows = (vertical: true, horizontal: false)
+    weak var engine: ViewEngine?
+    /// Set while the framework itself moves the content.
+    var updating = false
+    var draggedByFinger = false
+    var carriesTitle = false
+    private(set) var titleCollapsed = false
+
+    override var adjustedContentInset: UIEdgeInsets { insets }
+    override var safeAreaInsets: UIEdgeInsets { insets }
+    override var showsVerticalScrollIndicator: Bool {
+        get { shows.vertical }
+        set { shows.vertical = newValue }
+    }
+    override var showsHorizontalScrollIndicator: Bool {
+        get { shows.horizontal }
+        set { shows.horizontal = newValue }
+    }
+
+    override var contentOffset: CGPoint {
+        get { bounds.origin }
+        set {
+            precondition(newValue.x.isFinite && newValue.y.isFinite)
+            let scale = UIScreen.main.scale
+            var offset = CGPoint(x: (newValue.x * scale).rounded() / scale, y: (newValue.y * scale).rounded() / scale)
+            // An axis the view does not scroll along stays where it rests.
+            if !updating {
+                if !axes.contains(.horizontal) { offset.x = -insets.left }
+                if !axes.contains(.vertical) { offset.y = -insets.top }
+            }
+            guard offset != bounds.origin else { return }
+            if !updating && carriesTitle {
+                // The title's 52 points collapse or return, and the offset moves by as much.
+                let collapses = offset.y + expanded.top >= 52
+                if collapses != titleCollapsed { offset.y += collapses ? 52 : -52 }
+                titleCollapsed = collapses
+            }
+            bounds.origin = offset
+            if !updating {
+                draggedByFinger = true
+                engine?.invalidate()
+            }
+        }
+    }
+
+    override func setContentOffset(_ contentOffset: CGPoint, animated: Bool) {
+        self.contentOffset = contentOffset
+        draggedByFinger = false
+    }
+
+    func settleTitle() {
+        titleCollapsed = carriesTitle && bounds.origin.y + expanded.top >= 52
+    }
+
+    // The framework lays out the content and the indicators.
+    override func layoutSubviews() {}
+
+    /// The indicators of the UIScrollView memo, S23 and S31, on the screen's edges.
+    func addIndicators(screenBottom: Bool, dark: Bool) {
+        let offset = contentOffset
+        let scale = UIScreen.main.scale
+        func align(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
+        func thumb(_ viewport: CGFloat, _ content: CGFloat, _ lead: CGFloat, _ trail: CGFloat,
+                   _ position: CGFloat, _ first: CGFloat, _ last: CGFloat) -> (start: CGFloat, length: CGFloat)? {
+            let total = content + lead + trail
+            let distance = total - viewport
+            let track = max(0, viewport - first - last - 6)
+            guard distance > 0, track > 0 else { return nil }
+            let length = max(36, align(track * viewport / total))
+            let progress = min(1, max(0, (position + lead) / distance))
+            return (align(first + 3 + (track - length) * progress), length)
+        }
+        let corner: CGFloat = screenBottom ? 62 : 0
+        var frames: [CGRect] = []
+        if shows.vertical, let y = thumb(bounds.height, contentSize.height, insets.top, insets.bottom, offset.y,
+                                         insets.top, insets.bottom > 0 ? max(insets.bottom, corner) : insets.bottom) {
+            frames.append(CGRect(x: offset.x + bounds.width - 6, y: offset.y + y.start, width: 3, height: y.length))
+        }
+        if shows.horizontal, let x = thumb(bounds.width, contentSize.width, insets.left, insets.right, offset.x,
+                                           max(insets.left, corner), max(insets.right, corner)) {
+            frames.append(CGRect(x: offset.x + x.start, y: offset.y + bounds.height - 6, width: x.length, height: 3))
+        }
+        for rect in frames {
+            let indicator = UIView(frame: rect)
+            indicator.alpha = draggedByFinger ? 1 : 0
+            indicator.isUserInteractionEnabled = false
+            let mark = UIView(frame: indicator.bounds)
+            mark.backgroundColor = dark ? UIColor(white: 1, alpha: 0.5) : UIColor(red: 0, green: 0, blue: 0, alpha: 0.35)
+            mark.layer.cornerRadius = 1.5
+            indicator.addSubview(mark)
+            addSubview(indicator)
+        }
+    }
+}
+
+/// The expanded title of a navigation screen, which scrolls with a list or a scroll view while the bar
+/// keeps the inline one.
+@MainActor internal func fillScrollingTitle(_ block: UIView, title: String, width available: CGFloat, pushed: Bool) {
+    let font = UIFont.systemFont(ofSize: 34, weight: .bold)
+    let scale = UIScreen.main.scale
+    let measured = (title as NSString).size(withAttributes: [.font: font]).width
+    let width = min(max(0, available - 32), (measured * scale).rounded(.up) / scale)
+    let label = nashiMakeNavigationLabel(CGRect(x: 16, y: 11 / 3, width: width, height: 122 / 3))
+    label.text = title
+    label.font = font
+    label.backgroundColor = .clear
+    label.isUserInteractionEnabled = false
+    // A pushed screen's scrolling title reads as static text as well as a header.
+    if pushed { label.accessibilityTraits = [.header, .staticText] }
+    block.addSubview(label)
+}
+
+extension ScrollView: LayoutView {
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let state = node.updateValue as? ScrollState ?? ScrollState()
+        node.updateValue = state
+        let settings = environment[IndicatorSettings.self]
+        func shows(_ axis: Axis.Set, _ setting: ScrollIndicatorVisibility) -> Bool {
+            guard axes.contains(axis) else { return false }
+            if setting == .visible { return true }
+            return setting == .automatic && showsIndicators
+        }
+        let indicators = (vertical: shows(.vertical, settings.vertical), horizontal: shows(.horizontal, settings.horizontal))
+        var inner = environment
+        // A scroll view keeps the setting of the axes it scrolls on from the views inside.
+        if axes.contains(.vertical) { inner[IndicatorSettings.self].vertical = .automatic }
+        if axes.contains(.horizontal) { inner[IndicatorSettings.self].horizontal = .automatic }
+
+        let outer = engine.scrollScope
+        let scope = ScrollScope(visible: .null, pinning: nil)
+        scope.state = state
+        engine.scrollScope = scope
+        let built = EvaluationContext.overlaysContent.withValue(false) {
+            stackAxis.$value.withValue(false) {
+                dividerAxis.$value.withValue(false) {
+                    engine.build(content, node: node.child(0), environment: inner, revision: revision)
+                }
+            }
+        }
+        engine.scrollScope = outer
+        let members = built.members ?? [built]
+        let child = members.count > 1
+            ? stackLayout(members, axis: false, spacing: nil, alignment: .center, environment: inner)
+            : members.first ?? built
+
+        let horizontal = axes.contains(.horizontal), vertical = axes.contains(.vertical)
+        let free = CGFloat.nan
+        func proposal(_ size: CGSize) -> CGSize {
+            if !horizontal && !vertical { return size }
+            return CGSize(width: horizontal ? free : size.width, height: vertical ? free : size.height)
+        }
+        @MainActor func contentSize(_ offer: CGSize) -> CGSize {
+            let previous = engine.scrollScope
+            engine.scrollScope = scope
+            defer { engine.scrollScope = previous }
+            // With no axis to scroll along, the content's place is the scroll view's own.
+            if !horizontal && !vertical { return CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height)) }
+            if child.count == 0 {
+                return CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height))
+            }
+            return child.size(offer)
+        }
+        @MainActor func size(_ offer: CGSize) -> CGSize {
+            if !horizontal && !vertical { return CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height)) }
+            let content = contentSize(proposal(offer))
+            func along(_ offered: CGFloat, _ own: CGFloat) -> CGFloat {
+                offered.isNaN || offered == .greatestFiniteMagnitude ? own : max(0, offered)
+            }
+            return CGSize(width: horizontal ? along(offer.width, content.width) : content.width,
+                          height: vertical ? along(offer.height, content.height) : content.height)
+        }
+
+        return ViewLayout(count: 1, isScrollingList: true, sizing: size, draw: { rect, _ in
+            guard let host = engine.host, !HiddenLayout.active else { return [:] }
+            var safe = engine.navigationRegion?.insets ?? engine.detachedSheetInsets ?? host.safeAreaInsets
+            let area = engine.safeArea(of: host)
+            if area.keyboard > area.container.bottom { safe.bottom = area.insets(endingAt: rect.maxY).bottom }
+            let viewport = backgroundReach(rect, host: area.frame, safe: safe)
+            var insets = UIEdgeInsets.zero
+            if vertical {
+                insets.top = rect.minY - viewport.minY
+                insets.bottom = viewport.maxY - rect.maxY
+            }
+            if horizontal {
+                insets.left = rect.minX - viewport.minX
+                insets.right = viewport.maxX - rect.maxX
+            }
+            let scroll = state.container
+            scroll.engine = engine
+            scroll.axes = axes
+            scroll.shows = indicators
+            scroll.updating = true
+            defer { scroll.updating = false }
+            let previousSize = scroll.bounds.size
+            let destination = engine.drawingView ?? host
+            destination.addSubview(scroll)
+            engine.listContainers.append(scroll)
+            scroll.frame = destination.convert(viewport, from: host.window)
+
+            let atRest = CGPoint(x: -insets.left, y: -insets.top)
+            var offset = state.installed ? scroll.contentOffset : atRest
+            // An inset that changes keeps the content where it was against it.
+            let moved = state.installed && scroll.expanded != insets
+            if moved {
+                offset.x += scroll.expanded.left - insets.left
+                offset.y += scroll.expanded.top - insets.top
+            }
+            scroll.expanded = insets
+            scroll.carriesTitle = vertical && engine.navigationRegion?.title != nil
+            var adjusted = insets
+            if scroll.carriesTitle && scroll.titleCollapsed { adjusted.top -= 52 }
+            scroll.insets = adjusted
+
+            let offer = proposal(rect.size)
+            // Where the content sits in the scroll view's own coordinates at offset zero.
+            func placement(_ content: CGSize) -> CGPoint {
+                func centered(_ available: CGFloat, _ own: CGFloat, along: Bool) -> CGFloat {
+                    if along && !(horizontal && vertical) { return 0 }
+                    return along ? max(0, (available - own) / 2) : (available - own) / 2
+                }
+                let x = rect.minX - viewport.minX - insets.left + centered(rect.width, content.width, along: horizontal)
+                let y = rect.minY - viewport.minY - insets.top + centered(rect.height, content.height, along: vertical)
+                return CGPoint(x: x, y: y)
+            }
+            func clamped(_ point: CGPoint, _ content: CGSize) -> CGPoint {
+                func limit(_ value: CGFloat, _ length: CGFloat, _ total: CGFloat, _ lead: CGFloat, _ trail: CGFloat) -> CGFloat {
+                    min(max(value, -lead), max(-lead, total - length + trail))
+                }
+                return CGPoint(x: horizontal ? limit(point.x, viewport.width, content.width, adjusted.left, adjusted.right) : atRest.x,
+                               y: vertical ? limit(point.y, viewport.height, content.height, adjusted.top, adjusted.bottom) : -adjusted.top)
+            }
+
+            let region = NavigationRegion(frame: rect, insets: .zero, hasLargeTitle: false, title: nil,
+                                          replacesNonScrollingTitle: false, isPushed: false)
+            @MainActor func render(at offset: CGPoint, content: CGSize, into view: UIView, jumping: Bool) -> Preferences {
+                let previous = (engine.scrollScope, engine.drawingView, engine.navigationRegion)
+                defer { (engine.scrollScope, engine.drawingView, engine.navigationRegion) = previous }
+                var visible = viewport
+                if let outer = previous.0, !outer.visible.isNull { visible = visible.intersection(outer.visible) }
+                scope.visible = visible
+                scope.pinning = rect
+                scope.jumping = jumping
+                scope.targets = []
+                engine.scrollScope = scope
+                engine.drawingView = view
+                engine.navigationRegion = region
+                let place = placement(content)
+                let frame = CGRect(x: viewport.minX + place.x - offset.x, y: viewport.minY + place.y - offset.y,
+                                   width: content.width, height: content.height)
+                return child.count == 0 ? [:] : child.render(in: frame, proposal: offer)
+            }
+            @MainActor func targets(at offset: CGPoint) -> [(tag: ScrollTag, rect: CGRect)] {
+                scope.targets.map { ($0.tag, $0.rect.offsetBy(dx: offset.x - viewport.minX, dy: offset.y - viewport.minY)) }
+            }
+
+            var content = contentSize(offer)
+            // An offset the app set stays until the content or the view changes, as in UIScrollView.
+            if !state.installed || moved || content != scroll.contentSize || previousSize != viewport.size {
+                offset = clamped(offset, content)
+            }
+            scroll.contentSize = content
+            scroll.contentOffset = offset
+            var jumping = false
+            if let pending = state.pending {
+                state.pending = nil
+                // Rows a jump builds may move the target: lay out unseen until it rests.
+                let start = offset
+                for _ in 0..<4 {
+                    let scratch = UIView(frame: .zero)
+                    _ = engine.measuringRows {
+                        HiddenLayout.$active.withValue(true) {
+                            render(at: offset, content: content, into: scratch, jumping: jumping)
+                        }
+                    }
+                    jumping = true
+                    content = contentSize(offer)
+                    guard let target = targetFrame(of: pending.id, in: targets(at: offset)) else { break }
+                    let next = CGPoint(
+                        x: !horizontal ? start.x : scrolledOffset(start.x, start: target.minX, extent: target.width,
+                            anchor: pending.anchor?.x, length: viewport.width, content: content.width,
+                            lead: adjusted.left, trail: adjusted.right),
+                        y: !vertical ? start.y : scrolledOffset(start.y, start: target.minY, extent: target.height,
+                            anchor: pending.anchor?.y, length: viewport.height, content: content.height,
+                            lead: adjusted.top, trail: adjusted.bottom))
+                    if next == offset { break }
+                    offset = next
+                }
+                scroll.draggedByFinger = false
+                scroll.contentSize = content
+                scroll.contentOffset = offset
+                scroll.settleTitle()
+            }
+            state.installed = true
+            for view in scroll.subviews { view.removeFromSuperview() }
+            let holder = UIView(frame: CGRect(x: 0, y: 0, width: max(content.width, viewport.width),
+                                              height: max(content.height, viewport.height)))
+            scroll.addSubview(holder)
+            engine.accessibility.container(in: viewport)
+            let regionsBefore = engine.tapRegions.count
+            let preferences = render(at: scroll.contentOffset, content: content, into: holder, jumping: jumping)
+            state.targets = targets(at: scroll.contentOffset)
+            // A tap reaches only what the scroll view shows.
+            let mask = ViewEngine.HitMask(rect: viewport, path: Path(CGRect(origin: .zero, size: viewport.size)), evenOdd: false)
+            for index in engine.tapRegions.indices.dropFirst(regionsBefore) { engine.tapRegions[index].masks.append(mask) }
+            // Rows that were built may have changed the estimate.
+            let after = contentSize(offer)
+            if after != content {
+                content = after
+                scroll.contentSize = content
+                engine.invalidate()
+            }
+            if let title = engine.navigationRegion?.title, engine.navigationRegion?.hasLargeTitle == true, vertical {
+                let block = UIView(frame: CGRect(x: 0, y: -52, width: viewport.width, height: 52))
+                fillScrollingTitle(block, title: title, width: viewport.width, pushed: engine.navigationRegion?.isPushed == true)
+                block.alpha = scroll.titleCollapsed ? 0 : 1
+                scroll.addSubview(block)
+                if scroll.titleCollapsed, let bar = engine.navigationMount?.bar {
+                    bar.frame.size.height = 54
+                }
+                if scroll.contentOffset.y > -adjusted.top {
+                    engine.navigationMount?.scrolledContent = (scroll.titleCollapsed, environment.resolved(.systemBackground))
+                }
+            }
+            scroll.addIndicators(screenBottom: viewport.maxY >= area.frame.maxY && safe.bottom > 0,
+                                 dark: environment.colorScheme == .dark)
+            return preferences
+        })
+    }
+}
+
+extension ViewEngine {
+    /// Runs `body` with rows built to be measured: they neither appear nor deliver anything.
+    func measuringRows<T>(_ body: () -> T) -> T {
+        let previous = isMeasuringListRow
+        isMeasuringListRow = true
+        defer { isMeasuringListRow = previous }
+        return body()
+    }
+}
+
+// MARK: - The reader
+
+private struct ReaderContent<Content: View>: View {
+    let content: (ScrollViewProxy) -> Content
+    let proxy: ScrollViewProxy
+    var body: some View { content(proxy) }
+}
+
+/// The reader's node keeps the scroll view around it, which a reader without one of its own scrolls.
+@MainActor private final class ReaderState {
+    weak var enclosing: ScrollState?
+}
+
+extension ScrollViewReader: LayoutView {
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let state = node.updateValue as? ReaderState ?? ReaderState()
+        node.updateValue = state
+        state.enclosing = engine.scrollScope?.state
+        let view = ReaderContent(content: content, proxy: ScrollViewProxy(reader: WeakNode(node)))
+        return engine.build(view, node: node.child(0), environment: environment, revision: revision)
+    }
+}
+
+/// The scroll views and lists under a node, outermost first.
+@MainActor private func scrollViews(under node: ViewNode, into found: inout [ViewNode]) {
+    if node.updateValue is ScrollState || node.listScroll != nil { found.append(node) }
+    for child in node.orderedChildren { scrollViews(under: child, into: &found) }
+}
+
+@MainActor private func scroll(to id: AnyHashable, anchor: UnitPoint?, from reader: WeakNode) {
+    guard let node = reader.value, let engine = node.engine else { return }
+    var found: [ViewNode] = []
+    scrollViews(under: node, into: &found)
+    for candidate in found {
+        if let state = candidate.updateValue as? ScrollState {
+            guard state.contains(id) else { continue }
+            state.pending = (id, anchor)
+            engine.invalidate()
+            return
+        }
+        if let list = candidate.listScroll, let row = listRow(of: id, list: list, under: candidate) {
+            scrollList(list, to: row, anchor: anchor)
+            return
+        }
+    }
+    if found.isEmpty, let state = (node.updateValue as? ReaderState)?.enclosing, state.contains(id) {
+        state.pending = (id, anchor)
+        engine.invalidate()
+    }
+}
+
+/// The row of a list that holds the view identified by `id`.
+@MainActor private func listRow(of id: AnyHashable, list: ListScrollContainer, under node: ViewNode) -> ObjectIdentifier? {
+    var path: [ViewNode] = []
+    func rowBelow(_ node: ViewNode) -> ObjectIdentifier? {
+        if list.dataRowFrames[ObjectIdentifier(node)] != nil { return ObjectIdentifier(node) }
+        return node.orderedChildren.lazy.compactMap(rowBelow).first
+    }
+    func search(_ node: ViewNode) -> ObjectIdentifier? {
+        path.append(node)
+        defer { path.removeLast() }
+        if node.scrollIdentifier == id {
+            if let row = path.reversed().first(where: { list.dataRowFrames[ObjectIdentifier($0)] != nil }) {
+                return ObjectIdentifier(row)
+            }
+            if let row = rowBelow(node) { return row }
+        }
+        return node.orderedChildren.lazy.compactMap(search).first
+    }
+    return search(node)
+}
+
+// The list lays out after the caller returns, and the rows it then measures may move the target.
+@MainActor private func scrollList(_ list: ListScrollContainer, to row: ObjectIdentifier, anchor: UnitPoint?) {
+    RunLoop.main.perform {
+        MainActor.assumeIsolated {
+            bring(row, of: list, anchor: anchor)
+            list.window?.layoutIfNeeded()
+            bring(row, of: list, anchor: anchor)
+        }
+    }
+}
+
+@MainActor private func bring(_ row: ObjectIdentifier, of list: ListScrollContainer, anchor: UnitPoint?) {
+    guard let target = list.dataRowFrames[row] else { return }
+    let insets = list.adjustedContentInset
+    let y = scrolledOffset(list.contentOffset.y, start: target.minY, extent: target.height, anchor: anchor?.y,
+                           length: list.bounds.height, content: list.contentSize.height,
+                           lead: insets.top, trail: insets.bottom)
+    list.contentOffset = CGPoint(x: list.contentOffset.x, y: y)
+}
+
+// MARK: - Lazy stacks
+
+/// A view whose children a lazy stack takes as its own rows.
+@MainActor private protocol FlattenedView {}
+extension ForEach: FlattenedView where Content: View {}
+extension Group: FlattenedView where Content: View {}
+extension TupleView: FlattenedView {}
+extension Optional: FlattenedView where Wrapped: View {}
+extension AnyView: FlattenedView {}
+extension EmptyView: FlattenedView {}
+
+@MainActor private protocol FlattenedSection {
+    var parts: (header: any View, content: any View, footer: any View)? { get }
+}
+extension Section: FlattenedSection {
+    var parts: (header: any View, content: any View, footer: any View)? {
+        guard let header = header as? any View, let content = content as? any View,
+              let footer = footer as? any View else { return nil }
+        return (header, content, footer)
+    }
+}
+
+/// Whether a custom view's body is a collection of rows rather than one row.
+@MainActor private func isCollection<V: View>(_ type: V.Type) -> Bool {
+    if V.self is any FlattenedSection.Type { return true }
+    if V.self is any FlattenedView.Type { return true }
+    if V.Body.self == Never.self { return false }
+    if V.Body.self is AnyView.Type || V.Body.self is any OptionalView.Type { return false }
+    return isCollection(V.Body.self)
+}
+
+@MainActor private protocol OptionalView {}
+extension Optional: OptionalView {}
+
+private enum LazyRole: Hashable {
+    case row, header, footer
+}
+
+@MainActor private struct LazyItem {
+    let view: any View
+    let node: ViewNode
+    let revision: Int
+    let ids: [AnyHashable]
+    let role: LazyRole
+    let section: Int?
+}
+
+@MainActor private final class LazyState {
+    var cross: CGFloat?
+    var lengths: [ObjectIdentifier: CGFloat] = [:]
+    var widths: [ObjectIdentifier: CGFloat] = [:]
+    var gaps: [ObjectIdentifier: CGFloat] = [:]
+    var roles: [ObjectIdentifier: LazyRole] = [:]
+    /// The length taken for a view that has not been built: the mean of its kind (row, header or footer)
+    /// among those the first layout built.
+    var units: [LazyRole: CGFloat] = [:]
+    var visible: Set<ObjectIdentifier> = []
+    var lastVisible: Int?
+
+    func mean(_ role: LazyRole?) -> CGFloat? {
+        let known = lengths.filter { role == nil || roles[$0.key] == role }.values
+        return known.isEmpty ? nil : known.reduce(0, +) / CGFloat(known.count)
+    }
+    func estimate(_ role: LazyRole) -> CGFloat { units[role] ?? mean(role) ?? mean(nil) ?? 0 }
+}
+
+@MainActor private struct LazyList {
+    var items: [LazyItem] = []
+    var sections = 0
+
+    mutating func collect(_ view: any View, node: ViewNode, engine: ViewEngine, environment: EnvironmentValues,
+                          revision: Int, ids: [AnyHashable], role: LazyRole, section: Int?) {
+        func open<V: View>(_ view: V) {
+            if view is EmptyView { return }
+            if let part = view as? any FlattenedSection, let parts = part.parts, role == .row {
+                node.resetVisits()
+                let index = sections
+                sections += 1
+                let pieces: [(any View, LazyRole)] = [(parts.header, .header), (parts.content, .row), (parts.footer, .footer)]
+                for (key, piece) in pieces.enumerated() where !(piece.0 is EmptyView) {
+                    collect(piece.0, node: node.child(key), engine: engine, environment: environment,
+                            revision: revision, ids: ids, role: piece.1, section: index)
+                }
+                return
+            }
+            // A header or footer of several views is one row.
+            if role == .row, view is any FlattenedView, let container = view as? any ContainerView {
+                node.resetVisits()
+                if node.dirty || node.childViews == nil || node.inputRevision != revision {
+                    node.dirty = false
+                    node.inputRevision = revision
+                    node.bodyRevision = engine.nextRevision()
+                    node.childViews = EvaluationContext.deferredOwner.withValue(container.deferredClosureOwner) {
+                        EvaluationContext.evaluate(on: node) { container.children(in: node) }
+                    }
+                }
+                let identifies = view is any IdentifyingContainer
+                for child in node.childViews! {
+                    let childNode = node.child(child.key)
+                    if identifies { childNode.scrollIdentifier = child.key }
+                    collect(child.view, node: childNode, engine: engine, environment: environment,
+                            revision: node.bodyRevision, ids: identifies ? ids + [child.key] : ids,
+                            role: role, section: section)
+                }
+                return
+            }
+            if role == .row, V.Body.self != Never.self, isCollection(V.self) {
+                node.resetVisits()
+                engine.evaluateBody(view, node: node, environment: environment, revision: revision)
+                collect(node.body!, node: node.child(0), engine: engine, environment: environment,
+                        revision: node.bodyRevision, ids: ids, role: role, section: section)
+                return
+            }
+            var identified = ids
+            if let named = view as? any NamedView { identified.append(named.name) }
+            items.append(LazyItem(view: view, node: node, revision: revision, ids: identified, role: role, section: section))
+        }
+        open(view)
+    }
+}
+
+@MainActor private protocol NamedView {
+    var name: AnyHashable { get }
+}
+extension IdentityView: NamedView {
+    var name: AnyHashable { AnyHashable(id) }
+}
+
+/// One lazy stack's layout: `axis` is true for a horizontal one.
+@MainActor private struct LazyLayout {
+    let engine: ViewEngine
+    let environment: EnvironmentValues
+    let horizontal: Bool
+    let fraction: CGFloat
+    let spacing: CGFloat?
+    let pinned: PinnedScrollableViews
+    let list: LazyList
+    let state: LazyState
+
+    var items: [LazyItem] { list.items }
+
+    func along(_ size: CGSize) -> CGFloat { horizontal ? size.width : size.height }
+    func across(_ size: CGSize) -> CGFloat { horizontal ? size.height : size.width }
+    func size(_ along: CGFloat, _ across: CGFloat) -> CGSize {
+        horizontal ? CGSize(width: along, height: across) : CGSize(width: across, height: along)
+    }
+
+    func build(_ index: Int, appearing: Bool) -> ViewLayout {
+        let item = items[index]
+        func make() -> ViewLayout {
+            EvaluationContext.overlaysContent.withValue(false) {
+                stackAxis.$value.withValue(horizontal) {
+                    dividerAxis.$value.withValue(horizontal) {
+                        engine.build(item.view, node: item.node, environment: environment, revision: item.revision)
+                    }
+                }
+            }
+        }
+        return appearing ? make() : engine.measuringRows(make)
+    }
+
+    /// Builds a row and keeps its length.
+    func measure(_ index: Int, appearing: Bool, cross: CGFloat) -> (ViewLayout, CGSize) {
+        let layout = build(index, appearing: appearing)
+        let measured = layout.count == 0 ? .zero : layout.size(size(.nan, cross))
+        let key = ObjectIdentifier(items[index].node)
+        state.lengths[key] = along(measured)
+        state.widths[key] = across(measured)
+        state.roles[key] = items[index].role
+        return (layout, measured)
+    }
+
+    /// The first two rows are built for the estimate of the rest, seen or not.
+    func prepare(cross: CGFloat) {
+        for index in items.indices.prefix(2) where state.lengths[ObjectIdentifier(items[index].node)] == nil {
+            _ = measure(index, appearing: false, cross: cross)
+        }
+    }
+
+    func gap(before index: Int) -> CGFloat {
+        if let spacing { return spacing }
+        return state.gaps[ObjectIdentifier(items[index].node)] ?? 8
+    }
+
+    /// The default space between two built rows, as the eager stack places them.
+    func defaultGap(_ first: ViewLayout, _ second: ViewLayout, cross: CGFloat) -> CGFloat {
+        let offer = size(.nan, cross)
+        let pair = stackLayout([first, second], axis: horizontal, spacing: nil, alignment: .center, environment: environment)
+        return along(pair.size(offer)) - along(first.size(offer)) - along(second.size(offer))
+    }
+
+    /// The places of all the rows from what is known of them.
+    func positions() -> (starts: [CGFloat], total: CGFloat) {
+        var position: CGFloat = 0
+        var starts: [CGFloat] = []
+        let estimates = [LazyRole.row, .header, .footer].map { ($0, state.estimate($0)) }
+        let estimate = Dictionary(uniqueKeysWithValues: estimates)
+        for index in items.indices {
+            if index > 0 { position += gap(before: index) }
+            starts.append(position)
+            position += state.lengths[ObjectIdentifier(items[index].node)] ?? estimate[items[index].role]!
+        }
+        return (starts, position)
+    }
+
+    func sizing(_ offer: CGSize) -> CGSize {
+        let finite = across(offer).isFinite && across(offer) != .greatestFiniteMagnitude
+        prepare(cross: finite ? across(offer) : .nan)
+        let widest = items.compactMap { state.widths[ObjectIdentifier($0.node)] }.max() ?? 0
+        return size(positions().total, finite ? max(0, across(offer)) : widest)
+    }
+
+    func draw(_ rect: CGRect) -> Preferences {
+        guard let window = engine.host?.window else { return [:] }
+        let scope = engine.scrollScope
+        let rendering = !HiddenLayout.active && !engine.isMeasuringListRow
+        let visible = scope.map { $0.visible.isNull ? window.bounds : $0.visible } ?? window.bounds
+        let origin = horizontal ? rect.minX : rect.minY
+        let low = (horizontal ? visible.minX : visible.minY) - origin
+        let high = (horizontal ? visible.maxX : visible.maxY) - origin
+        let shown = visible.width > 0 && visible.height > 0
+        let cross = across(rect.size)
+        // Measures taken across another length do not hold.
+        if state.cross != cross {
+            state.lengths = [:]
+            state.widths = [:]
+            state.units = [:]
+            state.cross = cross
+        }
+        prepare(cross: cross)
+        func intersects(_ start: CGFloat, _ length: CGFloat) -> Bool {
+            shown && start < high && start + length > low
+        }
+
+        // The sections on screen, whose pinned views are on screen with them.
+        let estimated = positions()
+        var ranges: [Int: (start: CGFloat, end: CGFloat)] = [:]
+        for (index, item) in items.enumerated() {
+            guard let section = item.section else { continue }
+            let start = estimated.starts[index]
+            let end = start + (state.lengths[ObjectIdentifier(item.node)] ?? state.estimate(item.role))
+            ranges[section] = (min(ranges[section]?.start ?? start, start), max(ranges[section]?.end ?? end, end))
+        }
+        func isPinned(_ item: LazyItem) -> Bool {
+            item.role == .header && pinned.contains(.sectionHeaders) || item.role == .footer && pinned.contains(.sectionFooters)
+        }
+
+        // The length of each section's header, which a pinned footer does not pass.
+        var headers: [Int: CGFloat] = [:]
+        for item in items where item.role == .header {
+            headers[item.section!] = state.lengths[ObjectIdentifier(item.node)] ?? state.estimate(.header)
+        }
+        var layouts: [Int: ViewLayout] = [:]
+        var starts: [CGFloat] = []
+        var lengths: [CGFloat] = []
+        var appearing: [Int] = []
+        var updates: [[() -> Void]] = []
+        var position: CGFloat = 0
+        let jumping = scope?.jumping == true
+        let previous = state.lastVisible
+        for (index, item) in items.enumerated() {
+            let key = ObjectIdentifier(item.node)
+            let known = state.lengths[key] ?? state.estimate(item.role)
+            if index > 0 { position += gap(before: index) }
+            let sectionShows = item.section.flatMap { ranges[$0] }.map { intersects($0.start, $0.end - $0.start) } ?? false
+            var appears = intersects(position, max(known, 0.001)) || isPinned(item) && item.role == .header && sectionShows
+            // A pinned footer is on screen where it is put, at the far end of what shows.
+            if isPinned(item), item.role == .footer, sectionShows, let section = item.section, let range = ranges[section],
+               let end = scope?.pinning.map({ (horizontal ? $0.maxX : $0.maxY) - origin }) {
+                appears = intersects(min(position, max(end - known, range.start + (headers[section] ?? 0))), known)
+            }
+            // Scrolling on builds every row it passes, so that their places are known.
+            let passed = !jumping && previous.map { index > $0 } == true && position + known <= low
+            var length = known
+            if appears || passed {
+                let start = engine.updatePosition
+                let (layout, measured) = measure(index, appearing: appears && rendering, cross: cross)
+                updates.append(engine.takeUpdates(from: start))
+                length = along(measured)
+                if appears {
+                    layouts[index] = layout
+                    appearing.append(index)
+                }
+                if spacing == nil, index > 0, let before = layouts[index - 1] {
+                    let space = defaultGap(before, layout, cross: cross)
+                    position += space - gap(before: index)
+                    state.gaps[key] = space
+                }
+            }
+            starts.append(position)
+            lengths.append(length)
+            position += length
+        }
+        for actions in updates.reversed() { engine.appendUpdates(actions) }
+
+        if rendering {
+            for role in [LazyRole.row, .header, .footer] where state.units[role] == nil {
+                state.units[role] = state.mean(role)
+            }
+            let now = Set(appearing.map { ObjectIdentifier(items[$0].node) })
+            for item in items where state.visible.contains(ObjectIdentifier(item.node)) && !now.contains(ObjectIdentifier(item.node)) {
+                item.node.leaveListViewport()
+            }
+            state.visible = now
+            if let last = appearing.last(where: { !isPinned(items[$0]) }) { state.lastVisible = last }
+        }
+        // A row that leaves the data is gone with its measure.
+        let present = Set(items.map { ObjectIdentifier($0.node) })
+        state.lengths = state.lengths.filter { present.contains($0.key) }
+
+        // Pinned views stay within what no inset covers, pushed by their own section's other end.
+        let pinning = scope?.pinning
+        let pinLow = pinning.map { (horizontal ? $0.minX : $0.minY) - origin }
+        let pinHigh = pinning.map { (horizontal ? $0.maxX : $0.maxY) - origin }
+        var placed = starts
+        for (index, item) in items.enumerated() where isPinned(item) {
+            guard let section = item.section, let pinLow, let pinHigh else { continue }
+            let members = items.indices.filter { items[$0].section == section }
+            let first = members.first!, last = members.last!
+            if item.role == .header {
+                let footer = items[last].role == .footer ? lengths[last] : 0
+                let end = starts[last] + lengths[last] - footer
+                var start = max(starts[index], min(pinLow, end - lengths[index]))
+                // A header with no place on screen is put ahead of its section.
+                if start != starts[index] && !intersects(start, lengths[index]) { start = starts[first] - lengths[index] }
+                placed[index] = start
+            } else {
+                let header = items[first].role == .header ? lengths[first] : 0
+                placed[index] = min(starts[index], max(pinHigh - lengths[index], starts[first] + header))
+            }
+        }
+
+        var preferences: Preferences = [:]
+        let rightToLeft = environment.layoutDirection == .rightToLeft
+        let fraction = !horizontal && rightToLeft ? 1 - self.fraction : self.fraction
+        func frame(_ index: Int) -> CGRect {
+            let breadth = state.widths[ObjectIdentifier(items[index].node)] ?? cross
+            let inset = (cross - breadth) * fraction
+            return horizontal
+                ? CGRect(x: origin + placed[index], y: rect.minY + inset, width: lengths[index], height: breadth)
+                : CGRect(x: rect.minX + inset, y: origin + placed[index], width: breadth, height: lengths[index])
+        }
+        for (index, item) in items.enumerated() {
+            for id in item.ids {
+                scope?.targets.append((ScrollTag(node: ObjectIdentifier(item.node), id: id), frame(index)))
+            }
+        }
+        // Pinned views are drawn over the rows.
+        let order = appearing.filter { !isPinned(items[$0]) } + appearing.filter { isPinned(items[$0]) }
+        let firstRegion = engine.tapRegions.count
+        for index in order {
+            guard let layout = layouts[index], layout.count > 0 else { continue }
+            let target = frame(index)
+            let before = engine.tapRegions.count
+            merge(&preferences, layout.render(in: target, proposal: size(.nan, cross)))
+            // What is drawn over the rows takes the tap first.
+            if isPinned(items[index]) {
+                let regions = Array(engine.tapRegions[before...])
+                engine.tapRegions.removeSubrange(before...)
+                engine.tapRegions.insert(contentsOf: regions, at: firstRegion)
+            }
+        }
+        return preferences
+    }
+}
+
+@MainActor private func lazyLayout<Content: View>(_ content: Content, horizontal: Bool, fraction: CGFloat, spacing: CGFloat?,
+                                                  pinned: PinnedScrollableViews, engine: ViewEngine, node: ViewNode,
+                                                  environment: EnvironmentValues, revision: Int) -> ViewLayout {
+    let state = node.updateValue as? LazyState ?? LazyState()
+    node.updateValue = state
+    var list = LazyList()
+    list.collect(content, node: node.child(0), engine: engine, environment: environment, revision: revision,
+                 ids: [], role: .row, section: nil)
+    let layout = LazyLayout(engine: engine, environment: environment, horizontal: horizontal, fraction: fraction,
+                            spacing: spacing.map { $0.isFinite ? $0 : 0 }, pinned: pinned, list: list, state: state)
+    return ViewLayout(count: 1, sizing: { layout.sizing($0) }, draw: { rect, _ in layout.draw(rect) })
+}
+
+extension LazyVStack: LayoutView {
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        lazyLayout(content, horizontal: false, fraction: alignment.fraction, spacing: spacing, pinned: pinned,
+                   engine: engine, node: node, environment: environment, revision: revision)
+    }
+}
+
+extension LazyHStack: LayoutView {
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        if alignment.baseline != .unaligned { NashiRuntime.nashiUnimplemented("LazyHStack.init(alignment: .firstTextBaseline)") }
+        return lazyLayout(content, horizontal: true, fraction: alignment.fraction, spacing: spacing, pinned: pinned,
+                          engine: engine, node: node, environment: environment, revision: revision)
     }
 }
