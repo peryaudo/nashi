@@ -15,9 +15,24 @@
       "key": "asked",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "followingInside",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "followingAfter",
+      "kind": "sample",
+      "value": [1.0, 0.74902, 0.74902, 1.0]
+    },
+    {
+      "key": "followingAsked",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ac35e9c3b6a98121cea51a8fac65608c68f5120f12024129bced15b9304fd96f"
+  "source_sha256": "5cf55e7d6933e361a8b252e47cb05b89efb5d32d8c2e2c00f37cd7e788cc5371"
 }

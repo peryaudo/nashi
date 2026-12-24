@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Animations/successor_springs_after_stalled_ones",
+  "records": [
+    {
+      "key": "bouncyPair",
+      "kind": "geometry",
+      "value": [140.0, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "crawlingPair",
+      "kind": "geometry",
+      "value": [140.0, 60.0, 30.0, 30.0]
+    },
+    {
+      "key": "easedFirst",
+      "kind": "geometry",
+      "value": [139.666667, 100.0, 30.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd44890648feabb06d61f50df18cf066001aa8fa2055074cca4c222d2c27eafc"
+}

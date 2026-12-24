@@ -1,0 +1,153 @@
+{
+  "probe": "SwiftUI/Animations/ending_times_parameters",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bouncyLargeFirstEndStep",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bouncyLargeLastValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bouncySmallFirstEndStep",
+      "kind": "value",
+      "value": 52
+    },
+    {
+      "key": "bouncySmallLastValue",
+      "kind": "value",
+      "value": 0.010114
+    },
+    {
+      "key": "criticalFirstEndStep",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "criticalLastValue",
+      "kind": "value",
+      "value": 0.999453
+    },
+    {
+      "key": "lightFirstEndStep",
+      "kind": "value",
+      "value": 355
+    },
+    {
+      "key": "lightLastValue",
+      "kind": "value",
+      "value": 1.000857
+    },
+    {
+      "key": "massiveFirstEndStep",
+      "kind": "value",
+      "value": 290
+    },
+    {
+      "key": "massiveLastValue",
+      "kind": "value",
+      "value": 0.999225
+    },
+    {
+      "key": "overdampedFirstEndStep",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "overdampedLastValue",
+      "kind": "value",
+      "value": 0.999453
+    },
+    {
+      "key": "pulledFirstEndStep",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "pulledLastValue",
+      "kind": "value",
+      "value": 0.999056
+    },
+    {
+      "key": "pushedFirstEndStep",
+      "kind": "value",
+      "value": 145
+    },
+    {
+      "key": "pushedLastValue",
+      "kind": "value",
+      "value": 0.999232
+    },
+    {
+      "key": "responseLargeFirstEndStep",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responseLargeLastValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "responseSmallFirstEndStep",
+      "kind": "value",
+      "value": 37
+    },
+    {
+      "key": "responseSmallLastValue",
+      "kind": "value",
+      "value": 0.009969
+    },
+    {
+      "key": "timedFirstEndStep",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "timedLastValue",
+      "kind": "value",
+      "value": 0.999467
+    },
+    {
+      "key": "timedBouncyFirstEndStep",
+      "kind": "value",
+      "value": 139
+    },
+    {
+      "key": "timedBouncyLastValue",
+      "kind": "value",
+      "value": 0.999449
+    },
+    {
+      "key": "unargumentedLargeFirstEndStep",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unargumentedLargeLastValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unargumentedSmallFirstEndStep",
+      "kind": "value",
+      "value": 55
+    },
+    {
+      "key": "unargumentedSmallLastValue",
+      "kind": "value",
+      "value": 0.009897
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40c3a045d3fe8a0f1feca5b5b51729aeb352cb9ab4b0fd509c621ce319ac66e8"
+}

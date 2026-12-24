@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Animations/retarget_held_springs",
+  "records": [
+    {
+      "key": "delayedThenSpring",
+      "kind": "geometry",
+      "value": [159.666667, 20.0, 30.0, 30.0]
+    },
+    {
+      "key": "slowedThenSpring",
+      "kind": "geometry",
+      "value": [159.666667, 60.0, 30.0, 30.0]
+    },
+    {
+      "key": "delayedThenSpeeded",
+      "kind": "geometry",
+      "value": [160.0, 100.0, 30.0, 30.0]
+    },
+    {
+      "key": "delayedThenDelayed",
+      "kind": "geometry",
+      "value": [159.333333, 140.0, 30.0, 30.0]
+    },
+    {
+      "key": "curveThenSpring",
+      "kind": "geometry",
+      "value": [159.666667, 180.0, 30.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "733ea5271909959ddd7e18cc281d29e1e5cc9767c5af534e169c008960f4813b"
+}

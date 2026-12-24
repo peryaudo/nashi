@@ -85,9 +85,14 @@
       "key": "blendDiffers",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "responseAsDuration",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9a58a4465a7991b90eb63675db0661feeab75a38f7350bbcd22ed50ca5cf536e"
+  "source_sha256": "d3a9cc1a01b32b3d822a79303b8e80dadcf242bf165781448cc7387956279745"
 }

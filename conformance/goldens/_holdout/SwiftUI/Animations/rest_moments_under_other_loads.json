@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftUI/Animations/rest_moments_under_other_loads",
+  "records": [
+    {
+      "key": "sampled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "levelFirstEndStep",
+      "kind": "value",
+      "value": 191
+    },
+    {
+      "key": "levelLastValue",
+      "kind": "value",
+      "value": 0.999214
+    },
+    {
+      "key": "shapedFirstEndStep",
+      "kind": "value",
+      "value": 151
+    },
+    {
+      "key": "shapedLastValue",
+      "kind": "value",
+      "value": 0.999159
+    },
+    {
+      "key": "smoothBigFirstEndStep",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "smoothBigLastValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "smoothTinyFirstEndStep",
+      "kind": "value",
+      "value": 55
+    },
+    {
+      "key": "smoothTinyLastValue",
+      "kind": "value",
+      "value": 0.049484
+    },
+    {
+      "key": "stiffFirstEndStep",
+      "kind": "value",
+      "value": 61
+    },
+    {
+      "key": "stiffLastValue",
+      "kind": "value",
+      "value": 0.999199
+    },
+    {
+      "key": "thickFirstEndStep",
+      "kind": "value",
+      "value": 141
+    },
+    {
+      "key": "thickLastValue",
+      "kind": "value",
+      "value": 0.999453
+    },
+    {
+      "key": "touchBigFirstEndStep",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "touchBigLastValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "touchTinyFirstEndStep",
+      "kind": "value",
+      "value": 53
+    },
+    {
+      "key": "touchTinyLastValue",
+      "kind": "value",
+      "value": 0.049623
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae7d28f4209036283c74e746bb52e16f5b2fcf1133f999fcc56cd5b4ffb39aaf"
+}

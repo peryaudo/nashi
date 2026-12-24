@@ -45,9 +45,14 @@
       "key": "linearDurationDiffers",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "linearAsTimingCurve",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a09f2b20dd75539bb8a8ab551ff469d7a4a767219f4a2cccfb0585315e8220a7"
+  "source_sha256": "1349b4bb70bf2985ae3fa3856e4f17ed5058286e3bcd70991923b24c4c1fc38a"
 }
