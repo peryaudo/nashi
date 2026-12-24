@@ -161,7 +161,7 @@ private func barDrawing(_ tint: Color, _ style: UIUserInterfaceStyle,
 
 // The pixel at the symbol's middle. A drawing of the same layout in a color far from the bar's
 // (white on the dark bar, black on the light one) says where that is, so that a tint close to the
-// bar's color is read from the symbol too.
+// bar's color is read from the symbol itself; the pixel furthest from the bar would be the bar's.
 @MainActor
 private func sampleTint(_ r: Recorder, _ tint: Color, _ style: UIUserInterfaceStyle) {
     let contrast = Color(style == .dark ? UIColor.white : UIColor.black)
@@ -184,11 +184,10 @@ private func sampleTint(_ r: Recorder, _ tint: Color, _ style: UIUserInterfaceSt
         }
     }
     r.record("located", middle != nil)
-    barDrawing(tint, style) { canvas, area in
+    barDrawing(tint, style) { canvas, _ in
         if let middle {
             r.record("middleColor", canvas.at(middle.0, middle.1).map { Double($0) / 255 }, as: .sample)
         }
-        strongest(r, "item", canvas, area)
     }
 }
 

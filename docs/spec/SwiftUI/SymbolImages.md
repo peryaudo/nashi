@@ -142,7 +142,7 @@ channel than its dark value. Colors that are the same in both styles keep their 
 and (153, 89, 38), dark and light, and black too (`toolbar_tint_gray_dark`, `_white_dark`,
 `_custom_dark`, `_custom_light`, `_black_dark`). Under black the pixel furthest from the dark bar is
 (56, 56, 56), which is not the symbol's ink but the bar's own drawing around it
-(`SwiftUI/NavigationStack`).
+(`SwiftUI/NavigationStack`), so `toolbar_tint_black_dark` records the middle alone.
 
 Nashi's choices, not recorded: orange and a color of the app's that differs between the styles are
 brightened as red, green and blue are; a font set in the bar replaces the medium weight; a sheet
