@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/TextContents/markdown_in_button_and_label",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "button",
+      "kind": "geometry",
+      "value": [
+        [91.666667, 22.666667],
+        [86.0, 22.666667],
+        [117.333333, 22.666667],
+        [91.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "label",
+      "kind": "geometry",
+      "value": [
+        [125.666667, 24.333333],
+        [120.0, 24.333333],
+        [151.333333, 24.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07a16cf4579cec67c3f804d661e376aee8fdf500d0ab8381ec005dcfca708c7e"
+}
