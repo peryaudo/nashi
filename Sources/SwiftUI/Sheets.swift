@@ -51,7 +51,10 @@ internal nonisolated struct SheetView<Presenter: View, Content: View>: View, Lay
             EvaluationContext.evaluate(on: node) { binding.wrappedValue }
         }
         let presenterNode = node.child(0)
-        if node.inputRevision >= 0 && node.inputRevision != revision && !node.hasComparedInputs {
+        // Presenting is an update of the presenter too, though its owner is not evaluated again.
+        let presents = node.updateValue as? Bool == false && shown
+        node.updateValue = shown
+        if node.inputRevision >= 0 && (node.inputRevision != revision || presents) && !node.hasComparedInputs {
             node.hasComparedInputs = true
             presenterNode.refreshInstalledContent()
         }
