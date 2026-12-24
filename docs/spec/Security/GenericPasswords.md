@@ -1,0 +1,160 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Security/GenericPasswords
+
+Spec memo for `SecItemAdd`, `SecItemCopyMatching`, `SecItemUpdate` and `SecItemDelete` on items of the class generic
+password. No oracle answer exists yet: everything here is what the documentation says, and the rest is under
+"Unspecified".
+
+## Sources
+
+Read 2026-12-23, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`.
+`S` stands for `https://developer.apple.com/documentation/security`.
+
+| Tag | Page |
+|---|---|
+| [add] | S/secitemadd(_:_:) |
+| [copy] | S/secitemcopymatching(_:_:) |
+| [update] | S/secitemupdate(_:_:) |
+| [delete] | S/secitemdelete(_:) |
+| [generic] | S/ksecclassgenericpassword |
+| [duplicate] | S/errsecduplicateitem |
+| [results] | S/item-return-result-keys, S/ksecreturndata, S/ksecreturnattributes, S/ksecreturnref, S/ksecreturnpersistentref |
+| [limit] | S/ksecmatchlimit, S/ksecmatchlimitone, S/ksecmatchlimitall |
+| [accessible] | S/ksecattraccessible, its values' pages, S/restricting-keychain-item-accessibility |
+| [adding] | S/adding-a-password-to-the-keychain |
+| [searching] | S/searching-for-keychain-items |
+| [updating] | S/updating-and-deleting-keychain-items |
+| [codes] | S/security-framework-result-codes |
+
+The pages of `kSecClass`, `kSecAttrService`, `kSecAttrAccount`, `kSecValueData` and of the four `errSec` constants
+were read too; each is the `url` of its entry. `OSStatus` has no page found; `CFBase.h` of Apple's
+swift-corelibs-foundation defines it as `SInt32`
+(https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/include/CFBase.h).
+
+## Scope
+
+The four functions, `OSStatus`, the four status constants, and the keys and values for class, service, account, data,
+accessibility (five values that are not deprecated), match limit and the four return keys. The rest is in
+[the gaps file](../../known-gaps/Security/GenericPasswords.md). No type is owned by the area.
+
+## Documented behavior
+
+### Dictionaries
+
+- D1. A call takes a dictionary of the item's class, its attributes, search parameters and return keys [add] [copy].
+- D2. The class is given under `kSecClass`; the same pair appears in later queries. Strings are the values of service and
+  account; the value of `kSecValueData` is data, and it is the secret part of a password item. The more attributes a query
+  gives, the narrower the result [copy] [generic].
+
+### Primary key
+
+- D3. The composite primary key of a generic password is access group, account, service and synchronizability. Adding an
+  item that has the same values for all of them as a stored one gives `errSecDuplicateItem` [generic] [duplicate].
+  Accessibility and data are not part of it [generic]. The area has one access group and no synchronizable items, so the key
+  is (service, account).
+
+### Add
+
+- D4. `SecItemAdd` adds the item. With return keys it can give back a reference in `result`, formed as for a search;
+  `result` may be `nil` [add] [adding].
+
+### Search
+
+- D5. A search that finds nothing gives `errSecItemNotFound`; a successful one gives `errSecSuccess` and the result
+  [searching].
+- D6. By default only the first match is returned [copy] [searching]. A limit number greater than 1 gives an array of at
+  most that many; `kSecMatchLimitAll` gives all of them. Each element is shaped as the single result would be [searching]
+  [results].
+- D7. `kSecReturnData` alone: the data. `kSecReturnAttributes`, or more than one return type: a dictionary of the
+  attributes by their keys, with the data under `kSecValueData` [results].
+- D8. `kSecReturnData` cannot be combined with `kSecMatchLimitAll` for password items [copy] [searching]. The code is
+  not given; see Q9.
+- D9. A reference (`kSecReturnRef`) to an item is, depending on the class, a keychain object or `CFData`; a persistent
+  reference is `CFData` that can be stored [results]. Which form a generic password has is Q7.
+
+### Update
+
+- D10. The query selects items; the second dictionary holds the new values of attributes and data. All matching items
+  are modified. Return keys do not belong in the query, and only real attributes belong in the second dictionary
+  [update] [updating].
+- D11. Nothing matching gives `errSecItemNotFound` [updating].
+
+### Delete
+
+- D12. All matching items are deleted. Return keys do not belong in the query [delete]. The documented cleanup code
+  accepts `errSecSuccess` and `errSecItemNotFound` [updating].
+
+### Accessibility
+
+- D13. An item added without an accessibility has that of `kSecAttrAccessibleWhenUnlocked` [accessible]. A value that
+  ends in `ThisDeviceOnly` keeps the item from moving to another device. `WhenPasscodeSet…` items cannot be stored on a
+  device without a passcode [accessible].
+
+### Persistence and errors
+
+- D14. An app reaches its own items; other apps do not, without a shared access group [copy] [searching].
+- D15. Every function returns a result code; `errSecParam` is for parameters that are not valid [codes] and the page of
+  the constant.
+
+## On the target
+
+- The store lives in the app's own data directory, below `Library` in `NSHomeDirectory()`, in a form of Nashi's own.
+  It outlives the process: an item added by one launch is found by the next, and two apps do not see each other's items.
+- Calls from several threads are safe.
+- A class, key or value of a documented feature that the area lacks traps with the function and the key. What counts as
+  a malformed query returns the code the oracle records; no other input succeeds silently.
+- Accessibility has no effect beyond being stored, filtered and returned as the oracle records.
+
+## Notes for the probes
+
+The simulator's keychain keeps items from one run to the next. Each probe uses a service name of its own and deletes
+its items before and after. Dates and other values that differ between runs are recorded as their type only. A persistent
+reference is recorded as type and emptiness, not bytes. If the host app cannot use the keychain (every call gives one
+code, also a plain add), that is a finding about the host, not an answer of the area.
+
+## Unspecified: confirm with a probe
+
+At most 40 public probes for the area; one probe can record several of these.
+
+- Q1. The strings of the 18 `kSec…` constants, and the numbers of the four `errSec…` constants. The 18 strings are a
+  domain without a rule: record every one.
+- Q2. The codes of: add of a new item; a second add of the same service and account with the same data, and with other
+  data; does the failed add leave the old data or the new? Search, update and delete of a missing item; delete twice.
+- Q3. Add with only the class; with no service; with no account; with empty strings. Is a second such add a duplicate,
+  and does an absent account equal the empty string? How do the returned attributes show the absent ones (no key, empty
+  string)?
+- Q4. Are accounts, and services, that differ only in letter case two items or one? Does a query with the other case find
+  the item?
+- Q5. Add without `kSecValueData`, and with empty data: the code; then what a search with return data gives (success with
+  no result, empty data, or a code; and in a returned dictionary, no key or empty data).
+- Q6. The result for each of: no return key; data only; attributes only; data and attributes; a return key set to `false`
+  only. For attributes, the whole set of keys, with each value's Swift type, and the values of those that do not vary.
+  Is `kSecClass` among them?
+- Q7. `kSecReturnRef` and `kSecReturnPersistentRef`, each alone and with data or attributes: code, type of the result,
+  keys of a returned dictionary.
+- Q8. What `result` holds after a failed call when it held something before (untouched or `nil`); a `nil` result pointer
+  with return keys; the result of `SecItemAdd` with return keys (data, attributes, both) and without any.
+- Q9. With two or more matches: no limit, `kSecMatchLimitOne`, `kSecMatchLimitAll`, numbers 1, 2 and larger than the
+  count. Shape (single or array) of each, also with exactly one match. Which item is first, and the order of an array
+  (order of adding, of the last change, or of the account names). `kSecMatchLimitAll` with `kSecReturnData`, with and
+  without attributes; `kSecMatchLimitAll` with no return key.
+- Q10. Does a query without service, or without account, or with only the class, match every item with the other
+  attributes? Does `kSecValueData` in a search, update or delete query narrow the match, fail, or have no effect?
+- Q11. Accessibility: the value returned for an item added without one; each of the five values added and returned
+  (and the code of each add, `WhenPasscodeSet…` above all); two adds that differ only in it; a search, update and delete
+  whose query names another accessibility than the item's; a string that is none of the values.
+- Q12. Update: of data; of the account or service to a free pair; to a pair that another item has; of accessibility; with
+  two matching items, data alone and account; with an empty second dictionary; with `kSecClass`, a return key or
+  `kSecMatchLimit` in the second dictionary; with a return key or a limit in the query.
+- Q13. Delete with several matches and no limit; with `kSecMatchLimitOne`; with a return key in the query.
+- Q14. Malformed queries, for each of the four functions where it applies: an empty dictionary; no `kSecClass`; a class
+  string that is no class; a key that is no key; a number where a string belongs; a string where data belongs; a match limit
+  of 0, of a negative number, of a string that is no limit; a return key whose value is a string.
+- Q15. Return keys given as `true` and as the number 1: same result?
+- Q16. Does `Data` come back from `result` through `as? Data`, attributes through `as? [String: Any]` and an array through
+  `as? [[String: Any]]`? (A compile probe and any value probe answer it together.)
+
+## Not probed
+
+- Persistence across two launches of one app and separation of two apps: D14 gives both; a probe runs in one process.
+- Locked devices and passcodes.

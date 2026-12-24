@@ -1,0 +1,483 @@
+{
+  "module": "Security",
+  "symbols": [
+    {
+      "name": "OSStatus",
+      "kind": "typealias",
+      "declaration": "typealias OSStatus = Int32",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/include/CFBase.h",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_functions"
+    },
+    {
+      "name": "SecItemAdd(_:_:)",
+      "kind": "function",
+      "declaration": "func SecItemAdd(_ attributes: CFDictionary, _ result: UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/secitemadd(_:_:)",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_functions"
+    },
+    {
+      "name": "SecItemCopyMatching(_:_:)",
+      "kind": "function",
+      "declaration": "func SecItemCopyMatching(_ query: CFDictionary, _ result: UnsafeMutablePointer<CFTypeRef?>?) -> OSStatus",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/secitemcopymatching(_:_:)",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_functions"
+    },
+    {
+      "name": "SecItemUpdate(_:_:)",
+      "kind": "function",
+      "declaration": "func SecItemUpdate(_ query: CFDictionary, _ attributesToUpdate: CFDictionary) -> OSStatus",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/secitemupdate(_:_:)",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_functions"
+    },
+    {
+      "name": "SecItemDelete(_:)",
+      "kind": "function",
+      "declaration": "func SecItemDelete(_ query: CFDictionary) -> OSStatus",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/secitemdelete(_:)",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_functions"
+    },
+    {
+      "name": "errSecSuccess",
+      "kind": "property",
+      "declaration": "var errSecSuccess: OSStatus { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/errsecsuccess",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "errSecItemNotFound",
+      "kind": "property",
+      "declaration": "var errSecItemNotFound: OSStatus { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/errsecitemnotfound",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "errSecDuplicateItem",
+      "kind": "property",
+      "declaration": "var errSecDuplicateItem: OSStatus { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/errsecduplicateitem",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "errSecParam",
+      "kind": "property",
+      "declaration": "var errSecParam: OSStatus { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/errsecparam",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecClass",
+      "kind": "property",
+      "declaration": "let kSecClass: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecclass",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecClassGenericPassword",
+      "kind": "property",
+      "declaration": "let kSecClassGenericPassword: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecclassgenericpassword",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecAttrService",
+      "kind": "property",
+      "declaration": "let kSecAttrService: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecattrservice",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecAttrAccount",
+      "kind": "property",
+      "declaration": "let kSecAttrAccount: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecattraccount",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecValueData",
+      "kind": "property",
+      "declaration": "let kSecValueData: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecvaluedata",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecAttrAccessible",
+      "kind": "property",
+      "declaration": "let kSecAttrAccessible: CFString",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecattraccessible",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecAttrAccessibleWhenUnlocked",
+      "kind": "property",
+      "declaration": "let kSecAttrAccessibleWhenUnlocked: CFString",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecattraccessiblewhenunlocked",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecAttrAccessibleAfterFirstUnlock",
+      "kind": "property",
+      "declaration": "let kSecAttrAccessibleAfterFirstUnlock: CFString",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecattraccessibleafterfirstunlock",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecAttrAccessibleWhenUnlockedThisDeviceOnly",
+      "kind": "property",
+      "declaration": "let kSecAttrAccessibleWhenUnlockedThisDeviceOnly: CFString",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecattraccessiblewhenunlockedthisdeviceonly",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly",
+      "kind": "property",
+      "declaration": "let kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly: CFString",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecattraccessibleafterfirstunlockthisdeviceonly",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly",
+      "kind": "property",
+      "declaration": "let kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly: CFString",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecattraccessiblewhenpasscodesetthisdeviceonly",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecMatchLimit",
+      "kind": "property",
+      "declaration": "let kSecMatchLimit: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecmatchlimit",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecMatchLimitOne",
+      "kind": "property",
+      "declaration": "let kSecMatchLimitOne: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecmatchlimitone",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecMatchLimitAll",
+      "kind": "property",
+      "declaration": "let kSecMatchLimitAll: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecmatchlimitall",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecReturnData",
+      "kind": "property",
+      "declaration": "let kSecReturnData: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecreturndata",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecReturnAttributes",
+      "kind": "property",
+      "declaration": "let kSecReturnAttributes: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecreturnattributes",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecReturnRef",
+      "kind": "property",
+      "declaration": "let kSecReturnRef: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecreturnref",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    },
+    {
+      "name": "kSecReturnPersistentRef",
+      "kind": "property",
+      "declaration": "let kSecReturnPersistentRef: CFString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/security/ksecreturnpersistentref",
+      "area": "Security/GenericPasswords",
+      "compileProbe": "Security/GenericPasswords/compile_constants"
+    }
+  ]
+}
