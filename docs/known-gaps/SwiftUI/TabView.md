@@ -7,7 +7,12 @@ Spec memo: [docs/spec/SwiftUI/TabView.md](../../spec/SwiftUI/TabView.md). What i
 
 - The image view of a symbol without a recording is 29 by 29. A symbol the icon table lacks traps as `Tab.init(_:systemImage:content:)`, as does a name that may not exist at all, except the four recorded.
 - A `tabItem` inside the body of the view in a `Tab` traps as `View.tabItem(_:)`. In the older form `tabItem`, `tag` and `badge` in a custom view's body are read where they end it; below another modifier or in a condition each traps with its own name, unless it is a picker's own tag.
-- The places of items beside a long title follow the target's font, not the system's.
+- Open. Disputed probe finding 518b510f267c6f7a: where the items of the bar stand with four items, and with a title or image wider than an item's usual width at two and five items.
+  - The oracle records, at 402 by 874: with four items, the image centers of three (x 74.17, 158.83 and 243.83; the fourth symbol draws no image) and no title center (`bar_symbol_sizes`).
+    Beside a long title at two and five items, only which gaps between images are wider than usual, with the image sizes and rows (`elements_second_selected`, `elements_content_labels`).
+  - The target puts four items' middles at ∓42.17 and ∓126.83 from the screen's middle, the fourth mirroring the first.
+    With a wide item it gives that item its image's or title's width and 32, and the others share the rest of the screen's width less 58; title widths are the substitute font's, not the system's.
+  - A recording could settle it that gives every title and image center, and every title label's width, for four items whose symbols all draw, and for titles of several lengths and images of several widths at two and five items.
 - A label of a tab may hold `Text`, `Image` and containers of them; any other view traps as `View.tabItem(_:)`.
 - A `tint` on the tab view traps as `View.tint(_:)`.
 - The bar has no glass material, shadow or animation; content does not scroll under it.
