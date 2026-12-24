@@ -169,9 +169,10 @@ public extension View {
                 MainActor.assumeIsolated {
                     guard let self, self.phase != next else { return }
                     self.phase = next
-                    scenes?.invalidateScenePhaseReaders()
-                    engine?.changePending = true
-                    engine?.invalidate()
+                    // With nothing that reads the phase, a change of it asks for no update.
+                    let inApp = scenes?.invalidateScenePhaseReaders() == true
+                    let inViews = engine?.root.invalidateScenePhaseReaders() == true
+                    if inApp || inViews { engine?.invalidate() }
                 }
             }
         }
@@ -179,9 +180,16 @@ public extension View {
 }
 
 private extension ViewNode {
-    func invalidateScenePhaseReaders() {
-        if environments.values.contains(where: { $0 is EnvironmentStorage<ScenePhase> }) { dirty = true }
-        for child in children.values { child.invalidateScenePhaseReaders() }
+    // Marks the readers of the phase, in this tree and in the sheets it presents.
+    func invalidateScenePhaseReaders() -> Bool {
+        var found = environments.values.contains { $0 is EnvironmentStorage<ScenePhase> }
+        if found { dirty = true }
+        for child in children.values where child.invalidateScenePhaseReaders() { found = true }
+        if sheet?.engine.root.invalidateScenePhaseReaders() == true {
+            sheet?.engine.invalidate()
+            found = true
+        }
+        return found
     }
 }
 
