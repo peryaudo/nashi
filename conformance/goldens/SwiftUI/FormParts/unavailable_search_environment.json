@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_search_environment",
+  "records": [
+    {
+      "key": "outsideBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "outsideBands",
+      "kind": "geometry",
+      "value": [
+        [178.0, 386.666667, 46.0, 46.333333],
+        [147.333333, 456.333333, 108.333333, 16.333333],
+        [68.666667, 483.666667, 264.0, 14.333333]
+      ]
+    },
+    {
+      "key": "emptyQueryBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "emptyQueryBands",
+      "kind": "geometry",
+      "value": [
+        [178.0, 387.666667, 46.0, 46.333333],
+        [147.333333, 457.333333, 108.333333, 16.333333],
+        [68.666667, 484.666667, 264.0, 14.333333]
+      ]
+    },
+    {
+      "key": "setQueryBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "setQueryBands",
+      "kind": "geometry",
+      "value": [
+        [178.0, 387.666667, 46.0, 46.333333],
+        [83.0, 457.0, 236.333333, 16.666667],
+        [68.666667, 484.666667, 264.0, 14.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": ["outside", "emptyQuery", "setQuery"],
+  "source_sha256": "3ecebdb77fc7cdf3aca62edfd5fac048b6ca7f477ef9bafebb691ad8c5b75ffb"
+}

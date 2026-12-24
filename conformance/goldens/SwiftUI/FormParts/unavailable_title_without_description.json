@@ -1,0 +1,42 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_title_without_description",
+  "records": [
+    {
+      "key": "titleBandCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "titleBands",
+      "kind": "geometry",
+      "value": [
+        [178.333333, 402.666667, 45.333333, 52.333333],
+        [127.666667, 478.333333, 147.666667, 16.333333]
+      ]
+    },
+    {
+      "key": "titleBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "fixedBandCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "fixedBands",
+      "kind": "geometry",
+      "value": [
+        [178.333333, 402.666667, 45.333333, 52.333333],
+        [127.666667, 478.333333, 147.666667, 16.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3e5ed9b50874bf77673596873c9b3024d2f6c8230d5fcd2653492b8d4188021"
+}

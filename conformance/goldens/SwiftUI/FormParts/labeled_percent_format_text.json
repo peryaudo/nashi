@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_percent_format_text",
+  "records": [
+    {
+      "key": "foundationString",
+      "kind": "value",
+      "value": "45.67%"
+    },
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "built": [31.0, 461.0, 340.0, 19.0],
+        "format": [31.0, 422.0, 340.0, 19.0]
+      }
+    },
+    {
+      "key": "formatBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameHorizontalInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formatInk",
+      "kind": "geometry",
+      "value": [
+        [31.0, 425.333333, 339.333333, 12.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d5eebac83de0b83d95ed5feab441a07ffce1f255ef814531f31cd57b725f35c"
+}

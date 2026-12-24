@@ -1,0 +1,64 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_outside_value_color",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "fixed": [148.166667, 461.0, 105.666667, 19.0],
+        "plain": [51.0, 422.0, 300.0, 19.0]
+      }
+    },
+    {
+      "key": "leftBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "leftBands",
+      "kind": "geometry",
+      "value": [
+        [52.333333, 425.333333, 43.333333, 12.333333]
+      ]
+    },
+    {
+      "key": "leftBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "rightBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rightBands",
+      "kind": "geometry",
+      "value": [
+        [300.333333, 425.0, 50.333333, 12.666667]
+      ]
+    },
+    {
+      "key": "rightBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e00f017c22122c55878ee4f41b32d7de0083e6cfeef9d4aaa8d40fcd8b54d0d2"
+}

@@ -1,0 +1,65 @@
+{
+  "probe": "SwiftUI/FormParts/form_colors_dark",
+  "records": [
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 126.0],
+        [16.0, 258.0, 370.0, 60.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 156.0, 338.0]
+      ]
+    },
+    {
+      "key": "background",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "rowFill",
+      "kind": "sample",
+      "value": [
+        [0.109804, 0.109804, 0.117647, 1.0],
+        [0.109804, 0.109804, 0.117647, 1.0]
+      ]
+    },
+    {
+      "key": "topCorner",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.105882, 0.105882, 0.113725, 1.0]
+      ]
+    },
+    {
+      "key": "bottomCorner",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.031373, 0.031373, 0.031373, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7adfbf24abddd240e26aa98ebad4a77248d24564a3222c5fc15cabab58d4164"
+}

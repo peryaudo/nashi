@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_title_forms_agree",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "keyContent": [176.833333, 379.5, 48.333333, 19.0],
+        "keyValue": [176.833333, 441.5, 48.333333, 19.0],
+        "resourceContent": [176.833333, 503.5, 48.333333, 19.0],
+        "stringContent": [163.666667, 410.5, 74.666667, 19.0],
+        "stringValue": [163.666667, 472.5, 74.666667, 19.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "617e48db7ab1e7fd90bdf506c97315021b47f896835ee3300c5143909a3a5082"
+}

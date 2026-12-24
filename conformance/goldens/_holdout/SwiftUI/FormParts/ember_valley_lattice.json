@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/FormParts/ember_valley_lattice",
+  "records": [
+    {
+      "key": "foundationString",
+      "kind": "value",
+      "value": "98,765"
+    },
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "built": [31.0, 461.0, 340.0, 19.0],
+        "format": [31.0, 422.0, 340.0, 19.0]
+      }
+    },
+    {
+      "key": "formatBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameHorizontalInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formatInk",
+      "kind": "geometry",
+      "value": [
+        [31.0, 425.333333, 339.333333, 14.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13696ad99b2bfdbbe447d6d354632b0f16c3cbdfc3c64973f94a220838bcd76f"
+}

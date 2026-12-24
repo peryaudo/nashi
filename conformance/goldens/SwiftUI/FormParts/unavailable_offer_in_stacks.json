@@ -1,0 +1,36 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_offer_in_stacks",
+  "records": [
+    {
+      "key": "columnCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "column",
+      "kind": "geometry",
+      "value": {
+        "label": [171.0, 394.5, 60.0, 30.0],
+        "sibling": [181.0, 760.0, 40.0, 80.0],
+        "whole": [0.0, 62.0, 402.0, 698.0]
+      }
+    },
+    {
+      "key": "rowCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "row",
+      "kind": "geometry",
+      "value": {
+        "label": [131.0, 434.5, 60.0, 30.0],
+        "sibling": [322.0, 431.0, 80.0, 40.0],
+        "whole": [0.0, 62.0, 322.0, 778.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "262927e5035af5d6473c3d6cfdd05f836b504b0eb616c819555a201575579ae6"
+}

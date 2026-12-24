@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/FormParts/form_loose_views_and_groups",
+  "records": [
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 160.0],
+        [16.0, 292.0, 370.0, 52.0],
+        [16.0, 379.0, 370.0, 66.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rowsSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 148.0, 338.0],
+        [32.0, 202.0, 338.0]
+      ]
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "each0": [32.0, 164.0, 40.0, 24.0],
+        "each1": [32.0, 218.0, 40.0, 24.0],
+        "loose": [32.0, 113.0, 40.0, 20.0],
+        "sectioned": [32.0, 308.0, 40.0, 20.0],
+        "trailing": [32.0, 394.0, 40.0, 36.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ab23d9d49bc54f48ea3de9e9450bfdb195e537bc0ebe34a3e5b0fd604d878aa"
+}

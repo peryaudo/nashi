@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_custom_text_styling",
+  "records": [
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "action": [187.166667, 475.666667, 27.666667, 18.0],
+        "description": [160.166667, 437.666667, 81.666667, 18.0],
+        "label": [139.333333, 408.333333, 123.333333, 26.333333]
+      }
+    },
+    {
+      "key": "inkBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "inkBands",
+      "kind": "geometry",
+      "value": [
+        [141.0, 413.333333, 120.666667, 20.333333],
+        [160.666667, 440.666667, 80.333333, 11.666667],
+        [187.666667, 479.0, 26.0, 11.333333]
+      ]
+    },
+    {
+      "key": "inkBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "outsideCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "outside",
+      "kind": "geometry",
+      "value": {
+        "action": [185.666667, 481.166667, 30.666667, 20.333333],
+        "description": [155.5, 440.833333, 91.0, 20.333333],
+        "label": [151.666667, 400.5, 98.666667, 20.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e6775b51d35232ab57948a4c3fe7cc1cf5e6238fe8e3965f2c03e2e7bd365ca"
+}

@@ -1,0 +1,126 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_form_title_value_colors",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 104.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 148.0, 338.0]
+      ]
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "row0": [32.0, 113.5, 338.0, 19.0],
+        "row1": [32.0, 165.5, 338.0, 19.0]
+      }
+    },
+    {
+      "key": "row0TitleBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "row0TitleBands",
+      "kind": "geometry",
+      "value": [
+        [33.333333, 117.0, 43.333333, 12.333333]
+      ]
+    },
+    {
+      "key": "row0TitleBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "row0ValueBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "row0ValueBands",
+      "kind": "geometry",
+      "value": [
+        [319.333333, 116.666667, 50.333333, 12.666667]
+      ]
+    },
+    {
+      "key": "row0ValueBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    },
+    {
+      "key": "row1TitleBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "row1TitleBands",
+      "kind": "geometry",
+      "value": [
+        [33.333333, 168.666667, 31.333333, 12.666667]
+      ]
+    },
+    {
+      "key": "row1TitleBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "row1ValueBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "row1ValueBands",
+      "kind": "geometry",
+      "value": [
+        [313.666667, 169.333333, 55.0, 12.0]
+      ]
+    },
+    {
+      "key": "row1ValueBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a173c37a1eb900e5b028cfa36c676adaaf9d4ffd1e029a252db928d34279ee45"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_missing_image_name",
+  "records": [
+    {
+      "key": "partsBandCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "partsBands",
+      "kind": "geometry",
+      "value": [
+        [149.0, 429.333333, 105.0, 17.0],
+        [145.0, 457.333333, 112.666667, 14.333333]
+      ]
+    },
+    {
+      "key": "partsBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e61214ff37b35d604020f8788f956713a49eeff9cf7cb8ef73c4467771b01055"
+}

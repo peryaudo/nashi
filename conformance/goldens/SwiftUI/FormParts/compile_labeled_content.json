@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FormParts/compile_labeled_content",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d4ba1e7596ae571c09c2a2a950f530e53002f8357c709a6284bcf71fb816d7e"
+}

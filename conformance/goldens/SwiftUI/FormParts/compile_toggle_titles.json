@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FormParts/compile_toggle_titles",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28e4da66263691f5dfe4853b37f6d1e7a7e39c689484d22eea8b0f2b070a9fbd"
+}

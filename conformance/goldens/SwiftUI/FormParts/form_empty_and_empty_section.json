@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/FormParts/form_empty_and_empty_section",
+  "records": [
+    {
+      "key": "emptyCardCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptySeparatorCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "emptySectionCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "emptySectionCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 133.0, 370.0, 52.0]
+      ]
+    },
+    {
+      "key": "emptySectionSeparatorCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "after": [32.0, 149.0, 40.0, 20.0],
+        "header": [32.0, 72.0, 40.0, 16.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17a01c3c7726d4de90f72b3cb8581ca9c9d0c0e4c470bac788966e8ea39b63ea"
+}

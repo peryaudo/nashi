@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_search_word",
+  "records": [
+    {
+      "key": "searchBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "searchBands",
+      "kind": "geometry",
+      "value": [
+        [178.0, 386.666667, 46.0, 46.333333],
+        [83.0, 456.0, 236.333333, 16.666667],
+        [68.666667, 483.666667, 264.0, 14.333333]
+      ]
+    },
+    {
+      "key": "searchBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    },
+    {
+      "key": "candidateBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "candidateBands",
+      "kind": "geometry",
+      "value": [
+        [178.0, 386.666667, 46.0, 46.333333],
+        [83.0, 456.0, 236.333333, 16.666667],
+        [68.666667, 483.666667, 264.0, 14.333333]
+      ]
+    },
+    {
+      "key": "candidateBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    },
+    {
+      "key": "equalsQuotedCandidate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": ["search", "candidate"],
+  "source_sha256": "d98bebdde21e6f5feff0c3e120e5606ebd9b006f9d66acf074b018beece113b3"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/FormParts/form_short_content_in_stack",
+  "records": [
+    {
+      "key": "scrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "scroll0Frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "scroll0ContentSize",
+      "kind": "geometry",
+      "value": [402.0, 182.0]
+    },
+    {
+      "key": "scroll0Offset",
+      "kind": "geometry",
+      "value": [0.0, -168.0]
+    },
+    {
+      "key": "scroll0Insets",
+      "kind": "geometry",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "scroll0ScrollEnabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scroll0BouncesVertically",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 168.0, 370.0, 162.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rowsSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 221.0, 338.0],
+        [32.0, 275.0, 338.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e28f6173ddbea10bcd57fe914f667fcde85a7b2dfcaa44328935f8b235ffec77"
+}

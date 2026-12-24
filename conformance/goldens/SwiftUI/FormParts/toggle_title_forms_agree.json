@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/FormParts/toggle_title_forms_agree",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "key": [150.666667, 337.0, 100.666667, 28.0],
+        "resource": [150.666667, 417.0, 100.666667, 28.0],
+        "string": [137.5, 377.0, 127.0, 28.0],
+        "symbolKey": [137.166667, 457.0, 127.666667, 28.0],
+        "symbolResource": [137.166667, 537.0, 127.666667, 28.0],
+        "symbolString": [124.0, 497.0, 154.0, 28.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5182d592d24b78366ce3a856f3b6bdd117859f2dd82a6cf8fd5bfaf2e3f5f8f"
+}

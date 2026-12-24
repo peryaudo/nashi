@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_omitted_slot_placement",
+  "records": [
+    {
+      "key": "aloneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alone",
+      "kind": "geometry",
+      "value": {
+        "label": [171.0, 434.5, 60.0, 30.0]
+      }
+    },
+    {
+      "key": "describedCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "described",
+      "kind": "geometry",
+      "value": {
+        "description": [151.0, 447.5, 100.0, 20.0],
+        "label": [171.0, 414.5, 60.0, 30.0]
+      }
+    },
+    {
+      "key": "actingCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "acting",
+      "kind": "geometry",
+      "value": {
+        "action": [161.0, 455.5, 80.0, 24.0],
+        "label": [171.0, 422.5, 60.0, 30.0]
+      }
+    },
+    {
+      "key": "emptyDescriptionCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "emptyDescription",
+      "kind": "geometry",
+      "value": {
+        "label": [171.0, 417.5, 60.0, 30.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e6d2604e76ab9cdf086fbe722bb9b9e7a7e45631db67da183e84f231f66cd8e"
+}

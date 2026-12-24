@@ -1,0 +1,60 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_title_and_subtitle",
+  "records": [
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "subtitle": [32.0, 136.333333, 119.333333, 18.0],
+        "title": [32.0, 112.0, 58.666667, 20.333333],
+        "value": [330.0, 123.166667, 40.0, 20.0]
+      }
+    },
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 72.333333]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "labelBandCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "labelBands",
+      "kind": "geometry",
+      "value": [
+        [33.333333, 115.666667, 56.666667, 16.0],
+        [32.666667, 139.666667, 117.666667, 14.0]
+      ]
+    },
+    {
+      "key": "labelBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.498039, 0.498039, 0.498039, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "269fae2c79f2cd8fef6f5fa151a1aee50785b8ad26537c6ba26d1b2a4d1fec78"
+}

@@ -1,0 +1,92 @@
+{
+  "probe": "SwiftUI/FormParts/form_landscape_in_stack",
+  "records": [
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "windowSize",
+      "kind": "geometry",
+      "value": [874.0, 402.0]
+    },
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [78.0, 114.0, 718.0, 106.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsSeparators",
+      "kind": "geometry",
+      "value": [
+        [94.0, 167.0, 686.0]
+      ]
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "a": [94.0, 129.0, 40.0, 24.0],
+        "b": [94.0, 184.0, 40.0, 20.0],
+        "header": [94.0, 88.0, 50.0, 16.0]
+      }
+    },
+    {
+      "key": "rowsSwitchCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsSwitchFrames",
+      "kind": "geometry",
+      "value": [
+        [719.0, 180.0, 63.0, 28.0]
+      ]
+    },
+    {
+      "key": "rowsSwitchValues",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "edges",
+      "kind": "sample",
+      "value": [
+        [0.94902, 0.94902, 0.968627, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    },
+    {
+      "key": "topEdges",
+      "kind": "sample",
+      "value": [
+        [0.94902, 0.94902, 0.968627, 1.0],
+        [0.94902, 0.94902, 0.968627, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e97f475af3b09296c91ca265e9186b13c30d62c457d58c8aa33b7a0da9c1ddce"
+}

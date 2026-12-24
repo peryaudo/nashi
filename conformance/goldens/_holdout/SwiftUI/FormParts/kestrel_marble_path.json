@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/FormParts/kestrel_marble_path",
+  "records": [
+    {
+      "key": "titleBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "titleBands",
+      "kind": "geometry",
+      "value": [
+        [176.0, 384.666667, 50.333333, 50.333333],
+        [133.333333, 458.666667, 136.0, 20.0],
+        [82.0, 485.666667, 238.666667, 14.0]
+      ]
+    },
+    {
+      "key": "titleBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eafbc4da139f1467da22cbc7415cea21df6247a73257bce2aa7d057a8f33b69e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FormParts/compile_form_and_section",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f5477d190d5657fea739e2ffce7455ee807e3909e067f08541189b2d0ea690f"
+}

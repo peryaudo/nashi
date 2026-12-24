@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_search_spaces_and_quotes",
+  "records": [
+    {
+      "key": "searchBandCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "searchBands",
+      "kind": "geometry",
+      "value": [
+        [178.0, 372.666667, 46.0, 46.333333],
+        [99.0, 442.0, 204.666667, 16.666667],
+        [111.0, 470.333333, 180.333333, 20.0],
+        [68.666667, 497.666667, 264.0, 14.333333]
+      ]
+    },
+    {
+      "key": "searchBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    },
+    {
+      "key": "candidateBandCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "candidateBands",
+      "kind": "geometry",
+      "value": [
+        [178.0, 372.666667, 46.0, 46.333333],
+        [99.0, 442.0, 204.666667, 16.666667],
+        [111.0, 470.333333, 180.333333, 20.0],
+        [68.666667, 497.666667, 264.0, 14.333333]
+      ]
+    },
+    {
+      "key": "candidateBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    },
+    {
+      "key": "equalsQuotedCandidate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": ["search", "candidate"],
+  "source_sha256": "01e17131864fc30f341c5f99aef7041bf9cbcb6531cc6dcb7d55e5102b89458b"
+}

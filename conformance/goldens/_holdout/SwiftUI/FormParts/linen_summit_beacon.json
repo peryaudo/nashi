@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/FormParts/linen_summit_beacon",
+  "records": [
+    {
+      "key": "searchBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "searchBands",
+      "kind": "geometry",
+      "value": [
+        [178.0, 386.666667, 46.0, 46.333333],
+        [57.666667, 456.0, 287.0, 20.666667],
+        [68.666667, 483.666667, 264.0, 14.333333]
+      ]
+    },
+    {
+      "key": "searchBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    },
+    {
+      "key": "candidateBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "candidateBands",
+      "kind": "geometry",
+      "value": [
+        [178.0, 386.666667, 46.0, 46.333333],
+        [57.666667, 456.0, 287.0, 20.666667],
+        [68.666667, 483.666667, 264.0, 14.333333]
+      ]
+    },
+    {
+      "key": "candidateBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    },
+    {
+      "key": "equalsQuotedCandidate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": ["search", "candidate"],
+  "source_sha256": "c217536b80ea95a9a2aade77b565bcb03d67ea02c7a3202e191ed4c18d496006"
+}

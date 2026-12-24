@@ -1,0 +1,65 @@
+{
+  "probe": "SwiftUI/FormParts/hazel_river_almanac",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "built": [51.0, 437.0, 300.0, 28.0],
+        "fixed": [108.666667, 481.0, 184.666667, 28.0],
+        "titled": [51.0, 393.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "stackSwitchCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "stackSwitchFrames",
+      "kind": "geometry",
+      "value": [
+        [290.0, 393.0, 63.0, 28.0],
+        [290.0, 437.0, 63.0, 28.0],
+        [232.333333, 481.0, 63.0, 28.0]
+      ]
+    },
+    {
+      "key": "stackSwitchValues",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "labelBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "labelBands",
+      "kind": "geometry",
+      "value": [
+        [52.333333, 398.0, 113.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "labelBandColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b90b7c7c44f4b1ec947a99e964d8436eb5a0a33add0a41c17b87330e0ca4644b"
+}

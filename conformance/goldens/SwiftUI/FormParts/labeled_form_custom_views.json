@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_form_custom_views",
+  "records": [
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 134.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rowsSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 150.0, 338.0],
+        [32.0, 186.0, 338.0]
+      ]
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "label": [32.0, 112.0, 70.0, 24.0],
+        "shortLabel": [32.0, 186.0, 30.0, 10.0],
+        "tallValue": [250.0, 166.0, 120.0, 50.0],
+        "value": [320.0, 114.0, 50.0, 20.0],
+        "whole": [32.0, 112.0, 338.0, 24.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23ce616d4e581d4cdf6351e2a75b1555bfb564041fe30f39f3da037898f9356a"
+}

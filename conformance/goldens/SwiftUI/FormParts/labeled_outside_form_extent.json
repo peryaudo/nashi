@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_outside_form_extent",
+  "records": [
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "fixed": [137.0, 456.0, 128.0, 24.0],
+        "fixedLabel": [137.0, 456.0, 70.0, 24.0],
+        "fixedValue": [215.0, 458.0, 50.0, 20.0],
+        "narrow": [137.0, 490.0, 128.0, 24.0],
+        "narrowLabel": [137.0, 490.0, 70.0, 24.0],
+        "narrowValue": [215.0, 492.0, 50.0, 20.0],
+        "row": [51.0, 422.0, 260.0, 24.0],
+        "rowLabel": [51.0, 422.0, 70.0, 24.0],
+        "rowValue": [261.0, 424.0, 50.0, 20.0],
+        "sibling": [311.0, 424.0, 40.0, 20.0],
+        "stack": [51.0, 388.0, 300.0, 24.0],
+        "stackLabel": [51.0, 388.0, 70.0, 24.0],
+        "stackValue": [301.0, 390.0, 50.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf88f054abbc1a68e694874ce4a6f67d66511ff2152ce6abab23268124e5eccc"
+}

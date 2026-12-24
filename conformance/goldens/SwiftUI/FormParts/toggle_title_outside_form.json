@@ -1,0 +1,46 @@
+{
+  "probe": "SwiftUI/FormParts/toggle_title_outside_form",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "built": [51.0, 437.0, 300.0, 28.0],
+        "fixed": [114.666667, 481.0, 172.666667, 28.0],
+        "titled": [51.0, 393.0, 300.0, 28.0]
+      }
+    },
+    {
+      "key": "stackSwitchCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "stackSwitchFrames",
+      "kind": "geometry",
+      "value": [
+        [290.0, 393.0, 63.0, 28.0],
+        [290.0, 437.0, 63.0, 28.0],
+        [226.333333, 481.0, 63.0, 28.0]
+      ]
+    },
+    {
+      "key": "stackSwitchValues",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58e4154549f40c851c0d00b86d709f2ce35500acb936cc277d652f943147c0ce"
+}

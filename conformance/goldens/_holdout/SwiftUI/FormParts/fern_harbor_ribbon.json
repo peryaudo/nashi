@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/FormParts/fern_harbor_ribbon",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "both": [71.0, 345.5, 260.0, 95.0],
+        "bothLabel": [71.0, 345.5, 127.666667, 95.0],
+        "bothValue": [207.0, 364.5, 124.0, 57.0],
+        "labelOnly": [71.0, 460.5, 260.0, 38.0],
+        "longLabel": [71.0, 460.5, 229.666667, 38.0],
+        "longValue": [140.0, 518.5, 191.0, 38.0],
+        "shortLabel": [71.0, 528.0, 18.0, 19.0],
+        "shortValue": [313.0, 470.0, 18.0, 19.0],
+        "valueOnly": [71.0, 518.5, 260.0, 38.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "021a36b4792a849b4c697b335b48faa9eba4f2ae8f9c763f4fa70865fc5944e2"
+}

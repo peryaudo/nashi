@@ -1,0 +1,77 @@
+{
+  "probe": "SwiftUI/FormParts/toggle_image_only_label",
+  "records": [
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "fixed": [32.0, 200.0, 89.666667, 20.0],
+        "formImage": [32.0, 112.666667, 19.0, 20.666667],
+        "secondImage": [32.0, 200.0, 20.666667, 20.0]
+      }
+    },
+    {
+      "key": "rowsSwitchCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rowsSwitchFrames",
+      "kind": "geometry",
+      "value": [
+        [309.0, 109.0, 63.0, 28.0],
+        [60.666667, 196.0, 63.0, 28.0]
+      ]
+    },
+    {
+      "key": "rowsSwitchValues",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 52.0],
+        [16.0, 184.0, 370.0, 52.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "iconBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "iconBands",
+      "kind": "geometry",
+      "value": [
+        [33.333333, 113.666667, 16.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "iconBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f36dbec6d276f392a7c21dae52e545b5c2a6a6750ba0c5e7f1d8a990604261e"
+}

@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/FormParts/toggle_titled_binding_write",
+  "records": [
+    {
+      "key": "initialSwitchCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "initialSwitchFrames",
+      "kind": "geometry",
+      "value": [
+        [280.0, 405.666667, 63.0, 28.0],
+        [280.0, 441.666667, 63.0, 28.0]
+      ]
+    },
+    {
+      "key": "initialSwitchValues",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "writtenCounts",
+      "kind": "value",
+      "value": {
+        "owner": 2
+      }
+    },
+    {
+      "key": "writtenValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "writtenSwitchCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "writtenSwitchFrames",
+      "kind": "geometry",
+      "value": [
+        [280.0, 405.666667, 63.0, 28.0],
+        [280.0, 441.666667, 63.0, 28.0]
+      ]
+    },
+    {
+      "key": "writtenSwitchValues",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771724cf8319e8d6b1c5e868f5bd308aff5bb5285461ce86d6cca6e2b98fb539"
+}

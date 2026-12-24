@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FormParts/compile_content_unavailable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39406a6c5e6df14a224537372cabc4a83c37b2df1178e2cda97e3e167b85438c"
+}

@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/FormParts/maple_tundra_echo",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 101.0, 370.0, 52.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "header": [32.0, 72.0, 121.0, 19.0],
+        "row": [32.0, 117.5, 121.0, 19.0]
+      }
+    },
+    {
+      "key": "headerBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "headerBands",
+      "kind": "geometry",
+      "value": [
+        [33.0, 75.0, 119.0, 12.666667]
+      ]
+    },
+    {
+      "key": "rowBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowBands",
+      "kind": "geometry",
+      "value": [
+        [33.0, 120.666667, 119.0, 12.666667]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0039e91eb9ef1f74b9c222345f2f1ce723b0c096654cdd791876957b7dc9c62d"
+}

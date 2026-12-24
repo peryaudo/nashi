@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/FormParts/form_section_headless_gap",
+  "records": [
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 52.0],
+        [16.0, 184.0, 370.0, 52.0],
+        [16.0, 271.0, 370.0, 90.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "a": [32.0, 113.0, 40.0, 20.0],
+        "b": [32.0, 200.0, 40.0, 20.0],
+        "c": [32.0, 286.0, 40.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76c0e640284e68ac8b7fd559258aeda13e74ee899b7a901a2cd600e0b84fbc43"
+}

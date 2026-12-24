@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_title_forms_agree",
+  "records": [
+    {
+      "key": "keyBandCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "stringBandCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "resourceBandCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "keyBands",
+      "kind": "geometry",
+      "value": [
+        [178.333333, 402.666667, 45.333333, 52.333333],
+        [179.333333, 477.666667, 43.666667, 17.0]
+      ]
+    },
+    {
+      "key": "stringBands",
+      "kind": "geometry",
+      "value": [
+        [178.333333, 402.666667, 45.333333, 52.333333],
+        [159.333333, 477.666667, 83.333333, 17.0]
+      ]
+    },
+    {
+      "key": "resourceEqualsKey",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbe5ba44fa2423adac0b125bad46428b85656fe3bb5fd31c08390cc50d74fa61"
+}

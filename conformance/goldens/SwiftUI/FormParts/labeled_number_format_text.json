@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_number_format_text",
+  "records": [
+    {
+      "key": "foundationString",
+      "kind": "value",
+      "value": "1,234,567.891"
+    },
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "built": [31.0, 461.0, 340.0, 19.0],
+        "format": [31.0, 422.0, 340.0, 19.0]
+      }
+    },
+    {
+      "key": "formatBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameHorizontalInk",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formatInk",
+      "kind": "geometry",
+      "value": [
+        [31.0, 425.333333, 338.666667, 14.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de34b8c13d6520c93e60a1be35baf69b75d1b17071aacd66d7946c9967748862"
+}

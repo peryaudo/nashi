@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/FormParts/form_separator_extent",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 260.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "rowsSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 148.0, 338.0],
+        [32.0, 200.0, 338.0],
+        [70.0, 252.0, 300.0],
+        [32.0, 304.0, 338.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b877c4240a873c2a759864e4c32d35d3b23b865973f422f42ba70bed906b2680"
+}

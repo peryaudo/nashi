@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_as_list_overlay",
+  "records": [
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "description": [156.0, 500.5, 90.0, 20.0],
+        "label": [171.0, 467.5, 60.0, 30.0],
+        "list": [0.0, 168.0, 402.0, 672.0],
+        "whole": [0.0, 168.0, 402.0, 672.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "194efc362d6ebcb232600c4fb2467fa170cc71126b9d33523f05796d661b5874"
+}

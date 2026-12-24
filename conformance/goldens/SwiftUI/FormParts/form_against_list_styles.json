@@ -1,0 +1,110 @@
+{
+  "probe": "SwiftUI/FormParts/form_against_list_styles",
+  "records": [
+    {
+      "key": "formCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "formCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 186.0]
+      ]
+    },
+    {
+      "key": "formSeparatorCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "formSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 148.0, 338.0],
+        [32.0, 208.0, 338.0]
+      ]
+    },
+    {
+      "key": "formContentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "formContent",
+      "kind": "geometry",
+      "value": {
+        "a": [32.0, 113.0, 40.0, 20.0],
+        "b": [32.0, 164.0, 60.0, 30.0],
+        "c": [32.0, 224.0, 80.0, 44.0]
+      }
+    },
+    {
+      "key": "groupedCardCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "groupedSeparatorCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "groupedContentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "groupedContent",
+      "kind": "geometry",
+      "value": {
+        "a": [16.0, 113.0, 40.0, 20.0],
+        "b": [16.0, 164.0, 60.0, 30.0],
+        "c": [16.0, 224.0, 80.0, 44.0]
+      }
+    },
+    {
+      "key": "unstyledCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unstyledCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 186.0]
+      ]
+    },
+    {
+      "key": "unstyledSeparatorCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "unstyledSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 148.0, 338.0],
+        [32.0, 208.0, 338.0]
+      ]
+    },
+    {
+      "key": "unstyledContentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "unstyledContent",
+      "kind": "geometry",
+      "value": {
+        "a": [32.0, 113.0, 40.0, 20.0],
+        "b": [32.0, 164.0, 60.0, 30.0],
+        "c": [32.0, 224.0, 80.0, 44.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f01756eea17a0033696c450cb446db1eb22b2f5cb56cad209fb392f4fdea4e7a"
+}

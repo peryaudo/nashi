@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftUI/FormParts/form_row_kind_heights",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 295.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "rowsSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 148.0, 338.0],
+        [32.0, 200.0, 338.0],
+        [32.0, 252.0, 338.0],
+        [32.0, 304.0, 338.0]
+      ]
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "button": [32.0, 269.5, 43.666667, 19.0],
+        "labeled": [32.0, 217.5, 338.0, 19.0],
+        "tall": [32.0, 320.0, 44.666667, 57.0],
+        "text": [32.0, 113.5, 38.0, 19.0],
+        "toggle": [32.0, 165.5, 338.0, 19.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "099655b394e3186032eecef4d47e6c3063c116aa31b9ae0f20ce31b0b28b31da"
+}

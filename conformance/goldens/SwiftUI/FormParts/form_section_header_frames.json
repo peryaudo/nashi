@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/FormParts/form_section_header_frames",
+  "records": [
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 98.0, 370.0, 52.0],
+        [16.0, 227.666667, 370.0, 60.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "a": [32.0, 114.0, 40.0, 20.0],
+        "b": [32.0, 242.666667, 40.0, 30.0],
+        "h1": [32.0, 72.0, 50.0, 16.0],
+        "h2": [32.0, 177.666667, 60.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2eb47d4e6fcc725662d37a322a87e4bdef7c1d22f374f932e13876ff5d0f3be"
+}

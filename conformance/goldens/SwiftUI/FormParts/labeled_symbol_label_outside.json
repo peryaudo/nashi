@@ -1,0 +1,46 @@
+{
+  "probe": "SwiftUI/FormParts/labeled_symbol_label_outside",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "label": [51.0, 440.666667, 70.666667, 20.666667],
+        "value": [311.0, 441.0, 40.0, 20.0],
+        "whole": [51.0, 440.666667, 300.0, 20.666667]
+      }
+    },
+    {
+      "key": "iconBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "iconBands",
+      "kind": "geometry",
+      "value": [
+        [52.333333, 441.666667, 16.333333, 18.666667]
+      ]
+    },
+    {
+      "key": "iconBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5ce9265f4ef4a47ddd07cce623d4e3ea4b3c6926001008d79b481b9219f0da0"
+}

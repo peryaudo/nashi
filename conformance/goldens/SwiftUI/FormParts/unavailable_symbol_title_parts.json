@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/FormParts/unavailable_symbol_title_parts",
+  "records": [
+    {
+      "key": "titleBandCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "titleBands",
+      "kind": "geometry",
+      "value": [
+        [178.333333, 383.666667, 45.333333, 52.333333],
+        [127.666667, 459.333333, 147.666667, 16.333333],
+        [112.666667, 486.666667, 176.666667, 14.333333]
+      ]
+    },
+    {
+      "key": "titleBandColors",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "401516fbfaaa0ebc91382b850b6a4bc115b6621c56f1a552962be749b93e70e2"
+}

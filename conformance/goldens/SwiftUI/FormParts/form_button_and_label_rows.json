@@ -1,0 +1,163 @@
+{
+  "probe": "SwiftUI/FormParts/form_button_and_label_rows",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formContentCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "formContent",
+      "kind": "geometry",
+      "value": {
+        "button": [32.0, 113.5, 63.333333, 19.0],
+        "label": [32.0, 165.5, 103.333333, 19.0]
+      }
+    },
+    {
+      "key": "formCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "formCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 104.0]
+      ]
+    },
+    {
+      "key": "formSeparatorCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "formSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 148.0, 338.0]
+      ]
+    },
+    {
+      "key": "form_buttonBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "form_buttonBands",
+      "kind": "geometry",
+      "value": [
+        [33.333333, 117.333333, 61.0, 12.0]
+      ]
+    },
+    {
+      "key": "form_buttonBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "form_labelBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "form_labelBands",
+      "kind": "geometry",
+      "value": [
+        [33.666667, 163.666667, 101.0, 23.0]
+      ]
+    },
+    {
+      "key": "form_labelBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "listContentCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "listContent",
+      "kind": "geometry",
+      "value": {
+        "button": [32.0, 113.5, 63.333333, 19.0],
+        "label": [32.0, 165.5, 103.333333, 19.0]
+      }
+    },
+    {
+      "key": "listCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "listCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 104.0]
+      ]
+    },
+    {
+      "key": "listSeparatorCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "listSeparators",
+      "kind": "geometry",
+      "value": [
+        [32.0, 148.0, 338.0]
+      ]
+    },
+    {
+      "key": "list_buttonBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "list_buttonBands",
+      "kind": "geometry",
+      "value": [
+        [33.333333, 117.333333, 61.0, 12.0]
+      ]
+    },
+    {
+      "key": "list_buttonBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "list_labelBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "list_labelBands",
+      "kind": "geometry",
+      "value": [
+        [33.666667, 163.666667, 101.0, 23.0]
+      ]
+    },
+    {
+      "key": "list_labelBandColors",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39a2e34027e8f36b7d7600549fe9829a4063fb0e382ccaef9ca82c570772a81b"
+}

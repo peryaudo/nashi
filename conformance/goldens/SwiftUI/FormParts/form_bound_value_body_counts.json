@@ -1,0 +1,89 @@
+{
+  "probe": "SwiftUI/FormParts/form_bound_value_body_counts",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "first": 1,
+        "flagRow": 1,
+        "owner": 1,
+        "third": 1
+      }
+    },
+    {
+      "key": "initialSwitchCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialSwitchFrames",
+      "kind": "geometry",
+      "value": [
+        [309.0, 161.0, 63.0, 28.0]
+      ]
+    },
+    {
+      "key": "initialSwitchValues",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "onCounts",
+      "kind": "value",
+      "value": {
+        "first": 1,
+        "flagRow": 2,
+        "owner": 2,
+        "third": 1
+      }
+    },
+    {
+      "key": "onSwitchCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "onSwitchFrames",
+      "kind": "geometry",
+      "value": [
+        [309.0, 161.0, 63.0, 28.0]
+      ]
+    },
+    {
+      "key": "onSwitchValues",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "offCounts",
+      "kind": "value",
+      "value": {
+        "first": 1,
+        "flagRow": 3,
+        "owner": 3,
+        "third": 1
+      }
+    },
+    {
+      "key": "offSwitchCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "offSwitchFrames",
+      "kind": "geometry",
+      "value": [
+        [309.0, 161.0, 63.0, 28.0]
+      ]
+    },
+    {
+      "key": "offSwitchValues",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d545199984a78c7cb514e357fab3b467208f560df8355a45d59f5ab0eb9dba34"
+}

@@ -1,0 +1,87 @@
+{
+  "probe": "SwiftUI/FormParts/toggle_symbol_form_row",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rowsCardCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsCards",
+      "kind": "geometry",
+      "value": [
+        [16.0, 97.0, 370.0, 104.0]
+      ]
+    },
+    {
+      "key": "rowsSeparatorCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rowsSeparators",
+      "kind": "geometry",
+      "value": [
+        [72.0, 148.0, 298.0]
+      ]
+    },
+    {
+      "key": "contentCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "content",
+      "kind": "geometry",
+      "value": {
+        "off": [32.0, 165.5, 338.0, 19.0],
+        "toggle": [32.0, 113.5, 338.0, 19.0]
+      }
+    },
+    {
+      "key": "rowsSwitchCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "rowsSwitchFrames",
+      "kind": "geometry",
+      "value": [
+        [309.0, 109.0, 63.0, 28.0],
+        [309.0, 161.0, 63.0, 28.0]
+      ]
+    },
+    {
+      "key": "rowsSwitchValues",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "titleBandCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "titleBands",
+      "kind": "geometry",
+      "value": [
+        [33.666667, 111.666667, 141.333333, 23.0]
+      ]
+    },
+    {
+      "key": "titleBandColors",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.219608, 0.235294, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "525bbb78b8e1be4e2d18aa5c3d993ff8d3b7d14c5cfe782ea7b028b69c3d2d88"
+}
