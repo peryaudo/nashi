@@ -1,0 +1,30 @@
+{
+ "result": 1,
+ "ok": true,
+ "exit": 0,
+ "source_sha256": "51eae7ef66889c4f8217ebd5a1ab8b5fcaed40108890aac9fd205d065d37f1f9",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "lines": [
+  "app body phase=background",
+  "app body phase=inactive",
+  "notification sceneWillEnterForeground app=2 scene=-1",
+  "view body phase=inactive app=1 scene=1",
+  "view appear app=1 scene=1",
+  "app body phase=active",
+  "notification sceneDidActivate app=1 scene=0",
+  "view body phase=active app=0 scene=0",
+  "view change inactive>active app=0 scene=0",
+  "opening Settings app=0 scene=0",
+  "app body phase=inactive",
+  "notification sceneWillDeactivate app=0 scene=0",
+  "view body phase=inactive app=1 scene=1",
+  "view change active>inactive app=1 scene=1",
+  "app body phase=background",
+  "notification sceneDidEnterBackground app=2 scene=2",
+  "view body phase=background app=2 scene=2",
+  "view change inactive>background app=2 scene=2",
+  "end app=2 scene=2"
+ ],
+ "id": "001798094774561-df47cafa",
+ "kind": "app-launch"
+}
