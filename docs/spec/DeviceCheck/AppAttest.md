@@ -88,6 +88,9 @@ Probes are named under `conformance/probes/DeviceCheck/AppAttest/`.
   of another code, and casts to an `NSError` of the domain and code. A `userInfo` entry is kept through the cast and
   makes the value unequal to one without it (`error_made_from_code`). An `NSError` of the domain casts to `DCError`,
   also with code 99, whose `code.rawValue` is 99; one of another domain does not (`error_cast_from_nserror`).
+  For an `NSError` with code 3 and a `userInfo` entry, `error_cast_from_nserror` also records the code and `userInfo`
+  of the `DCError`, and `==` with the `DCError` made from the same code with and without that entry; no golden holds
+  these yet.
 - U8. A main-actor function may call the four `async` forms (`compile_main_actor_calls`).
 - `errorUserInfo` (documented at `E/erroruserinfo`) has the keys and values of `userInfo`
   (`error_made_from_code`).
