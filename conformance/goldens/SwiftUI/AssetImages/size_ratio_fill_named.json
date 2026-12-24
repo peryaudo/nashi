@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/AssetImages/size_ratio_fill_named",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [51.0, 376.0, 300.0, 150.0],
+        "modified": [51.0, 376.0, 300.0, 150.0],
+        "offer": [131.0, 376.0, 140.0, 150.0]
+      }
+    },
+    {
+      "key": "step0Samples_image",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffcc855a9b380821a8d4fd6284acc5ab171b2a2f6d80b7ff715fbd960b4baac2"
+}

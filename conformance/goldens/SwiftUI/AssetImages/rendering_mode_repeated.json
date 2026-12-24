@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/AssetImages/rendering_mode_repeated",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "onlyNil": [176.0, 516.0, 50.0, 50.0],
+        "originalFirst": [176.0, 456.0, 50.0, 50.0],
+        "originalNil": [176.0, 336.0, 50.0, 50.0],
+        "templateFirst": [176.0, 396.0, 50.0, 50.0]
+      }
+    },
+    {
+      "key": "step0Samples_originalNil",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_templateFirst",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_originalFirst",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.098039, 0.701961, 1.0],
+        [0.6, 0.098039, 0.701961, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_onlyNil",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b6ae29772c84a7b2eac62e16554ced0af45845b4e1e787f3a210e6b4b43fff3"
+}

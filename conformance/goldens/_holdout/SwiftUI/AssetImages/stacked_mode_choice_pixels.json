@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/AssetImages/stacked_mode_choice_pixels",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "nilThenTemplate": [186.0, 433.0, 30.0, 30.0],
+        "sized": [178.5, 472.0, 45.0, 36.0],
+        "templateThenNil": [186.0, 394.0, 30.0, 30.0]
+      }
+    },
+    {
+      "key": "step0Samples_templateThenNil",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_nilThenTemplate",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.701961, 0.6, 1.0],
+        [0.098039, 0.701961, 0.6, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_sized",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "546f3719be4dd9ed884fcf82250ad657f7ff1925b4e0e86018718cc05a55d3a1"
+}

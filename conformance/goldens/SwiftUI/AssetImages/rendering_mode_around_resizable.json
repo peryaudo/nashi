@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/AssetImages/rendering_mode_around_resizable",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [171.0, 431.0, 60.0, 60.0],
+        "before": [171.0, 361.0, 60.0, 60.0],
+        "fixed": [181.0, 501.0, 40.0, 40.0]
+      }
+    },
+    {
+      "key": "step0Samples_before",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.098039, 0.701961, 1.0],
+        [0.6, 0.098039, 0.701961, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_after",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.098039, 0.701961, 1.0],
+        [0.6, 0.098039, 0.701961, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_fixed",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.098039, 0.701961, 1.0],
+        [0.6, 0.098039, 0.701961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f6a0632c55b8278884e4ae963d7e8e6627efb464c8655da77400d438126e921"
+}

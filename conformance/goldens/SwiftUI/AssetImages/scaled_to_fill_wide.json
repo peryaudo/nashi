@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/AssetImages/scaled_to_fill_wide",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [101.0, 351.0, 200.0, 200.0],
+        "modified": [101.0, 351.0, 200.0, 200.0],
+        "offer": [101.0, 421.0, 200.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Samples_image",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1d610eaeef3106494c5ce535a8f75c263c41975832de07a9c18b0169d2df926"
+}

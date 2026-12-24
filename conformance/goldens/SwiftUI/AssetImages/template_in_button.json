@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/AssetImages/template_in_button",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "button": [171.0, 351.0, 60.0, 60.0],
+        "kept": [171.0, 491.0, 60.0, 60.0],
+        "tinted": [171.0, 421.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Samples_button",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_tinted",
+      "kind": "sample",
+      "value": [
+        [0.898039, 0.501961, 0.098039, 1.0],
+        [0.898039, 0.501961, 0.098039, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_kept",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f1964924a9a4a2ca006564739b217bb01eca7e8e9c38625e05ef4450917d853"
+}

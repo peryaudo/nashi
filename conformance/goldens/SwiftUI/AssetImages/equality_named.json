@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/AssetImages/equality_named",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherName",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nilAgainstOmitted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilAgainstMain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bundleAgainstNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uiImageFound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "namedAgainstUIImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absentSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2866dd938f7e9637ff8d98df581382a7d28002780e22e44d3137bcf55015ec72"
+}

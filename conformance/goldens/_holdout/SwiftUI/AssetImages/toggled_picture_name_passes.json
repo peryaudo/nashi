@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/AssetImages/toggled_picture_name_passes",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [189.5, 451.0, 0.0, 0.0],
+        "neighbor": [200.5, 445.0, 12.0, 12.0]
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "flipping": 1
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [189.5, 451.0, 0.0, 0.0],
+        "neighbor": [200.5, 445.0, 12.0, 12.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "flipping": 2
+      }
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [189.5, 451.0, 0.0, 0.0],
+        "neighbor": [200.5, 445.0, 12.0, 12.0]
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "flipping": 3
+      }
+    },
+    {
+      "key": "step3Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [189.5, 451.0, 0.0, 0.0],
+        "neighbor": [200.5, 445.0, 12.0, 12.0]
+      }
+    },
+    {
+      "key": "step3Counts",
+      "kind": "value",
+      "value": {
+        "flipping": 4
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c555314bd96f2913dfdcd68e832c88e017c6ff59a58aa24305af73cd5448887"
+}

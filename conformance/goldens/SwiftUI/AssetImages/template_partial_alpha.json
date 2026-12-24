@@ -1,0 +1,36 @@
+{
+  "probe": "SwiftUI/AssetImages/template_partial_alpha",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "half": [171.0, 456.0, 60.0, 60.0],
+        "solid": [171.0, 386.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Samples_solid",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.4, 0.8, 1.0],
+        [0.6, 0.698039, 0.898039, 1.0],
+        [0.8, 0.85098, 0.94902, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_half",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.698039, 0.898039, 1.0],
+        [0.8, 0.85098, 0.94902, 1.0],
+        [0.898039, 0.92549, 0.976471, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08d667e1410fddddb6c416a64efa341dca03787ff7f82d832c042881b8d593a4"
+}

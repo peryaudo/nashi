@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/AssetImages/name_same_value_reassigned",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [201.0, 460.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "child": 1,
+        "parent": 1
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [201.0, 460.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "child": 2,
+        "parent": 2
+      }
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [201.0, 460.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "child": 2,
+        "parent": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1999d721c61881232106a6f726fe06709471ecebe00612555bb611004b4b1204"
+}

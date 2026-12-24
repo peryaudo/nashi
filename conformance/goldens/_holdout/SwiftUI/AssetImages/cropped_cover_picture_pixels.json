@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/AssetImages/cropped_cover_picture_pixels",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [151.0, 401.0, 100.0, 100.0],
+        "offer": [151.0, 416.0, 100.0, 70.0]
+      }
+    },
+    {
+      "key": "step0Samples_offer",
+      "kind": "sample",
+      "value": [
+        [0.556863, 0.556863, 0.576471, 1.0],
+        [0.556863, 0.556863, 0.576471, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23f025ac0b21d82eedf1ecc2999dc89518bc136511ee89a1b586967b5c41394d"
+}

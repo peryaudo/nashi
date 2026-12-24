@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/AssetImages/scaled_to_fill_tall",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [101.0, 351.0, 200.0, 200.0],
+        "modified": [101.0, 351.0, 200.0, 200.0],
+        "offer": [171.0, 351.0, 60.0, 200.0]
+      }
+    },
+    {
+      "key": "step0Samples_image",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a0a528ca4dc64de49065f1ff4ddc70de7b1f768bbd8c114180b9a27c55e70e8"
+}

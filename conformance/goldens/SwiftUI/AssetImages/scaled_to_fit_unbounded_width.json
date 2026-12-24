@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/AssetImages/scaled_to_fit_unbounded_width",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "fixed": [156.0, 406.0, 90.0, 90.0],
+        "image": [156.0, 406.0, 90.0, 90.0],
+        "offer": [156.0, 406.0, 90.0, 90.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1030597ca9476dcf212763d28820302a37a9574aa7a67151019e4edf1ba0fdb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AssetImages/compile_asset_image_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb369358e4845a6e47021c3b4d6eb2ce9d69e64ad3dc551030c35d37002a0cce"
+}

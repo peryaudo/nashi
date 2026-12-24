@@ -1,0 +1,36 @@
+{
+  "probe": "SwiftUI/AssetImages/template_default_color",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "dark": [171.0, 461.0, 60.0, 60.0],
+        "light": [171.0, 381.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Samples_light",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_dark",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f721e24fc0e906fef0d02043843a454264fbb1be9dcbf38b0753b1cb1be4f8b"
+}

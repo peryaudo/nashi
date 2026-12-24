@@ -1,0 +1,36 @@
+{
+  "probe": "SwiftUI/AssetImages/night_stencil_ink_pixels",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "styled": [173.0, 457.0, 56.0, 88.0],
+        "unstyled": [173.0, 357.0, 56.0, 88.0]
+      }
+    },
+    {
+      "key": "step0Samples_unstyled",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_styled",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2259e40594949abcefe7fda059b5e3146b5c7230b7b1d6f94a2c7b0214b9b158"
+}

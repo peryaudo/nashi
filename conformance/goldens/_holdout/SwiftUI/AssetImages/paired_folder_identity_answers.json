@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/AssetImages/paired_folder_identity_answers",
+  "records": [
+    {
+      "key": "acrossFolders",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reopened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterResizing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absentPair",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "modeAcross",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "levelAcross",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc3408e6be44c958fdf8800e0cde9c3706d9f382fa15ddfead11e847e9799a8e"
+}

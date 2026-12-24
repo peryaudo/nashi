@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/AssetImages/missing_name_size",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "missing": [201.0, 451.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "fit",
+      "kind": "geometry",
+      "value": [0.0, 96.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b30e700acd1440c5d6c04a55b8624973ec502bd46047d209cded4206330743a5"
+}

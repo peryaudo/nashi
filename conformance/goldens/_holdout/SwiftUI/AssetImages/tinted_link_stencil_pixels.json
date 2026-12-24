@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/AssetImages/tinted_link_stencil_pixels",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "alone": [201.0, 459.0, 0.0, 0.0],
+        "button": [201.0, 443.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Samples_button",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_alone",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82acbf158facc3a54861b6e726d698ac56c890e4ff5c0d891e1dcc67b34d4fd7"
+}

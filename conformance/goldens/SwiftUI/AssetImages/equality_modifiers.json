@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/AssetImages/equality_modifiers",
+  "records": [
+    {
+      "key": "templateSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "templateOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nilAgainstBare",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "interpolationSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolationOther",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "interpolationAgainstBare",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4361d7ecd0655cbc4c38ccdb9c37b28851e5f72ed7a7c01c6fb47b66253d999"
+}

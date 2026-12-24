@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AssetImages/compile_conformances_Image_TemplateRenderingMode",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c463c00a6ab01c24054a754efc51a7c765f45b98d91c5039eebabc9c0b69030"
+}

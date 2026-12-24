@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/AssetImages/loose_file_variant_pick",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "lowered": [201.0, 458.0, 0.0, 0.0],
+        "plain": [201.0, 444.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Samples_plain",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_lowered",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b078b8e9f231a2defe1e3fe5212736776dbcde2c4e45cef1ab78374e6f9b165b"
+}

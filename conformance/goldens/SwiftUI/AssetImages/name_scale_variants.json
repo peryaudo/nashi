@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/AssetImages/name_scale_variants",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "badge": [201.0, 451.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Samples_badge",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "928e2198230208c3f30cf6e2a49e7b348fa496ff1b8b92dfb7e1ad4436d41ef5"
+}

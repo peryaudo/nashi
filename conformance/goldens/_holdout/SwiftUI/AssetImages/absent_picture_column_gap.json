@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AssetImages/absent_picture_column_gap",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "bottom": [186.0, 503.0, 30.0, 14.0],
+        "filled": [168.0, 429.0, 66.0, 66.0],
+        "padded": [194.0, 407.0, 14.0, 14.0],
+        "top": [186.0, 385.0, 30.0, 14.0]
+      }
+    },
+    {
+      "key": "fit",
+      "kind": "geometry",
+      "value": [44.0, 228.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab000f0f2519cd708f0faa2ee5f428408b3c47317a92b70740fe41e89e1f4df5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AssetImages/stated_size_shape_boxes",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "child": [184.5, 585.5, 33.0, 21.0],
+        "fill": [87.25, 413.5, 227.5, 130.0],
+        "fit": [141.0, 299.214286, 120.0, 68.571429],
+        "outer": [184.5, 585.5, 33.0, 21.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cae6adf7a6fbe1103108a92b65e8d1fb5d9cf6dc1c0ac585ca9dbdfd12713e6"
+}

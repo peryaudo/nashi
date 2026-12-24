@@ -1,0 +1,77 @@
+{
+  "probe": "SwiftUI/AssetImages/name_replaced_by_state",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [201.0, 451.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "child": 1,
+        "parent": 1
+      }
+    },
+    {
+      "key": "step0Samples_image",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [201.0, 451.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "child": 2,
+        "parent": 2
+      }
+    },
+    {
+      "key": "step1Samples_image",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [201.0, 451.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "child": 3,
+        "parent": 3
+      }
+    },
+    {
+      "key": "step2Samples_image",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "890e6d932bf547e429bc88e2263b54ba07f6f30de2d389166785abf36482097e"
+}

@@ -1,0 +1,36 @@
+{
+  "probe": "SwiftUI/AssetImages/scaled_to_fill_overflow_clipped",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "cut": [171.0, 491.0, 60.0, 60.0],
+        "open": [171.0, 351.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Samples_open",
+      "kind": "sample",
+      "value": [
+        [0.556863, 0.556863, 0.576471, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_cut",
+      "kind": "sample",
+      "value": [
+        [0.556863, 0.556863, 0.576471, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.556863, 0.556863, 0.576471, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d41ae02b867720bd4a78894c355ea9211900b696eb62d331571d8524905ab18"
+}

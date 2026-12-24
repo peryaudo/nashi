@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/AssetImages/named_plain_small_frame",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "image": [201.0, 451.0, 0.0, 0.0],
+        "offer": [186.0, 441.0, 30.0, 20.0]
+      }
+    },
+    {
+      "key": "step0Samples_offer",
+      "kind": "sample",
+      "value": [
+        [0.556863, 0.556863, 0.576471, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f446f9ce618c831309527922c6219b2f1d5e909f514d583f1a673bdb350aae54"
+}

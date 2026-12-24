@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AssetImages/missing_name_resizable",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [251.0, 441.0, 20.0, 20.0],
+        "before": [131.0, 441.0, 20.0, 20.0],
+        "image": [161.0, 421.0, 80.0, 60.0],
+        "offer": [161.0, 421.0, 80.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c5e672b8a124e1e5bf31580a1bd8d52c8c70e60e38e9da0829a09baaf60f752"
+}

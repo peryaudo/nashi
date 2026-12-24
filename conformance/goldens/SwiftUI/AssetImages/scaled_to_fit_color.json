@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/AssetImages/scaled_to_fit_color",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "color": [161.0, 411.0, 80.0, 80.0],
+        "offer": [101.0, 411.0, 200.0, 80.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d71ba597ec7faba8169f3d3a3fc50d33ce796bc50c5ce5d9c0dc77ccd76131b"
+}

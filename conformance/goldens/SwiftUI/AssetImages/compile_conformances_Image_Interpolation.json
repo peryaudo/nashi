@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AssetImages/compile_conformances_Image_Interpolation",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08b8f8c95ff3d0e8cfe70ca40a0b0199d7df172425d5bfb640c73d8b17c1d34a"
+}

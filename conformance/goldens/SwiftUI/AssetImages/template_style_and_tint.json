@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/AssetImages/template_style_and_tint",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "both": [171.0, 491.0, 60.0, 60.0],
+        "style": [171.0, 351.0, 60.0, 60.0],
+        "tint": [171.0, 421.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Samples_style",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.098039, 0.701961, 1.0],
+        [0.6, 0.098039, 0.701961, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_tint",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_both",
+      "kind": "sample",
+      "value": [
+        [0.6, 0.098039, 0.701961, 1.0],
+        [0.6, 0.098039, 0.701961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d8dd1049d8bbe6afd7cb25e683d2a5decda678f395bc944e21893092b8ff4ba"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AssetImages/missing_name_stack_spacing",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "empty": [191.0, 427.0, 20.0, 48.0],
+        "emptyLower": [191.0, 455.0, 20.0, 20.0],
+        "emptyUpper": [191.0, 427.0, 20.0, 20.0],
+        "missing": [141.0, 423.0, 20.0, 56.0],
+        "missingLower": [141.0, 459.0, 20.0, 20.0],
+        "missingUpper": [141.0, 423.0, 20.0, 20.0],
+        "zero": [241.0, 423.0, 20.0, 56.0],
+        "zeroLower": [241.0, 459.0, 20.0, 20.0],
+        "zeroUpper": [241.0, 423.0, 20.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "375b365fd7d695a7f03aa32acbcf7b909d5e137d12b056a5cc493cae03851242"
+}

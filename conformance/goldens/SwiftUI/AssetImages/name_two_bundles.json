@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/AssetImages/name_two_bundles",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [201.0, 441.0, 0.0, 0.0],
+        "second": [201.0, 461.0, 0.0, 0.0]
+      }
+    },
+    {
+      "key": "step0Samples_first",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_second",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be8d69721bf7970340e315108e7f0bb9c12d0f86e6d3779ceedc50799067b8bc"
+}
