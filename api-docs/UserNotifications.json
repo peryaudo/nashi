@@ -6094,6 +6094,266 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/usernotifications/unnotificationresponse/targetscene",
       "area": "UserNotifications/TargetScene"
+    },
+    {
+      "name": "UNNotificationContent.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNNotificationContent"
+    },
+    {
+      "name": "UNMutableNotificationContent.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNMutableNotificationContent"
+    },
+    {
+      "name": "UNTimeIntervalNotificationTrigger.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/untimeintervalnotificationtrigger",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNTimeIntervalNotificationTrigger"
+    },
+    {
+      "name": "UNCalendarNotificationTrigger.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/uncalendarnotificationtrigger",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNCalendarNotificationTrigger"
+    },
+    {
+      "name": "UNNotificationContent.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNNotificationContent"
+    },
+    {
+      "name": "UNNotificationContent.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNNotificationContent"
+    },
+    {
+      "name": "UNNotificationRequest.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNNotificationRequest"
+    },
+    {
+      "name": "UNNotificationRequest.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNNotificationRequest"
+    },
+    {
+      "name": "UNTimeIntervalNotificationTrigger.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNTimeIntervalNotificationTrigger"
+    },
+    {
+      "name": "UNTimeIntervalNotificationTrigger.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNTimeIntervalNotificationTrigger"
+    },
+    {
+      "name": "UNCalendarNotificationTrigger.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNCalendarNotificationTrigger"
+    },
+    {
+      "name": "UNCalendarNotificationTrigger.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNCalendarNotificationTrigger"
+    },
+    {
+      "name": "UNNotificationSound.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNNotificationSound"
+    },
+    {
+      "name": "UNNotificationSound.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UserNotifications/LocalNotifications",
+      "compileProbe": "UserNotifications/LocalNotifications/compile_UNNotificationSound"
     }
   ]
 }
