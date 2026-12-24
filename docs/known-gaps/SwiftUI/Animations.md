@@ -26,7 +26,6 @@ None: all 80 public probes of the area pass.
 ## Not reproduced
 
 - Declared and trapping: `Animation.description`, `debugDescription`, `customMirror`.
-- A change of an observable object made after a `withAnimation` closure, before the view is drawn, moves with the closure's animation.
 - `CustomAnimation.velocity` of the built-in animations is not used; a spring takes over position and velocity only from a spring.
 - The deprecated `animation(_:)` is followed as the memo says under "Not probed"; only its `nil` form is recorded ([Appearance](Appearance.md)).
 - Only the values the memo names move; the frame of a modifier over several views, a sibling's reflow, text and symbol colors, shape paths and strokes' widths move at once.

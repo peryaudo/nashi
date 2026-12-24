@@ -742,7 +742,6 @@ internal struct SafeArea {
             node.previous = evaluatedInput
             node.body = EvaluationContext.evaluate(on: node) {
                 let prepared = updated(mounted, initial: initial)
-                if node.externalProperties.isEmpty { return prepared.body }
                 return withObservationTracking { prepared.body } onChange: { [weak node] in
                     node?.invalidateObservedProperty()
                 }

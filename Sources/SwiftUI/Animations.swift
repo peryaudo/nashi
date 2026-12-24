@@ -89,7 +89,7 @@ internal import NashiRuntime
         guard curve.isPersistentSpring, previous.curve.isPersistentSpring else { return false }
         // The successor goes on from where the spring is and as fast as it moves.
         if var spring = context.state.slots[0] as? SpringState<V> {
-            spring.time = 0
+            (spring.time, spring.asked) = (0, 0)
             context.state.slots[0] = spring
         }
         return true
@@ -104,6 +104,8 @@ internal import NashiRuntime
 
 private struct SpringState<V: VectorArithmetic> {
     var time: TimeInterval = 0
+    /// The time of the last call, which the integration may stop just short of.
+    var asked: TimeInterval = 0
     var position: V = .zero
     var velocity: V = .zero
 }
@@ -113,10 +115,11 @@ private struct RepeatState {
     var start: TimeInterval = 0
 }
 
-// The step of a persistent spring, the most one call integrates, and when it is at rest, all
-// found from the recorded values: docs/spec/SwiftUI/Animations.md, "Springs on the target".
+// The step of a persistent spring, what one call integrates after too long a gap, and when it is
+// at rest, all found from the recorded values: docs/spec/SwiftUI/Animations.md, "Springs on the target".
 private let springStep = 1.0 / 300
-private let springCallLimit = 1.0
+private let springLongestGap = 1.0
+private let springGapStep = 1.0 / 60
 private let restSquared = 0.06 * 0.06
 private let restShare = 0.01
 private let restDistanceSquared = 1e-6 * 1e-6
@@ -219,12 +222,16 @@ private extension Animation.Curve {
         var state = context.state.slots[depth] as? SpringState<V> ?? SpringState<V>()
         if time < state.time { state = SpringState() }
         func acceleration() -> V { (value - state.position).scaled(stiffness) - state.velocity.scaled(damping) }
-        let end = min(time, state.time + springCallLimit)
+        // A call too long after the one before it moves the spring by one frame only.
+        let skipped = time - state.asked > springLongestGap
+        let end = skipped ? state.time + springGapStep : time
         while state.time + springStep < end {
             state.time += springStep
             state.velocity += acceleration().scaled(springStep)
             state.position += state.velocity.scaled(springStep)
         }
+        if skipped { state.time = time }
+        state.asked = time
         context.state.slots[depth] = state
         // A spring whose value is zero, as after a change there and back, rests by its distance alone.
         let near = max(restShare * restShare * value.magnitudeSquared, restDistanceSquared)

@@ -25,7 +25,7 @@ internal enum CurrentTransaction {
         first.animation == second.animation && first.disablesAnimations == second.disablesAnimations
     }
 
-    /// Called before a state is written: what waits to be drawn in another transaction is drawn first,
+    /// Called before a state or an observed value is written: what waits to be drawn in another transaction is drawn first,
     /// so that the write does not join it.
     static func willWrite() {
         if Thread.isMainThread { flush(before: value) }

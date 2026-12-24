@@ -76,10 +76,13 @@ internal import NashiRuntime
     nonisolated func invalidateObservedProperty() {
         if Thread.isMainThread {
             MainActor.assumeIsolated {
+                // Observation calls this before the value changes, so the earlier changes are drawn first.
+                CurrentTransaction.willWrite()
                 for storage in externalProperties.values {
                     (storage as? any ExternalMountStorage)?.observedChange()
                 }
-                needsInstallationRefresh = true
+                // A mounted property takes the change in an installation of its own.
+                needsInstallationRefresh = !externalProperties.isEmpty
                 inputChanged()
             }
         } else {
