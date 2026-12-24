@@ -1076,7 +1076,7 @@ class XcodeGenProject:
             "build_settings": flat, "target_build_settings": own, "file_build_settings": [],
         }
         if info is not None:
-            result["info_properties"] = info
+            result.update(info_properties=info, info_path=plists["info"])
         return result
 
     def find_info_plist(self, spec):
@@ -1285,13 +1285,20 @@ class XcodeGenProject:
         return result
 
 
-def project_reader(path):
-    return XcodeGenProject(path) if path.suffix in (".yml", ".yaml") else XcodeProject(path)
+def project_reader(path, missing=None):
+    if path.suffix in (".yml", ".yaml"):
+        return XcodeGenProject(path, missing=missing)
+    if missing is not None:
+        raise ValueError("--leave-out-missing requires a project description")
+    return XcodeProject(path)
 
 
 def print_xcode_plan(args):
+    missing = [] if args.leave_out_missing else None
     try:
-        plan = project_reader(args.path.absolute()).plan(args.configuration)
+        plan = project_reader(args.path.absolute(), missing).plan(args.configuration)
+        if missing is not None:
+            plan["missing"] = sorted(missing)
     except (KeyError, TypeError, AttributeError, RecursionError, IndexError) as error:
         raise ValueError(f"malformed project: {error}") from error
     print(json.dumps(plan, indent=None if args.json or os.environ.get("NASHI_OUTPUT") == "json" else 2,
@@ -2408,6 +2415,8 @@ def main():
     build.add_argument("path", type=Path, nargs="?", default=Path("."))
     build.add_argument("--plan", action="store_true", help="print the build plan of a project or project.yml")
     build.add_argument("--configuration", choices=("debug", "release"), default="debug")
+    build.add_argument("--leave-out-missing", action="store_true",
+                       help="with a description's plan, list what it names and the directory lacks as missing")
     install = commands.add_parser("install", help="register a prebuilt executable under an app ID")
     install.add_argument("app", type=app_id)
     install.add_argument("executable", type=Path)
@@ -2463,6 +2472,8 @@ def main():
                     raise ValueError("--plan requires an .xcodeproj path or a project description")
                 args.path = description
                 return print_xcode_plan(args)
+            if args.leave_out_missing:
+                raise ValueError("--leave-out-missing goes with a build plan only")
             return build_app(args)
         elif args.command in ("tree", "screenshot"):
             observe_session(root, args)

@@ -81,6 +81,12 @@ def private_app_of(root, name="own", marked=True):
 DEMO = ROOT / "Tests/XcodeGenLaunchApp"
 
 
+def load_names():
+    """What the generator of XcodeGen projects calls the description and the project."""
+    generator = load("generator_names", ROOT / "harness/xcodegen_project.py")
+    return generator.DESCRIPTION, generator.GENERATED_PROJECT
+
+
 def described_app(root, name="own", *, private=True):
     """apps/<name> below `root`, described by the XcodeGen description of the item's own app."""
     app = root / "apps" / name
@@ -127,6 +133,7 @@ class DescribedAppTests(unittest.TestCase):
                           settings["SDKROOT"], settings["PRODUCT_BUNDLE_IDENTIFIER"]),
                          ("Debug", "from the settings file", "Generated/Info.plist", "iphoneos",
                           "org.nashi.LaunchDemo"))
+        self.assertNotIn("CODE_SIGN_ENTITLEMENTS", settings)
 
     def test_an_environment_variable_of_the_daemon_is_not_read_into_the_project(self):
         daemon = load("environment_daemon", ROOT / "harness/oracle-daemon")
@@ -161,6 +168,56 @@ class DescribedAppTests(unittest.TestCase):
         self.assertIn("holds no project.yml and no single .xcodeproj" if done.returncode == 0 else "NashiGenerated",
                       done.stderr)
         self.assertEqual(done.returncode, 1)
+
+    def test_the_items_own_app_arrives_on_the_mac_with_its_generated_project(self):
+        daemon = load("own_app_daemon", ROOT / "harness/oracle-daemon")
+        unpacked = self.root / "tree"
+        unpacked.mkdir()
+
+        def remote(script, timeout=600, stdin=None, stdout=None, timeout_fails=False):
+            if stdin is not None:
+                subprocess.run(["tar", "-xf", "-", "-C", str(unpacked)], stdin=stdin, check=True, timeout=HANG_LIMIT)
+            if "app-scenario" in script:
+                return 3, json.dumps({"result": 1, "exit": 3, "ok": False, "error": "stop"}).encode(), ""
+            return 0, b"", ""
+
+        job = {"id": "test", "probes": [], "source_directory": "Tests/XcodeGenLaunchApp", "steps": 1}
+        with patch.object(daemon, "asking_worktree", return_value=str(ROOT)), \
+                patch.object(daemon, "reached"), patch.object(daemon, "remote_raw", side_effect=remote):
+            self.assertEqual(daemon.job_app_scenario(job)["error"], "stop")
+        source = unpacked / "Tests/XcodeGenLaunchApp/src"
+        self.assertTrue((source / "NashiGenerated.xcodeproj/project.pbxproj").is_file())
+        self.assertTrue((source / "Generated/Info.plist").is_file())
+        self.assertTrue((source / "LocalKit/Package.swift").is_file())
+
+    def test_a_description_is_not_queued_for_a_root_daemon_from_before_them(self):
+        request = load("older_root_request", ROOT / "harness/oracle-request")
+        root, worktree = self.root / "root", self.root / "worktree"
+        for directory in (root, worktree):
+            (directory / "harness").mkdir(parents=True)
+        (root / "harness/oracle-daemon").write_text("old")
+        (worktree / "harness/oracle-daemon").write_text("new")
+        shutil.copytree(DEMO, worktree / "Tests/XcodeGenLaunchApp")
+        places = {"--show-toplevel": str(worktree), "--git-common-dir": str(root / ".git")}
+        argv = ["oracle-request", "--kind", "app-scenario", "--source-directory", "Tests/XcodeGenLaunchApp"]
+
+        def ask():
+            with patch.object(request, "git", side_effect=lambda here, what: places[what]), \
+                    patch.object(request, "checkout_app_tree", return_value=0) as checkout, \
+                    patch.object(request, "publish", side_effect=RuntimeError("queued")) as publish, \
+                    patch.object(sys, "argv", argv):
+                try:
+                    request.main()
+                except RuntimeError as error:
+                    self.assertEqual(str(error), "queued")
+            return checkout.call_count, publish.call_count
+
+        self.assertEqual(ask(), (1, 0))
+        (root / "harness/xcodegen_project.py").write_text("")
+        self.assertEqual(ask(), (0, 1))
+        (root / "harness/xcodegen_project.py").unlink()
+        (worktree / "Tests/XcodeGenLaunchApp/scenario.json").write_text('{"project": "Own.xcodeproj"}')
+        self.assertEqual(ask(), (0, 1))
 
     def record(self, daemon, job, *, status=0, screenshot=None):
         """One job against a stand-in Mac, which reports what it was sent."""
@@ -255,6 +312,7 @@ class DescribedAppTests(unittest.TestCase):
         self.assertFalse((app / "private").exists())
 
     def test_launch_arguments_are_strings_and_reach_the_mac_and_the_replay(self):
+        self.assertEqual(load_names(), (app_scenario.DESCRIPTION, app_scenario.GENERATED_PROJECT))
         manifest, _ = app_scenario.manifest(DEMO)
         self.assertEqual((manifest["project"], manifest["arguments"]), ("project.yml", ["--demo-evening"]))
         for invalid in ("-a", [1], [""], ["a\0"], ["a"] * 65):

@@ -253,6 +253,20 @@ def checkout_app_tree(args, worktree, job_id):
     return done.returncode
 
 
+def predates_descriptions(args, worktree, root):
+    """Whether the job names an app of an XcodeGen description and the root's daemon is from before
+    them: it would send the sources without their Xcode project (oracle/README.md)."""
+    if (args.kind != "app-scenario" or args.source_directory is None
+            or os.path.isfile(os.path.join(root, "harness", "xcodegen_project.py"))):
+        return False
+    try:
+        with open(os.path.join(worktree, args.source_directory, "scenario.json"), "rb") as stream:
+            scenario = json.load(stream)
+    except (OSError, ValueError):
+        return False  # The daemon says what is wrong with it.
+    return isinstance(scenario, dict) and scenario.get("project") == "project.yml"
+
+
 def new_job_id():
     return "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
 
@@ -332,7 +346,8 @@ def main():
         os.makedirs(d, exist_ok=True)
     job_id = new_job_id()
     checkout_daemon = os.path.join(worktree, "harness", "oracle-daemon")
-    if args.checkout_daemon and not filecmp.cmp(daemon, checkout_daemon, shallow=False):
+    if ((args.checkout_daemon or predates_descriptions(args, worktree, root))
+            and not filecmp.cmp(daemon, checkout_daemon, shallow=False)):
         # The root daemon may predate this request kind during its own landing check.
         return checkout_app_tree(args, worktree, job_id)
     try:

@@ -12,20 +12,18 @@ directory lacks. The oracle daemon runs it with an empty environment, since a de
 environment variables. Warnings and errors, which quote the app, go to stderr.
 """
 import argparse
-import importlib.machinery
-import importlib.util
 import json
 import os
 from pathlib import Path
 import plistlib
+import re
+import subprocess
 import sys
 
-sys.dont_write_bytecode = True
-
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
-from app_scenario import DESCRIPTION, GENERATED_PROJECT
-
+# The names of oracle/OracleHost/app_scenario.py, which the tests hold to these.
+DESCRIPTION = "project.yml"
+GENERATED_PROJECT = "NashiGenerated.xcodeproj"
 APPLICATION = "com.apple.product-type.application"
 SOURCE_TYPES = {".swift": "sourcecode.swift", ".m": "sourcecode.c.objc", ".mm": "sourcecode.cpp.objcpp",
                 ".c": "sourcecode.c.c", ".cc": "sourcecode.cpp.cpp", ".cpp": "sourcecode.cpp.cpp",
@@ -38,11 +36,16 @@ RESOURCE_TYPES = {".xcassets": "folder.assetcatalog", ".json": "text.json", ".pn
 COPY_DESTINATIONS = {"wrapper": 1, "resources": 7}
 
 
-def nashi_module():
-    loader = importlib.machinery.SourceFileLoader("nashi_command", str(ROOT / "nashi"))
-    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
-    loader.exec_module(module)
-    return module
+def build_plan(project, *, leave_out_missing=False):
+    """What `nashi build --plan` reads of a project; its warnings and errors go to stderr."""
+    command = [sys.executable, "-B", str(ROOT / "nashi"), "build", str(project), "--plan", "--json"]
+    if leave_out_missing:
+        command.append("--leave-out-missing")
+    done = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=300)
+    sys.stderr.write(done.stderr)
+    if done.returncode:
+        raise ValueError(f"nashi could not read {project} (exit {done.returncode})")
+    return json.loads(done.stdout)
 
 
 def described(source):
@@ -79,7 +82,7 @@ class Objects(dict):
         return key
 
 
-def pbxproj(nashi, source, plan, target):
+def pbxproj(source, target):
     """The project of one application target, with one configuration named Debug."""
     objects = Objects()
     children, variants = [], {}
@@ -164,7 +167,8 @@ def pbxproj(nashi, source, plan, target):
     settings = dict(target["build_settings"])
     # Xcode's own settings, and the development language, which the project states.
     language = settings.pop("DEVELOPMENT_LANGUAGE", "en")
-    for builtin in ("CONFIGURATION", "PROJECT_NAME"):
+    # The recorded app is built unsigned, so its entitlements are left out.
+    for builtin in ("CONFIGURATION", "PROJECT_NAME", "CODE_SIGN_ENTITLEMENTS"):
         settings.pop(builtin, None)
     # What an iOS application target has in a project XcodeGen writes, where nothing sets it.
     for key, value in (("SDKROOT", "iphoneos"), ("PRODUCT_NAME", "$(TARGET_NAME)"),
@@ -174,7 +178,7 @@ def pbxproj(nashi, source, plan, target):
         settings.setdefault(key, value)
 
     name = target["name"]
-    product_name = nashi.expand_build_settings(settings["PRODUCT_NAME"], {**settings, "TARGET_NAME": name})
+    product_name = re.sub(r"\$[({]TARGET_NAME[)}]", lambda _: name, settings["PRODUCT_NAME"])
     product = objects.add("PBXFileReference", explicitFileType="wrapper.application",
                           path=product_name + ".app", sourceTree="BUILT_PRODUCTS_DIR")
     product_group = objects.add("PBXGroup", name="Products", children=[product], sourceTree="<group>")
@@ -199,29 +203,19 @@ def pbxproj(nashi, source, plan, target):
                            "objects": dict(objects), "rootObject": project})
 
 
-def generate(nashi, source, wanted):
+def generate(source, wanted):
     """(target name, {path below the source directory: bytes}, missing paths) of a description."""
     if os.path.lexists(source / GENERATED_PROJECT):
         raise ValueError(f"the source already holds {GENERATED_PROJECT}")
-    missing = []
-    reader = nashi.XcodeGenProject(source / DESCRIPTION, missing=missing)
-    plan = reader.plan("debug")
+    plan = build_plan(source / DESCRIPTION, leave_out_missing=True)
     target = application(plan, wanted)
     if target["target_dependencies"] or target["file_build_settings"]:
         raise ValueError("unsupported application target dependencies or per-file settings")
     files = {}
-    spec = next(spec for name, _, _, spec in reader.target_specs() if name == target["name"])
-    if "info" in spec:
-        properties = reader.info_properties(target["name"], spec, target["product_type"].split("product-type.")[1])
-        files[inside(source, spec["info"]["path"])] = plistlib.dumps(properties)
-    if "entitlements" in spec:
-        entitlements = spec["entitlements"]
-        path = inside(source, entitlements["path"])
-        if "properties" in entitlements or not (source / path).is_file():
-            values = nashi.plain_value(entitlements.get("properties") or {}, "entitlements")
-            files[path] = plistlib.dumps(values)
-    files[f"{GENERATED_PROJECT}/project.pbxproj"] = pbxproj(nashi, source, plan, target)
-    return target["name"], files, sorted(missing)
+    if "info_properties" in target:
+        files[inside(source, target["info_path"])] = plistlib.dumps(target["info_properties"])
+    files[f"{GENERATED_PROJECT}/project.pbxproj"] = pbxproj(source, target)
+    return target["name"], files, plan["missing"]
 
 
 def main(argv):
@@ -232,13 +226,12 @@ def main(argv):
     args = parser.parse_args(argv)
     try:
         source = args.source.resolve(strict=True)
-        nashi = nashi_module()
         project = described(source)
         files, missing = {}, []
         if project == DESCRIPTION:
-            target, files, missing = generate(nashi, source, args.target)
+            target, files, missing = generate(source, args.target)
         else:
-            target = application(nashi.XcodeProject(source / project).plan("debug"), args.target)["name"]
+            target = application(build_plan(source / project), args.target)["name"]
         for relative, data in files.items():
             path = args.out / relative
             path.parent.mkdir(parents=True, exist_ok=True)

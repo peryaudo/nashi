@@ -434,9 +434,14 @@ The `project` of a scenario may be `project.yml`. The daemon then has
 reader (`docs/spec/nashi/XcodeGenProject.md`) and sends beside the sources
 `NashiGenerated.xcodeproj` with one configuration, `Debug`, holding the
 description's debug settings (its `.xcconfig` files among them) and the
-application target with its local packages, and the Info.plist and
-entitlements files the description generates. Nothing of it is made on the
-Mac and XcodeGen runs nowhere. A source path or configuration file that the
+application target with its local packages, and the Info.plist the
+description generates. Entitlements are left out, since the recorded app is
+built unsigned. The generator has `nashi build --plan --leave-out-missing`
+read the description. Nothing of it is made on the
+Mac and XcodeGen runs nowhere. While the root checkout has no
+`harness/xcodegen_project.py`, its daemon predates descriptions, and
+`harness/oracle-request --source-directory` asks the checkout's daemon for such
+a scenario, as with `--checkout-daemon`. A source path or configuration file that the
 description names and `src/` lacks is left out; the report lists them in
 `missing_files`. Missing files do not end the recording; a missing local
 package, a path outside `src/` or a description the reader refuses does.
