@@ -10,9 +10,7 @@ private func withFaces(_ r: Recorder, _ names: [String], _ body: () -> Void) {
     let manager = FileManager.default
     var added: [URL] = []
     defer {
-        #if canImport(Darwin)
         for url in added { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
-        #endif
     }
     for name in names {
         let file = name == "LiberationSans" ? "LiberationSans-Regular" : name
