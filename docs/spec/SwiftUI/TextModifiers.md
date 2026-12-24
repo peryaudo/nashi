@@ -152,8 +152,10 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
 - U1. Neither changes a frame (`underline_*_frames`, `strikethrough_*_frames`).
 - U2. A `Text`'s own setting wins over the views', the inner view over the outer (`underline_precedence`, `strikethrough_precedence`).
 - Where they are drawn, for LiberationSans (`underline_drawn_place`, `strikethrough_drawn_place`, `alignment_of_underlined_line`): both are as thick
-  as the font's underline rounded up to a pixel and run along each line, not under its trailing spaces. The underline's top is below the baseline by the
-  font's underline position and half the thickness, rounded up to a pixel. The strikethrough is centered half the x-height above the baseline.
+  as the font's underline rounded up to a pixel and run along each line, not under its trailing spaces. The underline is placed as Core Text's single one
+  ([StringAttributes](../CoreText/StringAttributes.md), O16): in whole pixels, its top is `max(t, floor(p) - t)` below the baseline, for its
+  thickness `t` and the font's underline position `p` below it. The probes here read it for LiberationSans alone; that other fonts follow the
+  same rule is taken from Core Text. The strikethrough is centered half the x-height above the baseline.
 - The strokes and gaps of a pattern, in line thicknesses and from the line's start: `dot` 3 and 3, `dash` 10 and 5, `dashDot` 10, 3, 3, 3,
   `dashDotDot` 10, 3, 3, 3, 3, 3; the same for both lines at both sizes read (`underline_drawn_place`, `strikethrough_drawn_place`).
 - Padding under `fixedSize` passes no proposal on (`fixed_size_non_text_children`); kerning adds to the font's pair kerning (`kerning_widths`).
@@ -164,14 +166,15 @@ Probe names are under `SwiftUI/TextModifiers/`. Sizes are points; `lh` is a font
 - V1. Selectability changes no frame and no view below the hosting view; `allowsSelection` is true for the enabled and false for the disabled type
   (`selection_*`).
 - E1. The defaults are `nil`, 0, 1, `tail` and `nil` (`environment_default_values`).
+
 ## Not probed
 
-- `reservesSpace: false` after an outer lower bound, and `...b` after one: the target leaves the lower bound.
+- `reservesSpace: false` after an outer lower bound: the target leaves the bound. `...b` after one: the target drops it, as `a...` drops an
+  outer upper bound.
 - A reserved height under a proposed height smaller than it: the target keeps the reserved height.
 - A word wider than the line under a scale factor and no line limit: the target takes a size at which it breaks inside the word.
 - Kerning under a scale factor (the target does not scale it), and kerning of a ligature font.
-- The places of both lines in
-  other fonts and sizes, the system font among them.
+- The places of both lines in other fonts and sizes, the system font among them.
 - The accessibility label of a text under `textCase`: the target reads the text as written. No probe can record it: in a host window without an
   accessibility client a `Text` gives no element and no label (`SwiftUI/AccessibilityModifiers/carrier_text`, "Host-window answers" of
   [AccessibilityModifiers](AccessibilityModifiers.md)). A recording of an app under a client, as that memo's, could settle it.

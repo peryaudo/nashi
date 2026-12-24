@@ -13,7 +13,9 @@ public extension View {
     nonisolated func lineLimit(_ limit: PartialRangeFrom<Int>) -> some View {
         transformEnvironment(\.self) { ($0.lineLimit, $0.lineFloor) = (nil, limit.lowerBound) }
     }
-    nonisolated func lineLimit(_ limit: PartialRangeThrough<Int>) -> some View { environment(\.lineLimit, limit.upperBound) }
+    nonisolated func lineLimit(_ limit: PartialRangeThrough<Int>) -> some View {
+        transformEnvironment(\.self) { ($0.lineLimit, $0.lineFloor) = (limit.upperBound, nil) }
+    }
     nonisolated func lineLimit(_ limit: ClosedRange<Int>) -> some View {
         transformEnvironment(\.self) { ($0.lineLimit, $0.lineFloor) = (limit.upperBound, limit.lowerBound) }
     }
@@ -343,9 +345,11 @@ private func longest(_ limit: Int, fits: (Int) -> Bool) -> Int {
         }
     }
     if let underline = modifiers.underline, underline.isActive {
-        // The underline's middle is the font's position and half its thickness below the baseline.
-        let offset = (abs(position) + size / 2) * unit
-        stroke(underline, at: baseline + (offset * scale).rounded(.up) / scale)
+        // As Core Text places a single underline (docs/spec/CoreText/StringAttributes.md, O16): a
+        // thickness below the baseline in whole pixels, or lower where it then ends at the font's
+        // position.
+        let depth = (-position * unit * scale).rounded(.down) / scale
+        stroke(underline, at: baseline + max(thickness, depth - thickness))
     }
     if let strikethrough = modifiers.strikethrough, strikethrough.isActive {
         let middle = baseline - font.xHeight / 2
