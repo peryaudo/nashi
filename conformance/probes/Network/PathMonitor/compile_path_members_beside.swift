@@ -5,6 +5,8 @@ import ProbeKit
 
 @MainActor
 func probe_Network_PathMonitor_compile_path_members_beside(_ r: Recorder) {
+    let _: (NWInterface.InterfaceType) -> NWPathMonitor = NWPathMonitor.init(requiredInterfaceType:)
+    let _: ([NWInterface.InterfaceType]) -> NWPathMonitor = NWPathMonitor.init(prohibitedInterfaceTypes:)
     let _: (NWPath, NWInterface.InterfaceType) -> Bool = { $0.usesInterfaceType($1) }
     let _: (NWPath) -> [NWInterface] = { $0.availableInterfaces }
     let _: (NWPath) -> [NWEndpoint] = { $0.gateways }

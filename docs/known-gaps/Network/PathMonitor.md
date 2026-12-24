@@ -22,11 +22,13 @@ Each traps through `nashiUnimplemented`.
 
 ## Compile probes of members not declared
 
-`Network/PathMonitor/compile_monitor_members_beside`, `compile_path_members_beside` and `compile_path_wifi_aware`
-reference the members above and are not expected to build on the target until those are declared.
-`compile_path_members_beside` and `compile_monitor_members_beside` wait for `NWInterface` (and `NWEndpoint`),
-types of no area yet.
-`compile_path_wifi_aware` waits for the module `WiFiAware`, which declares `WAPath` and which the target lacks.
+`Network/PathMonitor/compile_path_members_beside` references the members of `NWPath` above and the two
+initializers of `NWPathMonitor` that take interface types. It waits for `NWInterface` (and `NWEndpoint`), types of
+no area yet. `compile_path_wifi_aware` waits for the module `WiFiAware`, which declares `WAPath` and which the
+target lacks. Neither is expected to build on the target.
+
+`compile_monitor_members_beside` references `queue`, the `AsyncSequence` conformance and `Iterator`, which name
+only types of this area. It is owed by this area: those three are to be declared, each trapping with its name.
 
 ## Behavior
 

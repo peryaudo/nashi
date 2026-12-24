@@ -162,7 +162,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/init(requiredinterfacetype:)",
       "area": "Network/PathMonitor",
-      "compileProbe": "Network/PathMonitor/compile_monitor_members_beside"
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPathMonitor.init(prohibitedInterfaceTypes:)",
@@ -180,7 +180,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/network/nwpathmonitor/init(prohibitedinterfacetypes:)",
       "area": "Network/PathMonitor",
-      "compileProbe": "Network/PathMonitor/compile_monitor_members_beside"
+      "compileProbe": "Network/PathMonitor/compile_path_members_beside"
     },
     {
       "name": "NWPathMonitor.start(queue:)",

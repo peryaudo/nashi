@@ -114,8 +114,10 @@ Public probes are under `conformance/probes/Network/PathMonitor/`.
 | U9 | `two_monitors` |
 | U11 | `compile_current_path_assignment`, `compile_monitor_members`, `compile_conformances` |
 
-`status_values` and `compile_status_cases` observe the cases of `NWPath.Status`. `compile_monitor_members_beside`,
-`compile_path_members_beside` and `compile_path_wifi_aware` check the signatures of the members out of scope.
+`status_values` and `compile_status_cases` observe the cases of `NWPath.Status`. The signatures of the members out
+of scope are checked by `compile_monitor_members_beside` (`queue`, `AsyncSequence`, `Iterator`),
+`compile_path_members_beside` (the other members of `NWPath` and the initializers that take interface types) and
+`compile_path_wifi_aware`.
 `NWPath.wifiAware` needs `import WiFiAware`: with `Network` alone the oracle's compiler finds no such member
 (oracle observation), and its type is `WiFiAware.WAPath` (P/wifiaware).
 
