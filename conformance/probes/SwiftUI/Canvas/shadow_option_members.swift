@@ -110,7 +110,7 @@ private final class Stage {
 
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.05)
+        ProbeRunLoop.run(for: 0.02)
         window.layoutIfNeeded()
     }
 
