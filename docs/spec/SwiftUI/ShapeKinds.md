@@ -123,7 +123,7 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 
 ## Unspecified: asked, awaiting the oracle
 
-- U21. The chord count of dashed quadratics of other sizes (`stroked_style_dashed_path`).
+- U21. The chord count of dashed quadratics with M of 40 and 2000 (`stroked_style_dashed_path`).
 
 ## Not probed
 
@@ -134,4 +134,4 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - Containment at the height of a joint for `Path(rect)` and rounded paths, which answer as before. Would settle: `contains` at the bottom edge of a rectangle and level with a joint of a rounded rectangle.
 - `Path.closeSubpath()` (https://developer.apple.com/documentation/swiftui/path/closesubpath()), declared for U18's polygon, stops with a diagnostic on an empty or already closed path.
   Would settle: the elements after it on both.
-- The chord count of a quadratic rests on one curve, and no curve's count lies near a whole number. Would settle: dash ends on quadratics with M of 20 and 2000 under `stroke(style:)`.
+- No curve's chord count lies near a whole number. Would settle: dash ends on a curve whose `sqrt(M / 2)` or `sqrt(2 M)` lies just beside one.
