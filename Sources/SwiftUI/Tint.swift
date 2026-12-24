@@ -10,9 +10,8 @@ internal import NashiRuntime
 
 extension EnvironmentValues {
     /// The tint of the environment as it looks in its color scheme, nil where none is set.
-    /// `Color.red` is the system's red, as it is for a foreground style.
     internal var tintColor: UIColor? {
-        tint.map { resolved($0.color ?? .systemRed) }
+        tint.map { resolved($0.uiColor) }
     }
 
     /// The color of a text. In a button's label a text that no style paints takes the tint or the

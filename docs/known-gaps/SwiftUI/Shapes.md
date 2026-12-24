@@ -27,7 +27,7 @@ The entries of `Path`, `Shape`, `InsettableShape`, `RoundedRectangle` and `Anima
 
 ## Drawing
 
-- Only `Color` paints. Another `ShapeStyle` stops with a diagnostic, as does `Color.red`.
+- Only `Color` and `Color.Resolved` paint. Another `ShapeStyle` stops with a diagnostic.
 - What `View.tint(_:)` colors is in [Tint](Tint.md). It holds the colors of text in a button's label too.
 - A dynamic color sees the interface style of the environment's color scheme and no other trait of the hierarchy.
 - `UIView.overrideUserInterfaceStyle` takes `unspecified` and `light`; `dark` stops with a diagnostic.
