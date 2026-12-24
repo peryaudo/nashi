@@ -74,3 +74,5 @@ See [SystemFont](SystemFont.md) for the additional system-font probe results.
 
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIFont.swift`:222: The line height and frame of SwiftUI Text in a named font with nonzero leading (for example LiberationSans-Bold through Font.custom) are not verified against the oracle.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIFont.swift`:184: `Text` in `Font.custom(_:fixedSize:)` with a registered face that has a line gap (Liberation Sans), one and several lines: the line height is not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Fonts.swift`:274: Text("a").bold(false) inside a view with .fontWeight(.heavy): the target drops the view's weight and draws the regular face.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/Fonts.swift`:326: View.fontWeight(_:) on Text and on TextField: only its effect on symbol images is recorded, and the target ignores it on TextField.
