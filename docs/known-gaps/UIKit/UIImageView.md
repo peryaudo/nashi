@@ -117,3 +117,11 @@ types of the Symbols framework.
   center at an outer edge, is drawn by stretching it. The flat cells of
   Q17 cannot tell the two apart; Q48 shows that the oracle repeats pixels in tile mode.
 - The cases under "Not probed" in the memo.
+
+## Appearance
+
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIImageView.swift`:32: An image view shows the
+  variant of its own style even for an image looked up with explicit traits of the other style. Unobserved: which pixels
+  show in a light view for `UIImage(named:in:compatibleWith:)` with dark traits, and what `image.cgImage` and `size`
+  give after `overrideUserInterfaceStyle` changes. No probe host has an asset catalog, so this needs a recording of a
+  test app.

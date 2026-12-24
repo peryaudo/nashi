@@ -174,6 +174,12 @@ Every remaining failure was already documented in [CALayer](../QuartzCore/CALaye
 
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:973: UIView.overrideUserInterfaceStyle: the getter on a subview of an overridden view, a dynamic backgroundColor after the view moves into or out of an overridden superview, and the value backgroundColor answers under a dark override.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:518: A layer.backgroundColor written after a dynamic UIView.backgroundColor, in a window whose overrideUserInterfaceStyle was set.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:1132: The calls a view gets on a change
+  of effective style follow Apple's Dark Mode page and have no golden. Unobserved: for a plain `UIView` subclass with
+  `draw(_:)` in a key window, the order of `layoutSubviews()`, `draw(_:)` (with
+  `UITraitCollection.current.userInterfaceStyle`) and `tintColorDidChange()` (with an unchanged fixed `tintColor` too)
+  when `overrideUserInterfaceStyle` is set to `.dark` on the view, then on its superview, then back to `.unspecified`,
+  and when the view is added under a dark parent.
 
 ## `isMultipleTouchEnabled`
 
