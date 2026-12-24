@@ -51,3 +51,5 @@ reader again could settle them.
 | `dismiss_stack_pushed_in_sheet` | the eleven keys ending `Counts` | `reader` and `innerRoot` at `closeCounts`: 12, 1 |
 | `dismiss_stack_root_in_sheet` | `afterCounts`, and `presentCounts`, `coverCounts`, `uncoverCounts`, `closeCounts` after `unbound_` and `bare_` | `reader` at `unbound_closeCounts`: 10, 1 |
 | `dismiss_controller_presented_by_uikit` | `afterCounts` | `hosted`: 2, 1 |
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/EnvironmentActions.swift`:131: Open, not verified against the oracle: a sheet or full-screen cover presented while the presenting hierarchy already has `preferredColorScheme(.dark)` or `(.light)`, that is, the style of the presented controller (traits, background) and the `colorScheme` its content reads.
