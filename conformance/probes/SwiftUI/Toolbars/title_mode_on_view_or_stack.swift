@@ -341,12 +341,32 @@ private struct Toggled<Content: View>: View {
 
 @MainActor
 func probe_SwiftUI_Toolbars_title_mode_on_view_or_stack(_ r: Recorder) {
-    for phase in ["view", "stack"] {
+    for phase in ["view", "stack", "tabPlain", "tabContent"] {
         let journal = Journal()
         let root: AnyView
         if phase == "view" {
             root = AnyView(NavigationStack {
                 Fill(journal: journal).navigationTitle("Title").navigationBarTitleDisplayMode(.inline)
+            })
+        } else if phase == "tabPlain" {
+            root = AnyView(NavigationStack {
+                TabView {
+                    Tab("One", systemImage: "star") {
+                        Fill(journal: journal)
+                    }
+                    Tab("Two", systemImage: "gear") { Color.white }
+                }
+                .navigationTitle("Title")
+            })
+        } else if phase == "tabContent" {
+            root = AnyView(NavigationStack {
+                TabView {
+                    Tab("One", systemImage: "star") {
+                        Fill(journal: journal).navigationBarTitleDisplayMode(.inline)
+                    }
+                    Tab("Two", systemImage: "gear") { Color.white }
+                }
+                .navigationTitle("Title")
             })
         } else {
             root = AnyView(NavigationStack {

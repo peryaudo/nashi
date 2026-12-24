@@ -363,4 +363,22 @@ func probe_SwiftUI_Toolbars_background_of_tab_and_bottom_bars(_ r: Recorder) {
             recordSamples(r, phase, window, [(10, 800), (100, 820), (10, 865), (201, 868)])
         }
     }
+    do {
+        let journal = Journal()
+        mount(NavigationStack {
+            TabView {
+                Tab("One", systemImage: "star") {
+                    Fill(journal: journal)
+                        .toolbarBackground(Color(.sRGB, red: 0, green: 0.25, blue: 0.75), for: .navigationBar)
+                        .toolbarBackground(.visible, for: .navigationBar)
+                }
+                Tab("Two", systemImage: "gear") { Color.white }
+            }
+            .navigationTitle("Title")
+            .navigationBarTitleDisplayMode(.inline)
+        }) { window, _ in
+            capture(r, "tabContent", journal, window)
+            recordSamples(r, "tabContent", window, [(201, 30), (100, 70), (100, 89), (100, 112), (201, 130), (201, 400)])
+        }
+    }
 }

@@ -138,6 +138,8 @@ traps when it is read.
 - U14. Hiding the navigation bar, with the bar named and with no bar named: the bar's presence, `isHidden`, the content's frame and safe area, on the
   root and on a pushed screen, and after popping back.
 - U15. Where the modifier takes effect: inside the stack, on the stack itself, or on a sibling; two modifiers that disagree (inner against outer).
+  Also on the content of a `Tab` of a `TabView` that is inside the stack: whether hiding, the title mode and a bar background reach the stack's
+  screen (`hidden_on_stack_or_sibling`, `title_mode_on_view_or_stack`, `background_of_tab_and_bottom_bars`).
 - U16. `.visible` on a screen with no title and no item: whether a bar appears.
 - U17. Hiding the tab bar from inside a tab's content and from a screen pushed there: the tab bar's frame and the content's safe area.
 - U18. A variadic call with no bar: whether it hides the navigation bar (D14).
@@ -196,7 +198,8 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 - Visibility (U14 to U18). Hidden navigation bar: absent, `isNavigationBarHidden` true, its items not evaluated, also with no bar named. The
   modifier counts inside a screen, not on the stack; outer beats inner; `visible` shows an empty bar. A screen's word on the tab bar holds while
   it shows. A hidden bottom bar's items are evaluated at the origin.
-  What a tab's content asks of the navigation bar reaches the screen around its tab view, as its items do; no probe records this.
+  What a tab's content asks of the navigation bar reaches the screen around its tab view, as its items do; this is asked by the probes of U15 and
+  not yet recorded.
 - Background (U19 to U21). A color of the navigation bar shows with `visible`, and with `automatic` once content is scrolled under the bar, from
   the screen's top to the bar's end; of two styles the outer one. No color shows on the tab bar or the bottom toolbar.
 - Title mode (U22 to U24). `inline` gives the 54-point bar, `large` the 106-point one; a pushed screen without a mode takes the one before it;

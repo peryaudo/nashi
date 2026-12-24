@@ -339,6 +339,8 @@ private struct Toggled<Content: View>: View {
     }
 }
 
+private func requireSendable<T: Sendable>(_: T.Type) {}
+
 @MainActor
 func probe_SwiftUI_Toolbars_compile_toolbar_members(_ r: Recorder) {
     let placements = { () -> [ToolbarItemPlacement] in
@@ -378,6 +380,13 @@ func probe_SwiftUI_Toolbars_compile_toolbar_members(_ r: Recorder) {
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarTitleDisplayMode(.large)
     }
-    _ = (placements, tenItems, visibility, modes)
+    let item: NavigationBarItem.Type = NavigationBarItem.self
+    requireSendable(item)
+    requireSendable(NavigationBarItem.TitleDisplayMode.self)
+    let compared = { (first: NavigationBarItem.TitleDisplayMode, second: NavigationBarItem.TitleDisplayMode) -> Bool in
+        first == second
+    }
+    let hashed = { (mode: NavigationBarItem.TitleDisplayMode) -> Set<NavigationBarItem.TitleDisplayMode> in [mode] }
+    _ = (placements, tenItems, visibility, modes, compared, hashed)
     r.record("compiles", true)
 }

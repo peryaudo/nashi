@@ -341,7 +341,7 @@ private struct Toggled<Content: View>: View {
 
 @MainActor
 func probe_SwiftUI_Toolbars_hidden_on_stack_or_sibling(_ r: Recorder) {
-    for phase in ["stack", "sibling"] {
+    for phase in ["stack", "sibling", "tabContent"] {
         let journal = Journal()
         let item = Item(journal: journal, name: "item", width: 30)
         let root: AnyView
@@ -349,6 +349,16 @@ func probe_SwiftUI_Toolbars_hidden_on_stack_or_sibling(_ r: Recorder) {
             root = AnyView(NavigationStack {
                 Fill(journal: journal).toolbar { ToolbarItem { item } }
             }.toolbar(.hidden, for: .navigationBar))
+        } else if phase == "tabContent" {
+            root = AnyView(NavigationStack {
+                TabView {
+                    Tab("One", systemImage: "star") {
+                        Fill(journal: journal).toolbar(.hidden, for: .navigationBar)
+                    }
+                    Tab("Two", systemImage: "gear") { Color.white }
+                }
+                .navigationTitle("Title")
+            })
         } else {
             root = AnyView(NavigationStack {
                 VStack(spacing: 0) {
