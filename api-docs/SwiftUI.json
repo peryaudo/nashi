@@ -25955,7 +25955,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/easein",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_curves"
     },
     {
@@ -25973,7 +25973,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/easein(duration:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_curves"
     },
     {
@@ -25991,7 +25991,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/easeout",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_curves"
     },
     {
@@ -26009,7 +26009,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/easeout(duration:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_curves"
     },
     {
@@ -26027,7 +26027,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/easeinout",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_curves"
     },
     {
@@ -26045,7 +26045,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/timingcurve(_:_:_:_:duration:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_curves"
     },
     {
@@ -26063,7 +26063,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/spring",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26081,7 +26081,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/spring(response:dampingfraction:blendduration:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26099,7 +26099,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/spring(duration:bounce:blendduration:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26117,7 +26117,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/interactivespring",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26135,7 +26135,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/interactivespring(response:dampingfraction:blendduration:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26153,7 +26153,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/interactivespring(duration:extrabounce:blendduration:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26171,7 +26171,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/interpolatingspring",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26189,7 +26189,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/interpolatingspring(duration:bounce:initialvelocity:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26207,7 +26207,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/interpolatingspring(mass:stiffness:damping:initialvelocity:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26225,7 +26225,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/bouncy",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26243,7 +26243,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/bouncy(duration:extrabounce:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26261,7 +26261,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/smooth",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26279,7 +26279,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/smooth(duration:extrabounce:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26297,7 +26297,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/snappy",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26315,7 +26315,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/snappy(duration:extrabounce:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_springs"
     },
     {
@@ -26333,7 +26333,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/speed(_:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_modifiers"
     },
     {
@@ -26351,7 +26351,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/repeatcount(_:autoreverses:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_modifiers"
     },
     {
@@ -26369,7 +26369,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/repeatforever(autoreverses:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_animation_modifiers"
     },
     {
@@ -26405,7 +26405,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/transaction/init()",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_transaction"
     },
     {
@@ -26423,7 +26423,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/transaction/init(animation:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_transaction"
     },
     {
@@ -26441,7 +26441,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/transaction/animation",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_transaction"
     },
     {
@@ -26459,7 +26459,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/transaction/disablesanimations",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_transaction"
     },
     {
@@ -26513,7 +26513,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/init(_:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation"
     },
     {
@@ -26531,7 +26531,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animation/animate(value:time:context:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation"
     },
     {
@@ -26550,8 +26550,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/customanimation",
       "area": "SwiftUI/Animations",
-      "compileProbe": "SwiftUI/Animations/compile_custom_animation",
-      "membersTranscribed": false
+      "compileProbe": "SwiftUI/Animations/compile_custom_animation"
     },
     {
       "name": "CustomAnimation:Hashable",
@@ -26658,7 +26657,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationcontext",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/AnimationContext",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation",
       "membersTranscribed": false
     },
@@ -26677,7 +26676,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationcontext/withstate(_:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/AnimationContext",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation"
     },
     {
@@ -26695,7 +26694,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationstate",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/AnimationState",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation",
       "membersTranscribed": false
     },
@@ -26714,7 +26713,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animationstate/init()",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/AnimationState",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation"
     },
     {
@@ -26732,7 +26731,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/VectorArithmetic",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation",
       "membersTranscribed": false
     },
@@ -26751,7 +26750,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/VectorArithmetic",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation"
     },
     {
@@ -26769,7 +26768,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/VectorArithmetic",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation"
     },
     {
@@ -26787,7 +26786,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic/magnitudesquared",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/VectorArithmetic",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation"
     },
     {
@@ -26805,7 +26804,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/vectorarithmetic/scale(by:)",
-      "area": "SwiftUI/Animations",
+      "area": "SwiftUI/VectorArithmetic",
       "compileProbe": "SwiftUI/Animations/compile_custom_animation"
     },
     {

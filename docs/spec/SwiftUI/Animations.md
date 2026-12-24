@@ -258,5 +258,7 @@ The entries of this area name these, one per group: `compile_animation_curves`, 
 
 - `Animation`, `Transaction`, `withAnimation` and `withTransaction` are in `Sources/SwiftUI/Animations.swift`; what draws the changes is in `AnimationDriver.swift`.
 - The `response:` forms of `spring` and `interactiveSpring` are `@_disfavoredOverload`, so that a call without arguments is the duration form, as the simulator has it (U6).
-- `scaleEffect(_:anchor:)` with a `CGFloat`, `scaleEffect(x:y:anchor:)` and `UnitPoint` are declared because the goal names scale. Their entries are those of the unlanded item
-  `SwiftUI/ViewEffects`, which declares the same; whichever lands second keeps one declaration and one entry.
+- `scaleEffect(_:anchor:)` with a `CGFloat` and `scaleEffect(x:y:anchor:)` are declared because the goal names scale; `UnitPoint` is the one of [Gradients](Gradients.md).
+  The `scaleEffect` entries are those of the unlanded item `SwiftUI/ViewEffects`, which declares the same; whichever lands second keeps one declaration and one entry.
+- A member of a type that is not transcribed whole is filed under that type's area (`SwiftUI/Animation`, `SwiftUI/AnimationContext`, `SwiftUI/AnimationState`,
+  `SwiftUI/VectorArithmetic`), which are not target areas; its behavior stays with this memo.
