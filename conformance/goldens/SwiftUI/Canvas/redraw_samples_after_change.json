@@ -1,0 +1,141 @@
+{
+  "probe": "SwiftUI/Canvas/redraw_samples_after_change",
+  "records": [
+    {
+      "key": "observedFirstBody",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "observedFirstSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "observedChangedBody",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "observedChangedSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "stateFirstBody",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stateFirstSamples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "stateHooked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stateChangedBody",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "stateChangedSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "environmentFirstBody",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "environmentFirstSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.098039, 0.2, 0.898039, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "environmentFirstParent",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "environmentStyleBody",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "environmentStyleSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.6, 0.2, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "environmentStyleParent",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "environmentFontBody",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "environmentFontSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.6, 0.2, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "environmentFontParent",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "environmentSchemeBody",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "environmentSchemeSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.6, 0.2, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "environmentSchemeParent",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09c6960914f739e93193c2da4a606a6994b5ea5014f57e0201ff05d0d43146d5"
+}
