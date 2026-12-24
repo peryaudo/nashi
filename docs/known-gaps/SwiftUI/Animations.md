@@ -38,3 +38,5 @@ None: all 80 public probes of the area pass.
 
 Negative, infinite and NaN durations, delays and speeds; a speed of 0; a `repeatCount` of 0 or below; springs with a stiffness or mass of 0. They trap when the animation is asked
 for a value; the memo lists them under "Not probed".
+
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/AnimationDriver.swift`:462: `View.scaleEffect` with a scale other than 1 applied over content under `View.blur(radius:opaque:)`: the pixels of the scaled blurred content.
