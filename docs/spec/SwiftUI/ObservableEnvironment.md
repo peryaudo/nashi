@@ -97,8 +97,8 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
 - U6. Several writes in one step give one more evaluation, also when a property ends at its old value (`counts_multiple_writes`).
 - U7. Writing an equal `Equatable` value or the same instance evaluates nothing, also with a custom `==`; a type that is not `Equatable`
   notifies on every write (`counts_equal_write`, `counts_custom_equal_write`). This agrees with D20.
-- U8. A parent evaluated again that puts the same instance in evaluates a view with an optional object property once more, on the first such
-  time only, whether it reads the object or not (`parent_reevaluation_same_instance`). A stored `@Bindable` property given the same object
+- U8. A parent evaluated again evaluates a child with an object property once more, on the first such time only: optional or not, whether
+  the child reads the object or not, and, for the optional form, also with no object in the environment (`parent_reevaluation_same_instance`). A stored `@Bindable` property given the same object
   is not evaluated again (`parent_reevaluation_bindable_property`).
 - U9. Another instance evaluates the readers again with the new one. A later change of the old one still evaluates an earlier reader once
   (`replace_instance`, `reference_property_change`). An instance that compares equal to the old one evaluates the reader once but the reader
@@ -114,12 +114,6 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
 - U15. `Bindable.id` is the object's `id`, also after the object changes it or `wrappedValue` is reassigned (`bindable_id`). `Bindable` is
   `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
 - U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
-
-## Awaiting a golden
-
-- U8: `parent_reevaluation_same_instance` now also counts, under the same re-evaluated parent, a read and an unread non-optional
-  property, and a read and an unread optional one with no object in the environment. Its earlier golden gives the U8 answer above;
-  the added children have no recorded value yet.
 
 ## Not probed
 

@@ -27,6 +27,10 @@ private extension EnvironmentValues {
     }
 }
 
+private func requiredObjectKeyPath<T: AnyObject & Observable>(_: T.Type) -> AnyKeyPath {
+    \EnvironmentValues[requiredObject: ObjectIndex<T>()]
+}
+
 private protocol OptionalObject {
     static var environmentKeyPath: AnyKeyPath { get }
 }
@@ -36,12 +40,17 @@ extension Optional: OptionalObject where Wrapped: AnyObject, Wrapped: Observable
 }
 
 extension EnvironmentStorage {
-    // A view with an optional object property is evaluated once more the first time its input
-    // is revisited, whether or not it reads the object.
+    // A view with an object property, optional or not, is evaluated once more the first time its
+    // input is revisited, whether or not it reads the object or one is there.
     @MainActor func refreshObjectReader(on node: ViewNode, slot: [Int]) {
-        guard let type = Value.self as? any OptionalObject.Type, type.environmentKeyPath == keyPath,
-              node.refreshedConstants.insert(slot).inserted else { return }
+        guard readsObject, node.refreshedConstants.insert(slot).inserted else { return }
         node.dirty = true
+    }
+
+    private var readsObject: Bool {
+        if let type = Value.self as? any OptionalObject.Type { return type.environmentKeyPath == keyPath }
+        if let type = Value.self as? any (AnyObject & Observable).Type { return requiredObjectKeyPath(type) == keyPath }
+        return false
     }
 }
 
