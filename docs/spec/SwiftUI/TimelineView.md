@@ -82,7 +82,8 @@ Each line names the public probe that records it.
 View:
 
 - O1 (U1). The view takes the size of fixed content and of flexible content. Two views in the closure stand one above the other,
-  8 points apart, centered, inside one box (`view_size_and_arrangement`).
+  8 points apart, centered, inside one box (`view_size_and_arrangement`). Inside an `HStack` they stand one above the other in the same way
+  (same probe).
 - O2 (U3). A write of state that the content reads runs the closure again with the date that was shown (`state_change_between_entries`).
 - O3 (U4). `@State` in the content survives the updates and its `onAppear` runs once (`content_state_survives_updates`).
 - O4 (U5). After removal the closure does not run and the iterator is not advanced (`removed_view_stops_iterating`). A view put
