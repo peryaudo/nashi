@@ -1,0 +1,165 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/TextContents
+
+Spec memo for what a `Text` can show besides a plain or looked-up string: a value with a format, a date with a style, an `AttributedString`, Markdown in a literal, a `Text` inside
+an interpolation and a sum of texts, with the styles of each part, for the locale of the session. Strings, keys, fonts, wrapping and sizes are in [Text](Text.md); Foundation's
+attributed strings in [AttributedString](../Foundation/AttributedString.md); what is left out in [the gaps file](../../known-gaps/SwiftUI/TextContents.md).
+
+The oracle has not run for this area. Everything under "Unspecified" is open.
+
+## Sources
+
+Read 2026-12-24, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`. S stands for
+`https://developer.apple.com/documentation/swiftui`, F for `https://developer.apple.com/documentation/foundation`, I for S/localizedstringkey/stringinterpolation. Each entry of
+`api-docs/SwiftUI.json` carries the page of its member.
+
+| Tag | Page |
+|---|---|
+| [Text] | S/text |
+| [key] | S/text/init(_:tablename:bundle:comment:) |
+| [attr] | S/text/init(_:) |
+| [fmt] [fmtA] | S/text/init(_:format:)-3mxzg, S/text/init(_:format:) |
+| [style] [DS] | S/text/init(_:style:), S/text/datestyle and the pages `date`, `time`, `relative`, `offset`, `timer` |
+| [plus] | S/text/+(_:_:) |
+| [color] | S/text/foregroundcolor(_:) |
+| [I.text] [I.attr] [I.sub] | I/appendinterpolation(_:)-4qyfo, -60fbr, -1sn9p |
+| [I.fmt] [I.fmtA] [I.date] | I/appendinterpolation(_:format:)-9rpuy, I/appendinterpolation(_:format:), I/appendinterpolation(_:style:) |
+| [scope] | F/attributescopes/swiftuiattributes and the pages of its attributes and keys |
+| [lookup] | F/attributedynamiclookup/subscript(dynamicmember:)-3q4ap |
+| [intent] | F/inlinepresentationintent |
+| [line] | S/text/linestyle, S/text/linestyle/pattern, S/text/linestyle/init(pattern:color:), S/text/linestyle/init(nsunderlinestyle:) |
+
+## Documented behavior
+
+### Formatted values
+
+- C1. `init(_:format:)` shows the string the format style makes of the value (iOS 15) [fmt]. With a style whose output is an `AttributedString` it shows that, with its attributes
+  (iOS 18) [fmtA]. A change of the value changes the string shown [fmt]. The value is `Equatable`.
+- C2. In an interpolation the same two forms append the formatted representation [I.fmt] [I.fmtA].
+
+### Dates
+
+- C3. `init(_:style:)` shows a date or time localized in the style (iOS 14) [style]; in an interpolation it appends the formatted date [I.date].
+- C4. The five styles and the pages' sample outputs: `date` a date with the month's name, day and year; `time` the time only; `relative` the distance from now in words, with two
+  units (hours and minutes, or years and months); `offset` a signed distance from now with one unit; `timer` a running count from now in clock form, with minutes and seconds,
+  or hours, minutes and seconds [DS]. The samples are one example each and give no rule for rounding, units or sign.
+- C5. In a widget, `relative`, `offset` and `timer` take all the width offered [style]. The page says this of widgets only.
+
+### Attributed strings
+
+- C6. `init(_:)` for an `AttributedString` shows its styled content. An attribute of the string wins over the same style set by a modifier of the text or of a view around it [attr] [Text].
+- C7. A modifier's style and the string's combine where possible: a run that is strongly emphasized inside red text is bold and red [attr].
+- C8. Of Foundation's attributes, `inlinePresentationIntent` (all values but `lineBreak` and `softBreak`), `writingDirection` and `link` are honored; the others are ignored [attr].
+  Strong emphasis shows as bold. The intents are emphasized, strongly emphasized, code, strikethrough, line break, soft break, inline HTML and block HTML [intent].
+- C9. A link is styled as a link, and a tap opens it, through the `openURL` action of the environment [attr].
+- C10. The SwiftUI attributes (`font`, `foregroundColor`, `backgroundColor`, `strikethroughStyle`, `underlineStyle`, `kern`, `tracking`, `baselineOffset`) win over the equal
+  attributes of other frameworks, UIKit's among them [attr] [scope]. The background color fills the area behind the run; kerning adjusts pairs and tracking spaces every character
+  [scope]. An underline or strikethrough style carries a pattern (solid, dot, dash, dash-dot, dash-dot-dot) and an optional color [line].
+- C11. `LineStyle.init(nsUnderlineStyle:)` is nil when the value holds a style `LineStyle` has not [line].
+
+### Markdown
+
+- C12. A localized string, or the key standing in for it, that holds Markdown is shown styled; a translation's Markdown is used in its language [key].
+- C13. Only inline styling: no line or soft breaks, no block or paragraph forms (lists, quotes, code blocks, tables), no images. White space is kept as by
+  `inlineOnlyPreservingWhitespace` [key]. The pages of `init(verbatim:)` and `init(_:)` for a `String` do not speak of Markdown ([Text](Text.md) D5).
+
+### Texts inside texts
+
+- C14. `Text("... \(text)")` looks up a key with `%@` at that place and puts the interpolated text there with its own styles [Text] [I.text]. The same holds for an
+  `AttributedString` and an `AttributedSubstring`, which keep their attributes where the translation puts them [I.attr] [I.sub].
+- C15. `a + b` is a `Text` with the contents of both, in that order; it is deprecated from iOS 26 in favor of interpolation, which lets a translation order the parts [plus].
+- C16. `foregroundColor(_:)` sets the color of the text; deprecated at 27.3 [color].
+
+## Declarations
+
+- The new members are in `Sources/SwiftUI/TextContents.swift` and trap.
+- `init(_:)` for `AttributedString` is disfavored on the target, so that a literal keeps going to the key initializer.
+- The pages show the styles as `static let`; the target declares computed ones. `DateStyle` has explicit requirement witnesses, as `LineStyle` has for equality and hashing.
+- The `Value` of each attribute key is taken from the pages' examples (`Font`, `Color`, `LineStyle`) and, for `kern`, `tracking` and `baselineOffset`, is assumed `CGFloat`.
+  The pages state no types. The `name` of each key is not documented and traps.
+- The attribute keys do not conform to the coding protocols the pages list (gaps file).
+- The types not transcribed whole, and the types nested in `Text`, are under areas that are not targets: `SwiftUI/TextType`, `SwiftUI/StringInterpolation`, `SwiftUI/AttributeScope`.
+- `underline`, `strikethrough` and `kerning` as modifiers of `Text` belong to `SwiftUI/TextModifiers`; a sum or an interpolation here has to keep what they set on a part.
+
+## How to observe
+
+- **Size.** As in [Text](Text.md), "How to observe": the test fonts by `Font.custom(_:fixedSize:)` and frames by `GeometryReader`. A string is learned by equal size with
+  `Text(verbatim:)` of each candidate in the same face, and candidates of different widths. LiberationSans has proportional digits and italic is not registered, so equal widths
+  can leave more than one candidate.
+- **The string itself.** Under an accessibility client the hosting view lists one element per text with its label
+  ([AccessibilityModifiers](AccessibilityModifiers.md), "Under an accessibility client"). This is the only public way to read the string, so record the label for every content of
+  this area, by the means of that area.
+- **Styles of parts.** Sizes separate bold, another font, kerning, tracking and baseline offset. Color, underline, strikethrough and background are seen only in pixels:
+  solid areas (a background color, a line of an underline) within PROMPT.md §7.6, "Single pixels in a line of an app"; no glyph pixel is sampled (§7.1).
+- **Locale.** Set `\.locale` explicitly, and record the session's time zone and calendar beside each date.
+- **Time.** Fixed dates for `date` and `time`. For the relative styles give a date at a stated distance from now, away from a unit boundary.
+
+## Unspecified: confirm with a probe
+
+Where a set of outputs follows no rule (the words of a date style per locale), the values probed are only samples of a domain that the probes do not record whole; the target
+takes the general forms from the locale data of ICU and Foundation, and the probes settle which form.
+
+### Formatted values
+
+- U1. The locale: with `\.locale` `de_DE` and a style that has no locale of its own (`.number`), is the output German or the session's; with a style that set `.locale(fr_FR)` under
+  `\.locale` `de_DE`, which of the two wins. Same for the time zone against `\.timeZone` and the calendar against `\.calendar`.
+- U2. `Text(value, format:)` against `Text(verbatim: format.format(value))` for `.number`, `.percent`, `.currency(code:)`, `.dateTime` and a list: equal size and label.
+- U3. Markdown characters in a formatted string (`**`): shown as they are, or styled.
+- U4. The `attributed` styles: which attributes of the output change the size (none expected for number and date fields).
+- U5. `"\(value, format:)"`: the key (`%@`), found by a table that maps `"n %@"` and `"n %lld"` to texts of different widths.
+- U6. `Text(a, format:) == Text(a, format:)`, and against the verbatim string.
+
+### Date styles
+
+- U7. `date` and `time` under `en_US`, `de_DE`, `ja_JP`: which form (long, medium, short), with or without a space before AM/PM, narrow no-break spaces included.
+- U8. `relative`: the units for distances of 5 s, 90 s, 2 h 23 min, 3 days, 13 months; past against future (a word or a sign, or none); two units or one; rounding or truncating.
+- U9. `offset`: the sign for past and future, the unit chosen, zero.
+- U10. `timer`: a date in the past against one in the future (counting up, down or absolute value); leading zeros; over 24 hours.
+- U11. Updates: after the clock advances 1 s and 61 s with no state change, whether the label of `relative`, `offset` and `timer` changes, how often, and whether any `body`
+  is evaluated again.
+- U12. Width: whether `relative`, `offset` and `timer` in an app take only their string's width or the width offered (C5), and whether their digits are monospaced.
+- U13. `"In \(date, style: .time)"`: the key, and the equality of `DateStyle` values.
+
+### Attributed strings
+
+- U14. `font` on one run against the text's `.font` and the environment's: which wins (C6 says the attribute), and whether a `bold()` or `fontWeight` of the text still reaches a run
+  that has a font of its own.
+- U15. Line height and baseline of a line with runs of two sizes, and with a `baselineOffset` above and below: height of the line, and `firstTextBaseline`.
+- U16. `kern` and `tracking` 2 on `n` characters: the added width is `n` or `n - 1` times 2; both set on one run; ligatures with each.
+- U17. `inlinePresentationIntent`: emphasized (italic face, or a slanted one for a custom family without italic), strongly emphasized in a family with and without a bold face,
+  code (which monospaced font, its size), inline HTML and block HTML (shown, hidden or source), line and soft break.
+- U18. A link's color with and without `tint`, its underline, and a tap on it: the call of `openURL` with the URL, and what a tap beside it does.
+- U19. UIKit attributes on a string shown by `Text` (`uiKit.foregroundColor`): honored when no SwiftUI one is set.
+- U20. A paragraph style or an alignment attribute: ignored or honored.
+- U21. `backgroundColor`: the area filled, by line height or glyph box, including across a wrap and trailing spaces.
+- U22. Underline and strikethrough: the line's y position and thickness, the color with `nil`, the patterns.
+- U23. The `name` of each SwiftUI key, seen in the string description of an attributed string; the types of the `Value`s (compile probes).
+- U24. An empty attributed string; one with line breaks; `==` of two texts of equal content and of different attributes.
+
+### Markdown
+
+- U25. In a literal: `**b**`, `_i_`, `***bi***`, `~~s~~`, `` `c` ``, `[t](url)`, a bare URL or e-mail address (made a link or not), an escaped `\*`, unmatched `**`, `# h`, `- item`,
+  `![i](url)`, `<b>x</b>`, entities such as `&amp;`: label and width, each against the candidates.
+- U26. An interpolated `String` holding Markdown inside a styled literal (`"**\(name)**"` with name `a_b_c` or `**x**`): the literal's styles apply around it, and whether the value's
+  own marks are shown as they are.
+- U27. A `String` variable and `verbatim:` with marks: shown as they are.
+- U28. Markdown characters that come from a number or a formatted value.
+- U29. A literal inside `Button`, `Label` and `navigationTitle`: styled or not.
+
+### Texts inside texts and sums
+
+- U30. Precedence in `"\(Text("a").bold()) b".font(...)`, and in `(a + b).bold().foregroundStyle(...)`: the part's own style or the whole's wins.
+- U31. The key of an interpolated `Text` and `AttributedString` (`%@`), a translation that moves it, repeats it or omits it; positional specifiers.
+- U32. An interpolated `Text` that is itself localized or holds an interpolation: looked up with which locale, table and bundle.
+- U33. A sum of 3 texts that wraps: line breaks across the boundary of parts, against one string; and whether kerning joins across parts.
+- U34. `a + b == c + d` for equal content, and for another grouping.
+
+### Accessibility
+
+- U35. The label of each content above: plain characters without marks; a sum or interpolation gives one element or several; a link gives one more element or a `link` trait.
+- U36. The label of a date style and of a number against the string shown (spoken forms such as "2 hours, 23 minutes" for a timer, or the same characters).
+- U37. The traits and label of a `Text` whose parts have different styles.
+
+## Not probed
+
+No public golden exists for this area yet.

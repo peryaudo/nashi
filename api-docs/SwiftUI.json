@@ -36269,7 +36269,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/text/linestyle",
       "area": "SwiftUI/TextType",
       "compileProbe": null,
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "Text.LineStyle.Pattern",
@@ -44364,6 +44364,1126 @@
       "url": "https://developer.apple.com/documentation/swiftui/appstorage",
       "area": "SwiftUI/AppStorage",
       "compileProbe": "SwiftUI/AppStorage/compile_conformances_AppStorage"
+    },
+    {
+      "name": "Text.init(_:format:)",
+      "kind": "init",
+      "declaration": "init<F>(_ input: F.FormatInput, format: F) where F : FormatStyle, F.FormatInput : Equatable, F.FormatOutput == String",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/init(_:format:)-3mxzg",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.init(_:format:)",
+      "kind": "init",
+      "declaration": "init<F>(_ input: F.FormatInput, format: F) where F : FormatStyle, F.FormatInput : Equatable, F.FormatOutput == AttributedString",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/init(_:format:)",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.init(_:style:)",
+      "kind": "init",
+      "declaration": "init(_ date: Date, style: Text.DateStyle)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/init(_:style:)",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ attributedContent: AttributedString)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/init(_:)",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: Text, rhs: Text) -> Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/text/+(_:_:)",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.foregroundColor(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func foregroundColor(_ color: Color?) -> Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/text/foregroundcolor(_:)",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "LocalizedStringKey.StringInterpolation.appendInterpolation(_:)",
+      "kind": "method",
+      "declaration": "mutating func appendInterpolation(_ text: Text)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:)-4qyfo",
+      "area": "SwiftUI/StringInterpolation"
+    },
+    {
+      "name": "LocalizedStringKey.StringInterpolation.appendInterpolation(_:)",
+      "kind": "method",
+      "declaration": "mutating func appendInterpolation(_ attributedString: AttributedString)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:)-60fbr",
+      "area": "SwiftUI/StringInterpolation"
+    },
+    {
+      "name": "LocalizedStringKey.StringInterpolation.appendInterpolation(_:)",
+      "kind": "method",
+      "declaration": "mutating func appendInterpolation(_ attributedSubstring: AttributedSubstring)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:)-1sn9p",
+      "area": "SwiftUI/StringInterpolation"
+    },
+    {
+      "name": "LocalizedStringKey.StringInterpolation.appendInterpolation(_:format:)",
+      "kind": "method",
+      "declaration": "mutating func appendInterpolation<F>(_ input: F.FormatInput, format: F) where F : FormatStyle, F.FormatInput : Equatable, F.FormatOutput == String",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:format:)-9rpuy",
+      "area": "SwiftUI/StringInterpolation"
+    },
+    {
+      "name": "LocalizedStringKey.StringInterpolation.appendInterpolation(_:format:)",
+      "kind": "method",
+      "declaration": "mutating func appendInterpolation<F>(_ input: F.FormatInput, format: F) where F : FormatStyle, F.FormatInput : Equatable, F.FormatOutput == AttributedString",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:format:)",
+      "area": "SwiftUI/StringInterpolation"
+    },
+    {
+      "name": "LocalizedStringKey.StringInterpolation.appendInterpolation(_:style:)",
+      "kind": "method",
+      "declaration": "mutating func appendInterpolation(_ date: Date, style: Text.DateStyle)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:style:)",
+      "area": "SwiftUI/StringInterpolation"
+    },
+    {
+      "name": "Text.DateStyle",
+      "kind": "struct",
+      "declaration": "struct DateStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle",
+      "area": "SwiftUI/TextType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "Text.DateStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Text.DateStyle : Equatable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.DateStyle:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Text.DateStyle : Decodable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.DateStyle:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Text.DateStyle : Encodable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.DateStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Text.DateStyle : Sendable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.DateStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Text.DateStyle : SendableMetatype",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.DateStyle.date",
+      "kind": "property",
+      "declaration": "static let date: Text.DateStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle/date",
+      "area": "SwiftUI/TextContents"
+    },
+    {
+      "name": "Text.DateStyle.time",
+      "kind": "property",
+      "declaration": "static let time: Text.DateStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle/time",
+      "area": "SwiftUI/TextContents"
+    },
+    {
+      "name": "Text.DateStyle.relative",
+      "kind": "property",
+      "declaration": "static let relative: Text.DateStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle/relative",
+      "area": "SwiftUI/TextContents"
+    },
+    {
+      "name": "Text.DateStyle.offset",
+      "kind": "property",
+      "declaration": "static let offset: Text.DateStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle/offset",
+      "area": "SwiftUI/TextContents"
+    },
+    {
+      "name": "Text.DateStyle.timer",
+      "kind": "property",
+      "declaration": "static let timer: Text.DateStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/datestyle/timer",
+      "area": "SwiftUI/TextContents"
+    },
+    {
+      "name": "Text.DateStyle.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Text.DateStyle, rhs: Text.DateStyle) -> Bool",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/TextContents",
+      "note": "The member has no page under the type; the page is that of the requirement it witnesses."
+    },
+    {
+      "name": "Text.DateStyle.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "SwiftUI/TextContents",
+      "note": "The member has no page under the type; the page is that of the requirement it witnesses."
+    },
+    {
+      "name": "Text.DateStyle.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "SwiftUI/TextContents",
+      "note": "The member has no page under the type; the page is that of the requirement it witnesses."
+    },
+    {
+      "name": "Text.LineStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Text.LineStyle : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.LineStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Text.LineStyle : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.LineStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Text.LineStyle : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.LineStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Text.LineStyle : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "Text.LineStyle.init(pattern:color:)",
+      "kind": "init",
+      "declaration": "init(pattern: Text.LineStyle.Pattern = .solid, color: Color? = nil)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/init(pattern:color:)",
+      "area": "SwiftUI/TextContents"
+    },
+    {
+      "name": "Text.LineStyle.init(nsUnderlineStyle:)",
+      "kind": "init",
+      "declaration": "init?(nsUnderlineStyle: NSUnderlineStyle)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/init(nsunderlinestyle:)",
+      "area": "SwiftUI/TextContents"
+    },
+    {
+      "name": "Text.LineStyle.single",
+      "kind": "property",
+      "declaration": "static let single: Text.LineStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/linestyle/single",
+      "area": "SwiftUI/TextContents"
+    },
+    {
+      "name": "Text.LineStyle.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Text.LineStyle, rhs: Text.LineStyle) -> Bool",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/TextContents",
+      "note": "The member has no page under the type; the page is that of the requirement it witnesses."
+    },
+    {
+      "name": "Text.LineStyle.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "SwiftUI/TextContents",
+      "note": "The member has no page under the type; the page is that of the requirement it witnesses."
+    },
+    {
+      "name": "AttributeScopes.swiftUI",
+      "kind": "property",
+      "declaration": "var swiftUI: AttributeScopes.SwiftUIAttributes.Type { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftui",
+      "area": "SwiftUI/TextContents"
+    },
+    {
+      "name": "AttributeDynamicLookup.subscript(dynamicMember:)",
+      "kind": "subscript",
+      "declaration": "subscript<T>(dynamicMember keyPath: KeyPath<AttributeScopes.SwiftUIAttributes, T>) -> T where T : AttributedStringKey { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributedynamiclookup/subscript(dynamicmember:)-3q4ap",
+      "area": "SwiftUI/TextContents"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes",
+      "kind": "struct",
+      "declaration": "struct SwiftUIAttributes",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes",
+      "area": "SwiftUI/AttributeScope",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes:AttributeScope",
+      "kind": "conformance",
+      "declaration": "extension AttributeScopes.SwiftUIAttributes : AttributeScope",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.font",
+      "kind": "property",
+      "declaration": "let font: AttributeScopes.SwiftUIAttributes.FontAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/font",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.FontAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum FontAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/fontattribute",
+      "area": "SwiftUI/AttributeScope",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.FontAttribute:AttributedStringKey",
+      "kind": "conformance",
+      "declaration": "extension AttributeScopes.SwiftUIAttributes.FontAttribute : AttributedStringKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/fontattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.foregroundColor",
+      "kind": "property",
+      "declaration": "let foregroundColor: AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/foregroundcolor",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum ForegroundColorAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/foregroundcolorattribute",
+      "area": "SwiftUI/AttributeScope",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute:AttributedStringKey",
+      "kind": "conformance",
+      "declaration": "extension AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute : AttributedStringKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/foregroundcolorattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.backgroundColor",
+      "kind": "property",
+      "declaration": "let backgroundColor: AttributeScopes.SwiftUIAttributes.BackgroundColorAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/backgroundcolor",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.BackgroundColorAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum BackgroundColorAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/backgroundcolorattribute",
+      "area": "SwiftUI/AttributeScope",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.BackgroundColorAttribute:AttributedStringKey",
+      "kind": "conformance",
+      "declaration": "extension AttributeScopes.SwiftUIAttributes.BackgroundColorAttribute : AttributedStringKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/backgroundcolorattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.strikethroughStyle",
+      "kind": "property",
+      "declaration": "let strikethroughStyle: AttributeScopes.SwiftUIAttributes.StrikethroughStyleAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/strikethroughstyle",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.StrikethroughStyleAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum StrikethroughStyleAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/strikethroughstyleattribute",
+      "area": "SwiftUI/AttributeScope",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.StrikethroughStyleAttribute:AttributedStringKey",
+      "kind": "conformance",
+      "declaration": "extension AttributeScopes.SwiftUIAttributes.StrikethroughStyleAttribute : AttributedStringKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/strikethroughstyleattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.underlineStyle",
+      "kind": "property",
+      "declaration": "let underlineStyle: AttributeScopes.SwiftUIAttributes.UnderlineStyleAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/underlinestyle",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.UnderlineStyleAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum UnderlineStyleAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/underlinestyleattribute",
+      "area": "SwiftUI/AttributeScope",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.UnderlineStyleAttribute:AttributedStringKey",
+      "kind": "conformance",
+      "declaration": "extension AttributeScopes.SwiftUIAttributes.UnderlineStyleAttribute : AttributedStringKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/underlinestyleattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.kern",
+      "kind": "property",
+      "declaration": "let kern: AttributeScopes.SwiftUIAttributes.KerningAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/kern",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.KerningAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum KerningAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/kerningattribute",
+      "area": "SwiftUI/AttributeScope",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.KerningAttribute:AttributedStringKey",
+      "kind": "conformance",
+      "declaration": "extension AttributeScopes.SwiftUIAttributes.KerningAttribute : AttributedStringKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/kerningattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.tracking",
+      "kind": "property",
+      "declaration": "let tracking: AttributeScopes.SwiftUIAttributes.TrackingAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/tracking",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.TrackingAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum TrackingAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/trackingattribute",
+      "area": "SwiftUI/AttributeScope",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.TrackingAttribute:AttributedStringKey",
+      "kind": "conformance",
+      "declaration": "extension AttributeScopes.SwiftUIAttributes.TrackingAttribute : AttributedStringKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/trackingattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.baselineOffset",
+      "kind": "property",
+      "declaration": "let baselineOffset: AttributeScopes.SwiftUIAttributes.BaselineOffsetAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/baselineoffset",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.BaselineOffsetAttribute",
+      "kind": "enum",
+      "declaration": "@frozen enum BaselineOffsetAttribute",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/baselineoffsetattribute",
+      "area": "SwiftUI/AttributeScope",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.BaselineOffsetAttribute:AttributedStringKey",
+      "kind": "conformance",
+      "declaration": "extension AttributeScopes.SwiftUIAttributes.BaselineOffsetAttribute : AttributedStringKey",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/baselineoffsetattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.foundation",
+      "kind": "property",
+      "declaration": "let foundation: AttributeScopes.FoundationAttributes",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/foundation",
+      "area": "SwiftUI/AttributeScope"
     }
   ]
 }
