@@ -24449,6 +24449,1305 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/aspectratio(_:contentmode:)-771ow",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
+    },
+    {
+      "name": "TimelineSchedule",
+      "kind": "protocol",
+      "declaration": "protocol TimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineSchedule.Entries",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Entries : Sequence where Self.Entries.Element == Date",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineSchedule.Mode",
+      "kind": "typealias",
+      "declaration": "typealias Mode = TimelineScheduleMode",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/mode",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineSchedule.entries(from:mode:)",
+      "kind": "method",
+      "declaration": "func entries(from startDate: Date, mode: Self.Mode) -> Self.Entries",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/entries(from:mode:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineSchedule.animation",
+      "kind": "property",
+      "declaration": "static var animation: AnimationTimelineSchedule { get }",
+      "where": "Self == AnimationTimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/animation",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineSchedule.animation(minimumInterval:paused:)",
+      "kind": "method",
+      "declaration": "static func animation(minimumInterval: Double? = nil, paused: Bool = false) -> AnimationTimelineSchedule",
+      "where": "Self == AnimationTimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/animation(minimuminterval:paused:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineSchedule.everyMinute",
+      "kind": "property",
+      "declaration": "static var everyMinute: EveryMinuteTimelineSchedule { get }",
+      "where": "Self == EveryMinuteTimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/everyminute",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineSchedule.periodic(from:by:)",
+      "kind": "method",
+      "declaration": "static func periodic(from startDate: Date, by interval: TimeInterval) -> PeriodicTimelineSchedule",
+      "where": "Self == PeriodicTimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/periodic(from:by:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineSchedule.explicit(_:)",
+      "kind": "method",
+      "declaration": "static func explicit<S>(_ dates: S) -> ExplicitTimelineSchedule<S> where Self == ExplicitTimelineSchedule<S>, S : Sequence, S.Element == Date",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedule/explicit(_:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineScheduleMode",
+      "kind": "enum",
+      "declaration": "enum TimelineScheduleMode",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineScheduleMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension TimelineScheduleMode : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineScheduleMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension TimelineScheduleMode : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineScheduleMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension TimelineScheduleMode : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineScheduleMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension TimelineScheduleMode : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineScheduleMode.normal",
+      "kind": "case",
+      "declaration": "case normal",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode/normal",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineScheduleMode.lowFrequency",
+      "kind": "case",
+      "declaration": "case lowFrequency",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineschedulemode/lowfrequency",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "AnimationTimelineSchedule",
+      "kind": "struct",
+      "declaration": "struct AnimationTimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "AnimationTimelineSchedule:TimelineSchedule",
+      "kind": "conformance",
+      "declaration": "extension AnimationTimelineSchedule : TimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "AnimationTimelineSchedule:Sendable",
+      "kind": "conformance",
+      "declaration": "extension AnimationTimelineSchedule : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "AnimationTimelineSchedule:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension AnimationTimelineSchedule : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule",
+      "kind": "struct",
+      "declaration": "struct EveryMinuteTimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule:TimelineSchedule",
+      "kind": "conformance",
+      "declaration": "extension EveryMinuteTimelineSchedule : TimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule:Sendable",
+      "kind": "conformance",
+      "declaration": "extension EveryMinuteTimelineSchedule : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension EveryMinuteTimelineSchedule : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule",
+      "kind": "struct",
+      "declaration": "struct PeriodicTimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule:TimelineSchedule",
+      "kind": "conformance",
+      "declaration": "extension PeriodicTimelineSchedule : TimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule:Sendable",
+      "kind": "conformance",
+      "declaration": "extension PeriodicTimelineSchedule : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension PeriodicTimelineSchedule : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "AnimationTimelineSchedule.init(minimumInterval:paused:)",
+      "kind": "init",
+      "declaration": "init(minimumInterval: Double? = nil, paused: Bool = false)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule/init(minimuminterval:paused:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "AnimationTimelineSchedule.entries(from:mode:)",
+      "kind": "method",
+      "declaration": "func entries(from start: Date, mode: TimelineScheduleMode) -> AnimationTimelineSchedule.Entries",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule/entries(from:mode:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "AnimationTimelineSchedule.Entries",
+      "kind": "struct",
+      "declaration": "struct Entries",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule/entries(from:mode:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null,
+      "note": "The type has no page; it is named by the declaration of entries(from:mode:) and is a sequence of dates by TimelineSchedule.Entries."
+    },
+    {
+      "name": "AnimationTimelineSchedule.Entries:Sequence",
+      "kind": "conformance",
+      "declaration": "extension AnimationTimelineSchedule.Entries : Sequence",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/animationtimelineschedule/entries(from:mode:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null,
+      "note": "The type has no page; it is named by the declaration of entries(from:mode:) and is a sequence of dates by TimelineSchedule.Entries."
+    },
+    {
+      "name": "AnimationTimelineSchedule.Entries.makeIterator()",
+      "kind": "method",
+      "declaration": "func makeIterator() -> AnyIterator<Date>",
+      "requirementOf": "Sequence",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/sequence/makeiterator()",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null,
+      "note": "Witness that Swift needs on the target; the iterator type is Nashi's choice, for no page names one."
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/init()",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule.entries(from:mode:)",
+      "kind": "method",
+      "declaration": "func entries(from startDate: Date, mode: TimelineScheduleMode) -> EveryMinuteTimelineSchedule.Entries",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries(from:mode:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule.init(from:by:)",
+      "kind": "init",
+      "declaration": "init(from startDate: Date, by interval: TimeInterval)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/init(from:by:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule.entries(from:mode:)",
+      "kind": "method",
+      "declaration": "func entries(from startDate: Date, mode: TimelineScheduleMode) -> PeriodicTimelineSchedule.Entries",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries(from:mode:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule.Entries",
+      "kind": "struct",
+      "declaration": "struct Entries",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule.Entries:Sequence",
+      "kind": "conformance",
+      "declaration": "extension EveryMinuteTimelineSchedule.Entries : Sequence",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule.Entries:IteratorProtocol",
+      "kind": "conformance",
+      "declaration": "extension EveryMinuteTimelineSchedule.Entries : IteratorProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule.Entries:Sendable",
+      "kind": "conformance",
+      "declaration": "extension EveryMinuteTimelineSchedule.Entries : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule.Entries:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension EveryMinuteTimelineSchedule.Entries : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/everyminutetimelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "EveryMinuteTimelineSchedule.Entries.next()",
+      "kind": "method",
+      "declaration": "mutating func next() -> Date?",
+      "requirementOf": "IteratorProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/iteratorprotocol/next()",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule.Entries",
+      "kind": "struct",
+      "declaration": "struct Entries",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule.Entries:Sequence",
+      "kind": "conformance",
+      "declaration": "extension PeriodicTimelineSchedule.Entries : Sequence",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule.Entries:IteratorProtocol",
+      "kind": "conformance",
+      "declaration": "extension PeriodicTimelineSchedule.Entries : IteratorProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule.Entries:Sendable",
+      "kind": "conformance",
+      "declaration": "extension PeriodicTimelineSchedule.Entries : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule.Entries:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension PeriodicTimelineSchedule.Entries : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/periodictimelineschedule/entries",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "PeriodicTimelineSchedule.Entries.next()",
+      "kind": "method",
+      "declaration": "mutating func next() -> Date?",
+      "requirementOf": "IteratorProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/iteratorprotocol/next()",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "ExplicitTimelineSchedule",
+      "kind": "struct",
+      "declaration": "struct ExplicitTimelineSchedule<Entries> where Entries : Sequence, Entries.Element == Date",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/explicittimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "ExplicitTimelineSchedule:TimelineSchedule",
+      "kind": "conformance",
+      "declaration": "extension ExplicitTimelineSchedule : TimelineSchedule",
+      "where": "Entries : Sequence, Entries.Element == Date",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/explicittimelineschedule",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "ExplicitTimelineSchedule.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ dates: Entries)",
+      "where": "Entries : Sequence, Entries.Element == Date",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/explicittimelineschedule/init(_:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "ExplicitTimelineSchedule.entries(from:mode:)",
+      "kind": "method",
+      "declaration": "func entries(from startDate: Date, mode: TimelineScheduleMode) -> Entries",
+      "where": "Entries : Sequence, Entries.Element == Date",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/explicittimelineschedule/entries(from:mode:)",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView",
+      "kind": "struct",
+      "declaration": "struct TimelineView<Schedule, Content> where Schedule : TimelineSchedule",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView:View",
+      "kind": "conformance",
+      "declaration": "extension TimelineView : View",
+      "where": "Schedule : TimelineSchedule, Content : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.init(_:content:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ schedule: Schedule, @ContentBuilder content: @escaping (TimelineViewDefaultContext) -> Content)",
+      "where": "Schedule : TimelineSchedule, Content : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/init(_:content:)-1mlmj",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null,
+      "note": "The page writes ContentBuilder; the target writes ViewBuilder."
+    },
+    {
+      "name": "TimelineView.init(_:content:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ schedule: Schedule, @ContentBuilder content: @escaping (TimelineView<Schedule, Content>.Context) -> Content)",
+      "where": "Schedule : TimelineSchedule, Content : View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/init(_:content:)-67h35",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null,
+      "note": "Listed as deprecated; the page gives no version. The page writes ContentBuilder; the target writes ViewBuilder."
+    },
+    {
+      "name": "TimelineView.body",
+      "kind": "property",
+      "declaration": "var body: Never { get }",
+      "where": "Schedule : TimelineSchedule, Content : View",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null,
+      "note": "Witness of View.body, which Swift needs public on the target; Body is not documented and is to be recorded by the compile probe."
+    },
+    {
+      "name": "TimelineViewDefaultContext",
+      "kind": "typealias",
+      "declaration": "typealias TimelineViewDefaultContext = TimelineView<EveryMinuteTimelineSchedule, Never>.Context",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineviewdefaultcontext",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context",
+      "kind": "struct",
+      "declaration": "struct Context",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.date",
+      "kind": "property",
+      "declaration": "let date: Date",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/date",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.cadence",
+      "kind": "property",
+      "declaration": "let cadence: TimelineView<Schedule, Content>.Context.Cadence",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.property",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.Cadence",
+      "kind": "enum",
+      "declaration": "enum Cadence",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.Cadence:Comparable",
+      "kind": "conformance",
+      "declaration": "extension TimelineView.Context.Cadence : Comparable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.Cadence:Equatable",
+      "kind": "conformance",
+      "declaration": "extension TimelineView.Context.Cadence : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.Cadence:Hashable",
+      "kind": "conformance",
+      "declaration": "extension TimelineView.Context.Cadence : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.Cadence:Sendable",
+      "kind": "conformance",
+      "declaration": "extension TimelineView.Context.Cadence : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.Cadence:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension TimelineView.Context.Cadence : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.Cadence.live",
+      "kind": "case",
+      "declaration": "case live",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum/live",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.Cadence.seconds",
+      "kind": "case",
+      "declaration": "case seconds",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum/seconds",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
+    },
+    {
+      "name": "TimelineView.Context.Cadence.minutes",
+      "kind": "case",
+      "declaration": "case minutes",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum/minutes",
+      "area": "SwiftUI/TimelineView",
+      "compileProbe": null
     }
   ]
 }
