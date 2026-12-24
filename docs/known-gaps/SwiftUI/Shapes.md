@@ -17,8 +17,8 @@ https://developer.apple.com/documentation/swiftui/shape.
 ## Not named by the goal
 
 - `Path`: building by `addLines(_:)`, `addCurve`, `addQuadCurve`, `addArc`, `addRelativeArc`, `addEllipse`, `addRects`, `addPath`; `addRoundedRect` with uneven corners
-  (`RectangleCornerRadii`); `init(ellipseIn:)` and the `init(roundedRect:...)` forms other than `init(roundedRect:cornerSize:style:)`; `applying(_:)`, `offsetBy(dx:dy:)`, `strokedPath(_:)`; `normalized(eoFill:)` and the set operations.
-- `Shape`: `sizeThatFits(_:)` as a requirement, with `ProposedViewSize`; `role`, `layoutDirectionBehavior`; `fill(style:)`, and `fill(_:style:)` of iOS 17.0; `stroke(_:lineWidth:)`, `stroke(lineWidth:)`, `stroke(style:)` and the forms
+  (`RectangleCornerRadii`); the `init(roundedRect:...)` forms other than `init(roundedRect:cornerSize:style:)`; `applying(_:)`, `offsetBy(dx:dy:)`, `strokedPath(_:)`; `normalized(eoFill:)` and the set operations.
+- `Shape`: `sizeThatFits(_:)` as a requirement, with `ProposedViewSize`; `role`, `layoutDirectionBehavior`; `fill(_:style:)` of iOS 17.0; `stroke(lineWidth:)` and the stroke forms
   with `antialiased`; `size`, `scale`, `rotation`, `offset`, `transform` and their types; the set operations. A shape of the app that implements one of the requirements compiles on the target, but its implementation is not called.
 - `InsettableShape.strokeBorder` in its four forms.
 - `Animatable.animatableData`, its associated type, `VectorArithmetic`, `AnimatablePair` and the `Animatable()` macro; `RoundedRectangle.animatableData`. Nothing of a shape is animated.
