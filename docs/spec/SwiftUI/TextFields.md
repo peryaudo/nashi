@@ -119,7 +119,8 @@ Layout and drawing:
 - A field that holds text is its line and 5/3 points high, up to a pixel: 18.667 in the 17 point test face. One that
   never held text nor had the focus takes the system font's line for that (22), or its placeholder's line if higher,
   and is 18.667 once it had the focus (`layout_widths`, `keyboard_safe_area_under_field`). A secure field is its line,
-  with no points added (17; `placeholder_secure`, `style_secure_fields`).
+  with no points added (17; `placeholder_secure`, `style_secure_fields`). In the default system font it is 21 with a
+  placeholder, 20.333 with text, and 34 when `roundedBorder` either way (`field_system_font`).
 - A placeholder in the system font takes its line rounded up to a whole point: an empty field in a 34 point system
   font is 41 high. One in a registered face takes it up to a pixel (`field_system_font`,
   `placeholder_styled_prompt`).
@@ -191,7 +192,7 @@ Accessibility:
 - Whether the return key keeps the focus, and what it runs: the app recording of `Tests/TextFieldsApp` shows both.
 - A secure field with text under a client (the same recording).
 - A field's size under a `nil` width proposal (`fixedSize`, which the target lacks).
-- A secure field in the default system font, and a rounded field whose placeholder is in a registered face.
+- A rounded field whose placeholder is in a registered face.
 - A field in a `Form`, and a vertical field under `lineLimit`.
 
 `field_system_font` also asks for a `SecureField`'s height in the default font, empty and holding text, unstyled and
