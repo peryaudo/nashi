@@ -15,6 +15,8 @@ import unittest
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / "harness"))
+from hang_limit import HANG_LIMIT
 COMMAND = "python3 harness/tests/test_long_run.py"
 CASE = "test_a (__main__.Example.test_a)"
 OTHER = "test_b (__main__.Example.test_b)"
@@ -195,7 +197,7 @@ class FlakyCheckTest(unittest.TestCase):
         for name, body in files.items():
             (directory / "Tests/NashiBuildTests" / name).write_text("import os, signal, unittest\n" + body)
         done = subprocess.run([sys.executable, "-B", RUNNER, *args], cwd=directory,
-                              capture_output=True, text=True, timeout=60)
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
         verdict = [line for line in done.stderr.splitlines() if line.startswith("nashi-python-tests: ")]
         return done.returncode, verdict
 
@@ -259,7 +261,7 @@ class FlakyCheckTest(unittest.TestCase):
                               f"print({said!r}, end='')\nsys.exit({status})\n")
             script.chmod(0o755)
         done = subprocess.run([sys.executable, "-I", "-S", "-B", "harness/check_worker.py", "item"], cwd=self.root,
-                              input=json.dumps({command: request}), capture_output=True, text=True, timeout=60)
+                              input=json.dumps({command: request}), capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual((done.returncode, done.stderr), (0, ""))
         answer = json.loads(done.stdout)
         self.assertTrue(log.exists(), answer)

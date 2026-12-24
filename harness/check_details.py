@@ -40,7 +40,8 @@ PYTHON_ID = re.compile(r"(\w+) \((test_\w+\.\w+\.\1)\)")
 PYTHON_FAILED = "nashi-python-tests: failed "
 PYTHON_COMPLETE = re.compile(r"nashi-python-tests: complete: ([1-9][0-9]*) failed, each named$")
 PYTHON_ACCOUNT = f"check-suites: python tests account for {PYTHON_SWIFT_CASE}"
-CHECK_SUITES = "conformance/ProbeKit/check-suites "
+# The command that runs the suites, not the tool's own `--self-test`.
+CHECK_SUITES = re.compile(r"conformance/ProbeKit/check-suites(?: [A-Za-z_]\w*)+")
 CASES = [
     re.compile(r"FAIL regression ([A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_][A-Za-z0-9_.-]*)$"),
     UNITTEST,
@@ -283,7 +284,7 @@ def details(command, lines, preland):
                 and not line.startswith(("thirdparty-similarity: code of another project belongs in ",
                                          "harness/limited: "))
                 and not re.match(r"(?:hook-test: \d+ cases, \d+ failures$|holdout-names-check: \d+ of the \d+ files )", line)}
-    if command.startswith(CHECK_SUITES) and PYTHON_ACCOUNT in lines:
+    if CHECK_SUITES.fullmatch(command) and PYTHON_ACCOUNT in lines:
         # check-suites listed every case; the log it shows also names the Swift case they explain.
         lines = [line for line in lines if line.startswith("check-suites: ")]
     names = set()

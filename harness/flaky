@@ -36,7 +36,7 @@ def blob(tip, path):
 
 def test_scope(command, case):
     args = shlex.split(command)
-    if command.startswith(CHECK_SUITES) and (python := PYTHON_ID.fullmatch(case)):
+    if CHECK_SUITES.fullmatch(command) and (python := PYTHON_ID.fullmatch(case)):
         # The Python tests build and run apps with what these paths hold.
         return python[2].split(".")[-2], ["Tests/NashiBuildTests", "Sources", "ThirdParty", "toolchain",
                                           "tools", "nashi", "Package.swift"]
@@ -153,7 +153,7 @@ def sync(tip, raw_list, entries, commands, observations, deferred, seen):
     for (command, case), rows in sorted(evidence.items()):
         # The case that runs the Python tests is never listed, nor what stands in for a module or class.
         if (command not in commands or (command, case) in existing or SWIFT_CASE.fullmatch(case)
-                or command.startswith(CHECK_SUITES) and " (" in case and not PYTHON_ID.fullmatch(case)):
+                or CHECK_SUITES.fullmatch(command) and " (" in case and not PYTHON_ID.fullmatch(case)):
             continue
         recent = [row for row in rows if now - WINDOW <= row["time_ns"] <= now]
         if len(recent) < 2:

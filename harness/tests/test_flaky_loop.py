@@ -275,6 +275,13 @@ class FlakySyncTest(dispatch_tests.Scratch):
         self.assertEqual(self.sync(), [])
         self.assertEqual(self.git("rev-parse", "HEAD").strip(), self.tip)
 
+    def test_a_self_test_case_of_check_suites_is_still_listed(self):
+        command, case = "conformance/ProbeKit/check-suites --self-test", "test_x (__main__.SelfTest.test_x)"
+        for item in (dispatch_tests.ITEM, "Foundation/Other"):
+            self.observe(item, case, command=command)
+        self.assertEqual(self.sync(), [dict(repair="harness/flaky-check-suites",
+                                            tests=[dict(command=command, case=case)])])
+
     def land_python_repair(self, during=None):
         """Starts the queued repair, lets `during` move main, lands it and closes its line."""
         worktree = subprocess.run(["harness/item", "start", PY_REPAIR], cwd=self.root, check=True,

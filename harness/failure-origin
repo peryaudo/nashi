@@ -200,7 +200,7 @@ def classify(item):
     for command, lines in commands.items():
         # The Python tests that failed run by themselves, on trees that have their runner. One that
         # was called varying last time runs with the whole command, as a probe's area does.
-        if command.startswith(CHECK_SUITES) and previous is not None and all(
+        if CHECK_SUITES.fullmatch(command) and previous is not None and all(
                 (tree / PYTHON_RUNNER).is_file() for tree in (wt, ROOT)):
             units_of = signature["failure_units"]({command: lines}, False, held)
             alone = sorted(match[2] for unit in units_of

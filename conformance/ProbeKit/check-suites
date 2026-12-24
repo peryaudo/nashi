@@ -55,7 +55,7 @@ import unittest.mock
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(ROOT, "harness"))
-from check_details import (CHECK_SUITES, details, PYTHON_ACCOUNT, PYTHON_COMPLETE, PYTHON_FAILED,
+from check_details import (details, PYTHON_ACCOUNT, PYTHON_COMPLETE, PYTHON_FAILED,
                            PYTHON_ID, PYTHON_SWIFT_CASE, XCTEST)
 
 GATEWAY = os.path.join(ROOT, "tools", "build")
@@ -411,7 +411,7 @@ class SelfTest(unittest.TestCase):
 
     def units(self, text):
         said, shown = self.failed_run(text)
-        return details(CHECK_SUITES + "RegistryTests", said + shown.split("\n"), False)
+        return details("conformance/ProbeKit/check-suites RegistryTests", said + shown.split("\n"), False)
 
     def test_named_python_failures_stand_for_their_swift_case(self):
         text = self.python_log((self.CASE, self.OTHER))
