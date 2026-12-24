@@ -2863,6 +2863,68 @@ precondition(germanSize.width > englishSize.width)
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_swiftui_tab_view_taps_and_accessibility(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-tab-view-") as scratch:
+            executable = Path(scratch) / "tab-view"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITabView.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def nodes(node):
+                yield node
+                for child in node["children"]:
+                    yield from nodes(child)
+
+            # Each item of the bar as (label, value, traits, frame's x), and the strings of the labels.
+            def read():
+                found = list(nodes(json.loads(command("tree"))))
+                # The item views are the elements of a private class; the rest are labels.
+                items = [node["accessibility"] for node in found
+                         if node.get("accessibility") and node["class"] == "<private>"]
+                texts = [node["text"]["string"] for node in found if node.get("text")]
+                return [(item["label"], item["value"], item["traits"], item["frame"][0]) for item in items], texts
+
+            button, selected = 1, 1 | 8
+            command("install", "tab-view", executable)
+            session = command("run", "tab-view").strip()
+            latest = Path(scratch) / ".nashi/sessions" / session
+            pid = int((latest / "pid").read_text())
+
+            def events():
+                return [line for line in (latest / "output.log").read_text().splitlines() if line.startswith("tab ")]
+
+            try:
+                time.sleep(2)
+                command("tree", "--bring-client")
+                items, texts = read()
+                self.assertEqual([item[:3] for item in items], [("One", None, selected), ("Two", "3", button)])
+                self.assertLess(items[0][3], items[1][3])
+                self.assertIn("Harbour", texts)
+                command("tap", "244,822")
+                items, texts = read()
+                self.assertEqual([item[:3] for item in items], [("One", None, button), ("Two", "3", selected)])
+                self.assertNotIn("Harbour", texts)
+                self.assertEqual(events(), ["tab appear one", "tab write 2", "tab appear two", "tab disappear one"])
+                command("tap", "158,822")
+                items, texts = read()
+                self.assertIn("Harbour", texts)
+                self.assertEqual(events()[4:], ["tab write 1", "tab appear one", "tab disappear two"])
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:
             executable = Path(scratch) / "shape-drawing"

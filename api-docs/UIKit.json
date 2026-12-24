@@ -65155,6 +65155,23 @@
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
       "area": "UIKit/SymbolLookup",
       "compileProbe": "UIKit/SymbolLookup/compile_conformances_UIImage_Configuration"
+    },
+    {
+      "name": "UIView.accessibilityActivate()",
+      "kind": "method",
+      "declaration": "@MainActor func accessibilityActivate() -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityactivate()",
+      "area": "UIKit/AccessibilityBasics",
+      "compileProbe": "SwiftUI/TabView/activate_second_item",
+      "note": "Documented on NSObject; declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1. The page does not say what a view that activates nothing returns; the target returns false."
     }
   ]
 }

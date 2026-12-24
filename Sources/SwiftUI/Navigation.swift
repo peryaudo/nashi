@@ -631,7 +631,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         return ViewLayout(count: 1, sizing: { offer in
             CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height))
         }, draw: { rect, _ in
-            let safe = engine.detachedSheetInsets ?? engine.host?.safeAreaInsets ?? .zero
+            let safe = engine.detachedSheetInsets ?? engine.tabInsets ?? engine.host?.safeAreaInsets ?? .zero
             let hostFrame = engine.host.map { $0.convert($0.bounds, to: $0.window) } ?? rect
             let safeTop = hostFrame.minY + safe.top
             let safeBottom = hostFrame.maxY - safe.bottom

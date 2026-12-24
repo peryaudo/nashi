@@ -17582,7 +17582,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabview",
       "area": "SwiftUI/TabView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TabView/compile_tab_view_forms",
       "membersTranscribed": true
     },
     {
@@ -17601,7 +17601,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabview",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_view_forms"
     },
     {
       "name": "Tab",
@@ -17619,7 +17619,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab",
       "area": "SwiftUI/TabView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers",
       "membersTranscribed": true
     },
     {
@@ -17638,7 +17638,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab:Escapable",
@@ -17656,7 +17656,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab:TabContent",
@@ -17675,7 +17675,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "TabContent",
@@ -17693,7 +17693,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent",
       "area": "SwiftUI/TabView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers",
       "membersTranscribed": true
     },
     {
@@ -17712,7 +17712,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder",
       "area": "SwiftUI/TabView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs",
       "membersTranscribed": true
     },
     {
@@ -17731,7 +17731,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/content",
       "area": "SwiftUI/TabView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs",
       "membersTranscribed": true
     },
     {
@@ -17750,7 +17750,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/content",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "DefaultTabLabel",
@@ -17768,7 +17768,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/defaulttablabel",
       "area": "SwiftUI/TabView",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers",
       "membersTranscribed": true
     },
     {
@@ -17787,7 +17787,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/defaulttablabel",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "TabRole",
@@ -17804,7 +17804,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabrole",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabRole",
       "compileProbe": null,
       "membersTranscribed": true
     },
@@ -17823,7 +17823,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabrole",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabRole",
       "compileProbe": null
     },
     {
@@ -17841,7 +17841,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabrole",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabRole",
       "compileProbe": null
     },
     {
@@ -17859,7 +17859,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabrole",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabRole",
       "compileProbe": null
     },
     {
@@ -17877,7 +17877,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabrole",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabRole",
       "compileProbe": null
     },
     {
@@ -17896,7 +17896,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:content:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:image:content:)",
@@ -17914,7 +17914,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:content:)-28a4j",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:image:content:)",
@@ -17931,7 +17931,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:content:)-4hyre",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -17949,7 +17949,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:role:content:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -17967,7 +17967,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:role:content:)-4b43e",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -17985,7 +17985,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:role:content:)-76tyh",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18004,7 +18004,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:content:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:image:value:content:)",
@@ -18022,7 +18022,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:content:)-2x9d8",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:image:value:content:)",
@@ -18039,7 +18039,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:content:)-30n6g",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18058,7 +18058,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:content:)-8l46r",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:image:value:content:)",
@@ -18076,7 +18076,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:content:)-950wp",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:image:value:content:)",
@@ -18093,7 +18093,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:content:)-9unfm",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18111,7 +18111,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:role:content:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18129,7 +18129,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:role:content:)-2ch1l",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18147,7 +18147,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:role:content:)-3ad9g",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18165,7 +18165,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:role:content:)-3b9rd",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18183,7 +18183,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:role:content:)-7jp42",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18201,7 +18201,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:image:value:role:content:)-8jkvg",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18220,7 +18220,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:content:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:systemImage:content:)",
@@ -18237,7 +18237,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:content:)-4n3rq",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18256,7 +18256,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:content:)-8l7aa",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:systemImage:role:content:)",
@@ -18273,7 +18273,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:role:content:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18291,7 +18291,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:role:content:)-17lse",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18309,7 +18309,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:role:content:)-h8w8",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18328,7 +18328,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:content:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:systemImage:value:content:)",
@@ -18346,7 +18346,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:content:)-1htrj",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:systemImage:value:content:)",
@@ -18364,7 +18364,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:content:)-53v8d",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:systemImage:value:content:)",
@@ -18382,7 +18382,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:content:)-7ight",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(_:systemImage:value:content:)",
@@ -18399,7 +18399,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:content:)-7nj54",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18417,7 +18417,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:content:)-9ucxu",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18435,7 +18435,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:role:content:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18453,7 +18453,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:role:content:)-1h38b",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18471,7 +18471,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:role:content:)-4u8iy",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18489,7 +18489,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:role:content:)-7yc1i",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18507,7 +18507,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:role:content:)-8r8ug",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18525,7 +18525,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(_:systemimage:value:role:content:)-98x4m",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18544,7 +18544,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(content:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(content:label:)",
@@ -18562,7 +18562,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(content:label:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(role:content:)",
@@ -18579,7 +18579,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(role:content:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18597,7 +18597,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(role:content:label:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18616,7 +18616,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(value:content:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(value:content:)",
@@ -18634,7 +18634,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(value:content:)-2u67m",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(value:content:label:)",
@@ -18652,7 +18652,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(value:content:label:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(value:content:label:)",
@@ -18670,7 +18670,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(value:content:label:)-5gg4x",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "Tab.init(value:role:content:)",
@@ -18687,7 +18687,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(value:role:content:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18705,7 +18705,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(value:role:content:)-5jsgo",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18723,7 +18723,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(value:role:content:label:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18741,7 +18741,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tab/init(value:role:content:label:)-100e4",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/Tab",
       "compileProbe": null
     },
     {
@@ -18759,7 +18759,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityhint(_:isenabled:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18777,7 +18777,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityhint(_:isenabled:)-2c9d",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18795,7 +18795,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityhint(_:isenabled:)-2crf6",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18813,7 +18813,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityhint(_:isenabled:)-5vwwi",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18831,7 +18831,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityidentifier(_:isenabled:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18849,7 +18849,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityinputlabels(_:isenabled:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18867,7 +18867,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityinputlabels(_:isenabled:)-3mu1u",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18885,7 +18885,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityinputlabels(_:isenabled:)-9805n",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18903,7 +18903,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilitylabel(_:isenabled:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18921,7 +18921,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilitylabel(_:isenabled:)-5l7it",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18939,7 +18939,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilitylabel(_:isenabled:)-6mohx",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18957,7 +18957,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilitylabel(_:isenabled:)-8jj99",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18975,7 +18975,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityvalue(_:isenabled:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -18993,7 +18993,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityvalue(_:isenabled:)-1uauh",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19011,7 +19011,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityvalue(_:isenabled:)-4n9c0",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19029,7 +19029,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/accessibilityvalue(_:isenabled:)-8movi",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19045,7 +19045,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/badge(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19062,7 +19062,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/badge(_:)-4ne05",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_badges"
     },
     {
       "name": "TabContent.badge(_:)",
@@ -19078,7 +19078,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/badge(_:)-66pvf",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_badges"
     },
     {
       "name": "TabContent.badge(_:)",
@@ -19094,7 +19094,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/badge(_:)-7ggm4",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_badges"
     },
     {
       "name": "TabContent.badge(_:)",
@@ -19110,7 +19110,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/badge(_:)-8bxge",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_badges"
     },
     {
       "name": "TabContent.Body",
@@ -19128,7 +19128,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/body-swift.associatedtype",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "TabContent.body",
@@ -19146,7 +19146,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/body-swift.property",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "TabContent.contextMenu(menuItems:)",
@@ -19161,7 +19161,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/contextmenu(menuitems:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19177,7 +19177,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/customizationbehavior(_:for:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19195,7 +19195,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/customizationid(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19213,7 +19213,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/defaultsectionexpansion(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19229,7 +19229,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/defaultvisibility(_:for:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19246,7 +19246,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/disabled(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19262,7 +19262,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/draggable(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19278,7 +19278,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/dropdestination(for:action:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19296,7 +19296,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/help(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19314,7 +19314,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/help(_:)-4khr5",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19332,7 +19332,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/help(_:)-68bf8",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19350,7 +19350,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/help(_:)-8vxvw",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19366,7 +19366,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/hidden(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19382,7 +19382,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/popover(ispresented:attachmentanchor:arrowedge:content:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19398,7 +19398,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/popover(item:attachmentanchor:arrowedge:content:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19415,7 +19415,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/sectionactions(content:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19433,7 +19433,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/springloadingbehavior(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19449,7 +19449,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/swipeactions(edge:allowsfullswipe:content:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19467,7 +19467,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/tabplacement(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContent",
       "compileProbe": null
     },
     {
@@ -19486,7 +19486,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontent/tabvalue",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers"
     },
     {
       "name": "TabContentBuilder.buildBlock(_:)",
@@ -19504,7 +19504,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildblock(_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildBlock(_:_:)",
@@ -19522,7 +19522,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildblock(_:_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildBlock(_:_:_:)",
@@ -19540,7 +19540,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildblock(_:_:_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildBlock(_:_:_:_:)",
@@ -19558,7 +19558,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildblock(_:_:_:_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildBlock(_:_:_:_:_:)",
@@ -19576,7 +19576,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildblock(_:_:_:_:_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildBlock(_:_:_:_:_:_:)",
@@ -19594,7 +19594,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildblock(_:_:_:_:_:_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildBlock(_:_:_:_:_:_:_:)",
@@ -19612,7 +19612,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildblock(_:_:_:_:_:_:_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildBlock(_:_:_:_:_:_:_:_:)",
@@ -19630,7 +19630,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildblock(_:_:_:_:_:_:_:_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildBlock(_:_:_:_:_:_:_:_:_:)",
@@ -19648,7 +19648,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildblock(_:_:_:_:_:_:_:_:_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildBlock(_:_:_:_:_:_:_:_:_:_:)",
@@ -19666,7 +19666,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildblock(_:_:_:_:_:_:_:_:_:_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildEither(first:)",
@@ -19683,7 +19683,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildeither(first:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContentBuilder",
       "compileProbe": null
     },
     {
@@ -19701,7 +19701,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildeither(second:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContentBuilder",
       "compileProbe": null
     },
     {
@@ -19720,7 +19720,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildexpression(_:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_builder_ten_tabs"
     },
     {
       "name": "TabContentBuilder.buildIf(_:)",
@@ -19737,7 +19737,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildif(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContentBuilder",
       "compileProbe": null
     },
     {
@@ -19755,7 +19755,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabcontentbuilder/buildlimitedavailability(_:)",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabContentBuilder",
       "compileProbe": null
     },
     {
@@ -19773,7 +19773,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabrole/prominent",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabRole",
       "compileProbe": null
     },
     {
@@ -19791,7 +19791,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabrole/search",
-      "area": "SwiftUI/TabView",
+      "area": "SwiftUI/TabRole",
       "compileProbe": null
     },
     {
@@ -19810,7 +19810,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabview/init(content:)-87czk",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_view_forms"
     },
     {
       "name": "TabView.init(selection:content:)",
@@ -19828,7 +19828,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabview/init(selection:content:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_view_forms"
     },
     {
       "name": "TabView.init(selection:content:)",
@@ -19854,7 +19854,7 @@
       },
       "url": "https://developer.apple.com/documentation/swiftui/tabview/init(selection:content:)-2f8u8",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_view_forms"
     },
     {
       "name": "View.tabItem(_:)",
@@ -19880,7 +19880,7 @@
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/tabitem(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_view_item_members"
     },
     {
       "name": "View.badge(_:)",
@@ -19912,7 +19912,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/badge(_:)-6k2u9",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_view_item_members"
     },
     {
       "name": "View.badge(_:)",
@@ -19928,7 +19928,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/badge(_:)-6x46k",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_view_item_members"
     },
     {
       "name": "View.badge(_:)",
@@ -19944,7 +19944,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/badge(_:)-84e43",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_view_item_members"
     },
     {
       "name": "View.badge(_:)",
@@ -19960,7 +19960,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/badge(_:)-8adyq",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_view_item_members"
     },
     {
       "name": "TabView.init(content:)",
@@ -19979,7 +19979,107 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/tabview/init(content:)",
       "area": "SwiftUI/TabView",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/TabView/compile_tab_view_forms"
+    },
+    {
+      "name": "TabView.Body",
+      "kind": "associatedtype",
+      "declaration": "typealias Body = Never",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-swift.associatedtype",
+      "area": "SwiftUI/TabView",
+      "compileProbe": "SwiftUI/TabView/compile_tab_view_forms",
+      "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the entry TabView:View."
+    },
+    {
+      "name": "Tab.body",
+      "kind": "property",
+      "declaration": "var body: Tab<Value, Content, Label> { get }",
+      "requirementOf": "TabContent",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/tabcontent/body-swift.property",
+      "area": "SwiftUI/TabView",
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers",
+      "note": "The member has no page under the conforming type; the page is that of the TabContent requirement. Availability is that of the entry Tab:TabContent."
+    },
+    {
+      "name": "Tab.TabValue",
+      "kind": "associatedtype",
+      "declaration": "typealias TabValue = Value",
+      "requirementOf": "TabContent",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/tabcontent/tabvalue",
+      "area": "SwiftUI/TabView",
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers",
+      "note": "The member has no page under the conforming type; the page is that of the TabContent requirement. Availability is that of the entry Tab:TabContent."
+    },
+    {
+      "name": "TabContentBuilder.Content.Body",
+      "kind": "associatedtype",
+      "declaration": "typealias Body = Never",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-swift.associatedtype",
+      "area": "SwiftUI/TabView",
+      "compileProbe": "SwiftUI/TabView/compile_tab_view_forms",
+      "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the entry TabContentBuilder.Content:View."
+    },
+    {
+      "name": "DefaultTabLabel.Body",
+      "kind": "associatedtype",
+      "declaration": "typealias Body = Never",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-swift.associatedtype",
+      "area": "SwiftUI/TabView",
+      "compileProbe": "SwiftUI/TabView/compile_tab_initializers",
+      "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the entry DefaultTabLabel:View."
     }
   ]
 }

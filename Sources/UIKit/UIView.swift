@@ -1240,6 +1240,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         requireNoElements("UIView.accessibilityElement(at:)")
         return nil
     }
+    // NSObject's member (D1): a view activates nothing of its own.
+    open func accessibilityActivate() -> Bool { false }
     open var largeContentTitle: String? {
         get { nashiUnimplemented("UIView.largeContentTitle") }
         set { nashiUnimplemented("UIView.largeContentTitle") }
