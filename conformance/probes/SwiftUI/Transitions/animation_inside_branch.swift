@@ -237,15 +237,23 @@ func probe_SwiftUI_Transitions_animation_inside_branch(_ r: Recorder) {
     let hold = Hold(1), other = Hold(2)
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                VStack(alignment: .leading, spacing: 20) {
-                    block(.red, 80, 40)
-                        .animation(hold.animation, value: shown)
-                        .transition(AnyTransition.move(edge: .leading))
-                    block(.blue, 80, 40)
-                        .transition(AnyTransition.move(edge: .leading))
-                        .animation(hold.animation, value: shown)
+            VStack(alignment: .leading, spacing: 20) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 80, 40)
+                            .animation(hold.animation, value: shown)
+                            .transition(AnyTransition.move(edge: .leading))
+                    }
                 }
+                .frame(width: 80, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 80, 40)
+                            .transition(AnyTransition.move(edge: .leading))
+                            .animation(hold.animation, value: shown)
+                    }
+                }
+                .frame(width: 80, height: 40, alignment: .topLeading)
             }
         }
     }

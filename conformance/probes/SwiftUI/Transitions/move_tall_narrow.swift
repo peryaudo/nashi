@@ -236,11 +236,19 @@ func probe_SwiftUI_Transitions_move_tall_narrow(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                HStack(spacing: 40) {
-                    block(.red, 30, 120).transition(AnyTransition.move(edge: .leading))
-                    block(.blue, 30, 120).transition(AnyTransition.move(edge: .top))
+            HStack(alignment: .top, spacing: 40) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 30, 120).transition(AnyTransition.move(edge: .leading))
+                    }
                 }
+                .frame(width: 30, height: 120, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 30, 120).transition(AnyTransition.move(edge: .top))
+                    }
+                }
+                .frame(width: 30, height: 120, alignment: .topLeading)
             }
         }
     }

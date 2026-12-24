@@ -236,11 +236,19 @@ func probe_SwiftUI_Transitions_shrinking_card_toward_corner(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                VStack(alignment: .leading, spacing: 40) {
-                    block(.red, 100, 60).transition(AnyTransition.scale(scale: 0.2, anchor: .bottomTrailing))
-                    block(.blue, 60, 60).transition(AnyTransition.scale)
+            VStack(alignment: .leading, spacing: 40) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 100, 60).transition(AnyTransition.scale(scale: 0.2, anchor: .bottomTrailing))
+                    }
                 }
+                .frame(width: 100, height: 60, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 60, 60).transition(AnyTransition.scale)
+                    }
+                }
+                .frame(width: 60, height: 60, alignment: .topLeading)
             }
         }
     }

@@ -230,19 +230,33 @@ private func comeAndGo<V: View>(_ r: Recorder, _ content: V, _ driver: Driver, _
     r.record("askedGo", go.asked.value)
 }
 
-/// The modifier inside or outside offset and opacity (U12).
+/// The modifier inside or outside offset, and outside a frame (U12).
 @MainActor
 func probe_SwiftUI_Transitions_outside_offset_and_opacity(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                VStack(alignment: .leading, spacing: 30) {
-                    block(.red, 80, 40).offset(x: 40).transition(AnyTransition.scale(scale: 0.5))
-                    block(.blue, 80, 40).transition(AnyTransition.scale(scale: 0.5)).offset(x: 40)
+            VStack(alignment: .leading, spacing: 30) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 80, 40).offset(x: 40).transition(AnyTransition.scale(scale: 0.5))
+                    }
                 }
+                .frame(width: 80, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 80, 40).transition(AnyTransition.scale(scale: 0.5)).offset(x: 40)
+                    }
+                }
+                .frame(width: 80, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.green, 80, 40).frame(width: 140).transition(AnyTransition.move(edge: .leading))
+                    }
+                }
+                .frame(width: 140, height: 40, alignment: .topLeading)
             }
         }
     }
-    comeAndGo(r, stage, driver, [red, blue])
+    comeAndGo(r, stage, driver, [red, green, blue])
 }

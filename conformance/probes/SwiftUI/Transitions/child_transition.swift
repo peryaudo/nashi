@@ -236,16 +236,24 @@ func probe_SwiftUI_Transitions_child_transition(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                VStack(alignment: .leading, spacing: 30) {
-                    VStack(spacing: 0) {
-                        block(.red, 80, 40).transition(AnyTransition.move(edge: .leading))
+            VStack(alignment: .leading, spacing: 30) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        VStack(spacing: 0) {
+                            block(.red, 80, 40).transition(AnyTransition.move(edge: .leading))
+                        }
                     }
-                    VStack(spacing: 0) {
-                        block(.blue, 80, 40).transition(AnyTransition.move(edge: .leading))
-                    }
-                    .transition(AnyTransition.opacity)
                 }
+                .frame(width: 80, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        VStack(spacing: 0) {
+                            block(.blue, 80, 40).transition(AnyTransition.move(edge: .leading))
+                        }
+                        .transition(AnyTransition.opacity)
+                    }
+                }
+                .frame(width: 80, height: 40, alignment: .topLeading)
             }
         }
     }

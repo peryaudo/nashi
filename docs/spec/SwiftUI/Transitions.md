@@ -49,12 +49,12 @@ Probe names are under `conformance/probes/SwiftUI/Transitions/`. "At p" is the h
   Removing a view without an animation while its delayed insertion runs removes it at once (`delayed_both_ways`).
 - O2 (U2). A view without the modifier fades, as with `opacity` (`without_transition_modifier`).
 - O3 (U3). The animation of the transaction drives the transition. An `animation(_:value:)` outside the branch drives it, in place of `withAnimation`'s
-  (`animation_on_container`, `animation_over_with`, `animation_by_transaction`); one inside the branch does not (`animation_inside_branch`). A delay applies to both directions
-  (`delayed_both_ways`).
+  (`animation_on_container`, `animation_over_with`, `animation_by_transaction`). A delay applies to both directions (`delayed_both_ways`). What one inside the
+  branch does is open (`animation_inside_branch`).
 - O4 (O4). `move(edge:)` enters from the edge it leaves towards, over the view's own width or height (`move_leading`, `move_trailing`, `move_top`, `move_bottom`).
   A leaving view draws beneath its siblings and an entering one in its own place among them (`neighbors_over_moving_view`).
-- O5 (U5). `slide` moves from the leading edge in and towards the trailing edge out, over the view's width (`slide_both_ways`). The right-to-left recording has a container
-  at the root of the branch, so it shows only the default fade (`slide_right_to_left`).
+- O5 (U5). `slide` moves from the leading edge in and towards the trailing edge out, over the view's width (`slide_both_ways`). What `slide` and `move(edge: .leading)`
+  do in a right-to-left layout is open (`slide_right_to_left`).
 - O6 (U6). `push(from:)` moves in over the view's size from the edge and out towards the opposite one, with the opacity at the animation's own fraction (`push_*`).
 - O7 (U7). `scale` scales from and to nothing about the center, without fading; `scale(scale:anchor:)` scales from and to that amount about that point of the view
   (`scale_default`, `scale_half`, `scale_double_top_leading`, `scale_free_anchor`).
@@ -67,11 +67,16 @@ Probe names are under `conformance/probes/SwiftUI/Transitions/`. "At p" is the h
 - O11 (U11). The other views move to their new places with the animation, the leaving view stays where it was, beneath them, and takes no change of state
   (`siblings_while_going`, `state_change_while_going`). Of two views that replace each other the entering one is above (`replaced_in_stack`, `identity_change`,
   `if_else_each_moving`).
-- O12 (U12). Only a transition of the branch's root counts: one on a view inside a stack that is the root does nothing, and the stack fades (`child_transition`,
-  `outside_padding_and_frame`, `outside_offset_and_opacity`, `move_tall_narrow`, `geometry_reader_during`, `two_transitions`). At the first mounting nothing moves;
+- O12 (U12). Only a transition of the branch's root counts: one on a view inside a stack that is the root does nothing, and the stack fades (the recordings of commit
+  1836ff45ce; `child_transition` repeats the case). Modifiers around the root's transition and two transitions on it are open (`outside_padding_and_frame`,
+  `outside_offset_and_opacity`, `two_transitions`). At the first mounting nothing moves;
   a change made by `onAppear` in `withAnimation` does (`at_first_mounting`).
 - O13 (U13). A change of `id(_:)` and an element added to or removed from a `ForEach` come and go the same way (`identity_change`, `for_each_elements`).
-- O14 (U14). No recording shows a geometry reader inside a moving or scaled view: the probe's transitions are not at the root of the branch (`geometry_reader_during`).
+- O14 (U14). What a geometry reader finds inside a moving or scaled view is open (`geometry_reader_during`).
+
+Open until recorded again: `animation_inside_branch`, `child_transition`, `combined_move_scale`, `geometry_reader_during`, `move_tall_narrow`,
+`outside_offset_and_opacity`, `outside_padding_and_frame`, `slide_right_to_left` and `two_transitions` had the transitions under test on views inside a stack that was the
+root of the branch, so their recordings show the stack's fade. Each view is now the root of a branch of its own.
 
 ## Transitions on the target
 

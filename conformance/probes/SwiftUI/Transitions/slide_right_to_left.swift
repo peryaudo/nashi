@@ -236,11 +236,19 @@ func probe_SwiftUI_Transitions_slide_right_to_left(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                VStack(alignment: .leading, spacing: 20) {
-                    block(.red, 80, 40).transition(AnyTransition.slide)
-                    block(.blue, 60, 40).transition(AnyTransition.move(edge: .leading))
+            VStack(alignment: .leading, spacing: 20) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 80, 40).transition(AnyTransition.slide)
+                    }
                 }
+                .frame(width: 80, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 60, 40).transition(AnyTransition.move(edge: .leading))
+                    }
+                }
+                .frame(width: 60, height: 40, alignment: .topLeading)
             }
         }
         .environment(\.layoutDirection, .rightToLeft)

@@ -236,11 +236,19 @@ func probe_SwiftUI_Transitions_pushed_panel_from_below(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                HStack(spacing: 40) {
-                    block(.red, 60, 100).transition(AnyTransition.push(from: .bottom))
-                    block(.blue, 90, 50).transition(AnyTransition.push(from: .leading))
+            VStack(alignment: .leading, spacing: 120) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 60, 100).transition(AnyTransition.push(from: .bottom))
+                    }
                 }
+                .frame(width: 60, height: 100, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 90, 50).transition(AnyTransition.push(from: .leading))
+                    }
+                }
+                .frame(width: 90, height: 50, alignment: .topLeading)
             }
         }
     }

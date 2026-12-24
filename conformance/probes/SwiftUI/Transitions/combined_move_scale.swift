@@ -236,13 +236,21 @@ func probe_SwiftUI_Transitions_combined_move_scale(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                VStack(alignment: .leading, spacing: 40) {
-                    block(.red, 80, 40)
-                        .transition(AnyTransition.move(edge: .leading).combined(with: AnyTransition.scale(scale: 0.5)))
-                    block(.blue, 80, 40)
-                        .transition(AnyTransition.scale(scale: 0.5).combined(with: AnyTransition.move(edge: .leading)))
+            VStack(alignment: .leading, spacing: 40) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 80, 40)
+                            .transition(AnyTransition.move(edge: .leading).combined(with: AnyTransition.scale(scale: 0.5)))
+                    }
                 }
+                .frame(width: 80, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 80, 40)
+                            .transition(AnyTransition.scale(scale: 0.5).combined(with: AnyTransition.move(edge: .leading)))
+                    }
+                }
+                .frame(width: 80, height: 40, alignment: .topLeading)
             }
         }
     }

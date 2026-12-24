@@ -236,11 +236,19 @@ func probe_SwiftUI_Transitions_mirrored_drawer_arabic_layout(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                VStack(alignment: .leading, spacing: 20) {
-                    block(.red, 100, 30).transition(AnyTransition.slide)
-                    block(.blue, 70, 30).transition(AnyTransition.push(from: .trailing))
+            VStack(alignment: .leading, spacing: 20) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 100, 30).transition(AnyTransition.slide)
+                    }
                 }
+                .frame(width: 100, height: 30, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 70, 30).transition(AnyTransition.push(from: .trailing))
+                    }
+                }
+                .frame(width: 70, height: 30, alignment: .topLeading)
             }
         }
         .environment(\.layoutDirection, .rightToLeft)

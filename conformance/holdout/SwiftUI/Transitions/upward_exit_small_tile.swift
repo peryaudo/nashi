@@ -236,11 +236,19 @@ func probe_SwiftUI_Transitions_upward_exit_small_tile(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                HStack(spacing: 30) {
-                    block(.red, 50, 70).transition(AnyTransition.move(edge: .bottom))
-                    block(.blue, 70, 50).transition(AnyTransition.move(edge: .trailing))
+            HStack(alignment: .top, spacing: 30) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 50, 70).transition(AnyTransition.move(edge: .bottom))
+                    }
                 }
+                .frame(width: 50, height: 70, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 70, 50).transition(AnyTransition.move(edge: .trailing))
+                    }
+                }
+                .frame(width: 70, height: 50, alignment: .topLeading)
             }
         }
     }

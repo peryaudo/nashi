@@ -236,12 +236,15 @@ func probe_SwiftUI_Transitions_two_transitions(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                VStack(alignment: .leading, spacing: 30) {
-                    block(.red, 80, 40)
-                        .transition(AnyTransition.opacity)
-                        .transition(AnyTransition.move(edge: .leading))
+            VStack(alignment: .leading, spacing: 30) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 80, 40)
+                            .transition(AnyTransition.opacity)
+                            .transition(AnyTransition.move(edge: .leading))
+                    }
                 }
+                .frame(width: 80, height: 40, alignment: .topLeading)
             }
         }
     }

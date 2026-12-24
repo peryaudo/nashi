@@ -244,11 +244,19 @@ func probe_SwiftUI_Transitions_geometry_reader_during(_ r: Recorder) {
     }
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                VStack(alignment: .leading, spacing: 30) {
-                    block(.red, 80, 40).overlay(reader(moved)).transition(AnyTransition.move(edge: .leading))
-                    block(.blue, 80, 40).overlay(reader(scaled)).transition(AnyTransition.scale(scale: 0.5))
+            VStack(alignment: .leading, spacing: 30) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 80, 40).overlay(reader(moved)).transition(AnyTransition.move(edge: .leading))
+                    }
                 }
+                .frame(width: 80, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 80, 40).overlay(reader(scaled)).transition(AnyTransition.scale(scale: 0.5))
+                    }
+                }
+                .frame(width: 80, height: 40, alignment: .topLeading)
             }
         }
     }

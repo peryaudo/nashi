@@ -236,12 +236,25 @@ func probe_SwiftUI_Transitions_outside_padding_and_frame(_ r: Recorder) {
     let driver = Driver()
     let stage = Stage(driver, start: 0) { shown, _ in
         Spot {
-            if shown == 1 {
-                VStack(alignment: .leading, spacing: 10) {
-                    block(.red, 80, 40).padding(.horizontal, 20).transition(AnyTransition.move(edge: .leading))
-                    block(.blue, 80, 40).transition(AnyTransition.move(edge: .leading)).padding(.horizontal, 20)
-                    block(.green, 80, 40).frame(width: 140).transition(AnyTransition.move(edge: .leading))
+            VStack(alignment: .leading, spacing: 10) {
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 80, 40).padding(.horizontal, 20).transition(AnyTransition.move(edge: .leading))
+                    }
                 }
+                .frame(width: 120, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.blue, 80, 40).transition(AnyTransition.move(edge: .leading)).padding(.horizontal, 20)
+                    }
+                }
+                .frame(width: 120, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.green, 80, 40).transition(AnyTransition.move(edge: .leading)).frame(width: 140)
+                    }
+                }
+                .frame(width: 140, height: 40, alignment: .topLeading)
             }
         }
     }
