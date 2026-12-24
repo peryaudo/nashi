@@ -167,6 +167,27 @@ print(json.dumps({"result": 1, "id": job["id"], "kind": job["kind"], "ok": True,
         (self.stub / "error").write_text(short)
         self.assertTrue(self.record(1)["error"].endswith(short))
 
+    def test_a_report_begins_with_the_failed_step_and_leaves_out_errors_of_null(self):
+        self.answer(4)
+        head = 'Failed step: allow\nLabels of the last tree the app showed:\n  "Not answered"\n\n'
+        noise = "".join(f"2026 app[1] query {number} finished, error: (null)\n" for number in range(600))
+        cause = "Tests.swift:251: error: allow: The permission alert is still there"
+        both = "note error: (null), then error: a real one"
+        for filler in ("", "x" * 90 + "\n"):
+            with self.subTest(long=bool(filler)):
+                (self.stub / "error").write_text(
+                    f"{head}App state: allow\n{noise}{filler * 400}{cause}\n{both}\n{noise}** TEST FAILED **")
+                said = self.record(1)["error"]
+                self.assertTrue(said.startswith(
+                    head + "the oracle daemon refused the app-scenario request (exit 4): App state: allow\n")
+                    if not filler else said.startswith(head), said[:400])
+                self.assertIn(cause, said)
+                self.assertIn(both, said)
+                self.assertEqual({line for line in said.splitlines() if "error: (null)" in line}, {both})
+                self.assertNotIn("query", said)
+                self.assertLessEqual(len(said), 24000)
+                self.assertTrue(said.endswith("** TEST FAILED **"))
+
     def test_an_environment_mismatch_is_a_harness_failure(self):
         self.answer(3)
         self.assertIn("gave no usable answer (exit 3)", self.record(1))

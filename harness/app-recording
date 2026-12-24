@@ -25,6 +25,8 @@ MAX_REQUEST = 64 * 1024
 MAX_ERROR = 24000
 MAX_ERROR_LINES = 3000
 MAX_ERROR_TAIL = 2000
+# The head of a scenario's error (harness/app-recordings.md, "Step report").
+HEAD = "Failed step: "
 TRAILER = "App-Recording-Input"
 SOURCE = re.compile(r"Tests(?:/[A-Za-z0-9_-]+)+")
 
@@ -164,7 +166,9 @@ def ask(arguments, kind):
         error = result.get("error")
         # Exit 3 says that the pin and the Mac disagree, which no worker can repair.
         if done.returncode in (2, 4) and result.get("ok") is False and isinstance(error, str) and error:
-            raise Invalid(f"the oracle daemon refused the {kind} request (exit {done.returncode}): {error}")
+            head, separator, rest = error.partition("\n\n") if error.startswith(HEAD) else ("", "", error)
+            raise Invalid(f"{head}{separator}the oracle daemon refused the {kind} request "
+                          f"(exit {done.returncode}): {rest}")
     raise Failed(f"harness/oracle-request --kind {kind} gave no usable answer (exit {done.returncode}): "
                  + (done.stderr or done.stdout).decode(errors="replace").strip()[-2000:])
 
@@ -181,15 +185,24 @@ def commit(milestone, output, data, key):
 
 
 def clipped(text):
-    """At most MAX_ERROR characters that keep the cause: the lines that name an error, the beginning,
-    where the daemon puts the app's log and the failed step's snapshot, and the end."""
-    if len(text) <= MAX_ERROR:
-        return text
-    named = "\n".join(line[:500] for line in text.splitlines() if "error: " in line)[:MAX_ERROR_LINES]
+    """At most MAX_ERROR characters that keep the cause: the head with the failed step, the lines that
+    name an error, the beginning, where the daemon puts the app's log and the failed step's snapshot,
+    and the end. Lines whose only error is (null) say nothing and are left out."""
+    head = ""
+    if text.startswith(HEAD):
+        head, separator, text = text.partition("\n\n")
+        head += separator
+    lines = [line for line in text.split("\n")
+             if "error: (null)" not in line or "error: " in line.replace("error: (null)", "")]
+    text = "\n".join(lines)
+    limit = MAX_ERROR - len(head)
+    if len(text) <= limit:
+        return head + text
+    named = "\n".join(line[:500] for line in lines if "error: " in line)[:MAX_ERROR_LINES]
     parts = (["Lines that name an error:\n" + named] if named else [])
     cut = "\n[... cut ...]\n"
-    room = MAX_ERROR - sum(map(len, parts)) - MAX_ERROR_TAIL - 2 * len(cut)
-    return cut.join([*parts, text[:room], text[-MAX_ERROR_TAIL:]])
+    room = limit - sum(map(len, parts)) - MAX_ERROR_TAIL - 2 * len(cut)
+    return head + cut.join([*parts, text[:room], text[-MAX_ERROR_TAIL:]])
 
 
 def count_refusal(item):

@@ -21,7 +21,15 @@ BUNDLE_ID = "dev.nashi.OracleScenario"
 # A scenario names an XcodeGen description by its file name. The daemon then sends the project that
 # harness/xcodegen_project.py writes for it under this name (oracle/README.md).
 DESCRIPTION = "project.yml"
+# How much of a screen the head of a failed run's report names.
+LABEL_COUNT, LABEL_LENGTH = 40, 100
 GENERATED_PROJECT = "NashiGenerated.xcodeproj"
+# The actions after the launch that are no input to the app, with the fields of each and their values.
+# `nashi set orientation` and `nashi permission` take the same words.
+DEVICE_ACTIONS = {"rotate": {"orientation": ("portrait", "landscape")},
+                  "permission": {"service": ("notifications",), "answer": ("grant", "deny")}}
+SIDEWAYS_PERMISSION = ("permission step while the device is on its side: a tap on the right button of the "
+                       "system's alert reaches the other one, so rotate to portrait first")
 
 
 def manifest(directory):
@@ -90,11 +98,12 @@ def manifest(directory):
         run.read_regular(str(directory / fixture["file"]), "fixture")
     require(isinstance(doc.get("steps"), list) and 1 <= len(doc["steps"]) <= 30, "steps")
     seen = set()
+    sideways = False
     for index, step in enumerate(doc["steps"]):
         require(isinstance(step, dict) and name(step.get("id")) and step["id"] not in seen, "step id")
         seen.add(step["id"])
         action = step.get("action")
-        require(action == "launch" if index == 0 else action in ("tap", "type"), "action")
+        require(action == "launch" if index == 0 else action in ("tap", "type", *DEVICE_ACTIONS), "action")
         wait = step.get("wait")
         require(element(wait) or (isinstance(wait, dict) and set(wait) == {"snapshot"}
                 and structural_wait(wait["snapshot"]) and (index > 0 or not wait["snapshot"]["changed"])), "wait")
@@ -102,7 +111,13 @@ def manifest(directory):
         if action == "launch" and "reactivate" in step:
             fields.add("reactivate")
             require(type(step["reactivate"]) is bool, "launch reactivation")
-        if index:
+        for field, values in DEVICE_ACTIONS.get(action, {}).items():
+            fields.add(field)
+            require(step.get(field) in values, action + " " + field)
+        require(action != "permission" or not sideways, SIDEWAYS_PERMISSION)
+        if action == "rotate":
+            sideways = step["orientation"] == "landscape"
+        if action in ("tap", "type"):
             require("element" in step or "coordinate" in step or "point" in step, "action target")
             if "point" in step:
                 fields.add("point")
@@ -121,6 +136,12 @@ def manifest(directory):
     return doc, data
 
 
+def without_null_errors(text):
+    """`text` without the lines whose only error is `(null)` (harness/app-recordings.md, "Step report")."""
+    return "\n".join(line for line in text.split("\n")
+                     if "error: (null)" not in line or "error: " in line.replace("error: (null)", ""))
+
+
 def log_lines(path, prefix):
     data = run.read_regular(str(path), "app log")
     return [line.decode("utf-8") for line in data.split(b"\n")[:-1]
@@ -130,7 +151,9 @@ def log_lines(path, prefix):
 def command(argv, timeout=900, env=None):
     status, out, err = run.tool([str(arg) for arg in argv], timeout=timeout, env=env)
     if status != 0:
-        raise run.Stop(run.EXIT_FAILED, "%s failed (%s):\n%s" % (argv[0], status, run.shorten(out + err)))
+        # Lines of no error would push the one that matters out of the end that is kept.
+        said = without_null_errors(out + err)
+        raise run.Stop(run.EXIT_FAILED, "%s failed (%s):\n%s" % (argv[0], status, run.shorten(said)))
     return out
 
 
@@ -351,10 +374,60 @@ def failure_diagnostics(exchange, crashes, target, message):
     stderr = diagnostic(lambda: diagnostic_file(exchange / "app-stderr.txt"))
     action = exchange / "action-point.txt"
     point = diagnostic(lambda: diagnostic_file(action)) if action.exists() or action.is_symlink() else ""
-    return (point + "App state: " + state + "\nUnmatched requests: " + json.dumps(unmatched)
+    # What SpringBoard showed where a permission step found no button to tap.
+    shown = exchange / "springboard.txt"
+    alert = ""
+    if shown.exists() or shown.is_symlink():
+        lines = diagnostic(lambda: diagnostic_file(shown)).splitlines()
+        # Its whole hierarchy is mostly containers of the home screen.
+        named = [line for line in lines if any(kind in line for kind in ("Alert", "Sheet", "Button", "StaticText"))]
+        alert = "SpringBoard:\n" + run.shorten("\n".join(named)) + "\n"
+    return (point + alert + "App state: " + state + "\nUnmatched requests: " + json.dumps(unmatched)
             + "\nApp standard error:\n" + stderr + "\nCrash reports: "
             + json.dumps(crash_diagnostics(crashes, target)) + "\n"
             + diagnostic(lambda: failed_wait_snapshot(exchange)) + message)
+
+
+def screen_labels(node):
+    """The accessibility labels and texts of a snapshot's views that are not hidden, in order, once each."""
+    found = []
+    def visit(view):
+        if view.get("isHidden") is True:
+            return
+        elements = [view.get("accessibility"), *view.get("accessibilityElements", [])]
+        labels = [element.get("label") for element in elements if isinstance(element, dict)]
+        if not any(labels) and isinstance(view.get("text"), dict):
+            labels = [view["text"].get("string")]
+        found.extend(label for label in labels if isinstance(label, str) and label and label not in found)
+        for child in view.get("children", []):
+            visit(child)
+    visit(node)
+    return found
+
+
+def failure_header(exchange):
+    """What a failed run's report begins with (harness/app-recordings.md, "Step report"): the step the
+    test was at and the labels of the last tree the app gave; nothing where the test never ran."""
+    state = exchange / "app-state.txt"
+    if not state.exists() and not state.is_symlink():
+        return ""
+    try:
+        step = re.match(r"([A-Za-z0-9_-]+): ", diagnostic_file(state))
+        samples = {int(found[1]): path for path in exchange.glob("sample-tree-*.json")
+                   if (found := re.fullmatch(r"sample-tree-([0-9]+)\.json", path.name))}
+        if samples:
+            last = samples[max(samples)]
+            tree = run.strict_json(run.read_regular(str(last), "last snapshot"), "last snapshot")
+            labels = screen_labels(snapshot_value(tree))
+            lines = ["  " + json.dumps(label[:LABEL_LENGTH]) for label in labels[:LABEL_COUNT]] or ["  (none)"]
+            if len(labels) > LABEL_COUNT:
+                lines.append("  [%d more]" % (len(labels) - LABEL_COUNT))
+        else:
+            lines = ["  (no tree recorded)"]
+    except (ValueError, TypeError, AttributeError, UnicodeError, OSError) as error:
+        step, lines = None, ["  (could not read diagnostic: %s)" % error]
+    return ("Failed step: %s\nLabels of the last tree the app showed:\n%s\n\n"
+            % (step[1] if step else "(unknown)", "\n".join(lines)))
 
 
 def take_screenshots(exchange, udid, done):
@@ -450,7 +523,8 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
         message = error.message if isinstance(error, run.Stop) else str(error)
         diagnostic = failure_diagnostics(exchange, crash_paths(doc["target"]) - existing_crashes,
                                          doc["target"], message + "\nServed fixtures: " + json.dumps(served))
-        raise run.Stop(error.status if isinstance(error, run.Stop) else run.EXIT_FAILED, diagnostic) from error
+        raise run.Stop(error.status if isinstance(error, run.Stop) else run.EXIT_FAILED,
+                       failure_header(exchange) + diagnostic) from error
     finally:
         done.set()
         if screenshots:

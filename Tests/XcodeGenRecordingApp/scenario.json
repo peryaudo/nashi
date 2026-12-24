@@ -1,0 +1,9 @@
+{"version": 1, "project": "project.yml", "target": "TurnDemo", "logPrefix": "TurnDemo: ", "fixtures": [],
+ "steps": [
+  {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}},
+  {"id": "allow", "action": "permission", "service": "notifications", "answer": "grant",
+   "wait": {"type": "staticText", "label": "Notifications allowed"}},
+  {"id": "turn", "action": "rotate", "orientation": "landscape",
+   "wait": {"snapshot": {"fixtures": [], "changed": true}}},
+  {"id": "turn-back", "action": "rotate", "orientation": "portrait",
+   "wait": {"snapshot": {"fixtures": [], "changed": true}}}]}

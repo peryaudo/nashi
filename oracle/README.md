@@ -485,7 +485,7 @@ launch arguments, and two arrays:
   run. For a prefix, all fixtures remain available and only those required
   by the selected snapshot waits must be served.
 - `steps` entries have a unique `id`, an `action` (`launch` first,
-  followed by `tap` or `type`), and a `wait` element query or snapshot wait.
+  followed by `tap`, `type`, `rotate` or `permission`), and a `wait` element query or snapshot wait.
   Tap and type specify an `element`, `coordinate`, or direct `point`, and type
   specifies nonempty `text`. Launch may specify
   Boolean `reactivate` to press Home after launch, wait for the app to enter
@@ -499,6 +499,25 @@ launch arguments, and two arrays:
   query has a `type` (`staticText`, `button`, `searchField`, `textField`, `image`, or `any`),
   and optionally either a `label` identifying the element or a `labelPrefix`
   matching the start of its accessibility label. There are at most 30 steps.
+- `rotate` and `permission` may stand at any step after the launch and take
+  no `element`, `coordinate` or `point`. `rotate` has `orientation`,
+  `portrait` or `landscape` (the interface orientation landscape right, the
+  device turned to the left). `permission` has `service`, which is
+  `notifications`, and `answer`, `grant` or `deny`: the step waits for the
+  system's alert and taps its button once, so the app must have asked by then,
+  and uninstalling the app before each run forgets the answer. The alert is in
+  the device's language, so the button is taken by its place: the alert has
+  two, and the first refuses. A step after which the alert is still there
+  fails. Where a step fails over the alert, the diagnostic lists SpringBoard's
+  alerts, buttons and texts. A `permission` step while the device is on its
+  side (after `rotate` to `landscape` and before `rotate` to `portrait`) is
+  refused by the scenario's check: with the device on its side a tap on the
+  right button of the system's alert reached the other one. The runner holds
+  the device upright before the launch and after the scenario. The replay
+  runs `nashi set orientation <orientation>` and
+  `nashi permission <service> <answer>` (PROMPT.md §8.1); where `nashi` lacks
+  the command, the step and the replay fail. Neither action records anything
+  beside what every step records, so a private app's goes where the rest goes.
 - A snapshot wait is `{"snapshot": {"fixtures": [0], "changed": false}}`.
   `fixtures` contains unique zero-based indices of responses that must have
   been served before sampling. `changed` requires a structure different from
@@ -595,10 +614,12 @@ and must be made again. The app
 recorder captures its standard output alongside each snapshot and publishes the
 log from the accepted sample. The daemon
 checks the original manifest digest, selected step sequence and snapshot nodes. Failures have
-`ok: false`, an exit status from the app-tree table and a diagnostic. For a failed
-scenario step following input the diagnostic starts with the tapped screen
+`ok: false`, an exit status from the app-tree table and a diagnostic. Where the
+test failed, the diagnostic begins with the failed step and the labels of the last
+tree the app showed (harness/app-recordings.md, "Step report"). For a failed
+scenario step following input the tapped screen
 point and the views whose root frames contained it in the pre-tap in-process
-snapshot, including hidden and overlapping views. The XCUITest app state, unmatched
+snapshot, including hidden and overlapping views, comes next. The XCUITest app state, unmatched
 requests, app standard error and newly created app or test crash reports follow.
 The failed wait's in-process snapshot, if any, and Xcode's diagnostic come last.
 A failed action-element or post-action wait requests the same ProbeKit
@@ -610,7 +631,8 @@ The diagnostic records scene activation states and whether a key window
 exists, then lists the snapshot's views in tree order with class, frame, root frame,
 hidden flag, alpha and recorded text. If no key window exists, the failure
 capture uses an available scene window. If no window can be captured,
-the diagnostic states that explicitly. Only the Xcode output is shortened.
+the diagnostic states that explicitly. Only the Xcode output is shortened, after
+its lines whose only error is `(null)` are left out.
 The live judge prints the decoded failure diagnostic in full, and
 `tools/check` retains it using the rules in `harness/check-signature.md`.
 No probe goldens are written. The landing judge runs

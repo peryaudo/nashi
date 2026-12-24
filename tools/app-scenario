@@ -300,7 +300,14 @@ def replay_steps(command, steps, recordings, read_logs=None, private=None):
 
         if step.get("reactivate"):
             raise Plain(f"{label}: launch reactivation is unavailable through nashi")
-        if step["action"] != "launch":
+        if step["action"] in app_scenario.DEVICE_ACTIONS:
+            arguments = (("set", "orientation", step["orientation"]) if step["action"] == "rotate"
+                         else ("permission", step["service"], step["answer"]))
+            try:
+                command(*arguments)
+            except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+                raise failed(f"the {step['action']} step failed", error) from error
+        elif step["action"] != "launch":
             point = element(tree, step["element"]) if "element" in step else None
             if point is None and "point" in step:
                 window = rect(tree)

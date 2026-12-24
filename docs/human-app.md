@@ -245,7 +245,7 @@ stays for later items. The order is build, then launch, then the screens, then t
 | 38 | `CryptoKit/SHA256` | `SHA256` gives the digests, by Apple's `swift-crypto`. | no |
 | 39 | `DeviceCheck/AppAttest` | `DCAppAttestService` answers as on the simulator. | no |
 | 40 | `UserNotifications/LocalNotifications` | Content with its sound, calendar triggers, the request initializer, add and remove, permission with badge and an answer in a session, delivery by the virtual clock, and the tap and foreground presentation callbacks: the response, its notification, request, content with `userInfo`, and the presentation options. | no |
-| 41 | `harness/xcodegen-recording` | The oracle records an app described by XcodeGen, with launch arguments and rotation. | no |
+| 41 | `harness/scenario-rotation` | The oracle records an app described by XcodeGen, with launch arguments and rotation. | no |
 | 42 | `app/Fizzlemo/Scenario` | The trees of a scenario through every screen match the oracle's, with stand-in answers. | no |
 | 43 | `harness/network-audio-libraries` | `libcurl` and `miniaudio` are in the target's build. | yes |
 | 44 | `Foundation/URLSessionLive` | `nashi run --network live` reaches the server. | yes |

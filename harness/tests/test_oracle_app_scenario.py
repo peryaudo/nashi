@@ -234,7 +234,7 @@ class DescribedAppTests(unittest.TestCase):
         (worktree / "Tests/XcodeGenLaunchApp/scenario.json").write_text('{"project": "Own.xcodeproj"}')
         self.assertEqual(ask(), (0, 1))
 
-    def record(self, daemon, job, *, status=0, screenshot=None):
+    def record(self, daemon, job, *, status=0, screenshot=None, error="the build of LaunchDemo failed"):
         """One job against a stand-in Mac, which reports what it was sent."""
         sent = {}
 
@@ -266,7 +266,7 @@ class DescribedAppTests(unittest.TestCase):
                       "scenario_sha256": app_scenario.run.sha256(scenario), "oracle_env_sha256": "env",
                       "unmatched_requests": [], "steps": [step]}
             if status:
-                report["error"] = "the build of LaunchDemo failed"
+                report["error"] = error
             return status, json.dumps(report).encode(), ""
 
         with patch.object(daemon, "asking_worktree", return_value=str(self.root)), \
@@ -313,6 +313,22 @@ class DescribedAppTests(unittest.TestCase):
         self.assertIn("SecretKit", (app / "private/oracle-error.txt").read_text())
         self.assertIn("moonlitMarch", (app / "private/xcodegen.log").read_text())
         self.assertFalse((app / "private/scenario.json").exists())
+
+    def test_the_report_of_a_private_app_names_only_the_private_file(self):
+        daemon = load("report_daemon", ROOT / "harness/oracle-daemon")
+        app = described_app(self.root)
+        shown = ('Failed step: launch\nLabels of the last tree the app showed:\n  "%s"\n\nApp state: launch\n'
+                 'LaunchDemo: %s\nTests.swift:1: error: %s' % SECRETS[:3])
+        result, _, _ = self.record(daemon, {"app": "own"}, status=4, error=shown)
+        self.assertEqual((app / "private/oracle-error.txt").read_text(), shown + "\n")
+        recording = runpy.run_path(str(ROOT / "harness/app-recording"))
+        said = json.dumps(dict(result, id="test", kind="app-scenario")).encode()
+        with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 4, said, b"")), \
+                self.assertRaises(recording["Invalid"]) as refused:
+            recording["ask"]([], "app-scenario")
+        self.assertEqual(recording["clipped"](str(refused.exception)),
+                         "the oracle daemon refused the app-scenario request (exit 4): "
+                         "the scenario of a private app failed; why is in apps/own/private/oracle-error.txt")
 
     def test_a_public_app_without_a_scenario_keeps_it_only_after_a_recording(self):
         daemon = load("public_daemon", ROOT / "harness/oracle-daemon")
@@ -648,6 +664,146 @@ fi
             result = daemon.job_app_launch({"probes": [], "source_dir": "apps/own/src"})
         self.assertEqual((result["exit"], result["error"]), (2, "app-launch does not take a private app"))
         snapshot.assert_not_called()
+
+
+DEVICE_STEPS = [{"id": "allow", "action": "permission", "service": "notifications", "answer": "grant"},
+                {"id": "turn", "action": "rotate", "orientation": "landscape"},
+                {"id": "turn-back", "action": "rotate", "orientation": "portrait"},
+                {"id": "refuse", "action": "permission", "service": "notifications", "answer": "deny"}]
+
+
+class DeviceStepTests(unittest.TestCase):
+    def manifest(self, *steps):
+        wait = {"snapshot": {"fixtures": [], "changed": False}}
+        document = {"version": 1, "project": "project.yml", "target": "Own", "fixtures": [],
+                    "steps": [{"wait": wait, **step} for step in ({"id": "launch", "action": "launch"}, *steps)]}
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory) / "scenario.json").write_text(json.dumps(document))
+            return app_scenario.manifest(Path(directory))[0]
+
+    def test_a_scenario_turns_the_device_and_answers_a_permission_at_any_step(self):
+        read = self.manifest(*DEVICE_STEPS)
+        self.assertEqual([step["action"] for step in read["steps"]],
+                         ["launch", "permission", "rotate", "rotate", "permission"])
+
+    def test_a_permission_step_while_the_device_is_on_its_side_is_refused_with_the_reason(self):
+        allow, turn, back = DEVICE_STEPS[:3]
+        reason = ("^invalid scenario permission step while the device is on its side: a tap on the right button "
+                  "of the system's alert reaches the other one, so rotate to portrait first$")
+        tap = {"id": "tap", "action": "tap", "point": [0.5, 0.5]}
+        for name, steps in (("at once", (turn, allow)), ("after another step", (turn, tap, allow))):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, reason):
+                self.manifest(*steps)
+        self.assertEqual(len(self.manifest(turn, back, allow)["steps"]), 4)
+
+    def test_a_device_step_with_other_values_or_fields_is_refused(self):
+        allow, turn = DEVICE_STEPS[0], DEVICE_STEPS[1]
+        for name, step, said in (
+                ("orientation", dict(turn, orientation="upside-down"), "rotate orientation"),
+                ("no orientation", {"id": "turn", "action": "rotate"}, "rotate orientation"),
+                ("service", dict(allow, service="camera"), "permission service"),
+                ("answer", dict(allow, answer="reset"), "permission answer"),
+                ("no answer", {k: v for k, v in allow.items() if k != "answer"}, "permission answer"),
+                ("target", dict(turn, point=[0.5, 0.5]), "step fields"),
+                ("foreign field", dict(turn, answer="grant"), "step fields")):
+            with self.subTest(name), self.assertRaisesRegex(ValueError, "invalid scenario " + said):
+                self.manifest(step)
+        with self.assertRaisesRegex(ValueError, "invalid scenario action"):
+            wait = {"snapshot": {"fixtures": [], "changed": False}}
+            with tempfile.TemporaryDirectory() as directory:
+                (Path(directory) / "scenario.json").write_text(json.dumps({
+                    "version": 1, "project": "project.yml", "target": "Own", "fixtures": [],
+                    "steps": [{**turn, "wait": wait}]}))
+                app_scenario.manifest(Path(directory))
+
+    def replay(self, command, private=None):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        tree = runner["compare"].loads(json.dumps(snapshot_node("UIWindow", [])))
+        steps = [{"id": "launch", "action": "launch", "wait": {}},
+                 *[{**step, "wait": {}} for step in DEVICE_STEPS]]
+        records = [{"tree": tree} for _ in steps]
+        records[0]["waitHeldAtFirstReading"] = True
+        with patch.dict(runner["replay_steps"].__globals__, {"capture": Mock(return_value=(tree, True))}), \
+                redirect_stdout(io.StringIO()) as output:
+            status = runner["replay_steps"](command, steps, records, private=private)
+        return status, output.getvalue()
+
+    def test_the_replay_turns_the_session_and_answers_through_nashi(self):
+        command = Mock()
+        status, output = self.replay(command)
+        self.assertEqual(status, 0, output)
+        self.assertEqual(command.call_args_list, [
+            unittest.mock.call("permission", "notifications", "grant"),
+            unittest.mock.call("set", "orientation", "landscape"),
+            unittest.mock.call("set", "orientation", "portrait"),
+            unittest.mock.call("permission", "notifications", "deny")])
+
+    def test_a_device_step_that_nashi_refuses_ends_the_replay_by_its_name(self):
+        command = Mock(side_effect=[None, ValueError("nashi permission failed (exit 2)")])
+        with self.assertRaisesRegex(ValueError, r"^turn: nashi permission failed \(exit 2\)$"):
+            self.replay(command)
+        self.assertEqual(command.call_count, 2)
+
+    def test_a_private_device_step_that_fails_names_only_the_step_number(self):
+        private = Mock(where="apps/own/private/replay.log")
+        private.mask.side_effect = lambda value: value
+        with self.assertRaises(ValueError) as raised:
+            self.replay(Mock(side_effect=ValueError("Sunrise Lullaby")), private=private)
+        self.assertEqual(str(raised.exception),
+                         "step 1: the permission step failed (ValueError); see apps/own/private/replay.log")
+        private.keep.assert_called_once_with("step 1: Sunrise Lullaby")
+
+
+class FailureHeadTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.exchange = Path(temporary.name)
+
+    def sample(self, serial, *children):
+        root = snapshot_node("UIWindow", list(children))
+        (self.exchange / ("sample-tree-%d.json" % serial)).write_text(json.dumps({
+            "schema": app_scenario.run.RESULT_SCHEMA, "probe": "App/Scenario/Step", "screenshots": [],
+            "records": [{"kind": "snapshot", "key": "tree", "value": root}]}))
+
+    def label(self, text, **members):
+        return dict(snapshot_node("UILabel", []), text={"string": text}, **members)
+
+    def test_the_head_names_the_step_and_the_labels_of_the_last_tree(self):
+        (self.exchange / "app-state.txt").write_text("allow: runningForeground (4)\n")
+        self.sample(9, self.label("An earlier screen"))
+        self.sample(10, self.label("Not answered"), self.label("Upright"), self.label("Upright"),
+                    self.label("Unseen", isHidden=True),
+                    self.label("drawn", accessibility={"label": "Spoken"}),
+                    dict(snapshot_node("UIView", []), accessibilityElements=[{"label": "Element"}]))
+        self.assertEqual(app_scenario.failure_header(self.exchange),
+                         'Failed step: allow\nLabels of the last tree the app showed:\n'
+                         '  "Not answered"\n  "Upright"\n  "Spoken"\n  "Element"\n\n')
+
+    def test_a_long_screen_is_bounded_and_a_missing_one_is_said(self):
+        self.assertEqual(app_scenario.failure_header(self.exchange), "")
+        (self.exchange / "app-state.txt").write_text("launch: notRunning (1)\n")
+        self.assertIn("\n  (no tree recorded)\n\n", app_scenario.failure_header(self.exchange))
+        self.sample(0)
+        self.assertIn("\n  (none)\n\n", app_scenario.failure_header(self.exchange))
+        self.sample(1, *[self.label("x" * 500 + str(index)) for index in range(3)],
+                    *[self.label("row %d" % index) for index in range(60)])
+        head = app_scenario.failure_header(self.exchange)
+        self.assertIn('  "%s"\n' % ("x" * 100), head)
+        self.assertNotIn("x" * 101, head)
+        self.assertIn('  "row 36"\n  [23 more]\n\n', head)
+        self.assertNotIn('"row 37"', head)
+        (self.exchange / "sample-tree-2.json").write_text("{")
+        self.assertIn("(could not read diagnostic: ", app_scenario.failure_header(self.exchange))
+
+    def test_lines_of_no_error_do_not_push_the_cause_out_of_what_the_mac_keeps(self):
+        cause = "Tests.swift:1: error: allow: the alert is still there"
+        noise = "2026 app[1] query finished, error: (null)\n" * 900
+        both = "note error: (null), then error: a real one"
+        with patch.object(app_scenario.run, "tool", return_value=(1, noise + cause + "\n" + noise + both, "")):
+            with self.assertRaises(app_scenario.run.Stop) as failure:
+                app_scenario.command(["xcodebuild"])
+        self.assertEqual(failure.exception.message, "xcodebuild failed (1):\n%s\n%s" % (cause, both))
 
 
 class ScenarioTests(unittest.TestCase):
@@ -1628,6 +1784,17 @@ fi
             with self.assertRaises(ValueError):
                 app_scenario.failed_wait_snapshot(exchange)
 
+    def test_a_missing_permission_button_shows_what_springboard_held(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exchange = Path(tmp)
+            without = app_scenario.failure_diagnostics(exchange, set(), "Example", "xcode")
+            self.assertNotIn("SpringBoard:", without)
+            (exchange / "springboard.txt").write_text(
+                "  Other, {{0, 0}, {10, 10}}\n  Alert, label: 'Notify?'\n    Button, label: 'Permit'\n")
+            diagnostic = app_scenario.failure_diagnostics(exchange, set(), "Example", "xcode")
+            self.assertTrue(diagnostic.startswith(
+                "SpringBoard:\n  Alert, label: 'Notify?'\n    Button, label: 'Permit'\nApp state: "), diagnostic)
+
     def test_failed_live_result_preserves_full_diagnostic_head(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -1803,6 +1970,24 @@ fi
                 for first_reading, said in (("yes", "invalid first reading"), (None, "first reading")):
                     with self.subTest(first_reading=first_reading), self.assertRaisesRegex(app_scenario.run.Stop, said):
                         app_scenario.execute(root, work, "example", pin, limit=1, fixture=True)
+            def failing(argv, **kwargs):
+                if argv[0] == "plutil":
+                    return original.decode()
+                (work / "exchange/app-state.txt").write_text("launch: runningForeground (4)\n")
+                raise app_scenario.run.Stop(app_scenario.run.EXIT_FAILED, "xcodebuild failed")
+
+            with patch.object(app_scenario, "command", side_effect=failing), \
+                    patch.object(app_scenario.run, "public_class_names", return_value={"UIWindow"}), \
+                    patch.object(app_scenario.run, "swift_sources", return_value=["ProbeKit.swift"]), \
+                    patch.object(app_scenario.run, "swiftc", return_value=(0, "")), \
+                    patch.object(app_scenario.run, "prepare_simulator", return_value="device"), \
+                    patch.object(app_scenario.run, "simctl", return_value="installed apps"), \
+                    patch.object(app_tree.subprocess, "run", return_value=installed), \
+                    self.assertRaises(app_scenario.run.Stop) as failure:
+                app_scenario.execute(root, work, "example", pin, limit=1, fixture=True)
+            self.assertTrue(failure.exception.message.startswith(
+                "Failed step: launch\nLabels of the last tree the app showed:\n  (no tree recorded)\n\n"
+                "App state: launch: runningForeground"), failure.exception.message)
             self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"] * 6)
             # Before and after each of the six runs.
             self.assertEqual(removed, [["device", "dev.nashi.OracleScenario"]] * 12)

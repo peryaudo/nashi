@@ -14,6 +14,9 @@ final class ScenarioTests: XCTestCase {
         let coordinate: [SnapshotSelector]?
         let point: [Double]?
         let text: String?
+        let orientation: String?
+        let service: String?
+        let answer: String?
         let reactivate: Bool?
         let wait: Wait
     }
@@ -97,6 +100,9 @@ final class ScenarioTests: XCTestCase {
         app.launchEnvironment["TZ"] = try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_TZ"])
         app.launchArguments = ["-AppleLocale", locale, "-AppleLanguages", "(\(language))"]
             + (manifest.arguments ?? [])
+        // The device keeps its orientation between runs.
+        XCUIDevice.shared.orientation = .portrait
+        addTeardownBlock { @MainActor in XCUIDevice.shared.orientation = .portrait }
         let actionDiagnostic = directory.appendingPathComponent("action-point.txt")
         var serial = 0
         var previous: SnapshotNode.Structure?
@@ -219,6 +225,37 @@ final class ScenarioTests: XCTestCase {
                     }
                 } else {
                     try failedWait("No hittable element or matching snapshot coordinate")
+                    return
+                }
+            case "rotate":
+                // A device turned to the left gives the interface orientation landscape right, which
+                // `nashi set orientation landscape` gives too
+                // (https://developer.apple.com/documentation/uikit/uiinterfaceorientation).
+                XCUIDevice.shared.orientation = step.orientation == "landscape" ? .landscapeLeft : .portrait
+            case "permission":
+                let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+                // Permission alerts belong to SpringBoard, not to the app
+                // (https://developer.apple.com/forums/thread/15971), and are in the device's
+                // language. The oracle shows the refusing button first of the two.
+                let buttons = springboard.alerts.firstMatch.buttons
+                let answer = try XCTUnwrap(step.answer)
+                let button = buttons.element(boundBy: answer == "grant" ? 1 : 0)
+                guard button.waitForExistence(timeout: 20), buttons.count == 2 else {
+                    try Data(springboard.debugDescription.utf8).write(
+                        to: directory.appendingPathComponent("springboard.txt"), options: .atomic)
+                    try failedWait("No permission alert of two buttons to answer")
+                    return
+                }
+                button.tap()
+                // One tap only: a second would answer whatever stands there now.
+                let gone = Date().addingTimeInterval(10)
+                while springboard.alerts.firstMatch.exists, Date() < gone {
+                    Thread.sleep(forTimeInterval: 0.05)
+                }
+                guard !springboard.alerts.firstMatch.exists else {
+                    try Data(springboard.debugDescription.utf8).write(
+                        to: directory.appendingPathComponent("springboard.txt"), options: .atomic)
+                    try failedWait("The permission alert is still there after its button was tapped")
                     return
                 }
             default:

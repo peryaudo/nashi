@@ -65,8 +65,28 @@ The command prints one JSON line.
 | 1 or 2 | no report, a diagnostic on stderr | End `stuck`, a harness failure. |
 
 A refusal is the daemon's answer with exit 2 or 4, or a request file or tree
-the step cannot use. An error too long to hand over keeps the lines that name
-an error, its beginning (the app's log and the failed step's snapshot) and its
-end. The worker is handed at most two refusals per item; the
+the step cannot use.
+
+The error of a scenario whose test failed begins with its head, which
+`oracle/OracleHost/app_scenario.py` writes and the report keeps in front:
+
+```
+Failed step: <step id, or (unknown)>
+Labels of the last tree the app showed:
+  "<accessibility label or text, as a JSON string>"
+
+```
+
+One label a line, each once, in the tree's order, at most 40 of at most 100
+characters, then `[<n> more]`; `(none)` for a screen without a label and `(no
+tree recorded)` where the app gave none. An empty line ends the head. A line
+whose only error is `(null)` is left out, both of the report and of what the
+Mac keeps of `xcodebuild`'s output. An error too long to hand over keeps,
+after the head, the lines that name an error, its beginning (the app's log and
+the failed step's snapshot) and its end.
+
+For an app marked private the daemon answers with no text of the app: the
+error names only `apps/<name>/private/oracle-error.txt`, the ignored file that
+holds the head and the rest. The worker is handed at most two refusals per item; the
 third is `final`. The count is kept across runs in
 `harness/state/app-recording-refusals/<slug>`.
