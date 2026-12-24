@@ -155,8 +155,9 @@ The questions the documentation left open (U1 to U14), and what the simulator an
 Both rules below are fitted to the recorded values and agree with all of them (`spring_*`, `ending_times`, `ending_times_parameters`); no source states them.
 
 - A persistent spring (`default`, `spring`, `interactiveSpring`, `smooth`, `snappy`, `bouncy`) is integrated in steps of 1/300 s while the step ends before the time
-  asked (velocity first, then position). A call more than one second after the context's last one, or after the start with a fresh context, integrates one
-  sixtieth of a second only and goes on from the time asked (`spring_response_damping`). It answers nil at a time when the squared magnitudes of its velocity and acceleration
+  asked (velocity first, then position). A gap of more than one second since the context's last call, or since the start with a fresh context,
+  counts as one sixtieth of a second: the spring moves by that and the lag it had behind the last time asked, for a context kept over a gap (`gapShared`) as for a
+  fresh one just past a second (`edgeFresh`, both of `spring_response_damping`). It answers nil at a time when the squared magnitudes of its velocity and acceleration
   are both at most 0.06 squared and its distance from the value is at most a hundredth of the value's magnitude; a later time may answer a value again. So on the way
   to 1000 no call answers nil: within a second the spring does not bring the acceleration that low, and later fresh calls find it barely started. A spring that follows it on the same value goes on from its position
   and velocity. A fresh spring to the value zero is at rest at once
@@ -176,13 +177,6 @@ Both rules below are fitted to the recorded values and agree with all of them (`
 - Time is the number of frames since the animation began, at 60 a second, given by a `Timer` of the main run loop. The framework reads no clock. The target's run loop
   still waits in real time, so under load an animation takes longer, not fewer steps.
 
-## Asked, not yet observed
-
-No golden answers these yet (`gapShared` and `edgeFresh` of `spring_response_damping`).
-
-- Whether a kept context whose last call is more than a second back integrates one frame only, as a fresh one does past the first second. The target takes any such gap.
-- What fresh contexts answer at 1.01 and 1.25 s: the recorded times do not say where between 1 and 1.5 s the one-frame answer begins.
-
 ## Not probed
 
 The inputs named would settle each.
@@ -195,7 +189,7 @@ The inputs named would settle each.
 - A change of an `ObservableObject` after a `withAnimation` closure has returned: a view follows one through `ObservedObject`, `StateObject` or `EnvironmentObject`, which
   the target does not declare ([ViewCore gaps](../../known-gaps/SwiftUI/ViewCore.md)), so such a probe would not build. The settling input is the `@Observable` mounting of
   `held_nil_nested_after_write` with a `@Published` property read through `ObservedObject`.
-- The end of a persistent spring whose value is far below 0.01. Where between 1 and 1.5 s the long gap begins: the target takes more than 1 s.
+- The end of a persistent spring whose value is far below 0.01. Where between 1 and 1.01 s the long gap begins: the target takes more than 1 s.
 - Whether a spring takes over one that is delayed or speeded: record the values `animate` returns after a `shouldMerge` of the two.
 - A spring that follows a curve that has begun to move; a custom animation under a repetition.
 - A spring of a `repeatForever` with autoreverses; a change made in a callback during a pass with another animation.

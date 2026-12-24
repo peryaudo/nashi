@@ -115,7 +115,7 @@ private struct RepeatState {
     var start: TimeInterval = 0
 }
 
-// The step of a persistent spring, what one call integrates after too long a gap, and when it is
+// The step of a persistent spring, what too long a gap counts as, and when it is
 // at rest, all found from the recorded values: docs/spec/SwiftUI/Animations.md, "Springs on the target".
 private let springStep = 1.0 / 300
 private let springLongestGap = 1.0
@@ -222,15 +222,13 @@ private extension Animation.Curve {
         var state = context.state.slots[depth] as? SpringState<V> ?? SpringState<V>()
         if time < state.time { state = SpringState() }
         func acceleration() -> V { (value - state.position).scaled(stiffness) - state.velocity.scaled(damping) }
-        // A call too long after the one before it moves the spring by one frame only.
-        let skipped = time - state.asked > springLongestGap
-        let end = skipped ? state.time + springGapStep : time
-        while state.time + springStep < end {
+        // A gap too long since the last call counts as one frame.
+        if time - state.asked > springLongestGap { state.time += time - state.asked - springGapStep }
+        while state.time + springStep < time {
             state.time += springStep
             state.velocity += acceleration().scaled(springStep)
             state.position += state.velocity.scaled(springStep)
         }
-        if skipped { state.time = time }
         state.asked = time
         context.state.slots[depth] = state
         // A spring whose value is zero, as after a change there and back, rests by its distance alone.
