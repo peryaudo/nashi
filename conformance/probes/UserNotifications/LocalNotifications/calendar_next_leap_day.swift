@@ -40,7 +40,10 @@ func probe_UserNotifications_LocalNotifications_calendar_next_leap_day(_ r: Reco
     r.record("isNil", next == nil)
     r.record("month", found?.month)
     r.record("day", found?.day)
-    r.record("hour", found?.hour)
+    let call = fields(before)
+    r.record("hourIsCallHour", found.map { $0.hour == call.hour })
+    r.record("minuteIsCallMinute", found.map { $0.minute == call.minute })
+    r.record("secondIsCallSecond", found.map { $0.second == call.second })
     r.record("leapYear", found?.year.map { $0 % 4 == 0 })
     r.record("isFuture", delta.map { $0 > 0 })
 }

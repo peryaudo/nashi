@@ -23,16 +23,6 @@ private final class Box<Value: Sendable>: @unchecked Sendable {
 }
 
 @MainActor
-private func recordStatus(_ r: Recorder, _ center: UNUserNotificationCenter) {
-    let status = Box<Int?>(nil)
-    center.getNotificationSettings { settings in
-        status.update { $0 = settings.authorizationStatus.rawValue }
-    }
-    ProbeRunLoop.run(until: { status.read() != nil }, timeout: 0.2)
-    r.record("status", status.read())
-}
-
-@MainActor
 private func pending(_ center: UNUserNotificationCenter) -> [String]? {
     let result = Box<[String]?>(nil)
     center.getPendingNotificationRequests { requests in
@@ -129,7 +119,6 @@ private func settle(_ watcher: Watcher) {
 @MainActor
 func probe_UserNotifications_LocalNotifications_repeated_arrival_under_one_key(_ r: Recorder) {
     let center = UNUserNotificationCenter.current()
-    recordStatus(r, center)
     clean(center)
     defer {
         center.delegate = nil

@@ -148,7 +148,7 @@ No Apple behavior is defined by these; they are the way PROMPT.md §8 injects a 
 - Delivery: a request that is due becomes a notification dated by its due time on the notification clock. A
   non-repeating one leaves the pending list. In the foreground with a delegate that implements `willPresent` (either
   form, L23; the completion-handler form is asked first), the delegate is called on the main thread and the chosen
-  options decide: `list`, `banner` or `alert` puts it in the delivered list. `badge` alone does not (not probed).
+  options decide: `list`, `banner` or `alert` puts it in the delivered list. `badge` alone does not (Q-D6, no golden yet).
   With a delegate lacking the method, or without a delegate, it is not listed. In the background it is listed and no
   method is called. Calls are made one at a time, the next after the handler of the one before (Nashi's choice).
   Nothing is drawn or played, and no icon changes. A denied app receives nothing and its delegate is not called (L16);
@@ -198,8 +198,9 @@ Each cites its public probe; the recordings are of an authorized app (below).
   `interval_next_date_pending`).
 - Q-T3: the date is later than the call (`calendar_current_second`); empty components and a past full date give nil
   (`calendar_empty_components`, `calendar_full_date_past`); 30 February gives 1 March (`calendar_impossible_date`).
-  `calendar_next_leap_day` records 1 March at hour 1 for 29 February. Its golden was committed at 01:56 UTC, so Nashi
-  reads the hour as the time of the call and uses Foundation's `.nextTimePreservingSmallerComponents` (an inference).
+  An earlier recording of `calendar_next_leap_day` gave 1 March at hour 1 for 29 February, from a run at that hour, so
+  Nashi reads the time of day as that of the call and uses Foundation's `.nextTimePreservingSmallerComponents` (an
+  inference). The probe now records whether the hour, minute and second are the call's.
   Nanoseconds are kept, and a missing calendar or zone is the current one (`calendar_nanosecond_field`,
   `calendar_without_calendar_or_zone`, `calendar_zone_without_calendar`).
 - Q-A1 to Q-A3: `add` reports no error; the pending list is in the order of adding (`add_future_request`,
@@ -217,8 +218,8 @@ Each cites its public probe; the recordings are of an authorized app (below).
 ## Unspecified: confirm with a probe
 
 Rules for probes: those of [Center.md](Center.md) hold. No probe requests authorization or changes it. A probe that adds
-a request removes all pending requests and delivered notifications before it returns, and records
-`authorizationStatus` first, so a golden of a device that holds a stored answer is recognised. Tapping, a person's
+a request removes all pending requests and delivered notifications before it returns, and records no
+`authorizationStatus` value, which is what the device has stored (R67). Tapping, a person's
 answer and the background state cannot be probed. At most 80 public probes, compile probes included; the compile probes
 are one per type, `compile_<Type>`, as the entries name them (the types, members and conformances of the type together;
 deprecated members give a warning).
@@ -266,6 +267,9 @@ Center, in an app without authorization:
 - Q-D3. Whether a delivered identifier added again replaces the old entry (L7) and its place in a list of two.
 - Q-D4. Whether a nil-trigger request is ever seen in the pending list.
 - Q-D5. Whether a delegate with the `async` form of `willPresent` is called the same way.
+- Q-D6. Whether the delivered list holds a notification whose `willPresent` answer is `badge` alone.
+- Q-D7. With an empty identifier and nil trigger: whether `willPresent` is called, and what the delivered and pending
+  lists hold.
 
 If delivery or `add` needs authorization on the oracle, the goldens of Q-A and Q-D record the refusal, and the target
 follows them for the undetermined and denied states; its behavior once authorized is then what L12 to L23 say.
@@ -294,15 +298,15 @@ Source: the oracle run of request 001798077275436-00790079. Public probes, now d
 
 ## The state of the oracle's app
 
-The public goldens of this area that record the authorization status hold 2, `authorized` (oracle runs of 2026-12-23).
-The device kept an authorization that no probe of this area requested. So what they record for Q-A1 to Q-A3 and Q-D1
-to Q-D5 is the behavior of an authorized app, not of one without authorization. The behavior in the undetermined and
-denied states is not observed: the sentences above that take it from these answers have no source. A probe host in the
-fresh state records status 0, which differs from these goldens in that key.
+The goldens of 2026-12-23 that recorded the authorization status held 2, `authorized`. The device kept an authorization
+that no probe of this area requested. So what the goldens record for Q-A1 to Q-A3 and Q-D1 to Q-D5 is the behavior of an
+authorized app. The behavior in the undetermined and denied states is not observed: the sentences above that take it
+from these answers have no source. The status is state of the host (R67), so the probes no longer record it;
+`add_future_request` records only whether it is the same before and after.
 
 ## Probe coverage
 
-The area has 74 public probes, 13 of them compile probes. `delivered_replacement_by_identifier` asks the replacement
+The area has 76 public probes, 13 of them compile probes. `delivered_replacement_by_identifier` asks the replacement
 half of Q-D3. The place of a replaced entry in a list of two is not asked: the three runs of the
 probe that recorded it did not agree. The holdout covers content defaults, stored texts and `userInfo`,
 copies, equality, sound names and identifier constants, presentation option arithmetic, interval and calendar triggers,

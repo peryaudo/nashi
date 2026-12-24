@@ -23,16 +23,6 @@ private final class Box<Value: Sendable>: @unchecked Sendable {
 }
 
 @MainActor
-private func recordStatus(_ r: Recorder, _ center: UNUserNotificationCenter) {
-    let status = Box<Int?>(nil)
-    center.getNotificationSettings { settings in
-        status.update { $0 = settings.authorizationStatus.rawValue }
-    }
-    ProbeRunLoop.run(until: { status.read() != nil }, timeout: 0.2)
-    r.record("status", status.read())
-}
-
-@MainActor
 private func pending(_ center: UNUserNotificationCenter) -> [String]? {
     let result = Box<[String]?>(nil)
     center.getPendingNotificationRequests { requests in
@@ -89,7 +79,6 @@ private func later(_ seconds: TimeInterval) -> UNTimeIntervalNotificationTrigger
 @MainActor
 func probe_UserNotifications_LocalNotifications_async_add_and_pending(_ r: Recorder) {
     let center = UNUserNotificationCenter.current()
-    recordStatus(r, center)
     clean(center)
     defer { clean(center) }
     let result = Box<(done: Bool, domain: String?, code: Int?, pending: [String])>((false, nil, nil, []))
