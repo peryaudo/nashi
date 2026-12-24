@@ -121,61 +121,7 @@ Named probes are public ones of `conformance/probes/SwiftUI/TabView/`.
 - M6, the mount: without a binding the first tab shows (`unbound_activate`, `old_form_unbound`).
 - M8: a hidden tab's own state change waits until it is shown (`hidden_tab_own_state`); new input from the owner reaches a tab shown before while it is hidden (`hidden_tab_input_change`).
 - M9: `tag` and `tabItem` select as `Tab` values do; a view without a tag is shown only as the first; a view without `tabItem` keeps an empty slot; `badge` may stand on either side of them (`old_form_*`).
-  A view tagged with `includeOptional: false` is not selected by an `Int` selection (`old_form_tag_without_optional`): the tag answers the selection as an optional.
-- M10: a changed title or badge shows without the content being built again (`title_changes_shown`, `badge_changes_shown`).
-- T1: without a selection, `SelectionValue` is `Never` for `Tab` content and `Int` for views (`unbound_selection_type`; the compiler's diagnostic on `compile_tab_view_forms`).
-
-### Geometry and hierarchy
-
-- G1: the content lies in the safe area with the bar's 49 points added to the bottom inset: at 402 by 874, the frame (0, 62, 402, 729) with insets 62 and 83 (`content_flexible_frame`); it reaches the screen's edges when it ignores the safe area (`content_ignores_safe_area`).
-- G2: the hosting controller has a child controller (`host_child_controllers`).
-- G4: a navigation stack in a tab ends its content at the same bottom inset and keeps its path while another tab shows; hiding the tab disappears the shown screen (`navigation_inside_tab`, `navigation_paths_per_tab`).
-
-### Badge
-
-- B1: 0, `nil` and an empty string show nothing; a negative count shows its digits (`badge_zero_negative`, `badge_strings`, `badge_old_form_nil`, `badge_text_values`).
-- B2: the `View` form reaches the item from a `tabItem` view and not from a `Tab`'s content (`old_form_modifier_order`, `badge_view_on_content`).
-
-### The bar's geometry
-
-From `bar_*`, `item_*`, `badge_*` and `elements_*`, at 402 by 874; the bar's top is the content's bottom.
-
-- Item middles, from the screen's middle, by their number: 0; ∓43; 0 and ∓85.67; ∓42.17 and ∓126.83; −137.83, −68.75, 0.17, 68.42 and 137.67. The fourth of four is not recorded by an image: it mirrors the first, a choice.
-- An item whose image or title needs more than its place widens all alike: an image's width and 32 (`item_large_image`). The 32 around a title is a choice (see the gaps file). The items take at most the screen's width less 58.
-- A title's center is 45 below the bar's top. A picture's center is 24 below it over a title and 31 alone; its left edge rests on a whole point.
-- A symbol's image view has its own size by name (`bar_two_items`, `bar_five_items`, `bar_symbol_sizes`; the table is in `TabBar.swift`), its middle 24 below the bar's top (`star` 23.17, `gear` 23.83).
-  `gear.fill`, `magnifyingglass.fill`, `calendar.fill` and `list.bullet.fill` show no image (`bar_symbol_sizes`). A name without a recording takes 29 by 29, a choice of the target's look.
-- A badge starts 4.67 before its image's trailing edge, or 4 before the middle of an item with a title alone; it is 6 below the bar's top, 18.33 high and at least as wide.
-- A count of 1000 and above is written with grouping (`badge_counts`).
-- Of two `badge` or two `tag` modifiers on one view the innermost counts (`old_form_modifier_order`).
-
-### Accessibility and tap
-
-- A1. The entries of the bar: number of nodes, their order, labels (title, or image's name, or empty), traits (button, selected), values and frames; whether a container node holds them; whether hidden tabs' contents are absent.
-- A2. A tap inside an item and in the gaps between items: which selects.
-
-### Types
-
-- T1. The printed type of a `TabView` built without a selection (`SelectionValue` `Never`, `Int` or another) and of one with `tabItem` views, for the compile probe.
-
-### Drawing
-
-The bar is drawn plausibly; sample points can record its background and the colors of the selected and unselected items in the light and the dark style. These serve as a guide and need no exact match (ADR-0301).
-
-## Oracle answers
-
-Named probes are public ones of `conformance/probes/SwiftUI/TabView/`.
-
-### Mounting and selection
-
-- M1: at mount only the selected content's body runs and only it appears (`mounted_content_first`); every label closure runs, and again with each evaluation of the owner (`mounted_label_closures`).
-- M2: on a change by code the new content is built then, and it appears before the old one disappears (`selection_change_events`, `visit_three_tabs`).
-- M3: a tab shown again keeps its state, appears again, and does not run its body again (`return_keeps_state`, `visit_three_tabs`).
-- M5: a value no tab has shows the first tab, at mount and after a change (`missing_value_at_mount`, `missing_value_after_change`). The same holds for `nil` (`optional_value_tabs`, `old_form_optional_selection`).
-- M6, the mount: without a binding the first tab shows (`unbound_activate`, `old_form_unbound`).
-- M8: a hidden tab's own state change waits until it is shown (`hidden_tab_own_state`); new input from the owner reaches a tab shown before while it is hidden (`hidden_tab_input_change`).
-- M9: `tag` and `tabItem` select as `Tab` values do; a view without a tag is shown only as the first; a view without `tabItem` keeps an empty slot; `badge` may stand on either side of them (`old_form_*`).
-  A view tagged with `includeOptional: false` is not selected by an `Int` selection (`old_form_tag_without_optional`): the tag answers the selection as an optional.
+  A view tagged with `includeOptional: false` is not selected by an `Int?` selection (`old_form_tag_without_optional`). What an `Int` selection does with it is asked by the `plain*` records of the same probe, which have no golden yet.
 - M10: a changed title or badge shows without the content being built again (`title_changes_shown`, `badge_changes_shown`).
 - T1: without a selection, `SelectionValue` is `Never` for `Tab` content and `Int` for views (`unbound_selection_type`; the compiler's diagnostic on `compile_tab_view_forms`).
 
@@ -194,10 +140,14 @@ Named probes are public ones of `conformance/probes/SwiftUI/TabView/`.
 
 From `bar_*`, `item_*` and `badge_*`, at 402 by 874; the bar's top is the content's bottom.
 
-- Items are centered on the screen, 86 apart for one or two, a third less for three; they share a width, at least an image's width and 32, and at most the screen's width less 58 over their count.
+- Item middles, from the screen's middle, by their number: 0; ∓43; 0 and ∓85.67; ∓42.17 and ∓126.83; −137.83, −68.75, 0.17, 68.42 and 137.67. The fourth of four is not recorded by an image: it mirrors the first, a choice.
+- An item whose image or title needs more than its place widens all alike: an image's width and 32 (`item_large_image`). The 32 around a title is a choice (see the gaps file). The items take at most the screen's width less 58.
 - A title's center is 45 below the bar's top. A picture's center is 24 below it over a title and 31 alone; its left edge rests on a whole point.
-- A symbol's image view is 30.33 by 28.33 for `star` and 29 by 29 for `gear` (`bar_two_items`). The badge's place gives 33.33 as the width of `house`. No other symbol is recorded: it takes 29 by 29, a choice of the target's look.
+- A symbol's image view has its own size by name (`bar_two_items`, `bar_five_items`, `bar_symbol_sizes`; the table is in `TabBar.swift`), its middle 24 below the bar's top (`star` 23.17, `gear` 23.83).
+  `gear.fill`, `magnifyingglass.fill`, `calendar.fill` and `list.bullet.fill` show no image (`bar_symbol_sizes`). A name without a recording takes 29 by 29, a choice of the target's look.
 - A badge starts 4.67 before its image's trailing edge, or 4 before the middle of an item with a title alone; it is 6 below the bar's top, 18.33 high and at least as wide.
+- A count of 1000 and above is written with grouping (`badge_counts`).
+- Of two `badge` or two `tag` modifiers on one view the innermost counts (`old_form_modifier_order`).
 
 ### Accessibility and tap
 
@@ -226,7 +176,7 @@ The public probes are under `conformance/probes/SwiftUI/TabView/` (60). The hold
 | M5, M6 | `missing_value_*`, `unbound_activate` |
 | M8, M10 | `hidden_tab_*`, `title_changes_shown`, `badge_changes_shown` |
 | M9 | `old_form_*`, `optional_value_tabs`, `string_values` |
-| G1, G2 | `content_*`, `bar_*`, `host_child_controllers`; long titles at 2 and 5 items in `elements_*` |
+| G1, G2 | `content_*`, `bar_*`, `host_child_controllers`; long titles at 2 and 5 items in `elements_*`, by relations only |
 | G3, G4 | `item_*`, `navigation_*` |
 | B1–B3 | `badge_*` |
 | A1, A2 | none (see below) |
@@ -237,6 +187,7 @@ How the probes observe, within what "How to observe" allows:
 - No public call delivers a touch. The `activate_*` probes and others call `accessibilityActivate()` on the element that carries the item's label, but found no such element, so they observe no tap. A tap and the entries for accessibility need tests of the target's own, or a recording under an accessibility client.
 - A badge's label is centered in a shape whose width follows the system font's text, so probes of word, styled and negative badges record only the text and the row of a badge. `badge_counts` records the places of short counts and, after a change, the texts of 999 and above.
 - Where a bar holds four or five items, a title can be found twice, less than a point apart. Those probes record one title per item and take the item's place from its image view.
+- The places of items beside a long title follow that title's width in the system font. `elements_*` record titles, rows, image sizes and whether each gap between images is wider than usual, and no horizontal place.
 - `bar_symbol_sizes` records the image view's size for 24 common symbol names, outlined and filled. It does not cover every symbol name: sizes of symbol images at large belong to the area of those images.
 - What a touch writes (on an item, on the selected item, between items) has no probe. It needs a real touch or a recording of an app under an accessibility client, and neither is a probe request.
 - The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views; no tree snapshot is taken, and no pixel of the bar is sampled.
