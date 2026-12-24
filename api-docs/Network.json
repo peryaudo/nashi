@@ -1,0 +1,1235 @@
+{
+  "module": "Network",
+  "symbols": [
+    {
+      "name": "NWPathMonitor",
+      "kind": "class",
+      "declaration": "final class NWPathMonitor",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
+      "area": "Network/PathMonitor",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NWPathMonitor:AsyncSequence",
+      "kind": "conformance",
+      "declaration": "extension NWPathMonitor : AsyncSequence",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor:Copyable",
+      "kind": "conformance",
+      "declaration": "extension NWPathMonitor : Copyable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NWPathMonitor : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor:Escapable",
+      "kind": "conformance",
+      "declaration": "extension NWPathMonitor : Escapable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NWPathMonitor : Sendable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NWPathMonitor : SendableMetatype",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/init()",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.init(requiredInterfaceType:)",
+      "kind": "init",
+      "declaration": "init(requiredInterfaceType: NWInterface.InterfaceType)",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/init(requiredinterfacetype:)",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.init(prohibitedInterfaceTypes:)",
+      "kind": "init",
+      "declaration": "init(prohibitedInterfaceTypes: [NWInterface.InterfaceType])",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/init(prohibitedinterfacetypes:)",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.start(queue:)",
+      "kind": "method",
+      "declaration": "final func start(queue: DispatchQueue)",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/start(queue:)",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.cancel()",
+      "kind": "method",
+      "declaration": "final func cancel()",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/cancel()",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.queue",
+      "kind": "property",
+      "declaration": "final var queue: DispatchQueue? { get }",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/queue",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.currentPath",
+      "kind": "property",
+      "declaration": "final var currentPath: NWPath { get set }",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/currentpath",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.pathUpdateHandler",
+      "kind": "property",
+      "declaration": "@preconcurrency final var pathUpdateHandler: (@Sendable (NWPath) -> Void)? { get set }",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/pathupdatehandler",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.ethernetChannel",
+      "kind": "property",
+      "declaration": "static var ethernetChannel: NWPathMonitor { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "13.0",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/ethernetchannel",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPathMonitor.Iterator",
+      "kind": "struct",
+      "declaration": "struct Iterator",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/iterator",
+      "area": "Network/PathMonitor",
+      "compileProbe": null,
+      "membersTranscribed": false
+    },
+    {
+      "name": "NWPathMonitor.Iterator:AsyncIteratorProtocol",
+      "kind": "conformance",
+      "declaration": "extension NWPathMonitor.Iterator : AsyncIteratorProtocol",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpathmonitor/iterator",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath",
+      "kind": "struct",
+      "declaration": "struct NWPath",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath",
+      "area": "Network/PathMonitor",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NWPath:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NWPath : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NWPath : Equatable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NWPath : Sendable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NWPath : SendableMetatype",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: NWPath, rhs: NWPath) -> Bool",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.status",
+      "kind": "property",
+      "declaration": "let status: NWPath.Status",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.property",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.usesInterfaceType(_:)",
+      "kind": "method",
+      "declaration": "func usesInterfaceType(_ type: NWInterface.InterfaceType) -> Bool",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/usesinterfacetype(_:)",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.availableInterfaces",
+      "kind": "property",
+      "declaration": "let availableInterfaces: [NWInterface]",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/availableinterfaces",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.gateways",
+      "kind": "property",
+      "declaration": "var gateways: [NWEndpoint] { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/gateways",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.supportsIPv4",
+      "kind": "property",
+      "declaration": "let supportsIPv4: Bool",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/supportsipv4",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.supportsIPv6",
+      "kind": "property",
+      "declaration": "let supportsIPv6: Bool",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/supportsipv6",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.supportsDNS",
+      "kind": "property",
+      "declaration": "let supportsDNS: Bool",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/supportsdns",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.isConstrained",
+      "kind": "property",
+      "declaration": "var isConstrained: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/isconstrained",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.isExpensive",
+      "kind": "property",
+      "declaration": "let isExpensive: Bool",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/isexpensive",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.localEndpoint",
+      "kind": "property",
+      "declaration": "let localEndpoint: NWEndpoint?",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/localendpoint",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.remoteEndpoint",
+      "kind": "property",
+      "declaration": "let remoteEndpoint: NWEndpoint?",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/remoteendpoint",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.isUltraConstrained",
+      "kind": "property",
+      "declaration": "var isUltraConstrained: Bool { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/isultraconstrained",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.linkQuality",
+      "kind": "property",
+      "declaration": "var linkQuality: NWPath.LinkQuality { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.property",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.unsatisfiedReason",
+      "kind": "property",
+      "declaration": "var unsatisfiedReason: NWPath.UnsatisfiedReason { get }",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.property",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.wifiAware",
+      "kind": "property",
+      "declaration": "var wifiAware: WAPath? { get async throws }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/wifiaware",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.Status",
+      "kind": "enum",
+      "declaration": "enum Status",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NWPath.Status:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NWPath.Status : Equatable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.Status:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NWPath.Status : Hashable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.Status:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NWPath.Status : Sendable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.Status:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NWPath.Status : SendableMetatype",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.Status.satisfied",
+      "kind": "case",
+      "declaration": "case satisfied",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum/satisfied",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.Status.unsatisfied",
+      "kind": "case",
+      "declaration": "case unsatisfied",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum/unsatisfied",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.Status.requiresConnection",
+      "kind": "case",
+      "declaration": "case requiresConnection",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/status-swift.enum/requiresconnection",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.LinkQuality",
+      "kind": "enum",
+      "declaration": "enum LinkQuality",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NWPath.LinkQuality:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NWPath.LinkQuality : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.LinkQuality:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NWPath.LinkQuality : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.LinkQuality:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NWPath.LinkQuality : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.LinkQuality:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NWPath.LinkQuality : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.LinkQuality.good",
+      "kind": "case",
+      "declaration": "case good",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/good",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.LinkQuality.minimal",
+      "kind": "case",
+      "declaration": "case minimal",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/minimal",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.LinkQuality.moderate",
+      "kind": "case",
+      "declaration": "case moderate",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/moderate",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.LinkQuality.unknown",
+      "kind": "case",
+      "declaration": "case unknown",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/linkquality-swift.enum/unknown",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.UnsatisfiedReason",
+      "kind": "enum",
+      "declaration": "enum UnsatisfiedReason",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "NWPath.UnsatisfiedReason:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NWPath.UnsatisfiedReason : Equatable",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.UnsatisfiedReason:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NWPath.UnsatisfiedReason : Hashable",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.UnsatisfiedReason:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NWPath.UnsatisfiedReason : Sendable",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.UnsatisfiedReason:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NWPath.UnsatisfiedReason : SendableMetatype",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.UnsatisfiedReason.cellularDenied",
+      "kind": "case",
+      "declaration": "case cellularDenied",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum/cellulardenied",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.UnsatisfiedReason.localNetworkDenied",
+      "kind": "case",
+      "declaration": "case localNetworkDenied",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum/localnetworkdenied",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.UnsatisfiedReason.notAvailable",
+      "kind": "case",
+      "declaration": "case notAvailable",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum/notavailable",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.UnsatisfiedReason.vpnInactive",
+      "kind": "case",
+      "declaration": "case vpnInactive",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum/vpninactive",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    },
+    {
+      "name": "NWPath.UnsatisfiedReason.wifiDenied",
+      "kind": "case",
+      "declaration": "case wifiDenied",
+      "availability": {
+        "iOS": "14.2",
+        "iPadOS": "14.2",
+        "macCatalyst": "14.2",
+        "macOS": "11.0",
+        "tvOS": "14.2",
+        "visionOS": "1.0",
+        "watchOS": "7.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/network/nwpath/unsatisfiedreason-swift.enum/wifidenied",
+      "area": "Network/PathMonitor",
+      "compileProbe": null
+    }
+  ]
+}
