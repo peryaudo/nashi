@@ -2669,7 +2669,7 @@ precondition(germanSize.width > englishSize.width)
             fonts = dict(os.environ,
                          NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
                          NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
-            for section in ("fills", "strokes", "composition", "wide-curves", "buttons", "styles",
+            for section in ("fills", "strokes", "composition", "wide-curves", "buttons", "styles", "semantic",
                             "updates", "mirroring"):
                 with self.subTest(section):
                     run = subprocess.run([executable, section], capture_output=True, text=True, timeout=HANG_LIMIT)
@@ -2681,8 +2681,6 @@ precondition(germanSize.width > englishSize.width)
                     ("nan-limit", "Shape.stroke(_:style:)"),
                     ("nan-path", "Shape.fill(_:style:)"),
                     ("other-style", "Shape.fill(_:style:)"),
-                    ("unresolved-color", "Color.red resolution"),
-                    ("unresolved-tint", "Color.red resolution"),
                     ("tinted-text", "View.tint(_:)"),
                     ("tinted-progress", "View.tint(_:)"),
                     ("tinted-stack", "View.tint(_:)"),
@@ -2713,7 +2711,6 @@ precondition(germanSize.width > englishSize.width)
             for case, member in (("system-size", "Font.system(size:weight:design:)"),
                                  ("system-design", "Font.system(size:weight:design:)"),
                                  ("secondary-of-color", "ShapeStyle.secondary of a color"),
-                                 ("color-name", "ShapeStyle.blue"),
                                  ("font-weight", "Font.Weight.medium")):
                 trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertLess(trapped.returncode, 0, case)

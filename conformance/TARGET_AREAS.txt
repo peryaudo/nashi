@@ -221,3 +221,4 @@ AVFAudio/AVAudioSession
 CoreText/StringAttributes
 UIKit/SymbolLookup
 AVFAudio/AVAudioPlayer
+SwiftUI/Color

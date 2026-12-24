@@ -60,7 +60,6 @@ private struct Screen {
         case "system-size": _ = Font.system(size: .nan)
         case "system-design": _ = Font.system(size: 17, design: .serif)
         case "secondary-of-color": _ = screen(VStack { Text("Marsh").foregroundStyle(.secondary) }.foregroundStyle(.red))
-        case "color-name": _ = screen(Text("Marsh").foregroundStyle(.blue))
         case "font-weight": _ = Font.Weight.medium
         case nil: checks()
         default: preconditionFailure("unknown case")
@@ -382,6 +381,13 @@ private struct Screen {
             Text("MMMM").foregroundStyle(.black).measured("black")
             Text("MMMM").foregroundStyle(.white).measured("white")
         }.background(Color(UIColor.blue)))
+        let named = screen(VStack {
+            Text("MMMM").foregroundStyle(.blue).measured("named")
+            Text("MMMM").foregroundStyle(Color(UIColor.systemBlue)).measured("system")
+        })
+        let system = named.ink("system")
+        precondition(system[2] > 200 && system[0] < 100, "The system's blue: \(system)")
+        near(named.ink("named"), system, "Text in the named blue")
         near(result.ink("black").map { min($0, 255) }, [0, 0, 0], "Black text")
         let white = result.frames["white"]!
         precondition(stride(from: white.minX, to: white.maxX, by: 1.0 / 3).contains {

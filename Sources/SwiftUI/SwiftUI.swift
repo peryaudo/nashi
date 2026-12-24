@@ -138,23 +138,6 @@ public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
 
 public struct ColumnNavigationViewStyle: NavigationViewStyle {}
 
-@frozen public nonisolated struct Color: CustomStringConvertible, Equatable, Hashable, ShapeStyle, Sendable {
-    @usableFromInline internal let color: UIColor?
-    public init(_ color: UIColor) { self.color = color }
-    private init(semanticRed: Void) { color = nil }
-    public static var clear: Color { Color(.clear) }
-    public static var red: Color { Color(semanticRed: ()) }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
-        guard let left = lhs.color, let right = rhs.color else { nashiUnimplemented("Color.== (semantic red)") }
-        return left.isEqual(right)
-    }
-    public nonisolated func hash(into hasher: inout Hasher) {
-        guard let color else { nashiUnimplemented("Color.hash(into:) (semantic red)") }
-        hasher.combine(color.hash)
-    }
-    public nonisolated var description: String { nashiUnimplemented("Color.description") }
-}
-
 public enum ColorScheme: CaseIterable, Equatable, Hashable, Sendable {
     public static var allCases: [ColorScheme] { [.light, .dark] }
     case dark
@@ -339,7 +322,7 @@ public struct EnvironmentValues: CustomStringConvertible {
               holdsAccessibilityWrites == other.holdsAccessibilityWrites,
               layoutDirection == other.layoutDirection, locale == other.locale, sizeCategory == other.sizeCategory,
               font == other.font, multilineTextAlignment == other.multilineTextAlignment, isButtonLabel == other.isButtonLabel,
-              tint.map(\.color) == other.tint.map(\.color),
+              tint == other.tint,
               values.count == other.values.count else { return false }
         return values.allSatisfy { key, value in
             guard let otherValue = other.values[key] else { return false }
@@ -940,33 +923,32 @@ extension ShapeStyle where Self == HierarchicalShapeStyle {
 }
 
 extension ShapeStyle where Self == Color {
-    public static var black: Color { Color(.black) }
+    public static var black: Color { Color.black }
+    public static var blue: Color { Color.blue }
+    public static var brown: Color { Color.brown }
     public static var clear: Color { Color.clear }
+    public static var cyan: Color { Color.cyan }
+    public static var gray: Color { Color.gray }
+    public static var green: Color { Color.green }
+    public static var indigo: Color { Color.indigo }
+    public static var mint: Color { Color.mint }
+    public static var orange: Color { Color.orange }
+    public static var pink: Color { Color.pink }
+    public static var purple: Color { Color.purple }
     public static var red: Color { Color.red }
-    public static var white: Color { Color(.white) }
-    public static var blue: Color { nashiUnimplemented("ShapeStyle.blue") }
-    public static var brown: Color { nashiUnimplemented("ShapeStyle.brown") }
-    public static var cyan: Color { nashiUnimplemented("ShapeStyle.cyan") }
-    public static var gray: Color { nashiUnimplemented("ShapeStyle.gray") }
-    public static var green: Color { nashiUnimplemented("ShapeStyle.green") }
-    public static var indigo: Color { nashiUnimplemented("ShapeStyle.indigo") }
-    public static var mint: Color { nashiUnimplemented("ShapeStyle.mint") }
-    public static var orange: Color { nashiUnimplemented("ShapeStyle.orange") }
-    public static var pink: Color { nashiUnimplemented("ShapeStyle.pink") }
-    public static var purple: Color { nashiUnimplemented("ShapeStyle.purple") }
-    public static var teal: Color { nashiUnimplemented("ShapeStyle.teal") }
-    public static var yellow: Color { nashiUnimplemented("ShapeStyle.yellow") }
+    public static var teal: Color { Color.teal }
+    public static var white: Color { Color.white }
+    public static var yellow: Color { Color.yellow }
 }
 
 /// What a foreground style asks for, before the view it colors is known.
 @usableFromInline internal enum ForegroundPaint: Hashable, Sendable {
-    case red
-    case fixed(UIColor)
+    case color(Color)
     case level(Int)
 
     init(_ style: some ShapeStyle) {
-        if let color = style as? Color {
-            self = color.color.map(ForegroundPaint.fixed) ?? .red
+        if let color = Color(style: style) {
+            self = .color(color)
         } else if let style = style as? HierarchicalShapeStyle {
             self = .level(style.level)
         } else {

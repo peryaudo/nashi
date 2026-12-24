@@ -467,13 +467,8 @@ internal struct SafeArea {
         if let color = view as? Color {
             return ViewLayout(count: 1, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, draw: { rect, _ in
                 if !HiddenLayout.active, let host = self.host {
-                    let layer: CALayer
-                    if let resolved = color.color {
-                        layer = CALayer()
-                        layer.backgroundColor = environment.resolved(resolved).cgColor
-                    } else {
-                        layer = UnresolvedRedLayer()
-                    }
+                    let layer = CALayer()
+                    layer.backgroundColor = environment.resolved(color.uiColor).cgColor
                     let destination = self.drawingView ?? host
                     layer.frame = destination.convert(rect, from: host.window)
                     destination.layer.addSublayer(layer)
@@ -575,9 +570,9 @@ internal struct SafeArea {
         let x = (origin.x * scale).rounded() / scale, y = (origin.y * scale).rounded() / scale
         guard let edges = path.paintedEdges(paint.operation) else { return }
         // A rectangle's fill is a plain color layer, composited as a color view is.
-        if case .fill(let style) = paint.operation, style.isAntialiased, let color = paint.color,
+        if case .fill(let style) = paint.operation, style.isAntialiased,
            let rect = path.soleRectangle {
-            if !rect.isEmpty { drawColor(color, in: rect.offsetBy(dx: x, dy: y)) }
+            if !rect.isEmpty { drawColor(paint.color, in: rect.offsetBy(dx: x, dy: y)) }
             return
         }
         var minX = x + edges.minX, minY = y + edges.minY, maxX = x + edges.maxX, maxY = y + edges.maxY
@@ -593,16 +588,11 @@ internal struct SafeArea {
         maxY = (maxY * scale).rounded(.up) / scale
         guard minX < maxX, minY < maxY else { return }
         let region = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
-        let layer: CALayer
-        if let color = paint.color {
-            guard let image = path.image(paint.operation, color: color.cgColor,
-                                         region: region.offsetBy(dx: -x, dy: -y), scale: scale) else { return }
-            layer = CALayer()
-            layer.contents = image
-            layer.contentsScale = scale
-        } else {
-            layer = UnresolvedRedLayer()
-        }
+        guard let image = path.image(paint.operation, color: paint.color.cgColor,
+                                     region: region.offsetBy(dx: -x, dy: -y), scale: scale) else { return }
+        let layer = CALayer()
+        layer.contents = image
+        layer.contentsScale = scale
         let destination = drawingView ?? host
         layer.frame = destination.convert(region, from: host.window)
         destination.layer.addSublayer(layer)
@@ -743,13 +733,6 @@ internal struct SafeArea {
         var layout = build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
         if isBuildingList && layout.members == nil && layout.listEntries == nil { layout.rowIdentity = ObjectIdentifier(node) }
         return layout
-    }
-}
-
-private final class UnresolvedRedLayer: CALayer {
-    override var backgroundColor: CGColor? {
-        get { nashiUnimplemented("Color.red resolution") }
-        set { nashiUnimplemented("Color.red resolution") }
     }
 }
 

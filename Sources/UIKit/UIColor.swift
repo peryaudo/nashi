@@ -41,19 +41,33 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     }
 
     public convenience init?(named name: String) {
-        // See docs/spec/nashi/Resources.md for the compiled color record format.
-        guard !name.isEmpty, !name.contains("/"), !name.contains("\0"),
-              let url = Bundle.main.url(forResource: name, withExtension: "plist", subdirectory: "NashiColors"),
-              let data = try? Data(contentsOf: url),
-              let record = try? PropertyListDecoder().decode(NamedColorRecord.self, from: data),
-              let any = Self.namedColor(record.colorSpace, record.components) else { return nil }
-        guard let variant = record.dark else {
-            self.init(cgColor: any)
+        guard let variants = Self.namedVariants(name, in: .main) else { return nil }
+        guard let dark = variants.dark else {
+            self.init(cgColor: variants.any)
             return
         }
-        guard let dark = Self.namedColor(variant.colorSpace, variant.components) else { return nil }
-        let colors = (any: UIColor(cgColor: any), dark: UIColor(cgColor: dark))
+        let colors = (any: UIColor(cgColor: variants.any), dark: UIColor(cgColor: dark))
         self.init(dynamicProvider: { $0.userInterfaceStyle == .dark ? colors.dark : colors.any })
+    }
+
+    /// The color set `name` of `bundle`, as `init(named:)` reads the main bundle's.
+    package static func nashiNamed(_ name: String, in bundle: Bundle) -> UIColor? {
+        guard let variants = namedVariants(name, in: bundle) else { return nil }
+        guard let dark = variants.dark else { return UIColor(cgColor: variants.any) }
+        let colors = (any: UIColor(cgColor: variants.any), dark: UIColor(cgColor: dark))
+        return UIColor { $0.userInterfaceStyle == .dark ? colors.dark : colors.any }
+    }
+
+    private static func namedVariants(_ name: String, in bundle: Bundle) -> (any: CGColor, dark: CGColor?)? {
+        // See docs/spec/nashi/Resources.md for the compiled color record format.
+        guard !name.isEmpty, !name.contains("/"), !name.contains("\0"),
+              let url = bundle.url(forResource: name, withExtension: "plist", subdirectory: "NashiColors"),
+              let data = try? Data(contentsOf: url),
+              let record = try? PropertyListDecoder().decode(NamedColorRecord.self, from: data),
+              let any = namedColor(record.colorSpace, record.components) else { return nil }
+        guard let variant = record.dark else { return (any, nil) }
+        guard let dark = namedColor(variant.colorSpace, variant.components) else { return nil }
+        return (any, dark)
     }
 
     private static func namedColor(_ space: String, _ components: [Double]) -> CGColor? {
@@ -131,7 +145,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         super.init()
     }
 
-    internal var isDynamic: Bool { dynamicProvider != nil }
+    package var isDynamic: Bool { dynamicProvider != nil }
 
     public func resolvedColor(with traitCollection: UITraitCollection) -> UIColor {
         var resolved: UIColor = self

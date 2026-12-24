@@ -66,6 +66,7 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "wide-curves": wideCurves()
         case "buttons": buttons()
         case "styles": styles()
+        case "semantic": semantic()
         case "updates": updates()
         case "mirroring": mirroring()
         case let input?: stops(input)
@@ -204,6 +205,25 @@ private let clear: Pixel = [0, 0, 0, 0]
         }
     }
 
+    /// The semantic red paints a fill and a button's tint as the system's red does, in either style.
+    private static func semantic() {
+        let tiles = VStack(spacing: 4) {
+            Nested().fill(Color.red).tile("fill")
+            Button(action: {}) { Nested() }.tint(Color.red).tile("tint")
+            Nested().fill(Color(UIColor.systemRed)).tile("system")
+            Nested().fill(Color.red).environment(\.colorScheme, .dark).tile("darkFill")
+            Nested().fill(Color(UIColor.systemRed)).environment(\.colorScheme, .dark).tile("darkSystem")
+        }
+        mounted(tiles) { pixel, _ in
+            let system = pixel("system", 20, 30), dark = pixel("darkSystem", 20, 30)
+            precondition(system[0] > 200 && system[2] < 100 && system[3] == 255, "the system's red: \(system)")
+            precondition(dark != system, "the system's red follows the style: \(dark)")
+            expect(pixel("fill", 20, 30), system, "a semantic fill")
+            expect(pixel("tint", 20, 30), system, "a semantic tint")
+            expect(pixel("darkFill", 20, 30), dark, "a semantic fill in the dark")
+        }
+    }
+
     private static func styles() {
         let tiles = VStack(spacing: 4) {
             Nested().fill(Color(dynamic)).tile("light")
@@ -270,8 +290,6 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "nan-limit": stroke(2, limit: .nan)
         case "nan-path": AnyView(Path(CGRect(x: 0, y: CGFloat.nan, width: 10, height: 10)).fill(Color(red)).tile("t"))
         case "other-style": AnyView(Nested().fill(OtherStyle()).tile("t"))
-        case "unresolved-color": AnyView(Nested().fill(Color.red).tile("t"))
-        case "unresolved-tint": AnyView(Button(action: {}) { Nested() }.tint(Color.red).tile("t"))
         case "tinted-text": AnyView(Button(action: {}) { Text("a") }.tint(Color(red)).tile("t"))
         case "tinted-progress": AnyView(ProgressView().tint(Color(red)).tile("t"))
         case "tinted-stack": AnyView(NavigationStack { Nested() }.tint(Color(red)))

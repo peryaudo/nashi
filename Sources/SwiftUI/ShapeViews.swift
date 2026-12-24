@@ -13,10 +13,10 @@ internal import NashiRuntime
     guard environment.tint == nil else { nashiUnimplemented("View.tint(_:)") }
 }
 
-/// How a shape view paints its path. A color without a value is one that has no resolution yet.
+/// How a shape view paints its path.
 internal struct ShapePaint {
     let operation: ShapeOperation
-    let color: UIColor?
+    let color: UIColor
 }
 
 private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollection {
@@ -45,11 +45,10 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
 /// A shape without a fill or a stroke takes the foreground color (Shapes D13), which in the label of
 /// an enabled button is the tint (Shapes `pixels_button_foreground`).
 @MainActor internal func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
-    var color: UIColor? = environment.foregroundColor()
+    var color = environment.foregroundColor()
     if environment.isButtonLabel && environment.isEnabled {
-        // A tint without a value is a color that has no resolution yet.
-        let tint = environment.tint.map(\.color) ?? UIColor.systemBlue
-        color = tint?.resolvedColor(with: interfaceStyle(environment))
+        let tint = environment.tint?.uiColor ?? UIColor.systemBlue
+        color = tint.resolvedColor(with: interfaceStyle(environment))
     }
     return ShapePaint(operation: .fill(FillStyle()), color: color)
 }
@@ -74,8 +73,8 @@ internal nonisolated struct PaintedShape<S: Shape, Paint: ShapeStyle>: View, Lay
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let operation = stroke.map { ShapeOperation.stroke($0) } ?? .fill(fill!)
         // A style that is no color, a hierarchical one among them, has no paint and traps when drawn.
-        let painted = (paint as? Color).map {
-            ShapePaint(operation: operation, color: $0.color.map(environment.resolved))
+        let painted = Color(style: paint).map {
+            ShapePaint(operation: operation, color: environment.resolved($0.uiColor))
         }
         return shapeLayout(shape, engine: engine, node: node, environment: environment, revision: revision, paint: painted, api: operation.api)
     }

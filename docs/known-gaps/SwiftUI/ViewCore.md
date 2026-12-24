@@ -14,8 +14,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
   `overlayPreferenceValue` and `backgroundPreferenceValue`.
 
 - `UIHostingController.init(coder:rootView:)` is declared and awaits UIKit's coder initialization, which currently traps.
-- Color value semantics and resolution await SwiftUI/Color, including `Color.description`, equality of `Color.red`
-  with `Color(UIColor.red)` and `Color(UIColor.systemRed)`, and resolved components in light and dark appearance. Semantic red remains a flexible leaf for structural layout; equality/hash involving semantic red and actual resolution of its color layer trap until that area supplies the behavior.
+- Color value semantics and resolution are [SwiftUI/Color](Color.md)'s.
 
 - `EnvironmentValues.description` is the target's own description text, rather than the simulator's text. The public description probe records nonemptiness only.
 
@@ -33,7 +32,6 @@ The rules are in the memo, section "Rules beyond views at rest", and the public 
   mirrors a view's content.
 - By which rule the oracle counts an unchangeable dynamic property as changed once is not known beyond the recorded cases
   (U1 and U2 of the memo).
-- Operations that involve semantic red trap; no probe records equality or hashing of colors.
 
 ## Open points that need a further probe
 

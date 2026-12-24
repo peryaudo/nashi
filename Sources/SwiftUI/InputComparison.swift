@@ -235,10 +235,7 @@ internal func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstCompa
         return lhs == rhs
     }
     if let lhs = lhs as? NavigationPath, let rhs = rhs as? NavigationPath { return lhs == rhs }
-    if let lhs = lhs as? Color, let rhs = rhs as? Color {
-        if let left = lhs.color, let right = rhs.color { return left.isEqual(right) }
-        return lhs.color == nil && rhs.color == nil
-    }
+    if let lhs = lhs as? Color, let rhs = rhs as? Color { return lhs == rhs }
     if let lhs = lhs as? any MountProperty { return lhs.sameInput(as: rhs) }
     if let lhs = lhs as? any ExternalMountProperty { return lhs.sameInput(as: rhs) }
     var semanticEqual = false

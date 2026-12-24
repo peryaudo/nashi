@@ -1213,7 +1213,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/color",
       "area": "SwiftUI/Color",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Color",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "Color:CustomStringConvertible",
@@ -7399,7 +7399,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_ShapeStyle",
       "membersTranscribed": false
     },
@@ -15445,7 +15445,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/hierarchicalshapestyle",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": "SwiftUI/SystemFont/list_header_color_plain_light",
       "membersTranscribed": false
     },
@@ -15464,7 +15464,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/hierarchicalshapestyle",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15482,7 +15482,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/hierarchicalshapestyle",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15500,7 +15500,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/hierarchicalshapestyle",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15518,7 +15518,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/hierarchicalshapestyle",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15536,7 +15536,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/hierarchicalshapestyle",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": "SwiftUI/SystemFont/list_header_color_plain_light"
     },
     {
@@ -15555,7 +15555,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/primary",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": "SwiftUI/SystemFont/list_header_color_plain_light"
     },
     {
@@ -15574,7 +15574,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/secondary-swift.type.property",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": "SwiftUI/SystemFont/list_header_color_plain_light"
     },
     {
@@ -15593,7 +15593,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/black",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15612,7 +15612,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/blue",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15631,7 +15631,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/brown",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15650,7 +15650,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/clear",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15669,7 +15669,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/cyan",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15688,7 +15688,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/gray",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15707,7 +15707,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/green",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15726,7 +15726,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/indigo",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15745,7 +15745,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/mint",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15764,7 +15764,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/orange",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15783,7 +15783,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/pink",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15802,7 +15802,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/purple",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15821,7 +15821,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/red",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": "SwiftUI/SystemFont/list_header_settings_plain"
     },
     {
@@ -15840,7 +15840,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/teal",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15859,7 +15859,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/white",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -15878,7 +15878,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shapestyle/yellow",
-      "area": "SwiftUI/Color",
+      "area": "SwiftUI/ShapeStyle",
       "compileProbe": null
     },
     {
@@ -16187,6 +16187,1384 @@
       "url": "https://developer.apple.com/documentation/swiftui/font/weight/black",
       "area": "SwiftUI/Font",
       "compileProbe": null
+    },
+    {
+      "name": "Color.init(_:bundle:)",
+      "kind": "init",
+      "declaration": "init(_ name: String, bundle: Bundle? = nil)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/init(_:bundle:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_source_initializers"
+    },
+    {
+      "name": "Color.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ resolved: Color.Resolved)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/init(_:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_source_initializers"
+    },
+    {
+      "name": "Color.init(hue:saturation:brightness:opacity:)",
+      "kind": "init",
+      "declaration": "init(hue: Double, saturation: Double, brightness: Double, opacity: Double = 1)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/init(hue:saturation:brightness:opacity:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_component_initializers"
+    },
+    {
+      "name": "Color.init(_:white:opacity:)",
+      "kind": "init",
+      "declaration": "init(_ colorSpace: Color.RGBColorSpace = .sRGB, white: Double, opacity: Double = 1)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/init(_:white:opacity:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_component_initializers"
+    },
+    {
+      "name": "Color.init(_:red:green:blue:opacity:)",
+      "kind": "init",
+      "declaration": "init(_ colorSpace: Color.RGBColorSpace = .sRGB, red: Double, green: Double, blue: Double, opacity: Double = 1)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/init(_:red:green:blue:opacity:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_component_initializers"
+    },
+    {
+      "name": "Color.init(uiColor:)",
+      "kind": "init",
+      "declaration": "init(uiColor: UIColor)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/init(uicolor:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_source_initializers"
+    },
+    {
+      "name": "Color.init(cgColor:)",
+      "kind": "init",
+      "declaration": "init(cgColor: CGColor)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/init(cgcolor:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_source_initializers"
+    },
+    {
+      "name": "Color.cgColor",
+      "kind": "property",
+      "declaration": "var cgColor: CGColor? { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/swiftui/color/cgcolor",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_source_initializers"
+    },
+    {
+      "name": "Color.RGBColorSpace",
+      "kind": "enum",
+      "declaration": "enum RGBColorSpace",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/rgbcolorspace",
+      "area": "SwiftUI/Color",
+      "membersTranscribed": true,
+      "compileProbe": "SwiftUI/Color/compile_rgb_color_space"
+    },
+    {
+      "name": "Color.RGBColorSpace.sRGB",
+      "kind": "case",
+      "declaration": "case sRGB",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/rgbcolorspace/srgb",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_rgb_color_space"
+    },
+    {
+      "name": "Color.RGBColorSpace.sRGBLinear",
+      "kind": "case",
+      "declaration": "case sRGBLinear",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/rgbcolorspace/srgblinear",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_rgb_color_space"
+    },
+    {
+      "name": "Color.RGBColorSpace.displayP3",
+      "kind": "case",
+      "declaration": "case displayP3",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/rgbcolorspace/displayp3",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_rgb_color_space"
+    },
+    {
+      "name": "Color.RGBColorSpace:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Color.RGBColorSpace : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/rgbcolorspace",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_rgb_color_space"
+    },
+    {
+      "name": "Color.RGBColorSpace:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Color.RGBColorSpace : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/rgbcolorspace",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_rgb_color_space"
+    },
+    {
+      "name": "Color.RGBColorSpace:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Color.RGBColorSpace : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/rgbcolorspace",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_rgb_color_space"
+    },
+    {
+      "name": "Color.RGBColorSpace:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Color.RGBColorSpace : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/rgbcolorspace",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_rgb_color_space"
+    },
+    {
+      "name": "Color.black",
+      "kind": "property",
+      "declaration": "static let black: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/black",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.blue",
+      "kind": "property",
+      "declaration": "static let blue: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/blue",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.brown",
+      "kind": "property",
+      "declaration": "static let brown: Color",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/brown",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.cyan",
+      "kind": "property",
+      "declaration": "static let cyan: Color",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/cyan",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.gray",
+      "kind": "property",
+      "declaration": "static let gray: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/gray",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.green",
+      "kind": "property",
+      "declaration": "static let green: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/green",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.indigo",
+      "kind": "property",
+      "declaration": "static let indigo: Color",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/indigo",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.mint",
+      "kind": "property",
+      "declaration": "static let mint: Color",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/mint",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.orange",
+      "kind": "property",
+      "declaration": "static let orange: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/orange",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.pink",
+      "kind": "property",
+      "declaration": "static let pink: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/pink",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.purple",
+      "kind": "property",
+      "declaration": "static let purple: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/purple",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.teal",
+      "kind": "property",
+      "declaration": "static let teal: Color",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/teal",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.white",
+      "kind": "property",
+      "declaration": "static let white: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/white",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.yellow",
+      "kind": "property",
+      "declaration": "static let yellow: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/yellow",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.accentColor",
+      "kind": "property",
+      "declaration": "static var accentColor: Color { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/accentcolor",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.primary",
+      "kind": "property",
+      "declaration": "static let primary: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/primary",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.secondary",
+      "kind": "property",
+      "declaration": "static let secondary: Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/secondary",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_named_colors"
+    },
+    {
+      "name": "Color.opacity(_:)",
+      "kind": "method",
+      "declaration": "func opacity(_ opacity: Double) -> Color",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/opacity(_:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_operations"
+    },
+    {
+      "name": "Color.gradient",
+      "kind": "property",
+      "declaration": "var gradient: AnyGradient { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/gradient",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_color_gradient"
+    },
+    {
+      "name": "Color.mix(with:by:in:)",
+      "kind": "method",
+      "declaration": "func mix(with rhs: Color, by fraction: Double, in colorSpace: Gradient.ColorSpace = .perceptual) -> Color",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/mix(with:by:in:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_operations"
+    },
+    {
+      "name": "Color.exposureAdjust(_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) func exposureAdjust(_ stops: Double) -> Color",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/exposureadjust(_:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_operations"
+    },
+    {
+      "name": "Color.headroom(_:)",
+      "kind": "method",
+      "declaration": "func headroom(_ headroom: Double?) -> Color",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/headroom(_:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_operations"
+    },
+    {
+      "name": "Color.resolve(in:)",
+      "kind": "method",
+      "declaration": "func resolve(in environment: EnvironmentValues) -> Color.Resolved",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolve(in:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_operations"
+    },
+    {
+      "name": "Color.resolveHDR(in:)",
+      "kind": "method",
+      "declaration": "func resolveHDR(in environment: EnvironmentValues) -> Color.ResolvedHDR",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolvehdr(in:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_color_resolve_hdr"
+    },
+    {
+      "name": "Color:Transferable",
+      "kind": "conformance",
+      "declaration": "extension Color : Transferable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_color_transferable"
+    },
+    {
+      "name": "Color.transferRepresentation",
+      "kind": "property",
+      "declaration": "static var transferRepresentation: some TransferRepresentation { get }",
+      "requirementOf": "Transferable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/transferrepresentation",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_color_transferable"
+    },
+    {
+      "name": "Color.Resolved",
+      "kind": "struct",
+      "declaration": "@frozen struct Resolved",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "membersTranscribed": true,
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved:Animatable",
+      "kind": "conformance",
+      "declaration": "extension Color.Resolved : Animatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_conformances"
+    },
+    {
+      "name": "Color.Resolved:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension Color.Resolved : BitwiseCopyable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_bitwise_copyable"
+    },
+    {
+      "name": "Color.Resolved:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Color.Resolved : CustomStringConvertible",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_conformances"
+    },
+    {
+      "name": "Color.Resolved:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Color.Resolved : Decodable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_conformances"
+    },
+    {
+      "name": "Color.Resolved:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Color.Resolved : Encodable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_conformances"
+    },
+    {
+      "name": "Color.Resolved:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Color.Resolved : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_conformances"
+    },
+    {
+      "name": "Color.Resolved:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Color.Resolved : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_conformances"
+    },
+    {
+      "name": "Color.Resolved:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Color.Resolved : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_conformances"
+    },
+    {
+      "name": "Color.Resolved:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Color.Resolved : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_conformances"
+    },
+    {
+      "name": "Color.Resolved:ShapeStyle",
+      "kind": "conformance",
+      "declaration": "extension Color.Resolved : ShapeStyle",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_conformances"
+    },
+    {
+      "name": "Color.Resolved.init(colorSpace:red:green:blue:opacity:)",
+      "kind": "init",
+      "declaration": "init(colorSpace: Color.RGBColorSpace = .sRGB, red: Float, green: Float, blue: Float, opacity: Float = 1)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved/init(colorspace:red:green:blue:opacity:)",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.red",
+      "kind": "property",
+      "declaration": "var red: Float { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved/red",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.green",
+      "kind": "property",
+      "declaration": "var green: Float { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved/green",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.blue",
+      "kind": "property",
+      "declaration": "var blue: Float { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved/blue",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.linearRed",
+      "kind": "property",
+      "declaration": "var linearRed: Float { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved/linearred",
+      "area": "SwiftUI/Color",
+      "note": "The page writes no accessors.",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.linearGreen",
+      "kind": "property",
+      "declaration": "var linearGreen: Float { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved/lineargreen",
+      "area": "SwiftUI/Color",
+      "note": "The page writes no accessors.",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.linearBlue",
+      "kind": "property",
+      "declaration": "var linearBlue: Float { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved/linearblue",
+      "area": "SwiftUI/Color",
+      "note": "The page writes no accessors.",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.opacity",
+      "kind": "property",
+      "declaration": "var opacity: Float { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved/opacity",
+      "area": "SwiftUI/Color",
+      "note": "The page writes no accessors.",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.cgColor",
+      "kind": "property",
+      "declaration": "var cgColor: CGColor { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved/cgcolor",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "note": "Requirement witness without a page of its own under Color.Resolved; the page of the type lists the conformance.",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Color.Resolved, rhs: Color.Resolved) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "note": "Requirement witness without a page of its own under Color.Resolved; the page of the type lists the conformance.",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "note": "Requirement witness without a page of its own under Color.Resolved; the page of the type lists the conformance.",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "note": "Requirement witness without a page of its own under Color.Resolved; the page of the type lists the conformance.",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.Resolved.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolved",
+      "area": "SwiftUI/Color",
+      "note": "Requirement witness without a page of its own under Color.Resolved; the page of the type lists the conformance.",
+      "compileProbe": "SwiftUI/Color/compile_resolved_members"
+    },
+    {
+      "name": "Color.ResolvedHDR",
+      "kind": "struct",
+      "declaration": "@frozen struct ResolvedHDR",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/color/resolvedhdr",
+      "area": "SwiftUI/ColorResolvedHDR",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Gradient",
+      "kind": "struct",
+      "declaration": "@frozen struct Gradient",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient",
+      "area": "SwiftUI/Gradient",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Gradient.ColorSpace",
+      "kind": "struct",
+      "declaration": "struct ColorSpace",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/colorspace",
+      "area": "SwiftUI/Gradient",
+      "membersTranscribed": true
+    },
+    {
+      "name": "Gradient.ColorSpace.device",
+      "kind": "property",
+      "declaration": "static let device: Gradient.ColorSpace",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/colorspace/device",
+      "area": "SwiftUI/Gradient"
+    },
+    {
+      "name": "Gradient.ColorSpace.perceptual",
+      "kind": "property",
+      "declaration": "static let perceptual: Gradient.ColorSpace",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/colorspace/perceptual",
+      "area": "SwiftUI/Gradient"
+    },
+    {
+      "name": "Gradient.ColorSpace:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Gradient.ColorSpace : Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/colorspace",
+      "area": "SwiftUI/Gradient"
+    },
+    {
+      "name": "Gradient.ColorSpace:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Gradient.ColorSpace : Hashable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/colorspace",
+      "area": "SwiftUI/Gradient"
+    },
+    {
+      "name": "Gradient.ColorSpace:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Gradient.ColorSpace : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/colorspace",
+      "area": "SwiftUI/Gradient"
+    },
+    {
+      "name": "Gradient.ColorSpace:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Gradient.ColorSpace : SendableMetatype",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/gradient/colorspace",
+      "area": "SwiftUI/Gradient"
     }
   ]
 }
