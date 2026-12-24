@@ -9,7 +9,7 @@ internal import NashiRuntime
 // from: docs/spec/SwiftUI/AccessibilityModifiers.md, "Under an accessibility client".
 
 internal struct HostedElement {
-    enum Kind { case text, image, shape, button, toggle, slider, group }
+    enum Kind { case text, image, shape, button, toggle, slider, group, list }
     var kind: Kind
     var frame: CGRect
     var label: String?
@@ -30,14 +30,20 @@ internal struct HostedElement {
     private var elements: [HostedElement] = []
     private var active = false
     private var modified = false
-    // Content whose elements are not known. It matters only where a modifier asks for the list.
+    // Whether a write changes what a tree holds; neither a hint nor an identifier does.
+    private var changed = false
+    // Content whose elements are not known. It matters only where a write changes the list.
     private var unknown: String?
+    // A list's rows list their elements on their own cells.
+    private var rows: [(view: UIView, elements: [HostedElement])] = []
 
     func begin(active: Bool) {
         self.active = active
         elements.removeAll()
         modified = false
+        changed = false
         unknown = nil
+        rows.removeAll()
     }
 
     private var collecting: Bool { active && !HiddenLayout.active }
@@ -62,6 +68,27 @@ internal struct HostedElement {
     // An image made from a `UIImage` has no label of its own.
     func image(in rect: CGRect) {
         add(HostedElement(kind: .image, frame: rect, traits: .image))
+    }
+
+    func list(in rect: CGRect) {
+        add(HostedElement(kind: .list, frame: rect))
+    }
+
+    /// Draws a row of a list into the content view of its cell. A row of one text takes the cell's frame.
+    func row(_ view: UIView, isHeader: Bool, _ draw: () -> Preferences) -> Preferences {
+        let start = elements.count
+        let preferences = draw()
+        guard collecting else { return preferences }
+        var made = Array(elements[start...])
+        elements.removeSubrange(start...)
+        let listed = made.filter(\.isListed)
+        if listed.count > 1 { unsupported("a list row of several elements") }
+        if isHeader && !listed.isEmpty { unsupported("a list section header") }
+        if listed.contains(where: { $0.kind != .text && $0.kind != .group }) { unsupported("a list row holding a control, image or shape") }
+        let cell = view.convert(view.bounds, to: view.window)
+        for index in made.indices where made[index].kind == .text { made[index].frame = cell }
+        rows.append((view, made))
+        return preferences
     }
 
     func slider(_ view: UIView, enabled: Bool, in rect: CGRect) {
@@ -91,10 +118,9 @@ internal struct HostedElement {
         if parts.count > 1 { unsupported("a toggle label of several elements") }
         elements.removeSubrange(start...)
         var traits: UIAccessibilityTraits = [.button, .toggleButton]
-        if !enabled {
-            traits.formUnion(.notEnabled)
-            control.accessibilityTraits = traits
-        }
+        if !enabled { traits.formUnion(.notEnabled) }
+        // The switch is kept from pass to pass, so it is written both ways.
+        control.accessibilityTraits = traits
         add(HostedElement(kind: .toggle, frame: rect, label: parts.first?.label, value: isOn ? "1" : "0", traits: traits))
         return preferences
     }
@@ -106,9 +132,31 @@ internal struct HostedElement {
         guard collecting else { return preferences }
         modified = true
         var made = Array(elements[start...])
+        check(writes, reaching: made)
         for write in writes { apply(write, to: &made, environment: environment) }
         elements.replaceSubrange(start..., with: made)
         return preferences
+    }
+
+    // Cases no recording shows, where applying the writes would be a guess.
+    private func check(_ writes: [AccessibilityWrite], reaching made: [HostedElement]) {
+        let changes = writes.contains { write in
+            switch write {
+            case .identifier, .hint, .hintResource: false
+            default: true
+            }
+        }
+        if changes { changed = true }
+        if made.count > 1 && made.contains(where: \.latent) {
+            nashiUnimplemented("an accessibility modifier on a color or shape beside other content")
+        }
+        if changes && made.contains(where: { $0.kind == .list }) {
+            nashiUnimplemented("an accessibility modifier on a List")
+        }
+        // The writes of one view come in one call, so what is hidden on entry was hidden further in.
+        if made.contains(where: \.hidden) && writes.contains(where: { if case .hidden(false) = $0 { true } else { false } }) {
+            nashiUnimplemented("View.accessibilityHidden(false) around a hidden view")
+        }
     }
 
     private func apply(_ write: AccessibilityWrite, to made: inout [HostedElement], environment: EnvironmentValues) {
@@ -159,9 +207,10 @@ internal struct HostedElement {
         guard let first = children.first else { nashiUnimplemented("View.accessibilityElement(children:) without content") }
         let frame = children.dropFirst().reduce(first.frame) { $0.union($1.frame) }
         var result = HostedElement(kind: behavior == .contain ? .group : .text, frame: frame)
-        if behavior == .contain {
-            // The children leave the list; a view among them keeps what was written to it.
-            for child in children { write(child) }
+        // The children leave the list, but a view among them stays an element of its own. Only
+        // `contain` keeps what was written to it.
+        for child in children {
+            if behavior == .contain { write(child) } else { child.view?.isAccessibilityElement = !child.hidden }
         }
         guard behavior == .combine else { return result }
         // A hidden child adds nothing, and neither does an image without a label.
@@ -202,7 +251,17 @@ internal struct HostedElement {
             nashiSetHostedElements(host, nil)
             return
         }
-        if let unknown { nashiUnimplemented("the accessibility elements of \(unknown)") }
+        if let unknown {
+            if changed { nashiUnimplemented("the accessibility elements of \(unknown)") }
+            // Only hints and identifiers were written: the tree reads as it does without them.
+            nashiSetHostedElements(host, nil)
+            return
+        }
+        for row in rows { list(row.elements, on: row.view) }
+        list(elements, on: host)
+    }
+
+    private func list(_ elements: [HostedElement], on view: UIView) {
         var listed: [(String?, String?, UInt64, CGRect)] = []
         for element in elements { write(element) }
         // A modal element is listed without its siblings.
@@ -221,7 +280,7 @@ internal struct HostedElement {
                 listed.append((element.label, value, element.traits.rawValue, element.frame))
             }
         }
-        nashiSetHostedElements(host, listed)
+        nashiSetHostedElements(view, listed)
     }
 }
 

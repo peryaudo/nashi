@@ -371,7 +371,6 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        engine.accessibility.unsupported("List")
         if environment[RefreshHandlerKey.self] != nil { engine.navigationScreen?.refreshesList = true }
         if node.listScroll?.hasLaidOut != true { engine.navigationScreen?.hasUnrealizedList = true }
         let updatePosition = engine.updatePosition
@@ -406,6 +405,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             destination.addSubview(wrapper)
             engine.listContainers.append(wrapper)
             wrapper.addSubview(scroll)
+            engine.accessibility.list(in: viewport)
             scroll.frame = wrapper.bounds
             let presentsSearch = engine.navigationScreen?.search?.session.active == true
             // A list at its top stays there when presenting or ending search moves the top inset.
@@ -685,7 +685,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     engine.recordRowTextFrame = previousTextRecorder
                 }
                 let global = cell.content.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)
-                let values = cell.layout.render(in: global)
+                let values = engine.accessibility.row(drawing, isHeader: header) { cell.layout.render(in: global) }
                 if let firstText {
                     let edge = rtl ? firstText.maxX : firstText.minX
                     textLeadingForSeparator[alignPixel(cell.frame.maxY) - 1] = edge - viewport.minX + scroll.contentOffset.x

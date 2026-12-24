@@ -23458,7 +23458,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityidentifier(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityLabel(_:)",
@@ -23476,7 +23476,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)-9ek2h",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityLabel(_:)",
@@ -23494,7 +23494,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)-5f0zj",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityLabel(_:)",
@@ -23512,7 +23512,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)-1d7jv",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityLabel(_:)",
@@ -23530,7 +23530,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilitylabel(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityValue(_:)",
@@ -23548,7 +23548,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)-8esl7",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityValue(_:)",
@@ -23566,7 +23566,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)-z9mo",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityValue(_:)",
@@ -23584,7 +23584,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)-2bwuz",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityValue(_:)",
@@ -23602,7 +23602,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityHint(_:)",
@@ -23620,7 +23620,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:)-3i2vu",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityHint(_:)",
@@ -23638,7 +23638,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:)-3rdgs",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityHint(_:)",
@@ -23656,7 +23656,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:)-6gek2",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityHint(_:)",
@@ -23674,7 +23674,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhint(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityAddTraits(_:)",
@@ -23692,7 +23692,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityaddtraits(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityRemoveTraits(_:)",
@@ -23710,7 +23710,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityremovetraits(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "View.accessibilityHidden(_:)",
@@ -23728,7 +23728,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityhidden(_:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_view_modifiers"
     },
     {
       "name": "ModifiedContent.accessibilityIdentifier(_:)",
@@ -24050,7 +24050,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityelement(children:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AccessibilityModifiers/compile_accessibility_element"
     }
   ]
 }

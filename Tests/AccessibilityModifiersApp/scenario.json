@@ -336,6 +336,90 @@
           "changed": true
         }
       }
+    },
+    {
+      "id": "page25",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page26",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page27",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page28",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page29",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page30",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
     }
   ]
 }

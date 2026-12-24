@@ -171,21 +171,33 @@ hints and identifiers, which a tree does not.
   `button` added if there is a control; else those of the content (pages 15, 16, 23). The frame covers hidden children
   too.
 
+- **Lists.** The hosting view has one entry for a whole `List`, with no label, value or trait and the list's frame. A
+  row lists its element on its cell's content view; a text, and what `combine` or `contain` makes, in a row take the
+  cell's frame (page 18).
+
 The target lists these elements only on a hosting view whose content has one of the modifiers; every other SwiftUI
-screen lists none, as before.
+screen lists none, as before. `Tests/NashiBuildTests/test_accessibility_modifiers.py` drives pages 2 and 4 to 24 of the
+app on the target under a client and compares the trees with the recording. It also drives a disabled switch that is
+enabled again, which loses bit 256.
 
 ## Not probed
 
-The target traps under a client where one of these is reached, except as said.
+Each case below ends the process under a client on the target, except as said. Pages 25 to 30 of the app hold these
+cases for a recording.
 
+- Content that holds a `NavigationStack`, `NavigationView`, `NavigationLink`, `Picker` or `ProgressView`, or a list row
+  of several elements, of a control, image or shape, or a section header with an element, together with a modifier
+  other than `accessibilityIdentifier` or `accessibilityHint`. With only those two the hosting view lists nothing, as
+  it does without them.
+- Any modifier other than those two that reaches a `List`.
+- Any of the modifiers reaching a color or shape together with other elements (a background or overlay, a stack).
+- `accessibilityHidden(false)` around a view that is hidden further in.
 - `combine` of two or more sliders, or of a modal element. What a header or another written trait on the other content
   does beside a control is not probed either: the target drops it.
-- A disabled `Text`, or a disabled control inside `combine` (the target keeps bit 256).
+- A disabled `Text` that is listed. A disabled control inside `combine` is not probed: the target keeps bit 256.
 - Several modal elements in one hosting view.
 - A button labelled by an image or by several elements, a toggle label of several elements, and
-  `accessibilityElement(children:)` on a group or on nothing.
-- A modifier in content that holds a `List`, `NavigationStack`, `NavigationView`, `NavigationLink`, `Picker` or
-  `ProgressView`: their elements are not listed on the target.
+  `accessibilityElement(children:)` on a `Group` of views or on nothing.
 
 Outside a client, `insert(_:)` with an argument that overlaps the set in part is not probed: it answers as on a bit set.
 

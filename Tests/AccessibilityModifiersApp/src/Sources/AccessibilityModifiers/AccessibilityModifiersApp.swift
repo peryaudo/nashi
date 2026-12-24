@@ -114,7 +114,7 @@ private func star() -> Image {
     #if !canImport(Glibc)
     return Image(systemName: "star")
     #else
-    return Image(uiImage: UIImage())
+    return Image(uiImage: picture())
     #endif
 }
 
@@ -482,6 +482,116 @@ private func page(_ number: Int) -> AnyView {
             }
             .accessibilityLabel("d13")
         })
+    case 25:
+        return AnyView(NavigationStack {
+            VStack(spacing: 4) {
+                Text("n1").accessibilityLabel("navigation label")
+                Text("n2")
+                button("n3").accessibilityIdentifier("n3 identifier")
+                toggle("n4").frame(width: 260)
+                slider().accessibilityLabel("n5").frame(width: 260)
+            }
+            .navigationTitle("Title")
+        })
+    case 26:
+        return AnyView(List {
+            toggle("l1").accessibilityIdentifier("l1 identifier")
+            button("l2").accessibilityLabel("row button")
+            HStack {
+                Text("l3")
+                Text("l4").accessibilityLabel("trailing")
+            }
+            Text("l5")
+            Section("Head") {
+                NavigationLink("l6") { Text("l7") }.accessibilityLabel("row link")
+                slider().accessibilityLabel("l8")
+                Text("l9").accessibilityHidden(true)
+            }
+        }
+        .accessibilityIdentifier("list identifier"))
+    case 27:
+        return AnyView(VStack(spacing: 8) {
+            Button(action: {}) { pair("o1", "o2") }.accessibilityIdentifier("o identifier")
+            Button(action: {}) { Image(uiImage: picture()) }.accessibilityLabel("image button")
+            Button(action: {}) { Image(uiImage: picture()) }.accessibilityIdentifier("bare image button")
+            Button(action: {}) {
+                HStack {
+                    Image(uiImage: picture())
+                    Text("o3")
+                }
+            }
+            .accessibilityAddTraits(.isHeader)
+            Toggle(isOn: .constant(false)) { pair("o4", "o5") }.frame(width: 260).accessibilityIdentifier("o4 identifier")
+            Text("o6").disabled(true).accessibilityAddTraits(.isHeader)
+            VStack(spacing: 0) {
+                slider()
+                slider().accessibilityLabel("o7")
+            }
+            .frame(width: 260)
+            .accessibilityElement(children: .combine)
+            VStack(spacing: 0) {
+                button("o8").disabled(true)
+                Text("o9").accessibilityAddTraits(.isHeader)
+            }
+            .accessibilityElement(children: .combine)
+            VStack(spacing: 0) {
+                button("o10")
+                Text("o11").accessibilityAddTraits(.isHeader)
+            }
+            .accessibilityElement(children: .combine)
+        })
+    case 28:
+        return AnyView(VStack(spacing: 8) {
+            Text("q1").accessibilityAddTraits(.isModal)
+            Text("q2").accessibilityAddTraits(.isModal)
+            Text("q3")
+        })
+    case 29:
+        return AnyView(VStack(spacing: 6) {
+            Text("y1").background(Color.red).accessibilityLabel("over background")
+            Text("y2").background(Color.red).accessibilityIdentifier("y2 identifier")
+            swatch().overlay(Text("y3")).accessibilityLabel("overlaid")
+            VStack(spacing: 0) {
+                swatch()
+                swatch()
+            }
+            .accessibilityLabel("two colors")
+            VStack(spacing: 0) {
+                swatch()
+                Text("y4")
+            }
+            .accessibilityValue("beside color")
+            button("y5").background(Color.red).accessibilityLabel("button on color")
+            VStack(spacing: 0) {
+                Text("y6").accessibilityHidden(true)
+                Text("y7")
+            }
+            .accessibilityHidden(false)
+            VStack(spacing: 0) {
+                Text("y8").accessibilityHidden(true)
+            }
+            .accessibilityHidden(false)
+            Text("y9").accessibilityHidden(true).padding(1).accessibilityHidden(false)
+        })
+    case 30:
+        return AnyView(VStack(spacing: 8) {
+            Picker("z1", selection: .constant(0)) {
+                Text("z2").tag(0)
+                Text("z3").tag(1)
+            }
+            .pickerStyle(.segmented)
+            .accessibilityLabel("picker label")
+            ProgressView().accessibilityLabel("progress label")
+            VStack(spacing: 0) {
+                Text("z4").accessibilityAddTraits(.isModal)
+                Text("z5")
+            }
+            .accessibilityElement(children: .combine)
+            Text("z6")
+            NavigationView {
+                Text("z7").accessibilityLabel("view label")
+            }
+        })
     default:
         return AnyView(EmptyView())
     }
@@ -503,12 +613,25 @@ private struct Changing: View {
     }
 }
 
+// The pages the target's check asks to leave out; the oracle is given none.
+private func next(after number: Int) -> Int {
+    var skipped: [Int] = []
+    #if canImport(Glibc)
+    if let flag = CommandLine.arguments.firstIndex(of: "-skip"), flag + 1 < CommandLine.arguments.count {
+        skipped = CommandLine.arguments[flag + 1].split(separator: ",").compactMap { Int($0) }
+    }
+    #endif
+    var result = number + 1
+    while skipped.contains(result) { result += 1 }
+    return result
+}
+
 struct Pages: View {
     @State private var number = 1
 
     var body: some View {
         VStack(spacing: 4) {
-            button("Next") { number += 1 }
+            button("Next") { number = next(after: number) }
                 .frame(height: 44)
             // A view of its own width, so that every page differs in structure.
             Slider(value: .constant(0)).frame(width: 60 + CGFloat(number) * 4)

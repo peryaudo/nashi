@@ -32,9 +32,13 @@ Public probes that wait for a type the target does not declare:
 Under an accessibility client (the memo, "Under an accessibility client" and "Not probed"):
 
 - The hosting view lists elements only when its content has one of the area's modifiers.
-- A modifier reached together with a `List`, `NavigationStack`, `NavigationView`, `NavigationLink`, `Picker` or
-  `ProgressView`, a disabled `Text`, a button labelled by an image or by several elements, or `combine` of several sliders
-  or of a modal element, ends the process.
+- No recording answers these yet, and they end the process: a modifier that changes the list (any but
+  `accessibilityIdentifier` and `accessibilityHint`) in content with a `NavigationStack`, `NavigationView`,
+  `NavigationLink`, `Picker` or `ProgressView`, on a `List`, or in content with a list row of several elements, a
+  control, image, shape or section header; a disabled `Text`; a button labelled by an image or by several elements; a
+  toggle label of several elements; `combine` of several sliders or of a modal element; several modal elements; a
+  modifier on a color or shape beside other content; `accessibilityElement(children:)` on a `Group`
+  or on nothing; and `accessibilityHidden(false)` around a hidden view.
 - A label from a `LocalizedStringKey` with markdown keeps the markup, as `Text` does on the target; the oracle reads it
   without.
 - Text frames follow the target's fonts.
