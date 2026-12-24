@@ -2035,11 +2035,13 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                         if field == "finite":
                             # The original tree's field order, floating-point literals and newlines.
                             def node(name, children=(), text="", entry=""):
+                                # A new UILabel is clear (Tests/XcodeGenRecordingApp/recorded-trees.json).
+                                background = "[0.0,0.0,0.0,0.0]" if name == "UILabel" else "null"
                                 rect = "[0.0,0.0,20.0,20.0]"
                                 matrix = "[1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0]"
                                 return (f'{{"class":"{name}"{entry},"frame":{rect},"bounds":{rect},\n'
                                         f'"rootFrame":{rect},"isHidden":false,\n'
-                                        '"alpha":1.0,"backgroundColor":null,\n'
+                                        f'"alpha":1.0,"backgroundColor":{background},\n'
                                         f'"tintColor":[0.0,0.0,0.0,1.0],{text}"layer":{{"position":[10.0,10.0],\n'
                                         f'"bounds":{rect},"transform":{matrix},"cornerRadius":0.0,\n'
                                         '"opacity":1.0},"children":[' + ",".join(children) + "]}")
