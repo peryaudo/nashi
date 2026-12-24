@@ -237,17 +237,17 @@ func probe_SwiftUI_TextContents_attributed_background_area(_ r: Recorder) {
         let red = Color(.sRGB, red: 1, green: 0, blue: 0, opacity: 1)
         var string = attributed("mm  ")
         string.append(attributed("      ") { $0.backgroundColor = red })
-        pixels(Text(string).font(face()), width: 240, height: 36) { pixel in
+        pixels(Text(string).font(face()), width: 240, height: 96) { pixel in
             runs(r, "row", pixel, y: 11, width: 240)
-            r.record("rows", (0..<36).filter { pixel(40, $0)[3] > 0.5 })
+            r.record("rows", (0..<96).filter { pixel(40, $0)[3] > 0.5 })
             r.record("color", pixel(45, 11), as: .sample)
         }
         r.record("size", sizeOf(Text(string).font(face())), as: .geometry)
         let wrapped = attributed("mmmm mmmm") { $0.backgroundColor = Color(.sRGB, red: 0, green: 0, blue: 1, opacity: 1) }
-        pixels(Text(wrapped).font(face()).frame(width: 90, alignment: .leading), width: 120, height: 60) { pixel in
+        pixels(Text(wrapped).font(face()).frame(width: 90, alignment: .leading), width: 120, height: 96) { pixel in
             runs(r, "wrappedFirst", pixel, y: 1, width: 120)
             runs(r, "wrappedSecond", pixel, y: 24, width: 120)
-            r.record("wrappedRows", (0..<60).filter { pixel(1, $0)[3] > 0.5 })
+            r.record("wrappedRows", (0..<96).filter { pixel(1, $0)[3] > 0.5 })
         }
     }
 }

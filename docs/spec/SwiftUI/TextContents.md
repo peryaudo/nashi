@@ -91,6 +91,9 @@ Read 2026-12-24, one page at a time, in their JSON form under `https://developer
   this area, by the means of that area.
 - **Styles of parts.** Sizes separate bold, another font, kerning, tracking and baseline offset. Color, underline, strikethrough and background are seen only in pixels:
   solid areas (a background color, a line of an underline) within PROMPT.md §7.6, "Single pixels in a line of an app"; no glyph pixel is sampled (§7.1).
+- **Pixel windows.** The oracle drew nothing in a window 36 points high and cut off rows in one 60 high, so pixel records are taken in windows at least 96 high.
+- **Lines and faces.** The line strings of a wrapped text are read from background colors behind clear glyphs, one color to a word (`sum_wrapping`). SwiftUI exposes no
+  font of a run: the face of a code run is compared by size and by the metrics of candidate faces (`attributed_intent_emphasis`).
 - **Locale.** Set `\.locale` explicitly, and record the session's time zone and calendar beside each date.
 - **Time.** Fixed dates for `date` and `time`. For the relative styles give a date at a stated distance from now, away from a unit boundary.
 

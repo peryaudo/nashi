@@ -246,5 +246,32 @@ func probe_SwiftUI_TextContents_attributed_intent_emphasis(_ r: Recorder) {
         match(r, "code", Text(with(.code)), candidates)
         r.record("codeLarge", sizeOf(Text(with(.code)).font(face(liberation, 40))), as: .geometry)
         r.record("plainLarge", sizeOf(plain.font(face(liberation, 40))), as: .geometry)
+        // A code run of ten m: a tenth of its width is the advance. Beside it, the metrics of candidate faces.
+        let code = attributed("mmmmmmmmmm") { $0.inlinePresentationIntent = .code }
+        for (key, size) in [("20", CGFloat(20)), ("40", CGFloat(40))] {
+            let inCustom = sizeOf(Text(code).font(face(liberation, size)))
+            let inSystem = sizeOf(Text(code).font(.system(size: size)))
+            r.record("codeCustom" + key, inCustom, as: .geometry)
+            r.record("codeSystem" + key, inSystem, as: .geometry)
+            let system = UIFont.monospacedSystemFont(ofSize: size, weight: .regular)
+            let fonts = [CTFontCreateWithName(system.fontName as CFString, size, nil),
+                         CTFontCreateWithName("Menlo-Regular" as CFString, size, nil),
+                         CTFontCreateWithName("Courier" as CFString, size, nil)]
+            r.record("monospacedSystem" + key + ".name", system.fontName)
+            r.record("monospacedSystem" + key + ".metrics", [system.ascender, system.descender, system.leading], as: .geometry)
+            for (index, font) in fonts.enumerated() {
+                var character: [UniChar] = [0x6D]
+                var glyph: [CGGlyph] = [0]
+                _ = CTFontGetGlyphsForCharacters(font, &character, &glyph, 1)
+                var advance = CGSize.zero
+                _ = CTFontGetAdvancesForGlyphs(font, .horizontal, &glyph, &advance, 1)
+                let candidate = "candidate" + key + "." + String(index)
+                r.record(candidate + ".name", CTFontCopyPostScriptName(font) as String)
+                r.record(candidate + ".metrics", [CTFontGetAscent(font), CTFontGetDescent(font), CTFontGetLeading(font), advance.width], as: .geometry)
+                r.record(candidate + ".size", sizeOf(Text(verbatim: "mmmmmmmmmm").font(face(CTFontCopyPostScriptName(font) as String, size))), as: .geometry)
+            }
+            let monospaced = Text(verbatim: "mmmmmmmmmm").font(.system(size: size, design: .monospaced))
+            r.record("designMonospaced" + key + ".size", sizeOf(monospaced), as: .geometry)
+        }
     }
 }

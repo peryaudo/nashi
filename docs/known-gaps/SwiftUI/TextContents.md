@@ -43,6 +43,13 @@ All are public probes under `conformance/probes/SwiftUI/TextContents/`.
 | `markdown_emphasis` (`code.0` alone) | a code run in LiberationSans at 20 points is 23.33 high | 24, the system monospaced face; the target has no face with the recorded metrics | the name, ascender, descender, leading and advance of the font of a code run |
 | `sum_wrapping` (`width60`, `width110`) | widths 60 and 110, the proposals, for the sum and the one string alike | 58 and 80.33, for both alike: the target moves a word down to a short last line, and does not clamp a line's trailing space ([Text](Text.md) gap on wrapping) | the lines of three and more words of different widths under a narrow proposal |
 
+### Recordings asked for and not yet answered
+
+The oracle has not recorded these since the probes changed: the pixel records of the probes above in windows 96 points high; the line strings of narrow wrapped texts
+(`sum_wrapping`); the metrics of a code run and of candidate faces (`attributed_intent_emphasis`, which waits for `InlinePresentationIntent`); the rows of each line
+pattern (`attributed_line_patterns`); U+202F (`CoreText/Typesetter/fallback_narrow_no_break_space`); and content ignoring the safe area in low windows
+(`SwiftUI/Layout/ignored_safe_area_low_window`).
+
 ## Cannot be observed
 
 - The accessibility label of a text in a probe, which runs without an accessibility client.

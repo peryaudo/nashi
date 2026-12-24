@@ -151,7 +151,7 @@ private func pixels<V: View>(_ content: V, width: Int, height: Int, _ body: (@es
 
 // The rows of a column that are more than half covered, and the color of the middle one of them.
 @MainActor
-private func column<V: View>(_ r: Recorder, _ key: String, _ content: V, x: Int, height: Int = 36, width: Int = 240) {
+private func column<V: View>(_ r: Recorder, _ key: String, _ content: V, x: Int, height: Int = 96, width: Int = 240) {
     pixels(content, width: width, height: height) { pixel in
         let rows = (0..<height).filter { pixel(x, $0)[3] > 0.5 }
         r.record(key + ".rows", rows)
@@ -238,8 +238,8 @@ func probe_SwiftUI_TextContents_cobalt_ferry_night(_ r: Recorder) {
         let under = attributed("i          i") { $0.underlineStyle = Text.LineStyle(pattern: .solid, color: blue) }
         let struck = attributed("i          i") { $0.strikethroughStyle = Text.LineStyle.single; $0.foregroundColor = red }
         let filled = attributed("i          i") { $0.backgroundColor = red }
-        column(r, "under", Text(under).font(face(liberation, 30)), x: 45, height: 52)
-        column(r, "struck", Text(struck).font(face(liberation, 30)), x: 45, height: 52)
-        column(r, "filled", Text(filled).font(face(liberation, 30)), x: 45, height: 52)
+        column(r, "under", Text(under).font(face(liberation, 30)), x: 45, height: 96)
+        column(r, "struck", Text(struck).font(face(liberation, 30)), x: 45, height: 96)
+        column(r, "filled", Text(filled).font(face(liberation, 30)), x: 45, height: 96)
     }
 }

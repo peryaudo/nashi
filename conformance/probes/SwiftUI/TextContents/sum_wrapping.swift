@@ -239,6 +239,41 @@ func probe_SwiftUI_TextContents_sum_wrapping(_ r: Recorder) {
         for width in [60.0, 110.0, 150.0] {
             r.record("width" + String(Int(width)), [sizeOf(sum.font(face()), offered: width), sizeOf(whole.font(face()), offered: width)], as: .geometry)
         }
+        // Words alternate red and blue behind clear glyphs and spaces are green; each new row pattern is a line.
+        @MainActor func lines(_ key: String, _ string: String, _ width: CGFloat) {
+            let colors = [Color(.sRGB, red: 1, green: 0, blue: 0, opacity: 1), Color(.sRGB, red: 0, green: 0, blue: 1, opacity: 1)]
+            let green = Color(.sRGB, red: 0, green: 1, blue: 0, opacity: 1)
+            var painted = AttributedString()
+            for (index, word) in string.split(separator: " ").enumerated() {
+                if index > 0 { painted.append(attributed(" ") { $0.backgroundColor = green }) }
+                painted.append(attributed(String(word)) { $0.backgroundColor = colors[index % 2] })
+            }
+            painted.foregroundColor = Color.clear
+            pixels(Text(painted).font(face()).frame(width: width, alignment: .leading), width: 200, height: 192) { pixel in
+                var found: [[[Int]]] = []
+                var tops: [Int] = []
+                var previous: [[Int]] = []
+                for y in 0..<192 {
+                    var row: [[Int]] = []
+                    for x in 0..<200 {
+                        let rgba = pixel(x, y)
+                        guard rgba[3] > 0.5 else { continue }
+                        let color = rgba[0] > 0.5 ? 0 : rgba[2] > 0.5 ? 1 : 2
+                        if let last = row.last, last[1] == x - 1, last[2] == color { row[row.count - 1][1] = x }
+                        else { row.append([x, x, color]) }
+                    }
+                    if !row.isEmpty && row != previous { found.append(row); tops.append(y) }
+                    previous = row
+                }
+                r.record(key + ".tops", tops)
+                r.record(key + ".runs", found)
+            }
+            r.record(key + ".size", sizeOf(Text(verbatim: string).font(face()), offered: width), as: .geometry)
+        }
+        for (index, string) in ["AV mill wave on the hill", "mmmm i mmmm ii", "aaa bb c dddd ee f", "i mmmm ii mmm i"].enumerated() {
+            lines("lines" + String(index) + ".60", string, 60)
+            lines("lines" + String(index) + ".110", string, 110)
+        }
         r.record("kerningPair", [sizeOf((Text(verbatim: "A") + Text(verbatim: "V")).font(face(liberation, 60))),
                                  sizeOf(Text(verbatim: "AV").font(face(liberation, 60))),
                                  sizeOf(Text(verbatim: "A").font(face(liberation, 60))),

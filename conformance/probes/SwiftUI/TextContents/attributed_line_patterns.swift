@@ -236,13 +236,20 @@ func probe_SwiftUI_TextContents_attributed_line_patterns(_ r: Recorder) {
     withFaces(r) {
         let patterns: [(String, Text.LineStyle.Pattern)] = [("solid", .solid), ("dot", .dot), ("dash", .dash),
             ("dashDot", .dashDot), ("dashDotDot", .dashDotDot)]
-        for (name, pattern) in patterns {
-            let string = attributed(String(repeating: " ", count: 12)) { $0.underlineStyle = Text.LineStyle(pattern: pattern, color: .black) }
-            pixels(Text(string).font(face(liberation, 40)), width: 160, height: 64) { pixel in
-                let rows = (0..<64).filter { row in (0..<60).contains { pixel($0, row)[3] > 0.5 } }
+        // Only the columns inside the spaces are read, so that no glyph is.
+        @MainActor func line(_ name: String, _ string: String, _ pattern: Text.LineStyle.Pattern) {
+            let underlined = attributed(string) { $0.underlineStyle = Text.LineStyle(pattern: pattern, color: .black) }
+            pixels(Text(underlined).font(face(liberation, 40)), width: 200, height: 96) { pixel in
+                let rows = (0..<96).filter { row in (12..<138).contains { pixel($0, row)[3] > 0.5 } }
                 r.record(name + "Rows", rows)
-                if let row = rows.first { runs(r, name + "Runs", pixel, y: row, width: 140) }
+                if !rows.isEmpty {
+                    runs(r, name + "Runs", { x, y in (12..<138).contains(x) ? pixel(x, y) : [0, 0, 0, 0] }, y: rows[rows.count / 2], width: 138)
+                }
             }
         }
+        for (name, pattern) in patterns {
+            line(name, "i" + String(repeating: " ", count: 12) + "i", pattern)
+        }
+        line("spacesOnly", String(repeating: " ", count: 12), .solid)
     }
 }

@@ -152,7 +152,7 @@ private func pixels<V: View>(_ content: V, width: Int, height: Int, _ body: (@es
 
 // The rows of a column that are more than half covered, and the color of the middle one of them.
 @MainActor
-private func column<V: View>(_ r: Recorder, _ key: String, _ content: V, x: Int, height: Int = 36, width: Int = 240) {
+private func column<V: View>(_ r: Recorder, _ key: String, _ content: V, x: Int, height: Int = 96, width: Int = 240) {
     pixels(content, width: width, height: height) { pixel in
         let rows = (0..<height).filter { pixel(x, $0)[3] > 0.5 }
         r.record(key + ".rows", rows)
@@ -239,6 +239,6 @@ func probe_SwiftUI_TextContents_attributed_strikethrough_line(_ r: Recorder) {
         let colored = attributed("a        b") { $0.strikethroughStyle = Text.LineStyle(color: green) }
         column(r, "nilColor", Text(plain).font(face()), x: 33)
         column(r, "ownColor", Text(colored).font(face()), x: 33)
-        column(r, "large", Text(plain).font(face(liberation, 40)), x: 66, height: 64)
+        column(r, "large", Text(plain).font(face(liberation, 40)), x: 66, height: 96)
     }
 }

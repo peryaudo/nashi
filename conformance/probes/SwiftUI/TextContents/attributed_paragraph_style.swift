@@ -240,7 +240,7 @@ func probe_SwiftUI_TextContents_attributed_paragraph_style(_ r: Recorder) {
         bridged.addAttribute(.paragraphStyle, value: style, range: NSRange(location: 0, length: bridged.length))
         bridged.addAttribute(.backgroundColor, value: UIColor(red: 1, green: 0, blue: 0, alpha: 1), range: NSRange(location: 9, length: 4))
         let string = AttributedString(bridged)
-        pixels(Text(string).font(face()), width: 240, height: 60) { pixel in
+        pixels(Text(string).font(face()), width: 240, height: 96) { pixel in
             runs(r, "secondLine", pixel, y: 34, width: 240)
         }
     }
