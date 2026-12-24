@@ -82,8 +82,9 @@ open class AVAudioFormat: NSObject, NSSecureCoding, @unchecked Sendable {
             settings[AVFormatIDKey] = 0x2E6D_7033   // '.mp3'
             return settings
         }
-        if layout.encoding == .float && layout.bits == 64 {
-            nashiUnimplemented("AVAudioFormat.settings of 64-bit float samples")
+        if layout.encoding == .unknown {
+            settings[AVFormatIDKey] = 0
+            return settings
         }
         settings[AVFormatIDKey] = 0x6C70_636D   // 'lpcm'
         settings[AVLinearPCMBitDepthKey] = layout.bits

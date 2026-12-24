@@ -8,12 +8,20 @@ internal import NashiRuntime
 
 /// The sample layout an `AVAudioFormat` describes.
 struct AudioLayout: Hashable {
-    enum Encoding: Int { case integer, float, mp3 }
+    /// `unknown` is what the format of a header cut short says: no format id.
+    enum Encoding: Int { case integer, float, mp3, unknown }
 
     var sampleRate: Double
     var channels: Int
     var encoding: Encoding
     var bits: Int
+
+    /// The layout of the samples a player hands out: floats of either width are 32-bit.
+    var delivered: AudioLayout {
+        var layout = self
+        if encoding == .float { layout.bits = 32 }
+        return layout
+    }
 }
 
 /// The decoded samples: `frames` frames of `channels` interleaved floats.
@@ -33,10 +41,13 @@ struct AudioSound {
     var fileType: Int
     /// No layout: a WAV cut inside its format chunk makes a player without one.
     var layout: AudioLayout?
+    /// What such a player's `format` still reads from the bytes of the cut chunk.
+    var cutHeader: AudioLayout?
     var clip: AudioClip?
+    /// Infinite for samples at a rate of 0, which are never decoded.
+    var duration: Double
 
     var frames: Int { clip.map { Int($0.raw.frames) } ?? 0 }
-    var duration: Double { layout.map { Double(frames) / $0.sampleRate } ?? 0 }
 
     static let waveType = 0x5741_5645   // 'WAVE'
     static let mp3Type = 0x4D50_4733    // 'MPG3'
@@ -47,6 +58,8 @@ struct AudioSound {
     static let unspecified = 0x7768_743F        // 'wht?'
     static let unsupportedType = 0x7479_703F    // 'typ?'
     static let invalidFile = 0x6474_613F        // 'dta?'
+    static let badFormat = 0x666D_743F          // 'fmt?'
+    static let permission = -54
 
     static func failure(_ code: Int) -> NSError {
         NSError(domain: NSOSStatusErrorDomain, code: code)
@@ -56,10 +69,11 @@ struct AudioSound {
     static func contents(of url: URL) throws -> Data {
         guard url.isFileURL else { nashiUnimplemented("AVAudioPlayer.init(contentsOf:) with a URL that is no file URL") }
         let path = url.resolvingSymlinksInPath().path
-        guard (try? FileManager.default.attributesOfItem(atPath: path))?[.type] as? FileAttributeType == .typeRegular,
-              let data = FileManager.default.contents(atPath: path) else {
+        guard (try? FileManager.default.attributesOfItem(atPath: path))?[.type] as? FileAttributeType == .typeRegular else {
             throw failure(unspecified)
         }
+        guard FileManager.default.isReadableFile(atPath: path) else { throw failure(permission) }
+        guard let data = FileManager.default.contents(atPath: path) else { throw failure(unspecified) }
         return data
     }
 
@@ -81,13 +95,16 @@ struct AudioSound {
         fileType = Self.mp3Type
         layout = AudioLayout(sampleRate: Double(clip.raw.sample_rate), channels: Int(clip.raw.channels),
                              encoding: .mp3, bits: 0)
+        duration = Double(clip.raw.frames) / Double(clip.raw.sample_rate)
         self.clip = clip
     }
 
-    private init(layout: AudioLayout?, clip: AudioClip?) {
+    private init(layout: AudioLayout?, clip: AudioClip?, duration: Double, cutHeader: AudioLayout? = nil) {
         fileType = Self.waveType
         self.layout = layout
+        self.cutHeader = cutHeader
         self.clip = clip
+        self.duration = duration
     }
 
     private static func matches(_ bytes: [UInt8], _ offset: Int, _ text: String) -> Bool {
@@ -129,7 +146,14 @@ struct AudioSound {
             let body = offset + 8
             if matches(bytes, offset, "fmt ") {
                 guard size >= 16 else { throw failure(invalidFile) }
-                if body + 16 > bytes.count { return AudioSound(layout: nil, clip: nil) }
+                if body + 16 > bytes.count {
+                    var header: AudioLayout?
+                    if body + 8 <= bytes.count {
+                        header = AudioLayout(sampleRate: Double(number(body + 4, 4)), channels: number(body + 2, 2),
+                                             encoding: .unknown, bits: 0)
+                    }
+                    return AudioSound(layout: nil, clip: nil, duration: 0, cutHeader: header)
+                }
                 var tag = number(body, 2)
                 if tag == 0xFFFE {
                     guard size >= 40, body + 26 <= bytes.count else { throw failure(invalidFile) }
@@ -137,7 +161,7 @@ struct AudioSound {
                 }
                 let channels = number(body + 2, 2), rate = number(body + 4, 4), bits = number(body + 14, 2)
                 guard tag == 1 || tag == 3 else { nashiUnimplemented("AVAudioPlayer: compressed WAV audio") }
-                guard channels > 0, rate > 0 else { throw failure(invalidFile) }
+                guard channels > 0 else { throw failure(badFormat) }
                 guard tag == 1 ? [8, 16, 24, 32].contains(bits) : [32, 64].contains(bits) else {
                     nashiUnimplemented("AVAudioPlayer: WAV audio of \(bits)-bit samples")
                 }
@@ -150,10 +174,15 @@ struct AudioSound {
             offset = body + size + size % 2
         }
         guard let layout else { throw failure(invalidFile) }
-        if (dataLength ?? 0) < layout.channels * layout.bits / 8 {
-            return AudioSound(layout: layout, clip: nil)
+        let whole = (dataLength ?? 0) / (layout.channels * layout.bits / 8)
+        if layout.sampleRate == 0 {
+            guard whole > 0 else { nashiUnimplemented("AVAudioPlayer: WAV audio at a rate of 0 without samples") }
+            return AudioSound(layout: layout, clip: nil, duration: .infinity)
+        }
+        if whole == 0 {
+            return AudioSound(layout: layout, clip: nil, duration: 0)
         }
         guard let clip = decode(bytes), Int(clip.raw.channels) == layout.channels else { throw failure(invalidFile) }
-        return AudioSound(layout: layout, clip: clip)
+        return AudioSound(layout: layout, clip: clip, duration: Double(clip.raw.frames) / layout.sampleRate)
     }
 }

@@ -146,29 +146,32 @@ open class AVAudioPlayer: NSObject {
         AudioOutput.set(voice, for: key)
     }
 
-    private func requireLayout(_ member: String) -> AudioLayout {
-        guard let layout = sound.layout else { nashiUnimplemented("AVAudioPlayer.\(member) of a sound without a format") }
-        return layout
+    /// The layout the player plays; nil if its header was cut short.
+    private func playable(_ member: String) -> AudioLayout? {
+        if sound.layout?.sampleRate == 0 { nashiUnimplemented("AVAudioPlayer.\(member) of samples at a rate of 0") }
+        return sound.layout
     }
 
     open func prepareToPlay() -> Bool {
-        _ = requireLayout("prepareToPlay()")
+        guard playable("prepareToPlay()") != nil else { return false }
         return change { _ in
             playback.prepare()
             return true
         }
     }
     open func play() -> Bool {
-        _ = requireLayout("play()")
+        guard playable("play()") != nil else { return false }
         return change { now in
             playback.play(at: now)
             return true
         }
     }
     open func play(atTime time: TimeInterval) -> Bool {
-        _ = requireLayout("play(atTime:)")
+        guard playable("play(atTime:)") != nil else {
+            nashiUnimplemented("AVAudioPlayer.play(atTime:) of a sound without a format")
+        }
         return change { now in
-            guard playback.play(atClock: time, now: now) else { nashiUnimplemented("AVAudioPlayer.play(atTime:) while playing") }
+            playback.play(atClock: time, now: now)
             return true
         }
     }
@@ -253,23 +256,20 @@ open class AVAudioPlayer: NSObject {
                 return
             }
             let end = min(Int(playback.currentTime * layout.sampleRate), sound.frames)
-            // The last tenth of a second played.
-            let start = max(0, end - Int(layout.sampleRate / 10))
-            var average: [Float] = [], peak: [Float] = []
-            for channel in 0..<layout.channels {
-                var top: Float = 0, squares = 0.0
-                for frame in start..<end {
-                    let sample = clip.raw.samples[frame * layout.channels + channel]
-                    guard sample.isFinite else { continue }
-                    top = max(top, abs(sample))
-                    squares += Double(sample) * Double(sample)
+            // Both are largest magnitudes of the samples as the file holds them: the average over the
+            // last fifth of a second, the peak held over the last second.
+            func levels(over seconds: Double) -> [Float] {
+                let start = max(0, end - Int(layout.sampleRate * seconds))
+                return (0..<layout.channels).map { channel in
+                    var top: Float = 0
+                    for frame in start..<end {
+                        let sample = clip.raw.samples[frame * layout.channels + channel]
+                        if sample.isFinite { top = max(top, abs(sample)) }
+                    }
+                    return Self.decibels(top)
                 }
-                // The mean is scaled so that a sine reads the same as its peak.
-                let level = end > start ? (2 * squares / Double(end - start)).squareRoot() : 0
-                average.append(Self.decibels(Float(level)))
-                peak.append(Self.decibels(top))
             }
-            meters = (average, peak)
+            meters = (levels(over: 0.2), levels(over: 1))
         }
     }
     /// Full scale is 0 dB; a playing meter reads no lower than -120.
@@ -297,10 +297,20 @@ open class AVAudioPlayer: NSObject {
         sourceData
     }
     open var format: AVAudioFormat {
-        AVAudioFormat(layout: requireLayout("format"))
+        guard let layout = playable("format")?.delivered ?? sound.cutHeader else {
+            nashiUnimplemented("AVAudioPlayer.format of a header cut before its sample rate")
+        }
+        return AVAudioFormat(layout: layout)
     }
     open var settings: [String: Any] {
-        var settings = format.settings
+        var settings: [String: Any]
+        if let layout = playable("settings") {
+            settings = format.settings
+            // The file's width, where the format has that of the delivered samples.
+            if layout.encoding == .float { settings[AVLinearPCMBitDepthKey] = layout.bits }
+        } else {
+            settings = [AVFormatIDKey: 0, AVNumberOfChannelsKey: 0, AVSampleRateKey: 0.0]
+        }
         settings["AVAudioFileTypeKey"] = sound.fileType
         settings["AVEncoderBitRateKey"] = 0
         return settings

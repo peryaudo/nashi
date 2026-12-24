@@ -79,11 +79,17 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 ### Creation
 
 - O1. Errors are `NSOSStatusErrorDomain`: a missing file 2003334207 (`create_missing_file`); empty data -39, text
-  1954115647 (`create_invalid_data`); 20 bytes of an MP3 and 12 bytes of a WAV 1685348671 (`create_mp3_cut_frame`,
-  `create_wav_cut_header`).
-- O2. A WAV cut inside its format chunk is made, with 0 channels and duration 0 (`create_wav_cut_header`). One cut
+  1954115647 (`create_invalid_data`); 20 bytes of an MP3, 12 or 16 bytes of a WAV 1685348671 (`create_mp3_cut_frame`,
+  `create_wav_cut_header`). A directory is 2003334207, an unreadable file -54 (`create_missing_file`). Text given the
+  MP3 hint or a `.mp3` name is 1685348671, under a `.wav` name 1954115647 (`create_invalid_data`). A WAV with 0
+  channels is 1718449215 (`create_wav_cut_header`).
+- O2. A WAV cut inside its format chunk is made, with 0 channels and duration 0. Its `format` reads the channels and
+  rate of the header, `otherFormat`, and settings with format id 0; its own `settings` have format id, channels and
+  rate 0; `prepareToPlay()`, `play()` and `isPlaying` are false. A WAV with a format chunk and no data chunk is made
+  with duration 0, and one of rate 0 with an infinite duration (`create_wav_cut_header`). One cut
   inside its samples has the whole frames that are there (`create_wav_cut_samples`); an MP3 cut inside a frame has the
-  whole frames before it (`create_mp3_cut_frame`).
+  whole frames before it (`create_mp3_cut_frame`). An MP3 with zeros or letters before its first frame is refused
+  with 1954115647, and made with the MP3 hint or (zeros tried) a `.mp3` name (`create_mp3_cut_frame`).
 - O3. The content decides over the hint: every hint tried, unknown ones too, leaves a WAV and an MP3 as they are
   (`hint_wav`, `hint_mp3`). A file named `.mp3` holding WAV data fails with 1685348671; one named `.wav` holding MP3
   data and one without an extension are made (`hint_misleading_extension`).
@@ -100,7 +106,8 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
   `format_wave_float`, `format_mp3`).
 - O7. `format.settings`: rate (Double), channels and format id (`lpcm` or `.mp3`); a WAV adds bit depth, big endian 0,
   float 0 or 1, non-interleaved 0. The player's `settings` adds `AVAudioFileTypeKey` (`WAVE` or `MPG3`) and
-  `AVEncoderBitRateKey` 0 (`settings_wave_word`, `settings_wave_float`, `settings_mp3`).
+  `AVEncoderBitRateKey` 0 (`settings_wave_word`, `settings_wave_float`, `settings_mp3`). For a float64 WAV the
+  format's bit depth is 32 and the player's 64 (`settings_wave_float`).
 - O8. Each of the seven keys is its own name (`settings_key_strings`).
 - O9. Formats of one layout are equal and hash alike, of another are not (`format_equality`); the class supports secure
   coding and a decoded copy is equal (`format_coding_round_trip`).
@@ -110,6 +117,8 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 ### Playback
 
 - O11. `play()` answers true and `isPlaying` is true at once; playing again keeps the position (`play_progress`,
+  `play_while_playing`). While a delayed start waits, `play()` and another `play(atTime:)`, later or past, answer true
+  and leave the start as it was; `play(atTime:)` while playing changes nothing either (`play_at_future_time`,
   `play_while_playing`). `prepareToPlay()` answers true in every state tried (`prepare_fresh_twice`,
   `prepare_while_playing_and_paused`, `prepare_after_stop_and_end`).
 - O12. `pause()` and `stop()` keep the position, and `play()` goes on from it (`pause_holds_position`,
@@ -122,22 +131,26 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 - O14. A seek clamps to 0...`duration` (`seek_while_stopped`, `seek_while_paused`, `seek_while_playing`). Seeking past
   the end while playing reads `duration` at once; playback goes on, inside the sound, with no callback
   (`seek_beyond_while_playing`).
-- O15. `numberOfLoops` 1 has ended and called the delegate after one pass, so it does not play twice as D10 says
-  (`loops_one`); 2 is in its second pass at that time (`loops_two`). -1 and -2 play without end; 0 set while looping
-  ends with the pass (`loops_negative`, `loops_cleared_while_playing`).
+- O15. `numberOfLoops` 0 and 1 play one pass, 2, 3 and 5 play that many: n > 0 gives n passes, not the n + 1 of D10
+  (`loops_one`, `loops_two`). -1 and -2 play without end; 0 set while looping ends with the pass (`loops_negative`,
+  `loops_cleared_while_playing`).
 - O16. `volume` and `pan` read back whatever was set, NaN included (`volume_and_pan_stored`,
   `volume_and_pan_outside_range`). `setVolume(_:fadeDuration:)` makes `volume` read the target at once, playing or
   not, for any duration and target (`fade_progress`, `fade_while_stopped`, `fade_zero_and_negative_duration`,
   `fade_target_outside_range`, `fade_interrupted_by_pause`, `fade_interrupted_by_setting`).
 - O17. `rate` reads back as set. It changes how fast time runs only if `enableRate` was true when the player was
-  prepared (`rate_read_back`, `rate_enabled_advance`, `rate_disabled_advance`, `rate_enabled_late`).
+  prepared, and then by the rate itself at 0.25, 0.5, 1.5, 2 and 4, past the range of D9; at 0 and -1 the player is
+  playing and time stands still (`rate_read_back`, `rate_enabled_advance`, `rate_disabled_advance`,
+  `rate_enabled_late`).
 - O18. `play(atTime:)` answers true. Ahead of the device time, `isPlaying` is true at once and the position stays until
   the time; at a past time, 0 or a negative one nothing plays (`play_at_future_time`, `play_at_past_times`); `pause()`
   and `stop()` cancel the wait (`play_at_cancelled_before_start`).
 - O19. `deviceCurrentTime` is never 0: not on a fresh, stopped or ended player, unlike D12; it advances while paused
   (`device_time_states`, `device_time_after_end`, `fresh_from_data`).
-- O20. Meters read -160 when metering is off, before `updateMeters()`, while stopped, and for a channel below 0 or past
-  the last. Playing silence reads -120; a sine of amplitude 0.5 reads -6 for average and peak
+- O20. Meters read -160 when metering is off, before `updateMeters()`, while stopped or paused, and for a channel
+  below 0 or past the last. Playing silence reads -120. A sine, a square wave and a constant level read their largest
+  magnitude for average and peak, whatever the volume and pan. 60 ms after a step from 0.8 down to 0.1 both still
+  read above -15; 360 ms after it the average is near -20 and the peak still above -3
   (`meter_disabled_and_not_updated`, `meter_silence_and_stopped`, `meter_negative_channel`,
   `meter_channel_past_last`, `meter_sine_playing`).
 
@@ -148,8 +161,9 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 
 ## Oracle observations that differ from the documentation
 
-- O1. With `numberOfLoops` 1 a player ends after one pass, not the two of D10 (golden `loops_one`). How many passes
-  other values give is open (U15).
+- `numberOfLoops` n > 0 plays n passes, not the n + 1 of D10 (O15).
+- `rate` takes effect outside 0.5 to 2 (O17; D9).
+- `deviceCurrentTime` is not 0 with no player playing (O19; D12).
 
 ## What Nashi does (design; PROMPT.md §8, ADR-0313)
 
@@ -163,37 +177,18 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 - Decoding is miniaudio's: MP3 and WAV. Other formats (AAC among them) and compressed WAV trap by name.
 - On a device, pan lowers the other side linearly and volume and pan are held to their ranges; a NaN volume is
   silence, a NaN pan the center. A rate other than 1 traps there, since resampling would change the pitch (D9).
-- `numberOfLoops` n > 0 plays n passes: the one reading that fits O15 for 1 and 2.
-- Traps, none of them a recorded end of a process: `currentTime` set to NaN; `play(atTime:)` for a later time while
-  playing or waiting; `prepareToPlay()`, `play()`, `play(atTime:)`, `format` and `settings` of a player without a
-  format (O2); `settings` of 64-bit float samples.
+- The meter's average is the largest magnitude of the last 0.2 s and its peak that of the last second, two windows
+  within the bounds of O20.
+- Traps, none of them a recorded end of a process: `currentTime` set to NaN; a rate that is not finite, taking effect;
+  `play(atTime:)` of a player without a format (O2); `format` of a header cut before its sample rate;
+  `prepareToPlay()`, `play()`, `play(atTime:)`, `format` and `settings` of samples at a rate of 0; a WAV of rate 0
+  without samples.
 
 ## Not probed
 
-- How many passes `numberOfLoops` 2, 3 and 5 play: a delegate call's time on a 1 s tone would settle it.
-- The meter's measure and window: a square wave, a constant level and a tone whose amplitude changes. Nashi takes the
-  last 0.1 s, the peak as the largest magnitude, the average as the RMS times the root of 2, within -120...0 dB. Also
-  the meters while paused, and whether volume or pan moves them.
-- Playback speed for a rate outside 0.5...2 (Nashi holds it to that range) and for NaN (taken as 1).
-- A `.mp3` name or `public.mp3` hint on other content; text in a `.wav` file; an MP3 that starts with neither ID3
-  nor a frame; a WAV with a whole format chunk and no data chunk (made, duration 0), cut inside the chunk's header,
-  or with 0 channels or rate (1685348671); a directory or unreadable file (2003334207).
-- `play()` while a delayed start waits (starts at once); a new `play()` before an end's callback has come (it still
-  comes); the loop count after `stop()` (starts over).
-- Equality of formats that differ only in sample type (unequal).
-
-Follow-up questions, each recorded by the public probe named (the set stays at eighty probes, so they share a probe
-with the nearest behavior):
-
-- U1, U2: directory and unreadable URLs (`create_missing_file`); text under an MP3 hint or an audio file name
-  (`create_invalid_data`); an MP3 with bytes before its first frame (`create_mp3_cut_frame`); a WAV without a data
-  chunk, cut in the format chunk's header, with 0 channels or rate 0, and what a player of the WAV cut inside its
-  format chunk answers (`create_wav_cut_header`).
-- U6: the dictionaries of a float64 WAV (`settings_wave_float`).
-- U15: passes for 0, 1, 2, 3 and 5 loops, as delegate arrival times in units of a 0.12 s tone beyond the arrival for
-  0 (`loops_two`). A 1 s tone does not fit the one-second limit of a probe.
-- U18: speed at 0.25, 1.5, 4, 0 and -1 relative to rate 1 (`rate_enabled_advance`).
-- U19: `play(atTime:)` while playing (`play_while_playing`); it and `play()` while a delayed start waits
-  (`play_at_future_time`).
-- U21: square, constant and stepped tones, volume 0.5, pan -1 (`meter_sine_playing`); meters while paused
-  (`meter_silence_and_stopped`).
+- The meter's windows and decay: a long tone with a step, read at intervals, would settle them.
+- Playback speed for a rate above 4 or not finite.
+- `.mp3` name or `public.mp3` hint on content of another kind than text; a WAV of rate 0 with a player's other
+  members, or without samples; a format chunk cut at other lengths than 30 bytes, or with other channels and rate.
+- A new `play()` before an end's callback has come (it still comes); the loop count after `stop()` (starts over).
+- Equality of formats of a float32 and a float64 file (equal, both delivering float32).

@@ -2,6 +2,8 @@
 
 // Where a player is, as a function of the session's clock (docs/spec/AVFAudio/AVAudioPlayer.md,
 // "Playback"). Every change starts from `advance(to:)`.
+internal import NashiRuntime
+
 struct Playback {
     let duration: Double
     private(set) var isPlaying = false
@@ -26,8 +28,9 @@ struct Playback {
     var currentTime: Double { position }
 
     var speed: Double {
-        guard preparedRate == true, !rate.isNaN else { return 1 }
-        return Double(min(max(rate, 0.5), 2))
+        guard preparedRate == true else { return 1 }
+        guard rate.isFinite else { nashiUnimplemented("AVAudioPlayer.rate that is not finite") }
+        return Double(max(rate, 0))
     }
 
     /// Seconds of silence before a delayed start.
@@ -87,18 +90,17 @@ struct Playback {
 
     mutating func play(at now: Double) {
         prepare()
-        if !isPlaying || anchor > now { anchor = now }
+        guard !isPlaying else { return }
+        anchor = now
         isPlaying = true
     }
 
-    /// Starts when the clock reads `time`; false if the player already plays.
-    mutating func play(atClock time: Double, now: Double) -> Bool {
+    /// Starts when the clock reads `time`; a player that plays or waits goes on as it was.
+    mutating func play(atClock time: Double, now: Double) {
         prepare()
-        guard time > now else { return true }
-        guard !isPlaying else { return false }
+        guard !isPlaying, time > now else { return }
         isPlaying = true
         anchor = time
-        return true
     }
 
     mutating func pause() {
