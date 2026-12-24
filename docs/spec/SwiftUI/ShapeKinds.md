@@ -11,6 +11,13 @@ is in [the gaps file](../../known-gaps/SwiftUI/ShapeKinds.md).
 What must match: path elements and other path values; the frames of the shapes, and of their filled and stroked views, with their neighbors; and sample points.
 At most 80 public probes. The declarations are in `Sources/SwiftUI/ShapeKinds.swift`.
 
+Two things follow no rule found (PROMPT.md §7.6) and are left to the target:
+
+- How the curves of a dashed or offset outline are cut and where their control points lie. The target takes both from its own stroker; the dash ends and the bounds are as recorded, and no recorded
+  path is held under `Sources/`. The same question for Core Graphics is in [its gaps file](../../known-gaps/CoreGraphics/PathDerived.md). The drawing must still be right: for every finite outline of
+  these probes, points sampled densely on the target's outline and on the recorded one lie within 1/3 point (one pixel at scale 3) of the other, everywhere. A larger distance is a defect.
+- The elements of the outline of a stroke with points or a width that are not finite; see U14.
+
 ## Sources
 
 Fetched 2026-12-23, one page at a time, in their JSON form. S stands for `https://developer.apple.com/documentation/swiftui`.
@@ -105,8 +112,14 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - U14. With a coordinate or size that is not finite, `path(in:)` carries it through the arithmetic. An infinite origin and an infinite width of a circle give an empty path. A NaN width places
   the far side of a capsule or uneven rectangle at the near one and limits no radius; a NaN radius stays NaN, and the points at no distance from a corner stay on it. A capsule or uneven path that
   starts at a point that is not finite has no `currentPoint` (`nan_input_paths`, `infinite_input_paths`). The stroked outline of an empty path is empty, and an infinite radius is limited before
-  it is stroked (`infinite_input_stroked`). The outlines the oracle records for NaN points and for a width that is not finite (`nan_input_stroked`, `infinite_input_stroked`) are not
-  reproduced; Nashi stops with a diagnostic.
+  it is stroked (`infinite_input_stroked`).
+  `stroke(style:)` returns for all of these. The oracle records for a circle with a NaN origin or width 29 elements, all of whose coordinates are NaN, and for a NaN line width 20 such elements; each with
+  no bounds and no `currentPoint` and not empty. A NaN radius of an uneven rectangle gives 31 elements, finite and NaN coordinates mixed, with bounds (0, 2, 110, 70) and `currentPoint`
+  (110, 37) (`nan_input_stroked`). An infinite line width gives 20 elements with NaN coordinates, no `currentPoint` and bounds that reach about 1.7e38 to each side of zero; an infinite origin or
+  width gives an empty outline, and an infinite radius a finite one (`infinite_input_stroked`).
+- What the target must do for input that is not finite (a point, a size, a radius or a line width, NaN or infinite): `stroke(style:)` returns, neither trapping nor hanging, and nothing is drawn where
+  the recorded points are no numbers. Unit tests hold this. The elements of such outlines follow no rule found, so `nan_input_stroked` and `infinite_input_stroked` stay failing; the other records of
+  them equal their goldens. No golden records pixels of such a stroke.
 - U15. A negative `strokeBorder` width draws nothing (`pixels_stroke_border_negative`).
 - U16. An inset of an uneven rectangle reduces the given radius, then limits it (`uneven_inset_oversized`).
 
@@ -115,7 +128,8 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - U17, U19. A shape measures a curve as chords between equal steps of the parameter, and a dash ends at the parameter linear within its chord. With M the largest second difference of the control
   points, a cubic takes `ceil(sqrt(2 M))` chords and a quadratic `ceil(sqrt(M / 2))`: 3, 5 and 14 for the circles of radius 5, 21 and 200, 10 for the quadratic, and both dash ends on the
   continuous capsule (`stroked_style_dashed_path`). The rule is fitted to these records. `CGPath.copy(dashingWithPhase:lengths:)` measures otherwise ([PathDerived](../CoreGraphics/PathDerived.md)
-  U27). Nashi drawing and `stroke(style:)` use the shape's measure. The control points of the offset of a partial curve are not reproduced (see the gaps file).
+  U27). Nashi drawing and `stroke(style:)` use the shape's measure. The control points of the offset of a partial curve are not reproduced (see Scope), so
+  `stroked_style_dashed_path` stays failing for that alone.
 - U20. `boundingRect` of a stroked outline holds the path's bounds grown by half the width and the bounds of the outline without dashes, so that a miter past half the width counts
   (`stroked_style_rectangle_path`, `stroked_style_dashed_path`).
 - U21. The quadratics with M of 40 and 2000 end their dashes as 5 and 32 chords give (`stroked_style_dashed_path`). The oracle offsets the small one's dashed piece as one curve, where the
@@ -130,17 +144,19 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - U23. `path(in: .null)` of each shape is empty (`circle_path_degenerate`, `capsule_path_degenerate`, `uneven_path_degenerate_rect`).
 - U24. Containment on the edges of `Path(rect)` and level with the joints of rounded rectangle paths follows U18 (`ellipse_path_containment`).
 - U25. `fixedSize()` and `fixedSize(horizontal:vertical:)` offer the content no proposal on the fixed axes (`circle_unbounded`). The default spacing under a text in a custom font
-  differs from the oracle (see the gaps file).
+  differs from the oracle (see the gaps file), so `circle_unbounded` stays failing for that alone; that spacing belongs to `SwiftUI/TextStackSpacing`.
 
 ## Not probed
 
 - The child evaluation counts after a state change for these shapes are outside the goal.
 - A NaN height, and a NaN size of one side with a finite radius on the adjacent corner. Would settle: `path(in:)` with a NaN height and with two adjacent radii, one NaN.
-- A non-finite miter limit stops with a diagnostic. Would settle: the outline for a NaN miter limit.
+- A miter limit that is not finite. `stroke(style:)` is to return for it as for other input that is not finite. Would settle: the outline for a NaN and an infinite miter limit.
 - `Path.closeSubpath()` (https://developer.apple.com/documentation/swiftui/path/closesubpath()), declared for U18's polygon, stops with a diagnostic on an empty or already closed path.
   Would settle: the elements after it on both.
 - No curve's chord count lies near a whole number. Would settle: dash ends on a curve whose `sqrt(M / 2)` or `sqrt(2 M)` lies just beside one.
-- Dash patterns that are not numbers, or have a negative length or none above zero. Drawing keeps what `CGContext.setLineDash` does: it traps on the first and strokes solid for the others.
-  `stroke(style:)` stops with a diagnostic for all of them. Would settle: the outlines and pixels for `dash: [0]`, `[-5, 5]`, `[.nan]` and a NaN phase.
+- Dash lengths or a phase that are not finite. `stroke(style:)` is to return for them as for other input that is not finite; drawing keeps what `CGContext.setLineDash` does, which traps on them.
+  Would settle: the outlines and pixels for `dash: [.nan]`, `[.infinity, 5]` and a NaN phase.
+- Finite dash patterns with a negative length or none above zero. Drawing strokes them solid, as `CGContext.setLineDash` does; `stroke(style:)` stops with a diagnostic. Would settle: the outlines and
+  pixels for `dash: [0]` and `[-5, 5]`.
 - `fixedSize` of a spacer or of a list's rows stops with a diagnostic. Would settle: the frames of `Spacer().fixedSize()` and of a `ForEach` under `fixedSize()` in a `List`.
 
