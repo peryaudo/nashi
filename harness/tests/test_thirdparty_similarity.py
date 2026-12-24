@@ -9,6 +9,7 @@ from contextlib import redirect_stderr, redirect_stdout
 import importlib.machinery
 import importlib.util
 import os
+import random
 import re
 from io import StringIO
 import shutil
@@ -315,6 +316,60 @@ class MeasureTest(unittest.TestCase):
         self.assertEqual(self.share(short, short, STEPS), (32 / 53, 0, 0, 0))
 
 
+class PlainComparisonTest(unittest.TestCase):
+    """The shares of the judge against those of comparing all stretches of all files."""
+
+    @staticmethod
+    def marks(tokens, reading):
+        return [tokens[i:i + reading.run] for i in range(len(tokens) - reading.run + 1)]
+
+    def plain(self, ours, theirs, reading):
+        """The most distinct fingerprints a stretch of `ours` and one of any of `theirs` have in common."""
+        size = reading.stretch - reading.run + 1
+
+        def stretches(tokens):
+            marks = self.marks(tokens, reading)
+            return [set(marks[i:i + size]) for i in range(max(1, len(marks) - size + 1))]
+
+        others = [stretch for tokens in theirs for stretch in stretches(tokens)]
+        return max(len(own & other) for own in stretches(ours) for other in others)
+
+    def test_the_shares_of_random_inputs(self):
+        chosen = random.Random(333)
+        found, unfound = 0, 0
+        for case in range(60):
+            reading = tool.Reading("t", chosen.randint(2, 3), chosen.randint(8, 20), 0.5)
+            size = reading.stretch - reading.run + 1
+            alphabet = "abcdefghij"[:chosen.randint(3, 10)]
+
+            def word(longest):
+                return "".join(chosen.choice(alphabet) for _ in range(chosen.randint(0, longest)))
+
+            theirs = [word(120) for _ in range(chosen.randint(1, 3))]
+            ours = []
+            for _ in range(3):
+                other = chosen.choice(theirs)
+                start = chosen.randrange(len(other) + 1)
+                ours.append(word(50) + other[start:start + chosen.randint(0, 30)] + word(50))
+            for floor in (0.2, 0.5, 0.8):
+                with self.subTest(case=case, floor=floor):
+                    got = tool.largest_shares([tool.Sequence(text, None) for text in ours],
+                                              [tool.Sequence(text, None) for text in theirs], reading, floor)
+                    for text, best in zip(ours, got):
+                        common = self.plain(text, theirs, reading)
+                        if common / size < floor - 1e-9:
+                            unfound += 1
+                            self.assertIsNone(best)
+                            continue
+                        found += 1
+                        share, other, start, other_start = best
+                        self.assertEqual(share, common / size)
+                        shared = set(self.marks(text, reading)[start:start + size]) & set(self.marks(theirs[other], reading)[other_start:other_start + size])
+                        self.assertEqual(len(shared), common)
+        self.assertGreater(found, 100)
+        self.assertGreater(unfound, 100)
+
+
 class ReadingTest(unittest.TestCase):
     def test_work_counts_matches_and_reader_visits(self):
         text = "for i in xs { f(i) } // end"
@@ -386,9 +441,16 @@ REFERENCE_LIMITS = {
     "text token visits": 20_000_000,
     "fingerprints built": 5_500_000,
     "index entries": 450_000,
-    "span postings": 40_000_000,
-    "candidate pairs": 100,
-    "window fingerprints": 200_000,
+}
+# ADR-0333: these follow the files compared, so they are bounded per character of Sources/, in
+# proportion to the characters of ThirdParty/. Set for the trees of 3a558b2626, where the judge
+# counts 7,625,929 span postings, 8,401 window fingerprints and 150 candidate pairs.
+SOURCES_CHARACTERS = 9_892_849
+THIRDPARTY_CHARACTERS = 57_439_865
+SOURCES_LIMITS = {
+    "span postings": 13_700_000,
+    "window fingerprints": 15_000,
+    "candidate pairs": 230,
 }
 
 
@@ -415,10 +477,12 @@ class BudgetAssertions:
         self.assertEqual(work["source characters"], sum(sizes.values()))
 
     def assert_relative_budget(self, work):
-        characters = work["source characters"]
-        for unit, reference_limit in REFERENCE_LIMITS.items():
-            # Integer arithmetic preserves the exact ratio, including for small counters.
-            limit = reference_limit * characters // REFERENCE_CHARACTERS
+        characters, ours = work["source characters"], work["Sources characters"]
+        # Integer arithmetic preserves the exact ratio, including for small counters.
+        limits = {unit: limit * characters // REFERENCE_CHARACTERS for unit, limit in REFERENCE_LIMITS.items()}
+        for unit, limit in SOURCES_LIMITS.items():
+            limits[unit] = limit * ours * (characters - ours) // (SOURCES_CHARACTERS * THIRDPARTY_CHARACTERS)
+        for unit, limit in limits.items():
             self.assertGreaterEqual(work[unit], 1, unit)
             self.assertLessEqual(work[unit], limit, unit)
 
@@ -461,19 +525,27 @@ class InventoryTest(Repository):
 class BudgetTest(BudgetAssertions, unittest.TestCase):
     def test_growing_the_vendored_input_preserves_the_budget(self):
         # Doubling the input and its work at the original limits must still pass,
-        # even beyond the old 36-million-character source ceiling.
+        # even beyond the old 36-million-character source ceiling. With Sources/ as
+        # it is, the counts of ADR-0333 may grow as ThirdParty/ does and no more.
         for scale in (1, 2):
             work = Counter({unit: limit * scale for unit, limit in REFERENCE_LIMITS.items()})
             work["source characters"] = REFERENCE_CHARACTERS * scale
+            work["Sources characters"] = SOURCES_CHARACTERS
+            vendored = REFERENCE_CHARACTERS * scale - SOURCES_CHARACTERS
+            for unit, limit in SOURCES_LIMITS.items():
+                work[unit] = limit * vendored // THIRDPARTY_CHARACTERS
             self.assert_relative_budget(work)
 
     def test_extra_work_per_character_or_token_exceeds_the_budget(self):
-        characters = REFERENCE_CHARACTERS * 2 + 1
+        ours, theirs = SOURCES_CHARACTERS * 2 + 1, THIRDPARTY_CHARACTERS * 3 + 1
+        characters = ours + theirs
         work = Counter({unit: limit * characters // REFERENCE_CHARACTERS
                         for unit, limit in REFERENCE_LIMITS.items()})
-        work["source characters"] = characters
+        for unit, limit in SOURCES_LIMITS.items():
+            work[unit] = limit * ours * theirs // (SOURCES_CHARACTERS * THIRDPARTY_CHARACTERS)
+        work["source characters"], work["Sources characters"] = characters, ours
         self.assert_relative_budget(work)
-        for unit in REFERENCE_LIMITS:
+        for unit in [*REFERENCE_LIMITS, *SOURCES_LIMITS]:
             with self.subTest(unit=unit):
                 excessive = work.copy()
                 excessive[unit] += 1
@@ -493,6 +565,71 @@ class BudgetTest(BudgetAssertions, unittest.TestCase):
                 self.assert_input_read_once(sizes, incorrect, work)
         with self.assertRaises(AssertionError):
             self.assert_input_read_once(sizes, reads, Counter({"source characters": 25}))
+
+
+class GrowthTest(unittest.TestCase):
+    """The counts of ADR-0333 on a small input, and when either tree is doubled."""
+
+    # At most twice the 16, 688 and 2,236 the judge counts on the input that is not doubled.
+    LIMITS = {"candidate pairs": 30, "span postings": 1_300, "window fingerprints": 4_000}
+    MARGIN = 0.1
+
+    def assert_bounded(self, judge):
+        """`judge(ours, theirs, work)` on files that each copy one passage of one vendored file,
+        have their own text around it and, among themselves, one passage in common."""
+        used = [0x4E00]
+
+        def fresh(count):
+            used[0] += count
+            return "".join(map(chr, range(used[0] - count, used[0])))
+
+        common = fresh(120)
+        theirs = [fresh(400) for _ in range(4)]
+        ours = [fresh(60) + theirs[i % 4][100:150] + fresh(60) + common + fresh(60) for i in range(8)]
+        counts = []
+        for own, other in ((ours[:4], theirs), (ours, theirs), (ours[:4], theirs * 2)):
+            work = Counter()
+            judge([tool.Sequence(text, None) for text in own], [tool.Sequence(text, None) for text in other], work)
+            counts.append(work)
+        for unit, limit in self.LIMITS.items():
+            self.assertGreaterEqual(counts[0][unit], 1, unit)
+            self.assertLessEqual(counts[0][unit], limit, unit)
+            for doubled, work in zip(("Sources/", "ThirdParty/"), counts[1:]):
+                self.assertLessEqual(work[unit], 2 * (1 + self.MARGIN) * counts[0][unit], "%s, %s doubled" % (unit, doubled))
+
+    @staticmethod
+    def judge(ours, theirs, work):
+        return tool.largest_shares(ours, theirs, STEPS, STEPS.limit, work)
+
+    def test_doubling_either_tree_at_most_doubles_the_counts(self):
+        self.assert_bounded(self.judge)
+
+    def test_a_judge_that_compares_our_files_with_each_other_fails(self):
+        with self.assertRaisesRegex(AssertionError, "span postings|window fingerprints|candidate pairs"):
+            self.assert_bounded(lambda ours, theirs, work: self.judge(ours, theirs + ours, work))
+
+    def test_our_files_compared_with_each_other_grow_faster_than_their_tree(self):
+        # The doubling alone tells that judge apart, whatever the limits.
+        with patch.dict(self.LIMITS, {unit: 10 ** 9 for unit in self.LIMITS}):
+            with self.assertRaisesRegex(AssertionError, "Sources/ doubled"):
+                self.assert_bounded(lambda ours, theirs, work: self.judge(ours, theirs + ours, work))
+
+    def test_a_judge_that_takes_every_pair_of_spans_fails(self):
+        size = STEPS.stretch - STEPS.run + 1
+        shared_by_spans = tool.shared_by_spans
+
+        def every_pair(ours, theirs, work):
+            spans = sum(max(1, len(sequence.tokens) // size + 1) for sequence in theirs)
+
+            def every_span(marks, index, least, work=None):
+                shared_by_spans(marks, index, least, work)
+                return dict.fromkeys(range(spans), least + 1)
+
+            with patch.object(tool, "shared_by_spans", every_span):
+                return self.judge(ours, theirs, work)
+
+        with self.assertRaisesRegex(AssertionError, "candidate pairs"):
+            self.assert_bounded(every_pair)
 
 
 class TreeTest(BudgetAssertions, unittest.TestCase):
@@ -516,6 +653,7 @@ class TreeTest(BudgetAssertions, unittest.TestCase):
         self.assertEqual(output, "thirdparty-similarity: ok (%d files of Sources/, %d of ThirdParty/)\n"
                          % (sources, len(sizes) - sources))
         self.assert_input_read_once(sizes, reads, work)
+        work["Sources characters"] = sum(size for path, size in sizes.items() if path.startswith("Sources/"))
         self.assert_relative_budget(work)
 
     def test_make_check_always_runs_it(self):

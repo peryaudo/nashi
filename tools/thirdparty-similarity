@@ -322,32 +322,87 @@ def fingerprints(sequence, reading, work=None):
 
 
 def closest_stretches(ours, theirs, size, least, work=None):
-    """(number in common, start, start) of the first pair of stretches of `size` fingerprints that have the most in common, if more than `least`."""
+    """(number in common, start, start) of the first pair of stretches of `size` fingerprints that have the most in common, if more than `least`.
+
+    Only the fingerprints both spans have are visited. Our window moves by one; theirs are not gone
+    through again while what entered ours since they last were cannot raise the number."""
     shared = set(ours) & set(theirs)
-    ours = [mark if mark in shared else None for mark in ours]
-    theirs = [mark if mark in shared else None for mark in theirs]
-    best = None
+    mine = [(i, mark) for i, mark in enumerate(ours) if mark in shared]
+    their = [(j, mark) for j, mark in enumerate(theirs) if mark in shared]
+    inside, new = {}, set()  # our window's fingerprints, and those theirs were not yet compared with
+    entered = left = high = 0
+    seen, best = None, None
     for i in range(max(1, len(ours) - size + 1)):
-        window = ours[i:i + size]
-        if work is not None:
-            work["window fingerprints"] += len(window)
-        wanted = set(window) - {None}
-        if len(wanted) <= least:
+        while entered < len(mine) and mine[entered][0] < i + size:
+            mark = mine[entered][1]
+            entered += 1
+            inside[mark] = inside.get(mark, 0) + 1
+            if inside[mark] == 1 and seen is not None and mark not in seen:
+                new.add(mark)
+            if work is not None:
+                work["window fingerprints"] += 1
+        while left < entered and mine[left][0] < i:
+            mark = mine[left][1]
+            left += 1
+            inside[mark] -= 1
+            if not inside[mark]:
+                del inside[mark]
+                new.discard(mark)
+        if len(inside) <= least or seen is not None and high + len(new) <= least:
             continue
-        if work is not None:
-            work["window fingerprints"] += len(theirs)
-        inside, common = dict.fromkeys(wanted, 0), 0
-        for j, mark in enumerate(theirs):
-            if mark in inside:
-                inside[mark] += 1
-                common += inside[mark] == 1
-            if j >= size and theirs[j - size] in inside:
-                inside[theirs[j - size]] -= 1
-                common -= inside[theirs[j - size]] == 0
-            if common > least:
-                least = common
-                best = (common, i, max(0, j - size + 1))
+        seen, high = set(inside), 0
+        new.clear()
+        counts, common, first = dict.fromkeys(inside, 0), 0, 0
+        for j, mark in their:
+            if work is not None:
+                work["window fingerprints"] += 1
+            while their[first][0] <= j - size:
+                old = their[first][1]
+                first += 1
+                if old in counts:
+                    counts[old] -= 1
+                    common -= counts[old] == 0
+            if mark in counts:
+                counts[mark] += 1
+                common += counts[mark] == 1
+                high = max(high, common)
+                if common > least:
+                    least = common
+                    best = (common, i, max(0, j - size + 1))
     return best
+
+
+def shared_by_spans(marks, spans, least, work=None):
+    """{span: how many of `marks` it has} for the spans that have more than `least`.
+
+    Such a span has one of the marks but the `least` commonest, so only the rarer ones bring
+    candidates, and the postings of the commonest are only asked about those."""
+    ranked = sorted((mark for mark in marks if mark in spans), key=lambda mark: (len(spans[mark]), mark))
+    rare = len(ranked) - least
+    if rare <= 0:
+        return {}
+    found = collections.Counter()
+    for mark in ranked[:rare]:
+        found.update(spans[mark])
+        if work is not None:
+            work["span postings"] += len(spans[mark])
+    for remaining in range(least, 0, -1):
+        found = {span: count for span, count in found.items() if count + remaining > least}
+        if not found:
+            break
+        postings = spans[ranked[-remaining]]
+        if work is not None:
+            work["span postings"] += min(len(found), len(postings))
+        if len(postings) < len(found):
+            for span in postings:
+                if span in found:
+                    found[span] += 1
+        else:
+            for span in found:
+                index = bisect.bisect_left(postings, span)
+                if index < len(postings) and postings[index] == span:
+                    found[span] += 1
+    return {span: count for span, count in found.items() if count > least}
 
 
 def largest_shares(ours, theirs, reading, floor, work=None):
@@ -380,13 +435,8 @@ def largest_shares(ours, theirs, reading, floor, work=None):
     for own in marks:
         pairs = []
         for start in range(0, max(1, len(own) - size), size):
-            common = collections.Counter()
-            for mark in set(own[start:start + 2 * size]):
-                postings = spans.get(mark, ())
-                if work is not None:
-                    work["span postings"] += len(postings)
-                common.update(postings)
-            pairs += [(-count, start, span) for span, count in common.items() if count > least]
+            common = shared_by_spans(set(own[start:start + 2 * size]), spans, least, work)
+            pairs += [(-count, start, span) for span, count in common.items()]
         if work is not None:
             work["candidate pairs"] += len(pairs)
         best, most = None, least
