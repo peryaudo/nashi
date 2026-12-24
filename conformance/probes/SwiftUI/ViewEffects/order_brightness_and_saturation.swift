@@ -117,5 +117,9 @@ func probe_SwiftUI_ViewEffects_order_brightness_and_saturation(_ r: Recorder) {
     observe(r, HStack(spacing: 0) {
         box(ink, 40, 40).brightness(0.4).saturation(0.3)
         box(ink, 40, 40).saturation(0.3).brightness(0.4)
-    }.measured("row"), points: [(20, 20), (60, 20)])
+        box(ink, 40, 40).shadow(color: paint(0.6, 0.1, 0.5), radius: 0, x: 40).brightness(0.3)
+            .padding(.trailing, 40)
+        box(ink, 40, 40).brightness(0.3).shadow(color: paint(0.6, 0.1, 0.5), radius: 0, x: 40)
+            .padding(.trailing, 40)
+    }.measured("row"), points: [(20, 20), (60, 20), (100, 20), (140, 20), (180, 20), (220, 20)])
 }

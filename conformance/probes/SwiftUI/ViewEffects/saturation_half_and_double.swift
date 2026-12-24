@@ -118,5 +118,9 @@ func probe_SwiftUI_ViewEffects_saturation_half_and_double(_ r: Recorder) {
         box(ink, 40, 40).saturation(0.5)
         box(ink, 40, 40).saturation(2)
         box(ink, 40, 40).saturation(8)
-    }.measured("row"), points: [(20, 20), (60, 20), (100, 20)])
+        ZStack(alignment: .topLeading) {
+            box(paint(0.7, 0.3, 0.2, 0.6), 40, 40)
+            box(paint(0.2, 0.6, 0.8, 0.6), 40, 40).padding(.leading, 20)
+        }.saturation(3)
+    }.measured("row"), points: [(20, 20), (60, 20), (100, 20), (130, 20), (150, 20), (170, 20)])
 }

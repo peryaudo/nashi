@@ -119,5 +119,9 @@ func probe_SwiftUI_ViewEffects_brightness_translucent_and_group(_ r: Recorder) {
             box(paint(0.4, 0.2, 0.7), 40, 40)
             box(paint(0.1, 0.5, 0.3, 0.5), 20, 20)
         }.brightness(0.3)
-    }.measured("row"), points: [(20, 20), (45, 5), (60, 20), (90, 20)])
+        ZStack(alignment: .topLeading) {
+            box(paint(0.7, 0.3, 0.2, 0.6), 40, 40)
+            box(paint(0.2, 0.6, 0.8, 0.6), 40, 40).padding(.leading, 20)
+        }.brightness(0.6).padding(.leading, 40)
+    }.measured("row"), points: [(20, 20), (45, 5), (60, 20), (90, 20), (130, 20), (150, 20), (170, 20)])
 }

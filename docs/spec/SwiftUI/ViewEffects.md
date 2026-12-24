@@ -105,6 +105,13 @@ Drawing. Sample points; use distinct non-primary colors.
 - U12. Order of two effects: `brightness` then `saturation` against the reverse; `scaleEffect` before and after `offset` and `rotationEffect`; `clipped` before and after `scaleEffect`.
 - U13. Whether a factor of 0 or below mirrors or hides, and whether text under a scale is drawn sharp or resampled.
 
+Containers and chains.
+
+- U24. Whether `brightness` and `saturation` on a container filter each drawn part or the composite: two overlapping translucent views in a `ZStack`, with amounts large
+  enough to clamp, at the overlap and outside it (`brightness_translucent_and_group`, `saturation_half_and_double`). Not yet recorded.
+- U25. Whether a color effect written after `shadow` changes the shadow, against the reverse order: the shadow and body pixels of an opaque box under `brightness`
+  (`order_brightness_and_saturation`). Not yet recorded.
+
 Order.
 
 - U14. Whether `zIndex` acts only among the children of one `ZStack` or also in `VStack` and `HStack` with overlap, and whether it passes through `Group`, `ForEach`, a
