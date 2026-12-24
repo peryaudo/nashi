@@ -40,7 +40,6 @@ Left failing: `animation_by_transaction`, `animation_inside_branch`, `animation_
 
 ## Behavior chosen without a recording
 
-- In a right-to-left layout `push(from:)` and a scale's anchor mirror, as `move(edge:)` and `slide` are recorded to.
 - A leaving view takes no touch and gives no preference. It stays readable through accessibility until its removal ends.
 - Directions of an `asymmetric` that make different kinds of change keep separate values when one interrupts the other.
 
