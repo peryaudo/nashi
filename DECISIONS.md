@@ -4,6 +4,14 @@ Format: number, date, purpose, situation, decision, rationale, rejected alternat
 
 Numbers are not reused. This file holds the decisions in force that nothing else states. The planner's daily review deletes an ADR that is no longer needed (PROMPT.md §4.6, ADR-0147): one that nothing outside this file cites, one whose rule is a tool with tests, one that records a single incident or a settled rule; an ADR that sources, the harness, `PROMPT.md` or `CLAUDE.md` cite by number goes only after the citation is rewritten, and an ADR that stays is reworded to read without the deleted one. The text of a deleted ADR is in git's history (those deleted on 2026-12-07 with the machinery the overhaul of ADR-0064 removed, cycles, shards, the merge queue, the build daemon and usage records, are on `backup/main-before-rewrite`). The order of the backlog and the reason an item waits are written in its line and its commit message, and an incident in the commit that answers it, not in an ADR. Where a kept ADR names a cycle, a shard or the queue, that is how the decision was reached then; the rules themselves are in `PROMPT.md` and the role prompts now, where an agent definition under `.claude/agents/` states each rule an ADR cites as R<n>.
 
+## ADR-0344 — The merge driver of appended entries joins test methods of test_build.py
+
+- Purpose: keep two items that each add a test at one place from stopping each other's landing (ADR-0340, decision 3; the console).
+- Situation (2026-12-24): `Tests/NashiBuildTests/test_build.py` changed 103 times in three days, and items add their test methods at the same place. `SwiftUI/ViewEffects` passed a check of 86 minutes and lost it to such a meeting; `SwiftUI/Transitions` was on the way to the same.
+- Decision: `tools/appends-merge` also drives that file. Lines that both sides only inserted at one place are both kept; a name of a test method or class held twice is a conflict. Stricter than for documents: a change that holds the other whole does not settle a conflict, since the longer of two changes of code need not mean both, and a result that is not valid Python is a conflict.
+- Measured on the branches of the day: nine of eleven merge with every test of both sides kept; the other two changed a line that main changed as well.
+- Rejected: one test file per area, for now (it moves 88 tests under eleven open branches); the driver for sources in Swift, where two additions at one place can depend on their order.
+
 ## ADR-0340 — A landing builds the tip it lands when main brought code meanwhile, and keeps its passed check through a conflict in pure record files
 
 - Purpose: no two items that are each right alone break main's build together, and a landing that passed `make check` is not judged for another hour because two items wrote in the same record file (source: the console's request of 2026-12-24 and its correction of the same day; PROMPT.md §4.2, `harness/land`).

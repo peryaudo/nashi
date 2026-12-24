@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of tools/appends-merge, the merge driver of DECISIONS.md, THIRD_PARTY_NOTICES.md, NOTICE
-and ThirdParty/swift-foundation/README.md, run by `make check` (tools/check).
+"""Tests of tools/appends-merge, the merge driver of DECISIONS.md, THIRD_PARTY_NOTICES.md, NOTICE,
+ThirdParty/swift-foundation/README.md and Tests/NashiBuildTests/test_build.py, run by `make check` (tools/check).
 
 DriverTest hands the real driver three files, as git does, among them this repository's own four
 files. CommandTest runs the command --register defines, with the driver failing in every way.
@@ -26,6 +26,7 @@ DECISIONS = "DECISIONS.md"
 NOTICES = "THIRD_PARTY_NOTICES.md"
 NOTICE = "NOTICE"
 README = "ThirdParty/swift-foundation/README.md"
+TESTS = "Tests/NashiBuildTests/test_build.py"
 FILES = (DECISIONS, NOTICES, NOTICE, README)
 
 
@@ -43,6 +44,14 @@ def row(name):
 
 def change(name):
     return lines("", "### `%s`" % name, "", "The change %s." % name, "", "Files changed: `Sources/FoundationEssentials/Date.swift`.")
+
+
+CLASS = "class Fixture:\n"
+
+
+def method(name):
+    """A test method; two of them differ in their names alone."""
+    return lines("    def test_%s(self):" % name, "        with scratch() as directory:", "            self.assertEqual(run('%s'), 0)" % name, "")
 
 
 def notice_line(name):
@@ -324,6 +333,42 @@ class DriverTest(unittest.TestCase):
                 proc = subprocess.run([DRIVER] + argv, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(proc.returncode, 2)
                 self.assertTrue(proc.stderr.startswith("usage: tools/appends-merge "), proc.stderr)
+
+    # The test file
+
+    def test_two_test_methods_added_at_one_place_keep_both_though_they_share_lines(self):
+        base = CLASS + method("first") + method("last")
+        ours = CLASS + method("first") + method("fields") + method("last")
+        theirs = CLASS + method("first") + method("effects") + method("last")
+        self.assertMerged(base, ours, theirs, CLASS + method("first") + method("fields") + method("effects") + method("last"), TESTS)
+
+    def test_a_test_method_of_one_name_added_twice_is_a_conflict(self):
+        base = CLASS + method("first") + method("last")
+        ours = CLASS + method("first") + method("fields") + method("last")
+        self.assertConflict(base, ours, ours.replace("run('fields')", "run('other')"),
+                            'the entry "    def test_fields" would be held 2 times', TESTS)
+
+    def test_two_changes_of_one_line_of_a_test_are_a_conflict_though_one_holds_the_other(self):
+        base = CLASS + method("first")
+        ours = base.replace("self.assertEqual(run('first'), 0)", "self.assertEqual(run('first'), 1)")
+        theirs = base.replace("self.assertEqual(run('first'), 0)", "self.assertEqual(run('first'), 1) if slow else None")
+        self.assertConflict(base, ours, theirs, "both sides changed lines 4 to 4 of the base", TESTS)
+
+    def test_a_merged_test_file_that_is_no_python_is_a_conflict(self):
+        base = lines("if ready():", "    go()")
+        ours, theirs = base + lines("else:", "    wait()"), base + lines("# Neither:", "else:", "    stop()")
+        self.assertConflict(base, ours, theirs, "the merged file is not valid Python: ", TESTS)
+
+    def test_the_test_file_of_the_repository_takes_two_methods_at_one_place(self):
+        text = current(TESTS)
+        head, tail = text.split("    def test_", 1)
+        tail = "    def test_" + tail
+        self.assertMerged(text, head + method("fixture_a") + tail, head + method("fixture_b") + tail,
+                          head + method("fixture_a") + method("fixture_b") + tail, TESTS)
+
+    def test_the_repository_names_the_driver_for_the_test_file_alone_of_its_directory(self):
+        proc = subprocess.run(["git", "-C", REPO, "check-attr", "merge", "--", TESTS, "Tests/NashiBuildTests/test_xcodeproj.py"], capture_output=True, text=True)
+        self.assertEqual(proc.stdout, "%s: merge: nashi-appends\nTests/NashiBuildTests/test_xcodeproj.py: merge: unspecified\n" % TESTS)
 
     # The attributes of this repository
 
