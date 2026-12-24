@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/compile_macro_Query_animation",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22fc5d6f35ec43dd8d4035ad53c7fa4530097ee8a9c626d0db6060008fd7a182"
+}

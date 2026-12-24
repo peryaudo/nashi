@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/bell_rings_before_curtain_rises",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["root", "body", "appear", "setup"]
+    },
+    {
+      "key": "setups",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "826f81680d6d31a4843287de9d457117eb6de22a267f5269b0b83f4d5f46bdd7"
+}

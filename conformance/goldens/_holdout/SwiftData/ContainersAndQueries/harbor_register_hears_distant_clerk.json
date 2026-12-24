@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/harbor_register_hears_distant_clerk",
+  "records": [
+    {
+      "key": "initial_filtered",
+      "kind": "value",
+      "value": ["skiff", "tug"]
+    },
+    {
+      "key": "initial_optionalSorted",
+      "kind": "value",
+      "value": ["skiff", "barge", "tug"]
+    },
+    {
+      "key": "initial_unsorted",
+      "kind": "value",
+      "value": ["barge", "skiff", "tug"]
+    },
+    {
+      "key": "remote_filtered",
+      "kind": "value",
+      "value": ["skiff", "barge", "ferry"]
+    },
+    {
+      "key": "remote_optionalSorted",
+      "kind": "value",
+      "value": ["skiff", "barge", "ferry"]
+    },
+    {
+      "key": "remote_unsorted",
+      "kind": "value",
+      "value": ["barge", "ferry", "skiff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d975c66b4a50357d0cc4949834ca153f224e3e3c8bae0ed85e72c1676eddfe45"
+}

@@ -1,0 +1,60 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/container_types_damaged_store",
+  "records": [
+    {
+      "key": "setups",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "successes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "errors",
+      "kind": "value",
+      "value": [
+        ["SwiftDataError", "loadIssueModelContainer"]
+      ]
+    },
+    {
+      "key": "environment_isMainContext",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "environment_autosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "environment_mainAutosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "environment_entities",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "environment_configurations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "environment_inMemory",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "environment_deliveredIsEnvironment",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "174bfe6de3688167cb2f520e1ba4ca588daf914c6b62299520bcf538f48ee41b"
+}

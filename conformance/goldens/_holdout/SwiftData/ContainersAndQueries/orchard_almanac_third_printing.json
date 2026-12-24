@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/orchard_almanac_third_printing",
+  "records": [
+    {
+      "key": "version",
+      "kind": "value",
+      "value": [4, 2, 1]
+    },
+    {
+      "key": "entities",
+      "kind": "value",
+      "value": ["Grove", "Harvest"]
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["alpha"]
+    },
+    {
+      "key": "amounts",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "containerEntities",
+      "kind": "value",
+      "value": ["Grove", "Harvest"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cedbacecd4cd0cbe452a01fee41c3f89629e98c7c6ae72ca3b25ceda8210475"
+}

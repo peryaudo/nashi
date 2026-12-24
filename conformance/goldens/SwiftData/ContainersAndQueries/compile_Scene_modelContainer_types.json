@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/compile_Scene_modelContainer_types",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d608f5562e6a7709e147805f0a54407a8cc311c8a4537218eb806e00e2232ae7"
+}

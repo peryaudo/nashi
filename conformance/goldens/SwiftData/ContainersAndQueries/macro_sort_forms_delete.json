@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/macro_sort_forms_delete",
+  "records": [
+    {
+      "key": "initial_arrayForward",
+      "kind": "value",
+      "value": ["d", "a", "c"]
+    },
+    {
+      "key": "initial_filterOnly",
+      "kind": "value",
+      "value": ["a", "c", "d"]
+    },
+    {
+      "key": "initial_keyReverse",
+      "kind": "value",
+      "value": ["c", "a", "d", "b"]
+    },
+    {
+      "key": "initial_optionalArray",
+      "kind": "value",
+      "value": ["a", "d", "c", "b"]
+    },
+    {
+      "key": "initial_optionalForward",
+      "kind": "value",
+      "value": ["b", "c", "d", "a"]
+    },
+    {
+      "key": "initial_optionalReverse",
+      "kind": "value",
+      "value": ["a", "d", "c", "b"]
+    },
+    {
+      "key": "deleted_arrayForward",
+      "kind": "value",
+      "value": ["d", "a"]
+    },
+    {
+      "key": "deleted_filterOnly",
+      "kind": "value",
+      "value": ["a", "d"]
+    },
+    {
+      "key": "deleted_keyReverse",
+      "kind": "value",
+      "value": ["a", "d", "b"]
+    },
+    {
+      "key": "deleted_optionalArray",
+      "kind": "value",
+      "value": ["a", "d", "b"]
+    },
+    {
+      "key": "deleted_optionalForward",
+      "kind": "value",
+      "value": ["b", "d", "a"]
+    },
+    {
+      "key": "deleted_optionalReverse",
+      "kind": "value",
+      "value": ["a", "d", "b"]
+    },
+    {
+      "key": "saved_arrayForward",
+      "kind": "value",
+      "value": ["d", "a"]
+    },
+    {
+      "key": "saved_filterOnly",
+      "kind": "value",
+      "value": ["a", "d"]
+    },
+    {
+      "key": "saved_keyReverse",
+      "kind": "value",
+      "value": ["a", "d", "b"]
+    },
+    {
+      "key": "saved_optionalArray",
+      "kind": "value",
+      "value": ["a", "d", "b"]
+    },
+    {
+      "key": "saved_optionalForward",
+      "kind": "value",
+      "value": ["b", "d", "a"]
+    },
+    {
+      "key": "saved_optionalReverse",
+      "kind": "value",
+      "value": ["a", "d", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40570f6f4f4002fd8b8158fdadbbb0778df7a43d718114ddfb6ae994288baa69"
+}

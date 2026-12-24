@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/versioned_schema_memory_store",
+  "records": [
+    {
+      "key": "version",
+      "kind": "value",
+      "value": [3, 0, 4]
+    },
+    {
+      "key": "entities",
+      "kind": "value",
+      "value": ["Book", "Loan"]
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["alpha"]
+    },
+    {
+      "key": "amounts",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "containerEntities",
+      "kind": "value",
+      "value": ["Book", "Loan"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9003b53a9e39d4ed2886ed5ea5847fc1a65d71b801658800ef343ca4aad3dcf7"
+}

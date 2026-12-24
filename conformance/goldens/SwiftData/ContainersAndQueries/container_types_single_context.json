@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/container_types_single_context",
+  "records": [
+    {
+      "key": "isMainContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mainAutosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "entities",
+      "kind": "value",
+      "value": ["Row"]
+    },
+    {
+      "key": "configurations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inMemory",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "deliveredIsEnvironment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setups",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7e50061f9586ea2d0d1e48947bb43451cbf116a175bc6c6fda607c195825550"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/compile_macro_Query_transaction",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c4d3390664fc6baa5843dc4d4d748040a6e21f9c761a1029dde26f32d0484bc"
+}

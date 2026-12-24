@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/macro_sort_forms_empty_store",
+  "records": [
+    {
+      "key": "initial_arrayForward",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial_filterOnly",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial_keyReverse",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial_optionalArray",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial_optionalForward",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial_optionalReverse",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "inserted_arrayForward",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "inserted_filterOnly",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "inserted_keyReverse",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "inserted_optionalArray",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "inserted_optionalForward",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "inserted_optionalReverse",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "saved_arrayForward",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "saved_filterOnly",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "saved_keyReverse",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "saved_optionalArray",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "saved_optionalForward",
+      "kind": "value",
+      "value": ["only"]
+    },
+    {
+      "key": "saved_optionalReverse",
+      "kind": "value",
+      "value": ["only"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff5f07c74c2e0abddf38f81bca44ea65dcfcd47ac12d8694cf877ba69d2bb11d"
+}

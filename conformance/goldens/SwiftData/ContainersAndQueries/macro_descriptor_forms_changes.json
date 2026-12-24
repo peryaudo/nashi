@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/macro_descriptor_forms_changes",
+  "records": [
+    {
+      "key": "initial_filtered",
+      "kind": "value",
+      "value": ["c", "a", "d", "b"]
+    },
+    {
+      "key": "initial_optionalSorted",
+      "kind": "value",
+      "value": ["b", "c", "d", "a"]
+    },
+    {
+      "key": "initial_unsorted",
+      "kind": "value",
+      "value": ["a", "b", "c", "d"]
+    },
+    {
+      "key": "inserted_filtered",
+      "kind": "value",
+      "value": ["c", "a", "d", "b", "e"]
+    },
+    {
+      "key": "inserted_optionalSorted",
+      "kind": "value",
+      "value": ["b", "f", "c", "e", "d", "a"]
+    },
+    {
+      "key": "inserted_unsorted",
+      "kind": "value",
+      "value": ["a", "b", "c", "d", "e", "f"]
+    },
+    {
+      "key": "deleted_filtered",
+      "kind": "value",
+      "value": ["a", "d", "b", "e"]
+    },
+    {
+      "key": "deleted_optionalSorted",
+      "kind": "value",
+      "value": ["b", "f", "e", "d", "a"]
+    },
+    {
+      "key": "deleted_unsorted",
+      "kind": "value",
+      "value": ["a", "b", "d", "e", "f"]
+    },
+    {
+      "key": "saved_filtered",
+      "kind": "value",
+      "value": ["a", "d", "b", "e"]
+    },
+    {
+      "key": "saved_optionalSorted",
+      "kind": "value",
+      "value": ["b", "f", "e", "d", "a"]
+    },
+    {
+      "key": "saved_unsorted",
+      "kind": "value",
+      "value": ["a", "b", "d", "e", "f"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d169a1082659fe67adf3ad4e5331777a2d18217b790d17fffd2f920264d34b6b"
+}

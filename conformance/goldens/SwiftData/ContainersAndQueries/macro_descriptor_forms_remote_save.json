@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/macro_descriptor_forms_remote_save",
+  "records": [
+    {
+      "key": "initial_filtered",
+      "kind": "value",
+      "value": ["c", "a", "d", "b"]
+    },
+    {
+      "key": "initial_optionalSorted",
+      "kind": "value",
+      "value": ["b", "c", "d", "a"]
+    },
+    {
+      "key": "initial_unsorted",
+      "kind": "value",
+      "value": ["a", "b", "c", "d"]
+    },
+    {
+      "key": "remote_filtered",
+      "kind": "value",
+      "value": ["c", "d"]
+    },
+    {
+      "key": "remote_optionalSorted",
+      "kind": "value",
+      "value": ["b", "c", "d", "g"]
+    },
+    {
+      "key": "remote_unsorted",
+      "kind": "value",
+      "value": ["b", "c", "d", "g"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3e79d2ad95b647d6f466986f8d1f1c0299220973e3a5f4f09ca3dbb8d59144a"
+}

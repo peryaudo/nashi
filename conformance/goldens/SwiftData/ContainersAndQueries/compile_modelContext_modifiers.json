@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/compile_modelContext_modifiers",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e56179ca1aac740b2a502a0ada4ca536621cd78a5058a42df4beb706838abf"
+}

@@ -1,0 +1,128 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/market_stalls_rearrange_after_arrivals",
+  "records": [
+    {
+      "key": "initial_arrayForward",
+      "kind": "value",
+      "value": ["date", "kiwi", "plum"]
+    },
+    {
+      "key": "initial_filterOnly",
+      "kind": "value",
+      "value": ["date", "kiwi", "plum"]
+    },
+    {
+      "key": "initial_keyReverse",
+      "kind": "value",
+      "value": ["plum", "kiwi", "date", "fig"]
+    },
+    {
+      "key": "initial_optionalArray",
+      "kind": "value",
+      "value": ["kiwi", "fig", "date", "plum"]
+    },
+    {
+      "key": "initial_optionalForward",
+      "kind": "value",
+      "value": ["plum", "date", "fig", "kiwi"]
+    },
+    {
+      "key": "initial_optionalReverse",
+      "kind": "value",
+      "value": ["kiwi", "fig", "date", "plum"]
+    },
+    {
+      "key": "inserted_arrayForward",
+      "kind": "value",
+      "value": ["date", "kiwi", "lime", "plum"]
+    },
+    {
+      "key": "inserted_filterOnly",
+      "kind": "value",
+      "value": ["date", "kiwi", "lime", "plum"]
+    },
+    {
+      "key": "inserted_keyReverse",
+      "kind": "value",
+      "value": ["plum", "lime", "kiwi", "date", "fig", "pear"]
+    },
+    {
+      "key": "inserted_optionalArray",
+      "kind": "value",
+      "value": ["pear", "kiwi", "fig", "date", "lime", "plum"]
+    },
+    {
+      "key": "inserted_optionalForward",
+      "kind": "value",
+      "value": ["plum", "lime", "date", "fig", "kiwi", "pear"]
+    },
+    {
+      "key": "inserted_optionalReverse",
+      "kind": "value",
+      "value": ["pear", "kiwi", "fig", "date", "lime", "plum"]
+    },
+    {
+      "key": "deleted_arrayForward",
+      "kind": "value",
+      "value": ["date", "lime", "plum"]
+    },
+    {
+      "key": "deleted_filterOnly",
+      "kind": "value",
+      "value": ["date", "lime", "plum"]
+    },
+    {
+      "key": "deleted_keyReverse",
+      "kind": "value",
+      "value": ["plum", "lime", "date", "fig", "pear"]
+    },
+    {
+      "key": "deleted_optionalArray",
+      "kind": "value",
+      "value": ["pear", "fig", "date", "lime", "plum"]
+    },
+    {
+      "key": "deleted_optionalForward",
+      "kind": "value",
+      "value": ["plum", "lime", "date", "fig", "pear"]
+    },
+    {
+      "key": "deleted_optionalReverse",
+      "kind": "value",
+      "value": ["pear", "fig", "date", "lime", "plum"]
+    },
+    {
+      "key": "saved_arrayForward",
+      "kind": "value",
+      "value": ["date", "lime", "plum"]
+    },
+    {
+      "key": "saved_filterOnly",
+      "kind": "value",
+      "value": ["date", "lime", "plum"]
+    },
+    {
+      "key": "saved_keyReverse",
+      "kind": "value",
+      "value": ["plum", "lime", "date", "fig", "pear"]
+    },
+    {
+      "key": "saved_optionalArray",
+      "kind": "value",
+      "value": ["pear", "fig", "date", "lime", "plum"]
+    },
+    {
+      "key": "saved_optionalForward",
+      "kind": "value",
+      "value": ["plum", "lime", "date", "fig", "pear"]
+    },
+    {
+      "key": "saved_optionalReverse",
+      "kind": "value",
+      "value": ["pear", "fig", "date", "lime", "plum"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55535b0c7f6dab0886921a2857555151a206d9d32487f7cf515df8e30fc6da1c"
+}

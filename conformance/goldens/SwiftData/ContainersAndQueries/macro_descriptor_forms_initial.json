@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/macro_descriptor_forms_initial",
+  "records": [
+    {
+      "key": "initial_filtered",
+      "kind": "value",
+      "value": ["c", "a", "d", "b"]
+    },
+    {
+      "key": "initial_optionalSorted",
+      "kind": "value",
+      "value": ["b", "c", "d", "a"]
+    },
+    {
+      "key": "initial_unsorted",
+      "kind": "value",
+      "value": ["a", "b", "c", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b597044bb743dce73d9612c4391565a022595f0d5f37f1a9f7cb79937a6bea8"
+}

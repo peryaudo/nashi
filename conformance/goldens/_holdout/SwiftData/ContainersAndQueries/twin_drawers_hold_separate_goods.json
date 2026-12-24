@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/twin_drawers_hold_separate_goods",
+  "records": [
+    {
+      "key": "entities",
+      "kind": "value",
+      "value": ["Button", "Ribbon"]
+    },
+    {
+      "key": "configurationCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstValues",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "secondValues",
+      "kind": "value",
+      "value": [9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e8b2692470dc5b3c8fff1e49946f13b547bf59ea7f7c375ad7a5487b6c0564a"
+}

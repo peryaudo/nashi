@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/macro_descriptor_limit_follows",
+  "records": [
+    {
+      "key": "initial_limited",
+      "kind": "value",
+      "value": ["b", "d"]
+    },
+    {
+      "key": "inserted_limited",
+      "kind": "value",
+      "value": ["e", "b"]
+    },
+    {
+      "key": "saved_limited",
+      "kind": "value",
+      "value": ["e", "b"]
+    },
+    {
+      "key": "remote_limited",
+      "kind": "value",
+      "value": ["e", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad17debb504cc0d857ee602e8626d81634c84e00bd464cdcc46eb9c388694b80"
+}

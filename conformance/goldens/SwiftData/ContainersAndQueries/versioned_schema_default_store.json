@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/versioned_schema_default_store",
+  "records": [
+    {
+      "key": "version",
+      "kind": "value",
+      "value": [2, 1, 0]
+    },
+    {
+      "key": "entities",
+      "kind": "value",
+      "value": ["Item", "Tally"]
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["alpha"]
+    },
+    {
+      "key": "amounts",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "containerEntities",
+      "kind": "value",
+      "value": ["Item", "Tally"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f77fb033a09a6576345aa1874fc4e17888ecf5441d98fb154d826f1a4e84ae04"
+}

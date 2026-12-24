@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/cellar_refuses_new_barrels",
+  "records": [
+    {
+      "key": "before_isMainContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before_autosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before_mainAutosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before_entities",
+      "kind": "value",
+      "value": ["Cask", "Jar"]
+    },
+    {
+      "key": "before_configurations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "before_inMemory",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "before_deliveredIsEnvironment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before_setups",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameContainer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_isMainContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_autosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_mainAutosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_entities",
+      "kind": "value",
+      "value": ["Cask", "Jar"]
+    },
+    {
+      "key": "after_configurations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after_inMemory",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "after_deliveredIsEnvironment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_setups",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "459133b37a884dd239f22fd8430e8e778ce845f83ebf491e59f863e8fb085557"
+}

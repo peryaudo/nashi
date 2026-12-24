@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/greenhouse_shelves_keep_manual_ledger",
+  "records": [
+    {
+      "key": "isMainContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autosave",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mainAutosave",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "entities",
+      "kind": "value",
+      "value": ["Fern", "Moss"]
+    },
+    {
+      "key": "configurations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inMemory",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "deliveredIsEnvironment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setups",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14c458e9f83f62f0e0084e882a4065c19cb554e18b760cb540b92a12d8345b3c"
+}

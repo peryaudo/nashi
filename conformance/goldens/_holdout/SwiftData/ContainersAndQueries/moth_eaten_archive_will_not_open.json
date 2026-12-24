@@ -1,0 +1,60 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/moth_eaten_archive_will_not_open",
+  "records": [
+    {
+      "key": "setups",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "successes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "errors",
+      "kind": "value",
+      "value": [
+        ["SwiftDataError", "loadIssueModelContainer"]
+      ]
+    },
+    {
+      "key": "environment_isMainContext",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "environment_autosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "environment_mainAutosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "environment_entities",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "environment_configurations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "environment_inMemory",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "environment_deliveredIsEnvironment",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e1950621f6882d58386ee96bdcdfd23820a7f837ff4912d948644dabcd8bf94"
+}

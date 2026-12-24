@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/several_types_without_configuration",
+  "records": [
+    {
+      "key": "entities",
+      "kind": "value",
+      "value": ["Extra", "Row"]
+    },
+    {
+      "key": "configurationCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstValues",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "secondValues",
+      "kind": "value",
+      "value": [9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26331a2ce28a2138decf3d5d4f3c1aefc001d8339f139e88de6dd595b114aa3b"
+}

@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/macro_sort_forms_insert",
+  "records": [
+    {
+      "key": "initial_arrayForward",
+      "kind": "value",
+      "value": ["d", "a", "c"]
+    },
+    {
+      "key": "initial_filterOnly",
+      "kind": "value",
+      "value": ["a", "c", "d"]
+    },
+    {
+      "key": "initial_keyReverse",
+      "kind": "value",
+      "value": ["c", "a", "d", "b"]
+    },
+    {
+      "key": "initial_optionalArray",
+      "kind": "value",
+      "value": ["a", "d", "c", "b"]
+    },
+    {
+      "key": "initial_optionalForward",
+      "kind": "value",
+      "value": ["b", "c", "d", "a"]
+    },
+    {
+      "key": "initial_optionalReverse",
+      "kind": "value",
+      "value": ["a", "d", "c", "b"]
+    },
+    {
+      "key": "inserted_arrayForward",
+      "kind": "value",
+      "value": ["d", "a", "c", "f"]
+    },
+    {
+      "key": "inserted_filterOnly",
+      "kind": "value",
+      "value": ["a", "c", "d", "f"]
+    },
+    {
+      "key": "inserted_keyReverse",
+      "kind": "value",
+      "value": ["f", "c", "a", "d", "b", "e"]
+    },
+    {
+      "key": "inserted_optionalArray",
+      "kind": "value",
+      "value": ["a", "d", "e", "c", "f", "b"]
+    },
+    {
+      "key": "inserted_optionalForward",
+      "kind": "value",
+      "value": ["b", "f", "c", "e", "d", "a"]
+    },
+    {
+      "key": "inserted_optionalReverse",
+      "kind": "value",
+      "value": ["a", "d", "e", "c", "f", "b"]
+    },
+    {
+      "key": "saved_arrayForward",
+      "kind": "value",
+      "value": ["d", "a", "c", "f"]
+    },
+    {
+      "key": "saved_filterOnly",
+      "kind": "value",
+      "value": ["a", "c", "d", "f"]
+    },
+    {
+      "key": "saved_keyReverse",
+      "kind": "value",
+      "value": ["f", "c", "a", "d", "b", "e"]
+    },
+    {
+      "key": "saved_optionalArray",
+      "kind": "value",
+      "value": ["a", "d", "e", "c", "f", "b"]
+    },
+    {
+      "key": "saved_optionalForward",
+      "kind": "value",
+      "value": ["b", "f", "c", "e", "d", "a"]
+    },
+    {
+      "key": "saved_optionalReverse",
+      "kind": "value",
+      "value": ["a", "d", "e", "c", "f", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3409bcd22f8402e29ae26b466aa61709192e6170e8bfd4eb4c405f21707a1bd2"
+}

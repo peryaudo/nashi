@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/several_types_split_configurations",
+  "records": [
+    {
+      "key": "entities",
+      "kind": "value",
+      "value": ["Extra", "Row"]
+    },
+    {
+      "key": "configurationCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstValues",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "secondValues",
+      "kind": "value",
+      "value": [9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f0a446f6f86926744762e09159ac62eb5440cc3c413cdd831c4304640fd96ae"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/container_types_setup_order",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["root", "body", "appear", "setup"]
+    },
+    {
+      "key": "setups",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d16b79012bd668b6dc5c03dba9750cd5be4b2ac9a9bec33030bd573156484b0e"
+}

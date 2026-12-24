@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/macro_sort_forms_initial",
+  "records": [
+    {
+      "key": "initial_arrayForward",
+      "kind": "value",
+      "value": ["d", "a", "c"]
+    },
+    {
+      "key": "initial_filterOnly",
+      "kind": "value",
+      "value": ["a", "c", "d"]
+    },
+    {
+      "key": "initial_keyReverse",
+      "kind": "value",
+      "value": ["c", "a", "d", "b"]
+    },
+    {
+      "key": "initial_optionalArray",
+      "kind": "value",
+      "value": ["a", "d", "c", "b"]
+    },
+    {
+      "key": "initial_optionalForward",
+      "kind": "value",
+      "value": ["b", "c", "d", "a"]
+    },
+    {
+      "key": "initial_optionalReverse",
+      "kind": "value",
+      "value": ["a", "d", "c", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e5405c6cc675bb565140a2129805dc3ad48cc4d2575da9bddeb6b886fa54bc9"
+}

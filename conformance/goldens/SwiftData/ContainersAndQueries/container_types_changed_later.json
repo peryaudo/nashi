@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/container_types_changed_later",
+  "records": [
+    {
+      "key": "before_isMainContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before_autosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before_mainAutosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before_entities",
+      "kind": "value",
+      "value": ["Row"]
+    },
+    {
+      "key": "before_configurations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "before_inMemory",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "before_deliveredIsEnvironment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before_setups",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameContainer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_isMainContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_autosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_mainAutosave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_entities",
+      "kind": "value",
+      "value": ["Row"]
+    },
+    {
+      "key": "after_configurations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after_inMemory",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "after_deliveredIsEnvironment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_setups",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c41cc1c909f7ec5c200c5ffdefec1b213d30329eed4fe63050e1c008869103e1"
+}

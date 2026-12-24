@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/animation_query_insert",
+  "records": [
+    {
+      "key": "initial_plainRows",
+      "kind": "value",
+      "value": ["one", "three", "five"]
+    },
+    {
+      "key": "initial_animatedRows",
+      "kind": "value",
+      "value": ["one", "three", "five"]
+    },
+    {
+      "key": "initial_plainEvaluations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_animatedEvaluations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "changed_plainRows",
+      "kind": "value",
+      "value": ["one", "two", "three", "five"]
+    },
+    {
+      "key": "changed_animatedRows",
+      "kind": "value",
+      "value": ["one", "two", "three", "five"]
+    },
+    {
+      "key": "changed_plainEvaluations",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "changed_animatedEvaluations",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "saved_plainRows",
+      "kind": "value",
+      "value": ["one", "two", "three", "five"]
+    },
+    {
+      "key": "saved_animatedRows",
+      "kind": "value",
+      "value": ["one", "two", "three", "five"]
+    },
+    {
+      "key": "saved_plainEvaluations",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "saved_animatedEvaluations",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d976ec54b899beee330a36cec04b0614820e70de6e99f771cc7d7163d843a19d"
+}

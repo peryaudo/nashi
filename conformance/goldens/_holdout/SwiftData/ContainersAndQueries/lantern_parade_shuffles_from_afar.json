@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/lantern_parade_shuffles_from_afar",
+  "records": [
+    {
+      "key": "initial_plainRows",
+      "kind": "value",
+      "value": ["red", "blue"]
+    },
+    {
+      "key": "initial_animatedRows",
+      "kind": "value",
+      "value": ["red", "blue"]
+    },
+    {
+      "key": "initial_plainEvaluations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_animatedEvaluations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "changed_plainRows",
+      "kind": "value",
+      "value": ["gold", "blue", "red"]
+    },
+    {
+      "key": "changed_animatedRows",
+      "kind": "value",
+      "value": ["gold", "blue", "red"]
+    },
+    {
+      "key": "changed_plainEvaluations",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "changed_animatedEvaluations",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "saved_plainRows",
+      "kind": "value",
+      "value": ["gold", "blue", "red"]
+    },
+    {
+      "key": "saved_animatedRows",
+      "kind": "value",
+      "value": ["gold", "blue", "red"]
+    },
+    {
+      "key": "saved_plainEvaluations",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "saved_animatedEvaluations",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ff6dad2c36d77413f3044ca81afc23924855aa22df4f93bfb1b011cf1821457"
+}

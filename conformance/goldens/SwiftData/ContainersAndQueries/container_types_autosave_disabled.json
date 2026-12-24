@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/container_types_autosave_disabled",
+  "records": [
+    {
+      "key": "isMainContext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autosave",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mainAutosave",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "entities",
+      "kind": "value",
+      "value": ["Row"]
+    },
+    {
+      "key": "configurations",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inMemory",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "deliveredIsEnvironment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setups",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07552081753261530d2fcda5646ed0a722b4990c63adc9ce2be43f49149f401f"
+}

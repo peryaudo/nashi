@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/ContainersAndQueries/compile_View_modelContainer_types",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb433648f003060b8690b726f1ea71464f06108aaf8a441581de4e5b02a1720c"
+}
