@@ -4,22 +4,22 @@
     {
       "key": "comeHalfRed",
       "kind": "geometry",
-      "value": [140.0, 130.0, 80.0, 40.5]
+      "value": [100.0, 130.0, 80.5, 40.5]
     },
     {
       "key": "comeHalfRedColor",
       "kind": "sample",
-      "value": [1.0, 0.498039, 0.498039, 1.0]
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "comeHalfBlue",
       "kind": "geometry",
-      "value": [140.0, 200.0, 80.0, 40.5]
+      "value": [150.0, 205.0, 60.5, 30.5]
     },
     {
       "key": "comeHalfBlueColor",
       "kind": "sample",
-      "value": [0.498039, 0.498039, 1.0, 1.0]
+      "value": [0.0, 0.0, 1.0, 1.0]
     },
     {
       "key": "comeMoved",
@@ -29,7 +29,7 @@
     {
       "key": "comeScaled",
       "kind": "value",
-      "value": [140.0, 200.0, 80.0, 40.0]
+      "value": [150.0, 205.0, 60.0, 30.0]
     },
     {
       "key": "comeEndedRed",
@@ -54,32 +54,32 @@
     {
       "key": "goHalfRed",
       "kind": "geometry",
-      "value": [140.0, 130.0, 80.0, 40.5]
+      "value": [100.0, 130.0, 80.5, 40.5]
     },
     {
       "key": "goHalfRedColor",
       "kind": "sample",
-      "value": [1.0, 0.498039, 0.498039, 1.0]
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "goHalfBlue",
       "kind": "geometry",
-      "value": [140.0, 200.0, 80.0, 40.5]
+      "value": [150.0, 205.0, 60.5, 30.5]
     },
     {
       "key": "goHalfBlueColor",
       "kind": "sample",
-      "value": [0.498039, 0.498039, 1.0, 1.0]
+      "value": [0.0, 0.0, 1.0, 1.0]
     },
     {
       "key": "goMoved",
       "kind": "value",
-      "value": [140.0, 130.0, 80.0, 40.0]
+      "value": [60.0, 130.0, 80.0, 40.0]
     },
     {
       "key": "goScaled",
       "kind": "value",
-      "value": [140.0, 200.0, 80.0, 40.0]
+      "value": [150.0, 205.0, 60.0, 30.0]
     },
     {
       "key": "goEndedRed",
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b57eb7f6955ccb6f571c30f790acba64d429e3c1a53d69ad82303bed6d9d3832"
+  "source_sha256": "39de8815e498b7ef849b1fb4537a6522f568aa6359394d877341bff332160ee8"
 }

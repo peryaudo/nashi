@@ -13,8 +13,13 @@
     },
     {
       "key": "comeAt0Red",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [160.0, 130.0, 100.0, 30.5]
+    },
+    {
+      "key": "comeAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "comeAt0Blue",
@@ -24,17 +29,17 @@
     {
       "key": "comeAt50Red",
       "kind": "geometry",
-      "value": [60.0, 130.0, 100.5, 30.5]
+      "value": [110.0, 130.0, 100.5, 30.5]
     },
     {
       "key": "comeAt50RedColor",
       "kind": "sample",
-      "value": [1.0, 0.498039, 0.498039, 1.0]
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "comeAt50Blue",
       "kind": "geometry",
-      "value": [90.0, 180.0, 70.5, 30.5]
+      "value": [55.0, 180.0, 70.5, 30.5]
     },
     {
       "key": "comeAt50BlueColor",
@@ -104,17 +109,17 @@
     {
       "key": "goAt50Red",
       "kind": "geometry",
-      "value": [60.0, 130.0, 100.5, 30.5]
+      "value": [10.0, 130.0, 100.5, 30.5]
     },
     {
       "key": "goAt50RedColor",
       "kind": "sample",
-      "value": [1.0, 0.498039, 0.498039, 1.0]
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "goAt50Blue",
       "kind": "geometry",
-      "value": [90.0, 180.0, 70.5, 30.5]
+      "value": [125.0, 180.0, 70.0, 30.5]
     },
     {
       "key": "goAt50BlueColor",
@@ -123,8 +128,13 @@
     },
     {
       "key": "goAt100Red",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [0.0, 130.0, 60.5, 30.5]
+    },
+    {
+      "key": "goAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "goAt100Blue",
@@ -154,5 +164,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "71e700f75c28411fdaabdf8ad34f808e1c7af58f2feab0a46c54ec7bf921c1e2"
+  "source_sha256": "ea7511334822447976cb13ad8d8b065d1466c3883de7ae170b7ea78ef6ff30e1"
 }

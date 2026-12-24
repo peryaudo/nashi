@@ -24,7 +24,7 @@
     {
       "key": "comeAt25Red",
       "kind": "geometry",
-      "value": [140.0, 130.0, 60.0, 100.0]
+      "value": [140.0, 205.0, 60.0, 100.0]
     },
     {
       "key": "comeAt25RedColor",
@@ -34,7 +34,7 @@
     {
       "key": "comeAt25Blue",
       "kind": "geometry",
-      "value": [240.0, 155.0, 90.0, 50.0]
+      "value": [72.5, 350.0, 90.5, 50.0]
     },
     {
       "key": "comeAt25BlueColor",
@@ -44,7 +44,7 @@
     {
       "key": "comeAt75Red",
       "kind": "geometry",
-      "value": [140.0, 130.0, 60.5, 100.5]
+      "value": [140.0, 155.0, 60.5, 100.5]
     },
     {
       "key": "comeAt75RedColor",
@@ -54,7 +54,7 @@
     {
       "key": "comeAt75Blue",
       "kind": "geometry",
-      "value": [239.5, 155.0, 90.5, 50.5]
+      "value": [117.0, 350.0, 91.0, 50.0]
     },
     {
       "key": "comeAt75BlueColor",
@@ -74,7 +74,7 @@
     {
       "key": "comeAt100Blue",
       "kind": "geometry",
-      "value": [239.5, 155.0, 90.5, 50.5]
+      "value": [140.0, 350.0, 90.5, 50.0]
     },
     {
       "key": "comeAt100BlueColor",
@@ -94,7 +94,7 @@
     {
       "key": "comeEndedBlue",
       "kind": "geometry",
-      "value": [239.5, 155.0, 90.5, 50.5]
+      "value": [140.0, 350.0, 90.5, 50.0]
     },
     {
       "key": "comeEndedBlueColor",
@@ -114,7 +114,7 @@
     {
       "key": "goAt0Blue",
       "kind": "geometry",
-      "value": [239.5, 155.0, 90.5, 50.5]
+      "value": [140.0, 350.0, 90.5, 50.0]
     },
     {
       "key": "goAt0BlueColor",
@@ -124,7 +124,7 @@
     {
       "key": "goAt25Red",
       "kind": "geometry",
-      "value": [140.0, 130.0, 60.5, 100.5]
+      "value": [140.0, 105.0, 60.5, 100.5]
     },
     {
       "key": "goAt25RedColor",
@@ -134,7 +134,7 @@
     {
       "key": "goAt25Blue",
       "kind": "geometry",
-      "value": [239.5, 155.0, 90.5, 50.5]
+      "value": [162.0, 350.0, 91.0, 50.0]
     },
     {
       "key": "goAt25BlueColor",
@@ -144,7 +144,7 @@
     {
       "key": "goAt75Red",
       "kind": "geometry",
-      "value": [140.0, 130.0, 60.0, 100.0]
+      "value": [140.0, 55.0, 60.0, 100.0]
     },
     {
       "key": "goAt75RedColor",
@@ -154,7 +154,7 @@
     {
       "key": "goAt75Blue",
       "kind": "geometry",
-      "value": [240.0, 155.0, 90.0, 50.0]
+      "value": [207.0, 350.0, 90.5, 50.0]
     },
     {
       "key": "goAt75BlueColor",
@@ -194,5 +194,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "eb4c607b5935932adff12c020be67912ce27b430165efce11ceb8d9d9557667f"
+  "source_sha256": "9057501f56879e07ff4cfec7ed2f858938f21662938f3cefa47a31051310cf7e"
 }

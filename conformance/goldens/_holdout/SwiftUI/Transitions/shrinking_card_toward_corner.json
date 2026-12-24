@@ -13,8 +13,13 @@
     },
     {
       "key": "comeAt0Red",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [219.5, 178.0, 20.5, 12.5]
+    },
+    {
+      "key": "comeAt0RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "comeAt0Blue",
@@ -24,42 +29,42 @@
     {
       "key": "comeAt25Red",
       "kind": "geometry",
-      "value": [140.0, 130.0, 100.0, 60.0]
+      "value": [199.5, 166.0, 40.5, 24.5]
     },
     {
       "key": "comeAt25RedColor",
       "kind": "sample",
-      "value": [1.0, 0.74902, 0.74902, 1.0]
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "comeAt25Blue",
       "kind": "geometry",
-      "value": [140.0, 230.0, 60.0, 60.0]
+      "value": [162.0, 252.0, 16.0, 16.0]
     },
     {
       "key": "comeAt25BlueColor",
       "kind": "sample",
-      "value": [0.74902, 0.74902, 1.0, 1.0]
+      "value": [0.0, 0.0, 1.0, 1.0]
     },
     {
       "key": "comeAt75Red",
       "kind": "geometry",
-      "value": [140.0, 130.0, 100.0, 60.5]
+      "value": [160.0, 142.0, 80.0, 48.5]
     },
     {
       "key": "comeAt75RedColor",
       "kind": "sample",
-      "value": [1.0, 0.25098, 0.25098, 1.0]
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "comeAt75Blue",
       "kind": "geometry",
-      "value": [140.0, 230.0, 60.5, 60.5]
+      "value": [147.0, 237.0, 46.0, 46.0]
     },
     {
       "key": "comeAt75BlueColor",
       "kind": "sample",
-      "value": [0.25098, 0.25098, 1.0, 1.0]
+      "value": [0.0, 0.0, 1.0, 1.0]
     },
     {
       "key": "comeAt100Red",
@@ -124,47 +129,52 @@
     {
       "key": "goAt25Red",
       "kind": "geometry",
-      "value": [140.0, 130.0, 100.0, 60.5]
+      "value": [160.0, 142.0, 80.0, 48.5]
     },
     {
       "key": "goAt25RedColor",
       "kind": "sample",
-      "value": [1.0, 0.25098, 0.25098, 1.0]
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "goAt25Blue",
       "kind": "geometry",
-      "value": [140.0, 230.0, 60.5, 60.5]
+      "value": [147.0, 237.0, 46.0, 46.0]
     },
     {
       "key": "goAt25BlueColor",
       "kind": "sample",
-      "value": [0.25098, 0.25098, 1.0, 1.0]
+      "value": [0.0, 0.0, 1.0, 1.0]
     },
     {
       "key": "goAt75Red",
       "kind": "geometry",
-      "value": [140.0, 130.0, 100.0, 60.0]
+      "value": [199.5, 166.0, 40.5, 24.5]
     },
     {
       "key": "goAt75RedColor",
       "kind": "sample",
-      "value": [1.0, 0.74902, 0.74902, 1.0]
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "goAt75Blue",
       "kind": "geometry",
-      "value": [140.0, 230.0, 60.0, 60.0]
+      "value": [162.0, 252.0, 16.0, 16.0]
     },
     {
       "key": "goAt75BlueColor",
       "kind": "sample",
-      "value": [0.74902, 0.74902, 1.0, 1.0]
+      "value": [0.0, 0.0, 1.0, 1.0]
     },
     {
       "key": "goAt100Red",
-      "kind": "value",
-      "value": []
+      "kind": "geometry",
+      "value": [219.5, 178.0, 20.5, 12.5]
+    },
+    {
+      "key": "goAt100RedColor",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
     },
     {
       "key": "goAt100Blue",
@@ -194,5 +204,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4d7222fadd87fdb18b3990c6cc75cdca965d46195b0527e09f0f59eb2a08fff7"
+  "source_sha256": "5e80d1034a30f568caf400ba1c4f285808b277d10e6f776e2019e58de12ecd6a"
 }
