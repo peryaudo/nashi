@@ -37521,7 +37521,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "PinnedScrollableViews:OptionSet",
@@ -37539,7 +37539,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks"
     },
     {
       "name": "PinnedScrollableViews:Sendable",
@@ -37557,7 +37557,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks"
     },
     {
       "name": "PinnedScrollableViews.sectionHeaders",
@@ -37575,7 +37575,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews/sectionheaders",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "PinnedScrollableViews.sectionFooters",
@@ -37593,7 +37593,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews/sectionfooters",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "PinnedScrollableViews.rawValue",
@@ -37611,7 +37611,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "RawRepresentable",
       "note": "The raw type is not observed; no page or oracle record gives it."
     },
@@ -37631,7 +37631,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "OptionSet",
       "note": "The raw type is not observed; no page or oracle record gives it."
     },
@@ -42775,7 +42775,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis:Escapable",
@@ -42793,7 +42793,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis:RawRepresentable",
@@ -42811,7 +42811,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.AllCases",
@@ -42829,7 +42829,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/caseiterable",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "CaseIterable"
     },
     {
@@ -42848,7 +42848,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "CaseIterable"
     },
     {
@@ -42867,7 +42867,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "RawRepresentable",
       "note": "The page gives no raw type; the declared one is to be confirmed by a compile witness."
     },
@@ -42887,7 +42887,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "RawRepresentable",
       "note": "The page gives no raw type; the declared one is to be confirmed by a compile witness."
     },
@@ -42907,7 +42907,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "RawRepresentable",
       "note": "The page gives no raw type; the declared one is to be confirmed by a compile witness."
     },
@@ -42927,7 +42927,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "Equatable"
     },
     {
@@ -42946,7 +42946,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "Hashable"
     },
     {
@@ -42965,7 +42965,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set:BitwiseCopyable",
@@ -42983,7 +42983,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set:Copyable",
@@ -43001,7 +43001,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set:Equatable",
@@ -43019,7 +43019,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set:ExpressibleByArrayLiteral",
@@ -43037,7 +43037,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set:OptionSet",
@@ -43055,7 +43055,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set:RawRepresentable",
@@ -43073,7 +43073,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set:Sendable",
@@ -43091,7 +43091,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set:SendableMetatype",
@@ -43109,7 +43109,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set:SetAlgebra",
@@ -43127,7 +43127,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set.horizontal",
@@ -43145,7 +43145,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set/horizontal",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set.vertical",
@@ -43163,7 +43163,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/axis/set/vertical",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets"
     },
     {
       "name": "Axis.Set.RawValue",
@@ -43181,7 +43181,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "RawRepresentable",
       "note": "The page gives no raw type; the declared one is to be confirmed by a compile witness."
     },
@@ -43201,7 +43201,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "RawRepresentable",
       "note": "The page gives no raw type; the declared one is to be confirmed by a compile witness."
     },
@@ -43221,7 +43221,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "OptionSet",
       "note": "The page gives no raw type; the declared one is to be confirmed by a compile witness."
     },
@@ -43241,7 +43241,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "Equatable"
     },
     {
@@ -43260,7 +43260,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollview",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_scroll_view"
     },
     {
       "name": "ScrollView:View",
@@ -43278,7 +43278,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollview",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_scroll_view"
     },
     {
       "name": "ScrollView.init(_:content:)",
@@ -43296,7 +43296,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollview/init(_:content:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_scroll_view",
       "note": "The page writes the builder as ContentBuilder."
     },
     {
@@ -43315,7 +43315,7 @@
       "deprecated": true,
       "url": "https://developer.apple.com/documentation/swiftui/scrollview/init(_:showsindicators:content:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_scroll_view",
       "note": "The page deprecates it in 27.3 and writes the builder as ContentBuilder."
     },
     {
@@ -43334,7 +43334,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollview/content",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_scroll_view"
     },
     {
       "name": "ScrollView.axes",
@@ -43352,7 +43352,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollview/axes",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_scroll_view"
     },
     {
       "name": "ScrollView.showsIndicators",
@@ -43370,7 +43370,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollview/showsindicators",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_scroll_view"
     },
     {
       "name": "ScrollView.body",
@@ -43388,7 +43388,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollview/body",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_scroll_view"
     },
     {
       "name": "PinnedScrollableViews:Equatable",
@@ -43406,7 +43406,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks"
     },
     {
       "name": "PinnedScrollableViews:ExpressibleByArrayLiteral",
@@ -43424,7 +43424,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks"
     },
     {
       "name": "PinnedScrollableViews:RawRepresentable",
@@ -43442,7 +43442,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks"
     },
     {
       "name": "PinnedScrollableViews:SendableMetatype",
@@ -43460,7 +43460,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks"
     },
     {
       "name": "PinnedScrollableViews:SetAlgebra",
@@ -43478,7 +43478,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pinnedscrollableviews",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks"
     },
     {
       "name": "PinnedScrollableViews.RawValue",
@@ -43496,7 +43496,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "RawRepresentable",
       "note": "The page gives no raw type; the declared one is to be confirmed by a compile witness."
     },
@@ -43516,7 +43516,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_axis_and_option_sets",
       "requirementOf": "Equatable"
     },
     {
@@ -43535,7 +43535,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/lazyhstack",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks"
     },
     {
       "name": "LazyHStack:View",
@@ -43553,7 +43553,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/lazyhstack",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks"
     },
     {
       "name": "LazyHStack.init(alignment:spacing:pinnedViews:content:)",
@@ -43571,7 +43571,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/lazyhstack/init(alignment:spacing:pinnedviews:content:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks",
       "note": "The page writes the builder as ContentBuilder."
     },
     {
@@ -43590,7 +43590,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollviewreader",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollViewReader:View",
@@ -43608,7 +43608,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollviewreader",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollViewReader.init(content:)",
@@ -43626,7 +43626,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollviewreader/init(content:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers",
       "note": "The page writes the builder as ContentBuilder."
     },
     {
@@ -43645,7 +43645,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollviewreader/content",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollViewProxy",
@@ -43663,7 +43663,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollviewproxy",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollViewProxy.scrollTo(_:anchor:)",
@@ -43681,7 +43681,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollviewproxy/scrollto(_:anchor:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollIndicatorVisibility",
@@ -43699,7 +43699,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollindicatorvisibility",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollIndicatorVisibility:Equatable",
@@ -43717,7 +43717,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollindicatorvisibility",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollIndicatorVisibility.automatic",
@@ -43735,7 +43735,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollindicatorvisibility/automatic",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollIndicatorVisibility.visible",
@@ -43753,7 +43753,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollindicatorvisibility/visible",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollIndicatorVisibility.hidden",
@@ -43771,7 +43771,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollindicatorvisibility/hidden",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollIndicatorVisibility.never",
@@ -43789,7 +43789,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scrollindicatorvisibility/never",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
     },
     {
       "name": "ScrollIndicatorVisibility.==(_:_:)",
@@ -43807,7 +43807,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers",
       "requirementOf": "Equatable"
     },
     {
@@ -43826,7 +43826,67 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/scrollindicators(_:axes:)",
       "area": "SwiftUI/ScrollContainers",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers"
+    },
+    {
+      "name": "LazyVStack.Body",
+      "kind": "associatedtype",
+      "declaration": "typealias Body = Never",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-swift.associatedtype",
+      "area": "SwiftUI/ScrollContainers",
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks",
+      "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the type."
+    },
+    {
+      "name": "LazyHStack.Body",
+      "kind": "associatedtype",
+      "declaration": "typealias Body = Never",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-swift.associatedtype",
+      "area": "SwiftUI/ScrollContainers",
+      "compileProbe": "SwiftUI/ScrollContainers/compile_lazy_stacks",
+      "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the type."
+    },
+    {
+      "name": "ScrollViewReader.Body",
+      "kind": "associatedtype",
+      "declaration": "typealias Body = Never",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-swift.associatedtype",
+      "area": "SwiftUI/ScrollContainers",
+      "compileProbe": "SwiftUI/ScrollContainers/compile_reader_indicators_and_footers",
+      "note": "The member has no page under the conforming type; the page is that of the View requirement. Availability is that of the type."
     }
   ]
 }
