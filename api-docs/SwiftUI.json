@@ -29478,7 +29478,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/textfieldstyle(_:)",
-      "area": "SwiftUI/TextFields",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/TextFields/compile_styles"
     },
     {
@@ -29910,7 +29910,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/submitlabel(_:)",
-      "area": "SwiftUI/TextFields",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/TextFields/compile_submit"
     },
     {
@@ -29928,7 +29928,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/onsubmit(of:_:)",
-      "area": "SwiftUI/TextFields",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/TextFields/compile_submit"
     },
     {
@@ -29944,7 +29944,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/keyboardtype(_:)",
-      "area": "SwiftUI/TextFields",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/TextFields/compile_input_traits"
     },
     {
@@ -30096,7 +30096,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/textinputautocapitalization(_:)",
-      "area": "SwiftUI/TextFields",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/TextFields/compile_input_traits"
     },
     {
@@ -30276,7 +30276,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/focused(_:)",
-      "area": "SwiftUI/TextFields",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/TextFields/compile_focus"
     },
     {
@@ -30294,7 +30294,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/focused(_:equals:)",
-      "area": "SwiftUI/TextFields",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/TextFields/compile_focus"
     }
   ]
