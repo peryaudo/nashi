@@ -1,0 +1,28 @@
+{
+  "probe": "UserNotifications/LocalNotifications/tone_labels_and_reply_strings",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["", " spaced name.caf ", "folder/ring.wav"]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": ["com.apple.UNNotificationDismissActionIdentifier", "com.apple.UNNotificationDefaultActionIdentifier"]
+    },
+    {
+      "key": "standardRepeatedlyShared",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffaa6aa0773c268eea1021bd4b3e197cb2e156fb41d91df77cbe70c64bddd4b7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/LocalNotifications/content_default_launch_and_relevance",
+  "records": [
+    {
+      "key": "launchImageName",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "relevanceScore",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6308d16d68c96a11d3020cd94adce1a4aac6c3bdfb170c0c19d8b529f4cbd573"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "UserNotifications/LocalNotifications/content_copies",
+  "records": [
+    {
+      "key": "copyIsMutableClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsSame",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableIsMutableClass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableIsSame",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyTitle",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "mutableTitle",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "secondGeneration",
+      "kind": "value",
+      "value": "edited"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4421130c9b1f7c94ed94a202b8e2136efc63e3b66d755bc9adc4e1b24b699d0d"
+}

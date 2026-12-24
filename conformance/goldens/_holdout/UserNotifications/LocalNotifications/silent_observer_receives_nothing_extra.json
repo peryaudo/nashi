@@ -1,0 +1,53 @@
+{
+  "probe": "UserNotifications/LocalNotifications/silent_observer_receives_nothing_extra",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "delivered",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "again_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "again_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "again_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterDetach",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e173bde99db6ba4da948f91a73a3f9fc13cc6cc01e38d9d031efffddccfaa880"
+}

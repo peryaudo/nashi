@@ -1,0 +1,38 @@
+{
+  "probe": "UserNotifications/LocalNotifications/trigger_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherInterval",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherRepeats",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calendarEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calendarEqualHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8452b7275296bb12efea68acd348d21809ee82234fe7e6fab00aa1289d3ad41b"
+}

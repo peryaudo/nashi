@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/LocalNotifications/interval_stored_values",
+  "records": [
+    {
+      "key": "timeInterval",
+      "kind": "value",
+      "value": 3600.25
+    },
+    {
+      "key": "repeats",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b17fa787185130a36a01cec78572c0ae363fcc7fdaec0652f5e65070864f27b4"
+}

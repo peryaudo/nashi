@@ -1,0 +1,38 @@
+{
+  "probe": "UserNotifications/LocalNotifications/delivered_with_sound",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "delivered",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b046311325a33cda7945bf7d97d789416bd7bb6680675371b1f1309f75686c7"
+}

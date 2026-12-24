@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/async_add_and_pending",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": ["awaited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3859f29d05923e7bebddaf41798bd6109b81b6328dc0b3e0d899f80423e57044"
+}

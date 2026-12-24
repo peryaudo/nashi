@@ -1,0 +1,40 @@
+{
+  "probe": "UserNotifications/LocalNotifications/delivered_with_list",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "delivered",
+      "kind": "value",
+      "value": [
+        ["entry", "shown"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84f4f2b7c989f5081ccaafaaae10ae42e726a383b5362602dc52e4fb7e53b33a"
+}

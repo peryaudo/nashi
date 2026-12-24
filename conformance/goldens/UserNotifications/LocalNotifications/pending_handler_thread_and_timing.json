@@ -1,0 +1,28 @@
+{
+  "probe": "UserNotifications/LocalNotifications/pending_handler_thread_and_timing",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returnedBeforeHandlerFinished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mainThread",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cee9dab36be2d0b5cb31021b13e7a6b7a346b1f884c60e0ab93e7e04877b01c4"
+}

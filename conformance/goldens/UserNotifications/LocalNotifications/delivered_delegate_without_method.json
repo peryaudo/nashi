@@ -1,0 +1,38 @@
+{
+  "probe": "UserNotifications/LocalNotifications/delivered_delegate_without_method",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "delivered",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6347d1e628275fd9c47e560df541fbac128aec723b3fc523606bed71e28a3436"
+}

@@ -1,0 +1,52 @@
+{
+  "probe": "UserNotifications/LocalNotifications/foreground_arrival_reports_details",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [
+        ["visitor", "arrival", "details", "none"]
+      ]
+    },
+    {
+      "key": "offMain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "waiting",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "delivered",
+      "kind": "value",
+      "value": [
+        ["visitor", "arrival"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed1443dd29cb6a68f553e1cf77dbc3a75dace138493dcc5830363089808c4cb0"
+}

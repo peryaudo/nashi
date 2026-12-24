@@ -1,0 +1,53 @@
+{
+  "probe": "UserNotifications/LocalNotifications/presentation_option_raw_values",
+  "records": [
+    {
+      "key": "badge",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sound",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "alert",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "list",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "banner",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": 18446744073709551615
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "alertContainsBanner",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beea0d6228ae82f93a97538b12fd31895e32ce77dd383c1759f5ade106c22f50"
+}

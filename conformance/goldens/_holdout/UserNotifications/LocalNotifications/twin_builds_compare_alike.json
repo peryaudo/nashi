@@ -1,0 +1,43 @@
+{
+  "probe": "UserNotifications/LocalNotifications/twin_builds_compare_alike",
+  "records": [
+    {
+      "key": "request",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "content",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trigger",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherBadge",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherDelay",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sounds",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5503437ce7023e9ecd9c1987111f1e0587a94c75f3412b50c45b1fec59295fc0"
+}

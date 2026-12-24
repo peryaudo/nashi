@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/LocalNotifications/request_after_content_mutation",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "before"
+    },
+    {
+      "key": "badge",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "193fdd53647e87aed5bb3bd04d8111ec9dd54bf1dc86398a90a1d4c8f5eaa110"
+}

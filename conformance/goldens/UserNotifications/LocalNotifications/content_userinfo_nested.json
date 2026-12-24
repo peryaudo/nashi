@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/content_userinfo_nested",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "list",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": "value"
+    },
+    {
+      "key": "leaf",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "numberKey",
+      "kind": "value",
+      "value": "number key"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "920bbb2be6a997c5c5326003a7d550a80fe070ae684c5f7bbb869a875003e820"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UserNotifications/LocalNotifications/unusual_characters_survive_storage",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "%1$@ %% %%% 100%"
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": "\t tab and \u0000 zero 👩‍🚀"
+    },
+    {
+      "key": "badge",
+      "kind": "value",
+      "value": 12345
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e05ad02a3eb0b6092a5eb4009730138f0f967803f9e78bf32e7b2f7cfc63d7b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_empty_components",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delta",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ddacf87b293dea71bc0ab6ad0f7b109a5517c789fe52a1d6145509b5fea12c2"
+}

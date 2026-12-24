@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_next_hour_minute",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 35
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "withinOneDay",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "080a5a79637d7df40f99025db49a8970a1731dd3dd2b19c7e12d57454d3454d0"
+}

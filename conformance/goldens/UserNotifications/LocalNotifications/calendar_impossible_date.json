@@ -1,0 +1,23 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_impossible_date",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25a773fa7a2cdc8ca602bc8000caf96d887a643cb2d90f384643b824f3a7cce7"
+}

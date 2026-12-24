@@ -1,0 +1,40 @@
+{
+  "probe": "UserNotifications/LocalNotifications/present_async_delegate",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["entry"]
+    },
+    {
+      "key": "delivered",
+      "kind": "value",
+      "value": [
+        ["entry", "shown"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a44357e612e6d47149fb4c2cce4b3614685797a0a743c365bc2cb27d1b52b212"
+}

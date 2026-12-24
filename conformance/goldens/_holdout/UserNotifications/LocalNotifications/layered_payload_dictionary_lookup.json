@@ -1,0 +1,43 @@
+{
+  "probe": "UserNotifications/LocalNotifications/layered_payload_dictionary_lookup",
+  "records": [
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "switches",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "blobCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "when",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "half",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "no",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minus",
+      "kind": "value",
+      "value": -9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "249b98ad0a2710d3a5f4f4623455b7b5e96ab264720fb8c1a74c11529d20cb33"
+}

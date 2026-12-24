@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/add_without_trigger",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18f51efeb8af59b2b2b33cfe3270273ac6742bbca8809e5019b194e6b1d79dc4"
+}

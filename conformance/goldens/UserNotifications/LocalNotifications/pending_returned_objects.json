@@ -1,0 +1,63 @@
+{
+  "probe": "UserNotifications/LocalNotifications/pending_returned_objects",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "before"
+    },
+    {
+      "key": "contentIsMutableClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "triggerIsInterval",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "list",
+      "kind": "value",
+      "value": ["x"]
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "CQ=="
+    },
+    {
+      "key": "moment",
+      "kind": "value",
+      "value": 5000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaa7bc1b49aca1fd92ded03f1ca2510f2e215aacfb0da03992acc73b9a5a4b7d"
+}

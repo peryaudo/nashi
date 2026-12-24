@@ -1,0 +1,28 @@
+{
+  "probe": "UserNotifications/LocalNotifications/recurring_minute_mark_lookup",
+  "records": [
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 45
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "withinHour",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thirtyFirstAprilIsNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e35efabc24095f8952435129fb87cba305becf2679f81160cf55bb5b6bfd57d"
+}

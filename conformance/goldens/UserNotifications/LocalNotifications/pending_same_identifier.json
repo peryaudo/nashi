@@ -1,0 +1,66 @@
+{
+  "probe": "UserNotifications/LocalNotifications/pending_same_identifier",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "first_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "other_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "other_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": [
+        ["other", "kept", "300.0"],
+        ["same", "new", "400.0"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99c3f8864c68f27b2db2cc2952b712e8b7b181947cb76390c5180223c3d57160"
+}

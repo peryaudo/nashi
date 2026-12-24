@@ -1,0 +1,53 @@
+{
+  "probe": "UserNotifications/LocalNotifications/bygone_year_schedule_attempt",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "listed",
+      "kind": "value",
+      "value": ["bygone"]
+    },
+    {
+      "key": "direct_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "direct_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "direct_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterDirect",
+      "kind": "value",
+      "value": ["bygone"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2494381d70fec6253ea27618232e3fe522c55d6b2cb6552817a8b8e89de39843"
+}

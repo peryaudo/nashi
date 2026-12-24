@@ -1,0 +1,28 @@
+{
+  "probe": "UserNotifications/LocalNotifications/content_default_texts",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "subtitle",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "userInfoCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "110f677406aaaa3f313dc64affaba1844aead19a761f41564dd98f4875f30ddf"
+}

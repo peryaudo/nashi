@@ -1,0 +1,38 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_next_leap_day",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "leapYear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isFuture",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60cf84df49f9fc9e3be4cdf0adfb10d03a09616ba646790585685cdd3c455ffe"
+}

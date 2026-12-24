@@ -1,0 +1,50 @@
+{
+  "probe": "UserNotifications/LocalNotifications/reused_key_overwrites_entry",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "one_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "one_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "two_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "two_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": [
+        ["key", "replacement", "false", "false"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9da18326df91cb1f6f582a4bd6845b9186b3666444d0af70d27da7dc1b4f8f1"
+}

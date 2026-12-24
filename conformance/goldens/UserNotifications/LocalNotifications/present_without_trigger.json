@@ -1,0 +1,73 @@
+{
+  "probe": "UserNotifications/LocalNotifications/present_without_trigger",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "now"
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "shown"
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "trigger",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "mainThread",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dateNearAdd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pendingDuringCall",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pendingAfter",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5535a5cd67b7ac56f50b7d2e41a9990f374c89ffe9e141bbc80b893b94ccd01"
+}

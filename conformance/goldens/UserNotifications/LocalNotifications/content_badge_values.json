@@ -1,0 +1,28 @@
+{
+  "probe": "UserNotifications/LocalNotifications/content_badge_values",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "seven",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": -3
+    },
+    {
+      "key": "clearedIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a717138753d01b7ba092db9bbd611319e8dcb62328811961be2401321762ef76"
+}

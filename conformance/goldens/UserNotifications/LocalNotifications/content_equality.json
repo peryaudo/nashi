@@ -1,0 +1,28 @@
+{
+  "probe": "UserNotifications/LocalNotifications/content_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherTitle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherUserInfo",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "356b14aaa7d7c99f483baa33e228d64058ad8d6d14ac8b052926da12a59484f1"
+}

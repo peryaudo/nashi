@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_nanosecond_field",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "halfSecond",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wholeSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ce652390749c63dcea174a7d29c3fec44c632fdc0979af166e99d19d0958175"
+}

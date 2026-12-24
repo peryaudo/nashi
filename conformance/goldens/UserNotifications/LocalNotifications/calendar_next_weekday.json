@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_next_weekday",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "withinOneWeek",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2693051c87f8de87728dd2eda76d1aa7da9b26496528b2fd918e8317866beea"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UserNotifications/LocalNotifications/content_percent_escapes",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "100%% done %d"
+    },
+    {
+      "key": "subtitle",
+      "kind": "value",
+      "value": "%@ and %%"
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": "50%% of %s %5.2f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "520e8bb7e161e73438bfb5b5a19b56a6d7f9794f7fc1894a5deec4ad7b2673ac"
+}

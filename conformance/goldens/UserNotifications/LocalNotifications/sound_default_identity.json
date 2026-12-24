@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/sound_default_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1798c54cfb80c08bbef68bd9af06c9cebb0b550edbb8373e4da97b6aacb8561a"
+}

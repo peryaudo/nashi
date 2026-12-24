@@ -1,0 +1,60 @@
+{
+  "probe": "UserNotifications/LocalNotifications/repeated_arrival_under_one_key",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "one_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "one_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "two_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "two_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["initial", "revised"]
+    },
+    {
+      "key": "delivered",
+      "kind": "value",
+      "value": [
+        ["echo", "revised"]
+      ]
+    },
+    {
+      "key": "waiting",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33987394d72bc4a50bb24bce6e4e957a9e863504ccf0a32aa6417bda64f037e0"
+}

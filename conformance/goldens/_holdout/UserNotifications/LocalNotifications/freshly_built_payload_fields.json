@@ -1,0 +1,28 @@
+{
+  "probe": "UserNotifications/LocalNotifications/freshly_built_payload_fields",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "launch",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "score",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd109bc054300ed0dee7564770c0fa93af93a91d45b755b518f63865a801cc53"
+}

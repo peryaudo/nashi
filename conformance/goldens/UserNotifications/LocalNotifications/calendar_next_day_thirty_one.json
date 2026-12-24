@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_next_day_thirty_one",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "longMonth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withinTwoMonths",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4b342f2c1de760f843ac4b55c61ff2eb64dad21d233d5365dc3c438952313e2"
+}

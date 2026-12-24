@@ -1,0 +1,43 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_full_date_future",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2101
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82d1996156c8990c7f38ec6abd2d98d2df64f43007d88c82c66acc61b678d0ac"
+}

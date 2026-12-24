@@ -1,0 +1,43 @@
+{
+  "probe": "UserNotifications/LocalNotifications/duplicated_payload_stays_independent",
+  "records": [
+    {
+      "key": "equalBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copySubtitle",
+      "kind": "value",
+      "value": "kept subtitle"
+    },
+    {
+      "key": "copyBadge",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "copyHasSound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "requestSubtitle",
+      "kind": "value",
+      "value": "kept subtitle"
+    },
+    {
+      "key": "requestBadge",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "requestSameObject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33489123c729c9b7c3f74a30cb67e5a700494967a121b4fc3f0e6ce5797af716"
+}

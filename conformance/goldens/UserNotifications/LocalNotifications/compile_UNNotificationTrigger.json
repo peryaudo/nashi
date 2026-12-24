@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/LocalNotifications/compile_UNNotificationTrigger",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c49508b4e02077c525bb70eea27ed84df24572886f6e77dfa9e32612ade2764"
+}

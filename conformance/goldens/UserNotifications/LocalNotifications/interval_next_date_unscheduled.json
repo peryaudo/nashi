@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/interval_next_date_unscheduled",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboutNowPlusInterval",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3be755eb1930896b3e807ab1b5d275a738f674264e4914253f4fed2e56415bd1"
+}

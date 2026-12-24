@@ -1,0 +1,63 @@
+{
+  "probe": "UserNotifications/LocalNotifications/pending_order",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "m_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "m_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "m_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "z_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "z_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "z_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": ["m", "z", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "130b270ed7c9afd11378e535e8fe08ba1ee18ac9c2e3ba4f7351c89aca2a9ef5"
+}

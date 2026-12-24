@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/request_holds_content",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "holder"
+    },
+    {
+      "key": "triggerIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isMutableClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalContent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8811f0a66296065b7ec1fd519fd1fc68e3ac454929a1a8d251cfdeef9d00ebb0"
+}

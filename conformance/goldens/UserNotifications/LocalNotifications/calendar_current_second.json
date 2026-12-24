@@ -1,0 +1,23 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_current_second",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "laterThanCall",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "withinOneMinute",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "657595b8c0bc9f4a8243b6a7b95b294ed0ee9118be81d1ff95440cd1466e291c"
+}

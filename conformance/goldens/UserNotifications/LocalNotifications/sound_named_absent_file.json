@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/sound_named_absent_file",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalNames",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentNames",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "namedEqualsDefault",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c09b6d8d0512d3135f608ddb72bc007a30187dd659cf0fd0cf494e1bef373632"
+}

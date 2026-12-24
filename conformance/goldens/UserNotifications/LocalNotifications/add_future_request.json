@@ -1,0 +1,38 @@
+{
+  "probe": "UserNotifications/LocalNotifications/add_future_request",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": ["future"]
+    },
+    {
+      "key": "statusAfter",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f59559b6721cb531c95919acb82e179bf684ad788b1c753fe45c0445c245bbaa"
+}

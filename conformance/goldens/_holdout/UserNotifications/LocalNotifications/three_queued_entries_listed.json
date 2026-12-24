@@ -1,0 +1,73 @@
+{
+  "probe": "UserNotifications/LocalNotifications/three_queued_entries_listed",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "last_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "last_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "middle_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middle_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "middle_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "firstly_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstly_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "firstly_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "listed",
+      "kind": "value",
+      "value": ["delta", "beta", "gamma"]
+    },
+    {
+      "key": "remaining",
+      "kind": "value",
+      "value": ["beta"]
+    },
+    {
+      "key": "emptied",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5875168dd5928bc45b05f43341742c854622c5c7ddd8b3a99189b506456bb44a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_zone_without_calendar",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fac96ccd95dc283dd26534b9b257aff06062fc61bf50b0e4c9acd3f4258f83b6"
+}

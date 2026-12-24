@@ -1,0 +1,63 @@
+{
+  "probe": "UserNotifications/LocalNotifications/delivered_removal",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "one_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "one_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "two_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "two_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [
+        ["one", "first"],
+        ["two", "second"]
+      ]
+    },
+    {
+      "key": "afterOne",
+      "kind": "value",
+      "value": [
+        ["two", "second"]
+      ]
+    },
+    {
+      "key": "afterAll",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c2d947543bd1a376d0dea7528f2e99d14b5236d27477c2c41989b79ff865651"
+}

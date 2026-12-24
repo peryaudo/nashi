@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/LocalNotifications/compile_UNTimeIntervalNotificationTrigger",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "262d988fa06fa4cbf8ddaa735843632d4f6d073cd8e41311d7bb3491f2eb8f62"
+}

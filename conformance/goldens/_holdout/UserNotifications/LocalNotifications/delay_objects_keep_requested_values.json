@@ -1,0 +1,28 @@
+{
+  "probe": "UserNotifications/LocalNotifications/delay_objects_keep_requested_values",
+  "records": [
+    {
+      "key": "intervals",
+      "kind": "value",
+      "value": [0.5, 61.5, 1000000.0]
+    },
+    {
+      "key": "repeats",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "offsetMatches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29ff4d5542488ac5ec83306628228581cc77a604023c4ac70392107cba23e341"
+}

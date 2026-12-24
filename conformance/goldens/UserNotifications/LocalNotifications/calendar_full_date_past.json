@@ -1,0 +1,43 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_full_date_past",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "day",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abb9e35b2c28fad4fb0e0d10f0bd6c03e0b21e7e62df893baea3683e4789b922"
+}

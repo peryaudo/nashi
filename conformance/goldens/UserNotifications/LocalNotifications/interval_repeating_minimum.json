@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/LocalNotifications/interval_repeating_minimum",
+  "records": [
+    {
+      "key": "timeInterval",
+      "kind": "value",
+      "value": 60.0
+    },
+    {
+      "key": "repeats",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de2f0fd11e95ba8e7d666161a2228e2f8a5c9b2bd5d3df11ecd3c29b288a309d"
+}

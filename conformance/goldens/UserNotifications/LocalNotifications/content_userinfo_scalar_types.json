@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/content_userinfo_scalar_types",
+  "records": [
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ratio",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "AQL6"
+    },
+    {
+      "key": "moment",
+      "kind": "value",
+      "value": 1000000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2917eb5f4473f0739aedf74e5e4538eba4c27c4981cfc6d5f14a4bb168aea325"
+}

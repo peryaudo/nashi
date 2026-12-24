@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/LocalNotifications/action_identifier_strings",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "com.apple.UNNotificationDefaultActionIdentifier"
+    },
+    {
+      "key": "dismiss",
+      "kind": "value",
+      "value": "com.apple.UNNotificationDismissActionIdentifier"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be9ff9b8750f9db610acc49bf52f63377263a9dd871c25107043ddc473a864be"
+}

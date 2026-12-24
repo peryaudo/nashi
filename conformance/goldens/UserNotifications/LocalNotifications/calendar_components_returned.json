@@ -1,0 +1,48 @@
+{
+  "probe": "UserNotifications/LocalNotifications/calendar_components_returned",
+  "records": [
+    {
+      "key": "repeats",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hour",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "minute",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": "gregorian"
+    },
+    {
+      "key": "timeZone",
+      "kind": "value",
+      "value": "GMT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43b1c8d65ff091535ce56f54638ea3570552d8a5c303adfd32bd58d1443c9e9b"
+}

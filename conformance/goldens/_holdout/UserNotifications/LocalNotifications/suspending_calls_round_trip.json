@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/suspending_calls_round_trip",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["suspended"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b7db71bf03423963e9c19f12355722a59dbf7e2b3391dfa50e5580336cb82eb"
+}

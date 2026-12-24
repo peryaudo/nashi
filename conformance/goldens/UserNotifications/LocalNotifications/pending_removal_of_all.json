@@ -1,0 +1,58 @@
+{
+  "probe": "UserNotifications/LocalNotifications/pending_removal_of_all",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "a_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "680030d3725fd3bdb2068d759bdb85f9d1ce896121765a535c99e28f61f55836"
+}

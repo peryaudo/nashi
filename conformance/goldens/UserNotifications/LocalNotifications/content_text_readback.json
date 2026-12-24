@@ -1,0 +1,23 @@
+{
+  "probe": "UserNotifications/LocalNotifications/content_text_readback",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "  Water the plants  "
+    },
+    {
+      "key": "subtitle",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": "first line\nsecond é 🌱"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e714f628eb23c773563ccfdcc7170f578ad50730cf41dba738c0b2cc1dae854"
+}

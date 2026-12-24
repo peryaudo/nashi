@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/sound_name_raw_values",
+  "records": [
+    {
+      "key": "short",
+      "kind": "value",
+      "value": "bell.wav"
+    },
+    {
+      "key": "labeled",
+      "kind": "value",
+      "value": "bell.wav"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca21d820260eca25dec5eb550fa6ce00c156be62d7fcae33b341e5f219daa932"
+}

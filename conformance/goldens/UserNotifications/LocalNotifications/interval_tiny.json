@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/LocalNotifications/interval_tiny",
+  "records": [
+    {
+      "key": "timeInterval",
+      "kind": "value",
+      "value": 0.001
+    },
+    {
+      "key": "repeats",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1910fb246e28b777b78a0c595e31fcdfe1218ed9f163e76982c527180f662130"
+}

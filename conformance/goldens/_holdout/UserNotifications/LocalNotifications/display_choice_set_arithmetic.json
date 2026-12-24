@@ -1,0 +1,33 @@
+{
+  "probe": "UserNotifications/LocalNotifications/display_choice_set_arithmetic",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "minus",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "joined",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "shared",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "high",
+      "kind": "value",
+      "value": 1099511627776
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54f37c5024f77d651b19b9dd5bfd18ec48823f22098171556fcf07b847f53755"
+}

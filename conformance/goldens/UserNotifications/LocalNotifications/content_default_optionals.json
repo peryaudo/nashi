@@ -1,0 +1,28 @@
+{
+  "probe": "UserNotifications/LocalNotifications/content_default_optionals",
+  "records": [
+    {
+      "key": "badgeIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "soundIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "targetIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "target",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43439f0b560887a1a736c8f96e70a5f5b4697623484b1371192acdb0d8558622"
+}

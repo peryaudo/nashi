@@ -1,0 +1,38 @@
+{
+  "probe": "UserNotifications/LocalNotifications/pending_empty_identifier",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a26ed31349157545d303188cdcfe75756e8f447ffaac1d9d464d5018ef315d1"
+}

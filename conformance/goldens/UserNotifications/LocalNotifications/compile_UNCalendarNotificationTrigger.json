@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/LocalNotifications/compile_UNCalendarNotificationTrigger",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "483d3fc24816bb27d9d5dba092d4e9d4705c0763d152cd0f3d57336a8fbb9bd1"
+}

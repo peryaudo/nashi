@@ -1,0 +1,73 @@
+{
+  "probe": "UserNotifications/LocalNotifications/present_after_interval",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "soon"
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "shown"
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "trigger",
+      "kind": "value",
+      "value": "interval"
+    },
+    {
+      "key": "mainThread",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dateNearAdd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pendingDuringCall",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "pendingAfter",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72945cdf38fc91afd6ada7453e22e5f8f3a202a95b0b157b6f920db8aa0931d8"
+}

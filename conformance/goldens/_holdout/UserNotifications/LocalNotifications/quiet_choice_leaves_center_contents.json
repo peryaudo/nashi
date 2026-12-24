@@ -1,0 +1,45 @@
+{
+  "probe": "UserNotifications/LocalNotifications/quiet_choice_leaves_center_contents",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "add_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "add_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "add_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "delivered",
+      "kind": "value",
+      "value": [
+        ["quiet", "hush"]
+      ]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4ea632d0fe549feb627cacf618727b3a0cd7ebffea927d225e4fa843438f66d"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "UserNotifications/LocalNotifications/interval_next_date_pending",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "once_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "once_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "once_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "again_answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "again_errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "again_errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "once",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "again",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46ab7c2eea70b135e9c3feda3acadcf460c2a1d7d01a73741731549a0ee4a1c8"
+}
