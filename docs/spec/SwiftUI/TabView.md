@@ -50,8 +50,9 @@ All are in `Sources/SwiftUI/TabView.swift` and trap. The entries are in `api-doc
 - `TabView` with four initializers: `content:` with views or with `TabContent`, `selection:content:` with a `Binding<SelectionValue>` and `TabContent`, and with an optional binding and views.
 - `Tab`, `DefaultTabLabel`, `TabContent`, `TabContentBuilder` (`buildExpression` and `buildBlock` of 1 to 10 parts) and `TabContentBuilder.Content`; the `Tab` initializers without a role and without a `LocalizedStringResource`.
 - `badge(_:)` on `TabContent` and on `View` for a count, a `Text`, a localized key and a string; `View.tabItem(_:)`.
-- Our choices where the pages give nothing, each changeable after a probe: the view-content `init(content:)` has `SelectionValue == Never` (its page shows no constraint; its `TabContent`
-  sibling has `Never`); `Tab.body` is of the tab's own type; the initializers without a value have no constraint on `Value` beyond `Hashable`.
+- Our choices where the pages give nothing, each changeable after a probe: `Tab.body` is of the tab's own type; the initializers without a value have no constraint on `Value` beyond `Hashable`.
+
+The view-content `init(content:)` has `SelectionValue == Int`: its page shows no constraint, and the oracle's compiler refused `TabView<Never, Color>` for it (its `TabContent` sibling has `Never`).
 
 ## How to observe
 
@@ -108,7 +109,11 @@ The bar is drawn plausibly; sample points can record its background and the colo
 
 ## Oracle answers
 
-Not probed. The inputs that would settle each open point are listed above.
+- T1: without a selection, `SelectionValue` is `Never` for `Tab` content and `Int` for views with `tabItem` (`unbound_selection_type`; the compiler's diagnostic on `compile_tab_view_forms`).
+- A1: under the probe host, a walk of the window's views found no accessibility element in any TabView probe, so the probes say nothing of the bar's entries. The host is no accessibility client.
+- A2, and the tap of M4, M6 and M7: not observed. With no element to activate, every `Matches` record is 0 and no tap happened.
+
+The other points are answered by the public goldens of the area.
 
 ## Probe coverage
 
@@ -118,17 +123,17 @@ The public probes are under `conformance/probes/SwiftUI/TabView/` (59). The hold
 |---|---|
 | Declarations | `compile_*` |
 | M1–M3 | `mounted_*`, `selection_change_events`, `return_keeps_state`, `visit_three_tabs` |
-| M4, M7 | `activate_*`, `constant_binding_activate` |
+| M4, M7 | none for a tap (see below) |
 | M5, M6 | `missing_value_*`, `unbound_activate` |
 | M8, M10 | `hidden_tab_*`, `title_changes_shown`, `badge_changes_shown` |
 | M9 | `old_form_*`, `optional_value_tabs`, `string_values` |
 | G1, G2 | `content_*`, `bar_*`, `host_child_controllers` |
 | G3, G4 | `item_*`, `navigation_*` |
 | B1–B3 | `badge_*` |
-| A1, A2 | `elements_*`, `bar_*`, `activate_*` |
+| A1, A2 | none (see below) |
 | T1, drawing | `unbound_selection_type`, `title_colors_*` |
 
 How the probes observe, within what "How to observe" allows:
 
-- No public call delivers a touch. A tap is stood in for by `accessibilityActivate()` on the element that carries the item's label; the returned value is recorded with the events. The gaps between items (A2) have no probe.
+- No public call delivers a touch. The `activate_*` probes and others call `accessibilityActivate()` on the element that carries the item's label, but found no such element, so they observe no tap. A tap and the entries for accessibility need tests of the target's own, or a recording under an accessibility client.
 - The bar is read as the labels and image views below the window (the contents draw neither) and as the accessibility elements of the views; no tree snapshot is taken, and no pixel of the bar is sampled.
