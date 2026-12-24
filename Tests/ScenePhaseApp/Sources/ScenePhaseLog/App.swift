@@ -31,11 +31,28 @@ func logNotifications() {
             MainActor.assumeIsolated { record("notification \(label) \(states())") }
         }
     }
+    timeDeparture()
+}
+
+// The time from the resignation to the background, to half a second: the log is compared line for line.
+@MainActor
+func timeDeparture() {
+    _ = NotificationCenter.default.addObserver(forName: UIScene.willDeactivateNotification, object: nil, queue: nil) { _ in
+        MainActor.assumeIsolated { Departure.resigned = ProcessInfo.processInfo.systemUptime }
+    }
+    _ = NotificationCenter.default.addObserver(forName: UIScene.didEnterBackgroundNotification, object: nil, queue: nil) { _ in
+        MainActor.assumeIsolated {
+            guard let resigned = Departure.resigned else { return }
+            let seconds = ((ProcessInfo.processInfo.systemUptime - resigned) * 2).rounded() / 2
+            record("background after \(seconds) s")
+        }
+    }
 }
 
 @MainActor
 final class Departure {
     static var started = false
+    static var resigned: TimeInterval?
 
     // Opening the app's page in Settings leaves the app; the log ends some seconds later.
     static func start() {

@@ -215,10 +215,9 @@ configuration. These need further apps of Nashi's own:
   after the scene's own callbacks, as the recorded resignation of `UIKit/SceneLifecycle` does, and calls none of the
   delegate's transition methods (D1). Its `open` of the Settings URL calls the completion with true at the
   resignation, as the sceneless recording does, and goes on to the background 2 s later: `Tests/LaunchResignApp` was
-  still inactive after 1 s, and `Tests/ScenePhaseApp` was in the background within 3 s. Neither log carries a time,
-  so the 2 s is the target's choice inside those bounds. A further recorded app would settle it: after it opens the
-  Settings URL, it logs the time from `sceneWillDeactivate` to `sceneDidEnterBackground`, rounded coarsely (to 0.5 s),
-  because `tools/app-launch-log` compares lines exactly. No area probe can observe this.
+  still inactive after 1 s, and `Tests/ScenePhaseApp` was in the background within 3 s. The latter app now logs the time
+  from `sceneWillDeactivate` to `sceneDidEnterBackground`, rounded to 0.5 s; until it is recorded again, the 2 s is the
+  target's choice inside those bounds.
 - A delegate that has `applicationDidFinishLaunching(_:)` besides a launch method with options: the target calls it only
   when `application(_:didFinishLaunchingWithOptions:)` is missing, in an app with scenes too.
 - The return to the foreground, a memory warning and termination: the oracle's app-launch request has no way to cause
