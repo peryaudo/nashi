@@ -9,10 +9,12 @@ A private app is one of PRIVATE_APPS or one that apps/PINS.json of the root chec
 The lines the commit adds, and its message, are refused for
   - three or more consecutive lines that stand in a file of the clone in the same order;
   - a quoted text of 20 characters or more that stands in the clone;
-  - Japanese text of 6 characters or more that stands in the clone.
+  - Japanese text of 6 characters or more that stands in the clone, digits, Latin letters and
+    spaces in it included.
 Lines are compared without their outer white space. A line or text that a file on main holds does
 not count, and neither does an empty line. The output names files and line numbers, never a text.
 Exit 0: passes. 1: refused. 2: the check itself failed."""
+import bisect
 import json
 import os
 import re
@@ -24,11 +26,19 @@ PRIVATE_APPS = ("fizzlemo-ios",)
 MIN_LINES, MIN_QUOTED, MIN_JAPANESE = 3, 20, 6
 QUOTED = [re.compile(p) for p in (r'"((?:\\.|[^"\\])*)"', r"'((?:\\.|[^'\\])*)'", r"`([^`]*)`",
                                   "“([^“”]*)”", "‘([^‘’]*)’", "「([^「」]*)」", "『([^『』]*)』")]
+# Marks that open and close alike. An apostrophe or a stray mark shifts pairing from the left, so
+# each mark that no letter or digit precedes is also paired with the next that none follows.
+MARKS = [(re.compile(r"(?<![A-Za-z0-9_\\])" + mark), re.compile(r"(?<!\\)" + mark + r"(?![A-Za-z0-9_])"))
+         for mark in "\"'`"]
 LETTERS = "\u3041-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f"
-JAPANESE_RUN = re.compile("[%s\u3000-\u303f\uff01-\uff65]{%d,}" % (LETTERS, MIN_JAPANESE))
+# Japanese text with what prose mixes into it. Code's punctuation and comment markers end a text:
+# with them a comment of a few characters would pass for one of six.
+JAPANESE_RUN = re.compile("[ !%%&'()+,./0-9:?@A-Za-z~%s\\-\u3000-\u303f\uff01-\uff65]+" % LETTERS)
+COMMENT_MARKER = re.compile(r"//+|/\*|\*/")
 JAPANESE_LETTER = re.compile("[%s]" % LETTERS)
-# The bulk of main; it is searched only for what the rest of main does not already hold.
-BULK = "conformance"
+# main in the order it is searched: the product's code, which holds most ordinary lines, then the
+# rest, and its bulk last.
+STAGES = ([":(top)Sources"], [":(top,exclude)Sources", ":(top,exclude)conformance"], [":(top)conformance"])
 PATTERN_BYTES = 20000
 MESSAGE = "commit message"
 
@@ -131,12 +141,20 @@ def added_blocks(message_file):
 
 
 def quoted_texts(line):
-    return {m[1] for pattern in QUOTED for m in pattern.finditer(line) if len(m[1]) >= MIN_QUOTED}
+    found = {m[1] for pattern in QUOTED for m in pattern.finditer(line)}
+    for opener, closer in MARKS:
+        ends = [m.start() for m in closer.finditer(line)]
+        for m in opener.finditer(line):
+            after = bisect.bisect_left(ends, m.end())
+            if after < len(ends):
+                found.add(line[m.end():ends[after]])
+    return {text for text in found if len(text) >= MIN_QUOTED}
 
 
 def japanese_texts(line):
-    windows = (run[0][i:i + MIN_JAPANESE] for run in JAPANESE_RUN.finditer(line)
-               for i in range(len(run[0]) - MIN_JAPANESE + 1))
+    runs = (run[0].strip() for part in COMMENT_MARKER.split(line) for run in JAPANESE_RUN.finditer(part))
+    windows = (run[i:i + MIN_JAPANESE] for run in runs if JAPANESE_LETTER.search(run)
+               for i in range(len(run) - MIN_JAPANESE + 1))
     return {w for w in windows if JAPANESE_LETTER.search(w)}
 
 
@@ -173,14 +191,16 @@ def held_on_main(lines, texts, paths):
 
 def line_runs(lines, clone, positions, counting):
     """Indexes of the lines of one block that belong to a run standing in a clone file with at least
-    MIN_LINES lines that count."""
+    MIN_LINES lines that count. A run begins at a line that counts."""
     refused, open_runs = set(), {}
     for i, line in enumerate(lines):
-        following = {}
-        for file, at in positions.get(line, ()):
-            start, count = open_runs.get((file, at - 1), (i, 0))
-            count += line in counting
-            following[(file, at)] = (start, count)
+        counts = line in counting
+        following = {(file, at + 1): (start, count + counts) for (file, at), (start, count) in open_runs.items()
+                     if at + 1 < len(clone[file]) and clone[file][at + 1] == line}
+        if counts:
+            for place in positions[line]:
+                following.setdefault(place, (i, 1))
+        for start, count in following.values():
             if count >= MIN_LINES:
                 refused.update(range(start, i + 1))
         open_runs = following
@@ -222,20 +242,20 @@ def check(message_file):
     positions = {}
     for file, lines in enumerate(clone):
         for at, line in enumerate(lines):
-            if line in added or not line:
+            if line in added:
                 positions.setdefault(line, []).append((file, at))
     counting = {line for line in added if line in positions}
     whole = "\0".join(files)
     texts = {t for _, _, lines in blocks for line in lines for t in quoted_texts(line) | japanese_texts(line)
              if t in whole}
-    for paths in ([":(top,exclude)" + BULK], [":(top)" + BULK]):
+    for paths in STAGES:
         held_lines, held_texts = held_on_main(counting, texts, paths)
         counting -= held_lines
         texts -= held_texts
         found = refusals(blocks, clone, positions, counting, texts)
         if not found:
             break
-        # Only what a refusal would rest on is looked up in the rest of main.
+        # Only what a refusal would rest on is looked up further.
         refused = {(place, n) for (place, _), numbers in found.items() for n in numbers}
         rest = [line for place, first, lines in blocks for i, line in enumerate(lines) if (place, first + i) in refused]
         counting &= {line.strip() for line in rest}

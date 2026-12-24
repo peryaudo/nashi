@@ -27,7 +27,9 @@ let mountain = "山の上の灯台が光る"
 FIRST, SECOND, THIRD = APP.splitlines()[1:4]
 QUOTE = "paper lanterns drift"
 JAPANESE = "灯台が光る夜"
-NOTES = "灯台が光る夜に\n"
+MIXED = ("残り7灯です", "Lampの明かり", "灯りは 3 個")
+NOTES = "灯台が光る夜に\n" + "".join('"%s"\n' % text for text in MIXED)
+NOTES += "run()  // 丸い石\n"
 ON_MAIN = """shared first line of everyone
 shared second line of everyone
 shared third line of everyone
@@ -94,7 +96,7 @@ class CommitTests(unittest.TestCase):
         status, errors = self.commit(*args, **kwargs)
         self.assertNotEqual(status, 0)
         self.assertIn("private-text: %s: lines %s: %s\n" % (place, lines, reason), errors)
-        for text in (FIRST.strip(), SECOND.strip(), THIRD.strip(), QUOTE, JAPANESE[:6], "灯台"):
+        for text in (FIRST.strip(), SECOND.strip(), THIRD.strip(), QUOTE, JAPANESE[:6], "灯台", *MIXED):
             self.assertNotIn(text, errors)
 
     def test_ordinary_code_passes(self):
@@ -138,6 +140,18 @@ class CommitTests(unittest.TestCase):
                 self.assertRefused("Sources/q%d" % number, "2", "a quoted text of the app",
                                    "one\nsay %s%s%s\n" % (opening, QUOTE, closing), path="Sources/q%d" % number)
 
+    def test_a_mark_before_a_quoted_text_does_not_hide_it(self):
+        lines = ("the app's '%s'", "the lamps' glow: '%s'", "it's the '90s '%s'", 'a 5" lamp says "%s"',
+                 'one " mark, then "%s"', "one ` mark, then `%s`", "Tom's note `%s`")
+        for number, line in enumerate(lines):
+            with self.subTest(line):
+                self.assertRefused("Sources/m%d" % number, "1", "a quoted text of the app", line % QUOTE + "\n",
+                                   path="Sources/m%d" % number)
+
+    def test_a_mark_before_a_quoted_text_in_the_message_does_not_hide_it(self):
+        self.assertRefused("commit message", "4", "a quoted text of the app", "let a = 1\n",
+                           message=SUBJECT + "It copies the app's '%s'.\n" % QUOTE)
+
     def test_a_shorter_or_unquoted_text_passes(self):
         self.assertPasses('say "%s"\n' % QUOTE[1:])
         self.assertPasses("say %s\n" % QUOTE, path="Sources/unquoted.swift")
@@ -156,6 +170,16 @@ class CommitTests(unittest.TestCase):
     def test_japanese_in_the_message_is_refused(self):
         self.assertRefused("commit message", "4", "Japanese text of the app", "let a = 1\n",
                            message=SUBJECT + "Adds 灯台が光る夜.\n")
+
+    def test_japanese_mixed_with_digits_latin_letters_or_spaces_is_refused(self):
+        for number, text in enumerate(MIXED):
+            with self.subTest(text):
+                self.assertGreaterEqual(len(text), 6)
+                self.assertRefused("Sources/j%d" % number, "1", "Japanese text of the app", 'say("%s")\n' % text,
+                                   path="Sources/j%d" % number)
+
+    def test_code_before_a_short_comment_is_not_part_of_its_text(self):
+        self.assertPasses('stop()  // 丸い窓\n')
 
     def test_japanese_of_five_characters_passes(self):
         self.assertPasses("// %s。\n" % JAPANESE[:5])
