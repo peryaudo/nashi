@@ -10,6 +10,11 @@ internal import NashiRuntime
 @_silgen_name("_NashiFillGlyphOutlines")
 private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
 
+/// Whether the content is at the elevated interface level, as in a sheet.
+private enum ElevatedLevelKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
 /// Whether the view is in an item of a navigation bar under the dark style.
 internal enum DarkBarItemKey: EnvironmentKey {
     static let defaultValue = false
@@ -18,7 +23,20 @@ internal enum DarkBarItemKey: EnvironmentKey {
 extension EnvironmentValues {
     /// A dynamic color as it looks in this environment's color scheme.
     internal func resolved(_ color: UIColor) -> UIColor {
-        color.resolvedColor(with: UITraitCollection(userInterfaceStyle: colorScheme == .dark ? .dark : .light))
+        color.resolvedColor(with: colorTraits)
+    }
+
+    /// The traits that decide how a dynamic color looks here (docs/spec/UIKit/ElevatedLevel.md).
+    internal var colorTraits: UITraitCollection {
+        UITraitCollection { traits in
+            traits.userInterfaceStyle = colorScheme == .dark ? .dark : .light
+            traits.userInterfaceLevel = self[ElevatedLevelKey.self] ? .elevated : .base
+        }
+    }
+
+    // An entry is written only where the level differs from the one taken over.
+    internal mutating func take(level elevated: Bool) {
+        if self[ElevatedLevelKey.self] != elevated { self[ElevatedLevelKey.self] = elevated }
     }
 
     /// The color of content drawn in its own style over the environment's, else in the level its place gives.

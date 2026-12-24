@@ -1114,10 +1114,25 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // The nearest override above, else the device's appearance.
     internal var effectiveUserInterfaceStyle: UIUserInterfaceStyle {
         if ownUserInterfaceStyle != .unspecified { return ownUserInterfaceStyle }
+        if superview == nil, let coveredUserInterfaceStyle { return coveredUserInterfaceStyle }
         return inheritedUserInterfaceStyle
     }
-    // The style the app's methods last ran for, and the device's changes seen by then.
+    // A presenter that a full-screen cover takes out of the window keeps its style
+    // (docs/spec/UIKit/ElevatedLevel.md).
+    private var coveredUserInterfaceStyle: UIUserInterfaceStyle?
+    internal func removeAsCovered() {
+        coveredUserInterfaceStyle = effectiveUserInterfaceStyle
+        removeFromSuperview()
+    }
+    // docs/spec/UIKit/ElevatedLevel.md: a presented controller and a sheet's card are elevated, and
+    // what lies below them in the hierarchy with them.
+    internal var isElevated: Bool { owningController?.isPresentedElevated == true || superview?.isElevated == true }
+    // The style and level the app's methods last ran for, and the device's changes seen by then.
     private var appliedUserInterfaceStyle = DeviceAppearance.style
+    private var appliedElevation = false
+    private var hasUnappliedTraits: Bool {
+        effectiveUserInterfaceStyle != appliedUserInterfaceStyle || isElevated != appliedElevation
+    }
     private var seenAppearanceChanges = DeviceAppearance.changes
     // A window has no `window` of its own here.
     private var takesStyleCalls: Bool { window != nil || self is UIWindow }
@@ -1126,7 +1141,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private func refreshStyle(from previous: UIUserInterfaceStyle) {
         let style = effectiveUserInterfaceStyle
         if style != previous || seenAppearanceChanges != DeviceAppearance.changes
-            || takesStyleCalls && style != appliedUserInterfaceStyle {
+            || takesStyleCalls && hasUnappliedTraits {
             userInterfaceStyleDidChange()
         } else if takesStyleCalls {
             for child in subviews { child.refreshStyle(from: child.effectiveUserInterfaceStyle) }
@@ -1137,6 +1152,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         // The device's traits, with the one content size setting (docs/spec/UIKit/UIFontMetrics.md U7).
         var values = TraitValues.device
         values.userInterfaceStyle = effectiveUserInterfaceStyle
+        values.userInterfaceLevel = isElevated ? .elevated : .base
         InterfaceGeometry.apply(&values)
         return UITraitCollection(values: values)
     }
@@ -1153,8 +1169,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private func redrawForStyle() {
         let style = effectiveUserInterfaceStyle
         // Outside a window the change stays pending.
-        guard takesStyleCalls, style != appliedUserInterfaceStyle else { return }
+        guard takesStyleCalls, hasUnappliedTraits else { return }
         appliedUserInterfaceStyle = style
+        appliedElevation = isElevated
         if nashiDrawsContent {
             layer.setNeedsDisplay()
             UIView.scheduleDrawing()
@@ -1626,6 +1643,7 @@ open class UIWindow: UIView {
         get { controller }
         set {
             guard controller !== newValue else { return }
+            newValue?.leavePresentationLevel()
             InterfaceGeometry.window(self, willTake: newValue)
             let previous = presentedController
             // Q17: replacing the root during its initial superview attachment
@@ -2250,6 +2268,10 @@ open class UIWindow: UIView {
 internal final class WindowPresentationView: UIView {
     // docs/spec/SwiftUI/Sheet.md, "Drawing": none of these is a layer value of the tree.
     internal var dimsBehindSheet = false { didSet { updateDimming() } }
+    // Whether what this dims is itself a sheet.
+    internal var coversSheet = false { didSet { updateDimming() } }
+    internal var isSheetCard = false
+    internal override var isElevated: Bool { isSheetCard || super.isElevated }
     internal func cutSheetCorners() {
         layer.nashiCornerCut = Self.smoothCut(radius: 38, atBottom: false)
         layer.nashiScreenCornerCut = Self.smoothCut(radius: 62, atBottom: true)
@@ -2272,7 +2294,10 @@ internal final class WindowPresentationView: UIView {
         updateDimming()
     }
     private func updateDimming() {
-        layer.nashiBackdropAlpha = dimsBehindSheet ? effectiveUserInterfaceStyle == .dark ? 0.48 : 0.2 : 0
+        let dark = effectiveUserInterfaceStyle == .dark
+        // docs/spec/UIKit/ElevatedLevel.md, "Dimming".
+        let alpha: CGFloat = coversSheet ? dark ? 0.286 : 0.12 : dark ? 0.48 : 0.2
+        layer.nashiBackdropAlpha = dimsBehindSheet ? alpha : 0
     }
 }
 
@@ -2281,7 +2306,12 @@ private final class WindowResponder: UIResponder {
     override var next: UIResponder? { UIApplication.shared }
 }
 
-// Nashi-owned Swift ABI entry points for SwiftUI's color scheme.
+// Nashi-owned Swift ABI entry points for SwiftUI's color scheme and interface level.
+@_silgen_name("_NashiIsElevated")
+@usableFromInline
+@MainActor
+internal func nashiIsElevated(_ view: UIView) -> Bool { view.isElevated }
+
 @_silgen_name("_NashiHasDarkStyle")
 @usableFromInline
 @MainActor

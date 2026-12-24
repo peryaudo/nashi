@@ -74,16 +74,18 @@ internal enum InterfaceGeometry {
     // What a sheet over a compact height is told it turns to, though it fills the window.
     private static let compactSheetTransitionSize = CGSize(width: 414, height: 394)
 
-    static func sheetFrame(in window: UIWindow) -> CGRect {
+    // A sheet over a sheet starts 10 points lower (docs/spec/UIKit/ElevatedLevel.md).
+    static func sheetFrame(in window: UIWindow, overSheet: Bool) -> CGRect {
         var frame = window.bounds
         if orientation.isLandscape { return frame }
-        frame.origin.y += window.safeAreaInsets.top
-        frame.size.height -= window.safeAreaInsets.top
+        let top = window.safeAreaInsets.top + (overSheet ? 10 : 0)
+        frame.origin.y += top
+        frame.size.height -= top
         return frame
     }
 
     static func presentedSize(_ presented: UIViewController, for size: CGSize) -> CGSize {
-        guard presented.modalPresentationStyle != .fullScreen else { return size }
+        guard !presented.coversPresenter else { return size }
         return size.width > size.height ? compactSheetTransitionSize
             : CGSize(width: size.width, height: size.height - exclusion(for: .portrait).top)
     }
@@ -119,7 +121,7 @@ internal enum InterfaceGeometry {
         var deciding = window.rootViewController
         var next = deciding?.presentedViewController
         while let presented = next {
-            if presented.modalPresentationStyle == .fullScreen && !presented.isBeingDismissed { deciding = presented }
+            if presented.coversPresenter && !presented.isBeingDismissed { deciding = presented }
             next = presented.presentedViewController
         }
         return deciding
@@ -263,7 +265,7 @@ internal enum InterfaceGeometry {
             }
             if let card = wrapper.subviews.first as? WindowPresentationView {
                 wrapper.frame = window.bounds
-                card.frame = sheetFrame(in: window)
+                card.frame = sheetFrame(in: window, overSheet: wrapper.coversSheet)
                 var container: UIView = card
                 while let inner = container.subviews.first {
                     inner.frame = container.bounds
@@ -271,7 +273,7 @@ internal enum InterfaceGeometry {
                     container = inner
                 }
             } else {
-                wrapper.frame = sheetFrame(in: window)
+                wrapper.frame = sheetFrame(in: window, overSheet: wrapper.coversSheet)
                 wrapper.subviews.first?.frame = wrapper.bounds
             }
             wrapper.refreshSafeArea()

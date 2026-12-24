@@ -248,7 +248,7 @@ private struct SymbolBox {
     private func fill(_ parent: UIView, with item: TabBarItem, center: CGFloat, origin: CGFloat, color: UIColor,
                       environment: EnvironmentValues, scale: CGFloat) {
         func pixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
-        let traits = UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)
+        let traits = environment.colorTraits
         let resolved = color.resolvedColor(with: traits)
         if let name = item.symbol {
             let box = SymbolBox(name)

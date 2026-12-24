@@ -76,7 +76,7 @@ and is dimmed for every style. `UIView.tintAdjustmentMode` stays unimplemented.
 
 - `UIModalPresentationStyle` is a structure with constants on the target (memo, "Declarations"), so a `switch` that lists every case
   without a `default` does not compile there.
-- The presentation styles `currentContext`, `overCurrentContext`, `popover` and `custom`, and the search for a presentation context.
+- The presentation styles `popover` and `custom`, `currentContext` and `overCurrentContext` from a presented controller, and the search for a presentation context.
 - `presentationController`, `activePresentationController`, `sheetPresentationController`, `popoverPresentationController` and the
   adaptive delegate.
 - The private views around a sheet are a gap (S1 of the memo, `sheet_structure`). The oracle records a sheet wrapper with a

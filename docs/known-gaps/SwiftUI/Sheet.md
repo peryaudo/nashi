@@ -14,7 +14,8 @@ Detents, the drag indicator, interactive dismissal, the item form and the covers
 - Interactive dismissal: dismissing by a swipe down, with the write of `false` that SwiftUI then makes to the binding, and `interactiveDismissDisabled(_:)`. No probe can deliver a touch in the oracle's host
   app ([TouchEvents](../../spec/UIKit/TouchEvents.md)).
 - `sheet(item:onDismiss:content:)`.
-- Full-screen covers: `fullScreenCover(isPresented:onDismiss:content:)` and `fullScreenCover(item:onDismiss:content:)`.
+- Full-screen covers: `fullScreenCover(item:onDismiss:content:)`. `fullScreenCover(isPresented:onDismiss:content:)` is declared for the levels of
+  [UIKit/ElevatedLevel](../../spec/UIKit/ElevatedLevel.md); its dismissal and callbacks are not checked.
 
 ## Not named by the goal
 
@@ -25,7 +26,8 @@ Detents, the drag indicator, interactive dismissal, the item form and the covers
 - Look: `presentationCornerRadius(_:)`, `presentationBackground(_:)`, `presentationBackground(alignment:content:)`, `presentationBackgroundInteraction(_:)` and its type, and the visionOS breakthrough
   effect. The sheet's shadow and a scaling of the presenter (R3 of the memo) are not drawn, because no recording shows them.
 - Dismissing from inside: `EnvironmentValues.dismiss` with `DismissAction`, `EnvironmentValues.isPresented`, and the deprecated `presentationMode`.
-- Several presentations at once: two `sheet` modifiers on one view, a sheet presented from inside a sheet, and a sheet set to show while another presentation is running.
+- Several presentations at once: two `sheet` modifiers on one view, and a sheet set to show while another presentation is running. Of a sheet presented from inside a sheet
+  only the level, the frame and the drawing are checked ([UIKit/ElevatedLevel](../../spec/UIKit/ElevatedLevel.md)).
 - The frames during the animations of presentation and dismissal.
 
 The entries of the types named here that exist are under `SwiftUI/<Type>`, which are not target areas. What is missing stays so until these areas are queued.
@@ -70,4 +72,3 @@ target does so for a view that stores `@State`; a view that stores only other dy
 
 - The former `navigation_bar_content` probe was quarantined because three oracle runs disagreed. The earlier oracle result records disagreement without individual run records, so it does not identify which fields varied. `tools/conform --discard` removed the quarantined source and its quarantine line. The replacement `navigation_bar_geometry` has a stable oracle golden for the toolbar-only geometry and settled presentation and dismissal state. The oracle answers are in the memo. The subsequent `make conform FILTER=SwiftUI/Sheet` reported 12/12 PASS, including the replacement, with no quarantined sheet probe.
 - Under an accessibility client, not verified against the oracle: `EnvironmentValues.accessibilityEnabled` in a sheet presented at launch, in several hosting controllers, in a new `EnvironmentValues()`, and when a client attaches or leaves later.
-- Review finding open, not verified against the oracle: `Sources/UIKit/UIViewController.swift`:258: Default background of a sheet in the dark style (a sheet whose content draws no background of its own): the target draws systemBackground resolved dark, black.

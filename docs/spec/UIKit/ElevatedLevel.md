@@ -37,19 +37,29 @@ The golden of `UIKit/UITraitCollection/resolved_system_colors_contrast_and_level
 
 So this area adds no probe for the color components.
 
-## Unspecified
+## Oracle answers
 
-Each item names the public probes whose records tell the answers apart. Raw values of the level: unspecified -1, base 0, elevated 1.
+Each answer names the public probes that show it. They answer the questions this memo first left open.
 
-| Item | Question | Probes |
+| Item | Answer | Probes |
 |---|---|---|
-| U1 | Which styles give the presented controller, its view and subviews the elevated level, and whether presenter and window keep theirs | `page_sheet_levels`, `form_sheet_levels`, `automatic_style_levels`, `full_screen_levels`, `over_full_screen_levels`, `current_context_levels`, `over_current_context_levels` |
-| U2 | Whether `viewDidLoad`, `viewWillAppear`, `layoutSubviews` and `draw(_:)` see the same level in the receiver's traits and in `UITraitCollection.current` | the same probes, record `...Callbacks` |
-| U3 | The levels in a chain of two presentations, and after the top one is dismissed | `sheet_over_sheet_levels`, `full_screen_over_sheet_levels`, `sheet_over_full_screen_levels` |
-| U4 | The level of a child and of a view added after the sheet appeared, at once and after layout | `child_and_late_view_in_sheet` |
-| U5 | How far a level written with `traitOverrides` reaches, into a presentation too | `override_base_on_presented`, `override_elevated_on_window`, `override_elevated_on_root` |
-| U6 | What a presented view draws with a system background, a grouped one, or none set, and what the dimmed presenter shows just above a sheet | `drawn_page_sheet_*`, `drawn_full_screen_*`, `drawn_stacked_sheets_*` |
-| U7 | The same for SwiftUI sheets and covers, alone and over a sheet | `swiftui_sheet_*`, `swiftui_cover_*`, `swiftui_sheet_over_sheet_*`, `swiftui_cover_over_sheet_*` |
+| U1 | `pageSheet`, `formSheet`, `automatic`, `currentContext` and `overCurrentContext` give the presented controller, its view and subviews the elevated level; `fullScreen` and `overFullScreen` leave them at base. Presenter and window keep theirs. A dismissed controller and what is still below its view keep the level it had | `page_sheet_levels`, `form_sheet_levels`, `automatic_style_levels`, `full_screen_levels`, `over_full_screen_levels`, `current_context_levels`, `over_current_context_levels` |
+| U2 | `viewDidLoad` and `viewWillAppear` read the presentation's level in the receiver's traits, while `UITraitCollection.current` still holds what the caller set; `layoutSubviews` and `draw(_:)` read it in both | the same probes, record `...Callbacks` |
+| U3 | A sheet over a sheet is elevated, as is the lower one. A full-screen cover over a sheet is at base: the level is not inherited from the presenter. The presenter it takes out of the window keeps its level and its dark style | `sheet_over_sheet_levels`, `full_screen_over_sheet_levels`, `sheet_over_full_screen_levels` |
+| U4 | A child and a view added later are elevated at once. A detached one reads base, as does a view moved to the presenter | `child_and_late_view_in_sheet` |
+| U5 | `.base` on a presented controller does not reach what it presents next; `.elevated` on the window reaches every presentation; on the root it does not reach a full-screen presentation, and a later page sheet is elevated by itself. Not implemented (`docs/known-gaps/UIKit/ElevatedLevel.md`) | `override_base_on_presented`, `override_elevated_on_window`, `override_elevated_on_root` |
+| U6 | A sheet with no background set draws `systemBackground` at the elevated level; a full-screen cover with none set draws nothing | `drawn_page_sheet_*`, `drawn_full_screen_*`, `drawn_stacked_sheets_*` |
+| U7 | SwiftUI sheets are elevated and covers are not, alone and over a sheet, and the content resolves its colors so | `swiftui_sheet_*`, `swiftui_cover_*`, `swiftui_sheet_over_sheet_*`, `swiftui_cover_over_sheet_*` |
+
+## Dimming
+
+Above a page sheet the presenter is dimmed by 0.2 of black in the light style and 0.48 in the dark one (`drawn_page_sheet_*`). A sheet over a sheet starts 10 points lower, at 72, and dims the lower one by 0.12 in the light
+style and by 0.286 in the dark one (`drawn_stacked_sheets_*`, `swiftui_sheet_over_sheet_*`).
+
+## In the target
+
+- The level is that of the nearest presented controller's view or sheet at or above a view, else base. A controller that becomes a window's root or another's child drops the level of an earlier presentation; no probe asks what iOS does there.
+- `currentContext` and `overCurrentContext` are presented from the window's root alone, where the root is the context whatever `definesPresentationContext` holds: they then cover as `fullScreen` and `overFullScreen` do. From a presented controller they trap.
 
 ## How to observe
 
@@ -63,3 +73,8 @@ Each item names the public probes whose records tell the answers apart. Raw valu
 ## Not covered
 
 Popovers, alerts, interactive dismissal, landscape and iPad, and the high-contrast style in a presentation have no probe in this area.
+
+## Not probed
+
+- A third sheet over two, and a sheet over a full-screen cover as drawn: the target places and dims a third sheet as the second, and a sheet over a cover as a first one. A recording of the picture of each would settle it.
+- What the lower sheet itself does while another lies over it (its frame and size): the probes sample one point of it above the upper sheet.

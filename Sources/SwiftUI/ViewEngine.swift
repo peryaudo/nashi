@@ -280,6 +280,7 @@ internal struct SafeArea {
         if var environment = inheritedEnvironment {
             environment.servesAccessibilityClient = nashiAccessibilityClientArrived()
             environment.holdsAccessibilityWrites = nashiAccessibilityClientArrived() && holdsAccessibilityWrites
+            if let host { environment.take(level: nashiIsElevated(host)) }
             environmentActions.supply(&environment, engine: self)
             return environment
         }
@@ -287,6 +288,7 @@ internal struct SafeArea {
         environment.servesAccessibilityClient = nashiAccessibilityClientArrived()
         environment.holdsAccessibilityWrites = nashiAccessibilityClientArrived() && holdsAccessibilityWrites
         if let host, nashiHasDarkStyle(host) { environment.colorScheme = .dark }
+        if let host { environment.take(level: nashiIsElevated(host)) }
         if mounted || host?.window != nil { environment.locale = .current }
         environmentActions.supply(&environment, engine: self)
         return environment
@@ -690,7 +692,7 @@ internal struct SafeArea {
         let size = CGSize(width: 7, height: 12)
         let scale = UIScreen.main.scale
         let rightToLeft = environment.layoutDirection == .rightToLeft
-        let traits = UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)
+        let traits = environment.colorTraits
         let color = UIColor.tertiaryLabel.resolvedColor(with: traits).cgColor
         let mark = SystemIcon.image(named: "chevron.right", weight: .regular, size: size,
                                     fitting: CGRect(origin: .zero, size: size),
@@ -946,6 +948,10 @@ private func nashiAccessibilityClientArrived() -> Bool
 @_silgen_name("_NashiKeepDirection")
 @MainActor
 private func nashiKeepDirection(_ view: UIView)
+
+@_silgen_name("_NashiIsElevated")
+@MainActor
+private func nashiIsElevated(_ view: UIView) -> Bool
 
 @_silgen_name("_NashiHasDarkStyle")
 @MainActor

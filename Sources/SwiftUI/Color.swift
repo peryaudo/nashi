@@ -225,7 +225,7 @@ extension Color {
     public func headroom(_ headroom: Double?) -> Color { nashiUnimplemented("Color.headroom(_:)") }
 
     public func resolve(in environment: EnvironmentValues) -> Color.Resolved {
-        resolved(for: UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light))
+        resolved(for: environment.colorTraits)
     }
 
     public var description: String {

@@ -150,6 +150,12 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open func show(_ vc: UIViewController, sender: Any?) { nashiUnimplemented("UIViewController.show(_:sender:)") }
     open func showDetailViewController(_ vc: UIViewController, sender: Any?) { nashiUnimplemented("UIViewController.showDetailViewController(_:sender:)") }
     fileprivate var usesHostingSheetContainer = false
+    // Set by a presentation and kept after it ends (docs/spec/UIKit/ElevatedLevel.md).
+    internal private(set) var isPresentedElevated = false {
+        didSet { if isPresentedElevated != oldValue { viewIfLoaded?.userInterfaceStyleDidChange() } }
+    }
+    internal func leavePresentationLevel() { isPresentedElevated = false }
+    internal var coversPresenter: Bool { modalPresentationStyle == .fullScreen || modalPresentationStyle == .currentContext }
     private weak var presentationWindow: UIWindow?
     private weak var presentationRoot: UIViewController?
     private var modalContainer: UIView?
@@ -178,13 +184,20 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         let root = window.rootViewController
         let style = target.modalPresentationStyle
         let isSheet = style == .formSheet || style == .pageSheet
-        guard isSheet || style == .fullScreen || style == .overFullScreen else {
+        // With no context below the root, the current context is the root's (ElevatedLevel.md).
+        let inContext = (style == .currentContext || style == .overCurrentContext) && self === root
+        guard isSheet || inContext || style == .fullScreen || style == .overFullScreen else {
             nashiUnimplemented("UIViewController.present(_:animated:completion:)")
         }
+        let previousElevation = target.isPresentedElevated
+        target.isPresentedElevated = style != .fullScreen && style != .overFullScreen
         if !isSheet { target.loadViewIfNeeded() }
         // Loading can run client code that takes the presentation slot or changes the hierarchy.
         guard presented == nil, target.presenter == nil, target.parent == nil, parent == nil,
-              viewIfLoaded?.window === window, window.rootViewController === root else { return }
+              viewIfLoaded?.window === window, window.rootViewController === root else {
+            if target.presenter == nil { target.isPresentedElevated = previousElevation }
+            return
+        }
         presented = target
         target.presenter = self
         target.presentationWindow = window
@@ -226,7 +239,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     return false
                 }
                 guard current() else { return }
-                let full = target.modalPresentationStyle == .fullScreen
+                let full = target.coversPresenter
                 if self.viewIfLoaded?.window !== window {
                     // P24: detaching the presenter does not cancel a queued presentation
                     // while its original presentation destination remains in the window.
@@ -252,7 +265,8 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     target.forwardWillAppear(flag, whileCurrent: current)
                     guard current() else { return }
                 }
-                let frame = isSheet ? InterfaceGeometry.sheetFrame(in: window) : window.bounds
+                let overSheet = isSheet && (self.modalContainer as? WindowPresentationView)?.dimsBehindSheet == true
+                let frame = isSheet ? InterfaceGeometry.sheetFrame(in: window, overSheet: overSheet) : window.bounds
                 let hostingSheet = isSheet && target.usesHostingSheetContainer
                 let wrapper = WindowPresentationView(frame: hostingSheet ? window.bounds : frame)
                 target.modalContainer = wrapper
@@ -260,7 +274,6 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                 let destination: UIView
                 if hostingSheet {
                     let container = WindowPresentationView(frame: frame)
-                    container.backgroundColor = .systemBackground
                     wrapper.addSubview(container)
                     card = container
                     let outer = UIView(frame: container.bounds)
@@ -270,6 +283,10 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     destination = inner
                 } else {
                     destination = wrapper
+                }
+                if isSheet {
+                    card.isSheetCard = true
+                    card.backgroundColor = .systemBackground
                 }
                 target.view.frame = destination.bounds
                 guard current() else { return }
@@ -287,6 +304,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                 window.addSubview(wrapper)
                 guard current() else { return }
                 if isSheet {
+                    wrapper.coversSheet = overSheet
                     wrapper.dimsBehindSheet = true
                     card.cutSheetCorners()
                 }
@@ -313,7 +331,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                         target.forwardLayoutAppearance(flag, whileCurrent: current)
                     }
                     guard current() else { return }
-                    if full { self.view.removeFromSuperview() }
+                    if full { self.view.removeAsCovered() }
                     guard current() else { return }
                     target.forwardDidAppear(flag, whileCurrent: current)
                     guard current() else { return }
@@ -342,7 +360,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         target.dismissing = true
         let wasAppeared = target.appeared
         if wasAppeared { target.forwardWillDisappear(false) }
-        if target.modalPresentationStyle == .fullScreen, !appeared, let destination = previousSuperview {
+        if target.coversPresenter, !appeared, let destination = previousSuperview {
             forwardWillAppear(false)
             destination.addSubview(view)
             forwardIsAppearing(false)
@@ -420,7 +438,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                 controller.forwardWillDisappear(flag)
                 disappearing.append(controller)
             }
-            if controller.modalPresentationStyle == .fullScreen, let presenter = controller.presenter, !presenter.appeared,
+            if controller.coversPresenter, let presenter = controller.presenter, !presenter.appeared,
                let window = controller.presentationWindow, window.rootViewController === controller.presentationRoot,
                let destination = presenter.previousSuperview, destination === window || destination.window === window {
                 presenter.forwardWillAppear(flag)
@@ -505,6 +523,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
             childController.removeFromParent()
         }
         contained.append(childController)
+        childController.leavePresentationLevel()
         childController.container = self
         childController.awaitingMove = true
         childController.willMove(toParent: self)

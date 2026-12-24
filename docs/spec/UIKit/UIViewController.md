@@ -885,7 +885,7 @@ the oracle records and what the target gives for the probes that exist.
   on a return to identity.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
-- `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate
+- `currentContext` and `overCurrentContext` from a presented controller or with a defined context (from the root: `UIKit/ElevatedLevel`), and `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate
   that supplies a presentation controller.
 - Adaptation through a presentation controller's delegate.
 

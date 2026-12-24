@@ -4657,6 +4657,74 @@ precondition(germanSize.width > englishSize.width)
             finally:
                 os.kill(pid, signal.SIGKILL)
 
+    def test_presented_content_in_the_picture_of_a_session(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-elevated-picture-") as scratch:
+            executable = Path(scratch) / "elevated-picture"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "ElevatedLevelPicture.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            fonts = dict(os.environ,
+                         NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                         NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(screen, *args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch,
+                                        env=dict(fonts, NASHI_TEST_SCREEN=screen),
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def close(color, expected):
+                return all(abs(a - b) <= 2 for a, b in zip(color, expected))
+
+            command("sheet", "install", "elevated-picture", executable)
+            # The screen, whether it has a title, the presented view's top and the box's, and in the light and
+            # the dark style the background, the box and what shows just above the presented view.
+            cases = (
+                ("controller", False, 62, 162, ((255, 255, 255), (242, 242, 247), (204, 204, 204)),
+                 ((28, 28, 30), (44, 44, 46), (0, 0, 0))),
+                ("sheet", True, 62, 411, ((255, 255, 255), (242, 242, 247), (204, 204, 204)),
+                 ((28, 28, 30), (44, 44, 46), (0, 0, 0))),
+                ("stack", True, 72, 416, ((255, 255, 255), (242, 242, 247), (224, 224, 224)),
+                 ((28, 28, 30), (44, 44, 46), (20, 20, 21))),
+                ("cover", True, 0, 411, ((255, 255, 255), (242, 242, 247), None),
+                 ((0, 0, 0), (28, 28, 30), None)))
+            for screen, titled, top, box_top, light, dark in cases:
+                for style, (background, box, above), ink in (("light", light, (0, 0, 0)),
+                                                             ("dark", dark, (255, 255, 255))):
+                    with self.subTest(screen=screen, style=style):
+                        session = command(screen, "run", "elevated-picture", "--appearance", style).strip()
+                        pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+                        try:
+                            time.sleep(2)
+                            image = Path(scratch) / f"{screen}-{style}.png"
+                            command(screen, "screenshot", "-o", str(image))
+                        finally:
+                            os.kill(pid, signal.SIGKILL)
+                        pixel = png_pixels(image.read_bytes())
+
+                        def check(x, y, expected, part):
+                            self.assertTrue(close(pixel(x * 3, y * 3), expected), (part, pixel(x * 3, y * 3)))
+
+                        # The box is 200 by 60 points.
+                        for x, y in ((103, box_top + 1), (299, box_top + 58)):
+                            check(x, y, box, "box")
+                        check(201, box_top - 3, background, "above the box")
+                        check(98, box_top + 30, background, "beside the box")
+                        check(20, 700, background, "background")
+                        check(120, top + 20, background, "top of the presented view")
+                        if above:
+                            check(201, top - 3, above, "above the presented view")
+                        if titled:
+                            inked = sum(close(pixel(column, row), ink)
+                                        for row in range((box_top + 60) * 3, (box_top + 82) * 3)
+                                        for column in range(101 * 3, 301 * 3))
+                            self.assertGreater(inked, 8, "title")
+
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:
             executable = Path(scratch) / "shape-drawing"
