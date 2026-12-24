@@ -156,7 +156,9 @@ No Apple behavior is defined by these; they are the way PROMPT.md §8 injects a 
   when authorized.
 - A request whose identifier equals a pending one replaces it and goes to the end of the pending list. A delivered
   one of the same identifier is replaced when the new one is listed. A request with an empty identifier is not kept.
-  A calendar trigger with no next date is not kept, and `add` reports no error.
+  A non-repeating calendar trigger with no next
+  date is not kept, and `add` reports no error. For a repeating one the target follows the golden of
+  `add_past_repeating_calendar_date` (Q-A3): a request listed there stays pending and is never delivered.
 - Pending requests and delivered notifications do not outlast the app's process (Nashi's choice).
 - A request with an interval of 0 or less, or a repeating one under 60, traps with the initializer's name (Q-T1,
   "Ended the process"). A NaN interval traps as well; an infinite one is accepted and never fires.
@@ -203,7 +205,8 @@ Each cites its public probe; the recordings are of an authorized app (below).
   Nanoseconds are kept, and a missing calendar or zone is the current one (`calendar_nanosecond_field`,
   `calendar_without_calendar_or_zone`, `calendar_zone_without_calendar`).
 - Q-A1 to Q-A3: `add` reports no error; the pending list is in the order of adding (`add_future_request`,
-  `pending_order`, `pending_same_identifier`); an empty identifier and a past calendar date are not listed
+  `pending_order`, `pending_same_identifier`); an empty identifier and a past
+  calendar date of a non-repeating trigger are not listed
   (`pending_empty_identifier`, `add_past_calendar_date`). The pending handler runs off the main thread
   (`pending_handler_thread_and_timing`).
 - Q-D1 to Q-D5: `willPresent` runs on the main thread after the request has left the pending list
@@ -260,7 +263,8 @@ Center, in an app without authorization:
 - Q-A2. Pending list after adding several (order: by adding, by due time, or neither), after adding the same identifier
   again (count, content, position), after removing one, an unknown one, and all; an empty identifier; the class of the
   returned content and trigger. Both forms, their threads, and whether the completion form returns before its handler.
-- Q-A3. A calendar trigger wholly in the past: an error from `add`, or success, and whether it is then pending.
+- Q-A3. A calendar trigger wholly in the past, repeating or not: an error from `add`, or success, and whether it is then
+  pending or delivered.
 - Q-D1. With a delegate and nil trigger, and with a 1 second trigger (bounded wait): whether `willPresent` is called at
   all without authorization; if so the thread, the request's identifier, content and trigger, `date` relative to the add,
   and whether the request is still pending during the call.
@@ -308,7 +312,7 @@ from these answers have no source. The status is state of the host (R67), so the
 
 ## Probe coverage
 
-The area has 76 public probes, 13 of them compile probes. `delivered_replacement_by_identifier` asks the replacement
+The area has 77 public probes, 13 of them compile probes. `delivered_replacement_by_identifier` asks the replacement
 half of Q-D3. The place of a replaced entry in a list of two is not asked: the three runs of the
 probe that recorded it did not agree. The holdout covers content defaults, stored texts and `userInfo`,
 copies, equality, sound names and identifier constants, presentation option arithmetic, interval and calendar triggers,
