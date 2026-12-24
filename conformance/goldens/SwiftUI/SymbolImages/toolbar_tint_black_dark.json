@@ -10,24 +10,9 @@
       "key": "middleColor",
       "kind": "sample",
       "value": [0.0, 0.0, 0.0, 1.0]
-    },
-    {
-      "key": "itemGround",
-      "kind": "sample",
-      "value": [0.0, 0.0, 0.0, 1.0]
-    },
-    {
-      "key": "itemHasInk",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "itemColor",
-      "kind": "sample",
-      "value": [0.219608, 0.219608, 0.219608, 1.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4ca915362c360e05a2e2276f1b51c2383b2a88676f9bd42ed922ef7e177cd2eb"
+  "source_sha256": "3befaa6d32f13f408825f72640a60b436621cb417fad25981047f42a19f25559"
 }
