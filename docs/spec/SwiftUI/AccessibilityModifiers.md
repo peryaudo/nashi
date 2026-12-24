@@ -152,7 +152,8 @@ hints and identifiers, which a tree does not.
 - **Groups.** A modifier on a stack reaches each element in it (page 5). The outer of two writes wins, and an empty
   string stays empty (page 8). Colors and shapes among what a modifier reaches add no element of their own: beside a
   text or button they join it and widen its frame to the union (background, overlay, stack), and several shapes alone
-  are one element over their union (page 29).
+  are one element over their union. A shape behind several texts leaves them their own frames. Under `combine` the
+  shape adds nothing but widens the frame (page 29).
 - **Traits.** The bit each constant adds: `allowsDirectInteraction` 8192, `causesPageTurn` 16384, `isButton` 1,
   `isHeader` 65536, `isImage` 4, `isKeyboardKey` 32, `isLink` 2, `isModal` none, `isSearchField` 1024, `isSelected` 8,
   `isStaticText` 64, `isSummaryElement` 128, `isToggle` 2^53, `playsSound` 16, `startsMediaSession` 2048,
@@ -189,8 +190,9 @@ hints and identifiers, which a tree does not.
   (page 30). A `NavigationLink` outside a stack is a disabled button (page 26). The target has no hosting view for the
   content: its elements follow the others on the outer view, each set filtered for modals apart. The navigation bar's
   list of its title is UIKit's and is not on the target.
-- **Picker and ProgressView.** A label written on a segmented `Picker` or a `ProgressView` reaches neither the segments
-  nor the indicator's view (page 30). What the hosting view lists for them is hidden there by a modal element.
+- **Picker and ProgressView.** The hosting view lists a `ProgressView()` with value `"1"` and `updatesFrequently`,
+  modified or not, and a segmented `Picker` that has a written label with that label, no trait and the control's frame
+  in the layout. Neither label reaches the segments or the indicator's view (pages 29, 30).
 
 The target lists these elements only on a hosting view whose content has one of the modifiers; every other SwiftUI
 screen lists none, as before. `Tests/NashiBuildTests/test_accessibility_modifiers.py` drives pages 2 and 4 to 30 of the
@@ -200,16 +202,19 @@ enabled again, which loses bit 256.
 ## Not probed
 
 Each case below ends the process under a client on the target, except as said. Page 29 of the app asks the oracle for
-the first three; the target leaves them out until they are recorded.
+the first two; the target leaves them out until they are recorded.
 
-- What the hosting view lists for a `Picker` or `ProgressView`: content that holds one, with a modifier other than
+- What the hosting view lists for a segmented `Picker` without a written label, in content with a modifier other than
   `accessibilityIdentifier` or `accessibilityHint` and no modal element listed. With only those two the hosting view
   lists nothing, as it does without them.
+- The same for a disabled `ProgressView`.
+- A trait, value or element behavior reaching a `Picker`, and `combine` of a `Picker` or `ProgressView`.
 - `accessibilityElement(children:)` around a color or shape beside other content.
-- A modifier reaching a color or shape beside two or more other elements, or beside an image, toggle or slider, or an
-  empty text beside other content.
+- A modifier reaching a color or shape beside two or more other elements that it does not cover, or beside an image,
+  toggle, slider, picker or indicator, or an empty text beside other content.
 - Any modifier other than those two that reaches a `List`, `NavigationStack` or `NavigationView`.
-- A list row of several elements other than texts, of an image or shape, or a section header of other than texts.
+- A list row of several elements other than texts, of an image, shape, indicator or picker, or a section header of
+  other than texts.
 - A button labelled by a control. An image or shape in a toggle's label is not probed: it adds no label.
 - `combine` of a written trait other than `isHeader` on content beside a control, or of a header and a slider. A
   disabled control inside `combine` without such a header keeps bit 256.

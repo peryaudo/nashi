@@ -572,6 +572,7 @@ private func page(_ number: Int) -> AnyView {
             }
             .accessibilityHidden(false)
             Text("y9").accessibilityHidden(true).padding(1).accessibilityHidden(false)
+            decorations()
             unanswered()
         })
     case 30:
@@ -598,10 +599,8 @@ private func page(_ number: Int) -> AnyView {
     }
 }
 
-// Cases the target is not asked for until they are recorded.
 @MainActor @ViewBuilder
-private func unanswered() -> some View {
-    #if !canImport(Glibc)
+private func decorations() -> some View {
     Picker("y10", selection: .constant(0)) {
         Text("y11").tag(0)
         Text("y12").tag(1)
@@ -619,6 +618,18 @@ private func unanswered() -> some View {
     .accessibilityElement(children: .combine)
     Text("y17").padding(4).background(Color.red).accessibilityElement(children: .combine)
     pair("y18", "y19").background(Color.red).accessibilityLabel("two on color")
+}
+
+// Cases the target is not asked for until they are recorded.
+@MainActor @ViewBuilder
+private func unanswered() -> some View {
+    #if !canImport(Glibc)
+    Picker("y20", selection: .constant(0)) {
+        Text("y21").tag(0)
+        Text("y22").tag(1)
+    }
+    .pickerStyle(.segmented)
+    ProgressView().disabled(true)
     #endif
 }
 

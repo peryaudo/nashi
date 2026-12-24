@@ -10,13 +10,13 @@ internal import NashiRuntime
 
 internal struct HostedElement {
     // A container is a List or a navigation stack, listed as one entry.
-    enum Kind { case text, image, shape, button, toggle, slider, group, container }
+    enum Kind { case text, image, shape, button, toggle, slider, progress, picker, group, container }
     var kind: Kind
     var frame: CGRect
     var label: String?
     var value: String?
     var traits: UIAccessibilityTraits = .none
-    // A shape is an element only once a modifier reaches it.
+    // A shape is an element only once a modifier reaches it, a segmented picker once a label does.
     var latent = false
     var hidden = false
     var modal = false
@@ -72,6 +72,17 @@ internal struct HostedElement {
         add(HostedElement(kind: .image, frame: rect, traits: .image))
     }
 
+    // The spinner of a `ProgressView()`: an animating indicator.
+    func progress(enabled: Bool, in rect: CGRect) {
+        if !enabled { unsupported("a disabled ProgressView") }
+        add(HostedElement(kind: .progress, frame: rect, value: "1", traits: .updatesFrequently))
+    }
+
+    // What the hosting view lists for a segmented picker is known only where a label is written.
+    func picker(in rect: CGRect) {
+        add(HostedElement(kind: .picker, frame: rect, latent: true))
+    }
+
     func container(in rect: CGRect) {
         add(HostedElement(kind: .container, frame: rect))
     }
@@ -108,8 +119,9 @@ internal struct HostedElement {
         if listed.count > 1 && (isHeader || listed.contains(where: { $0.kind != .text })) {
             unsupported("a list row of several elements")
         }
-        if listed.contains(where: { $0.kind == .image || $0.kind == .shape || $0.kind == .container }) {
-            unsupported("a list row holding an image, shape or container")
+        if listed.contains(where: { [.image, .shape, .progress, .picker, .container].contains($0.kind) })
+            || made.contains(where: { $0.kind == .picker }) {
+            unsupported("a list row holding an image, shape, indicator, picker or container")
         }
         if isHeader && listed.contains(where: { $0.kind != .text }) { unsupported("a list section header of no text") }
         let cell = view.convert(view.bounds, to: view.window)
@@ -180,18 +192,32 @@ internal struct HostedElement {
         return preferences
     }
 
-    // Colors and shapes a modifier reaches become one element with the text or button beside them.
+    // Colors and shapes a modifier reaches add no element of their own: one beside a text or button
+    // joins it, and one behind several leaves them as they are. `combine` covers them itself.
     private func absorbShapes(_ made: inout [HostedElement], _ writes: [AccessibilityWrite]) {
         let shapes = made.filter { $0.latent && $0.kind == .shape }
-        guard made.count > 1, !shapes.isEmpty else { return }
+        guard made.count > 1, !shapes.isEmpty, !combines(writes) else { return }
         let others = made.filter { !($0.latent && $0.kind == .shape) }
         let changesElement = writes.contains { if case .element = $0 { true } else { false } }
-        if changesElement || others.count > 1 || others.contains(where: { $0.latent || ($0.kind != .text && $0.kind != .button) }) {
+        let behind = shapes.allSatisfy { shape in
+            others.allSatisfy { shape.frame.insetBy(dx: -0.5, dy: -0.5).contains($0.frame) }
+        }
+        if changesElement || (others.count > 1 && !behind)
+            || others.contains(where: { $0.latent || ($0.kind != .text && $0.kind != .button) }) {
             nashiUnimplemented("an accessibility modifier on a color or shape beside this content")
+        }
+        if others.count > 1 {
+            made = others
+            return
         }
         var result = others.first ?? shapes[0]
         result.frame = union(made) ?? result.frame
         made = [result]
+    }
+
+    // Whether the innermost write combines the elements it reaches.
+    private func combines(_ writes: [AccessibilityWrite]) -> Bool {
+        if case .element(let behavior)? = writes.first { behavior == .combine } else { false }
     }
 
     // Cases no recording shows, where applying the writes would be a guess.
@@ -203,8 +229,16 @@ internal struct HostedElement {
             }
         }
         if changes { changed = true }
-        if made.count > 1 && made.contains(where: \.latent) {
+        if made.count > 1 && !combines(writes) && made.contains(where: { $0.latent && $0.kind != .picker }) {
             nashiUnimplemented("an accessibility modifier on an empty text beside other content")
+        }
+        if made.contains(where: { $0.kind == .picker }) && writes.contains(where: { write in
+            switch write {
+            case .label, .labelResource, .hidden, .identifier, .hint, .hintResource: false
+            default: true
+            }
+        }) {
+            nashiUnimplemented("an accessibility modifier other than a label or a hidden flag on a Picker")
         }
         if changes && made.contains(where: { $0.kind == .container }) {
             nashiUnimplemented("an accessibility modifier on a List or a navigation container")
@@ -212,9 +246,13 @@ internal struct HostedElement {
     }
 
     private func apply(_ write: AccessibilityWrite, to made: inout [HostedElement], environment: EnvironmentValues) {
+        let labels = switch write {
+        case .label, .labelResource: true
+        default: false
+        }
         func each(_ change: (inout HostedElement) -> Void) {
             for index in made.indices {
-                made[index].latent = false
+                if made[index].kind != .picker || labels { made[index].latent = false }
                 change(&made[index])
             }
         }
@@ -265,6 +303,9 @@ internal struct HostedElement {
             if behavior == .contain { write(child) } else { child.view?.isAccessibilityElement = !child.hidden }
         }
         guard behavior == .combine else { return result }
+        if children.contains(where: { $0.kind == .progress || $0.kind == .picker }) {
+            nashiUnimplemented("AccessibilityChildBehavior.combine of a ProgressView or a Picker")
+        }
         // A hidden child adds nothing, and neither does an image without a label.
         let parts = children.filter { $0.isListed && !($0.kind == .image && $0.label == nil) }
         result.modal = parts.contains(where: \.modal)
@@ -311,8 +352,11 @@ internal struct HostedElement {
             nashiSetHostedElements(host, nil)
             return
         }
+        let unlabelled = ([elements] + screens + rows.map(\.elements)).joined()
+            .contains { $0.kind == .picker && $0.latent && !$0.hidden }
         // A modal element is listed without its siblings, whatever they are.
-        if let unknown, !elements.contains(where: { $0.modal && $0.isListed }) {
+        if let unknown = unknown ?? (unlabelled ? "an unlabelled Picker" : nil),
+           !elements.contains(where: { $0.modal && $0.isListed }) {
             if changed { nashiUnimplemented("the accessibility elements of \(unknown)") }
             // Only hints and identifiers were written: the tree reads as it does without them.
             nashiSetHostedElements(host, nil)
