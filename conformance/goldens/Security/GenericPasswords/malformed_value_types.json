@@ -166,9 +166,49 @@
         "number": 4294967303.0,
         "status": 0
       }
+    },
+    {
+      "key": "add_low_seven",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "add_low_beyond",
+      "kind": "value",
+      "value": -25299
+    },
+    {
+      "key": "search_low_seven",
+      "kind": "value",
+      "value": {
+        "data": {
+          "data": [115, 109, 97, 108, 108]
+        },
+        "number": 7,
+        "status": 0
+      }
+    },
+    {
+      "key": "search_low_beyond",
+      "kind": "value",
+      "value": {
+        "data": {
+          "data": [115, 109, 97, 108, 108]
+        },
+        "number": 7,
+        "status": 0
+      }
+    },
+    {
+      "key": "low_bits_all",
+      "kind": "value",
+      "value": {
+        "count": 1,
+        "status": 0
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "35c67d8eabd2e3a1fa7c4b454d64141bd1b92560f81747538f3bdec3c80a43a4"
+  "source_sha256": "8f2a615e6aa5a360df4bc3d6e561a98c963fe26e055611dd335ac46209f4f436"
 }
