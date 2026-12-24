@@ -195,6 +195,11 @@ Nashi takes the following without an observation.
   scaling text matrix with anything but a plain single underline clear of glyphs, and a turning, shearing or
   unevenly scaling text matrix trap. Values 3 to 5, 10, 13 and 14 are recorded at two sizes at most.
 - A character cluster whose characters ask for different kern or tracking and do not have one glyph each traps.
+- A line with a tab or a cut surrogate pair that has several fonts, or kern, tracking, ligature, offset or
+  superscript attributes, traps; so do truncating and justifying such a line.
+- A Helvetica font made from a descriptor has not the metrics and ligatures of O5, which are those of the name
+  given to `CTFontCreateWithName`.
+- Nothing kerns across a change of font where a line wraps, as none does within a line.
 - Separators take the kern or tracking of their character; the trailing width of a line with negative tracking
   and white space is the spaces' advances.
 

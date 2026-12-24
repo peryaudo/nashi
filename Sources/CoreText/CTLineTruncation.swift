@@ -378,7 +378,7 @@ public func CTLineCreateTruncatedLine(
         }
         var first = groups.filter { $0.pieces[0].start >= removedEnd }
         if first.isEmpty {
-            let space = CTLine(text: " ", font: font, paints: [TextPaint(color: nil, fromContext: nil)],
+            let space = CTLine(text: " ", font: font, paints: [line.paints[0]],
                                location: 0, member: member)
             first = hidden(space.groups(member: member))
         }

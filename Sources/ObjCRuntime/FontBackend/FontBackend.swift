@@ -397,7 +397,8 @@ public protocol TextFontProviding {
 }
 
 public protocol TextColorProviding {
-    var _nashiTextColor: CGColor { get }
+    /// The `CGColor`, which this module does not name.
+    var _nashiTextColor: AnyObject { get }
 }
 
 /// One glyph of a shaped string, in font units. `cluster` counts UTF-16 code units.

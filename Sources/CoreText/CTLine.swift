@@ -61,6 +61,15 @@ internal func lineStyle(_ text: NSAttributedString, member: String) -> (font: CT
     guard !(text.string.contains("\t") && attributes.contains { $0.font.isSystem }) else {
         nashiUnimplemented(member)
     }
+    // Each stretch of one font has to have its glyphs.
+    let string = spaced.string as NSString
+    var start = 0
+    for end in attributes.indices.map({ $0 + 1 })
+    where end == attributes.count || attributes[end].font != attributes[start].font {
+        let stretch = string.substring(with: NSRange(location: start, length: end - start))
+        guard attributes[start].font.runs(stretch) != nil else { nashiUnimplemented(member) }
+        start = end
+    }
     return (attributes.first?.font, attributes.map { TextPaint(attributes: $0) })
 }
 

@@ -342,13 +342,34 @@ func testUnsupported(_ mode: String) {
             _ = CTLineGetBoundsWithOptions(line, .useHangingPunctuation)
         }
     case "missingFont":
-        _ = CTLineCreateWithAttributedString(NSAttributedString(string: "AB"))
+        // Text without a font takes Helvetica 12; a paragraph style is still refused.
+        var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
+        let bare = CTLineCreateWithAttributedString(NSAttributedString(string: "AB"))
+        _ = CTLineGetTypographicBounds(bare, &ascent, &descent, &leading)
+        precondition(ascent == 1577.0 * 12 / 2048 && descent == 471.0 * 12 / 2048 && leading == 0)
+        _ = CTLineCreateWithAttributedString(NSAttributedString(
+            string: "AB", attributes: [NSAttributedString.Key("NSParagraphStyle"): 1]))
     case "mixedFonts":
         attributed.addAttribute(key, value: CTFontCreateWithName("LiberationSans", 18, nil),
             range: NSRange(location: 1, length: 1))
+        let frame = CTFramesetterCreateFrame(CTFramesetterCreateWithAttributedString(attributed),
+            CFRange(location: 0, length: 0), CGPath(rect: CGRect(x: 0, y: 0, width: 200, height: 100),
+                                                    transform: nil), nil)
+        let lines = CTFrameGetLines(frame) as! [CTLine]
+        var ascent: CGFloat = 0
+        precondition(lines.count == 1)
+        _ = CTLineGetTypographicBounds(lines[0], &ascent, nil, nil)
+        precondition(ascent == 1854.0 * 18 / 2048)
+        attributed.addAttribute(NSAttributedString.Key("NSParagraphStyle"), value: 1,
+            range: NSRange(location: 1, length: 1))
         _ = CTFramesetterCreateWithAttributedString(attributed)
     case "otherAttribute":
+        let plain = CTLineGetTypographicBounds(CTLineCreateWithAttributedString(attributed), nil, nil, nil)
         attributed.addAttribute(NSAttributedString.Key("NSKern"), value: 1, range: NSRange(location: 1, length: 1))
+        let kerned = CTLineCreateWithAttributedString(attributed)
+        precondition(CTLineGetTypographicBounds(kerned, nil, nil, nil) == plain + 1)
+        attributed.addAttribute(NSAttributedString.Key("CTLanguage"), value: "ja",
+            range: NSRange(location: 1, length: 1))
         _ = CTLineCreateWithAttributedString(attributed)
     case "tabLine", "tabFrame":
         // Tabs with the system font are not recorded.

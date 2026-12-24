@@ -42,7 +42,7 @@ private func isRightToLeft(_ scalar: Unicode.Scalar) -> Bool {
 internal extension CTLine {
     /// The line's glyphs as it shapes alone, without the kerning a wrapped line has with the next
     /// one, with clusters counted in the whole text of the line.
-    func glyphs(member: String) -> [LineGlyph] {
+    func glyphs(member: String) -> [ShapedGlyph] {
         // No answer says where a font matrix puts carets or ink.
         guard let font else { return [] }
         guard font.hasIdentityMatrix else { nashiUnimplemented(member) }

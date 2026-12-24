@@ -390,5 +390,5 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
 
 // Core Text takes a UIColor where it takes a CGColor (docs/spec/CoreText/StringAttributes.md).
 extension UIColor: TextColorProviding {
-    public var _nashiTextColor: CGColor { cgColor }
+    public var _nashiTextColor: AnyObject { cgColor }
 }
