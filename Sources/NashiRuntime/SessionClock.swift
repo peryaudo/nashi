@@ -56,7 +56,10 @@ public final class SessionClock: @unchecked Sendable {
     private var waiters: [@Sendable () -> Void] = []
     private var driving = false
     private var quietDone = false
+    /// An input or the launch has set work going that the driver has not yet given its time.
+    private var stirred = true
     private var spins = 0
+    private var busyTurns = 0
     private var timer: (any DispatchSourceTimer)?
 
     /// Where `DispatchTime` stood when the session began.
@@ -177,6 +180,7 @@ public final class SessionClock: @unchecked Sendable {
         locked {
             windowEnd = uptime + Self.window
             quietDone = false
+            stirred = true
         }
         kick()
     }
@@ -240,18 +244,41 @@ public final class SessionClock: @unchecked Sendable {
         }
     }
 
-    /// Calls `step` on the main queue after `nanoseconds` of real time. Called with the lock held.
+    /// Calls `step` on the main queue after `nanoseconds` of real time, behind what is queued
+    /// there by then. Called with the lock held.
     /// A timer source, which `dispatch_after`'s replacement below does not reach.
     private func arm(_ nanoseconds: Int) {
         let source = DispatchSource.makeTimerSource(queue: .main)
         source.schedule(deadline: .now() + .nanoseconds(nanoseconds))
-        source.setEventHandler { [self] in step() }
+        source.setEventHandler { [self] in DispatchQueue.main.async { [self] in step() } }
         timer?.cancel()
         timer = source
         source.resume()
     }
 
     private func step() {
+        // What an input queued has run by now; other threads are given their time to say what
+        // they wait for before the clock moves.
+        let wait = locked { () -> Bool in
+            guard stirred else { return false }
+            stirred = false
+            arm(Self.quiet)
+            return true
+        }
+        if wait { return }
+        // Nothing moves while another thread has work, however long the machine takes to run
+        // it. A thread that never stops is given up on.
+        if Self.othersAtWork() {
+            let again = locked { () -> Bool in
+                guard busyTurns < Self.patience else { return false }
+                busyTurns += 1
+                arm(Self.turn)
+                return true
+            }
+            if again { return }
+        } else {
+            locked { busyTurns = 0 }
+        }
         let watchers = locked { sources }
         let waiting = watchers.compactMap { $0.next() }.min()
         var due: [Item] = []
@@ -310,6 +337,28 @@ public final class SessionClock: @unchecked Sendable {
             return
         }
         for done in finished { done() }
+    }
+
+    /// Whether a thread of the process other than the main one, which runs the driver, runs or
+    /// waits for a CPU or a disk (proc_pid_stat(5), the state field).
+    private static func othersAtWork() -> Bool {
+        guard let directory = opendir("/proc/self/task") else { fatalError("SessionClock: cannot list the threads") }
+        defer { closedir(directory) }
+        let main = String(getpid())
+        while let entry = readdir(directory) {
+            let name = withUnsafeBytes(of: entry.pointee.d_name) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+            if name == main || name.hasPrefix(".") { continue }
+            // A thread may end between the listing and the reading.
+            let file = open("/proc/self/task/\(name)/stat", O_RDONLY | O_CLOEXEC)
+            if file < 0 { continue }
+            var bytes = [UInt8](repeating: 0, count: 256)
+            let count = read(file, &bytes, bytes.count)
+            close(file)
+            // The state follows the name, which is in parentheses and may hold any byte.
+            guard count > 0, let end = bytes[..<count].lastIndex(of: UInt8(ascii: ")")), end + 2 < count else { continue }
+            if bytes[end + 2] == UInt8(ascii: "R") || bytes[end + 2] == UInt8(ascii: "D") { return true }
+        }
+        return false
     }
 }
 

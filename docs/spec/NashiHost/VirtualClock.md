@@ -28,8 +28,10 @@ The session begins at 2026-01-01T12:00:00Z; uptime begins at 1000 seconds.
 - `manual`. It moves only by `nashi clock advance` and `set`. What is due at once still runs.
 
 At one deadline a timer of a run loop fires before a block of a queue. An input command returns, and `tree` and
-`screenshot` read, only when nothing more is due within reach. The clock gives other threads 20 ms of real time before
-it says so. Work of another thread that takes longer and waits for no deadline is not waited for.
+`screenshot` read, only when nothing more is due within reach. The clock moves, or says so, only while no other thread
+of the app runs or waits for a CPU, behind what is queued on the main queue, and after an input and before it rests it
+gives 20 ms of real time more. Work that sleeps in the system longer than that, as a request to a far server, and waits
+for no deadline of the clock is not waited for. A thread that never stops is given up on after some seconds.
 
 A main run loop that is run with a limit from inside a block of the main queue moves a settled clock itself, since
 nothing else can while it blocks.

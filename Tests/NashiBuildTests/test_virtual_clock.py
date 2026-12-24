@@ -15,6 +15,7 @@ from test_build import HANG_LIMIT, REPOSITORY
 
 APP = """import Combine
 import Foundation
+import QuartzCore
 import UIKit
 
 func note(_ line: String) {
@@ -57,9 +58,10 @@ class ClockDelegate: UIResponder, UIApplicationDelegate {
     @objc func start() {
         note("tapped \\(elapsed())")
         let uptime = ProcessInfo.processInfo.systemUptime
+        let media = CACurrentMediaTime()
         Timer.scheduledTimer(withTimeInterval: 3, repeats: false) { _ in
             MainActor.assumeIsolated {
-                note("timer \\(elapsed()) \\(Int(((ProcessInfo.processInfo.systemUptime - uptime) * 1000).rounded()))")
+                note("timer \\(elapsed()) \\(Int(((ProcessInfo.processInfo.systemUptime - uptime) * 1000).rounded())) \\(Int(((CACurrentMediaTime() - media) * 1000).rounded()))")
                 self.label.text = "Fired"
             }
         }
@@ -140,7 +142,7 @@ class VirtualClockTests(unittest.TestCase):
             # At one deadline a timer of the run loop fires before a block of a queue.
             self.assertEqual(tapped, [
                 "tapped 500", "tick 1 1500", "sleep 1500", "sleep-for 2000", "tick 2 2500", "after 2500",
-                "global 3000", "timer 3500 3000", "tick 3 3500", "tick 4 4500", "scheduler 4500", "tick 5 5500"])
+                "global 3000", "timer 3500 3000 3000", "tick 3 3500", "tick 4 4500", "scheduler 4500", "tick 5 5500"])
             self.assertNotIn('"Fired"', launched_tree)
             self.assertIn('"Fired"', fired_tree)
             # A tap that waited the five seconds out in machine time would take longer than this.
@@ -166,7 +168,7 @@ class VirtualClockTests(unittest.TestCase):
             command("clock", "set", "2026-01-01T11:00:00Z")
             self.assertEqual(lines(), [])
             command("clock", "advance", "0.5")
-            self.assertEqual(lines(), ["timer -3599500 3000", "tick 3 -3599500"])
+            self.assertEqual(lines(), ["timer -3599500 3000 3000", "tick 3 -3599500"])
             self.assertEqual(command("clock"), "time: 2026-01-01T11:00:00.500000Z\nmode: manual\n")
             command("clock", "mode", "settled")
             for operation in (("advance", "0"), ("advance", "nan"), ("advance", "1e12"),

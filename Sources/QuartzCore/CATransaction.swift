@@ -6,6 +6,12 @@ internal import NashiRuntime
 
 public typealias CFTimeInterval = Double
 
+/// On the scale of the uptime, which in a session of `nashi run` is the virtual clock's
+/// (docs/spec/NashiHost/VirtualClock.md).
+public func CACurrentMediaTime() -> CFTimeInterval {
+    ProcessInfo.processInfo.systemUptime
+}
+
 private final class CompletionBlock: @unchecked Sendable {
     let block: () -> Void
     init(_ block: @escaping () -> Void) { self.block = block }
