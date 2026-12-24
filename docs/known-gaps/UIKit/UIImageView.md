@@ -125,3 +125,4 @@ types of the Symbols framework.
   show in a light view for `UIImage(named:in:compatibleWith:)` with dark traits, and what `image.cgImage` and `size`
   give after `overrideUserInterfaceStyle` changes. No probe host has an asset catalog, so this needs a recording of a
   test app.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIImageView.swift`:85: SwiftUI Image(uiImage:) of an image with its own dynamic tint (withTintColor(_:)) under .environment(\.colorScheme, .dark) on a light device: the tint resolves for the device's style, not the content's.
