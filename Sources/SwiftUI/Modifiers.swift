@@ -450,11 +450,11 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
             var result = layout
             result.draw = { rect, proposal in
                 let preferences = engine.accessibility.button(isButton, enabled: environment.isEnabled, in: rect) { layout.draw(rect, proposal) }
-                if environment.isEnabled && count > 0 && !rect.isEmpty && !HiddenLayout.active {
+                if environment.isEnabled && count > 0 && !rect.isEmpty && !HiddenLayout.active && !layout.traits.ignoresHits {
                     let masks = layout.hitShape.map {
                         [ViewEngine.HitMask(rect: rect, path: $0(rect), evenOdd: layout.hitEvenOdd)]
                     } ?? []
-                    engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: rect, count: count, action: action, masks: masks))
+                    engine.tapRegions.append(layout.traits.drawn(.init(node: ObjectIdentifier(node), rect: rect, count: count, action: action, masks: masks), in: rect))
                 }
                 return preferences
             }

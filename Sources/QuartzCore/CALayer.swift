@@ -905,7 +905,12 @@ open class CALayer: NSObject, NSSecureCoding {
 
     fileprivate var nashiGaussianBlur: CGFloat = 0
     // A clip of the layer and its sublayers that no public property of the layer shows.
-    fileprivate var nashiClipPath: CGPath?
+    var nashiClipPath: CGPath?
+    var nashiClipEvenOdd = false
+    var nashiClipAntialiased = true
+    // Applied to the composed layer in order (LayerEffects.swift).
+    var nashiEffects: [NashiLayerEffect] = []
+    var nashiUnfaded = false
     fileprivate var nashiBlurOpaque = false
 
     private func renderBlur(in ctx: CGContext) {
@@ -977,6 +982,7 @@ open class CALayer: NSObject, NSSecureCoding {
 
     // SolidColorViews U1–U5: opacity fades the composed subtree.
     private func renderSubtree(in ctx: CGContext, applyBlur: Bool = true) {
+        if !nashiEffects.isEmpty { return renderEffects(in: ctx) { self.renderSubtree(in: $0, applyBlur: applyBlur) } }
         if applyBlur && nashiGaussianBlur > 0 {
             renderBlur(in: ctx)
             return
@@ -1011,9 +1017,11 @@ open class CALayer: NSObject, NSSecureCoding {
         if let path = nashiClipPath {
             ctx.beginPath()
             ctx.addPath(path)
-            ctx.clip()
+            ctx.setShouldAntialias(nashiClipAntialiased)
+            ctx.clip(using: nashiClipEvenOdd ? .evenOdd : .winding)
+            ctx.setShouldAntialias(true)
         }
-        let translucent = opacity < 1
+        let translucent = opacity < 1 && !nashiUnfaded
         if translucent {
             ctx.setAlpha(CGFloat(opacity))
             ctx.beginTransparencyLayer(auxiliaryInfo: nil)

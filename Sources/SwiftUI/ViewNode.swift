@@ -38,6 +38,7 @@ internal import NashiRuntime
     var preference: Any?
     var childViews: [Child]?
     var geometry: CGRect?
+    var effectGeometry: CGRect?
     var hostedSwitch: UISwitch?
     var previousSwitchValue: Bool?
     // The engine's render that first drew the switch.
@@ -54,6 +55,7 @@ internal import NashiRuntime
     var barButton: BarButton?
     var isHidden = false
     var isImage = false
+    var zIndex: Double?
     var shapePathInput: (revision: Int, rect: CGRect, path: Path)?
     var imageRaster: ImageRaster?
     var environmentInput: EnvironmentValues?

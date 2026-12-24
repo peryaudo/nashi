@@ -358,10 +358,11 @@ public struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID
 
 public struct GeometryProxy {
     internal let rect: CGRect
+    internal let globalRect: CGRect
     public let safeAreaInsets: EdgeInsets
     public var size: CGSize { rect.size }
     public func frame(in coordinateSpace: some CoordinateSpaceProtocol) -> CGRect { frame(in: coordinateSpace.coordinateSpace) }
-    @_disfavoredOverload public func frame(in coordinateSpace: CoordinateSpace) -> CGRect { coordinateSpace.isLocal ? CGRect(origin: .zero, size: size) : rect }
+    @_disfavoredOverload public func frame(in coordinateSpace: CoordinateSpace) -> CGRect { coordinateSpace.isLocal ? CGRect(origin: .zero, size: size) : globalRect }
 }
 
 @frozen public nonisolated struct GeometryReader<Content> where Content : View {

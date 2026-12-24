@@ -1,63 +1,426 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import Foundation
+import UIKit
+import CoreGraphics
+import QuartzCore
 internal import NashiRuntime
 
 @frozen public struct Angle: BitwiseCopyable, Comparable, Hashable, Sendable {
     public var radians: Double
     public var degrees: Double {
-        get { nashiUnimplemented("Angle.degrees") }
-        set { nashiUnimplemented("Angle.degrees") }
+        get { radians * 180 / .pi }
+        set { radians = newValue * .pi / 180 }
     }
-    public init() { nashiUnimplemented("Angle.init()") }
-    public init(radians: Double) { nashiUnimplemented("Angle.init(radians:)") }
-    public init(degrees: Double) { nashiUnimplemented("Angle.init(degrees:)") }
-    public static var zero: Angle { nashiUnimplemented("Angle.zero") }
-    public static func degrees(_ degrees: Double) -> Angle { nashiUnimplemented("Angle.degrees(_:)") }
-    public static func radians(_ radians: Double) -> Angle { nashiUnimplemented("Angle.radians(_:)") }
-    public static func < (lhs: Angle, rhs: Angle) -> Bool { nashiUnimplemented("Angle.<") }
+    public init() { radians = 0 }
+    public init(radians: Double) { self.radians = radians }
+    public init(degrees: Double) { radians = degrees * .pi / 180 }
+    public static var zero: Angle { Angle() }
+    public static func degrees(_ degrees: Double) -> Angle { Angle(degrees: degrees) }
+    public static func radians(_ radians: Double) -> Angle { Angle(radians: radians) }
+    public static func < (lhs: Angle, rhs: Angle) -> Bool { lhs.radians < rhs.radians }
 }
 
 @frozen public struct UnitPoint: BitwiseCopyable, Hashable, Sendable {
     public var x: CGFloat
     public var y: CGFloat
-    public init() { nashiUnimplemented("UnitPoint.init()") }
-    public init(x: CGFloat, y: CGFloat) { nashiUnimplemented("UnitPoint.init(x:y:)") }
-    public static var zero: UnitPoint { nashiUnimplemented("UnitPoint.zero") }
-    public static var center: UnitPoint { nashiUnimplemented("UnitPoint.center") }
-    public static var leading: UnitPoint { nashiUnimplemented("UnitPoint.leading") }
-    public static var trailing: UnitPoint { nashiUnimplemented("UnitPoint.trailing") }
-    public static var top: UnitPoint { nashiUnimplemented("UnitPoint.top") }
-    public static var bottom: UnitPoint { nashiUnimplemented("UnitPoint.bottom") }
-    public static var topLeading: UnitPoint { nashiUnimplemented("UnitPoint.topLeading") }
-    public static var topTrailing: UnitPoint { nashiUnimplemented("UnitPoint.topTrailing") }
-    public static var bottomLeading: UnitPoint { nashiUnimplemented("UnitPoint.bottomLeading") }
-    public static var bottomTrailing: UnitPoint { nashiUnimplemented("UnitPoint.bottomTrailing") }
+    public init() { (x, y) = (0, 0) }
+    public init(x: CGFloat, y: CGFloat) { (self.x, self.y) = (x, y) }
+    public static var zero: UnitPoint { UnitPoint() }
+    public static var center: UnitPoint { UnitPoint(x: 0.5, y: 0.5) }
+    public static var leading: UnitPoint { UnitPoint(x: 0, y: 0.5) }
+    public static var trailing: UnitPoint { UnitPoint(x: 1, y: 0.5) }
+    public static var top: UnitPoint { UnitPoint(x: 0.5, y: 0) }
+    public static var bottom: UnitPoint { UnitPoint(x: 0.5, y: 1) }
+    public static var topLeading: UnitPoint { UnitPoint(x: 0, y: 0) }
+    public static var topTrailing: UnitPoint { UnitPoint(x: 1, y: 0) }
+    public static var bottomLeading: UnitPoint { UnitPoint(x: 0, y: 1) }
+    public static var bottomTrailing: UnitPoint { UnitPoint(x: 1, y: 1) }
 }
 
 public struct ContentShapeKinds: OptionSet, Sendable {
     public var rawValue: Int
-    public init(rawValue: Int) { nashiUnimplemented("ContentShapeKinds.init(rawValue:)") }
-    public static var interaction: ContentShapeKinds { nashiUnimplemented("ContentShapeKinds.interaction") }
-    public static var dragPreview: ContentShapeKinds { nashiUnimplemented("ContentShapeKinds.dragPreview") }
-    public static var contextMenuPreview: ContentShapeKinds { nashiUnimplemented("ContentShapeKinds.contextMenuPreview") }
-    public static var hoverEffect: ContentShapeKinds { nashiUnimplemented("ContentShapeKinds.hoverEffect") }
-    public static var accessibility: ContentShapeKinds { nashiUnimplemented("ContentShapeKinds.accessibility") }
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static var interaction: ContentShapeKinds { ContentShapeKinds(rawValue: 1) }
+    public static var dragPreview: ContentShapeKinds { ContentShapeKinds(rawValue: 2) }
+    public static var contextMenuPreview: ContentShapeKinds { ContentShapeKinds(rawValue: 4) }
+    public static var hoverEffect: ContentShapeKinds { ContentShapeKinds(rawValue: 8) }
+    public static var accessibility: ContentShapeKinds { ContentShapeKinds(rawValue: 64) }
 }
 
 public extension View {
-    nonisolated func clipped(antialiased: Bool = false) -> some View { nashiUnimplemented("View.clipped(antialiased:)") }
-    nonisolated func clipShape<S>(_ shape: S, style: FillStyle = FillStyle()) -> some View where S : Shape { nashiUnimplemented("View.clipShape(_:style:)") }
-    nonisolated func shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0) -> some View { nashiUnimplemented("View.shadow(color:radius:x:y:)") }
-    nonisolated func scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center) -> some View { nashiUnimplemented("View.scaleEffect(_:anchor:)") }
-    nonisolated func scaleEffect(_ scale: CGSize, anchor: UnitPoint = .center) -> some View { nashiUnimplemented("View.scaleEffect(_:anchor:)") }
-    nonisolated func scaleEffect(x: CGFloat = 1.0, y: CGFloat = 1.0, anchor: UnitPoint = .center) -> some View { nashiUnimplemented("View.scaleEffect(x:y:anchor:)") }
-    nonisolated func rotationEffect(_ angle: Angle, anchor: UnitPoint = .center) -> some View { nashiUnimplemented("View.rotationEffect(_:anchor:)") }
-    nonisolated func brightness(_ amount: Double) -> some View { nashiUnimplemented("View.brightness(_:)") }
-    nonisolated func saturation(_ amount: Double) -> some View { nashiUnimplemented("View.saturation(_:)") }
-    nonisolated func position(_ position: CGPoint) -> some View { nashiUnimplemented("View.position(_:)") }
-    nonisolated func position(x: CGFloat = 0, y: CGFloat = 0) -> some View { nashiUnimplemented("View.position(x:y:)") }
-    nonisolated func zIndex(_ value: Double) -> some View { nashiUnimplemented("View.zIndex(_:)") }
-    nonisolated func allowsHitTesting(_ enabled: Bool) -> some View { nashiUnimplemented("View.allowsHitTesting(_:)") }
-    nonisolated func contentShape<S>(_ kind: ContentShapeKinds, _ shape: S, eoFill: Bool = false) -> some View where S : Shape { nashiUnimplemented("View.contentShape(_:_:eoFill:)") }
+    nonisolated func clipped(antialiased: Bool = false) -> some View { EffectView(content: self, effect: .clip) }
+    nonisolated func clipShape<S>(_ shape: S, style: FillStyle = FillStyle()) -> some View where S : Shape { EffectView(content: self, effect: .clipShape(shape, style)) }
+    nonisolated func shadow(color: Color = Color(.sRGBLinear, white: 0, opacity: 0.33), radius: CGFloat, x: CGFloat = 0, y: CGFloat = 0) -> some View { EffectView(content: self, effect: .shadow(color, radius: radius, x: x, y: y)) }
+    nonisolated func scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center) -> some View { EffectView(content: self, effect: .scale(x: s, y: s, anchor: anchor)) }
+    nonisolated func scaleEffect(_ scale: CGSize, anchor: UnitPoint = .center) -> some View { EffectView(content: self, effect: .scale(x: scale.width, y: scale.height, anchor: anchor)) }
+    nonisolated func scaleEffect(x: CGFloat = 1.0, y: CGFloat = 1.0, anchor: UnitPoint = .center) -> some View { EffectView(content: self, effect: .scale(x: x, y: y, anchor: anchor)) }
+    nonisolated func rotationEffect(_ angle: Angle, anchor: UnitPoint = .center) -> some View { EffectView(content: self, effect: .rotation(angle, anchor: anchor)) }
+    nonisolated func brightness(_ amount: Double) -> some View { EffectView(content: self, effect: .brightness(amount)) }
+    nonisolated func saturation(_ amount: Double) -> some View { EffectView(content: self, effect: .saturation(amount)) }
+    nonisolated func position(_ position: CGPoint) -> some View { EffectView(content: self, effect: .position(position)) }
+    nonisolated func position(x: CGFloat = 0, y: CGFloat = 0) -> some View { position(CGPoint(x: x, y: y)) }
+    nonisolated func zIndex(_ value: Double) -> some View { EffectView(content: self, effect: .zIndex(value)) }
+    nonisolated func allowsHitTesting(_ enabled: Bool) -> some View { EffectView(content: self, effect: .hitTesting(enabled)) }
+    nonisolated func contentShape<S>(_ kind: ContentShapeKinds, _ shape: S, eoFill: Bool = false) -> some View where S : Shape { ContentShapeKindView(content: self, kind: kind, shape: shape, eoFill: eoFill) }
 }
+
+/// What the effects on a view tell the containers and gestures around it.
+internal struct EffectTraits {
+    var zIndex: Double?
+    var ignoresHits = false
+    /// Where a region of the view's layout rect is drawn, as a map of the window.
+    var transform: (@MainActor (CGRect) -> CGAffineTransform)?
+
+    @MainActor func drawn(_ region: ViewEngine.TapRegion, in rect: CGRect) -> ViewEngine.TapRegion {
+        guard let transform else { return region }
+        return region.mapped(by: transform(rect)) ?? region.emptied
+    }
+}
+
+extension ViewEngine.TapRegion {
+    /// The region as drawn under `transform`; nil for one drawn flat.
+    func mapped(by transform: CGAffineTransform) -> Self? {
+        guard transform.a * transform.d - transform.b * transform.c != 0 else { return nil }
+        let inverse = transform.inverted()
+        var result = self
+        result.toLocal = inverse.concatenating(toLocal)
+        for index in result.masks.indices { result.masks[index].toLocal = inverse.concatenating(masks[index].toLocal) }
+        return result
+    }
+    var emptied: Self { Self(node: node, rect: .null, count: count, action: action) }
+}
+
+// The views that stand for a modifier around one view, which keeps its place in a stack's order.
+internal protocol TraitCarrier {}
+extension EffectView: TraitCarrier {}
+extension ContentShapeKindView: TraitCarrier {}
+extension ContentShapeLayoutView: TraitCarrier {}
+extension AppearanceEffectView: TraitCarrier {}
+extension LayoutModifierView: TraitCarrier {}
+extension LayeredLayoutView: TraitCarrier {}
+extension StyleLayoutView: TraitCarrier {}
+extension ModifiedContent: TraitCarrier {}
+extension _ViewModifier_Content: TraitCarrier {}
+
+extension ViewEngine {
+    /// The engine whose render is under way.
+    static weak var drawing: ViewEngine?
+
+    func carryTraits(of view: any View, node: ViewNode, into layout: inout ViewLayout) {
+        if view is any TraitCarrier { layout.traits.zIndex = layout.traits.zIndex ?? node.children[0]?.zIndex }
+        node.zIndex = layout.traits.zIndex
+    }
+
+    /// The part of the window, in layout coordinates, that can show what is drawn here.
+    func visibleBounds(of window: UIWindow) -> CGRect {
+        let t = effectTransform
+        return t.a * t.d - t.b * t.c == 0 ? window.bounds : window.bounds.applying(t.inverted())
+    }
+
+    /// Draws into a view of its own, which `configure` then clips, transforms or filters.
+    func drawGroup(_ api: String, _ draw: () -> Preferences,
+                   configure: (EffectGroupView, UIView) -> Void) -> Preferences {
+        guard !HiddenLayout.active, let host else { return draw() }
+        let destination = drawingView ?? host
+        let group = EffectGroupView(frame: destination.bounds)
+        group.bounds = destination.bounds
+        group.layer.anchorPoint = .zero
+        group.layer.position = destination.bounds.origin
+        destination.addSubview(group)
+        formViews.append(group)
+        let previous = drawingView
+        drawingView = group
+        let outside = host.subviews.filter { $0 !== group }.map(ObjectIdentifier.init)
+        let preferences = draw()
+        drawingView = previous
+        // A part that puts itself in the hosting view would be drawn without the effect.
+        guard outside == host.subviews.filter({ $0 !== group }).map(ObjectIdentifier.init) else { nashiUnimplemented(api) }
+        configure(group, destination)
+        return preferences
+    }
+}
+
+/// Draws the children of a stack from back to front by `zIndex`; a touch meets the front one first.
+@MainActor internal func drawStacked(_ children: [ViewLayout], in frames: [CGRect], proposals: [CGSize]) -> Preferences {
+    let order = frames.indices.sorted {
+        (children[$0].traits.zIndex ?? 0, $0) < (children[$1].traits.zIndex ?? 0, $1)
+    }
+    let engine = ViewEngine.drawing
+    let earlier = engine?.tapRegions ?? []
+    var drawn = Array(repeating: Preferences(), count: frames.count)
+    var regions: [[ViewEngine.TapRegion]] = []
+    for index in order {
+        engine?.tapRegions = []
+        drawn[index] = children[index].render(in: frames[index], proposal: proposals[index])
+        regions.append(engine?.tapRegions ?? [])
+    }
+    engine?.tapRegions = earlier + regions.reversed().joined()
+    var preferences: Preferences = [:]
+    for part in drawn { merge(&preferences, part) }
+    return preferences
+}
+
+/// Holds what an effect draws. A touch passes through it to the hosting view.
+internal final class EffectGroupView: UIView {
+    /// Whether it clips or transforms what it holds, which an effect from around it then takes whole.
+    var composes = false
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hit = super.hitTest(point, with: event)
+        return hit === self ? nil : hit
+    }
+}
+
+internal nonisolated struct ContentShapeKindView<Content: View, S: Shape>: View, LayoutView {
+    let content: Content
+    let kind: ContentShapeKinds
+    let shape: S
+    let eoFill: Bool
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        // The other kinds shape previews, pointer effects and the accessibility frame, not a touch.
+        if kind.contains(.interaction) {
+            return ContentShapeLayoutView(content: content, shape: shape, eoFill: eoFill)
+                .layout(engine: engine, node: node, environment: environment, revision: revision)
+        }
+        return engine.build(content, node: node.child(0), environment: environment, revision: revision)
+    }
+}
+
+internal nonisolated struct EffectView<Content: View>: View, LayoutView {
+    enum Effect {
+        case clip, clipShape(any Shape, FillStyle)
+        case shadow(Color, radius: CGFloat, x: CGFloat, y: CGFloat)
+        case scale(x: CGFloat, y: CGFloat, anchor: UnitPoint), rotation(Angle, anchor: UnitPoint)
+        case brightness(Double), saturation(Double)
+        case position(CGPoint), zIndex(Double), hitTesting(Bool)
+    }
+    let content: Content
+    let effect: Effect
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        requireFiniteArguments()
+        let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        guard let members = child.members, members.count > 1 else {
+            var result = modified(child, engine: engine, environment: environment)
+            result.members = child.members?.map { modified($0, engine: engine, environment: environment) }
+            return result
+        }
+        let changed = members.map { modified($0, engine: engine, environment: environment) }
+        let axis = EvaluationContext.overlaysContent.value ? nil : stackAxis.value ?? false
+        var result = stackLayout(changed, axis: axis, spacing: nil, alignment: .center, environment: environment)
+        result.members = changed
+        return result
+    }
+
+    private func requireFiniteArguments() {
+        let (values, api): ([CGFloat], String) = switch effect {
+        case .clip, .clipShape, .hitTesting: ([], "")
+        case let .shadow(_, radius, x, y): ([radius, x, y, radius < 0 ? .nan : 0], "View.shadow(color:radius:x:y:)")
+        case let .scale(x, y, anchor): ([x, y, anchor.x, anchor.y], "View.scaleEffect(x:y:anchor:)")
+        case let .rotation(angle, anchor): ([angle.radians, anchor.x, anchor.y], "View.rotationEffect(_:anchor:)")
+        case let .brightness(amount): ([amount], "View.brightness(_:)")
+        case let .saturation(amount): ([amount], "View.saturation(_:)")
+        case let .position(point): ([point.x, point.y], "View.position(_:)")
+        case let .zIndex(value): ([value], "View.zIndex(_:)")
+        }
+        guard values.allSatisfy({ $0.isFinite }) else { nashiUnimplemented(api) }
+    }
+
+    @MainActor private func modified(_ layout: ViewLayout, engine: ViewEngine, environment: EnvironmentValues) -> ViewLayout {
+        var result = layout
+        let rightToLeft = environment.layoutDirection == .rightToLeft
+        switch effect {
+        case let .zIndex(value):
+            // The value nearest the view holds.
+            result.traits.zIndex = layout.traits.zIndex ?? value
+        case let .position(point):
+            return positioned(layout, at: point, rightToLeft: rightToLeft)
+        case let .hitTesting(enabled):
+            guard !enabled else { break }
+            result.traits.ignoresHits = true
+            result.draw = { rect, proposal in
+                let taps = engine.tapRegions, drags = engine.dragRegions.count, searches = engine.searchInputRegions.count
+                let preferences = engine.drawGroup("View.allowsHitTesting(_:)", { layout.draw(rect, proposal) }) { group, _ in
+                    group.isUserInteractionEnabled = false
+                }
+                engine.tapRegions = taps
+                engine.dragRegions.removeSubrange(drags...)
+                engine.searchInputRegions.removeSubrange(searches...)
+                return preferences
+            }
+        case .clip, .clipShape:
+            result.draw = { rect, proposal in
+                clipped(layout, in: rect, proposal: proposal, engine: engine, rightToLeft: rightToLeft)
+            }
+        case let .shadow(color, radius, x, y):
+            result.draw = { rect, proposal in
+                let painted = environment.resolved(color.uiColor).cgColor
+                return filtered(layout, in: rect, proposal: proposal, engine: engine, api: "View.shadow(color:radius:x:y:)") {
+                    nashiAddLayerShadow($0, painted, radius, CGSize(width: x, height: y))
+                }
+            }
+        case let .brightness(amount):
+            result.draw = { rect, proposal in
+                filtered(layout, in: rect, proposal: proposal, engine: engine, api: "View.brightness(_:)") {
+                    nashiAddLayerColorMatrix($0, [1, 0, 0, amount, 0, 1, 0, amount, 0, 0, 1, amount])
+                }
+            }
+        case let .saturation(amount):
+            // A negative amount is gray. The weights are those of Rec. 709, on encoded values.
+            let s = max(0, amount)
+            let weights: [CGFloat] = [0.2126, 0.7152, 0.0722]
+            var matrix = [CGFloat](repeating: 0, count: 12)
+            for row in 0..<3 {
+                for column in 0..<3 { matrix[row * 4 + column] = (1 - s) * weights[column] + (row == column ? s : 0) }
+            }
+            result.draw = { rect, proposal in
+                filtered(layout, in: rect, proposal: proposal, engine: engine, api: "View.saturation(_:)") {
+                    nashiAddLayerColorMatrix($0, matrix)
+                }
+            }
+        case .scale, .rotation:
+            let effect = effect
+            let transform: @MainActor (CGRect) -> CGAffineTransform = { rect in
+                Self.transform(effect, in: rect, rightToLeft: rightToLeft)
+            }
+            let inner = layout.traits.transform
+            result.traits.transform = { rect in
+                (inner?(rect) ?? .identity).concatenating(transform(rect))
+            }
+            result.draw = { rect, proposal in
+                transformed(layout, by: transform(rect), in: rect, proposal: proposal, engine: engine)
+            }
+        }
+        return result
+    }
+
+    private static func transform(_ effect: Effect, in rect: CGRect, rightToLeft: Bool) -> CGAffineTransform {
+        let anchor: UnitPoint
+        let linear: CGAffineTransform
+        switch effect {
+        case let .scale(x, y, at): (anchor, linear) = (at, CGAffineTransform(scaleX: x, y: y))
+        case let .rotation(angle, at):
+            // In right to left the whole turn is mirrored.
+            (anchor, linear) = (at, CGAffineTransform(rotationAngle: rightToLeft ? -angle.radians : angle.radians))
+        default: return .identity
+        }
+        let x = rect.minX + rect.width * (rightToLeft ? 1 - anchor.x : anchor.x)
+        let y = rect.minY + rect.height * anchor.y
+        return CGAffineTransform(translationX: -x, y: -y).concatenating(linear)
+            .concatenating(CGAffineTransform(translationX: x, y: y))
+    }
+
+    @MainActor private func transformed(_ layout: ViewLayout, by transform: CGAffineTransform, in rect: CGRect,
+                                        proposal: CGSize, engine: ViewEngine) -> Preferences {
+        let api = "View.scaleEffect(x:y:anchor:)"
+        let outer = engine.effectTransform
+        let taps = engine.tapRegions, drags = engine.dragRegions.count, searches = engine.searchInputRegions.count
+        engine.tapRegions = []
+        engine.effectTransform = transform.concatenating(outer)
+        let preferences = engine.drawGroup(api, { layout.draw(rect, proposal) }) { group, destination in
+            group.composes = true
+            guard transform.a * transform.d - transform.b * transform.c != 0 else {
+                group.isHidden = true
+                return
+            }
+            // The same map in the coordinates of the destination, then of the group's own origin.
+            let shift = destination.convert(CGPoint.zero, from: engine.host?.window)
+            let origin = destination.bounds.origin
+            let local = CGAffineTransform(translationX: origin.x - shift.x, y: origin.y - shift.y)
+                .concatenating(transform)
+                .concatenating(CGAffineTransform(translationX: shift.x - origin.x, y: shift.y - origin.y))
+            group.layer.setAffineTransform(local)
+        }
+        engine.effectTransform = outer
+        engine.tapRegions = taps + engine.tapRegions.compactMap { $0.mapped(by: transform) }
+        // A slider or a search field under a turn or a scale is not mapped to its touches.
+        guard transform.isIdentity || drags == engine.dragRegions.count && searches == engine.searchInputRegions.count else {
+            nashiUnimplemented(api)
+        }
+        return preferences
+    }
+
+    @MainActor private func clipped(_ layout: ViewLayout, in rect: CGRect, proposal: CGSize, engine: ViewEngine,
+                                    rightToLeft: Bool) -> Preferences {
+        engine.drawGroup("View.clipShape(_:style:)", { layout.draw(rect, proposal) }) { group, destination in
+            let frame = destination.convert(rect, from: engine.host?.window)
+            group.composes = true
+            switch effect {
+            case .clip:
+                // The recorded edges are smooth with and without `antialiased`.
+                nashiSetLayerClip(group.layer, CGPath(rect: frame, transform: nil), false, true)
+            case let .clipShape(shape, style):
+                var path = shape.path(in: CGRect(origin: .zero, size: rect.size))
+                if rightToLeft { path = path.mirrored(width: rect.width) }
+                nashiSetLayerClip(group.layer, path.cgPath(at: frame.origin), style.isEOFilled, style.isAntialiased)
+            default: break
+            }
+        }
+    }
+
+    /// Filters each drawn part by itself, as opacity fades each.
+    @MainActor private func filtered(_ layout: ViewLayout, in rect: CGRect, proposal: CGSize, engine: ViewEngine,
+                                     api: String, _ apply: (CALayer) -> Void) -> Preferences {
+        engine.drawGroup(api, { layout.draw(rect, proposal) }) { group, _ in
+            for layer in group.layer.sublayers ?? [] { eachPart(layer, engine: engine, apply) }
+        }
+    }
+
+    // A group within stands for its parts unless it composes them.
+    @MainActor private func eachPart(_ layer: CALayer, engine: ViewEngine, _ apply: (CALayer) -> Void) {
+        let group = engine.formViews.lazy.compactMap { $0 as? EffectGroupView }.first { $0.layer === layer }
+        guard let group, !group.composes else { return apply(layer) }
+        for child in layer.sublayers ?? [] { eachPart(child, engine: engine, apply) }
+    }
+
+    @MainActor private func positioned(_ layout: ViewLayout, at point: CGPoint, rightToLeft: Bool) -> ViewLayout {
+        // The view fills what it is offered; a dimension left open takes the child's.
+        func answer(_ offer: CGSize) -> CGSize {
+            let child = layout.size(offer)
+            func take(_ offered: CGFloat, _ own: CGFloat) -> CGFloat {
+                offered.isNaN || offered == .greatestFiniteMagnitude ? own : max(0, offered)
+            }
+            return CGSize(width: take(offer.width, child.width), height: take(offer.height, child.height))
+        }
+        var result = ViewLayout(count: layout.count, options: layout.options, sizing: answer, draw: { rect, proposal in
+            let size = layout.size(proposal)
+            let x = rightToLeft ? rect.maxX - point.x : rect.minX + point.x
+            return layout.render(in: CGRect(x: x - size.width / 2, y: rect.minY + point.y - size.height / 2,
+                                            width: size.width, height: size.height), proposal: proposal)
+        })
+        result.traits.zIndex = layout.traits.zIndex
+        result.traits.ignoresHits = layout.traits.ignoresHits
+        return result
+    }
+}
+
+private extension Path {
+    func cgPath(at origin: CGPoint) -> CGPath {
+        let result = CGMutablePath()
+        func moved(_ p: CGPoint) -> CGPoint { CGPoint(x: p.x + origin.x, y: p.y + origin.y) }
+        for element in elements {
+            switch element {
+            case .move(let p): result.move(to: moved(p))
+            case .line(let p): result.addLine(to: moved(p))
+            case .quadCurve(let p, let c): result.addQuadCurve(to: moved(p), control: moved(c))
+            case .curve(let p, let a, let b): result.addCurve(to: moved(p), control1: moved(a), control2: moved(b))
+            case .closeSubpath: result.closeSubpath()
+            }
+        }
+        return result
+    }
+}
+
+@_silgen_name("_NashiSetLayerClip")
+@MainActor
+private func nashiSetLayerClip(_ layer: CALayer, _ path: CGPath, _ evenOdd: Bool, _ antialiased: Bool)
+
+@_silgen_name("_NashiAddLayerShadow")
+@MainActor
+private func nashiAddLayerShadow(_ layer: CALayer, _ color: CGColor, _ radius: CGFloat, _ offset: CGSize)
+
+@_silgen_name("_NashiAddLayerColorMatrix")
+@MainActor
+private func nashiAddLayerColorMatrix(_ layer: CALayer, _ matrix: [CGFloat])

@@ -45,6 +45,7 @@ internal struct BarButton {
     var textSpacing: TextSpacing? = nil
     var hitShape: ((CGRect) -> Path)? = nil
     var hitEvenOdd = false
+    var traits = EffectTraits()
     func size(_ offer: CGSize) -> CGSize {
         if let sizing { return sizing(offer) }
         if count == 0 { return .zero }

@@ -4153,6 +4153,65 @@ precondition(germanSize.width > englishSize.width)
                     with contextlib.suppress(ProcessLookupError):
                         os.kill(pid, signal.SIGKILL)
 
+    def test_swiftui_view_effects_picture_and_taps(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-view-effects-") as scratch:
+            executable = Path(scratch) / "view-effects"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUIViewEffects.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("install", "view-effects", executable)
+            session = command("run", "view-effects").strip()
+            latest = Path(scratch) / ".nashi/sessions" / session
+            pid = int((latest / "pid").read_text())
+            try:
+                time.sleep(2)
+                image = Path(scratch) / "effects.png"
+                command("screenshot", "-o", str(image))
+                pixel = png_pixels(image.read_bytes())
+
+                # The points are those of the app, at the device's scale of 3.
+                def at(x, y):
+                    return pixel(x * 3, y * 3)
+
+                def inked(color, x, y, width, height):
+                    return any(at(i, j) == color for i in range(x, x + width) for j in range(y, y + height))
+
+                green, red, white, black = (0, 255, 0), (255, 0, 0), (255, 255, 255), (0, 0, 0)
+                self.assertEqual([at(40, 120), at(15, 120), at(65, 120)], [green, white, white], "clipped")
+                self.assertEqual([at(120, 120), at(102, 102)], [green, white], "clipShape")
+                self.assertEqual([at(190, 110), at(230, 150), at(230, 110)], [green, red, white], "shadow")
+                self.assertTrue(inked(black, 260, 100, 80, 36), "shadowed text")
+                self.assertTrue(inked(red, 260, 160, 80, 36), "shadow of the text")
+                self.assertEqual([at(22, 202), at(18, 202)], [green, white], "scaleEffect")
+                self.assertEqual([at(130, 205), at(95, 240)], [green, white], "rotationEffect")
+                self.assertEqual(at(200, 220), (153, 102, 204), "brightness")
+                self.assertEqual(at(260, 220), (54, 54, 54), "saturation")
+                self.assertEqual([at(70, 330), at(25, 305)], [green, white], "position")
+                self.assertEqual(at(170, 330), green, "zIndex")
+                # Left of the frame the text has without the scale.
+                self.assertTrue(inked(black, 232, 280, 26, 64), "scaled text")
+                for point in ("70,450", "165,405", "275,405", "60,550", "220,550", "330,550"):
+                    command("tap", point)
+                events = [line for line in (latest / "output.log").read_text().splitlines() if line.startswith("effect ")]
+                self.assertEqual(events, ["effect behind", "effect scaled within", "effect scaled without",
+                                          "effect raised", "effect last"])
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
     def test_swiftui_shape_drawing(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:
             executable = Path(scratch) / "shape-drawing"

@@ -1,8 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftUI/ViewEffects
 
-The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewEffects.md). The names below have no declaration on the target, unless marked "declared".
-Declared means that it traps when used.
+The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewEffects.md). The names below have no declaration on the target.
 
 ## Beside the goal
 
@@ -20,11 +19,34 @@ Declared means that it traps when used.
 
 ## Not verified against the oracle
 
-The oracle has not run. No probe of the host app can deliver a touch, so what a touch reaches (U17 to U21 of the memo) may stay unverified.
+The probes of touch record `hitTest(_:with:)` on represented views, which the target cannot build (below), and no probe delivers a touch to a gesture.
+
+## Single pixels (PROMPT.md §7.6)
+
+These probes stay failing with their goldens; the largest difference of a component is given.
+
+- `clip_fill_style_antialiasing`: the slanted edge of a clip (0.26).
+- `clipped_fractional_edges`: clip edges between pixels, which the simulator resamples from its screen scale (0.41).
+- `order_scale_offset_rotation`: one edge of a rotated and scaled box (0.13).
+- `shadow_of_composed_stack`: the corner pixel of a sharp shadow (0.20).
+- `shadow_radius_four`, `shadow_radius_twelve`: one sample each of a blurred edge (0.012).
+
+## Text width
+
+`shadow_text_and_negative_offset` records `Shade` 48.33 points wide; the target's substitute for the system font gives 49.33, one point, with the frame's x half a
+point aside. The substitute's widths are judged as system-font text is; nothing of this area enters them.
+
+## Parts an effect cannot hold
+
+- A part that puts itself in the hosting view (a navigation stack or a tab view) traps under an effect.
+- A slider or a search field under a scale or a rotation traps; a `View.blur` around an effect traps when drawn.
+- A gesture written outside a scale or a rotation is mapped through it only when no padding, frame or background stands between them.
+- `zIndex` on a child of a `Group` of several views is lost under a padding or a frame written around the group.
+- `contentShape` with kinds other than `interaction` shapes nothing: previews and pointer effects are not there, and the accessibility frame stays the view's.
 
 ## Beyond the bound of the item
 
-Animated changes of these values; non-finite or negative radii and factors beyond U13; a view whose position or scale follows its own measured frame.
+Animated changes of these values; a view whose position or scale follows its own measured frame.
 
 ## Public probes waiting for names of other areas
 

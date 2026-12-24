@@ -76,13 +76,17 @@ internal struct SafeArea {
         let rect: CGRect
         let path: Path
         let evenOdd: Bool
-        func contains(_ point: CGPoint) -> Bool {
-            rect.contains(point) && path.containsForHitTesting(
+        var toLocal = CGAffineTransform.identity
+        func contains(_ window: CGPoint) -> Bool {
+            let point = window.applying(toLocal)
+            return rect.contains(point) && path.containsForHitTesting(
                 CGPoint(x: point.x - rect.minX, y: point.y - rect.minY),
                 evenOdd: evenOdd)
         }
     }
-    private var formViews: [UIView] = []
+    var formViews: [UIView] = []
+    // What the effects around the view being drawn do to a point of the window.
+    var effectTransform = CGAffineTransform.identity
     var dragRegions: [FormDragRegion] = []
     struct TapRegion {
         let node: ObjectIdentifier
@@ -90,8 +94,9 @@ internal struct SafeArea {
         let count: Int
         let action: TapAction
         var masks: [HitMask] = []
+        var toLocal = CGAffineTransform.identity
         func contains(_ point: CGPoint) -> Bool {
-            rect.contains(point) && masks.allSatisfy { $0.contains(point) }
+            rect.contains(point.applying(toLocal)) && masks.allSatisfy { $0.contains(point) }
         }
     }
     var tapRegions: [TapRegion] = []
@@ -291,6 +296,9 @@ internal struct SafeArea {
             return
         }
         rendering = true
+        let outer = ViewEngine.drawing
+        ViewEngine.drawing = self
+        defer { ViewEngine.drawing = outer }
         renderCount += 1
         defer { rendering = false; hasRendered = true }
         var currentView = view
@@ -374,6 +382,7 @@ internal struct SafeArea {
 
     func build(_ view: any View, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var layout = buildContent(view, node: node, environment: environment, revision: revision)
+        carryTraits(of: view, node: node, into: &layout)
         // A view around a single other view is the button or image that view is, and as hidden.
         if layout.barButton == nil, node.visited.count == 1, let child = node.children[node.visited.first!] {
             layout.barButton = child.barButton
@@ -483,7 +492,8 @@ internal struct SafeArea {
                 guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 self.accessibility.text(content, enabled: environment.isEnabled, in: rect)
-                let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
+                let shown = self.visibleBounds(of: window)
+                let visible = shown.contains(rect) ? rect : rect.intersection(shown)
                 if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment, proposal: proposal, modifiers: modifiers) {
                     if let painted = environment.paintedText(image, own: text.foreground, visible: visible, mapping: rect) { self.drawImage(painted, in: visible) }
                 }
@@ -531,7 +541,7 @@ internal struct SafeArea {
         let alpha = Float(opacity.isNaN ? 0 : min(1, max(0, opacity)))
         for layer in colorLayers.dropFirst(start) { layer.opacity *= alpha }
         // Views fade through their containers, so a control keeps its own alpha.
-        for view in formViews.dropFirst(controlStart) { view.alpha *= CGFloat(alpha) }
+        for view in formViews.dropFirst(controlStart) where !(view is EffectGroupView) { view.alpha *= CGFloat(alpha) }
         for view in indicatorViews.dropFirst(indicatorStart) { view.alpha *= CGFloat(alpha) }
         for view in textEntry.drawn.dropFirst(fieldStart) { view.alpha *= CGFloat(alpha) }
         return preferences
@@ -547,7 +557,7 @@ internal struct SafeArea {
         control.isUserInteractionEnabled = false
         container.isUserInteractionEnabled = false
         container.addSubview(control)
-        host.addSubview(container)
+        ((drawingView as? EffectGroupView) ?? host).addSubview(container)
         formViews.append(container)
     }
 
@@ -619,7 +629,7 @@ internal struct SafeArea {
         }
         var minX = x + edges.minX, minY = y + edges.minY, maxX = x + edges.maxX, maxY = y + edges.maxY
         // A region larger than the window is rasterized only where the window can show it.
-        let window = host.window?.bounds ?? host.bounds
+        let window = host.window.map { visibleBounds(of: $0) } ?? host.bounds
         if !(maxX - minX <= window.width && maxY - minY <= window.height) {
             (minX, minY) = (max(minX, window.minX), max(minY, window.minY))
             (maxX, maxY) = (min(maxX, window.maxX), min(maxY, window.maxY))

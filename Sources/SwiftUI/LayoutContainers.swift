@@ -13,14 +13,19 @@ extension GeometryReader: LayoutView {
         let owner = closureOwner?.value
         return ViewLayout(count: 1, draw: { rect, _ in
             let insets = engine.geometryInsets(for: rect, environment: environment)
-            if node.dirty || node.geometry != rect || node.updateValue as? EdgeInsets != insets || node.body == nil || node.inputRevision != revision {
+            let global = rect.applying(engine.effectTransform)
+            if node.dirty || node.geometry != rect || node.effectGeometry != global || node.updateValue as? EdgeInsets != insets || node.body == nil || node.inputRevision != revision {
                 node.dirty = false
                 node.inputRevision = revision
                 node.bodyRevision = engine.nextRevision()
                 node.geometry = rect
+                node.effectGeometry = global
                 node.updateValue = insets
+                let model = engine.animation.modelRect(rect)
+                // `applying` rounds the size even under the identity.
+                let modelGlobal = engine.effectTransform.isIdentity ? model : model.applying(engine.effectTransform)
                 node.body = EvaluationContext.deferredOwner.withValue(owner) {
-                    EvaluationContext.evaluate(on: node) { content(GeometryProxy(rect: engine.animation.modelRect(rect), safeAreaInsets: insets)) }
+                    EvaluationContext.evaluate(on: node) { content(GeometryProxy(rect: model, globalRect: modelGlobal, safeAreaInsets: insets)) }
                 }
             }
             return EvaluationContext.overlaysContent.withValue(true) {
@@ -166,11 +171,7 @@ internal enum dividerAxis {
         if axis == true, proposal.height < offer.height { offer.height = proposal.height }
         if axis == false, proposal.width < offer.width { offer.width = proposal.width }
         let (answers, offers, _) = stackAnswers(sizes, offer: offer, rect: rect, proposal: proposal, horizontal: axis == true)
-        var preferences: Preferences = [:]
-        for (index, frame) in frames(answers, in: rect).enumerated() {
-            merge(&preferences, children[index].render(in: frame, proposal: offers[index]))
-        }
-        return preferences
+        return drawStacked(children, in: frames(answers, in: rect), proposals: offers)
     }).withStackBaselines(of: children) { frames(sizes($0).0, in: CGRect(origin: .zero, size: $0)) }
 }
 

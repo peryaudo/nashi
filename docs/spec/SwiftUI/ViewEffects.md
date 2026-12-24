@@ -6,7 +6,7 @@ Spec memo for `clipped`, `clipShape`, `shadow`, `scaleEffect`, `rotationEffect`,
 shapes, fill styles and `contentShape(_:eoFill:)` in [Shapes](Shapes.md), `offset`, `opacity` and overlays in [Appearance](Appearance.md), the delivery of a
 touch in [TouchEvents](../UIKit/TouchEvents.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/ViewEffects.md).
 
-The oracle has not run for this area. Everything below is from the documentation or is marked as open.
+The documented behavior is below; the answers of the oracle to the open items are under "Observed".
 
 ## Scope
 
@@ -126,6 +126,41 @@ Updates.
 
 - U23. The `body` counts when an effect's parameter changes, and when it is set to an equal value.
 
+## Observed
+
+Probe names are under `SwiftUI/ViewEffects/`.
+
+- U1. None of the plain modifiers changes a frame (`frames_transforming_modifiers`, `clipped_order_with_offset`, `shadow_shows_stroke_holes`).
+- U2. A global frame read inside a scale or a rotation is the bounding box of the transformed rectangle; the size the reader sees is the untransformed one
+  (`geometry_inside_scale`, `geometry_inside_rotation`, `geometry_inside_flattened_scale`).
+- U3. A positioned view takes what it is offered and, in a dimension left open, its child's size; the child is offered the same (`position_in_stack`,
+  `position_fixed_size_parent`, `position_scroll_proposal`, `position_defaults`, `position_point_outside`).
+- U4. In right to left the point of `position`, the anchor and the turn sense are mirrored (`rtl_position_point`, `rtl_rotation_and_anchor`);
+  the offset of a shadow is not (`rtl_shadow_offset`).
+- U5. The clip of `clipped` shows the same edges with and without `antialiased` (`clipped_fractional_edges`).
+- U7. `clipped` and `clipShape` cut a shadow and an overlay written before them and leave those written after (`clip_cuts_shadow_and_overlay`).
+- U8. The blur is a Gaussian of standard deviation `radius`, composed on encoded components (`shadow_radius_four`, `shadow_radius_twelve`, `shadow_radius_zero`).
+- U9. Each drawn part casts its own shadow, onto the parts behind it too (`shadow_of_composed_stack`). A color's alpha weakens the shadow; `opacity` fades the view
+  and its shadow as one (`shadow_translucent_view`). A stroke's hole shows in its shadow (`shadow_shows_stroke_holes`).
+- U10. `brightness` adds the amount to each encoded component and clamps; alpha stays (`brightness_positive_mid_color`, `brightness_extremes`,
+  `brightness_translucent_and_group`).
+- U11. `saturation` mixes each color with its luma by the Rec. 709 weights on encoded components, past 1 too; a negative amount is 0 (`saturation_zero_primaries`,
+  `saturation_half_and_double`, `saturation_negative`).
+- U12. Adjacent `brightness` and `saturation` are clamped once, at the end (`order_brightness_and_saturation`); transforms and clips compose in the order written
+  (`order_scale_offset_rotation`, `order_clipped_and_scale`).
+- U13. A negative factor mirrors, 0 draws nothing (`scale_zero_and_negative`); enlarged text is resampled (`scale_text_sharpness`).
+- U14, U15. `zIndex` orders the children of `ZStack`, `VStack` and `HStack`; it passes through a custom view, a padding, `Group` and `ForEach`; equal values keep
+  the order of declaration, and of two on one view the inner holds (`zindex_in_zstack`, `zindex_in_linear_stacks`, `zindex_through_custom_view_and_padding`,
+  `zindex_through_group_foreach`, `zindex_ties_and_negative`, `zindex_applied_twice`). A change keeps state (`zindex_change_keeps_state`). The extra `body`
+  evaluations of its first step follow from the first comparison of a color made from a new `UIColor` object, which compares unequal ([ViewCore](ViewCore.md), V8).
+- U17 to U21, for `hitTest(_:with:)` of the hosting view on a represented `UIView`: `allowsHitTesting(false)` takes out the whole subtree whatever is said within,
+  and a sibling behind is reached; the view is reached where it is drawn under a scale, a rotation, `position` and `offset`; `clipped`, `clipShape` and `shadow`
+  leave the region as it was; the front one by `zIndex` is reached (`hit_disabled_container`, `hit_disabled_front_sibling`, `hit_under_scale`,
+  `hit_under_rotation`, `hit_under_position_and_offset`, `hit_clipped_overflow`, `hit_clip_shape_corner`, `hit_shadow_region`, `hit_follows_zindex`). The same
+  probes tell nothing about the gestures of SwiftUI: the hosting view's `hitTest` does not show them.
+
+The target takes the recorded rules of `hitTest` for gestures too: a transform moves a region, a clip and a shadow leave it, the front sibling is met first.
+
 ## How to observe
 
 - Frames by `GeometryReader` and a `PreferenceKey`; drawing by `drawHierarchy` into an sRGB bitmap of one pixel per point, as in [Shapes](Shapes.md#how-to-observe),
@@ -136,4 +171,7 @@ Updates.
 
 ## Not probed
 
-Animations of any of these values; non-finite arguments; a feedback of a measured frame into `position` or a scale.
+Animations of any of these values; a feedback of a measured frame into `position` or a scale. Non-finite arguments and a negative shadow radius trap on the target
+with the modifier's name. Also open: whether a clip bounds the region of a gesture (a tap outside a circle on a clipped view with `onTapGesture`, delivered to the
+app), whether `brightness` and `saturation` on a container filter each part or the composite (two overlapping translucent views under a strong amount), and the
+order of a shadow and a later color effect.

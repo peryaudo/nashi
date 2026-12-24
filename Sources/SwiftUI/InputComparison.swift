@@ -235,7 +235,11 @@ internal func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstCompa
         return lhs == rhs
     }
     if let lhs = lhs as? NavigationPath, let rhs = rhs as? NavigationPath { return lhs == rhs }
-    if let lhs = lhs as? Color, let rhs = rhs as? Color { return lhs == rhs }
+    if let lhs = lhs as? Color, let rhs = rhs as? Color {
+        // Reference-backed values compare their object first (ViewCore V8).
+        if firstComparison == .input, case .uiColor(let a) = lhs.storage, case .uiColor(let b) = rhs.storage, a !== b { return false }
+        return lhs == rhs
+    }
     if let lhs = lhs as? any MountProperty { return lhs.sameInput(as: rhs) }
     if let lhs = lhs as? any ExternalMountProperty { return lhs.sameInput(as: rhs) }
     var semanticEqual = false
