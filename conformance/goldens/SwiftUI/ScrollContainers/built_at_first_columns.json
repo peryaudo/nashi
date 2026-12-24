@@ -51,9 +51,123 @@
       "key": "restAlive",
       "kind": "value",
       "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    {
+      "key": "belowRestScrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "belowRestViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0],
+        [0.0, 1262.0, 402.0, 80.0]
+      ]
+    },
+    {
+      "key": "belowRestContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1680.0],
+        [3000.0, 80.0]
+      ]
+    },
+    {
+      "key": "belowRestOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "belowRestInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "belowRestFrames",
+      "kind": "geometry",
+      "value": {
+        "inner": [0.0, 1262.0, 402.0, 80.0],
+        "r0": [0.0, 1262.0, 60.0, 80.0],
+        "r1": [60.0, 1262.0, 60.0, 80.0],
+        "stack": [0.0, 1262.0, 3000.0, 80.0]
+      }
+    },
+    {
+      "key": "belowRestBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    {
+      "key": "belowRestAlive",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    {
+      "key": "belowSeenScrollCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "belowSeenViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0],
+        [0.0, 562.0, 402.0, 80.0]
+      ]
+    },
+    {
+      "key": "belowSeenContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1680.0],
+        [3000.0, 80.0]
+      ]
+    },
+    {
+      "key": "belowSeenOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 638.0],
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "belowSeenInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "belowSeenFrames",
+      "kind": "geometry",
+      "value": {
+        "inner": [0.0, 562.0, 402.0, 80.0],
+        "r0": [0.0, 562.0, 60.0, 80.0],
+        "r1": [60.0, 562.0, 60.0, 80.0],
+        "stack": [0.0, 562.0, 3000.0, 80.0]
+      }
+    },
+    {
+      "key": "belowSeenBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6"]
+    },
+    {
+      "key": "belowSeenAlive",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e70d7ceca7295ce0fba49f94a1e304079a31cbd9d1d55fbb9d95dbe033d7d8e1"
+  "source_sha256": "70242e682b0430e16c19611609a026e38000c51cbf480b917c45e98b7b8a30e9"
 }

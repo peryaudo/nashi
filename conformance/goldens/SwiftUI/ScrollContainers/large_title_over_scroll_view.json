@@ -90,9 +90,117 @@
       "key": "slidBar",
       "kind": "geometry",
       "value": [54.0]
+    },
+    {
+      "key": "sidewaysRestScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sidewaysRestViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 464.0, 402.0, 80.0]
+      ]
+    },
+    {
+      "key": "sidewaysRestContentSizes",
+      "kind": "geometry",
+      "value": [
+        [1000.0, 80.0]
+      ]
+    },
+    {
+      "key": "sidewaysRestOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0]
+      ]
+    },
+    {
+      "key": "sidewaysRestInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "sidewaysRestFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 464.0, 1000.0, 80.0],
+        "r0": [0.0, 464.0, 100.0, 80.0],
+        "scroll": [0.0, 464.0, 402.0, 80.0]
+      }
+    },
+    {
+      "key": "sidewaysRestBar",
+      "kind": "geometry",
+      "value": [106.0]
+    },
+    {
+      "key": "sidewaysRestTitles",
+      "kind": "geometry",
+      "value": [
+        [16.0, 119.666667, 87.0, 40.666667]
+      ]
+    },
+    {
+      "key": "sidewaysSlidScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sidewaysSlidViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 464.0, 402.0, 80.0]
+      ]
+    },
+    {
+      "key": "sidewaysSlidContentSizes",
+      "kind": "geometry",
+      "value": [
+        [1000.0, 80.0]
+      ]
+    },
+    {
+      "key": "sidewaysSlidOffsets",
+      "kind": "geometry",
+      "value": [
+        [150.0, 0.0]
+      ]
+    },
+    {
+      "key": "sidewaysSlidInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "sidewaysSlidFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [-150.0, 464.0, 1000.0, 80.0],
+        "r0": [-150.0, 464.0, 100.0, 80.0],
+        "scroll": [0.0, 464.0, 402.0, 80.0]
+      }
+    },
+    {
+      "key": "sidewaysSlidBar",
+      "kind": "geometry",
+      "value": [106.0]
+    },
+    {
+      "key": "sidewaysSlidTitles",
+      "kind": "geometry",
+      "value": [
+        [16.0, 119.666667, 87.0, 40.666667]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "90fa05a947afcf8a30d97b0abeaec02c1d1fdf935ff289741634721245dab07c"
+  "source_sha256": "c10c2d1e61005c82f74179ef76d4552f6659491ec7373b75b6c5d3cc41d3df72"
 }
