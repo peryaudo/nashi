@@ -41,6 +41,12 @@ empty one. A UIKit app answers them after its launch
 While the app is off the screen, tap and text requests fail. An explicit host server has no life cycle and answers with
 an error. `nashi lifecycle memory-warning` sends nothing and reports the unimplemented delivery.
 
+## Network requests
+
+Request bytes 12 and 13 (`nashi network offline|online`) carry no payload and succeed with an empty one. Every app
+with a request server answers them ([PathMonitor](../Network/PathMonitor.md), N1 to N4). The answer is sent once the
+path monitors' handlers that the change calls have returned, so a command whose handler never runs times out.
+
 ## Running UIKit apps
 
 UIApplicationMain installs a request source on the main queue when the launcher

@@ -38,7 +38,7 @@ cases of `NWPath.Status`. Everything else of the two types is named in
 - D1. A monitor observes the network and reports its changes [monitor]. `init()` observes all interface types [init].
 - D2. `start(queue:)` begins monitoring and names the queue on which path events are delivered [start] [queue].
 - D3. `currentPath` is the path the monitor currently observes [current]. The page declares it with a getter and a
-  setter; this is to be confirmed by a compile probe (U11).
+  setter (U11).
 - D4. `pathUpdateHandler` is an optional `@Sendable` closure that receives path updates [handler]. The monitor tells
   its user when the available networks change [wwdc].
 - D5. `cancel()` stops path updates [cancel].
@@ -56,36 +56,39 @@ answers of iOS. The oracle cannot take the simulator off its network (PROMPT.md 
   belongs to the session and lasts until it ends or the other command is given. Repeating the present state changes
   nothing and calls no handler.
 - N3. Each change reaches every monitor that has been started and not cancelled: its `currentPath` gives the new
-  path, and its handler, if set, is called once with that path on its queue, before the command reports the session
-  settled.
+  path, and its handler, if set, is called once with that path on its queue. The command reports success after those
+  calls have returned.
 - N4. A monitor started while the session is offline sees `unsatisfied` from the start.
 - N5. Nashi never produces `requiresConnection`; the case exists so that an app's `switch` compiles.
 - N6. What iOS does at the start of a monitor, before it and after `cancel()` follows the answers to U1 to U9, and
   applies to an offline session with `unsatisfied` in place of the status observed.
 
-## Unspecified: confirm with a probe
+## Unspecified, answered by the oracle
 
-The host's simulator has a network, so a probe sees the online answers only.
+The host's simulator has a network, so a probe sees the online answers only. Probe names are under
+`Network/PathMonitor/`.
 
-- U1. `currentPath.status` of a new monitor before `start(queue:)`: `satisfied`, `unsatisfied` or
-  `requiresConnection`.
-- U2. Whether a handler set before `start(queue:)` is called without any change of the network, and how often in a
-  bounded wait of a second or two: never, once, or more.
-- U3. Whether that call is on the given queue (tested with a queue-specific key), and whether it can happen before
-  `start(queue:)` returns (compare the order with a mark made after the call returns, on the same serial queue and
-  from another thread).
-- U4. `currentPath.status` right after `start(queue:)` returns, and inside the handler compared with the argument's.
-- U5. A handler set after `start(queue:)`, once the path has been delivered to nobody: whether it receives the
-  present path, or nothing until a change.
-- U6. After `cancel()`: whether a call already due or any later call reaches the handler; what `currentPath.status`
-  gives (the last status, or that of U1); whether `pathUpdateHandler` is still non-nil.
-- U7. `cancel()` of a never-started monitor, and a second `cancel()`: return, or the process ends.
-- U8. `start(queue:)` after `cancel()`, and a second `start(queue:)` with the same or another queue: whether the
-  process goes on, and if it does, whether the handler is called again and on which queue.
-- U9. Two started monitors: whether each gets its own call.
-- U10. The status a started monitor reports on the simulator (expected to agree with N1).
-- U11. Compile probes: `currentPath` assigned to (D3); the handler's type as declared in D4;
-  the conformances listed in `api-docs/Network.json`.
+- U1. A new monitor that is not started gives `unsatisfied`, and has no handler (`new_monitor_state`).
+- U2. A handler set before `start(queue:)` is called once without any change of the network (`first_delivery_count`).
+- U3. The call is on the given queue, and none has happened when `start(queue:)` returns on a serial queue that is
+  still busy with the caller (`delivery_queue`).
+- U4. With the queue suspended, `currentPath.status` right after `start(queue:)` is `unsatisfied`. Inside the handler
+  the argument's status and `currentPath.status` are both `satisfied`, as is `currentPath.status` later
+  (`status_after_delivery`).
+- U5. A handler set after `start(queue:)`, once the path has been delivered to nobody, is not called without a change
+  (`handler_set_after_start`).
+- U6. A delivery already due when `cancel()` is called still reaches the handler (`cancel_before_delivery`). After
+  `cancel()` of a started monitor the status stays `satisfied`, `pathUpdateHandler` reads nil and no later call
+  arrives (`state_after_cancel`).
+- U7. `cancel()` of a never-started monitor returns, leaves the handler in place and the status `unsatisfied`
+  (`cancel_without_start`). A second `cancel()` returns, and `satisfied` is read right after a start and two cancels
+  (`cancel_twice`).
+- U8. `start(queue:)` after `cancel()` returns and calls nothing (`start_after_cancel`). A second `start(queue:)` with
+  another queue returns and calls nothing (`start_twice_other_queue`).
+- U9. Each of two started monitors gets its own call (`two_monitors`).
+- U10. A started monitor reports `satisfied` on the simulator (`status_after_delivery`), as N1 says.
+- U11. `currentPath` can be assigned to (`compile_current_path_assignment`); the handler's type and the conformances
+  compile as listed (`compile_monitor_members`, `compile_conformances`).
 
 ## Probes
 
@@ -113,4 +116,16 @@ The probes drive the run loop and wait at most 0.8 s in real time. A count of ca
 
 ## Not probed
 
-The offline behavior (N2 to N4) is checked by tests of Nashi's own.
+The offline behavior (N2 to N4) is checked by `BuildTests.test_network_command_changes_what_path_monitors_report`.
+
+Nashi's choices where no source decides, with the input that would settle each:
+
+- A handler set or replaced after `start(queue:)` while the first delivery is still queued is the one called.
+  Suspend the queue, start, set the handler, resume.
+- `cancel()` of a started monitor whose first delivery is still queued makes `currentPath` the session's path at once.
+  Suspend the queue, start, cancel, read before resuming.
+- `start(queue:)` after `cancel()` of a never-started monitor does nothing. Cancel, set a handler, start, wait.
+- A handler set after `cancel()` of a started monitor reads back and is never called. Start, cancel, set, read, wait.
+- A started monitor the app no longer references gets the first delivery and no later change. Release it after the
+  start and record whether a handler with a weak reference to it finds it.
+- Assigning `currentPath` traps. Assign another monitor's path and read it back.

@@ -571,6 +571,91 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             self.assertEqual(log.read_text(), "background\nforeground\nterminate\n")
             command("tree", status=1)
 
+    def test_network_command_changes_what_path_monitors_report(self):
+        # docs/spec/Network/PathMonitor.md, N1-N4: no golden can show an offline path.
+        with tempfile.TemporaryDirectory(prefix="nashi-app-path-") as scratch:
+            package = self.make_package(scratch)
+            log = Path(scratch) / "path.log"
+            (package / "Sources/MinimalApp/main.swift").write_text("""import Foundation
+import Network
+import UIKit
+
+let lock = NSLock()
+func note(_ line: String) {
+    lock.lock()
+    defer { lock.unlock() }
+    let text = (try? String(contentsOfFile: %(log)s, encoding: .utf8)) ?? ""
+    try! (text + line + "\\n").write(toFile: %(log)s, atomically: true, encoding: .utf8)
+}
+
+func watch(_ name: String, on queue: DispatchQueue) -> NWPathMonitor {
+    let monitor = NWPathMonitor()
+    monitor.pathUpdateHandler = { [weak monitor] path in
+        note("\\(name) \\(path.status) \\(monitor!.currentPath.status)")
+    }
+    monitor.start(queue: queue)
+    return monitor
+}
+
+class PathDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    var monitors: [NWPathMonitor] = []
+    var cancelled: NWPathMonitor?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        monitors = [watch("main", on: .main), watch("other", on: DispatchQueue.global())]
+        cancelled = watch("cancelled", on: .main)
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIViewController()
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+    func applicationDidEnterBackground(_ application: UIApplication) {
+        cancelled?.cancel()
+        note("kept \\(cancelled!.currentPath.status) \\(cancelled!.pathUpdateHandler == nil)")
+        monitors.append(watch("late", on: .main))
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(PathDelegate.self))
+""" % {"log": json.dumps(str(log))})
+
+            def command(*arguments, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=package,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, status, result.stderr)
+
+            seen = 0
+
+            def added():
+                nonlocal seen
+                lines = log.read_text().splitlines()
+                new, seen = lines[seen:], len(lines)
+                return sorted(new)
+
+            def all_of(status, *names):
+                return sorted(f"{name} {status} {status}" for name in names)
+
+            command("build")
+            command("run")
+            command("tree")
+            deadline = time.monotonic() + HANG_LIMIT
+            while not (log.exists() and len(log.read_text().splitlines()) == 3):
+                self.assertLess(time.monotonic(), deadline, "no first delivery")
+                time.sleep(0.02)
+            self.assertEqual(added(), all_of("satisfied", "main", "other", "cancelled"))
+            command("network", "online")
+            self.assertEqual(added(), [])
+            command("network", "offline")
+            self.assertEqual(added(), all_of("unsatisfied", "main", "other", "cancelled"))
+            command("network", "offline")
+            self.assertEqual(added(), [])
+            command("lifecycle", "background")
+            command("tree")
+            self.assertEqual(added(), ["kept unsatisfied true", "late unsatisfied unsatisfied"])
+            command("network", "online")
+            self.assertEqual(added(), all_of("satisfied", "main", "other", "late"))
+            command("lifecycle", "terminate")
+
     def test_running_minimal_app_tap_and_type(self):
         with tempfile.TemporaryDirectory(prefix="nashi-app-input-") as scratch:
             package = self.make_package(scratch)

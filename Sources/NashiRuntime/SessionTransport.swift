@@ -103,6 +103,7 @@ public final class SessionTransport {
         case 9: decoded = .background
         case 10: decoded = .foreground
         case 11: decoded = .terminate
+        case 12, 13: SessionNetwork.shared.answer(dup(client), online: request == 13); return true
         case 3, 4, 6:
             guard let size = readBytes(client, count: 4) else {
                 sendResponse(client, status: 1, bytes: Array("incomplete input length".utf8))
