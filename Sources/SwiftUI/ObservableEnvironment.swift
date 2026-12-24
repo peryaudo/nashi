@@ -70,13 +70,13 @@ private final class ObservationRegistration: @unchecked Sendable {
     private let lock = NSLock()
     private var tracking: ObservationTracking?
     private var changed = false
-    var objects: Set<ObjectIdentifier> = []
+    var readsObject = false
     var fired: Bool { lock.withLock { changed } }
 
     func receive(_ tracking: ObservationTracking, onChange: () -> Void) {
         if tracking.changed == \Sentinel.value {
             self.tracking = tracking
-            objects = Self.objects(of: tracking)
+            readsObject = Self.readsObject(tracking)
         } else {
             tracking.cancel()
             lock.withLock { changed = true }
@@ -84,27 +84,27 @@ private final class ObservationRegistration: @unchecked Sendable {
         }
     }
 
-    // The toolchain's library names the observed objects in no interface.
-    private static func objects(of tracking: ObservationTracking) -> Set<ObjectIdentifier> {
+    // The toolchain's library tells what a registration observes through no interface.
+    private static func readsObject(_ tracking: ObservationTracking) -> Bool {
         guard let entries = Mirror(reflecting: tracking).descendant("list", "entries") as? [ObjectIdentifier: Any] else {
             preconditionFailure("Observation's access list has another layout")
         }
-        return Set(entries.filter { _, entry in
+        return entries.values.contains { entry in
             guard let properties = Mirror(reflecting: entry).descendant("properties") as? Set<AnyKeyPath> else {
                 preconditionFailure("Observation's access entry has another layout")
             }
             return !properties.contains(\Sentinel.value)
-        }.keys)
+        }
     }
 
     deinit { tracking?.cancel() }
 }
 
 // A node's registrations, at most two for each closure it evaluates: the latest one, and the
-// first before it whose object has since been replaced or removed, so that a change of that
-// object still reaches the node once.
+// first since a change that read an object, whose properties and objects the later evaluations
+// may no longer read. A change of either ends both.
 internal final class ObservedReads: @unchecked Sendable {
-    private var sites: [AnyHashable: (latest: ObservationRegistration, replaced: ObservationRegistration?)] = [:]
+    private var sites: [AnyHashable: (latest: ObservationRegistration, earlier: ObservationRegistration?)] = [:]
 
     private var revisions: [AnyHashable: Int] = [:]
 
@@ -115,7 +115,7 @@ internal final class ObservedReads: @unchecked Sendable {
     // Whether a change has reached the closure at the site since its last evaluation.
     func changed(at site: AnyHashable) -> Bool {
         guard let reads = sites[site] else { return false }
-        return reads.latest.fired || reads.replaced?.fired == true
+        return reads.latest.fired || reads.earlier?.fired == true
     }
 
     func observe<T>(at site: AnyHashable, onChange: @escaping @Sendable () -> Void, _ body: () -> T) -> T {
@@ -126,18 +126,11 @@ internal final class ObservedReads: @unchecked Sendable {
             return body()
         }, willSet: { [weak next] tracking in next?.receive(tracking, onChange: onChange) })
         sentinel.report()
-        let last = sites[site]?.latest
-        var replaced = sites[site]?.replaced
-        // An evaluation that a change brought about depends on what it reads and nothing older.
-        if let old = replaced, old.fired || last?.fired == true || old.objects.isSubset(of: next.objects) {
-            replaced = nil
+        var earlier: ObservationRegistration?
+        if let reads = sites[site], !changed(at: site) {
+            earlier = reads.earlier ?? (reads.latest.readsObject ? reads.latest : nil)
         }
-        // Reading only some of the same objects drops a property, not an object.
-        if replaced == nil, let last, !last.fired, !last.objects.isSubset(of: next.objects),
-           next.objects.isEmpty || !next.objects.isSubset(of: last.objects) {
-            replaced = last
-        }
-        sites[site] = (next, replaced)
+        sites[site] = (next, earlier)
         return result
     }
 }

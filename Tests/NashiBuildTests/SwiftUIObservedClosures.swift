@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // docs/spec/SwiftUI/ObservableEnvironment.md: the closures a view stores depend on what they read,
-// and an evaluation keeps no dependency on a property it no longer reads.
+// and a property that the view's own state stopped it reading evaluates it once more.
 import SwiftUI
 import UIKit
 
@@ -78,7 +78,10 @@ private struct Pushing: View {
         settle(window)
         model.a = "dropped"
         settle(window)
-        expect(journal, "switching", ["a", "b"])
+        expect(journal, "switching", ["a", "b", "b"])
+        model.a = "dropped again"
+        settle(window)
+        expect(journal, "switching", ["a", "b", "b"])
         window.isHidden = true
 
         for (step, key) in [("present", "sheet"), ("push", "destination")] {
