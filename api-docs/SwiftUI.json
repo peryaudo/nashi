@@ -25748,6 +25748,63 @@
       "url": "https://developer.apple.com/documentation/swiftui/timelineview/context/cadence-swift.enum/minutes",
       "area": "SwiftUI/TimelineView",
       "compileProbe": "SwiftUI/TimelineView/compile_view_members"
+    },
+    {
+      "name": "ShapeStyle.tertiary",
+      "kind": "property",
+      "declaration": "@export(implementation) static var tertiary: HierarchicalShapeStyle { get }",
+      "where": "Self == HierarchicalShapeStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shapestyle/tertiary-swift.type.property",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Tint/compile_hierarchical_levels"
+    },
+    {
+      "name": "ShapeStyle.quaternary",
+      "kind": "property",
+      "declaration": "@export(implementation) static var quaternary: HierarchicalShapeStyle { get }",
+      "where": "Self == HierarchicalShapeStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shapestyle/quaternary-swift.type.property",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Tint/compile_hierarchical_levels"
+    },
+    {
+      "name": "ShapeStyle.quinary",
+      "kind": "property",
+      "declaration": "@export(implementation) static var quinary: HierarchicalShapeStyle { get }",
+      "where": "Self == HierarchicalShapeStyle",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shapestyle/quinary-swift.type.property",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/Tint/compile_hierarchical_levels"
     }
   ]
 }

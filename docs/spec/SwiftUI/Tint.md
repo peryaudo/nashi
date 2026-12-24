@@ -13,6 +13,15 @@ What `View.tint(_:)` colors on the target, and what is not established.
   not) and `SystemFont/return_mark_ink_tinted` (a navigation stack's back mark stays neutral in the light style, and its image view
   reports the tint).
 
+## Hierarchical levels
+
+`ShapeStyle` has the static members
+[secondary](https://developer.apple.com/documentation/swiftui/shapestyle/secondary-swift.type.property),
+[tertiary](https://developer.apple.com/documentation/swiftui/shapestyle/tertiary-swift.type.property),
+[quaternary](https://developer.apple.com/documentation/swiftui/shapestyle/quaternary-swift.type.property) and, from iOS 16,
+[quinary](https://developer.apple.com/documentation/swiftui/shapestyle/quinary-swift.type.property), each a
+`HierarchicalShapeStyle`.
+
 ## Target
 
 A dynamic color is resolved by the color scheme of the environment, and `Color.red` is the system's red, as for a foreground
@@ -27,16 +36,19 @@ The tint is also the `tintColor` of a hosted `Slider`, segmented control and nav
 differently: UIKit colors its selected segment by a property of its own,
 [selectedSegmentTintColor](https://developer.apple.com/documentation/uikit/uisegmentedcontrol/selectedsegmenttintcolor).
 
-## Not probed
+## Probes without a golden yet
 
-Only the two observations above are recorded. The following are the target's choices; a sample of the named point under a tint of
-a color made from components, in both color schemes, would settle each.
+The items below are Unspecified by the documentation. A probe records each, with colors made from components; until the oracle
+answers, the target's behavior above is its own choice. These probes have no holdout counterpart: the item's bound counts public
+probes only.
 
-- The text of a button's label, inside and outside a `List` and in a toolbar item, with and without a tint. Without a tint the
-  target draws it in the foreground color.
-- The label of a navigation link outside and inside a `List`, text and unfilled shape.
-- The track of a `Toggle`, on from the start and after a tap; the filled part of a `Slider`; a spoke of a `ProgressView`.
-- The selected segment and a title of a segmented `Picker`.
-- The insertion point of a focused search field.
-- `ShapeStyle.secondary` and further levels over a color foreground style. The target still stops with a diagnostic there: no
-  source gives the values.
+| Question | Probe |
+|---|---|
+| Secondary style over a color, shape and text | `Tint/secondary_over_color`, `SystemFont/secondary_text_over_color` |
+| Further levels over a color and over the default style | `Tint/levels_over_color`, `Tint/levels_default_foreground`, `Tint/compile_hierarchical_levels` |
+| Toggle track, slider parts, progress spokes | `Tint/toggle_track_tinted`, `Tint/slider_parts_tinted`, `Tint/progress_spokes_tinted` |
+| Segmented picker | `SystemFont/segmented_picker_tinted` |
+| Button title: plain, disabled, own style, list row, toolbar | `SystemFont/button_label_ink`, `button_list_label_ink`, `button_toolbar_label_ink` |
+| Navigation link outside and inside a list | `SystemFont/link_label_outside_list`, `link_label_in_list` |
+| Navigation title, back mark, toolbar item | `SystemFont/navigation_title_tinted`, `pushed_screen_tinted` |
+| Insertion point and magnifier of a search field | `SystemFont/search_field_tint_outside`, `search_field_tint_around_searchable`, `search_field_tint_on_content` |
