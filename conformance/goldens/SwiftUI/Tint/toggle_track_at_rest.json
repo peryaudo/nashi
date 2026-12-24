@@ -1,0 +1,118 @@
+{
+  "probe": "SwiftUI/Tint/toggle_track_at_rest",
+  "records": [
+    {
+      "key": "lightCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lightonFrame",
+      "kind": "geometry",
+      "value": [311.0, 408.0, 63.0, 28.0]
+    },
+    {
+      "key": "lightonSamples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.501961, 1.0],
+        [0.8, 0.2, 0.501961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightonHasTint",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lightonContainerTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    },
+    {
+      "key": "lightoffFrame",
+      "kind": "geometry",
+      "value": [311.0, 466.0, 63.0, 28.0]
+    },
+    {
+      "key": "lightoffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0],
+        [0.772549, 0.772549, 0.780392, 1.0]
+      ]
+    },
+    {
+      "key": "lightoffHasTint",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lightoffContainerTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    },
+    {
+      "key": "darkCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "darkonFrame",
+      "kind": "geometry",
+      "value": [311.0, 408.0, 63.0, 28.0]
+    },
+    {
+      "key": "darkonSamples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.501961, 1.0],
+        [0.8, 0.2, 0.501961, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkonHasTint",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "darkonContainerTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    },
+    {
+      "key": "darkoffFrame",
+      "kind": "geometry",
+      "value": [311.0, 466.0, 63.0, 28.0]
+    },
+    {
+      "key": "darkoffSamples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0],
+        [0.27451, 0.27451, 0.286275, 1.0]
+      ]
+    },
+    {
+      "key": "darkoffHasTint",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "darkoffContainerTint",
+      "kind": "color",
+      "value": [0.8, 0.2, 0.5, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adc87facf483adb178dc0d357f5d6ec2131b782874fe8a3811f87615b4911269"
+}
