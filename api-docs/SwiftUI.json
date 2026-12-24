@@ -37269,6 +37269,187 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/fullscreencover(ispresented:ondismiss:content:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/EnvironmentActions/compile_dismiss_cover"
+    },
+    {
+      "name": "AnyTransition",
+      "kind": "struct",
+      "declaration": "@frozen struct AnyTransition",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anytransition",
+      "area": "SwiftUI/AnyTransition",
+      "compileProbe": "SwiftUI/Transitions/compile_transitions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "AnyTransition.opacity",
+      "kind": "property",
+      "declaration": "nonisolated(unsafe) static let opacity: AnyTransition",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anytransition/opacity",
+      "area": "SwiftUI/AnyTransition",
+      "compileProbe": "SwiftUI/Transitions/compile_transitions"
+    },
+    {
+      "name": "AnyTransition.slide",
+      "kind": "property",
+      "declaration": "static var slide: AnyTransition { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anytransition/slide",
+      "area": "SwiftUI/AnyTransition",
+      "compileProbe": "SwiftUI/Transitions/compile_transitions"
+    },
+    {
+      "name": "AnyTransition.scale",
+      "kind": "property",
+      "declaration": "static var scale: AnyTransition { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anytransition/scale",
+      "area": "SwiftUI/AnyTransition",
+      "compileProbe": "SwiftUI/Transitions/compile_transitions"
+    },
+    {
+      "name": "AnyTransition.scale(scale:anchor:)",
+      "kind": "method",
+      "declaration": "static func scale(scale: CGFloat, anchor: UnitPoint = .center) -> AnyTransition",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anytransition/scale(scale:anchor:)",
+      "area": "SwiftUI/AnyTransition",
+      "compileProbe": "SwiftUI/Transitions/compile_transitions"
+    },
+    {
+      "name": "AnyTransition.move(edge:)",
+      "kind": "method",
+      "declaration": "static func move(edge: Edge) -> AnyTransition",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anytransition/move(edge:)",
+      "area": "SwiftUI/AnyTransition",
+      "compileProbe": "SwiftUI/Transitions/compile_transitions"
+    },
+    {
+      "name": "AnyTransition.push(from:)",
+      "kind": "method",
+      "declaration": "static func push(from edge: Edge) -> AnyTransition",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anytransition/push(from:)",
+      "area": "SwiftUI/AnyTransition",
+      "compileProbe": "SwiftUI/Transitions/compile_transitions"
+    },
+    {
+      "name": "AnyTransition.asymmetric(insertion:removal:)",
+      "kind": "method",
+      "declaration": "static func asymmetric(insertion: AnyTransition, removal: AnyTransition) -> AnyTransition",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anytransition/asymmetric(insertion:removal:)",
+      "area": "SwiftUI/AnyTransition",
+      "compileProbe": "SwiftUI/Transitions/compile_transitions"
+    },
+    {
+      "name": "AnyTransition.combined(with:)",
+      "kind": "method",
+      "declaration": "func combined(with other: AnyTransition) -> AnyTransition",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anytransition/combined(with:)",
+      "area": "SwiftUI/AnyTransition",
+      "compileProbe": "SwiftUI/Transitions/compile_transitions"
+    },
+    {
+      "name": "View.transition(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func transition(_ t: AnyTransition) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/transition(_:)-5h5h0",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Transitions/compile_transitions"
     }
   ]
 }
