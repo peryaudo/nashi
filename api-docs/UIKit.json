@@ -65385,7 +65385,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitenvironment/traitcollection",
       "area": "UIKit/Orientation",
-      "compileProbe": "NashiHost/Orientation/landscape_right_insets"
+      "compileProbe": "NashiHost/Orientation/landscape_right_insets",
+      "note": "SwiftUI/EnvironmentActions/scheme_window_traits also reads it on a UIHostingController, which inherits it from UIViewController."
     },
     {
       "name": "UIStatusBarManager",
