@@ -45,9 +45,84 @@
       "key": "color_stack",
       "kind": "geometry",
       "value": [50.0, 40.0]
+    },
+    {
+      "key": "padded_both_names",
+      "kind": "value",
+      "value": ["fixed", "padded", "stack", "text"]
+    },
+    {
+      "key": "padded_both_fixed",
+      "kind": "geometry",
+      "value": [-33.0, -8.0, 156.0, 36.0]
+    },
+    {
+      "key": "padded_both_padded",
+      "kind": "geometry",
+      "value": [-33.0, -8.0, 156.0, 36.0]
+    },
+    {
+      "key": "padded_both_stack",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "padded_both_text",
+      "kind": "geometry",
+      "value": [-25.0, 0.0, 140.0, 20.0]
+    },
+    {
+      "key": "padded_down_names",
+      "kind": "value",
+      "value": ["fixed", "padded", "stack", "text"]
+    },
+    {
+      "key": "padded_down_fixed",
+      "kind": "geometry",
+      "value": [12.0, -28.0, 66.0, 76.0]
+    },
+    {
+      "key": "padded_down_padded",
+      "kind": "geometry",
+      "value": [12.0, -28.0, 66.0, 76.0]
+    },
+    {
+      "key": "padded_down_stack",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "padded_down_text",
+      "kind": "geometry",
+      "value": [20.0, -20.0, 50.0, 60.0]
+    },
+    {
+      "key": "padded_across_names",
+      "kind": "value",
+      "value": ["fixed", "padded", "stack", "text"]
+    },
+    {
+      "key": "padded_across_fixed",
+      "kind": "geometry",
+      "value": [-33.0, -8.0, 156.0, 36.0]
+    },
+    {
+      "key": "padded_across_padded",
+      "kind": "geometry",
+      "value": [-33.0, -8.0, 156.0, 36.0]
+    },
+    {
+      "key": "padded_across_stack",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "padded_across_text",
+      "kind": "geometry",
+      "value": [-25.0, 0.0, 140.0, 20.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5c6e4c12feded33daecf7d06d6b2613305729b3a5fee4aa182696771083d8cd8"
+  "source_sha256": "d73c78a1c26eb060b4f1eb237a9f4bccb82892269e2bdab790c6d394263f1ad4"
 }
