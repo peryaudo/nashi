@@ -1,0 +1,1040 @@
+{
+  "probe": "SwiftUI/ScrollContainers/content_size_with_sections_and_single_views",
+  "records": [
+    {
+      "key": "shortRestScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "shortRestViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "shortRestContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1570.0]
+      ]
+    },
+    {
+      "key": "shortRestOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "shortRestInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "shortRestFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "shortRestBuilt",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16"]
+    },
+    {
+      "key": "shortStep0ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "shortStep0ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "shortStep0ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1570.0]
+      ]
+    },
+    {
+      "key": "shortStep0Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -52.0]
+      ]
+    },
+    {
+      "key": "shortStep0Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "shortStep0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "shortStep0Built",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16"]
+    },
+    {
+      "key": "shortStep1ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "shortStep1ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "shortStep1ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1570.0]
+      ]
+    },
+    {
+      "key": "shortStep1Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -42.0]
+      ]
+    },
+    {
+      "key": "shortStep1Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "shortStep1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "shortStep1Built",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17"]
+    },
+    {
+      "key": "shortStep2ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "shortStep2ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "shortStep2ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1570.0]
+      ]
+    },
+    {
+      "key": "shortStep2Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -22.0]
+      ]
+    },
+    {
+      "key": "shortStep2Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "shortStep2Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "shortStep2Built",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17"]
+    },
+    {
+      "key": "longRestScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "longRestViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "longRestContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 2309.0]
+      ]
+    },
+    {
+      "key": "longRestOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "longRestInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "longRestFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "longRestBuilt",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"]
+    },
+    {
+      "key": "longStep0ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "longStep0ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "longStep0ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 2309.0]
+      ]
+    },
+    {
+      "key": "longStep0Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -52.0]
+      ]
+    },
+    {
+      "key": "longStep0Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "longStep0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "longStep0Built",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"]
+    },
+    {
+      "key": "longStep1ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "longStep1ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "longStep1ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 2309.0]
+      ]
+    },
+    {
+      "key": "longStep1Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -42.0]
+      ]
+    },
+    {
+      "key": "longStep1Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "longStep1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "longStep1Built",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"]
+    },
+    {
+      "key": "longStep2ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "longStep2ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "longStep2ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 2309.0]
+      ]
+    },
+    {
+      "key": "longStep2Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -22.0]
+      ]
+    },
+    {
+      "key": "longStep2Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "longStep2Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "longStep2Built",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10"]
+    },
+    {
+      "key": "singleRestScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "singleRestViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "singleRestContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1394.0]
+      ]
+    },
+    {
+      "key": "singleRestOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "singleRestInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "singleRestFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "singleRestBuilt",
+      "kind": "value",
+      "value": ["h0", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17"]
+    },
+    {
+      "key": "singleStep0ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "singleStep0ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "singleStep0ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1394.0]
+      ]
+    },
+    {
+      "key": "singleStep0Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -52.0]
+      ]
+    },
+    {
+      "key": "singleStep0Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "singleStep0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "singleStep0Built",
+      "kind": "value",
+      "value": ["h0", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17"]
+    },
+    {
+      "key": "singleStep1ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "singleStep1ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "singleStep1ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1394.0]
+      ]
+    },
+    {
+      "key": "singleStep1Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -42.0]
+      ]
+    },
+    {
+      "key": "singleStep1Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "singleStep1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "singleStep1Built",
+      "kind": "value",
+      "value": ["h0", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18"]
+    },
+    {
+      "key": "singleStep2ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "singleStep2ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "singleStep2ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1394.0]
+      ]
+    },
+    {
+      "key": "singleStep2Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -22.0]
+      ]
+    },
+    {
+      "key": "singleStep2Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "singleStep2Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "singleStep2Built",
+      "kind": "value",
+      "value": ["h0", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18"]
+    },
+    {
+      "key": "sixRestScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sixRestViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "sixRestContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 3154.0]
+      ]
+    },
+    {
+      "key": "sixRestOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "sixRestInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "sixRestFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "sixRestBuilt",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16"]
+    },
+    {
+      "key": "sixStep0ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sixStep0ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "sixStep0ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 3154.0]
+      ]
+    },
+    {
+      "key": "sixStep0Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -52.0]
+      ]
+    },
+    {
+      "key": "sixStep0Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "sixStep0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "sixStep0Built",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16"]
+    },
+    {
+      "key": "sixStep1ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sixStep1ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "sixStep1ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 3154.0]
+      ]
+    },
+    {
+      "key": "sixStep1Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -42.0]
+      ]
+    },
+    {
+      "key": "sixStep1Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "sixStep1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "sixStep1Built",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17"]
+    },
+    {
+      "key": "sixStep2ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sixStep2ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "sixStep2ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 3154.0]
+      ]
+    },
+    {
+      "key": "sixStep2Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -22.0]
+      ]
+    },
+    {
+      "key": "sixStep2Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "sixStep2Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "sixStep2Built",
+      "kind": "value",
+      "value": ["f0", "h0", "h1", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17"]
+    },
+    {
+      "key": "flankedRestScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "flankedRestViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "flankedRestContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1810.0]
+      ]
+    },
+    {
+      "key": "flankedRestOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "flankedRestInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "flankedRestFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "flankedRestBuilt",
+      "kind": "value",
+      "value": ["h0", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17"]
+    },
+    {
+      "key": "flankedStep0ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "flankedStep0ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "flankedStep0ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1810.0]
+      ]
+    },
+    {
+      "key": "flankedStep0Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -52.0]
+      ]
+    },
+    {
+      "key": "flankedStep0Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "flankedStep0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "flankedStep0Built",
+      "kind": "value",
+      "value": ["h0", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17"]
+    },
+    {
+      "key": "flankedStep1ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "flankedStep1ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "flankedStep1ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1810.0]
+      ]
+    },
+    {
+      "key": "flankedStep1Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -42.0]
+      ]
+    },
+    {
+      "key": "flankedStep1Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "flankedStep1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "flankedStep1Built",
+      "kind": "value",
+      "value": ["h0", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18"]
+    },
+    {
+      "key": "flankedStep2ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "flankedStep2ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "flankedStep2ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1810.0]
+      ]
+    },
+    {
+      "key": "flankedStep2Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -22.0]
+      ]
+    },
+    {
+      "key": "flankedStep2Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "flankedStep2Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "flankedStep2Built",
+      "kind": "value",
+      "value": ["h0", "r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18"]
+    },
+    {
+      "key": "plainRestScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainRestViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "plainRestContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1760.0]
+      ]
+    },
+    {
+      "key": "plainRestOffsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -62.0]
+      ]
+    },
+    {
+      "key": "plainRestInsets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "plainRestFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "plainRestBuilt",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18"]
+    },
+    {
+      "key": "plainStep0ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainStep0ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "plainStep0ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1760.0]
+      ]
+    },
+    {
+      "key": "plainStep0Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -52.0]
+      ]
+    },
+    {
+      "key": "plainStep0Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "plainStep0Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "plainStep0Built",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18"]
+    },
+    {
+      "key": "plainStep1ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainStep1ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "plainStep1ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1760.0]
+      ]
+    },
+    {
+      "key": "plainStep1Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -42.0]
+      ]
+    },
+    {
+      "key": "plainStep1Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "plainStep1Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "plainStep1Built",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18"]
+    },
+    {
+      "key": "plainStep2ScrollCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainStep2ViewFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "plainStep2ContentSizes",
+      "kind": "geometry",
+      "value": [
+        [402.0, 1760.0]
+      ]
+    },
+    {
+      "key": "plainStep2Offsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, -22.0]
+      ]
+    },
+    {
+      "key": "plainStep2Insets",
+      "kind": "geometry",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0]
+      ]
+    },
+    {
+      "key": "plainStep2Frames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "plainStep2Built",
+      "kind": "value",
+      "value": ["r0", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12", "r13", "r14", "r15", "r16", "r17", "r18", "r19"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af32ab77a67f219fcf8573534ad38e98c5d42e8ff86b37ae4380b18fdadad2e3"
+}
