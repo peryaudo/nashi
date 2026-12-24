@@ -61,6 +61,7 @@ SELF_CRASH = "ProbeKitSelfTest: this probe ends the host"
 SELF_PRINTED = "ProbeKitSelfTest: printed on standard output"
 HOST_REFUSED, HOST_ENVIRONMENT, HOST_TIMEOUT = 64, 65, 70
 MAX_FILE = 16 * 1024 * 1024
+MAX_TABLE = 512 * 1024 * 1024  # a table of tools/gen-registry, which grows with each probe
 MAX_LOG = 1024 * 1024
 MAX_DETAIL = 4000
 MAX_TIMEOUT = 600.0
@@ -1024,7 +1025,7 @@ class Runner:
             raise Stop(FAILED, "tools/gen-registry failed with status %d" % status)
         probes = []
         try:
-            table = strict_json(read_regular(listing, "the table of tools/gen-registry"), "the table of tools/gen-registry")
+            table = strict_json(read_regular(listing, "the table of tools/gen-registry", MAX_TABLE), "the table of tools/gen-registry")
             if type(table.get("schema")) is not int or table["schema"] != TABLE_FORMAT:
                 raise ValueError("the table of tools/gen-registry is not of format %d" % TABLE_FORMAT)
             seen = set()
@@ -1350,7 +1351,7 @@ class Runner:
             raise Stop(FAILED, "tools/gen-registry wrote no table for the stage (status %d); what it said is in %s"
                        % (status, os.path.join(*self.kept_parts(), "gen-registry.txt")))
         try:
-            rows = read_regular(table, "the table of the stage")
+            rows = read_regular(table, "the table of the stage", MAX_TABLE)
         except ValueError as error:
             raise Stop(FAILED, str(error))
         token = stage_token(rows, probes)

@@ -1724,6 +1724,16 @@ class Inputs(RunnerCase):
         os.mkfifo(self.tree.path("api-docs", "UIKit.json"))
         self.assertIn("api-docs/UIKit.json is a FIFO", self.tree.stop(self, runner.UNUSABLE))
 
+    def test_tables_of_more_than_16_mib_are_read(self):
+        self.tree.probe("Mod/Area/fine")
+        made = self.tree.new_runner()
+        made.registry = [sys.executable, "-c", "import subprocess, sys\n"
+                         "status = subprocess.call(%r + sys.argv[1:])\n"
+                         "with open(sys.argv[-1], 'a') as f: f.write(' ' * (17 * 1024 * 1024))\n"
+                         "sys.exit(status)" % made.registry]
+        made.run().close()
+        self.assertEqual(self.tree.document("Mod/Area/fine")["records"], [{"key": "k", "kind": "value", "value": 1}])
+
     def test_a_tree_tools_gen_registry_refuses_is_refused(self):
         self.tree.probe("Mod/Area/fine")
         os.symlink(self.tree.path("gateway"), self.tree.path("conformance", "probes", "Mod", "Area", "link.swift"))
