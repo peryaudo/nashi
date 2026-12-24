@@ -13,9 +13,9 @@ Open, not verified against the oracle:
 
 Not implemented (those declared trap with their name):
 
-- The supported orientations an app's `Info.plist` lists are not read: without a delegate method every
-  orientation is supported, which is wrong for an app that lists fewer. It does not trap. The private-text
-  check refuses the public key and value names in a source file.
+- The app's own list of supported orientations in its `Info.plist` is not read; that is
+  `NashiHost/ListedOrientations`. A session turns by the masks of the delegate and the view controllers only, so an
+  app that lists fewer orientations and has no delegate method can still turn to all of them, without a trap.
 - `UIViewController.prefersInterfaceOrientationLocked`, `setNeedsUpdateOfPrefersInterfaceOrientationLocked()`,
   `childForInterfaceOrientationLock`, `UIApplication.invalidInterfaceOrientationException`,
   `UIApplication.statusBarHidden` and the other deprecated status bar and orientation members.

@@ -63,7 +63,7 @@ path monitors' handlers that the change calls have returned, so a command whose 
 
 ## Orientation requests
 
-Request bytes 15 and 16 (`nashi set orientation portrait|landscape`) carry no payload and succeed with an empty
+Request bytes 17 and 18 (`nashi set orientation portrait|landscape`) carry no payload and succeed with an empty
 one, whether or not the interface can follow ([Orientation](Orientation.md#nashis-own)). The turn is made before
 the answer. They fail before the launch has finished and while the app is off the screen, and an explicit host
 server answers them with an error.
