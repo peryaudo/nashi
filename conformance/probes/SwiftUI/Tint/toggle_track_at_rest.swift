@@ -130,41 +130,29 @@ private func components(_ color: UIColor?, _ view: UIView) -> [Double] {
     return [red, green, blue, alpha].map { (Double($0) * 1_000_000).rounded() / 1_000_000 }
 }
 
-@MainActor
-private final class Writer {
-    var turnOn: (() -> Void)?
-}
-
 private struct Switches: View {
-    let writer: Writer
-    @State private var late = false
     var body: some View {
         VStack(spacing: 30) {
             Toggle(isOn: .constant(true)) { EmptyView() }
-            Toggle(isOn: $late) { EmptyView() }
             Toggle(isOn: .constant(false)) { EmptyView() }
         }
         .padding(30)
-        .onAppear { writer.turnOn = { late = true } }
     }
 }
 
-// The track of a tinted toggle: on from the start, turned on after it showed, and off.
+// The track of a tinted toggle at rest: one on and one off from the start.
 @MainActor
-func probe_SwiftUI_Tint_toggle_track_tinted(_ r: Recorder) {
+func probe_SwiftUI_Tint_toggle_track_at_rest(_ r: Recorder) {
     let tint = paint(0.8, 0.2, 0.5)
     for (label, style) in [("light", UIUserInterfaceStyle.light), ("dark", UIUserInterfaceStyle.dark)] {
-        let writer = Writer()
-        present(Switches(writer: writer).tint(tint), style: style) { window in
-            writer.turnOn?()
-            settle(window)
+        present(Switches().tint(tint), style: style) { window in
             let switches = views(UISwitch.self, window)
             r.record(label + "Count", switches.count)
             guard let canvas = draw(window) else {
                 r.record(label + "Drawn", false)
                 return
             }
-            for (name, control) in zip(["onFromStart", "turnedOn", "off"], switches) {
+            for (name, control) in zip(["on", "off"], switches) {
                 let frame = control.convert(control.bounds, to: window)
                 r.record(label + name + "Frame", box(frame), as: .geometry)
                 r.record(label + name + "Samples", [0.15, 0.32, 0.68, 0.85].map {
@@ -180,7 +168,6 @@ func probe_SwiftUI_Tint_toggle_track_tinted(_ r: Recorder) {
                     r.record(label + name + "ContainerTint", components(container.tintColor, container), as: .color)
                 }
             }
-            writer.turnOn = nil
         }
     }
 }

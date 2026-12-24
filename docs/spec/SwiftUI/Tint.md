@@ -59,8 +59,10 @@ The tint is also the `tintColor` of a hosted `Slider`, segmented control, progre
 
 ## Not probed
 
-- The track of a tinted `Toggle`: `Tint/toggle_track_tinted` has no golden, its oracle runs did not agree. Samples of the track
-  after the switch is at rest would settle it.
+- The track of a tinted `Toggle`: no golden yet. `Tint/toggle_track_at_rest` (one on and one off from the start) and
+  `Tint/toggle_track_turned_on` (turned on by a binding write, the first of two equal readings in a row) replace the
+  discarded `toggle_track_tinted`, whose oracle runs did not agree. If the second still varies between runs, it stays a
+  named gap and is not asked again.
 - A disabled title in a list row or a toolbar in the dark style: the target takes white at the light style's opacity. A dark
   sample of each would settle it.
 - A shape in a disabled button, a toolbar item or a disabled link, and a disabled link's title: samples of those points.
