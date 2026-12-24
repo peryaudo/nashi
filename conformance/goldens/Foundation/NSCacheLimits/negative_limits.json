@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSCacheLimits/negative_limits",
+  "records": [
+    {
+      "key": "count_limit",
+      "kind": "value",
+      "value": 4294967295
+    },
+    {
+      "key": "total_cost_limit",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "count_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "count_step0_held",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "count_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "count_step1_held",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "count_step2_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "count_step2_held",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "total_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "total_step0_held",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "total_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "total_step1_held",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "total_step2_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "total_step2_held",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15c44eeb388d9893a89b49ce61f6770cc5ada35093df2691fa1c26fdcd5e48fc"
+}

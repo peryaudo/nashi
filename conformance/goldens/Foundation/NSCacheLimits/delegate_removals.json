@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCacheLimits/delegate_removals",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": ["d"]
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "held",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d999cf7f38b7bb3ec0383c9202e8181fb3edf46afb3a57797829b73c72a90225"
+}

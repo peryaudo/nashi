@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCacheLimits/compile_delegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50a5e65e47399663e59f1b7a6bc31249d52d23655365de41f8833a14a19d2466"
+}

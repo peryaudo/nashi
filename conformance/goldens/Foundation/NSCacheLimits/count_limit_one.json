@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCacheLimits/count_limit_one",
+  "records": [
+    {
+      "key": "one_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "one_step0_held",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "one_step1_evicted",
+      "kind": "value",
+      "value": ["a0"]
+    },
+    {
+      "key": "one_step1_held",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "one_step2_evicted",
+      "kind": "value",
+      "value": ["a0", "b1"]
+    },
+    {
+      "key": "one_step2_held",
+      "kind": "value",
+      "value": ["c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "690bc5432bd76b80bf7633ed4c7c84095f786a2a6d03447639afda02a8953e53"
+}

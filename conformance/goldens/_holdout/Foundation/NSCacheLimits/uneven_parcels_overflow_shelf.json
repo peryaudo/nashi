@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSCacheLimits/uneven_parcels_overflow_shelf",
+  "records": [
+    {
+      "key": "mixed_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed_step0_held",
+      "kind": "value",
+      "value": ["p"]
+    },
+    {
+      "key": "mixed_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed_step1_held",
+      "kind": "value",
+      "value": ["p", "q"]
+    },
+    {
+      "key": "mixed_step2_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed_step2_held",
+      "kind": "value",
+      "value": ["p", "q", "s"]
+    },
+    {
+      "key": "mixed_step3_evicted",
+      "kind": "value",
+      "value": ["p0"]
+    },
+    {
+      "key": "mixed_step3_held",
+      "kind": "value",
+      "value": ["q", "s", "t"]
+    },
+    {
+      "key": "mixed_step4_evicted",
+      "kind": "value",
+      "value": ["p0", "q1", "s2", "t3", "u4"]
+    },
+    {
+      "key": "mixed_step4_held",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mixed_step5_evicted",
+      "kind": "value",
+      "value": ["p0", "q1", "s2", "t3", "u4"]
+    },
+    {
+      "key": "mixed_step5_held",
+      "kind": "value",
+      "value": ["v"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b072a6b4c3b0a511702d47e40d624b2d46249627b446c26e77137816173783c9"
+}

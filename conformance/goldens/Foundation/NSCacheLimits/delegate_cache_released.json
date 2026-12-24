@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCacheLimits/delegate_cache_released",
+  "records": [
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heard",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3570a59349dc600d6b2a8aff261debc4389bedd604713e9480dc4aa03d9135c"
+}

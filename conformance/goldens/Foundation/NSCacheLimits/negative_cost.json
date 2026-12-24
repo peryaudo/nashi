@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSCacheLimits/negative_cost",
+  "records": [
+    {
+      "key": "cost_step0_evicted",
+      "kind": "value",
+      "value": ["a0"]
+    },
+    {
+      "key": "cost_step0_held",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cost_step1_evicted",
+      "kind": "value",
+      "value": ["a0"]
+    },
+    {
+      "key": "cost_step1_held",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "cost_step2_evicted",
+      "kind": "value",
+      "value": ["a0", "b1"]
+    },
+    {
+      "key": "cost_step2_held",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "cost_step3_evicted",
+      "kind": "value",
+      "value": ["a0", "b1"]
+    },
+    {
+      "key": "cost_step3_held",
+      "kind": "value",
+      "value": ["c", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9189240bbad909fbae13a0dcf2a178579e2b4c405cfe6adfa6d9e9f2e3dd8806"
+}

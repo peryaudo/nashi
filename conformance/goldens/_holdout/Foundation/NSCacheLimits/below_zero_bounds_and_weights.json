@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSCacheLimits/below_zero_bounds_and_weights",
+  "records": [
+    {
+      "key": "bounds_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bounds_step0_held",
+      "kind": "value",
+      "value": ["p"]
+    },
+    {
+      "key": "bounds_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bounds_step1_held",
+      "kind": "value",
+      "value": ["p", "q"]
+    },
+    {
+      "key": "bounds_step2_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bounds_step2_held",
+      "kind": "value",
+      "value": ["p", "q", "s"]
+    },
+    {
+      "key": "weights_step0_evicted",
+      "kind": "value",
+      "value": ["p0"]
+    },
+    {
+      "key": "weights_step0_held",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "weights_step1_evicted",
+      "kind": "value",
+      "value": ["p0", "q1"]
+    },
+    {
+      "key": "weights_step1_held",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "weights_step2_evicted",
+      "kind": "value",
+      "value": ["p0", "q1"]
+    },
+    {
+      "key": "weights_step2_held",
+      "kind": "value",
+      "value": ["s"]
+    },
+    {
+      "key": "weights_step3_evicted",
+      "kind": "value",
+      "value": ["p0", "q1", "s2"]
+    },
+    {
+      "key": "weights_step3_held",
+      "kind": "value",
+      "value": ["t"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e496d488e1d5d3038920d25d74f06782af7a0f11f1751f4487727ef94323bffb"
+}

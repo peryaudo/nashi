@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCacheLimits/count_limit_two",
+  "records": [
+    {
+      "key": "unread_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unread_step0_held",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "unread_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unread_step1_held",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "unread_step2_evicted",
+      "kind": "value",
+      "value": ["a0"]
+    },
+    {
+      "key": "unread_step2_held",
+      "kind": "value",
+      "value": ["b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de784898ba0714245634600be1838a39f81c0fa50343e242ab8fa69ea0ad4837"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSCacheLimits/cost_over_limit",
+  "records": [
+    {
+      "key": "empty_step0_evicted",
+      "kind": "value",
+      "value": ["a0"]
+    },
+    {
+      "key": "empty_step0_held",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "holding_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "holding_step0_held",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "holding_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "holding_step1_held",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "holding_step2_evicted",
+      "kind": "value",
+      "value": ["a0", "b1", "c2"]
+    },
+    {
+      "key": "holding_step2_held",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "holding_step3_evicted",
+      "kind": "value",
+      "value": ["a0", "b1", "c2"]
+    },
+    {
+      "key": "holding_step3_held",
+      "kind": "value",
+      "value": ["d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16647ea9ae45ceeb89516f3c9bf8def832965a7146b7ecfe34863eb447ba359b"
+}

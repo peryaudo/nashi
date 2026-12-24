@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSCacheLimits/three_slot_shelf_with_peeked_entry",
+  "records": [
+    {
+      "key": "three_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three_step0_held",
+      "kind": "value",
+      "value": ["p"]
+    },
+    {
+      "key": "three_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three_step1_held",
+      "kind": "value",
+      "value": ["p", "q"]
+    },
+    {
+      "key": "three_step2_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "three_step2_held",
+      "kind": "value",
+      "value": ["p", "q", "s"]
+    },
+    {
+      "key": "three_step4_evicted",
+      "kind": "value",
+      "value": ["q1"]
+    },
+    {
+      "key": "three_step4_held",
+      "kind": "value",
+      "value": ["p", "s", "t"]
+    },
+    {
+      "key": "three_step5_evicted",
+      "kind": "value",
+      "value": ["q1", "s2"]
+    },
+    {
+      "key": "three_step5_held",
+      "kind": "value",
+      "value": ["p", "t", "u"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8f56e900771eaf4914a1b5904fd7b45ae86d155a1fccf3e598dd804ae0f67e0"
+}

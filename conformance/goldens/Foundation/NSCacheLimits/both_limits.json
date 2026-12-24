@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSCacheLimits/both_limits",
+  "records": [
+    {
+      "key": "both_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "both_step0_held",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "both_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "both_step1_held",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "both_step2_evicted",
+      "kind": "value",
+      "value": ["a0"]
+    },
+    {
+      "key": "both_step2_held",
+      "kind": "value",
+      "value": ["b", "c"]
+    },
+    {
+      "key": "both_step3_evicted",
+      "kind": "value",
+      "value": ["a0", "b1", "c2"]
+    },
+    {
+      "key": "both_step3_held",
+      "kind": "value",
+      "value": ["d"]
+    },
+    {
+      "key": "no_cost_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "no_cost_step0_held",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "no_cost_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "no_cost_step1_held",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "no_cost_step2_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "no_cost_step2_held",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "no_cost_step3_evicted",
+      "kind": "value",
+      "value": ["a0", "b1"]
+    },
+    {
+      "key": "no_cost_step3_held",
+      "kind": "value",
+      "value": ["c", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e410ac471ac9f5170a3e152ee500069588d05742c955ed4cf19935ea77e4b98"
+}

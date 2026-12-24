@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCacheLimits/listener_notices_for_explicit_drops",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": ["n2"]
+    },
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": ["n4"]
+    },
+    {
+      "key": "rest",
+      "kind": "value",
+      "value": ["n1", "n3", "n5", "other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d9d9f06396decc38a47123757b42bdfb2c0bb87607a66d83f6f3922a5e1e042"
+}

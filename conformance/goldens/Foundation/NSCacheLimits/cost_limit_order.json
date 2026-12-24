@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSCacheLimits/cost_limit_order",
+  "records": [
+    {
+      "key": "small_first_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "small_first_step0_held",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "small_first_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "small_first_step1_held",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "small_first_step2_evicted",
+      "kind": "value",
+      "value": ["a0"]
+    },
+    {
+      "key": "small_first_step2_held",
+      "kind": "value",
+      "value": ["b", "c"]
+    },
+    {
+      "key": "large_first_step0_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "large_first_step0_held",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "large_first_step1_evicted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "large_first_step1_held",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "large_first_step2_evicted",
+      "kind": "value",
+      "value": ["a0"]
+    },
+    {
+      "key": "large_first_step2_held",
+      "kind": "value",
+      "value": ["b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d741aa9f654bb5b83315905e7483483c7e797874a2a3c6d1fc00ff64b4dafc0"
+}

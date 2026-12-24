@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCacheLimits/delegate_replacement",
+  "records": [
+    {
+      "key": "different",
+      "kind": "value",
+      "value": ["first"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "held",
+      "kind": "value",
+      "value": "second"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3738675976f1cd69e234a3ec0be557c0318499adc791a5ab6a7ef29ff3ec5f5"
+}

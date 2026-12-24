@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSCacheLimits/mutable_and_equal_keys",
+  "records": [
+    {
+      "key": "equal_lookup",
+      "kind": "value",
+      "value": "v1"
+    },
+    {
+      "key": "old_text_after_change",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "new_text_after_change",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "same_key_after_change",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "heard",
+      "kind": "value",
+      "value": ["w1"]
+    },
+    {
+      "key": "first_key",
+      "kind": "value",
+      "value": "w2"
+    },
+    {
+      "key": "second_key",
+      "kind": "value",
+      "value": "w2"
+    },
+    {
+      "key": "second_after_remove",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdd753e5478be1469117b26111576e0830e6d1c0744f469a09c9133ecec5da2f"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSCacheLimits/limit_lowered",
+  "records": [
+    {
+      "key": "count_assigned_evicted",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "count_assigned_held",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "count_next_set_evicted",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "count_next_set_held",
+      "kind": "value",
+      "value": ["d"]
+    },
+    {
+      "key": "total_assigned_evicted",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "total_assigned_held",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "total_next_set_evicted",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "total_next_set_held",
+      "kind": "value",
+      "value": ["c", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad71af5e62033ca0093973d82d8d2ae01e4ecf8e062cf9dcd145432a76d912f3"
+}

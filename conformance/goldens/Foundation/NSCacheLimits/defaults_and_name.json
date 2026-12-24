@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCacheLimits/defaults_and_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "count_limit",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "total_cost_limit",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "delegate_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name_set",
+      "kind": "value",
+      "value": "thumbnails"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbb1f509afd3463c830ae7990c013729da77322e550facbacfefbdf110106474"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCacheLimits/compile_sendable",
+  "records": [
+    {
+      "key": "sendable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f82abb28fd9ee830e151c2b2036b00d7a18b7aaaa5255a5394c2dc7a80ae634f"
+}
