@@ -57,8 +57,8 @@ was absent on the target. The target implementation now declares both antialiasi
 uses the U2–U5 rectangle coverage rules, U9–U10 source color rounding and U12 clip mask
 multiplication. `make conform FILTER=CoreGraphics/EdgeCoverage` reported 36/56 PASS (20 FAIL)
 on the Nashi target. All controls, compile probes, axis-aligned and rotated rectangle probes
-pass. Curved edges follow `docs/spec/CoreGraphics/CurveCoverage.md`; with them the area reports
-56/57 PASS, and the one left is in `docs/known-gaps/CoreGraphics/EdgeCoverage.md`.
+pass. Curved edges follow `docs/spec/CoreGraphics/CurveCoverage.md`; with them the area, with that
+memo's six `c*` probes, reports 62/63 PASS, and the one left is in `docs/known-gaps/CoreGraphics/EdgeCoverage.md`.
 
 The axis-aligned rectangle rule recognizes the four geometric corners, including when the
 outline is implicitly closed or includes redundant collinear vertices. The FreeType outline

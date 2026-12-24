@@ -42,15 +42,22 @@ rounding tried gave every pixel of all five bitmaps.
 
 ## Probes that separate the candidates
 
-These ask for what the rules above were not chosen from. Their goldens are not yet recorded.
+These ask for what the rules above were not chosen from. The target passes all six without a
+change to R0–R2. The counts below compare the model, with exact areas, with each golden.
 
-| Probe | Question |
+| Probe | What its golden records against the candidates |
 |---|---|
-| `c1_circle_radius_60`, `c2_long_thin_ellipse` | Which flatness test and which tolerance (alpha of the whole bitmap) |
-| `c3_circle_under_scale_four` | Whether the cut is made in device space or user space |
-| `c4_quad_curve_fill` | A quadratic, which the target cuts as the cubic of the same shape |
-| `c5_inflected_cubic_fill` | A cubic with an inflection |
-| `c6_rounded_rect_fractional_edges` | Whether straight edges of a curved shape round as R2 or by the straight-edge rules |
+| `c1_circle_radius_60` | R1 and R2 differ by 1 in 23 pixels. A second-difference tolerance from 0.035 to 0.068 fits alike; 0.075 is off by up to 20, as is a test on the excess length of the control polygon |
+| `c2_long_thin_ellipse` | By 1 in 26 pixels. A second-difference tolerance of 0.11 is off by up to 6, and tests on the control points' distance to the chord or on the excess length by 8 and 25 |
+| `c3_circle_under_scale_four` | By 1 in 4 pixels: the cut is made in device space. Cutting in user space is off by up to 21 |
+| `c4_quad_curve_fill` | By 1 in 1 pixel when the quadratic is cut as the cubic of the same shape. The same test on the quadratic's own second difference is off by up to 4 |
+| `c5_inflected_cubic_fill` | By 1 in 3 pixels. A tolerance from 0.05 to 0.068 fits to 1; 0.045 and 0.075 are off by 2 and 5 |
+| `c6_rounded_rect_fractional_edges` | By 1 in 2 pixels. The straight edges of a curved shape take R2: at the edge covering 0.3 of a pixel the byte is 76, where 255 × 0.3 rounds to 77 |
+
+With `c5_inflected_cubic_fill` and the five bitmaps R1 was chosen from, the second-difference
+tolerance lies between about 0.059 and 0.068. Other tests with a like threshold (on each
+component's deviation of the control points from the chord's thirds, or the Euclidean second
+difference) still fit `c1` and `c2`.
 
 ## Not probed
 

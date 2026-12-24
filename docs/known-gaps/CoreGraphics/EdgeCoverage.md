@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/EdgeCoverage
 
-`make conform FILTER=CoreGraphics/EdgeCoverage` judged the Nashi target at 56/57 PASS (1 FAIL).
+`make conform FILTER=CoreGraphics/EdgeCoverage` judged the Nashi target at 62/63 PASS (1 FAIL).
 
 | Probe | Difference |
 |---|---|
