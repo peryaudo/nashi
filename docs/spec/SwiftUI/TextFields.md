@@ -244,4 +244,6 @@ The seven modifiers' `api-docs` entries are filed under `SwiftUI/View` with the 
 behavior and compile, stay in this area.
 
 Compile probes are named in the `api-docs` entries: `compile_field_initializers`, `compile_axis_initializers`,
-`compile_styles`, `compile_submit`, `compile_input_traits` and `compile_focus` under `SwiftUI/TextFields/`.
+`compile_styles`, `compile_submit`, `compile_input_traits` and `compile_focus` under `SwiftUI/TextFields/`. The
+entries of `TextField.body` and `SecureField.body` name `compile_field_bodies`, which is not written: the two members
+are not verified against the oracle ([gaps file](../../known-gaps/SwiftUI/TextFields.md), "Field bodies").
