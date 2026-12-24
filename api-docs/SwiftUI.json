@@ -26896,6 +26896,506 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/scaleeffect(x:y:anchor:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Animations/compile_scale_effect"
+    },
+    {
+      "name": "Image.init(systemName:)",
+      "kind": "init",
+      "declaration": "init(systemName: String)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/init(systemname:)",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.init(systemName:variableValue:)",
+      "kind": "init",
+      "declaration": "init(systemName: String, variableValue: Double?)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/init(systemname:variablevalue:)",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Scale",
+      "kind": "enum",
+      "declaration": "enum Scale",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/scale",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Scale:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Image.Scale : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/scale",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Scale:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Image.Scale : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/scale",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Scale:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Image.Scale : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/scale",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Scale:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Image.Scale : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/scale",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Scale.small",
+      "kind": "case",
+      "declaration": "case small",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/scale/small",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Scale.medium",
+      "kind": "case",
+      "declaration": "case medium",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/scale/medium",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "Image.Scale.large",
+      "kind": "case",
+      "declaration": "case large",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/image/scale/large",
+      "area": "SwiftUI/Image",
+      "compileProbe": null
+    },
+    {
+      "name": "View.imageScale(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func imageScale(_ scale: Image.Scale) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/imagescale(_:)",
+      "area": "SwiftUI/View",
+      "compileProbe": null
+    },
+    {
+      "name": "EnvironmentValues.imageScale",
+      "kind": "property",
+      "declaration": "var imageScale: Image.Scale { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "11.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/imagescale",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": null
+    },
+    {
+      "name": "Label",
+      "kind": "struct",
+      "declaration": "nonisolated struct Label<Title, Icon> where Title : View, Icon : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label",
+      "area": "SwiftUI/Label",
+      "compileProbe": null
+    },
+    {
+      "name": "Label:View",
+      "kind": "conformance",
+      "declaration": "extension Label : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label",
+      "area": "SwiftUI/Label",
+      "compileProbe": null
+    },
+    {
+      "name": "Label.body",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var body: Label<Title, Icon>.Body { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/Label",
+      "compileProbe": null,
+      "requirementOf": "View",
+      "note": "The member has no page under Label; the page is that of the View requirement. Availability is that of the entry Label:View."
+    },
+    {
+      "name": "Label.init(title:icon:)",
+      "kind": "init",
+      "declaration": "nonisolated init(@ContentBuilder title: () -> Title, @ContentBuilder icon: () -> Icon)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(title:icon:)",
+      "area": "SwiftUI/Label",
+      "compileProbe": null
+    },
+    {
+      "name": "Label.init(_:systemImage:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, systemImage name: String)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:systemimage:)-2veqt",
+      "area": "SwiftUI/SymbolImages",
+      "compileProbe": null,
+      "where": "Title == Text, Icon == Image"
+    },
+    {
+      "name": "Label.init(_:systemImage:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, systemImage name: String) where S : StringProtocol",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:systemimage:)-2z97t",
+      "area": "SwiftUI/SymbolImages",
+      "compileProbe": null,
+      "where": "Title == Text, Icon == Image"
+    },
+    {
+      "name": "Label.init(_:systemImage:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleResource: LocalizedStringResource, systemImage name: String)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:systemimage:)",
+      "area": "SwiftUI/SymbolImages",
+      "compileProbe": null,
+      "where": "Title == Text, Icon == Image"
+    },
+    {
+      "name": "Label.init(_:image:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, image name: String)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:image:)-73eec",
+      "area": "SwiftUI/Label",
+      "compileProbe": null,
+      "where": "Title == Text, Icon == Image"
+    },
+    {
+      "name": "Label.init(_:image:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, image name: String) where S : StringProtocol",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:image:)-6zbvg",
+      "area": "SwiftUI/Label",
+      "compileProbe": null,
+      "where": "Title == Text, Icon == Image"
+    },
+    {
+      "name": "Label.init(_:image:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, image resource: ImageResource)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:image:)-7or2",
+      "area": "SwiftUI/Label",
+      "compileProbe": null,
+      "where": "Title == Text, Icon == Image"
+    },
+    {
+      "name": "Label.init(_:image:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, image resource: ImageResource) where S : StringProtocol",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:image:)-mqa5",
+      "area": "SwiftUI/Label",
+      "compileProbe": null,
+      "where": "Title == Text, Icon == Image"
+    },
+    {
+      "name": "Label.init(_:image:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleResource: LocalizedStringResource, image resource: ImageResource)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:image:)-5un9j",
+      "area": "SwiftUI/Label",
+      "compileProbe": null,
+      "where": "Title == Text, Icon == Image"
+    },
+    {
+      "name": "Label.init(_:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ configuration: LabelStyleConfiguration)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:)-2ue2r",
+      "area": "SwiftUI/Label",
+      "compileProbe": null,
+      "where": "Title == LabelStyleConfiguration.Title, Icon == LabelStyleConfiguration.Icon"
+    },
+    {
+      "name": "Label.init(_:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ applicationToken: ApplicationToken)",
+      "availability": {
+        "iOS": "15.2",
+        "iPadOS": "15.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:)",
+      "area": "SwiftUI/Label",
+      "compileProbe": null
+    },
+    {
+      "name": "Label.init(_:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ webDomainToken: WebDomainToken)",
+      "availability": {
+        "iOS": "15.2",
+        "iPadOS": "15.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:)-6rpls",
+      "area": "SwiftUI/Label",
+      "compileProbe": null
+    },
+    {
+      "name": "Label.init(_:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ categoryToken: ActivityCategoryToken)",
+      "availability": {
+        "iOS": "15.2",
+        "iPadOS": "15.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/label/init(_:)-85p2n",
+      "area": "SwiftUI/Label",
+      "compileProbe": null
     }
   ]
 }
