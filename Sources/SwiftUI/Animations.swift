@@ -325,10 +325,4 @@ public extension View {
     nonisolated func animation<V>(_ animation: Animation?, value: V) -> some View where V : Equatable {
         ValueAnimationView(content: self, animation: animation, value: value)
     }
-    nonisolated func scaleEffect(_ s: CGFloat, anchor: UnitPoint = .center) -> some View {
-        ScaleEffectView(content: self, x: s, y: s, anchor: anchor)
-    }
-    nonisolated func scaleEffect(x: CGFloat = 1.0, y: CGFloat = 1.0, anchor: UnitPoint = .center) -> some View {
-        ScaleEffectView(content: self, x: x, y: y, anchor: anchor)
-    }
 }

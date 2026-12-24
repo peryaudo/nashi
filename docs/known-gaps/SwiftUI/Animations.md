@@ -16,7 +16,7 @@ on the target; "declared" means it traps when used. Pages under https://develope
 - `Animation.base`, `velocity` and `shouldMerge` of `Animation`, the `systemOverlay…` animations; `description`, `debugDescription`, `customMirror` (declared).
 - `Animatable.animatableData`, `AnimatablePair`, `EmptyAnimatableData`, `AnimatableValues`, `Animatable()`; custom `Animatable` views and shapes are not interpolated.
 - `AnimationContext.state` and `environment`, `AnimationStateKey`, `AnimationState.subscript`, `VectorArithmetic.scaled(by:)` and `interpolate`, the conformances of `CGFloat` and `Float`.
-- `scaleEffect` with a `CGSize` (`SwiftUI/ViewEffects`), the members of `UnitPoint` beyond the ones declared, `rotationEffect`, `contentTransition`, `matchedGeometryEffect`,
+- The members of `UnitPoint` beyond the ones declared, `rotationEffect`, `contentTransition`, `matchedGeometryEffect`,
   `geometryGroup()`, `phaseAnimator`, `keyframeAnimator`, `symbolEffect`, `TimelineView`, gestures that drive animations, UIKit's `UIView.animate`.
 
 ## Probes left failing
@@ -29,7 +29,7 @@ None: all 80 public probes of the area pass.
 - `CustomAnimation.velocity` of the built-in animations is not used; a spring takes over position and velocity only from a spring.
 - The deprecated `animation(_:)` is followed as the memo says under "Not probed"; only its `nil` form is recorded ([Appearance](Appearance.md)).
 - Only the values the memo names move; the frame of a modifier over several views, a sibling's reflow, text and symbol colors, shape paths and strokes' widths move at once.
-- A scale that is not 1 traps over UIKit content (controls, lists, navigation, drag and search regions) or a shaped tap area.
+- A scale that is not the identity traps over a slider's drag region, a search field, or UIKit content that puts itself in the hosting view (a navigation stack).
 - A frame modifier inside a moving one animates the sizes it declares and takes its place from the outer one; with a view between the two it keeps the corner its
   layout gives it.
 - A persistent spring whose step of 1/300 s would diverge (a short response with heavy or very strong damping, as `spring(duration: 0.2, bounce: -0.9)`) traps.
@@ -40,4 +40,4 @@ None: all 80 public probes of the area pass.
 Negative, infinite and NaN durations, delays and speeds; a speed of 0; a `repeatCount` of 0 or below; springs with a stiffness or mass of 0. They trap when the animation is asked
 for a value; the memo lists them under "Not probed".
 
-- Review finding open, not verified against the oracle: `Sources/SwiftUI/AnimationDriver.swift`:462: `View.scaleEffect` with a scale other than 1 applied over content under `View.blur(radius:opaque:)`: the pixels of the scaled blurred content.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewEffects.swift` (`transformed`): `View.scaleEffect` with a scale other than 1 applied over content under `View.blur(radius:opaque:)`: the pixels of the scaled blurred content.

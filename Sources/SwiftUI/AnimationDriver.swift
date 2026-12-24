@@ -557,27 +557,3 @@ internal nonisolated struct ValueAnimationView<Content: View, Value: Equatable>:
         return wrap(child)
     }
 }
-
-internal nonisolated struct ScaleEffectView<Content: View>: View, LayoutView {
-    let content: Content
-    let x: CGFloat
-    let y: CGFloat
-    let anchor: UnitPoint
-    var body: Never { nashiUnimplemented("PrimitiveView.body") }
-
-    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
-        func wrap(_ layout: ViewLayout) -> ViewLayout {
-            var result = layout
-            result.members = layout.members?.map(wrap)
-            result.draw = { rect, proposal in
-                let shown = engine.animation.shown([x, y, anchor.x, anchor.y].map(Double.init), of: node, engine: engine)
-                let unitX = environment.layoutDirection == .rightToLeft ? 1 - shown[2] : shown[2]
-                let point = CGPoint(x: rect.minX + rect.width * unitX, y: rect.minY + rect.height * shown[3])
-                return engine.withScale(x: shown[0], y: shown[1], anchor: point) { layout.draw(rect, proposal) }
-            }
-            return result
-        }
-        return wrap(child)
-    }
-}

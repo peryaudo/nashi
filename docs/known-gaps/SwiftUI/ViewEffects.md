@@ -39,7 +39,7 @@ point aside. The substitute's widths are judged as system-font text is; nothing 
 ## Parts an effect cannot hold
 
 - A part that puts itself in the hosting view (a navigation stack or a tab view) traps under an effect.
-- A slider or a search field under a scale or a rotation traps; a `View.blur` around an effect traps when drawn.
+- A slider or a search field under a scale or a rotation traps; a `View.blur` around an effect that keeps a view of its own traps when drawn.
 - A gesture written outside a scale, a rotation or `position` follows the drawn child only when no padding, frame or background stands between them; else it
   covers the layout rect.
 - `zIndex` on a child of a `Group` of several views is lost under a padding or a frame written around the group.
@@ -47,7 +47,7 @@ point aside. The substitute's widths are judged as system-font text is; nothing 
 
 ## Beyond the bound of the item
 
-Animated changes of these values; a view whose position or scale follows its own measured frame.
+Animated changes of these values other than a scale and its anchor ([Animations](Animations.md)); a view whose position or scale follows its own measured frame.
 
 ## Public probes waiting for names of other areas
 
@@ -57,7 +57,6 @@ These do not build on the target until the named type or member is declared (Sha
   `hit_content_shape_interaction_kind`, `hit_content_shape_preview_kinds`, `hit_content_shape_region`, `hit_content_shape_several_kinds`, `hit_content_shape_twice`.
 - `ScrollView` (ScrollContainers): `position_scroll_proposal`.
 - The accessibility members of `NSObject`: `zindex_accessibility_order`.
-- `View.fixedSize()`: `position_fixed_size_parent`.
 - `UIViewRepresentable`, which the probes use to put a named `UIView` under a touch: `hit_clip_shape_corner`, `hit_clipped_overflow`,
   `hit_content_shape_accessibility_kind`, `hit_content_shape_even_odd`, `hit_content_shape_interaction_kind`, `hit_content_shape_preview_kinds`,
   `hit_content_shape_region`, `hit_content_shape_several_kinds`, `hit_content_shape_twice`, `hit_disabled_container`, `hit_disabled_front_sibling`,

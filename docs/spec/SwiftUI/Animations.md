@@ -216,8 +216,9 @@ The inputs named would settle each.
 - Whether a spring takes over one that is delayed or speeded: record the values `animate` returns after a `shouldMerge` of the two.
 - A spring that follows a curve that has begun to move; a custom animation under a repetition.
 - A spring of a `repeatForever` with autoreverses; a change made in a callback during a pass with another animation.
-- `scaleEffect` in a right-to-left layout (the target mirrors the anchor's x, as it does an offset), over UIKit content such as a control or a navigation stack
-  (trapped) or a shaped tap area (trapped); the pixels of a shape or text scaled up (the target scales what it drew) and of a negative scale.
+- `scaleEffect` in a right-to-left layout (the target mirrors the anchor's x, as it does an offset), over UIKit content that puts itself in the
+  hosting view, such as a navigation stack, or over a drag or search region (trapped); the pixels of a negative scale.
+- The global frame a geometry reader reads inside a scale under way (the target gives the shown one).
 - Where content of its own size sits in a frame presented below 0 with any other alignment than top leading: the target aligns it in the rect of the magnitude. A frame of
   `alignment: .center` around a smaller fixed view, shrinking to 0 and held at 2 times the change, would settle it.
 - A frame modifier inside a moving one with a view between the two (a padding, a stack), or with a flexible dimension that also changes: the target keeps the corner
@@ -256,9 +257,9 @@ The entries of this area name these, one per group: `compile_animation_curves`, 
 
 ## Declarations
 
-- `Animation`, `Transaction`, `withAnimation` and `withTransaction` are in `Sources/SwiftUI/Animations.swift`; what draws the changes is in `AnimationDriver.swift`.
+- `Animation`, `Transaction`, `withAnimation` and `withTransaction` are in `Sources/SwiftUI/Animations.swift`; what draws the changes is in `AnimationDriver.swift`, and a scale is
+  drawn in `ViewEffects.swift`.
 - The `response:` forms of `spring` and `interactiveSpring` are `@_disfavoredOverload`, so that a call without arguments is the duration form, as the simulator has it (U6).
-- `scaleEffect(_:anchor:)` with a `CGFloat` and `scaleEffect(x:y:anchor:)` are declared because the goal names scale; `UnitPoint` is the one of [Gradients](Gradients.md).
-  The `scaleEffect` entries are those of the unlanded item `SwiftUI/ViewEffects`, which declares the same; whichever lands second keeps one declaration and one entry.
+- `scaleEffect` is declared in `ViewEffects.swift` ([ViewEffects](ViewEffects.md)); its scale and anchor are animated here. `UnitPoint` is the one of [Gradients](Gradients.md).
 - A member of a type that is not transcribed whole is filed under that type's area (`SwiftUI/Animation`, `SwiftUI/AnimationContext`, `SwiftUI/AnimationState`,
   `SwiftUI/VectorArithmetic`), which are not target areas; its behavior stays with this memo.

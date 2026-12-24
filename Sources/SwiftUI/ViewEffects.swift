@@ -134,6 +134,32 @@ extension ViewEngine {
     }
 }
 
+private extension ViewEngine {
+    /// A scale of plain color layers alone needs no group: the layers take the scaled frames, mirrored by
+    /// a negative factor, and an effect from around the scale reaches each in its own units.
+    func scaleInPlace(_ group: EffectGroupView, by transform: CGAffineTransform, in destination: UIView) -> Bool {
+        let layers = group.layer.sublayers ?? []
+        guard transform.b == 0, transform.c == 0, group.subviews.isEmpty, layers.allSatisfy({ layer in
+            colorLayers.contains { $0 === layer } && type(of: layer) == CALayer.self && layer.contents == nil
+                && layer.sublayers?.isEmpty != false && layer.cornerRadius == 0
+                && layer.borderWidth == 0 && layer.transform.m12 == 0 && layer.transform.m21 == 0
+        }) else { return false }
+        let shift = destination.convert(CGPoint.zero, from: host?.window)
+        for layer in layers {
+            let previous = layer.transform
+            layer.transform = CATransform3DIdentity
+            let window = layer.frame.offsetBy(dx: -shift.x, dy: -shift.y)
+            layer.frame = window.applying(transform).offsetBy(dx: shift.x, dy: shift.y)
+            layer.transform = transform.a < 0 || transform.d < 0
+                ? CATransform3DScale(previous, transform.a < 0 ? -1 : 1, transform.d < 0 ? -1 : 1, 1) : previous
+            destination.layer.addSublayer(layer)
+        }
+        group.removeFromSuperview()
+        formViews.removeAll { $0 === group }
+        return true
+    }
+}
+
 /// Draws the children of a stack from back to front by `zIndex`; a touch meets the front one first.
 @MainActor internal func drawStacked(_ children: [ViewLayout], in frames: [CGRect], proposals: [CGSize]) -> Preferences {
     let order = frames.indices.sorted {
@@ -196,11 +222,11 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
         requireFiniteArguments()
         let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
         guard let members = child.members, members.count > 1 else {
-            var result = modified(child, engine: engine, environment: environment)
-            result.members = child.members?.map { modified($0, engine: engine, environment: environment) }
+            var result = modified(child, engine: engine, node: node, environment: environment)
+            result.members = child.members?.map { modified($0, engine: engine, node: node, environment: environment) }
             return result
         }
-        let changed = members.map { modified($0, engine: engine, environment: environment) }
+        let changed = members.map { modified($0, engine: engine, node: node, environment: environment) }
         let axis = EvaluationContext.overlaysContent.value ? nil : stackAxis.value ?? false
         var result = stackLayout(changed, axis: axis, spacing: nil, alignment: .center, environment: environment)
         result.members = changed
@@ -221,7 +247,8 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
         guard values.allSatisfy({ $0.isFinite }) else { nashiUnimplemented(api) }
     }
 
-    @MainActor private func modified(_ layout: ViewLayout, engine: ViewEngine, environment: EnvironmentValues) -> ViewLayout {
+    @MainActor private func modified(_ layout: ViewLayout, engine: ViewEngine, node: ViewNode,
+                                     environment: EnvironmentValues) -> ViewLayout {
         var result = layout
         let rightToLeft = environment.layoutDirection == .rightToLeft
         switch effect {
@@ -276,7 +303,7 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
         case .scale, .rotation:
             let effect = effect
             let transform: @MainActor (CGRect) -> CGAffineTransform = { rect in
-                Self.transform(effect, in: rect, rightToLeft: rightToLeft)
+                Self.transform(Self.shown(effect, of: node, engine: engine), in: rect, rightToLeft: rightToLeft)
             }
             let inner = layout.traits.transform
             result.traits.transform = { rect in
@@ -287,6 +314,13 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
             }
         }
         return result
+    }
+
+    /// A scale and its anchor are shown part of the way while a change of them is animated.
+    @MainActor private static func shown(_ effect: Effect, of node: ViewNode, engine: ViewEngine) -> Effect {
+        guard case let .scale(x, y, anchor) = effect else { return effect }
+        let values = engine.animation.shown([x, y, anchor.x, anchor.y].map(Double.init), of: node, engine: engine)
+        return .scale(x: values[0], y: values[1], anchor: UnitPoint(x: values[2], y: values[3]))
     }
 
     private static func transform(_ effect: Effect, in rect: CGRect, rightToLeft: Bool) -> CGAffineTransform {
@@ -307,6 +341,8 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
 
     @MainActor private func transformed(_ layout: ViewLayout, by transform: CGAffineTransform, in rect: CGRect,
                                         proposal: CGSize, engine: ViewEngine) -> Preferences {
+        // The identity changes nothing, so it holds UIKit content too.
+        guard !transform.isIdentity else { return layout.draw(rect, proposal) }
         let api = "View.scaleEffect(x:y:anchor:)"
         let outer = engine.effectTransform
         let taps = engine.tapRegions, drags = engine.dragRegions.count, searches = engine.searchInputRegions.count
@@ -314,6 +350,7 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
         engine.effectTransform = transform.concatenating(outer)
         let preferences = engine.drawGroup(api, { layout.draw(rect, proposal) }) { group, destination in
             group.composes = true
+            if engine.scaleInPlace(group, by: transform, in: destination) { return }
             guard transform.a * transform.d - transform.b * transform.c != 0 else {
                 group.isHidden = true
                 return
@@ -329,7 +366,7 @@ internal nonisolated struct EffectView<Content: View>: View, LayoutView {
         engine.effectTransform = outer
         engine.tapRegions = taps + engine.tapRegions.compactMap { $0.mapped(by: transform) }
         // A slider or a search field under a turn or a scale is not mapped to its touches.
-        guard transform.isIdentity || drags == engine.dragRegions.count && searches == engine.searchInputRegions.count else {
+        guard drags == engine.dragRegions.count && searches == engine.searchInputRegions.count else {
             nashiUnimplemented(api)
         }
         return preferences
