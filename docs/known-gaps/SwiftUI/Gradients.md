@@ -17,7 +17,7 @@ These public probes differ only by the ramp's colors. The sample with the larges
 | `background_of_padded_view` | outer, 3, red | 26 | 44 | 18 |
 | `button_label_foreground` | enabledInside, 2, red | 3 | 20 | 17 |
 | `custom_path_bounds` | reaching, 2, red | 47 | 34 | 13 |
-| `degenerate_linear_axis` | ramp, 0, green | 3 | 0 | 3 |
+| `degenerate_linear_axis` | lastPair, 8, red | 11 | 0 | 11 |
 | `degenerate_radial_radii` | disc1, 2, red | 40 | 57 | 17 |
 | `diagonal_axis_wide` | ramp, 5, red | 50 | 38 | 12 |
 | `dynamic_stop_colors` | changing, 2, red | 1 | 16 | 15 |
@@ -49,18 +49,24 @@ does not make. Each fails by that and by the ramp:
 | `ramp_dense_three_stops` | 62 | 88, 26 | 8 |
 | `ramp_dense_two_colors` | 74 | 78, 4 | 7 (only at x = 1 and 318) |
 
-`fractional_frame_mapping` also fails at a hard edge inside a frame 81.5 wide: in cell `first`, sample 3, the recording has 52 and the target 85, and the next
-sample 251 and 255. Its `ramp` cell differs by the ramp's colors. A capture of the same edge in two plain colors could settle whether the recorded blend
-comes from the capture or from the gradient.
+`safe_area_painting` draws full screens and is close to the judge's limit of 10 seconds: on a loaded machine it can end as a timeout instead.
 
-Review finding open, not verified against the oracle: whether the end columns and the hard edge above are coverage of the gradient fill. The blend at x = 0 is 69 for
-black at width 320 (`ramp_dense_black_white`) and 47 at width 200 (`ramp_dense_other_width`), so two widths do not give a rule, and no golden records the end
-column of a fill in a plain color. Shapes' goldens show the capture changing samples near painted edges
-([Shapes](../../spec/SwiftUI/Shapes.md)). Recordings of the first and last columns of rectangles 320 and 200 wide filled with one color, and with a gradient at
-further widths, would settle it. The target draws the edges as it draws those of any fill.
+## The capture's edges
 
-Of stops that coincide at 0 or 1, that the outer color continues past that end is not recorded; it follows D7 and U14's last color. A gradient of the stops
-[red 0, green 1, blue 1] and one of [red 0, blue 0, green 1], sampled past both ends, would settle it.
+The simulator's capture at one pixel per point blends the columns at the edges of a fill, plain black ones included, by the place of the edge
+([U35](../../spec/SwiftUI/Gradients.md)). The target draws into one pixel per point directly and does not. This is what the end columns of the six dense probes
+above show; it is not the gradient's. Two more public probes fail by it:
+
+| Probe | Where | Recorded | Target |
+|---|---|---|---|
+| `edge_column_coverage` | first column of a fill at x = 1, 41 and 101 | 85, 69, 47 | 0 |
+| `edge_column_coverage` | last column of a plain fill ending at x = 201, 321 | 19, 54 | 0 |
+| `edge_column_coverage` | the column after a plain fill ending at x = 201 | 236 | 255 |
+| `edge_column_coverage` | black meeting white at 40.75, the two columns at the edge (plain fills) | 30, 245 | 141, 255 |
+| `fractional_frame_mapping` | cell `first`, samples 3 and 4, a hard edge in a frame 81.5 wide | 52, 251 | 85, 255 |
+
+`edge_column_coverage` also differs by up to 6 levels in its black-to-white cells by the ramp's colors, and the `ramp` cell of `fractional_frame_mapping`
+differs by them too. A rule for the capture's resampling would settle both; it concerns `UIView.drawHierarchy(in:afterScreenUpdates:)` for every view.
 
 ## Without a page
 

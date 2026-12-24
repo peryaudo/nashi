@@ -49,20 +49,6 @@ internal nonisolated struct ResolvedGradient {
                 locations.append(location)
             }
         }
-        // Of stops that coincide at an end, the outer one colors that end and the area past it.
-        // It takes the end alone: Core Graphics gives a repeated location its incoming color and
-        // leaves the area before a repeated 0 unpainted (CoreGraphics/Gradients U5).
-        let atStart = stops.filter { $0.location == 0 }, atEnd = stops.filter { $0.location == 1 }
-        if atStart.count > 1 {
-            locations[0] = CGFloat.ulpOfOne
-            components.insert(contentsOf: atStart[0].color, at: 0)
-            locations.insert(0, at: 0)
-        }
-        if atEnd.count > 1 {
-            locations[locations.count - 1] = CGFloat(1).nextDown
-            components += atEnd[atEnd.count - 1].color
-            locations.append(1)
-        }
         return (components, locations)
     }
 
@@ -87,15 +73,17 @@ internal nonisolated struct ResolvedGradient {
             guard p.x.isFinite, p.y.isFinite else { nashiUnimplemented("UnitPoint") }
             return p
         }
+        // The ramp's color at 1 (SwiftUI/Gradients/degenerate_linear_axis).
         func solid() {
-            context.setFillColor(CGColor(colorSpace: space, components: stops[stops.count - 1].color)!)
+            let c = Array(components.suffix(4))
+            context.setFillColor(CGColor(colorSpace: space, components: c)!)
             context.fill(region)
         }
         let options: CGGradientDrawingOptions = [.drawsBeforeStartLocation, .drawsAfterEndLocation]
         switch paint.geometry {
         case let .linear(start, end):
             let a = point(start), b = point(end)
-            // Without an axis the whole area has the last color (degenerate_linear_axis).
+            // Without an axis the whole area has one color.
             if a == b { solid() } else { context.drawLinearGradient(gradient, start: a, end: b, options: options) }
         case let .radial(center, start, end):
             guard start.isFinite, end.isFinite, start >= 0, end >= 0 else { nashiUnimplemented("RadialGradient") }

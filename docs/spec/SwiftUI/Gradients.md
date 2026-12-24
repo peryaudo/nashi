@@ -153,8 +153,14 @@ Public goldens of `conformance/goldens/SwiftUI/Gradients/`, named in backticks.
 - U9. A location smaller than one before it counts as that one; coincident stops make a hard edge; stops outside 0...1 keep their places (`irregular_stops_painting`).
 - U11. Dynamic colors follow the styled view's color scheme (`dynamic_stop_colors`).
 - U12, U13. The geometry is in points: lines of one color are perpendicular to the axis, and radial gradients are circles (`diagonal_axis_wide`, `radial_on_wide_frame`).
-- U14. With equal start and end points, or equal radii, the whole area has the last color; with the start radius the greater, the formula of D8 holds as it stands
-  (`degenerate_linear_axis`, `degenerate_radial_radii`).
+- U14. With equal start and end points, or equal radii, the whole area has the color the ramp has at 1, the last color of an evenly spaced gradient; with the
+  start radius the greater, the formula of D8 holds as it stands (`degenerate_linear_axis`, `degenerate_radial_radii`).
+- U35. The capture blends the end columns of plain black fills as it does those of a gradient, by the place of the edge: the first column records 85 at x = 1,
+  69 at x = 41 and 47 at x = 101, for a plain fill and a black-to-white one alike. Where a black and a white rectangle meet at 40.75 it records 30 and 245
+  (`edge_column_coverage`). So the blend is not the gradient's.
+- U36. Of stops that coincide at an end, the inner one colors the area past it: for [red 0, green 1, blue 1] green past the end, for [red 0, blue 0, green 1]
+  blue before the start (`irregular_stops_painting`). Without an axis both show green, and [red 0, blue 1.5] shows the mix at 1
+  (`degenerate_linear_axis`).
 - U15, U16. The rectangle is the frame of the shape view, whatever the path covers, for `fill` and `stroke` (`custom_path_bounds`, `stroke_mapping_rect`).
 - U18. Right to left does not mirror a gradient (`mirrored_layout_direction`).
 - U20, U21. A gradient view is sized as a `Color` (`gradient_view_sizes`). A gradient view at the root stays out of the safe area; as a background it reaches into it,
@@ -212,8 +218,8 @@ rule is drawn, no table of colors taken from a golden is held under `Sources/`, 
 ## Drawing
 
 The colors are sampled from the Oklab mix (Björn Ottosson, https://bottosson.github.io/posts/oklab/) of the sRGB colors, with alpha premultiplied, into a
-`CGGradient` of the device space, which paints the covered pixels. Past an end of the unit ramp the color is that at 0 or 1; of stops that coincide at 0 or 1, the outer one colors that end. Without an axis, or between equal radii,
-the area has the last stop's color (U14).
+`CGGradient` of the device space, which paints the covered pixels. Past an end of the unit ramp the color is that at 0 or 1; where stops coincide there, the one on the inner side gives it (U36). Without an axis, or between equal
+radii, the area has the color at 1 (U14).
 
 ## Ended the process
 
