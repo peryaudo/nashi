@@ -115,6 +115,8 @@ internal final class SessionTransfer: @unchecked Sendable {
     private var live: LiveLoad?
     private var resourceTimer: DispatchWorkItem?
     private var refusedRedirect: (response: HTTPURLResponse, body: Data)?
+    /// A server has redirected the task to another scheme, host or port.
+    private var leftOrigin = false
 
     init(session: URLSession, body: Body, handler: Handler?) {
         self.session = session
@@ -195,7 +197,8 @@ internal final class SessionTransfer: @unchecked Sendable {
         guard task.state != .canceling && task.state != .completed else { return }
         var request = original
         for (key, value) in session.settings.httpAdditionalHeaders ?? [:] {
-            guard let key = key as? String, request.value(forHTTPHeaderField: key) == nil else { continue }
+            guard let key = key as? String, request.value(forHTTPHeaderField: key) == nil,
+                  !(leftOrigin && LiveNetwork.isCredential(key)) else { continue }
             request.setValue(value as? String, forHTTPHeaderField: key)
         }
         task.status.withLock { $0.currentRequest = request }
@@ -226,6 +229,10 @@ internal final class SessionTransfer: @unchecked Sendable {
             }
         }
 
+        // Only a live run's unanswered request brings a background session this far, and no
+        // foreground load stands in for its transfer.
+        guard session.settings.identifier == nil else { nashiUnimplemented("URLSessionTask.resume()") }
+
         guard let type = session.loadingProtocols.first(where: { $0.canInit(with: task) }) else {
             if let url = request.url, LiveNetwork.carries(url) {
                 startLive(task, request: request, url: url)
@@ -250,13 +257,8 @@ internal final class SessionTransfer: @unchecked Sendable {
 
     private func startLive(_ task: URLSessionTask, request: URLRequest, url: URL) {
         startResourceTimer(task)
-        if let body = request.httpBody, request.value(forHTTPHeaderField: "Content-Length") == nil {
-            task.status.withLock { $0.expectedToSend = Int64(body.count) }
-        } else if case .data(let data) = bodySource, request.httpMethod != "GET" {
-            task.status.withLock { $0.expectedToSend = Int64(data?.count ?? 0) }
-        } else if case .file(let file) = bodySource,
-                  let size = (try? FileManager.default.attributesOfItem(atPath: file.path))?[.size] as? NSNumber {
-            task.status.withLock { $0.expectedToSend = size.int64Value }
+        if request.value(forHTTPHeaderField: "Content-Length") == nil, let length = bodyLength(of: request) {
+            task.status.withLock { $0.expectedToSend = length }
         }
         let client = SessionProtocolClient(self)
         let load = LiveLoad(session: session, task: task, request: request, url: url, client: client,
@@ -264,6 +266,20 @@ internal final class SessionTransfer: @unchecked Sendable {
         self.client = client
         live = load
         load.start()
+    }
+
+    /// The length of the body this request sends, or nil when only its stream knows it.
+    private func bodyLength(of request: URLRequest) -> Int64? {
+        if let body = request.httpBody { return Int64(body.count) }
+        if request.httpBodyStream == nil { return 0 }
+        switch bodySource {
+        case .data(let data):
+            return data.map { Int64($0.count) }
+        case .file(let file):
+            return ((try? FileManager.default.attributesOfItem(atPath: file.path))?[.size] as? NSNumber)?.int64Value
+        default:
+            return nil
+        }
     }
 
     /// The limit on the whole load, its waits and redirects included.
@@ -579,6 +595,12 @@ internal final class SessionTransfer: @unchecked Sendable {
         let refused = refusedRedirect
         refusedRedirect = nil
         if let request {
+            if refused != nil, let source = task.currentRequest?.url, let target = request.url,
+               !LiveNetwork.sameOrigin(source, target) {
+                leftOrigin = true
+            }
+            // The next load counts its own bytes from nothing.
+            task.status.withLock { $0.sent = 0 }
             let previous = loader
             loader = nil
             live?.cancel()

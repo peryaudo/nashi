@@ -24,6 +24,16 @@ internal enum LiveNetwork {
         return scheme == "http" || scheme == "https"
     }
 
+    static func sameOrigin(_ first: URL, _ second: URL) -> Bool {
+        first.scheme?.lowercased() == second.scheme?.lowercased() && first.host == second.host
+            && first.port == second.port
+    }
+
+    /// Whether a field of this name is not to follow a task to another origin.
+    static func isCredential(_ field: String) -> Bool {
+        ["authorization", "cookie"].contains(field.lowercased())
+    }
+
     /// The seconds after which a timeout ends a load, or nil when it never does.
     static func deadline(_ seconds: TimeInterval, _ member: String) -> TimeInterval? {
         guard seconds > 0 else { nashiUnimplemented(member) }
@@ -387,8 +397,7 @@ internal final class LiveLoad: @unchecked Sendable {
         } else {
             next.httpBody = request.httpBody == nil && request.httpBodyStream == nil ? nil : body
         }
-        if target.scheme?.lowercased() != url.scheme?.lowercased() || target.host != url.host
-            || target.port != url.port {
+        if !LiveNetwork.sameOrigin(url, target) {
             next.setValue(nil, forHTTPHeaderField: "Authorization")
             next.setValue(nil, forHTTPHeaderField: "Cookie")
         }

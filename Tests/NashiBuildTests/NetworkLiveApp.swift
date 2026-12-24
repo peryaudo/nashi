@@ -25,11 +25,13 @@ final class Recorder: NSObject, URLSessionDataDelegate, URLSessionDownloadDelega
     let log = Log()
     let done = DispatchSemaphore(value: 0)
     var refuseRedirects = false
+    var reports: [(bytes: Int64, total: Int64)] = []
     var body = Data()
     var failure: (any Error)?
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64,
                     totalBytesSent: Int64, totalBytesExpectedToSend: Int64) {
+        reports.append((bytesSent, totalBytesSent))
         if totalBytesSent == totalBytesExpectedToSend { log.add("sent \(totalBytesSent)") }
     }
     func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
@@ -188,11 +190,6 @@ case "requests":
     var unbounded = request("/echo")
     unbounded.timeoutInterval = .infinity
     check(await fetchCode(ephemeral { $0.timeoutIntervalForResource = .infinity }, unbounded) == 0, "no time limit")
-    var broken = request("/echo")
-    broken.setValue("one\r\nX-Smuggled: two", forHTTPHeaderField: "X-Broken")
-    let brokenCode = await fetchCode(session, broken)
-    check(brokenCode == -1000 || broken.value(forHTTPHeaderField: "X-Broken") == nil, "line break gave \(brokenCode)")
-
     // An answer of the app's own comes before the server's.
     let injected = ephemeral { $0.protocolClasses = [Injected.self] }
     let (_, own) = try await injected.data(from: at("/injected"))
@@ -267,6 +264,36 @@ case "redirects":
     check(refusing.body == Data("moved".utf8), "the redirect's own body")
     check(await fetchCode(ephemeral(), request("/loop")) == -1007, "too many redirects")
 
+    // The configuration's credentials stay at the origin they were given for.
+    let configured = ephemeral {
+        $0.httpAdditionalHeaders = ["authorization": "configured", "Cookie": "kept=1", "X-Session": "session"]
+    }
+    let (near, _) = try await configured.data(from: at("/redirect/302"))
+    check(echo(near).headers["authorization"] == "configured" && echo(near).headers["cookie"] == "kept=1",
+          "same origin keeps the configured fields")
+    for path in ["/redirect/away", "/redirect/far"] {
+        let (far, _) = try await configured.data(from: at(path))
+        let fields = echo(far).headers
+        check(fields["authorization"] == nil && fields["cookie"] == nil, "\(path) drops the configured credentials")
+        check(fields["x-session"] == "session", "\(path) keeps the other fields")
+    }
+
+    // Each load of a redirected upload counts its own bytes.
+    let length: Int64 = 3_000_000
+    for (code, sends) in [(307, 2), (308, 2), (303, 1)] {
+        let recorder = Recorder()
+        let uploading = URLSession(configuration: .ephemeral, delegate: recorder, delegateQueue: nil)
+        let task = uploading.uploadTask(with: request("/redirect/\(code)", "POST"), from: Data(count: Int(length)))
+        task.resume()
+        recorder.wait()
+        check(recorder.log.all.last == "complete 0", "upload over \(code) \(recorder.log.all)")
+        check(recorder.reports.allSatisfy { $0.bytes > 0 }, "bytes sent over \(code) \(recorder.reports)")
+        check(recorder.reports.reduce(0) { $0 + $1.bytes } == length * Int64(sends), "sum over \(code)")
+        check(recorder.reports.filter { $0.total == length }.count == sends, "totals over \(code)")
+        let last = sends == 2 ? length : 0
+        check(task.countOfBytesSent == last && task.countOfBytesExpectedToSend == last, "counts after \(code)")
+    }
+
 case "cookies":
     let session = ephemeral()
     _ = try await session.data(from: at("/cookies"))
@@ -288,6 +315,20 @@ case "failures":
     check(await fetchCode(session, URLRequest(url: URL(string: "http://127.0.0.1:\(arguments[2])/")!)) == -1004, "refused")
     let long = String(repeating: "a", count: 64)
     check(await fetchCode(session, URLRequest(url: URL(string: "http://\(long).invalid/")!)) == -1003, "no host")
+    // Nothing is sent for these, so a port nothing listens on still gives -1000.
+    let nowhere = URL(string: "http://127.0.0.1:\(arguments[2])/")!
+    var zero = URLRequest(url: nowhere)
+    zero.setValue("one\0two", forHTTPHeaderField: "X-Broken")
+    check(zero.value(forHTTPHeaderField: "X-Broken") != nil, "the zero byte is in the request")
+    check(await fetchCode(session, zero) == -1000, "zero byte in a value")
+    var named = URLRequest(url: nowhere)
+    named.setValue("value", forHTTPHeaderField: "X Broken")
+    check(named.value(forHTTPHeaderField: "X Broken") != nil, "the name is in the request")
+    check(await fetchCode(session, named) == -1000, "header name that is no token")
+    var method = URLRequest(url: nowhere)
+    method.httpMethod = "GE T"
+    check(await fetchCode(session, method) == -1000, "method that is no token")
+
     check(await fetchCode(session, request("/drop")) == -1005, "closed unanswered")
     check(await fetchCode(session, request("/half")) == -1005, "closed midway")
     check(await fetchCode(session, request("/garbage")) == -1017, "not HTTP")
@@ -314,6 +355,20 @@ case "failures":
     task.cancel()
     recorder.wait()
     check(recorder.log.all.last == "complete -999", "cancelled midway \(recorder.log.all)")
+
+case "background":
+    let configuration = URLSessionConfiguration.background(withIdentifier: "test")
+    let background = URLSession(configuration: configuration, delegate: Recorder(), delegateQueue: nil)
+    // An injected response still answers.
+    let injected = Recorder()
+    let answered = URLSession(configuration: configuration, delegate: injected, delegateQueue: nil)
+    answered.dataTask(with: at("/injected")).resume()
+    injected.wait()
+    check(injected.log.all.last == "complete 0", "injected \(injected.log.all)")
+    say("injected")
+    background.dataTask(with: at("/echo")).resume()
+    try await Task.sleep(nanoseconds: 30_000_000_000)
+    preconditionFailure("a background load was sent")
 
 case "zero-timeout":
     var immediate = request("/echo")

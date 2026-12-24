@@ -59,7 +59,10 @@ A refused redirect delivers the redirect response and its body as the task's res
 
 301, 302, 303, 307 and 308 with a `Location` are redirects. 303 (except of `HEAD`), and 301 and
 302 of a `POST`, continue as `GET` without body; the others keep method and body. A new scheme,
-host or port drops `Authorization` and `Cookie`. The limit of 16 and -1007 are those of
+host or port drops `Authorization` and `Cookie`, and from
+then on the configuration's additional fields of these names are left out of that task's requests;
+a delegate may still set them on the request it returns. The counts of bytes sent start again with
+each followed redirect. The limit of 16 and -1007 are those of
 [URLSession.md](URLSession.md) U23.
 
 ## Cookies and cache

@@ -69,6 +69,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.reply(status, f"status {status}".encode(), [("WWW-Authenticate", "Bearer")])
         elif path == "/redirect/away":
             self.reply(302, b"", [("Location", f"http://localhost:{port}/echo")])
+        elif path == "/redirect/far":
+            self.reply(302, b"", [("Location", f"http://localhost:{port}/redirect/302")])
         elif path.startswith("/redirect/"):
             self.reply(int(path.rsplit("/", 1)[1]), b"moved", [("Location", "/echo")])
         elif path == "/loop":
@@ -200,6 +202,19 @@ class NetworkLiveTests(unittest.TestCase):
             {"method": "GET", "url": address + "/injected", "file": "body", "contentType": "text/plain",
              "status": 201}]}))
         self.run_app("fixtures", address, options=("--network", "live", "--fixtures", str(scenario)))
+
+    def test_a_background_session_sends_nothing(self):
+        address = self.serve()
+        scenario = self.scratch / "background"
+        (scenario / "fixtures").mkdir(parents=True, exist_ok=True)
+        (scenario / "fixtures/body").write_text("fixture")
+        (scenario / "scenario.json").write_text(json.dumps({"version": 1, "steps": [], "fixtures": [
+            {"method": "GET", "url": address + "/injected", "file": "body", "contentType": "text/plain"}]}))
+        result = self.command("run", "network-live", "--network", "live", "--fixtures", str(scenario),
+                              "--arg", "background", "--arg", address, "--wait", status=4)
+        log = (self.scratch / ".nashi/sessions" / result.stdout.strip() / "output.log").read_text()
+        self.assertEqual(log.splitlines()[:1], ["injected"], log)
+        self.assertIn("URLSessionTask.resume()", log)
 
     def test_connectivity(self):
         address = self.serve()
