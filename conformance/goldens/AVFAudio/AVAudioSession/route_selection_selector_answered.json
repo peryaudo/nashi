@@ -1,0 +1,13 @@
+{
+  "probe": "AVFAudio/AVAudioSession/route_selection_selector_answered",
+  "records": [
+    {
+      "key": "completion_handler",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "397572a152a48c0821167cc2e06c130b3a192b4243847e7b8677bf69ea87eb10"
+}
