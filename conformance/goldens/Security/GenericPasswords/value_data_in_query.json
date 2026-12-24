@@ -4,48 +4,54 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "search_right",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [114, 105, 103, 104, 116]
+        },
+        "status": 0
       }
     },
     {
       "key": "search_wrong",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [114, 105, 103, 104, 116]
+        },
+        "status": 0
       }
     },
     {
       "key": "update_wrong",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "after_update",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [117, 112, 100, 97, 116, 101, 100]
+        },
+        "status": 0
       }
     },
     {
       "key": "delete_wrong",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "after_delete",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     }
   ],

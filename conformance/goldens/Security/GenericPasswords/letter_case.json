@@ -4,14 +4,14 @@
     {
       "key": "first",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "other_account_case",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     },
     {
@@ -19,25 +19,27 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     },
     {
       "key": "add_account_case",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_service_case",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "exact",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [49]
+        },
+        "status": 0
       }
     }
   ],

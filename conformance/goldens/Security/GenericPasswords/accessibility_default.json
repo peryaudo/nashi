@@ -4,14 +4,36 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "attributes",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "omar"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "ak"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "probe.accessibility_default"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
@@ -19,7 +41,7 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": 0
       }
     }
   ],

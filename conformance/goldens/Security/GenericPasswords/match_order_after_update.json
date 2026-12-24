@@ -4,37 +4,129 @@
     {
       "key": "add_c",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_a",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_b",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "update_a",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "first",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "c"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "ak"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "probe.match_order_after_update"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
       "key": "all",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "c"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_order_after_update"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "a"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_order_after_update"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "b"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_order_after_update"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
       }
     }
   ],

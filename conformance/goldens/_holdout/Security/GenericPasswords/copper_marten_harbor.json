@@ -4,55 +4,59 @@
     {
       "key": "add_one",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_two",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "collide",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     },
     {
       "key": "both",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "rename",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "one",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [51]
+        },
+        "status": 0
       }
     },
     {
       "key": "three",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [51]
+        },
+        "status": 0
       }
     },
     {
       "key": "delete",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "left",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     }
   ],

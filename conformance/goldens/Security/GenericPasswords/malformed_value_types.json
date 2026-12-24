@@ -4,60 +4,109 @@
     {
       "key": "add_item",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_number_account",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_string_data",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "add_number_data",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "search_number_service",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     },
     {
       "key": "search_data_account",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [118]
+        },
+        "status": 0
       }
     },
     {
       "key": "update_string_data",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "update_number_account",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "delete_number_account",
       "kind": "value",
-      "value": -34018
+      "value": -25300
     },
     {
       "key": "stored",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "number": 7
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.malformed_value_types"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "number": 8
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.malformed_value_types"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
       }
     }
   ],

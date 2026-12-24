@@ -4,24 +4,24 @@
     {
       "key": "add_item",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_empty",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "add_no_class",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "search_empty",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -50
       }
     },
     {
@@ -29,43 +29,47 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -50
       }
     },
     {
       "key": "update_empty",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "update_no_class",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "delete_no_class",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "left",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [118]
+        },
+        "status": 0
       }
     },
     {
       "key": "delete_empty",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "left_after_empty",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [118]
+        },
+        "status": 0
       }
     }
   ],

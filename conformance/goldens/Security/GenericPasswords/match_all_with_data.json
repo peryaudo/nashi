@@ -4,43 +4,110 @@
     {
       "key": "add_x",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_y",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "data",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [
+          {
+            "data": [49]
+          },
+          {
+            "data": [50]
+          }
+        ],
+        "status": 0
       }
     },
     {
       "key": "data_and_attributes",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "x"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [49]
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "y"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.match_all_with_data"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            },
+            "v_Data": {
+              "data": [50]
+            }
+          }
+        ],
+        "status": 0
       }
     },
     {
       "key": "no_return_key",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [],
+        "status": 0
       }
     },
     {
       "key": "data_number_2",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [
+          {
+            "data": [49]
+          },
+          {
+            "data": [50]
+          }
+        ],
+        "status": 0
       }
     }
   ],

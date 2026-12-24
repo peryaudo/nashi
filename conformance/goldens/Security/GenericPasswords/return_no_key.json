@@ -4,14 +4,14 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "no_return_key",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": 0
       }
     },
     {
@@ -19,7 +19,7 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": 0
       }
     },
     {
@@ -27,7 +27,7 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": 0
       }
     }
   ],

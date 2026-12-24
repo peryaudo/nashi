@@ -4,38 +4,62 @@
     {
       "key": "empty_both_data",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "read_empty",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": []
+        },
+        "status": 0
       }
     },
     {
       "key": "no_data",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "read_absent",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "f"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "ak"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "vault.juniper_lynx"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
       "key": "lone",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "lone_empty_service",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     }
   ],
   "schema": 1,

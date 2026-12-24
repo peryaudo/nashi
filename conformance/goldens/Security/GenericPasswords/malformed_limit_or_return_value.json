@@ -4,27 +4,74 @@
     {
       "key": "add_1",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_2",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "zero",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     },
     {
       "key": "negative",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "l1"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.malformed_limit"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "l2"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.malformed_limit"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
       }
     },
     {
@@ -32,7 +79,7 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -50
       }
     },
     {
@@ -40,20 +87,67 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -50
       }
     },
     {
       "key": "delete_zero",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "left",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "l1"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.malformed_limit"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "l2"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.malformed_limit"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
       }
     }
   ],

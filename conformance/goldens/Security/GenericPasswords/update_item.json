@@ -4,50 +4,74 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "data",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "account",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "old_account",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     },
     {
       "key": "service",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "moved",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [110, 101, 119]
+        },
+        "status": 0
       }
     },
     {
       "key": "accessibility",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "moved_attributes",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "ruth"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "ck"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "probe.update_item.moved"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     }
   ],

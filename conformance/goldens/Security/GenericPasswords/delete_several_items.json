@@ -4,40 +4,110 @@
     {
       "key": "no_limit",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "after_no_limit",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     },
     {
       "key": "limit_one",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "after_limit_one",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "d3"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.delete_several_items"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "d2"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.delete_several_items"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "d1"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.delete_several_items"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
       }
     },
     {
       "key": "return_key",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "after_return_key",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     }
   ],

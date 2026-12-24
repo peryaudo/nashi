@@ -4,27 +4,51 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "search_wrong_data",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "item"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "ak"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "vault.saffron_vole"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
       "key": "delete_other_accessibility",
       "kind": "value",
-      "value": -34018
+      "value": -25300
     },
     {
       "key": "left",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [115, 116, 97, 114, 116]
+        },
+        "status": 0
       }
     }
   ],

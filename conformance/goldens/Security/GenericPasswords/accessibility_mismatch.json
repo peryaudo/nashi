@@ -4,45 +4,49 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_other_accessibility",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     },
     {
       "key": "search",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     },
     {
       "key": "update",
       "kind": "value",
-      "value": -34018
+      "value": -25300
     },
     {
       "key": "after_update",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [118]
+        },
+        "status": 0
       }
     },
     {
       "key": "delete",
       "kind": "value",
-      "value": -34018
+      "value": -25300
     },
     {
       "key": "after_delete",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [118]
+        },
+        "status": 0
       }
     }
   ],

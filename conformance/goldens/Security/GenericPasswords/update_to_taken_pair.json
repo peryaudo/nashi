@@ -4,38 +4,42 @@
     {
       "key": "add_sam",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_tess",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "rename",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     },
     {
       "key": "sam",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [49]
+        },
+        "status": 0
       }
     },
     {
       "key": "tess",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [50]
+        },
+        "status": 0
       }
     },
     {
       "key": "rename_to_itself",
       "kind": "value",
-      "value": -34018
+      "value": 0
     }
   ],
   "schema": 1,

@@ -4,27 +4,74 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "both",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "zoe"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "cku"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "vault.maple_falcon"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          },
+          "v_Data": {
+            "data": [200, 3, 0]
+          }
+        },
+        "status": 0
       }
     },
     {
       "key": "accessibility",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "after",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "zoe"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "ak"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "vault.maple_falcon"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     }
   ],

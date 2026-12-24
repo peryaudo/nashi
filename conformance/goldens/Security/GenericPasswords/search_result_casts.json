@@ -4,12 +4,12 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "data_as_data",
       "kind": "value",
-      "value": null
+      "value": "cast"
     },
     {
       "key": "data_as_dictionary",
@@ -19,7 +19,7 @@
     {
       "key": "attributes_account",
       "kind": "value",
-      "value": null
+      "value": "vera"
     },
     {
       "key": "attributes_as_data",
@@ -29,12 +29,12 @@
     {
       "key": "array_count",
       "kind": "value",
-      "value": null
+      "value": 1
     },
     {
       "key": "array_account",
       "kind": "value",
-      "value": null
+      "value": "vera"
     }
   ],
   "schema": 1,

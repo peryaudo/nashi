@@ -4,30 +4,32 @@
     {
       "key": "first",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "same_data",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     },
     {
       "key": "other_data",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     },
     {
       "key": "stored",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [111, 110, 101]
+        },
+        "status": 0
       }
     },
     {
       "key": "other_account",
       "kind": "value",
-      "value": -34018
+      "value": 0
     }
   ],
   "schema": 1,

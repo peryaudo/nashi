@@ -4,30 +4,30 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "delete",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "update",
       "kind": "value",
-      "value": -34018
+      "value": -25300
     },
     {
       "key": "search",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     },
     {
       "key": "delete_again",
       "kind": "value",
-      "value": -34018
+      "value": -25300
     }
   ],
   "schema": 1,

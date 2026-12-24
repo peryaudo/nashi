@@ -5,8 +5,25 @@
       "key": "add",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "acct": {
+            "string": "new"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "pdmn": {
+            "string": "ak"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "vault.velvet_ibex"
+          },
+          "sync": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
@@ -16,7 +33,7 @@
         "result": {
           "string": "kept"
         },
-        "status": -34018
+        "status": -25300
       }
     },
     {
@@ -24,7 +41,7 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": 0
       }
     }
   ],

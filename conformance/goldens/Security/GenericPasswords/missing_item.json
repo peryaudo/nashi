@@ -6,40 +6,40 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     },
     {
       "key": "update",
       "kind": "value",
-      "value": -34018
+      "value": -25300
     },
     {
       "key": "delete",
       "kind": "value",
-      "value": -34018
+      "value": -25300
     },
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "delete_present",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "delete_again",
       "kind": "value",
-      "value": -34018
+      "value": -25300
     },
     {
       "key": "search_after",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     }
   ],

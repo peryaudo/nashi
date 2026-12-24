@@ -4,34 +4,36 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "empty",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "class",
       "kind": "value",
-      "value": -34018
+      "value": -25303
     },
     {
       "key": "return_key",
       "kind": "value",
-      "value": -34018
+      "value": -25303
     },
     {
       "key": "match_limit",
       "kind": "value",
-      "value": -34018
+      "value": -25303
     },
     {
       "key": "stored",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [111, 108, 100]
+        },
+        "status": 0
       }
     }
   ],

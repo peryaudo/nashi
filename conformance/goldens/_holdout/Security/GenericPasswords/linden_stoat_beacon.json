@@ -4,24 +4,24 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "number_account",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "string_data",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "no_class_search",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -50
       }
     },
     {
@@ -29,15 +29,15 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -50
       }
     },
     {
       "key": "negative_limit",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [],
+        "status": 0
       }
     }
   ],

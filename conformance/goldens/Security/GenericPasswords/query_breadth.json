@@ -4,40 +4,40 @@
     {
       "key": "add_1",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_2",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_3",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "service_only",
       "kind": "value",
       "value": {
-        "items": [],
-        "status": -34018
+        "items": ["probe.query_breadth.one probe.breadth.p", "probe.query_breadth.one probe.breadth.q"],
+        "status": 0
       }
     },
     {
       "key": "account_only",
       "kind": "value",
       "value": {
-        "items": [],
-        "status": -34018
+        "items": ["probe.query_breadth.one probe.breadth.p", "probe.query_breadth.two probe.breadth.p"],
+        "status": 0
       }
     },
     {
       "key": "class_only",
       "kind": "value",
       "value": {
-        "items": [],
-        "status": -34018
+        "items": ["probe.query_breadth.one probe.breadth.p", "probe.query_breadth.one probe.breadth.q", "probe.query_breadth.two probe.breadth.p"],
+        "status": 0
       }
     }
   ],

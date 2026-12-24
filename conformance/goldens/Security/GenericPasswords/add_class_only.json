@@ -4,37 +4,59 @@
     {
       "key": "first",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "second",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     },
     {
       "key": "empty_strings",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     },
     {
       "key": "attributes",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": ""
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "ak"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": ""
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
       "key": "delete",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "after",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25300
       }
     }
   ],

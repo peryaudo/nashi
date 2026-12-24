@@ -4,24 +4,26 @@
     {
       "key": "first",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "second",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     },
     {
       "key": "third",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     },
     {
       "key": "stored",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [97, 108, 112, 104, 97]
+        },
+        "status": 0
       }
     }
   ],

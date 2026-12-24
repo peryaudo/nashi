@@ -4,42 +4,46 @@
     {
       "key": "add_1",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_2",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "return_key",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "limit_one",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "limit_all",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "g",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [49]
+        },
+        "status": 0
       }
     },
     {
       "key": "h",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [50]
+        },
+        "status": 0
       }
     }
   ],

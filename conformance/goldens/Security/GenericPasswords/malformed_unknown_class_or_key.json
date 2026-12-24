@@ -4,58 +4,58 @@
     {
       "key": "add_item",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_class",
       "kind": "value",
-      "value": -34018
+      "value": -25306
     },
     {
       "key": "search_class",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -25306
       }
     },
     {
       "key": "update_class",
       "kind": "value",
-      "value": -34018
+      "value": -25306
     },
     {
       "key": "delete_class",
       "kind": "value",
-      "value": -34018
+      "value": -25306
     },
     {
       "key": "add_key",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "search_key",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": -50
       }
     },
     {
       "key": "update_key_in_query",
       "kind": "value",
-      "value": -34018
+      "value": -50
     },
     {
       "key": "update_key_in_changes",
       "kind": "value",
-      "value": -34018
+      "value": -25303
     },
     {
       "key": "delete_key",
       "kind": "value",
-      "value": -34018
+      "value": -50
     }
   ],
   "schema": 1,

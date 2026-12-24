@@ -4,30 +4,57 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "alone",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": "data",
+        "status": 0
       }
     },
     {
       "key": "with_data",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "data",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_Data": "data",
+          "v_PersistentRef": "data"
+        },
+        "status": 0
       }
     },
     {
       "key": "with_attributes",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": "string",
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": "string",
+          "sha1": "data",
+          "svce": "string",
+          "sync": "number",
+          "tomb": "number",
+          "v_PersistentRef": "data"
+        },
+        "status": 0
       }
     }
   ],

@@ -4,45 +4,96 @@
     {
       "key": "add_u",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "add_v",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "data",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "u",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [115, 97, 109, 101]
+        },
+        "status": 0
       }
     },
     {
       "key": "v",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "data": [115, 97, 109, 101]
+        },
+        "status": 0
       }
     },
     {
       "key": "account",
       "kind": "value",
-      "value": -34018
+      "value": -25299
     },
     {
       "key": "after_account",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": [
+          {
+            "accc": "other",
+            "acct": {
+              "string": "v"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.update_several_items"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          },
+          {
+            "accc": "other",
+            "acct": {
+              "string": "w"
+            },
+            "agrp": "string",
+            "cdat": "date",
+            "mdat": "date",
+            "musr": "data_empty",
+            "pdmn": {
+              "string": "ak"
+            },
+            "sha1": "data",
+            "svce": {
+              "string": "probe.update_several_items"
+            },
+            "sync": {
+              "number": 0
+            },
+            "tomb": {
+              "number": 0
+            }
+          }
+        ],
+        "status": 0
       }
     }
   ],

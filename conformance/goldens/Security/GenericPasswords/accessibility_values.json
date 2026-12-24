@@ -4,66 +4,176 @@
     {
       "key": "add_when_unlocked",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "read_when_unlocked",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "when_unlocked"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "ak"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "probe.accessibility_values"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
       "key": "add_after_first_unlock",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "read_after_first_unlock",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "after_first_unlock"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "ck"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "probe.accessibility_values"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
       "key": "add_when_unlocked_this_device",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "read_when_unlocked_this_device",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "when_unlocked_this_device"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "aku"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "probe.accessibility_values"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
       "key": "add_after_first_unlock_this_device",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "read_after_first_unlock_this_device",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "after_first_unlock_this_device"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "cku"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "probe.accessibility_values"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
       "key": "add_when_passcode_set",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "read_when_passcode_set",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "when_passcode_set"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "akpu"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "probe.accessibility_values"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     }
   ],

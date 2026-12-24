@@ -4,22 +4,44 @@
     {
       "key": "add",
       "kind": "value",
-      "value": -34018
+      "value": 0
     },
     {
       "key": "data",
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": 0
       }
     },
     {
       "key": "attributes_and_data",
       "kind": "value",
       "value": {
-        "result": "nil",
-        "status": -34018
+        "result": {
+          "accc": "other",
+          "acct": {
+            "string": "dora"
+          },
+          "agrp": "string",
+          "cdat": "date",
+          "mdat": "date",
+          "musr": "data_empty",
+          "pdmn": {
+            "string": "ak"
+          },
+          "sha1": "data",
+          "svce": {
+            "string": "probe.add_without_data"
+          },
+          "sync": {
+            "number": 0
+          },
+          "tomb": {
+            "number": 0
+          }
+        },
+        "status": 0
       }
     },
     {
@@ -27,7 +49,7 @@
       "kind": "value",
       "value": {
         "result": "nil",
-        "status": -34018
+        "status": 0
       }
     }
   ],
