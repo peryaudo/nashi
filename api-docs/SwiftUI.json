@@ -28699,6 +28699,1603 @@
       "url": "https://developer.apple.com/documentation/swiftui/path/init(roundedrect:cornersize:style:)",
       "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/ShapeKinds/ellipse_path_containment"
+    },
+    {
+      "name": "TextField",
+      "kind": "struct",
+      "declaration": "nonisolated struct TextField<Label> where Label : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "TextField:View",
+      "kind": "conformance",
+      "declaration": "extension TextField : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "TextField.init(_:text:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>)",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield/init(_:text:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "TextField.init(_:text:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, text: Binding<String>) where S : StringProtocol",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield/init(_:text:)-2laoi",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "TextField.init(_:text:prompt:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>, prompt: Text?)",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield/init(_:text:prompt:)-70zi2",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "TextField.init(_:text:prompt:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, text: Binding<String>, prompt: Text?) where S : StringProtocol",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield/init(_:text:prompt:)-4kzyv",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "TextField.init(text:prompt:label:)",
+      "kind": "init",
+      "declaration": "nonisolated init(text: Binding<String>, prompt: Text? = nil, @ViewBuilder label: () -> Label)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield/init(text:prompt:label:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "SecureField",
+      "kind": "struct",
+      "declaration": "nonisolated struct SecureField<Label> where Label : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/securefield",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "SecureField:View",
+      "kind": "conformance",
+      "declaration": "extension SecureField : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/securefield",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "SecureField.init(_:text:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>)",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/securefield/init(_:text:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "SecureField.init(_:text:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, text: Binding<String>) where S : StringProtocol",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/securefield/init(_:text:)-6w9bq",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "SecureField.init(_:text:prompt:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>, prompt: Text?)",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/securefield/init(_:text:prompt:)-2tcxm",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "SecureField.init(_:text:prompt:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, text: Binding<String>, prompt: Text?) where S : StringProtocol",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/securefield/init(_:text:prompt:)-40n4d",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "SecureField.init(text:prompt:label:)",
+      "kind": "init",
+      "declaration": "nonisolated init(text: Binding<String>, prompt: Text? = nil, @ViewBuilder label: () -> Label)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/securefield/init(text:prompt:label:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_field_initializers"
+    },
+    {
+      "name": "TextField.init(_:text:axis:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>, axis: Axis)",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield/init(_:text:axis:)-7n1bm",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "TextField.init(_:text:axis:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, text: Binding<String>, axis: Axis) where S : StringProtocol",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield/init(_:text:axis:)-8rujz",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "TextField.init(_:text:prompt:axis:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ titleKey: LocalizedStringKey, text: Binding<String>, prompt: Text?, axis: Axis)",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield/init(_:text:prompt:axis:)-8qr48",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "TextField.init(_:text:prompt:axis:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S>(_ title: S, text: Binding<String>, prompt: Text?, axis: Axis) where S : StringProtocol",
+      "where": "Label == Text",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield/init(_:text:prompt:axis:)-9r5m8",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "TextField.init(text:prompt:axis:label:)",
+      "kind": "init",
+      "declaration": "nonisolated init(text: Binding<String>, prompt: Text? = nil, axis: Axis, @ViewBuilder label: () -> Label)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfield/init(text:prompt:axis:label:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "Axis",
+      "kind": "enum",
+      "declaration": "@frozen enum Axis",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/axis",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "Axis.horizontal",
+      "kind": "case",
+      "declaration": "case horizontal",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/axis/horizontal",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "Axis.vertical",
+      "kind": "case",
+      "declaration": "case vertical",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/axis/vertical",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "Axis:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension Axis : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/axis",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "Axis:CaseIterable",
+      "kind": "conformance",
+      "declaration": "extension Axis : CaseIterable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/axis",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "Axis:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Axis : CustomStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/axis",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "Axis:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Axis : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/axis",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "Axis:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Axis : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/axis",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "Axis:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Axis : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/axis",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "Axis:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Axis : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/axis",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_axis_initializers"
+    },
+    {
+      "name": "TextFieldStyle",
+      "kind": "protocol",
+      "declaration": "protocol TextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfieldstyle",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "DefaultTextFieldStyle",
+      "kind": "struct",
+      "declaration": "struct DefaultTextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/defaulttextfieldstyle",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "DefaultTextFieldStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/defaulttextfieldstyle",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "DefaultTextFieldStyle:TextFieldStyle",
+      "kind": "conformance",
+      "declaration": "extension DefaultTextFieldStyle : TextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/defaulttextfieldstyle",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "TextFieldStyle.automatic",
+      "kind": "property",
+      "declaration": "static var automatic: DefaultTextFieldStyle { get }",
+      "where": "Self == DefaultTextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfieldstyle/automatic",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "PlainTextFieldStyle",
+      "kind": "struct",
+      "declaration": "struct PlainTextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/plaintextfieldstyle",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "PlainTextFieldStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/plaintextfieldstyle",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "PlainTextFieldStyle:TextFieldStyle",
+      "kind": "conformance",
+      "declaration": "extension PlainTextFieldStyle : TextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/plaintextfieldstyle",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "TextFieldStyle.plain",
+      "kind": "property",
+      "declaration": "static var plain: PlainTextFieldStyle { get }",
+      "where": "Self == PlainTextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textfieldstyle/plain",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "RoundedBorderTextFieldStyle",
+      "kind": "struct",
+      "declaration": "struct RoundedBorderTextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/swiftui/roundedbordertextfieldstyle",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "RoundedBorderTextFieldStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/swiftui/roundedbordertextfieldstyle",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "RoundedBorderTextFieldStyle:TextFieldStyle",
+      "kind": "conformance",
+      "declaration": "extension RoundedBorderTextFieldStyle : TextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/roundedbordertextfieldstyle",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "TextFieldStyle.roundedBorder",
+      "kind": "property",
+      "declaration": "static var roundedBorder: RoundedBorderTextFieldStyle { get }",
+      "where": "Self == RoundedBorderTextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/swiftui/textfieldstyle/roundedborder",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "View.textFieldStyle(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func textFieldStyle<S>(_ style: S) -> some View where S : TextFieldStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/textfieldstyle(_:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_styles"
+    },
+    {
+      "name": "SubmitLabel",
+      "kind": "struct",
+      "declaration": "struct SubmitLabel",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel.continue",
+      "kind": "property",
+      "declaration": "static var `continue`: SubmitLabel { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel/continue",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel.done",
+      "kind": "property",
+      "declaration": "static var done: SubmitLabel { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel/done",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel.go",
+      "kind": "property",
+      "declaration": "static var go: SubmitLabel { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel/go",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel.join",
+      "kind": "property",
+      "declaration": "static var join: SubmitLabel { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel/join",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel.next",
+      "kind": "property",
+      "declaration": "static var next: SubmitLabel { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel/next",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel.return",
+      "kind": "property",
+      "declaration": "static var `return`: SubmitLabel { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel/return",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel.route",
+      "kind": "property",
+      "declaration": "static var route: SubmitLabel { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel/route",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel.search",
+      "kind": "property",
+      "declaration": "static var search: SubmitLabel { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel/search",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel.send",
+      "kind": "property",
+      "declaration": "static var send: SubmitLabel { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel/send",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SubmitLabel : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitLabel:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension SubmitLabel : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submitlabel",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers",
+      "kind": "struct",
+      "declaration": "struct SubmitTriggers",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: SubmitTriggers.RawValue)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers/init(rawvalue:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers.text",
+      "kind": "property",
+      "declaration": "static let text: SubmitTriggers",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers/text",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers.search",
+      "kind": "property",
+      "declaration": "static let search: SubmitTriggers",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers/search",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers:Equatable",
+      "kind": "conformance",
+      "declaration": "extension SubmitTriggers : Equatable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension SubmitTriggers : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension SubmitTriggers : OptionSet",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension SubmitTriggers : RawRepresentable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers:Sendable",
+      "kind": "conformance",
+      "declaration": "extension SubmitTriggers : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension SubmitTriggers : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "SubmitTriggers:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension SubmitTriggers : SetAlgebra",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/submittriggers",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "View.submitLabel(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func submitLabel(_ submitLabel: SubmitLabel) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/submitlabel(_:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "View.onSubmit(of:_:)",
+      "kind": "method",
+      "declaration": "nonisolated func onSubmit(of triggers: SubmitTriggers = .text, _ action: @escaping () -> Void) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/onsubmit(of:_:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_submit"
+    },
+    {
+      "name": "View.keyboardType(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func keyboardType(_ type: UIKeyboardType) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/keyboardtype(_:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "TextInputAutocapitalization",
+      "kind": "struct",
+      "declaration": "struct TextInputAutocapitalization",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textinputautocapitalization",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "TextInputAutocapitalization.never",
+      "kind": "property",
+      "declaration": "static var never: TextInputAutocapitalization { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textinputautocapitalization/never",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "TextInputAutocapitalization.words",
+      "kind": "property",
+      "declaration": "static var words: TextInputAutocapitalization { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textinputautocapitalization/words",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "TextInputAutocapitalization.sentences",
+      "kind": "property",
+      "declaration": "static var sentences: TextInputAutocapitalization { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textinputautocapitalization/sentences",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "TextInputAutocapitalization.characters",
+      "kind": "property",
+      "declaration": "static var characters: TextInputAutocapitalization { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textinputautocapitalization/characters",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "TextInputAutocapitalization.init(_:)",
+      "kind": "init",
+      "declaration": "init?(_ type: UITextAutocapitalizationType)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textinputautocapitalization/init(_:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "TextInputAutocapitalization:Sendable",
+      "kind": "conformance",
+      "declaration": "extension TextInputAutocapitalization : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textinputautocapitalization",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "TextInputAutocapitalization:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension TextInputAutocapitalization : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/textinputautocapitalization",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "View.textInputAutocapitalization(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func textInputAutocapitalization(_ autocapitalization: TextInputAutocapitalization?) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/textinputautocapitalization(_:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "FocusState",
+      "kind": "struct",
+      "declaration": "@frozen @propertyWrapper struct FocusState<Value> where Value : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/focusstate",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "FocusState:DynamicProperty",
+      "kind": "conformance",
+      "declaration": "extension FocusState : DynamicProperty",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/focusstate",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "FocusState.init()",
+      "kind": "init",
+      "declaration": "init() where Value == Bool",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/focusstate/init()",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "FocusState.init()",
+      "kind": "init",
+      "declaration": "init<T>() where Value == T?, T : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/focusstate/init()-2v5rw",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "FocusState.wrappedValue",
+      "kind": "property",
+      "declaration": "var wrappedValue: Value { get nonmutating set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/focusstate/wrappedvalue",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "FocusState.projectedValue",
+      "kind": "property",
+      "declaration": "var projectedValue: FocusState<Value>.Binding { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/focusstate/projectedvalue",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "FocusState.Binding",
+      "kind": "struct",
+      "declaration": "@frozen @propertyWrapper struct Binding",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/focusstate/binding",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "FocusState.Binding.wrappedValue",
+      "kind": "property",
+      "declaration": "var wrappedValue: Value { get nonmutating set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/focusstate/binding/wrappedvalue",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "FocusState.Binding.projectedValue",
+      "kind": "property",
+      "declaration": "var projectedValue: FocusState<Value>.Binding { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/focusstate/binding/projectedvalue",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "View.focused(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func focused(_ condition: FocusState<Bool>.Binding) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/focused(_:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
+    },
+    {
+      "name": "View.focused(_:equals:)",
+      "kind": "method",
+      "declaration": "nonisolated func focused<Value>(_ binding: FocusState<Value>.Binding, equals value: Value) -> some View where Value : Hashable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/focused(_:equals:)",
+      "area": "SwiftUI/TextFields",
+      "compileProbe": "SwiftUI/TextFields/compile_focus"
     }
   ]
 }

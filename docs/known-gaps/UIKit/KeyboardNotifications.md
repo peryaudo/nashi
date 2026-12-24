@@ -33,7 +33,8 @@ Every body ends in `nashiUnimplemented`. They have compile probes and no value p
   menu, and `textField(_:insertInputSuggestion:)`. Of `UITextView`: `delegate` and `init(frame:textContainer:)`, among others.
 - `UITextInputTraits.grammarCheckingType`, with its enumeration, is from iOS 27.0, after the oracle's 26.2.
 - The traits as members of the two classes: `UITextField` and `UITextView` adopt the protocol, whose properties are optional, and declare
-  none of them, so setting `keyboardType` on a field does not build.
+  none of them, so setting such a trait on a field does not build. `UITextField` alone declares `keyboardType`, `returnKeyType` and
+  `autocapitalizationType` ([SwiftUI/TextFields](../../spec/SwiftUI/TextFields.md)).
 - The remaining members of `UIControl`, `UITextField` and `UITextView`, and their other conformances, `UITextInput` among them.
 - Focus and direct key-input behavior are covered by [TextInput](TextInput.md).
 

@@ -65593,6 +65593,36 @@
       "url": "https://developer.apple.com/documentation/uikit/uiviewcontrollertransitioncoordinator/animate(alongsidetransition:completion:)",
       "area": "UIKit/Orientation",
       "compileProbe": "NashiHost/Orientation/transition_size_per_controller"
+    },
+    {
+      "name": "UITextField.keyboardType",
+      "kind": "property",
+      "declaration": "var keyboardType: UIKeyboardType { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/keyboardtype",
+      "area": "UIKit/UITextField",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "UITextField.returnKeyType",
+      "kind": "property",
+      "declaration": "var returnKeyType: UIReturnKeyType { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/returnkeytype",
+      "area": "UIKit/UITextField",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
+    },
+    {
+      "name": "UITextField.autocapitalizationType",
+      "kind": "property",
+      "declaration": "var autocapitalizationType: UITextAutocapitalizationType { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/autocapitalizationtype",
+      "area": "UIKit/UITextField",
+      "compileProbe": "SwiftUI/TextFields/compile_input_traits"
     }
   ]
 }
