@@ -150,6 +150,9 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 ## Not probed
 
 - The child evaluation counts after a state change for these shapes are outside the goal.
+- U18 for a path built from lines, at a point outside the shape but inside its bounds, level with a vertex that only one side of the shape has and where the boundary goes on in the same
+  vertical direction: whether the two edges that meet there count once or twice is not recorded. Would settle: `contains` by both fill rules at (90, 50) for the closed polygon through (0, 0),
+  (100, 0), (80, 50), (100, 100) and (0, 100); "once" leaves the point out, "twice" counts three edges to its left and takes it in.
 - A NaN height, and a NaN size of one side with a finite radius on the adjacent corner. Would settle: `path(in:)` with a NaN height and with two adjacent radii, one NaN.
 - A miter limit that is not finite. `stroke(style:)` is to return for it as for other input that is not finite; Nashi strokes with it, comparing each join's miter with the limit. Would settle: the
   outline for a NaN and an infinite miter limit.
