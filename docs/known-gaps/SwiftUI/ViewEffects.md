@@ -63,3 +63,4 @@ These do not build on the target until the named type or member is declared (Sha
   `hit_content_shape_region`, `hit_content_shape_several_kinds`, `hit_content_shape_twice`, `hit_disabled_container`, `hit_disabled_front_sibling`,
   `hit_follows_zindex`, `hit_gesture_content_clipped`, `hit_gesture_content_disallowed`, `hit_shadow_region`, `hit_toggle_allows`,
   `hit_under_position_and_offset`, `hit_under_rotation`, `hit_under_scale`.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewEffects.swift`:112: Whether a tap gesture written after `.allowsHitTesting(false).padding()` or `.allowsHitTesting(false).frame(width:height:)` receives a touch; the target currently delivers it.
