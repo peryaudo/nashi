@@ -558,9 +558,10 @@ output, it is the one taken when that check failed.
 Before the saved text the implementer reads that it is from an earlier run,
 with the three values. The driver compares them with the current branch tip
 and main, and compares the judging files between the two mains and between
-the two tips: `Makefile`, `PROMPT.md`, `tools/conform`, `tools/comparator`,
-`tools/lint-integrity`, `.claude`, `harness/land`, `harness/preland-lints`,
-`conformance/quarantine.txt` and `conformance/VARYING.txt`. If any of the
+the two tips: `Makefile`, `Package.swift`, `PROMPT.md`, everything below
+`.claude`, `tools`, `harness` and `conformance/ProbeKit`,
+`conformance/SMOKE.txt`, `conformance/TARGET_AREAS.txt`,
+`conformance/VARYING.txt` and `conformance/quarantine.txt`. If any of the
 branch, main or judging files has changed, or the files cannot be compared,
 the text is called a hint to be checked and no open finding. A record without
 `given` is such a hint too. Output of the running run is handed over without

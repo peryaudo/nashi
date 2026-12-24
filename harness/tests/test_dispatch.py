@@ -3323,6 +3323,26 @@ class PhaseResumeTest(Scratch):
         said = self.next_task_about(end)
         self.assertIn("the judging files have changed: it is a hint to be checked and no open finding.", said)
 
+    def test_every_part_of_the_judge_counts_as_a_judging_file(self):
+        driver = self.load_script("harness/run-flow").Driver("fix", ITEM)
+        driver.common = self.load_script("harness/flow_common.py")
+        driver.previous_failure = "rates too far apart"
+        judges = ("Makefile", "Package.swift", "PROMPT.md", ".claude/hooks/new.py", "tools/check", "tools/build",
+                  "tools/claudemd-check", "tools/license-check", "tools/comparator/new.py",
+                  "harness/holdout-names-check", "harness/check_details.py", "harness/check_worker.py",
+                  "conformance/ProbeKit/new", "conformance/SMOKE.txt", "conformance/TARGET_AREAS.txt",
+                  "conformance/VARYING.txt", "conformance/quarantine.txt")
+        for path, judging in [(path, True) for path in judges] + [("Sources/other.txt", False)]:
+            with self.subTest(path=path):
+                driver.previous_given = dict(tip=git(self.root, "rev-parse", "item/" + self.slug).strip(),
+                                             main=git(self.root, "rev-parse", "main").strip(),
+                                             time="2026-01-01T00:00:00Z")
+                before = Path(self.root, path)
+                self.commit(self.root, path, (before.read_text() if before.exists() else "") + "# changed\n")
+                said = driver.previous_failure_text()
+                self.assertIn("main has changed (it is now ", said)
+                self.assertEqual("the judging files have changed" in said, judging, said)
+
     def test_an_earlier_verdict_whose_commit_is_gone_is_a_hint(self):
         end = self.stuck_over_a_verdict()
         state = self.read_record()

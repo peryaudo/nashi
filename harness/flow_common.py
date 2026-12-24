@@ -28,8 +28,10 @@ IMPLEMENTER_GOAL = (UNMET + " In open, list any points of the item's goal that o
                     + LANDING_JUDGES)
 
 # What can change a verdict besides the judged code (harness/item-result.md, earlier verdicts).
-JUDGING_PATHS = ("Makefile", "PROMPT.md", "tools/conform", "tools/comparator", "tools/lint-integrity", ".claude",
-                 "harness/land", "harness/preland-lints", "conformance/quarantine.txt", "conformance/VARYING.txt")
+# The judge's directories are taken whole: a list of single tools would miss one.
+JUDGING_PATHS = ("Makefile", "Package.swift", "PROMPT.md", ".claude", "tools", "harness", "conformance/ProbeKit",
+                 "conformance/SMOKE.txt", "conformance/TARGET_AREAS.txt", "conformance/VARYING.txt",
+                 "conformance/quarantine.txt")
 
 
 def earlier_verdict(given, tip, main, judges):
