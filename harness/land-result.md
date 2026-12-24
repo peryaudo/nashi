@@ -61,8 +61,9 @@ equals that tree outside the record files (`BACKLOG.md` equals main's) by
 content, mode and the set of paths. The landing then runs
 `make check-records` in place of `make check`: the lints of `tools/check`,
 the self-tests that read record files where that check would select the
-self-tests, and the API usage check when the item changes
-`docs/api-usage.md`. The build of the tip that is landed applies as above.
+self-tests, and the API usage check where that check would run it (a change
+of `apps/`, `tools/api-usage/` or `docs/api-usage.md`). The build of the tip
+that is landed applies as above.
 Otherwise, and when `make check-records` fails, `make check` runs.
 
 A report of a landing that came to this choice has `judged: {way, why}`.

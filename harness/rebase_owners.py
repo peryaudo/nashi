@@ -204,7 +204,7 @@ def resolve(driver, root, item, error, report):
             raise error("could not inspect conflict markers in " + display(paths)) from None
 
     counted = None
-    outside = False
+    beyond_records = False
     worked = None
     restored_areas = None
     available = ROLES if item.kind in ("area", "baseline") else ROLES[1:]
@@ -252,9 +252,9 @@ def resolve(driver, root, item, error, report):
 
             resolved = [path for owned in groups.values() for path in owned]
             # One rebase counts once: with the record files alone, or else toward the four.
-            outside = outside or not all(map(is_record, paths))
+            beyond_records = beyond_records or not all(map(is_record, paths))
             if counted != "other" and (resolved or counted):
-                if outside:
+                if beyond_records:
                     if counted == "record":
                         item.record_conflicts -= 1
                     counted = "other"

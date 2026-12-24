@@ -174,12 +174,16 @@ def fuzz_checks(root, changed, full):
     return [FUZZ_TESTS] + [f"tools/conform --fuzz {module} --check" for module in sorted(modules)]
 
 
+def api_usage_applies(changed, full):
+    return full or any(path.startswith(("tools/api-usage/", "apps/", "docs/api-usage.md")) for path in changed)
+
+
 def record_checks(changed, full):
     """The checks of `make check` that read a record file (harness/land-result.md)."""
     commands = list(LINT)
     if full or any(TOOL_PATHS.match(path) for path in changed):
         commands += RECORD_TESTS
-    if "docs/api-usage.md" in changed:
+    if api_usage_applies(changed, full):
         commands.append(API_USAGE)
     return commands
 
@@ -281,7 +285,7 @@ def main():
     scenario_live = APP_SCENARIO_LIVE in lint
     if scenario_live:
         lint.remove(APP_SCENARIO_LIVE)
-    if full or any(path.startswith(("tools/api-usage/", "apps/", "docs/api-usage.md")) for path in changed):
+    if api_usage_applies(changed, full):
         after_build.append(API_USAGE)
     try:
         after_build += fuzz_checks(WT, changed, full)

@@ -2844,6 +2844,18 @@ exit $code
             self.assertEqual(git(root, "show", f"main:{path}"), "main\n")
         self.assertEqual(git(root, "ls-tree", "main", "--", deleted_main), "")
 
+    def test_a_mechanical_stop_before_a_record_file_stop_counts_toward_the_four(self):
+        commits = [([f"conformance/goldens/{ITEM}/replay.json"], None), (["docs/record.md"], None)]
+        # Three of the four are used up before this run's one rebase.
+        run_kind = self.run_kind
+        self.run_kind = lambda kind: self.flow(kind, dict(ARGS, kind=kind, startup={"conflicts": 3}))
+        try:
+            result, _, _, _ = self.owner_fixture(commits, landing=False, kind="fix")
+        finally:
+            self.run_kind = run_kind
+        self.assertEqual((result["status"], result["reason"]),
+                         ("conflict-limit", "four rebase conflicts in one run"))
+
     def test_judged_conflict_during_landing_refreshes_the_area_oracle(self):
         affected = "Foundation/Other"
         path = f"conformance/goldens/{affected}/replay.json"

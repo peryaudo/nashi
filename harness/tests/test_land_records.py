@@ -285,11 +285,16 @@ class RecordsCheckTests(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertEqual(ran, sorted((*LINTS, *RECORD_TESTS)))
 
-    def test_a_change_of_the_api_usage_tally_adds_its_check(self):
-        self.write("docs/api-usage.md", "tally\n")
-        done, ran = self.check()
-        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
-        self.assertEqual(ran, sorted((*LINTS, *API_USAGE)))
+    def test_a_change_of_the_api_usage_tally_or_of_what_it_counts_adds_its_check(self):
+        # A conflict in the tally settled by main's side leaves it unchanged; the change of what it counts remains.
+        for path, tests in (("docs/api-usage.md", ()), ("apps/demo/a.swift", ()),
+                            ("tools/api-usage/Sources/a.swift", RECORD_TESTS)):
+            with self.subTest(path=path):
+                self.write(path, "changed\n")
+                done, ran = self.check()
+                self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+                self.assertEqual(ran, sorted((*LINTS, *tests, *API_USAGE)))
+                os.unlink(self.root / path)
 
     def test_each_failing_command_fails_it(self):
         self.write("harness/new", "new\n")
