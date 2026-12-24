@@ -25,7 +25,7 @@ taller there than the view (80.5 by 40.5 for 80 by 40). The target draws straigh
 from their goldens in this. Outside these two kinds of difference every value matches:
 
 - A rectangle's side differs by 0.5 point; a small scaled one by 0.5 on each side, so 1 point in width, the largest difference (`scale_default` 21 by 10.5 against 20 by
-  10, `scale_free_anchor` 31 wide at 162 against 30 at 162.5).
+  10, `scale_free_anchor` 31 wide at 162 against 30 at 162.5, `outside_offset_and_opacity` 41 wide at 179.5 against 40 at 180).
 - A color sampled on an edge pixel: `if_else_each_moving` (`comeAt50BlueColor` 0.11 of red, `goAt50RedColor` 0.82 of blue; the target gives the pure color) and
   `siblings_while_going` (`comeAt50RedColor`, `goAt50RedColor`: 0.95, 0.47, 0.53; the target 1, 0.5, 0.5).
 
@@ -40,10 +40,7 @@ Left failing: `animation_by_transaction`, `animation_inside_branch`, `animation_
 
 ## Behavior chosen without a recording
 
-- `combined(with:)` of a move and a scale: the first is applied inside the second, so `move.combined(with: scale)` scales the distance too and
-  `scale.combined(with: move)` does not.
-- A transition under a modifier at the root of a branch (`.transition(x).padding()`) acts on the whole branch as laid out; of two on one view the outer one counts.
-- In a right-to-left layout `move(edge:)`, `slide`, `push(from:)` and a scale's anchor mirror.
+- In a right-to-left layout `push(from:)` and a scale's anchor mirror, as `move(edge:)` and `slide` are recorded to.
 - A leaving view takes no touch and gives no preference. It stays readable through accessibility until its removal ends.
 - Directions of an `asymmetric` that make different kinds of change keep separate values when one interrupts the other.
 

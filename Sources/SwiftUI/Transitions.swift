@@ -74,10 +74,11 @@ internal nonisolated struct TransitionView<Content: View>: View, LayoutView {
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var layout = engine.build(content, node: node.child(0), environment: environment, revision: revision)
-        layout.transition = transition
+        // The transition nearest to the view counts.
+        layout.transition = layout.transition ?? transition
         layout.members = layout.members?.map { member in
             var member = member
-            member.transition = transition
+            member.transition = member.transition ?? transition
             return member
         }
         return layout
@@ -198,13 +199,23 @@ extension ZStack: TransitionBarrier {}
                 run = { rect in
                     let x = rightToLeft ? 1 - anchor.x : anchor.x
                     let point = CGPoint(x: rect.minX + rect.width * x, y: rect.minY + rect.height * anchor.y)
-                    return engine.withScale(x: scale, y: scale, anchor: point) { inner(rect) }
+                    // A geometry reader finds the view as large as it is drawn.
+                    let drawn = CGRect(x: point.x + (rect.minX - point.x) * scale, y: point.y + (rect.minY - point.y) * scale,
+                                       width: rect.width * scale, height: rect.height * scale).standardized
+                    return engine.animation.drawing(drawn, as: rect, alignment: .topLeading) {
+                        engine.withScale(x: scale, y: scale, anchor: point) { inner(rect) }
+                    }
                 }
             case .move:
                 let distance = CGSize(width: shown[index], height: shown[index + 1])
+                // A geometry reader finds the view where the move ends, not where it is drawn.
+                let end = CGSize(width: target[index], height: target[index + 1])
                 index += 2
                 run = { rect in
-                    engine.animation.drawing(movedBy: distance) { inner(rect.offsetBy(dx: distance.width, dy: distance.height)) }
+                    let drawn = rect.offsetBy(dx: distance.width, dy: distance.height)
+                    return engine.animation.drawing(rect.offsetBy(dx: end.width, dy: end.height), as: drawn, alignment: .topLeading) {
+                        engine.animation.drawing(movedBy: distance) { inner(drawn) }
+                    }
                 }
             }
         }

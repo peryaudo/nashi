@@ -49,41 +49,39 @@ Probe names are under `conformance/probes/SwiftUI/Transitions/`. "At p" is the h
   Removing a view without an animation while its delayed insertion runs removes it at once (`delayed_both_ways`).
 - O2 (U2). A view without the modifier fades, as with `opacity` (`without_transition_modifier`).
 - O3 (U3). The animation of the transaction drives the transition. An `animation(_:value:)` outside the branch drives it, in place of `withAnimation`'s
-  (`animation_on_container`, `animation_over_with`, `animation_by_transaction`). A delay applies to both directions (`delayed_both_ways`). What one inside the
-  branch does is open (`animation_inside_branch`).
-- O4 (O4). `move(edge:)` enters from the edge it leaves towards, over the view's own width or height (`move_leading`, `move_trailing`, `move_top`, `move_bottom`).
+  (`animation_on_container`, `animation_over_with`, `animation_by_transaction`). A delay applies to both directions (`delayed_both_ways`). One inside the branch,
+  before or after `transition(_:)`, does not drive it (`animation_inside_branch`).
+- O4 (U4). `move(edge:)` enters from the edge it leaves towards, over the view's own width or height (`move_leading`, `move_trailing`, `move_top`, `move_bottom`).
   A leaving view draws beneath its siblings and an entering one in its own place among them (`neighbors_over_moving_view`).
-- O5 (U5). `slide` moves from the leading edge in and towards the trailing edge out, over the view's width (`slide_both_ways`). What `slide` and `move(edge: .leading)`
-  do in a right-to-left layout is open (`slide_right_to_left`).
+- O5 (U5). `slide` moves from the leading edge in and towards the trailing edge out, over the view's width (`slide_both_ways`). In a right-to-left layout `slide` and
+  `move(edge: .leading)` mirror (`slide_right_to_left`).
 - O6 (U6). `push(from:)` moves in over the view's size from the edge and out towards the opposite one, with the opacity at the animation's own fraction (`push_*`).
 - O7 (U7). `scale` scales from and to nothing about the center, without fading; `scale(scale:anchor:)` scales from and to that amount about that point of the view
   (`scale_default`, `scale_half`, `scale_double_top_leading`, `scale_free_anchor`).
-- O8 (U8). Two fades multiply (opacity 1/4 at 1/2); two moves add. `asymmetric` takes the matching side of each part, also nested and inside `combined`
+- O8 (U8). Two fades multiply (opacity 1/4 at 1/2); two moves add. Of a move and a scale the first is applied inside the second: `move.combined(with: scale)` scales the
+  distance too, `scale.combined(with: move)` does not (`combined_move_scale`). `asymmetric` takes the matching side of each part, also nested and inside `combined`
   (`combined_two_fades`, `combined_two_moves`, `asymmetric_nested`, `asymmetric_in_combined`).
-- O9 (O9). A removal during the insertion, or the reverse, goes on from the values shown: the second animation is added to the first, as for any animated value. A view that
+- O9 (U9). A removal during the insertion, or the reverse, goes on from the values shown: the second animation is added to the first, as for any animated value. A view that
   returns while leaving keeps its state and runs neither `onAppear` nor `onDisappear` again. A move's distance is the view's size when the change is made
   (`interrupt_removal_while_coming`, `interrupt_return_while_going`).
 - O10 (U10). `onAppear` runs as the view enters, `onDisappear` only when its removal ends (`callbacks_while_held`).
 - O11 (U11). The other views move to their new places with the animation, the leaving view stays where it was, beneath them, and takes no change of state
   (`siblings_while_going`, `state_change_while_going`). Of two views that replace each other the entering one is above (`replaced_in_stack`, `identity_change`,
   `if_else_each_moving`).
-- O12 (U12). Only a transition of the branch's root counts: one on a view inside a stack that is the root does nothing, and the stack fades (the recordings of commit
-  1836ff45ce; `child_transition` repeats the case). Modifiers around the root's transition and two transitions on it are open (`outside_padding_and_frame`,
-  `outside_offset_and_opacity`, `two_transitions`). At the first mounting nothing moves;
-  a change made by `onAppear` in `withAnimation` does (`at_first_mounting`).
+- O12 (U12). Only a transition of the branch's root counts: one on a view inside a stack that is the root does nothing, and the stack fades unless it has its own
+  (`child_transition`). Modifiers around the root's transition (`padding`, `frame`, `offset`) are part of what moves and scales, over the branch as laid out
+  (`outside_padding_and_frame`, `outside_offset_and_opacity`). Of two transitions on one view the inner one counts (`two_transitions`). At the first mounting nothing
+  moves; a change made by `onAppear` in `withAnimation` does (`at_first_mounting`).
 - O13 (U13). A change of `id(_:)` and an element added to or removed from a `ForEach` come and go the same way (`identity_change`, `for_each_elements`).
-- O14 (U14). What a geometry reader finds inside a moving or scaled view is open (`geometry_reader_during`).
-
-Open until recorded again: `animation_inside_branch`, `child_transition`, `combined_move_scale`, `geometry_reader_during`, `move_tall_narrow`,
-`outside_offset_and_opacity`, `outside_padding_and_frame`, `slide_right_to_left` and `two_transitions` had the transitions under test on views inside a stack that was the
-root of the branch, so their recordings show the stack's fade. Each view is now the root of a branch of its own.
+- O14 (U14). A geometry reader inside a moving view finds it where the move ends: in place while it comes, at the removed position while it goes. Inside a scaling
+  view it finds the size it is drawn at (`geometry_reader_during`).
 
 ## Transitions on the target
 
 `Sources/SwiftUI/Transitions.swift`. Views come and go in an `if`, an `if`/`else`, a `switch`, `AnyView` of another type, `id(_:)` and `ForEach`, outside lists. The values of
 each effect (offset, scale, opacity) are animated as any other value of a view is (O9). The two directions share them where both make the same kinds of change in the same
 order, and each has its own where they differ, which no recording shows. A leaving view is drawn from its last layout, without being evaluated again, beneath the content
-of the stack, overlay or background around it (O4, O11). A transition reaches through modifiers and custom views and stops at `VStack`, `HStack` and `ZStack` (O12).
+of the stack, overlay or background around it (O4, O11). A transition reaches through modifiers and custom views and stops at `VStack`, `HStack` and `ZStack`; the one nearest to the view counts (O12).
 
 ## Questions put to the probes
 

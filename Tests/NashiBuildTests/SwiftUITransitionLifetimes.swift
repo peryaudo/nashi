@@ -27,6 +27,7 @@ private struct Held: CustomAnimation {
 @MainActor private final class Journal {
     var log: [String] = []
     var show: ((Bool) -> Void)?
+    var read: CGFloat?
 }
 
 private struct Counted: View {
@@ -49,6 +50,15 @@ private struct Screen: View {
         journal.show = { shown = $0 }
         return VStack {
             if shown { Counted(journal: journal) }
+            if shown {
+                Color(UIColor.blue).frame(width: 80, height: 40)
+                    .overlay(GeometryReader { proxy in
+                        let _ = journal.read = proxy.frame(in: .global).minX
+                        Color.clear
+                    })
+                    .transition(.move(edge: .leading))
+                    .transition(.opacity)
+            }
         }
     }
 }
@@ -83,10 +93,13 @@ private struct Screen: View {
 
         // With one it stays mounted while it leaves, and coming back keeps its state.
         journal.log = []
+        let still = journal.read!
         let first = Dial()
         withAnimation(Animation(Held(dial: first))) { journal.show?(false) }
         settle(window)
         require(journal.log == [], "held removal: \(journal.log)")
+        // The inner transition counts, and a geometry reader finds the view where its move ends.
+        require(journal.read == still - 80, "read while leaving: \(journal.read!) from \(still)")
         withAnimation(Animation(Held(dial: first))) { journal.show?(true) }
         settle(window)
         require(journal.log == [], "return while leaving: \(journal.log)")
