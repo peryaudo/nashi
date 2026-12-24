@@ -1,0 +1,494 @@
+{
+  "probe": "SwiftUI/ShapeKinds/uneven_inset_circular",
+  "records": [
+    {
+      "key": "rect0Amount0",
+      "kind": "value",
+      "value": {
+        "bounds": [11.0, 13.0, 88.0, 48.0],
+        "current": [99.0, 41.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [99.0, 41.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [99.0, 47.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [85.0, 61.0],
+              [99.0, 54.731986],
+              [92.731986, 61.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [17.0, 61.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [11.0, 55.0],
+              [13.686292, 61.0],
+              [11.0, 58.313708]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [11.0, 13.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [11.0, 13.0],
+              [11.0, 13.0],
+              [11.0, 13.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [77.0, 13.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [99.0, 35.0],
+              [89.150264, 13.0],
+              [99.0, 22.849736]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "rect0Amount1",
+      "kind": "value",
+      "value": {
+        "bounds": [-3.0, -1.0, 116.0, 76.0],
+        "current": [113.0, 41.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [113.0, 41.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [113.0, 47.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [85.0, 75.0],
+              [113.0, 62.463973],
+              [100.463973, 75.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [17.0, 75.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [-3.0, 55.0],
+              [5.954305, 75.0],
+              [-3.0, 66.045695]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-3.0, 11.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [9.0, -1.0],
+              [-3.0, 4.372583],
+              [2.372583, -1.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [77.0, -1.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [113.0, 35.0],
+              [96.882251, -1.0],
+              [113.0, 15.117749]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "rect0Amount2",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true
+      }
+    },
+    {
+      "key": "rect0Twice",
+      "kind": "value",
+      "value": {
+        "bounds": [12.0, 14.0, 86.0, 46.0],
+        "current": [98.0, 41.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [98.0, 41.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [98.0, 47.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [85.0, 60.0],
+              [98.0, 54.179702],
+              [92.179702, 60.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [17.0, 60.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [12.0, 55.0],
+              [14.238576, 60.0],
+              [12.0, 57.761424]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [12.0, 14.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [12.0, 14.0],
+              [12.0, 14.0],
+              [12.0, 14.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [77.0, 14.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [98.0, 35.0],
+              [88.59798, 14.0],
+              [98.0, 23.40202]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "rect0TwiceIsSum",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rect1Amount0",
+      "kind": "value",
+      "value": {
+        "bounds": [3.0, 8.0, 32.0, 78.0],
+        "current": [35.0, 51.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [35.0, 51.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [35.0, 72.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [21.0, 86.0],
+              [35.0, 79.731986],
+              [28.731986, 86.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [9.0, 86.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [3.0, 80.0],
+              [5.686292, 86.0],
+              [3.0, 83.313708]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [3.0, 8.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [3.0, 8.0],
+              [3.0, 8.0],
+              [3.0, 8.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [13.0, 8.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [35.0, 30.0],
+              [25.150264, 8.0],
+              [35.0, 17.849736]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "rect1Amount1",
+      "kind": "value",
+      "value": {
+        "bounds": [-11.0, -6.0, 60.0, 106.0],
+        "current": [49.0, 51.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [49.0, 51.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [49.0, 72.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [21.0, 100.0],
+              [49.0, 87.463973],
+              [36.463973, 100.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [9.0, 100.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [-11.0, 80.0],
+              [-2.045695, 100.0],
+              [-11.0, 91.045695]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-11.0, 6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [1.0, -6.0],
+              [-11.0, -0.627417],
+              [-5.627417, -6.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [13.0, -6.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [49.0, 30.0],
+              [32.882251, -6.0],
+              [49.0, 10.117749]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "rect1Amount2",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true
+      }
+    },
+    {
+      "key": "rect1Twice",
+      "kind": "value",
+      "value": {
+        "bounds": [4.0, 9.0, 30.0, 76.0],
+        "current": [34.0, 51.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [34.0, 51.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [34.0, 72.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [21.0, 85.0],
+              [34.0, 79.179702],
+              [28.179702, 85.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [9.0, 85.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [4.0, 80.0],
+              [6.238576, 85.0],
+              [4.0, 82.761424]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [4.0, 9.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [4.0, 9.0],
+              [4.0, 9.0],
+              [4.0, 9.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [13.0, 9.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [34.0, 30.0],
+              [24.59798, 9.0],
+              [34.0, 18.40202]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "rect1TwiceIsSum",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a0ebc5079eb14513b043a58132c8ff1d038925a32a360395753ad7536dbe201"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftUI/ShapeKinds/stroked_style_frames",
+  "records": [
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": {
+        "circle": [118.5, 428.5, 45.0, 45.0],
+        "ellipse": [198.0, 415.5, 46.0, 71.0],
+        "stack": [96.0, 415.5, 210.0, 71.0],
+        "uneven": [256.0, 428.5, 50.0, 45.0]
+      }
+    },
+    {
+      "key": "unboundedFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [196.0, 446.0, 10.0, 10.0],
+        "shape": [196.0, 446.0, 10.0, 10.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c42683e8ebaa63647d3f901210707470e1dce7010273d43189b5bfe37b02b6d"
+}

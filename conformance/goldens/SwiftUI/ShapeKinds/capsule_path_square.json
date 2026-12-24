@@ -1,0 +1,244 @@
+{
+  "probe": "SwiftUI/ShapeKinds/capsule_path_square",
+  "records": [
+    {
+      "key": "continuous",
+      "kind": "value",
+      "value": {
+        "bounds": [11.0, 13.0, 70.0, 70.0],
+        "current": [81.0, 48.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [81.0, 48.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [81.0, 48.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [78.378101, 60.897711],
+              [81.0, 49.400001],
+              [81.0, 54.3]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [58.897711, 80.378101],
+              [75.0829, 69.95116],
+              [67.95116, 77.0829]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [46.0, 83.0],
+              [52.3, 83.0],
+              [47.400001, 83.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [46.0, 83.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [33.102289, 80.378101],
+              [44.599999, 83.0],
+              [39.7, 83.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [13.621899, 60.897711],
+              [24.04884, 77.0829],
+              [16.9171, 69.95116]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [11.0, 48.0],
+              [11.0, 54.3],
+              [11.0, 49.400001]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [11.0, 48.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [13.621899, 35.102289],
+              [11.0, 46.599999],
+              [11.0, 41.7]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [33.102289, 15.621899],
+              [16.9171, 26.04884],
+              [24.04884, 18.9171]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [46.0, 13.0],
+              [39.7, 13.0],
+              [44.599999, 13.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [46.0, 13.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [58.897711, 15.621899],
+              [47.400001, 13.0],
+              [52.3, 13.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [78.378101, 35.102289],
+              [67.95116, 18.9171],
+              [75.0829, 26.04884]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [81.0, 48.0],
+              [81.0, 41.7],
+              [81.0, 46.599999]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "continuousIsCircle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "continuousIsRounded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "circular",
+      "kind": "value",
+      "value": {
+        "bounds": [11.0, 13.0, 70.0, 70.0],
+        "current": [81.0, 48.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [81.0, 48.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [81.0, 48.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [46.0, 83.0],
+              [81.0, 67.329966],
+              [65.329966, 83.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [46.0, 83.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [11.0, 48.0],
+              [26.670034, 83.0],
+              [11.0, 67.329966]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [11.0, 48.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [46.0, 13.0],
+              [11.0, 28.670034],
+              [26.670034, 13.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [46.0, 13.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [81.0, 48.0],
+              [65.329966, 13.0],
+              [81.0, 28.670034]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "circularIsCircle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "circularIsRounded",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98da7f96387a24af7ae8bede2caeababf4049f02df83dd978cd9750abff2a81c"
+}

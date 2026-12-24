@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/ShapeKinds/egret_through_reedbed",
+  "records": [
+    {
+      "key": "shotFrames",
+      "kind": "geometry",
+      "value": {
+        "bordered": [156.0, 337.0, 90.0, 60.0],
+        "filled": [156.0, 421.0, 90.0, 60.0],
+        "styled": [156.0, 505.0, 90.0, 60.0]
+      }
+    },
+    {
+      "key": "shotSamples_bordered",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.301961, 0.8, 1.0],
+        [0.2, 0.301961, 0.8, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "shotSamples_filled",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.301961, 0.8, 1.0],
+        [0.2, 0.301961, 0.8, 1.0],
+        [0.2, 0.301961, 0.8, 1.0]
+      ]
+    },
+    {
+      "key": "shotSamples_styled",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.2, 0.301961, 0.8, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6b76f4de0868d6fac1122275f6c295d558b71196294b8188c5e88c2848299d2"
+}

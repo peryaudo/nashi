@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/ShapeKinds/circle_frames",
+  "records": [
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": {
+        "beside": [266.0, 436.0, 30.0, 30.0],
+        "stack": [106.0, 410.25, 190.0, 81.5],
+        "tall": [208.0, 428.0, 46.0, 46.0],
+        "tallOuter": [208.0, 410.25, 46.0, 81.5],
+        "wide": [126.0, 426.0, 50.0, 50.0],
+        "wideOuter": [106.0, 426.0, 90.0, 50.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cab33ae44acd75150211f897afba65fc391dd80f7c6e63f12d5f27f8a322fc9"
+}

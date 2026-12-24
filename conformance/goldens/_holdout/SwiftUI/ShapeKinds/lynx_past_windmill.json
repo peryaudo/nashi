@@ -1,0 +1,19 @@
+{
+  "probe": "SwiftUI/ShapeKinds/lynx_past_windmill",
+  "records": [
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": {
+        "bordered": [219.0, 417.5, 38.0, 67.0],
+        "filled": [71.0, 432.0, 67.0, 38.0],
+        "outline": [264.0, 432.0, 67.0, 38.0],
+        "stack": [71.0, 417.5, 260.0, 67.0],
+        "stroked": [145.0, 432.0, 67.0, 38.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2880eae63a6b5ca39461cf5d290108dca83a88b5d4418422158649427b19dce"
+}

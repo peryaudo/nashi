@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/ShapeKinds/pixels_button_label",
+  "records": [
+    {
+      "key": "shotFrames",
+      "kind": "geometry",
+      "value": {
+        "bordered": [161.0, 426.0, 80.0, 50.0],
+        "filled": [161.0, 356.0, 80.0, 50.0],
+        "stroked": [161.0, 496.0, 80.0, 50.0]
+      }
+    },
+    {
+      "key": "shotSamples_filled",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.6, 1.0],
+        [0.8, 0.2, 0.6, 1.0],
+        [0.8, 0.2, 0.6, 1.0]
+      ]
+    },
+    {
+      "key": "shotSamples_bordered",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.6, 1.0],
+        [0.8, 0.2, 0.6, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "shotSamples_stroked",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.6, 1.0],
+        [0.992157, 0.960784, 0.980392, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb51eeaa8d2b4a5e7b228c2bc35ec1f5180911b18c7550ef06647b3f0c35806d"
+}

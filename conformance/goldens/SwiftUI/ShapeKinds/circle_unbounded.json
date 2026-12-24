@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/ShapeKinds/circle_unbounded",
+  "records": [
+    {
+      "key": "bothFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [196.0, 446.0, 10.0, 10.0],
+        "shape": [196.0, 446.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "wideFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [172.5, 422.5, 57.0, 57.0],
+        "shape": [172.5, 422.5, 57.0, 57.0]
+      }
+    },
+    {
+      "key": "tallFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [164.5, 414.5, 73.0, 73.0],
+        "shape": [164.5, 414.5, 73.0, 73.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db90c1fbdb52c10130b2c91c10794f8330b2b7b6e8068d4a98f532104b61b48f"
+}

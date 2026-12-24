@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/ShapeKinds/circle_styled_frames",
+  "records": [
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": {
+        "bordered": [289.0, 428.5, 70.0, 45.0],
+        "filled": [55.5, 428.5, 45.0, 45.0],
+        "stack": [43.0, 428.5, 316.0, 45.0],
+        "stroked": [219.5, 428.5, 45.0, 45.0],
+        "styled": [137.5, 428.5, 45.0, 45.0]
+      }
+    },
+    {
+      "key": "unboundedFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [196.0, 446.0, 10.0, 10.0],
+        "shape": [196.0, 446.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "borderFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [196.0, 446.0, 10.0, 10.0],
+        "shape": [196.0, 446.0, 10.0, 10.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aabe3c2441fe2b33ae02b1fdab5c4d42a248d6e149a24b9ca76631f22fd6af55"
+}

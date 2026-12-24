@@ -1,0 +1,234 @@
+{
+  "probe": "SwiftUI/ShapeKinds/stroked_style_rectangle_path",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 2.0, 110.0, 70.0],
+        "current": [5.0, 2.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 12.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 12.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 62.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 62.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 12.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 72.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 72.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 72.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [110.0, 72.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [110.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [110.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [110.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 2.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, 100.0, 60.0],
+        "current": [5.0, 7.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f454be05fd9dc982fd47ced4c714865d36bdedf2cebccc74736d794e4bb1d66"
+}

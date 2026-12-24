@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ShapeKinds/corner_radii_values",
+  "records": [
+    {
+      "key": "defaults",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [1.5, 0.0, -3.0, 0.0]
+    },
+    {
+      "key": "named",
+      "kind": "value",
+      "value": [11.0, 12.0, 13.0, 14.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10cd25437bf70a65e32ec1b25862f363deb1812432e5ae873100993c50057e1d"
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/ShapeKinds/circle_stack_share",
+  "records": [
+    {
+      "key": "horizontalFrames",
+      "kind": "geometry",
+      "value": {
+        "circle": [46.0, 421.0, 60.0, 60.0],
+        "color": [116.0, 421.0, 240.0, 60.0],
+        "stack": [46.0, 421.0, 310.0, 60.0]
+      }
+    },
+    {
+      "key": "verticalFrames",
+      "kind": "geometry",
+      "value": {
+        "capsule": [141.0, 456.0, 120.0, 160.0],
+        "circle": [141.0, 286.0, 120.0, 120.0],
+        "color": [141.0, 416.0, 120.0, 30.0],
+        "stack": [141.0, 286.0, 120.0, 330.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1ad2ebded74f10829e6e8a569f08214f458af52fe23e08b156156fcdd0f4a31"
+}

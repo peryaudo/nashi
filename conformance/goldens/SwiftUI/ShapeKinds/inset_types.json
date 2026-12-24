@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ShapeKinds/inset_types",
+  "records": [
+    {
+      "key": "circle",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "ellipse",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "capsule",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "uneven",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4d2ac78d513e3d0b5e3305a64d53fc365dd617c822e3b6569cfaba69ae00fa3"
+}

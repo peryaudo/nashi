@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ShapeKinds/compile_shape_stroke",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ac87b7ddd695bfbf130d8ed5e6e4a39dbf00374a663e8988dc36c17c5f140b7"
+}

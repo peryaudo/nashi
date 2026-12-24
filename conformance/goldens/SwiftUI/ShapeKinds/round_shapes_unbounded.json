@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/ShapeKinds/round_shapes_unbounded",
+  "records": [
+    {
+      "key": "ellipseFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [196.0, 446.0, 10.0, 10.0],
+        "shape": [196.0, 446.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "capsuleFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [196.0, 422.5, 10.0, 57.0],
+        "shape": [196.0, 422.5, 10.0, 57.0]
+      }
+    },
+    {
+      "key": "unevenFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [164.5, 446.0, 73.0, 10.0],
+        "shape": [164.5, 446.0, 73.0, 10.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47bdef8392108db183632c52330f0ef5699d78f1bc81d2c509ab7c5854abdcb8"
+}

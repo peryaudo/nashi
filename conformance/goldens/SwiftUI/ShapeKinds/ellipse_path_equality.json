@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ShapeKinds/ellipse_path_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shape",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "070228fe02dcaba723595056539aa824f9f688d258f2958d7377b09f2e8191f5"
+}

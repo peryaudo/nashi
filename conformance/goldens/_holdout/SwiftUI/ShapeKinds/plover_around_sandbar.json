@@ -1,0 +1,19 @@
+{
+  "probe": "SwiftUI/ShapeKinds/plover_around_sandbar",
+  "records": [
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": {
+        "circle": [259.5, 429.5, 43.0, 43.0],
+        "color": [70.5, 429.5, 90.5, 43.0],
+        "ellipse": [165.0, 429.5, 90.5, 43.0],
+        "rectangle": [306.5, 429.5, 25.0, 43.0],
+        "stack": [70.5, 429.5, 261.0, 43.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f27e27e4ad4b8549f6d0fe9de1ef5b004435bc106ce056505b1ecfaf177acf1d"
+}

@@ -1,0 +1,143 @@
+{
+  "probe": "SwiftUI/ShapeKinds/bison_along_prairie",
+  "records": [
+    {
+      "key": "outline",
+      "kind": "value",
+      "value": {
+        "bounds": [-20.0, 0.0, 100.0, 142.0],
+        "current": [-12.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [-12.0, 16.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [72.0, 16.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [64.0, 8.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [64.0, 134.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [72.0, 126.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-12.0, 126.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-4.0, 134.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-4.0, 8.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-12.0, 16.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [-12.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-20.0, 8.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-20.0, 134.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-12.0, 142.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [72.0, 142.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.0, 134.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [80.0, 8.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [72.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-12.0, 0.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [-20.0, 0.0, 100.0, 142.0]
+    },
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dd4f074ce0a8dba65dcce852844e75d42fa920f6490a5b901f061b199a47a2a"
+}

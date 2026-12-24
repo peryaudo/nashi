@@ -1,0 +1,19 @@
+{
+  "probe": "SwiftUI/ShapeKinds/inset_frames",
+  "records": [
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": {
+        "capsule": [165.0, 436.0, 60.0, 30.0],
+        "circle": [63.0, 426.0, 90.0, 50.0],
+        "ellipse": [237.0, 416.0, 40.0, 70.0],
+        "stack": [63.0, 416.0, 276.0, 70.0],
+        "uneven": [289.0, 428.5, 50.0, 45.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c25b60c3e2fa70423556cebc51c21974c7ee8b81fde1c57d1abd540f7a816512"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ShapeKinds/ellipse_path_containment",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, false, false, false, true, true, true, true, false, false, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, false, false, false, true, true, true, true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afc4ce4504d065758786d019eb24588e4756186f9d0a52badf2f5bd0353b8c22"
+}

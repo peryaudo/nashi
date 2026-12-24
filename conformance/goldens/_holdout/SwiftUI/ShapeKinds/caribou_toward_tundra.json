@@ -1,0 +1,340 @@
+{
+  "probe": "SwiftUI/ShapeKinds/caribou_toward_tundra",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "bounds": [7.0, -5.0, 62.0, 138.0],
+        "current": [11.0, 31.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [9.0, -1.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [44.0, -1.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [44.0, -5.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [9.0, -5.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [9.0, -1.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [59.0, -1.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [67.0, -1.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [65.0, -3.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [65.0, 34.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [69.0, 34.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [69.0, -3.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [69.0, -5.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [67.0, -5.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [59.0, -5.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [59.0, -1.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [65.0, 49.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [65.0, 94.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [69.0, 94.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [69.0, 49.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [65.0, 49.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [65.0, 109.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [65.0, 131.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [67.0, 129.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [44.0, 129.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [44.0, 133.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [67.0, 133.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [69.0, 133.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [69.0, 131.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [69.0, 109.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [65.0, 109.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [29.0, 129.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [9.0, 129.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [11.0, 131.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [11.0, 106.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [7.0, 106.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [7.0, 131.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [7.0, 133.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [9.0, 133.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [29.0, 133.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [29.0, 129.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [11.0, 91.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [11.0, 46.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [7.0, 46.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [7.0, 91.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [11.0, 91.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [11.0, 31.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [11.0, -3.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [7.0, -3.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [7.0, 31.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [11.0, 31.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d700ecb1bc9b6b30867f30a01d91c9be101dcf9905b3597bee88442e98c9597d"
+}

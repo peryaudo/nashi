@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b53f6e51645b6d698f0573f7e9092d80c04763ea1a51d051b5609c5bde8cc37"
+}

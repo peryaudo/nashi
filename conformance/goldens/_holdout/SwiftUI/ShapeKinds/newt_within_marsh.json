@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ShapeKinds/newt_within_marsh",
+  "records": [
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": {
+        "capsule": [229.5, 420.5, 55.0, 61.0],
+        "circle": [77.5, 432.5, 37.0, 37.0],
+        "circleOuter": [77.5, 404.5, 37.0, 93.0],
+        "ellipse": [121.5, 436.5, 101.0, 29.0],
+        "path": [291.5, 429.0, 33.0, 44.0],
+        "stack": [77.5, 404.5, 247.0, 93.0]
+      }
+    },
+    {
+      "key": "unboundedFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [196.0, 446.0, 10.0, 10.0],
+        "shape": [196.0, 446.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "unboundedFit0",
+      "kind": "geometry",
+      "value": [10.0, 106.0]
+    },
+    {
+      "key": "unboundedFit1",
+      "kind": "geometry",
+      "value": [10.0, 106.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "752df0102d2765ffd79d6a287e091e3cb9ecf292f5ba7f36be673cd58c679fce"
+}

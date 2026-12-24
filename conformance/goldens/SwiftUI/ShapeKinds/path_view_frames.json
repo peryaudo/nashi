@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/ShapeKinds/path_view_frames",
+  "records": [
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": {
+        "beside": [266.0, 436.0, 30.0, 30.0],
+        "stack": [106.0, 410.25, 190.0, 81.5],
+        "tall": [208.0, 410.25, 46.0, 81.5],
+        "tallOuter": [208.0, 410.25, 46.0, 81.5],
+        "wide": [106.0, 426.0, 90.0, 50.0],
+        "wideOuter": [106.0, 426.0, 90.0, 50.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "487ef2f2b03490c630cf709eadb0a22af1b6443b3571c73fdc5e7619a44fe0e6"
+}

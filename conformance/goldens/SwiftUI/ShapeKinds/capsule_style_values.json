@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ShapeKinds/capsule_style_values",
+  "records": [
+    {
+      "key": "defaultContinuous",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCircular",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathFollows",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stylesDiffer",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7db8d65a5a67f0aa8600358eca5589e95e7a5321dd4f6c255ec238d9bcd77b3"
+}

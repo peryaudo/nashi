@@ -1,0 +1,310 @@
+{
+  "probe": "SwiftUI/ShapeKinds/stroked_style_dashed_path",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "bounds": [2.0, 4.0, 106.0, 66.0],
+        "current": [8.0, 27.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 10.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [35.0, 10.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [35.0, 4.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 4.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 10.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [55.0, 10.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [85.0, 10.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [85.0, 4.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [55.0, 4.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [55.0, 10.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [102.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [102.0, 37.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [108.0, 37.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [108.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [102.0, 7.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [102.0, 57.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [102.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 64.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [85.0, 64.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [85.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [108.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [108.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [108.0, 57.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [102.0, 57.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [65.0, 64.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [35.0, 64.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [35.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [65.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [65.0, 64.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [15.0, 64.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 64.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [8.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [8.0, 47.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [2.0, 47.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [2.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [2.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [15.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [15.0, 64.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [8.0, 27.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [8.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [2.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [2.0, 27.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [8.0, 27.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f2c957a84026e7f170a2dc8677451cc25fb23417a7c10c5227aff924677f75c"
+}

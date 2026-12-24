@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ShapeKinds/compile_capsule",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "485f0438106f145ac60687d6e73414e9d121391e717b51654b513a76871f1fbc"
+}

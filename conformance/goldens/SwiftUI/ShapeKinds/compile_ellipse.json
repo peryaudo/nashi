@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ShapeKinds/compile_ellipse",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc29bb478cde873ed5854639a4311dca498bdd840218a92be810b6ef206e77d4"
+}

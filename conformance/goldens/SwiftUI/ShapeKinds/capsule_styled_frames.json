@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftUI/ShapeKinds/capsule_styled_frames",
+  "records": [
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": {
+        "bordered": [289.0, 428.5, 70.0, 45.0],
+        "filled": [43.0, 428.5, 70.0, 45.0],
+        "stack": [43.0, 428.5, 316.0, 45.0],
+        "stroked": [207.0, 428.5, 70.0, 45.0],
+        "styled": [125.0, 428.5, 70.0, 45.0]
+      }
+    },
+    {
+      "key": "unboundedFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [196.0, 446.0, 10.0, 10.0],
+        "shape": [196.0, 446.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "borderFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [196.0, 446.0, 10.0, 10.0],
+        "shape": [196.0, 446.0, 10.0, 10.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9441fbe69c10c0bf2b4ee511c8acf7131637879c4e29a3c63085f178b2eb89a5"
+}

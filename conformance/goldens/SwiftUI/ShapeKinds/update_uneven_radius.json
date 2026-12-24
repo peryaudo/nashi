@@ -1,0 +1,42 @@
+{
+  "probe": "SwiftUI/ShapeKinds/update_uneven_radius",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "shape": [161.0, 426.0, 80.0, 50.0]
+      }
+    },
+    {
+      "key": "step0Samples_shape",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.882353, 0.94902, 0.909804, 1.0],
+        [0.098039, 0.6, 0.301961, 1.0],
+        [0.098039, 0.6, 0.301961, 1.0]
+      ]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "shape": [161.0, 426.0, 80.0, 50.0]
+      }
+    },
+    {
+      "key": "step1Samples_shape",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.6, 0.301961, 1.0],
+        [0.098039, 0.6, 0.301961, 1.0],
+        [0.098039, 0.6, 0.301961, 1.0],
+        [0.098039, 0.6, 0.301961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bef32c6072b4e47eb42c3a1a6be5690ec3389f430a8137bbdc4fc82e8ed58d0d"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ShapeKinds/seal_around_jetty",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copied",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": [6.0, 8.0, 0.0, 17.0]
+    },
+    {
+      "key": "circular",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "capsuleDefault",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a887c107b652a45a61070b0917e9d19831bfafada3c9ecef2f1bdc989d006746"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ShapeKinds/marmot_below_glacier",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, false, false, true, true, true, true, false, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, false, false, true, true, true, true, false, false]
+    },
+    {
+      "key": "sameAsShape",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09c1069a171bbe87cd069e359b4ec9d89febd61f79635674a06c0ed545f0ff58"
+}

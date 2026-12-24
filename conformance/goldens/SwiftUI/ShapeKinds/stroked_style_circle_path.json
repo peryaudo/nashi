@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ShapeKinds/stroked_style_circle_path",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [20.0, 2.0, 70.0, 70.0]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [false, true, true, false, true, true, false, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [false, false, false, false, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bde020a6fdb20879034dcb8499e340f6d9790f017abc61291a99c9817b069ff"
+}
