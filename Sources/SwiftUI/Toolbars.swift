@@ -4,38 +4,12 @@
 
 internal import NashiRuntime
 
-@MainActor @preconcurrency public protocol ToolbarContent {
-    associatedtype Body : ToolbarContent
-    @ToolbarContentBuilder @MainActor @preconcurrency var body: Self.Body { get }
+internal enum ToolbarItemPlacementKind {
+    case automatic, principal, status, primaryAction, secondaryAction, confirmationAction, cancellationAction
+    case destructiveAction, navigation, topBarLeading, topBarTrailing, bottomBar, keyboard
 }
 
-public extension ToolbarContent where Body == Never {
-    var body: Never { nashiUnimplemented("ToolbarContent.body") }
-}
-
-public nonisolated struct ToolbarItem<ID, Content> where Content : View {
-    internal let placement: ToolbarItemPlacement
-    internal let content: Content
-    public nonisolated init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) where ID == Void {
-        self.placement = placement
-        self.content = content()
-    }
-}
-
-extension ToolbarItem: ToolbarContent {}
-
-extension ToolbarItem: Identifiable where ID: Hashable {
-    public var id: ID { nashiUnimplemented("ToolbarItem.id") }
-}
-
-public struct ToolbarItemPlacement {
-    internal enum Kind {
-        case automatic, principal, status, primaryAction, secondaryAction, confirmationAction, cancellationAction
-        case destructiveAction, navigation, topBarLeading, topBarTrailing, bottomBar, keyboard
-    }
-    internal let kind: Kind
-
-    public static var automatic: ToolbarItemPlacement { ToolbarItemPlacement(kind: .automatic) }
+extension ToolbarItemPlacement {
     public static var principal: ToolbarItemPlacement { ToolbarItemPlacement(kind: .principal) }
     public static var status: ToolbarItemPlacement { ToolbarItemPlacement(kind: .status) }
     public static var primaryAction: ToolbarItemPlacement { ToolbarItemPlacement(kind: .primaryAction) }
@@ -62,7 +36,6 @@ public nonisolated struct ToolbarItemGroup<Content> where Content : View {
 }
 
 extension ToolbarItemGroup: ToolbarContent {}
-extension Group: ToolbarContent where Content: ToolbarContent {}
 extension Optional: ToolbarContent where Wrapped: ToolbarContent {}
 
 // The parts of a builder's block of two or more, in their order.
@@ -77,7 +50,7 @@ private nonisolated struct ToolbarViewsContent<Content: View>: ToolbarContent {
 
 /// One view of a toolbar with the place its declaration gives it.
 @MainActor internal struct ToolbarEntry {
-    let placement: ToolbarItemPlacement.Kind
+    let placement: ToolbarItemPlacementKind
     // Which part of the content this view comes from, stable while an `if` beside it changes.
     let path: [AnyHashable]
     let view: any View
@@ -100,7 +73,7 @@ private nonisolated struct ToolbarViewsContent<Content: View>: ToolbarContent {
 }
 
 // Each view of a group or of a list of views is an item of its own.
-@MainActor private func readViews(_ view: any View, placement: ToolbarItemPlacement.Kind,
+@MainActor private func readViews(_ view: any View, placement: ToolbarItemPlacementKind,
                                   into entries: inout [ToolbarEntry], path: [AnyHashable]) {
     if view is EmptyView { return }
     if let container = view as? any ContainerView {
@@ -146,11 +119,6 @@ extension Optional: ToolbarContentSource where Wrapped: ToolbarContent {
     @MainActor fileprivate func read(into entries: inout [ToolbarEntry], path: [AnyHashable]) {
         if let self { readToolbar(self, into: &entries, path: path) }
     }
-}
-
-@resultBuilder public struct ToolbarContentBuilder {
-    public static func buildBlock<Content>(_ content: Content) -> some ToolbarContent where Content : ToolbarContent { content }
-    public static func buildExpression<Content>(_ content: Content) -> Content where Content : ToolbarContent { content }
 }
 
 extension ToolbarContentBuilder {
@@ -250,10 +218,6 @@ internal nonisolated struct ToolbarPreferenceView<Content: View>: View, LayoutVi
 }
 
 extension View {
-    public nonisolated func toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content : ToolbarContent {
-        NavigationToolbarView(content: self, toolbar: content())
-    }
-
     public nonisolated func toolbar<Content>(@ViewBuilder content: () -> Content) -> some View where Content : View {
         NavigationToolbarView(content: self, toolbar: ToolbarViewsContent(content: content()))
     }

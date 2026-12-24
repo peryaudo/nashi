@@ -514,8 +514,8 @@ the tint, and under `UINavigationBar.tintColor` in either style; the darkest or 
 
 `paired_text_capsule_points` records one shape, 112 by 44 at (274, 62), around the two buttons `Edit` and `Add`, and
 `swatch_label_capsule_points` one of 50 by 44 at (336, 62) around a button whose label is a colored rectangle 30 wide. Both fill it at
-(251, 251, 255) or (252, 252, 255). The rule above gives 50 for the swatch. For the two buttons it gives one shape that ends at 386 as
-recorded and is 107.666667 wide, since the replacement font draws the two texts narrower.
+(251, 251, 255) or (252, 252, 255). The rule above gives 50 for the swatch. For the two buttons, each 11 points inside its cell in the shared shape
+([Toolbars](Toolbars.md#oracle-answers)), it gives the recorded shape.
 
 Three probes ask the simulator what these two goldens leave open, and all three are quarantined: three oracle runs did not agree. No golden
 holds a value of theirs. The table is historical and unverified: it is what a golden of the first form of `drawn_label_capsule_points` held

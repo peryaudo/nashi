@@ -11,7 +11,7 @@ private protocol NavigationToolbarButton {}
 extension Button: NavigationToolbarButton {}
 
 @MainActor internal struct NavigationToolbarInput {
-    let placement: ToolbarItemPlacement.Kind
+    let placement: ToolbarItemPlacementKind
     let view: any View
     let node: ViewNode
     let environment: EnvironmentValues
@@ -24,9 +24,11 @@ extension Button: NavigationToolbarButton {}
 @MainActor internal struct NavigationToolbarLayout {
     let layout: ViewLayout
     let input: NavigationToolbarInput
+    // Which `toolbar` modifier of the screen gave the item, counted from the innermost one.
+    var modifier = 0
     var node: ViewNode { input.node }
 
-    var placement: ToolbarItemPlacement.Kind { input.placement }
+    var placement: ToolbarItemPlacementKind { input.placement }
     var isShown: Bool { layout.count > 0 && !layout.isHidden }
     var isAtBottom: Bool { placement == .bottomBar || placement == .status }
     var isAtTop: Bool { !isAtBottom && placement != .keyboard }
@@ -94,7 +96,9 @@ internal enum ToolbarMetrics {
         var leading: [Int] = [], trailing: [(rank: Int, index: Int)] = [], principal: [Int] = []
         var bottom: [Int] = [], status: [Int] = []
         var hasOverflow = false
-        for (index, item) in items.enumerated() {
+        // The items of an outer modifier stand before those of an inner one.
+        let shownOrder = items.enumerated().sorted { (-$0.element.modifier, $0.offset) < (-$1.element.modifier, $1.offset) }
+        for (index, item) in shownOrder.map({ ($0.offset, $0.element) }) {
             switch item.placement {
             case .cancellationAction, .topBarLeading: leading.append(index)
             case .navigation:
@@ -330,7 +334,6 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
         }
         mount.previous = entries.map(\.view)
         let removalStart = engine.removalPosition
-        let position = engine.navigationScreen?.toolbar.count ?? 0
         let child = engine.build(content, node: contentNode, environment: environment, revision: revision)
         guard !entries.isEmpty, engine.navigationScreen?.defersRootBar != true else {
             mount.views.remove()
@@ -349,8 +352,8 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
         }
         engine.appendRemovals(contentRemovals)
         if let screen = engine.navigationScreen {
-            // The modifiers farther out are read first, and their items stand before the inner ones.
-            screen.toolbar.insert(contentsOf: items, at: position)
+            let modifier = screen.toolbar.last.map { $0.modifier + 1 } ?? 0
+            screen.toolbar += items.map { var item = $0; item.modifier = modifier; return item }
             return child
         }
         return mount.layout(child: child, items: items, engine: engine, node: node, environment: environment)

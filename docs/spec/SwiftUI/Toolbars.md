@@ -172,7 +172,7 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 - Shapes (U1 to U4, U12). Every item gets a cell at least 44 wide with its view in the middle; cells of one side stand 8 apart and share one
   shape that starts 16 points from the leading edge or ends 16 from the trailing one. A view that is no button has 4 points on each side; a
   button's label 10 alone and 11 in a shared shape (`two_trailing_items`, `group_beside_separate_item_shapes`, `plain_two_views`). A group and a
-  separate item share one shape. `NavigationStack/paired_text_capsule_points` is nearer with 11 than it was with 10.
+  separate item share one shape. `SystemFont/paired_text_capsule_points` passes with 11.
 - Order (U1, U2). On one side items stand in the order declared, an outer `toolbar` modifier's before an inner one's
   (`toolbars_on_same_and_nested_views`). On the trailing side the placement comes first: `automatic`, `topBarTrailing`, `primaryAction`,
   `destructiveAction`, `confirmationAction`, from the leading end (`trailing_placements_mixed`, one declaration order). `confirmationAction` has
