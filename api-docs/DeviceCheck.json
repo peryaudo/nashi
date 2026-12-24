@@ -1,0 +1,995 @@
+{
+  "module": "DeviceCheck",
+  "symbols": [
+    {
+      "name": "DCAppAttestService",
+      "kind": "class",
+      "declaration": "class DCAppAttestService",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice",
+      "area": "DeviceCheck/AppAttest",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DCAppAttestService:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension DCAppAttestService : CVarArg",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension DCAppAttestService : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension DCAppAttestService : CustomStringConvertible",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DCAppAttestService : Equatable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DCAppAttestService : Hashable",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension DCAppAttestService : NSObjectProtocol",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService.shared",
+      "kind": "property",
+      "declaration": "class var shared: DCAppAttestService { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice/shared",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService.isSupported",
+      "kind": "property",
+      "declaration": "var isSupported: Bool { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice/issupported",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService.generateKey(completionHandler:)",
+      "kind": "method",
+      "declaration": "func generateKey(completionHandler: @escaping @Sendable (String?, (any Error)?) -> Void)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice/generatekey(completionhandler:)",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService.generateKey()",
+      "kind": "method",
+      "declaration": "func generateKey() async throws -> String",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice/generatekey(completionhandler:)",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService.attestKey(_:clientDataHash:completionHandler:)",
+      "kind": "method",
+      "declaration": "func attestKey(_ keyId: String, clientDataHash: Data, completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice/attestkey(_:clientdatahash:completionhandler:)",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService.attestKey(_:clientDataHash:)",
+      "kind": "method",
+      "declaration": "func attestKey(_ keyId: String, clientDataHash: Data) async throws -> Data",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice/attestkey(_:clientdatahash:completionhandler:)",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService.generateAssertion(_:clientDataHash:completionHandler:)",
+      "kind": "method",
+      "declaration": "func generateAssertion(_ keyId: String, clientDataHash: Data, completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice/generateassertion(_:clientdatahash:completionhandler:)",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCAppAttestService.generateAssertion(_:clientDataHash:)",
+      "kind": "method",
+      "declaration": "func generateAssertion(_ keyId: String, clientDataHash: Data) async throws -> Data",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcappattestservice/generateassertion(_:clientdatahash:completionhandler:)",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCDevice",
+      "kind": "class",
+      "declaration": "class DCDevice",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice",
+      "area": "DeviceCheck/AppAttest",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DCDevice:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension DCDevice : CVarArg",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCDevice:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension DCDevice : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCDevice:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension DCDevice : CustomStringConvertible",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCDevice:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DCDevice : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCDevice:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DCDevice : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCDevice:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension DCDevice : NSObjectProtocol",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCDevice.current",
+      "kind": "property",
+      "declaration": "class var current: DCDevice { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice/current",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCDevice.isSupported",
+      "kind": "property",
+      "declaration": "var isSupported: Bool { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice/issupported",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCDevice.generateToken(completionHandler:)",
+      "kind": "method",
+      "declaration": "func generateToken(completionHandler completion: @escaping @Sendable (Data?, (any Error)?) -> Void)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice/generatetoken(completionhandler:)",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCDevice.generateToken()",
+      "kind": "method",
+      "declaration": "func generateToken() async throws -> Data",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcdevice/generatetoken(completionhandler:)",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCErrorDomain",
+      "kind": "var",
+      "declaration": "let DCErrorDomain: String",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerrordomain",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError",
+      "kind": "struct",
+      "declaration": "struct DCError",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct",
+      "area": "DeviceCheck/AppAttest",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DCError:CustomNSError",
+      "kind": "conformance",
+      "declaration": "extension DCError : CustomNSError",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DCError : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError:Error",
+      "kind": "conformance",
+      "declaration": "extension DCError : Error",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DCError : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DCError : Sendable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DCError : SendableMetatype",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code",
+      "kind": "enum",
+      "declaration": "enum Code",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code",
+      "area": "DeviceCheck/AppAttest",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DCError.Code:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension DCError.Code : BitwiseCopyable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code:Equatable",
+      "kind": "conformance",
+      "declaration": "extension DCError.Code : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code:Hashable",
+      "kind": "conformance",
+      "declaration": "extension DCError.Code : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension DCError.Code : RawRepresentable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DCError.Code : Sendable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DCError.Code : SendableMetatype",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code.unknownSystemFailure",
+      "kind": "case",
+      "declaration": "case unknownSystemFailure",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code/unknownsystemfailure",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code.featureUnsupported",
+      "kind": "case",
+      "declaration": "case featureUnsupported",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code/featureunsupported",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code.invalidInput",
+      "kind": "case",
+      "declaration": "case invalidInput",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code/invalidinput",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code.invalidKey",
+      "kind": "case",
+      "declaration": "case invalidKey",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code/invalidkey",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code.serverUnavailable",
+      "kind": "case",
+      "declaration": "case serverUnavailable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code/serverunavailable",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code/init(rawvalue:)",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.Code.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.unknownSystemFailure",
+      "kind": "property",
+      "declaration": "static var unknownSystemFailure: DCError.Code { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/unknownsystemfailure",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.featureUnsupported",
+      "kind": "property",
+      "declaration": "static var featureUnsupported: DCError.Code { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/featureunsupported",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.invalidInput",
+      "kind": "property",
+      "declaration": "static var invalidInput: DCError.Code { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/invalidinput",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.invalidKey",
+      "kind": "property",
+      "declaration": "static var invalidKey: DCError.Code { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/invalidkey",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.serverUnavailable",
+      "kind": "property",
+      "declaration": "static var serverUnavailable: DCError.Code { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/serverunavailable",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.errorDomain",
+      "kind": "property",
+      "declaration": "static var errorDomain: String { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/errordomain",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.init(_:userInfo:)",
+      "kind": "init",
+      "declaration": "init(_ code: Self.Code, userInfo: [String : Any] = [:])",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/init(_:userinfo:)",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.code",
+      "kind": "property",
+      "declaration": "var code: Self.Code { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/code-swift.property",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.errorCode",
+      "kind": "property",
+      "declaration": "var errorCode: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/errorcode",
+      "area": "DeviceCheck/AppAttest"
+    },
+    {
+      "name": "DCError.userInfo",
+      "kind": "property",
+      "declaration": "var userInfo: [String : Any] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/devicecheck/dcerror-swift.struct/userinfo",
+      "area": "DeviceCheck/AppAttest"
+    }
+  ]
+}
