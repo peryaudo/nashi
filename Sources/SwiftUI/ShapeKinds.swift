@@ -237,8 +237,18 @@ extension Path {
             guard let rect = roundedBounds else { return nil }
             let x = (point.x - rect.midX) / (rect.width / 2), y = (point.y - rect.midY) / (rect.height / 2)
             return x * x + y * y < 1
-        case .stroked:
-            // A stroked outline counts an edge at both its ends (stroked_style_circle_path).
+        case .stroked, .elements:
+            // At the height of an element's end an edge counts at both its ends
+            // (stroked_style_circle_path, ellipse_path_containment).
+            let joint = elements.contains {
+                switch $0 {
+                case .move(let p), .line(let p), .quadCurve(let p, _), .curve(let p, _, _): p.y == point.y
+                case .closeSubpath: false
+                }
+            }
+            guard joint, cgPathElements.hasFinitePoints else { return nil }
+            let bounds = boundingRect
+            guard point.x >= bounds.minX && point.x <= bounds.maxX else { return false }
             var start = CGPoint.zero, current = CGPoint.zero, winding = 0
             func edge(to end: CGPoint) {
                 let a = current, b = end
@@ -281,6 +291,11 @@ extension Path {
 }
 
 public extension Path {
+    mutating func closeSubpath() {
+        guard let last = elements.last, last != .closeSubpath else { nashiUnimplemented("Path.closeSubpath()") }
+        closeKind()
+        roundedBounds = nil
+    }
     init(ellipseIn rect: CGRect) {
         self.init()
         guard !rect.isNull else { return }
@@ -302,13 +317,37 @@ public extension Path {
     }
 }
 
+// Defined in CoreGraphics/ShapeDashes.swift.
+@_silgen_name("_NashiSwiftUIPathDashes")
+private func nashiSwiftUIPathDashes(_ commands: [(UInt8, [CGPoint])], _ lengths: [CGFloat],
+                                    _ phase: CGFloat) -> [(UInt8, [CGPoint])]
+
+extension Path {
+    /// The dashes of the style's pattern, or the path itself without one.
+    fileprivate func dashed(_ style: StrokeStyle) -> Path {
+        guard !style.dash.isEmpty else { return self }
+        var result = Path()
+        result.elements = nashiSwiftUIPathDashes(geometryCommands, style.dash, style.dashPhase).map { kind, p in
+            switch kind {
+            case 0: .move(to: p[0])
+            case 1: .line(to: p[0])
+            case 2: .quadCurve(to: p[1], control: p[0])
+            case 3: .curve(to: p[2], control1: p[0], control2: p[1])
+            default: .closeSubpath
+            }
+        }
+        if !result.elements.isEmpty { result.representation = .elements }
+        return result
+    }
+}
+
 extension CGContext {
-    /// A shape's stroke paints all that the pen covers, also where it is wider than a curve turns
-    /// (pixels_stroke_border_width). Stroking a curve cancels there; stroking its chords does not.
-    func unionStroke() {
-        guard let chords = path?.flattened(threshold: 0.01) else { return }
+    /// Puts in place of the context's path what a shape's stroke traces. The dashes are the shape's.
+    /// The curves become chords, since a stroke paints all that the pen covers also where it is wider
+    /// than a curve turns (pixels_stroke_border_width), and stroking a curve cancels there.
+    func takeShapeStroke(of shape: Path, style: StrokeStyle) {
         beginPath()
-        addPath(chords)
+        addPath(shape.dashed(style).cgPathElements.flattened(threshold: 0.01))
     }
 }
 
@@ -342,9 +381,7 @@ private nonisolated struct StrokedShape<Base: Shape>: SizedShape {
         guard path.isEmpty || finite && style.lineWidth >= 0 && style.miterLimit.isFinite else {
             nashiUnimplemented("Shape.stroke(style:)")
         }
-        let source = path.cgPathElements
-        let dashed = style.dash.isEmpty ? source : source.copy(dashingWithPhase: style.dashPhase, lengths: style.dash)
-        let outline = dashed.copy(strokingWithWidth: style.lineWidth, lineCap: style.lineCap,
+        let outline = path.dashed(style).cgPathElements.copy(strokingWithWidth: style.lineWidth, lineCap: style.lineCap,
                                   lineJoin: style.lineJoin, miterLimit: style.miterLimit)
         var result = Path()
         outline.applyWithBlock { pointer in
@@ -359,7 +396,11 @@ private nonisolated struct StrokedShape<Base: Shape>: SizedShape {
             @unknown default: nashiUnimplemented("Shape.stroke(style:)")
             }
         }
-        if !result.elements.isEmpty { result.representation = .stroked }
+        if !result.elements.isEmpty {
+            result.representation = .stroked
+            // The bounds are the path's grown by half the width, dashed or not (stroked_style_dashed_path).
+            result.roundedBounds = path.boundingRect.insetBy(dx: -style.lineWidth / 2, dy: -style.lineWidth / 2)
+        }
         return result
     }
 }

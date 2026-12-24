@@ -99,13 +99,12 @@ extension Path {
             context.setFillColor(color)
             context.fillPath(using: style.isEOFilled ? .evenOdd : .winding)
         case .stroke(let style):
-            context.unionStroke()
             context.setStrokeColor(color)
             context.setLineWidth(style.lineWidth)
             context.setLineCap(style.lineCap)
             context.setLineJoin(style.lineJoin)
             context.setMiterLimit(style.miterLimit)
-            context.setLineDash(phase: style.dashPhase, lengths: style.dash)
+            context.takeShapeStroke(of: self, style: style)
             context.strokePath()
         }
         return context.makeImage()

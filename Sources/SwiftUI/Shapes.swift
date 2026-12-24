@@ -11,7 +11,7 @@ private func nashiSwiftUIPathBounds(_ commands: [(UInt8, [CGPoint])]) -> CGRect
 private func nashiSwiftUIPathContains(_ commands: [(UInt8, [CGPoint])], _ point: CGPoint, _ evenOdd: Bool) -> Bool
 
 extension Path {
-    private var geometryCommands: [(UInt8, [CGPoint])] {
+    var geometryCommands: [(UInt8, [CGPoint])] {
         elements.map {
             switch $0 {
             case .move(let p): (0, [p])

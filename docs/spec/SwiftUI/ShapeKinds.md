@@ -101,7 +101,7 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 
 - U13. An ellipse path does not contain its outline at the top and bottom either (`ellipse_path_containment`). `stroke(style:)` of a circle gives an outer and an inner contour of four curves
   each. Its containment counts both curves that meet at the height of the point, so that under the even-odd rule two points of the ring at the height of the contours' ends are outside and two points
-  one below are inside (`stroked_style_circle_path`). Nashi applies this to the outlines of `stroke(style:)` alone.
+  one below are inside (`stroked_style_circle_path`). U18 extends this.
 - U14. With a coordinate or size that is not finite, `path(in:)` carries it through the arithmetic. An infinite origin and an infinite width of a circle give an empty path. A NaN width places
   the far side of a capsule or uneven rectangle at the near one and limits no radius; a NaN radius stays NaN, and the points at no distance from a corner stay on it. A capsule or uneven path that
   starts at a point that is not finite has no `currentPoint` (`nan_input_paths`, `infinite_input_paths`). The stroked outline of an empty path is empty, and an infinite radius is limited before
@@ -110,10 +110,14 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - U15. A negative `strokeBorder` width draws nothing (`pixels_stroke_border_negative`).
 - U16. An inset of an uneven rectangle reduces the given radius, then limits it (`uneven_inset_oversized`).
 
-## Unspecified: asked, awaiting the oracle
+## Unspecified: the third round
 
-- U17. Where a dash ends along a curve: the outline of a dashed, inset circle, with and without a phase (`stroked_style_dashed_path`).
-- U18. Containment of an interior point level with a joint of a stroked rectangle or with a middle vertex of a closed polygon (`ellipse_path_containment`).
+- U17. A shape measures each cubic as five chords between equal steps of the parameter, and a dash ends at the parameter linear within its chord; this gives both dash ends of the inset circle
+  (`stroked_style_dashed_path`) and the partly covered sample at a dash end that an earlier golden of `pixels_dash_start_circle` held. `CGPath.copy(dashingWithPhase:lengths:)` measures finer
+  ([PathDerived](../CoreGraphics/PathDerived.md) U27). Nashi drawing and `stroke(style:)` use the shape's measure. `boundingRect` of a stroked outline is that of the path grown by half the width,
+  dashed or not. The control points of the offset of a partial curve are not reproduced (see the gaps file).
+- U18. At the height of an element's end, `contains` counts an edge at both its ends, for a stroked rectangle and a closed polygon as for a stroked circle, and a point outside the bounds is
+  outside (`ellipse_path_containment`). Nashi applies this to paths built from elements and to stroked outlines.
 
 ## Not probed
 
@@ -121,4 +125,8 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - A null rectangle gives an empty path for the shapes; only `Path(ellipseIn:)` is recorded.
 - A NaN height, and a NaN size of one side with a finite radius on the adjacent corner. Would settle: `path(in:)` with a NaN height and with two adjacent radii, one NaN.
 - A non-finite miter limit stops with a diagnostic. Would settle: the outline for a NaN miter limit.
-- Containment at the height of a joint for paths other than a stroked circle. Would settle: `contains` at the height of the side joints of a stroked rectangle and of a path built from curves.
+- Containment at the height of a joint for `Path(rect)` and rounded paths, which answer as before. Would settle: `contains` at the bottom edge of a rectangle and level with a joint of a rounded rectangle.
+- The measure of dashes on curves of another size, and on quadratics. Would settle: the elements of dashed circles of radius 5 and 200 and of a dashed quadratic path.
+- The bounds of a stroked outline whose miter join or square cap reaches past half the width. Would settle: `boundingRect` of a stroked thin triangle.
+- `Path.closeSubpath()` (https://developer.apple.com/documentation/swiftui/path/closesubpath()), declared for U18's polygon, stops with a diagnostic on an empty or already closed path.
+  Would settle: the elements after it on both.
