@@ -100,7 +100,7 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
                 }
                 merge(&preferences, contentPreferences)
                 return preferences
-            })
+            }).withBaselines(of: base)
         }
         if let members = child.members, inFront || members.count > 1 {
             let decorated = members.enumerated().map { layered($0.element, memberIndex: $0.offset) }
