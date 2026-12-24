@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TabView/compile_tab_view_forms",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d36b6b362f9281969120b2105b9a05da0cccad1ea8cd40080a174e46bb7ec5a2"
+}
