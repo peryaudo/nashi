@@ -26,10 +26,6 @@ public extension View {
     nonisolated func lineSpacing(_ lineSpacing: CGFloat) -> some View { environment(\.lineSpacing, lineSpacing) }
     nonisolated func minimumScaleFactor(_ factor: CGFloat) -> some View { environment(\.minimumScaleFactor, factor) }
     nonisolated func truncationMode(_ mode: Text.TruncationMode) -> some View { environment(\.truncationMode, mode) }
-    nonisolated func fixedSize() -> some View { FixedSizeView(content: self, horizontal: true, vertical: true) }
-    nonisolated func fixedSize(horizontal: Bool, vertical: Bool) -> some View {
-        FixedSizeView(content: self, horizontal: horizontal, vertical: vertical)
-    }
     nonisolated func textCase(_ textCase: Text.Case?) -> some View { environment(\.textCase, textCase) }
     nonisolated func kerning(_ kerning: CGFloat) -> some View { environment(\.textKerning, kerning) }
     nonisolated func underline(_ isActive: Bool = true, pattern: Text.LineStyle.Pattern = .solid, color: Color? = nil) -> some View {
@@ -366,27 +362,4 @@ private func longest(_ limit: Int, fits: (Int) -> Bool) -> Int {
     guard horizontal, answers.2.width != rect.width, proposal.width.isFinite, proposal.width > rect.width else { return answers }
     let proposed = sizes(CGSize(width: proposal.width, height: offer.height))
     return proposed.2.width == rect.width ? proposed : answers
-}
-
-/// `View.fixedSize`: the view is proposed no size on the fixed axes.
-internal nonisolated struct FixedSizeView<Content: View>: View, LayoutView {
-    let content: Content
-    let horizontal: Bool
-    let vertical: Bool
-    var body: Never { NashiRuntime.nashiUnimplemented("PrimitiveView.body") }
-
-    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
-        @MainActor func proposed(_ offer: CGSize) -> CGSize {
-            CGSize(width: horizontal ? .nan : offer.width, height: vertical ? .nan : offer.height)
-        }
-        @MainActor func wrap(_ layout: ViewLayout) -> ViewLayout {
-            var result = layout
-            result.members = layout.members?.map(wrap)
-            result.sizing = { layout.size(proposed($0)) }
-            result.draw = { rect, proposal in layout.draw(rect, proposed(proposal)) }
-            return result
-        }
-        return wrap(child)
-    }
 }
