@@ -127,22 +127,9 @@ private func bitmap(_ width: Int, _ height: Int, scale: CGFloat = 1,
     return UIImage(cgImage: cg, scale: scale, orientation: .up)
 }
 
-// A bundle that is a new directory holding the given PNG files.
-@MainActor
-private func folder(_ tag: String, _ files: [String: UIImage]) -> Bundle {
-    let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("nashi-" + tag, isDirectory: true)
-    try? FileManager.default.removeItem(at: url)
-    try! FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-    for (name, image) in files {
-        try! image.pngData()!.write(to: url.appendingPathComponent(name))
-    }
-    return Bundle(url: url)!
-}
-
 @MainActor
 func probe_SwiftUI_AssetImages_scaled_to_fit_against_content_mode(_ r: Recorder) {
-    let bundle = folder("scaled_to_fit_against_content_mode", ["photo.png": bitmap(47, 23)])
-    let photo = Image("photo", bundle: bundle).resizable()
+    let photo = Image(uiImage: bitmap(47, 23)).resizable()
     let root = VStack(spacing: 10) {
         photo.scaledToFit().measured("fit").frame(width: 130, height: 110)
         photo.aspectRatio(contentMode: .fit).measured("fitMode").frame(width: 130, height: 110)

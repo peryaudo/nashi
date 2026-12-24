@@ -127,29 +127,17 @@ private func bitmap(_ width: Int, _ height: Int, scale: CGFloat = 1,
     return UIImage(cgImage: cg, scale: scale, orientation: .up)
 }
 
-// A bundle that is a new directory holding the given PNG files.
-@MainActor
-private func folder(_ tag: String, _ files: [String: UIImage]) -> Bundle {
-    let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("nashi-" + tag, isDirectory: true)
-    try? FileManager.default.removeItem(at: url)
-    try! FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-    for (name, image) in files {
-        try! image.pngData()!.write(to: url.appendingPathComponent(name))
-    }
-    return Bundle(url: url)!
-}
-
 @MainActor
 func probe_SwiftUI_AssetImages_night_stencil_ink_pixels(_ r: Recorder) {
-    let bundle = folder("night_stencil_ink_pixels", ["moth.png": bitmap(28, 44, [[255, 255, 0, 255], [0, 255, 255, 0],
-                                                       [255, 0, 255, 90], [20, 20, 20, 255]])])
+    let source = bitmap(28, 44, [[255, 255, 0, 255], [0, 255, 255, 0],
+                                                       [255, 0, 255, 90], [20, 20, 20, 255]])
     let ink = Color(UIColor(red: 0.3, green: 0.8, blue: 0.2, alpha: 0.75))
-    let moth = Image("moth", bundle: bundle).renderingMode(.template).resizable()
+    let moth = Image(uiImage: source).renderingMode(.template).resizable()
     let root = VStack(spacing: 12) {
         moth.frame(width: 56, height: 88).measured("unstyled")
         moth.frame(width: 56, height: 88).measured("styled").foregroundStyle(ink)
     }
-    observe(r, root.environment(\.colorScheme, .dark).background(Color.black),
+    observe(r, root.environment(\.colorScheme, .dark).background(Color(UIColor.black)),
             cells: ["unstyled", "styled"], points: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)],
             dark: true)
 }

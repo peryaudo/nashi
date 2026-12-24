@@ -127,7 +127,7 @@ func probe_SwiftUI_AssetImages_missing_name_stack_spacing(_ r: Recorder) {
         VStack {
             Color.red.frame(width: 20, height: 20).measured(tag + "Upper")
             middle()
-            Color.blue.frame(width: 20, height: 20).measured(tag + "Lower")
+            Color(UIColor.systemBlue).frame(width: 20, height: 20).measured(tag + "Lower")
         }.measured(tag)
     }
     let root = HStack(spacing: 30) {

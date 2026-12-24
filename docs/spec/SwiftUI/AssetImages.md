@@ -110,8 +110,11 @@ Public probes of `SwiftUI/AssetImages`. Each name in parentheses is one of them.
 
 - Loose files of another bundle are not found by `Image(_:bundle:)`: PNG files written into a directory bundle give a
   frame of size zero, with and without `.png` (`name_loose_png`, `name_two_bundles`), while `UIImage(named:in:)` finds
-  them (`equality_named`). This contradicts D3 for such a bundle. Every probe that names a loose file therefore records
-  a name that found nothing, its sizes and scalings included.
+  them (`equality_named`). This contradicts D3 for such a bundle. A probe that names a loose file therefore records a
+  name that found nothing. Sizes, scaling, overflow, rendering and interpolation of a found image are recorded on
+  `Image(uiImage:)` with sides that differ (`named_resizable_frames`, `named_plain_small_frame`, `scaled_to_*`,
+  `size_ratio_*`, `scaled_without_resizable`; "named" in these probe names is from an earlier form). A8, A9 and A11
+  are answered by their goldens once the oracle has recorded this form.
 - A5: a name that finds nothing has size zero (`missing_name_size`), takes what it is offered once resizable
   (`missing_name_resizable`), is a view of a stack with default spacing around it (`missing_name_stack_spacing`), and
   has a ratio of 1 under `scaledToFit()` and `scaledToFill()` when resizable (`missing_name_scaled_to_fit`).
@@ -133,10 +136,13 @@ Public probes of `SwiftUI/AssetImages`. Each name in parentheses is one of them.
   enlarging and reducing; `.none` takes the nearest, a tie going right and up in the image. `.high` equals bilinear
   enlarging and differs reducing, by a filter the six samples do not determine (`interpolation_default_upscale`,
   `interpolation_downscale`).
-- A18: for an 8 by 8 image at its own size on the screen of scale 3 no level changes the sampled interiors
-  (`interpolation_without_resizable`); the target samples it bilinearly, as a resizable one.
 
 ## Unspecified: confirm with a probe
+
+Asked by probes whose records are not summarized above: the `.high` filter, from every device pixel of bar and step
+images reduced 60 to 30, 21 and 6 (`interpolation_high_reductions`); whether no level, `.low` and `.medium` take a
+lower level of detail at a reduction of 64 to 6 (`interpolation_lower_levels_tenfold`); nearest against bilinear for an
+image at its own size, at the device pixels beside its quadrant boundaries (`interpolation_without_resizable`, A18; the target samples it bilinearly, as a resizable one).
 
 The answers above settle what they name. What is left of A1 to A4 waits for the recording of `Tests/AssetImagesApp`;
 until then the target looks only for an image set of the exact name, takes the variant of the environment's color
@@ -191,9 +197,9 @@ scheme, and of its scales the largest.
 
 ## Not probed
 
+- A3's scale: no found image can be made by name in the probes' host, and `EnvironmentValues.displayScale` is not
+  declared. A catalog set drawn under a changed `displayScale` in an app would settle it.
 - `interpolation(.none)` with cap insets or tiling, which traps on the target; `resizable(capInsets:)` with `.high`,
   `.low` or `.medium` is drawn as an image view draws it. Samples of a capped image per level would settle both.
-- Reductions by more than the recorded factor of 20 to 7: whether a lower level of detail is taken. Samples of a
-  one-pixel pattern reduced tenfold would settle it.
 - The accessibility label of an image made by name, and its localization (D1). A label read through the snapshot's
   `accessibility` entry, for a name with and without a translation, would settle it.

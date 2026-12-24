@@ -127,23 +127,10 @@ private func bitmap(_ width: Int, _ height: Int, scale: CGFloat = 1,
     return UIImage(cgImage: cg, scale: scale, orientation: .up)
 }
 
-// A bundle that is a new directory holding the given PNG files.
-@MainActor
-private func folder(_ tag: String, _ files: [String: UIImage]) -> Bundle {
-    let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("nashi-" + tag, isDirectory: true)
-    try? FileManager.default.removeItem(at: url)
-    try! FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-    for (name, image) in files {
-        try! image.pngData()!.write(to: url.appendingPathComponent(name))
-    }
-    return Bundle(url: url)!
-}
-
 @MainActor
 func probe_SwiftUI_AssetImages_square_slot_picture_fit(_ r: Recorder) {
-    let bundle = folder("square_slot_picture_fit", ["vase.png": bitmap(26, 68)])
-    let root = Image("vase", bundle: bundle).resizable().scaledToFit().measured("image")
+    let root = Image(uiImage: bitmap(26, 68)).resizable().scaledToFit().measured("image")
         .frame(width: 130, height: 130).measured("offer")
-        .background(Color.gray)
+        .background(Color(UIColor.systemGray))
     observe(r, root, cells: ["image"], points: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75), (-0.1, 0.5), (0.5, -0.1), (1.1, 0.5), (0.5, 1.1)])
 }

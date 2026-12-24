@@ -127,26 +127,13 @@ private func bitmap(_ width: Int, _ height: Int, scale: CGFloat = 1,
     return UIImage(cgImage: cg, scale: scale, orientation: .up)
 }
 
-// A bundle that is a new directory holding the given PNG files.
-@MainActor
-private func folder(_ tag: String, _ files: [String: UIImage]) -> Bundle {
-    let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("nashi-" + tag, isDirectory: true)
-    try? FileManager.default.removeItem(at: url)
-    try! FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-    for (name, image) in files {
-        try! image.pngData()!.write(to: url.appendingPathComponent(name))
-    }
-    return Bundle(url: url)!
-}
-
 @MainActor
 func probe_SwiftUI_AssetImages_tinted_link_stencil_pixels(_ r: Recorder) {
     let tint = Color(UIColor(red: 0.2, green: 0.6, blue: 0.3, alpha: 1))
-    let bundle = folder("tinted_link_stencil_pixels", ["cog.png": bitmap(48, 32)])
     let root = VStack(spacing: 16) {
-        Button(action: {}) { Image("cog", bundle: bundle).renderingMode(.template) }
+        Button(action: {}) { Image(uiImage: bitmap(48, 32)).renderingMode(.template) }
             .measured("button").tint(tint)
-        Image("cog", bundle: bundle).renderingMode(.template).measured("alone").tint(tint)
+        Image(uiImage: bitmap(48, 32)).renderingMode(.template).measured("alone").tint(tint)
     }
     observe(r, root, cells: ["button", "alone"], points: [(0.25, 0.25), (0.75, 0.75)])
 }

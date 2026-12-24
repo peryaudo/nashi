@@ -135,6 +135,8 @@ func probe_SwiftUI_AssetImages_interpolation_without_resizable(_ r: Recorder) {
         image.interpolation(.none).measured("none")
         image.interpolation(.high).measured("high")
     }
-    observe(r, root, cells: ["bare", "none", "high"],
-            points: [(0.1875, 0.25), (0.4375, 0.25), (0.5625, 0.25), (0.8125, 0.25), (0.25, 0.4375), (0.4375, 0.5625)])
+    // The image is 24 device pixels wide; its quadrants meet between pixels 11 and 12.
+    let across = (9...14).map { ((Double($0) + 0.5) / 24, 0.25) }
+    let down = (9...14).map { (0.25, (Double($0) + 0.5) / 24) }
+    observe(r, root, cells: ["bare", "none", "high"], points: across + down)
 }

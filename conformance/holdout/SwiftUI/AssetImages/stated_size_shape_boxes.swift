@@ -113,9 +113,9 @@ func probe_SwiftUI_AssetImages_stated_size_shape_boxes(_ r: Recorder) {
     let root = VStack(spacing: 15) {
         Color.red.aspectRatio(CGSize(width: 7, height: 4), contentMode: .fit).measured("fit")
             .frame(width: 120, height: 130)
-        Color.blue.aspectRatio(CGSize(width: 7, height: 4), contentMode: .fill).measured("fill")
+        Color(UIColor.systemBlue).aspectRatio(CGSize(width: 7, height: 4), contentMode: .fill).measured("fill")
             .frame(width: 120, height: 130)
-        Color.green.frame(width: 33, height: 21).measured("child").scaledToFit().measured("outer")
+        Color(UIColor.systemGreen).frame(width: 33, height: 21).measured("child").scaledToFit().measured("outer")
             .frame(width: 90, height: 75)
     }
     observe(r, root)

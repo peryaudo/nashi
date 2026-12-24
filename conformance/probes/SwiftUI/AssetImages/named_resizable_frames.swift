@@ -127,24 +127,12 @@ private func bitmap(_ width: Int, _ height: Int, scale: CGFloat = 1,
     return UIImage(cgImage: cg, scale: scale, orientation: .up)
 }
 
-// A bundle that is a new directory holding the given PNG files.
-@MainActor
-private func folder(_ tag: String, _ files: [String: UIImage]) -> Bundle {
-    let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("nashi-" + tag, isDirectory: true)
-    try? FileManager.default.removeItem(at: url)
-    try! FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-    for (name, image) in files {
-        try! image.pngData()!.write(to: url.appendingPathComponent(name))
-    }
-    return Bundle(url: url)!
-}
-
 @MainActor
 func probe_SwiftUI_AssetImages_named_resizable_frames(_ r: Recorder) {
-    let bundle = folder("named_resizable_frames", ["photo.png": bitmap(50, 30)])
+    let photo = Image(uiImage: bitmap(50, 30)).resizable()
     let root = VStack(spacing: 20) {
-        Image("photo", bundle: bundle).resizable().measured("larger").frame(width: 200, height: 70)
-        Image("photo", bundle: bundle).resizable().measured("smaller").frame(width: 20, height: 90)
+        photo.measured("larger").frame(width: 200, height: 70)
+        photo.measured("smaller").frame(width: 20, height: 90)
     }
     observe(r, root, cells: ["larger", "smaller"], points: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75), (-0.1, 0.5), (0.5, -0.1), (1.1, 0.5), (0.5, 1.1)])
 }

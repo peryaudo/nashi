@@ -127,23 +127,10 @@ private func bitmap(_ width: Int, _ height: Int, scale: CGFloat = 1,
     return UIImage(cgImage: cg, scale: scale, orientation: .up)
 }
 
-// A bundle that is a new directory holding the given PNG files.
-@MainActor
-private func folder(_ tag: String, _ files: [String: UIImage]) -> Bundle {
-    let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("nashi-" + tag, isDirectory: true)
-    try? FileManager.default.removeItem(at: url)
-    try! FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-    for (name, image) in files {
-        try! image.pngData()!.write(to: url.appendingPathComponent(name))
-    }
-    return Bundle(url: url)!
-}
-
 @MainActor
 func probe_SwiftUI_AssetImages_named_plain_small_frame(_ r: Recorder) {
-    let bundle = folder("named_plain_small_frame", ["photo.png": bitmap(80, 60)])
-    let root = Image("photo", bundle: bundle).measured("image")
+    let root = Image(uiImage: bitmap(80, 60)).measured("image")
         .frame(width: 30, height: 20).measured("offer")
-        .background(Color.gray)
+        .background(Color(UIColor.systemGray))
     observe(r, root, cells: ["offer"], points: [(0.5, 0.5), (-0.4, 0.5), (1.4, 0.5), (0.5, -0.6), (0.5, 1.6)])
 }

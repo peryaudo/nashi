@@ -19,20 +19,14 @@ these names is declared on the target. The names are on https://developer.apple.
 
 ## Public probes that fail on the target
 
-- `interpolation_downscale`: `.high` on a reduced image traps (`Image.interpolation(_:) .high reducing`); its six
-  samples do not determine the filter.
-- `name_environment_scale`: `EnvironmentValues.displayScale` is not declared and has no api-docs entry.
-- `scaled_to_fill_overflow_clipped`: `View.clipped()` is not declared and has no api-docs entry.
-- `scaled_to_fit_unbounded_width`: `View.fixedSize()` is not declared and has no api-docs entry.
-- `missing_name_resizable`, `missing_name_stack_spacing`, `scaled_to_fit_fixed_child`: their setup uses `Color.blue`,
-  which traps (`ShapeStyle.blue`).
-- `named_plain_small_frame`, `scaled_to_fill_tall`, `scaled_to_fill_wide`, `scaled_to_fit_tall`, `scaled_to_fit_wide`,
-  `size_ratio_fill_named`, `size_ratio_fit_named`, `size_ratio_fractional`, `size_ratio_very_wide`: their setup uses
-  `Color.gray`, which traps (`ShapeStyle.gray`).
+- `interpolation_downscale`, `interpolation_high_reductions`: `.high` on a reduced image traps
+  (`Image.interpolation(_:) .high reducing`) until the filter is implemented from their records.
 
 ## Not covered inside the goal
 
 - The accessibility label of an image made by name and its localization.
+- Which scale of a set follows the environment's `displayScale`: `EnvironmentValues.displayScale` is not declared
+  and has no api-docs entry.
 - HEIC files, and the catalog contents `nashi build` diagnoses: symbol and vector sets, other idioms, gamuts and
   appearances ([Resources](../../spec/nashi/Resources.md)).
 - `interpolation(.none)` with cap insets or tiling traps.

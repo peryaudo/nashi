@@ -142,14 +142,14 @@ private func folder(_ tag: String, _ files: [String: UIImage]) -> Bundle {
 @MainActor
 func probe_SwiftUI_AssetImages_name_environment_scale(_ r: Recorder) {
     let red = [[255, 0, 0, 255], [255, 0, 0, 255], [255, 0, 0, 255], [255, 0, 0, 255]]
-    let green = [[0, 255, 0, 255], [0, 255, 0, 255], [0, 255, 0, 255], [0, 255, 0, 255]]
-    let blue = [[0, 0, 255, 255], [0, 0, 255, 255], [0, 0, 255, 255], [0, 0, 255, 255]]
-    let bundle = folder("name_environment_scale", ["tag.png": bitmap(20, 12, red), "tag@2x.png": bitmap(44, 28, green),
-                                "tag@3x.png": bitmap(72, 48, blue)])
+    let bundle = folder("name_environment_scale", ["tag.png": bitmap(20, 12, red), "tag@2x.png": bitmap(44, 28, red),
+                                "tag@3x.png": bitmap(72, 48, red)])
+    let found = UIImage(named: "tag", in: bundle, compatibleWith: nil)
+    r.record("uiImageFound", found != nil)
+    r.record("uiImageScale", Double(found?.scale ?? 0))
     let root = VStack(spacing: 20) {
-        Image("tag", bundle: bundle).measured("one").environment(\.displayScale, 1)
-        Image("tag", bundle: bundle).measured("two").environment(\.displayScale, 2)
-        Image("tag", bundle: bundle).measured("plain")
+        Image("tag", bundle: bundle).measured("light")
+        Image("tag", bundle: bundle).measured("dark").environment(\.colorScheme, .dark)
     }
-    observe(r, root, cells: ["one", "two", "plain"], points: [(0.5, 0.5)])
+    observe(r, root, cells: ["light", "dark"], points: [(0.5, 0.5)])
 }

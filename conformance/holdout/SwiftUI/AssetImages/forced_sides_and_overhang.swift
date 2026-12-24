@@ -127,25 +127,12 @@ private func bitmap(_ width: Int, _ height: Int, scale: CGFloat = 1,
     return UIImage(cgImage: cg, scale: scale, orientation: .up)
 }
 
-// A bundle that is a new directory holding the given PNG files.
-@MainActor
-private func folder(_ tag: String, _ files: [String: UIImage]) -> Bundle {
-    let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("nashi-" + tag, isDirectory: true)
-    try? FileManager.default.removeItem(at: url)
-    try! FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-    for (name, image) in files {
-        try! image.pngData()!.write(to: url.appendingPathComponent(name))
-    }
-    return Bundle(url: url)!
-}
-
 @MainActor
 func probe_SwiftUI_AssetImages_forced_sides_and_overhang(_ r: Recorder) {
-    let bundle = folder("forced_sides_and_overhang", ["kelp.png": bitmap(64, 24)])
     let root = VStack(spacing: 25) {
-        Image("kelp", bundle: bundle).resizable().measured("forced").frame(width: 44, height: 75)
-        Image("kelp", bundle: bundle).measured("kept").frame(width: 22, height: 10)
-        Image("kelp", bundle: bundle).scaledToFill().measured("unsized").frame(width: 120, height: 90)
+        Image(uiImage: bitmap(64, 24)).resizable().measured("forced").frame(width: 44, height: 75)
+        Image(uiImage: bitmap(64, 24)).measured("kept").frame(width: 22, height: 10)
+        Image(uiImage: bitmap(64, 24)).scaledToFill().measured("unsized").frame(width: 120, height: 90)
     }
-    observe(r, root.background(Color.gray), cells: ["forced", "kept", "unsized"], points: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75), (-0.1, 0.5), (0.5, -0.1), (1.1, 0.5), (0.5, 1.1)])
+    observe(r, root.background(Color(UIColor.systemGray)), cells: ["forced", "kept", "unsized"], points: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75), (-0.1, 0.5), (0.5, -0.1), (1.1, 0.5), (0.5, 1.1)])
 }

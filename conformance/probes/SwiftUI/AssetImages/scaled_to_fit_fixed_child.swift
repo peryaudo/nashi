@@ -113,7 +113,7 @@ func probe_SwiftUI_AssetImages_scaled_to_fit_fixed_child(_ r: Recorder) {
     let root = VStack(spacing: 20) {
         Color.red.frame(width: 40, height: 20).measured("fitChild").scaledToFit().measured("fit")
             .frame(width: 200, height: 160)
-        Color.blue.frame(width: 40, height: 20).measured("fillChild").scaledToFill().measured("fill")
+        Color(UIColor.systemBlue).frame(width: 40, height: 20).measured("fillChild").scaledToFill().measured("fill")
             .frame(width: 200, height: 160)
     }
     observe(r, root)

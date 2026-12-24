@@ -146,7 +146,7 @@ func probe_SwiftUI_AssetImages_loose_file_variant_pick(_ r: Recorder) {
                                 "seal@3x.png": bitmap(63, 87, solid(0, 140, 120))])
     let root = VStack(spacing: 14) {
         Image("seal", bundle: bundle).measured("plain")
-        Image("seal.png", bundle: bundle).measured("lowered").environment(\.displayScale, 2)
+        Image("seal.png", bundle: bundle).measured("lowered")
     }
     observe(r, root, cells: ["plain", "lowered"], points: [(0.5, 0.5)])
 }

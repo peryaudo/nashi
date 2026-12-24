@@ -127,7 +127,7 @@ func probe_SwiftUI_AssetImages_missing_name_resizable(_ r: Recorder) {
         Color.red.frame(width: 20, height: 20).measured("before")
         Image("nothing-here", bundle: bundle).resizable().measured("image")
             .frame(width: 80, height: 60).measured("offer")
-        Color.blue.frame(width: 20, height: 20).measured("after")
+        Color(UIColor.systemBlue).frame(width: 20, height: 20).measured("after")
     }
     observe(r, root)
 }

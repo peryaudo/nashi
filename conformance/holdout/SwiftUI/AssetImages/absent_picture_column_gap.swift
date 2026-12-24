@@ -128,7 +128,7 @@ func probe_SwiftUI_AssetImages_absent_picture_column_gap(_ r: Recorder) {
         Image("no-such-picture", bundle: bundle).padding(7).measured("padded")
         Image("no-such-picture", bundle: bundle).resizable().scaledToFill().measured("filled")
             .frame(width: 44, height: 66)
-        Color.green.frame(width: 30, height: 14).measured("bottom")
+        Color(UIColor.systemGreen).frame(width: 30, height: 14).measured("bottom")
     }
     observe(r, root, fit: CGSize(width: 250, height: 400))
 }

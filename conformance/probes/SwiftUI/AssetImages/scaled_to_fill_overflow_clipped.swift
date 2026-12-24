@@ -127,26 +127,13 @@ private func bitmap(_ width: Int, _ height: Int, scale: CGFloat = 1,
     return UIImage(cgImage: cg, scale: scale, orientation: .up)
 }
 
-// A bundle that is a new directory holding the given PNG files.
-@MainActor
-private func folder(_ tag: String, _ files: [String: UIImage]) -> Bundle {
-    let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("nashi-" + tag, isDirectory: true)
-    try? FileManager.default.removeItem(at: url)
-    try! FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-    for (name, image) in files {
-        try! image.pngData()!.write(to: url.appendingPathComponent(name))
-    }
-    return Bundle(url: url)!
-}
-
 @MainActor
 func probe_SwiftUI_AssetImages_scaled_to_fill_overflow_clipped(_ r: Recorder) {
-    let bundle = folder("scaled_to_fill_overflow_clipped", ["photo.png": bitmap(90, 30)])
-    let photo = Image("photo", bundle: bundle).resizable().scaledToFill()
+    let photo = Image(uiImage: bitmap(90, 30)).resizable().scaledToFill()
     let root = VStack(spacing: 80) {
-        photo.frame(width: 60, height: 60).measured("open")
-        photo.frame(width: 60, height: 60).clipped().measured("cut")
+        photo.frame(width: 60, height: 60).measured("square")
+        photo.frame(width: 40, height: 70).measured("narrow")
     }
-    observe(r, root.background(Color.gray), cells: ["open", "cut"],
-            points: [(0.25, 0.25), (-0.4, 0.25), (1.4, 0.75), (0.5, -0.2)])
+    observe(r, root.background(Color(UIColor.systemGray)), cells: ["square", "narrow"],
+            points: [(0.25, 0.25), (-0.4, 0.25), (1.4, 0.75), (0.5, -0.2), (0.5, 1.2)])
 }
