@@ -1284,6 +1284,11 @@ class Item(ItemStart):
                 if code != 1 or not isinstance(paths, list) or not paths or not all(text(path) for path in paths):
                     self.defect("invalid judge-changed report from harness/land")
                 self.stuck(status + ": " + ", ".join(paths[:5]))
+            elif status == "root-dirty":
+                if code != 1:
+                    self.defect("invalid root-dirty report from harness/land")
+                # The dispatcher queues the item again on this reason (harness/item-result.md).
+                self.stuck("root-dirty: the root checkout held uncommitted changes when the item was to land")
             else:
                 self.defect(f"invalid status from harness/land: {compact(status)}")
 

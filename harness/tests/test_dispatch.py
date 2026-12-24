@@ -5677,6 +5677,18 @@ fi
         self.assertIn(self.line, self.backlog().splitlines())
         self.assertNotIn(ITEM, self.dispatcher.Loop().memory["fails"])
 
+    def test_a_dirty_root_at_landing_keeps_the_item_queued(self):
+        result = self.run_item([dict(status="root-dirty", commit=None, phases={})])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertTrue(result["reason"].startswith("root-dirty: "), result)
+        self.assert_route(self.clean)
+        now = time.time()
+        self.tick(now)
+        ended = [e["status"] for e in self.events() if e["event"] == "item-ended"]
+        self.assertEqual(ended, ["requeued"])
+        self.assertIn(self.line, self.backlog().splitlines())
+        self.assertEqual(self.dispatcher.Loop().memory["fails"], {ITEM: 1})
+
     def test_other_land_rebase_error_sticks_with_its_message(self):
         reason = "fatal: invalid upstream 'main'"
         result = self.run_item([dict(status="error", reason=reason)])
