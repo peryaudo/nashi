@@ -21,8 +21,7 @@ offset view takes a tap, and whether a view at opacity 0 or below an overlay tak
 
 ## Not named by the goal
 
-- `overlay(alignment:content:)` and `overlay(_:in:fillStyle:)`. The style overlay supports a color through the existing style layout; pixels at safe-area edges are outside the frame observations.
-- `background(ignoresSafeAreaEdges:)` without a style, `background(_:in:fillStyle:)`, `containerShape(_:)`, and styles other than a color, such as `Material` and the hierarchical ones.
+- `containerShape(_:)` and styles such as `Material`. The forms of `overlay` and `background` are in [OverlaysAndBackgrounds](OverlaysAndBackgrounds.md).
 - `animation(_:value:)`, `animation(_:body:)`, and `animation(_:)` for a view that conforms to `Equatable`, which is from iOS 15.0 and not deprecated. On the target such a view takes the deprecated form.
 - `Binding.animation(_:)`, `ViewModifier.animation(_:)`, `transition(_:)`, `contentTransition(_:)`, `matchedGeometryEffect`, `geometryGroup()`.
 - `withAnimation(_:completionCriteria:_:completion:)`, `withTransaction`, `transaction(_:)`, and every member of `Transaction`, whose type is declared without members.

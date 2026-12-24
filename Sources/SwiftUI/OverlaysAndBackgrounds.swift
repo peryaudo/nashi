@@ -2,14 +2,142 @@
 
 // Forms of overlay and background: docs/spec/SwiftUI/OverlaysAndBackgrounds.md.
 
+import UIKit
 internal import NashiRuntime
 
 public extension View {
-    nonisolated func overlay<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View { nashiUnimplemented("View.overlay(alignment:content:)") }
-    nonisolated func overlay<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : Shape { nashiUnimplemented("View.overlay(_:in:fillStyle:)") }
-    nonisolated func background(ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View { nashiUnimplemented("View.background(ignoresSafeAreaEdges:)") }
-    nonisolated func background<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : Shape { nashiUnimplemented("View.background(_:in:fillStyle:)") }
-    nonisolated func background<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : InsettableShape { nashiUnimplemented("View.background(_:in:fillStyle:)") }
-    nonisolated func background<S>(in shape: S, fillStyle: FillStyle = FillStyle()) -> some View where S : Shape { nashiUnimplemented("View.background(in:fillStyle:)") }
-    nonisolated func background<S>(in shape: S, fillStyle: FillStyle = FillStyle()) -> some View where S : InsettableShape { nashiUnimplemented("View.background(in:fillStyle:)") }
+    @_disfavoredOverload nonisolated func overlay<Overlay>(_ overlay: Overlay, alignment: Alignment = .center) -> some View where Overlay : View { LayeredLayoutView(content: self, background: overlay, alignment: alignment, inFront: true) }
+    nonisolated func overlay<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View { LayeredLayoutView(content: self, background: content(), alignment: alignment, inFront: true) }
+    nonisolated func overlay<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle { StyleLayoutView(content: self, style: style, edges: edges, inFront: true) }
+    nonisolated func overlay<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : Shape {
+        LayeredLayoutView(content: self, background: ShapeLayer(shape: shape, style: style, fill: fillStyle, api: "View.overlay(_:in:fillStyle:)"), alignment: .center, inFront: true)
+    }
+
+    @_disfavoredOverload nonisolated func background<Background>(_ background: Background, alignment: Alignment = .center) -> some View where Background : View { LayeredLayoutView(content: self, background: background, alignment: alignment) }
+    nonisolated func background<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View { LayeredLayoutView(content: self, background: content(), alignment: alignment) }
+    nonisolated func background<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle { StyleLayoutView(content: self, style: style, edges: edges) }
+    nonisolated func background(ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View { StyleLayoutView(content: self, style: DefaultBackgroundStyle(), edges: edges) }
+    nonisolated func background<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : Shape {
+        LayeredLayoutView(content: self, background: ShapeLayer(shape: shape, style: style, fill: fillStyle, api: "View.background(_:in:fillStyle:)"), alignment: .center)
+    }
+    nonisolated func background<S, T>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View where S : ShapeStyle, T : InsettableShape {
+        LayeredLayoutView(content: self, background: ShapeLayer(shape: shape, style: style, fill: fillStyle, api: "View.background(_:in:fillStyle:)"), alignment: .center)
+    }
+    nonisolated func background<S>(in shape: S, fillStyle: FillStyle = FillStyle()) -> some View where S : Shape {
+        LayeredLayoutView(content: self, background: ShapeLayer(shape: shape, style: DefaultBackgroundStyle(), fill: fillStyle, api: "View.background(in:fillStyle:)"), alignment: .center)
+    }
+    nonisolated func background<S>(in shape: S, fillStyle: FillStyle = FillStyle()) -> some View where S : InsettableShape {
+        LayeredLayoutView(content: self, background: ShapeLayer(shape: shape, style: DefaultBackgroundStyle(), fill: fillStyle, api: "View.background(in:fillStyle:)"), alignment: .center)
+    }
+}
+
+/// The style of the forms that take none (D10, D15).
+private struct DefaultBackgroundStyle: ShapeStyle {}
+
+/// The color a layer draws in a style; nil for a style that has no drawing.
+private func layerColor(_ style: some ShapeStyle, _ environment: EnvironmentValues) -> Color? {
+    if let color = style as? Color { return color }
+    if style is DefaultBackgroundStyle { return Color(.systemBackground) }
+    // What a level is in a button's label, a list's header or a dark bar is not known.
+    guard let style = style as? HierarchicalShapeStyle,
+          !environment.isButtonLabel, !environment[ListHeaderKey.self], !environment[DarkBarItemKey.self] else { return nil }
+    switch environment.foregroundPaint {
+    case nil, .level(0): return Color(style.level == 0 ? .label : .secondaryLabel)
+    case .level: return nil
+    case .red: return style.level == 0 ? Color.red : nil
+    case let .fixed(color):
+        if style.level == 0 { return Color(color) }
+        // The second level of an opaque color is that color at half opacity.
+        let resolved = environment.resolved(color)
+        guard resolved.cgColor.alpha == 1 else { return nil }
+        return Color(resolved.withAlphaComponent(0.5))
+    }
+}
+
+internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: View, LayoutView {
+    let content: Content
+    let background: Background
+    let alignment: Alignment
+    var inFront = false
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let position = engine.updatePosition
+        let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        // A layer's appearance actions run before the view's.
+        let contentUpdates = engine.takeUpdates(from: position)
+        func layered(_ base: ViewLayout, memberIndex: Int) -> ViewLayout {
+            let layer = EvaluationContext.overlaysContent.withValue(true) {
+                stackAxis.$value.withValue(nil) {
+                    engine.build(background, node: node.child(memberIndex + 1), environment: environment, revision: revision)
+                }
+            }
+            return ViewLayout(count: base.count, options: base.options, isScrollingList: base.isScrollingList, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect, proposal in
+                let layerRect = placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment)
+                if inFront {
+                    var preferences = base.render(in: rect, proposal: proposal)
+                    merge(&preferences, layer.render(in: layerRect, proposal: rect.size))
+                    return preferences
+                }
+                var preferences = layer.render(in: layerRect, proposal: rect.size)
+                let contentPreferences = base.render(in: rect, proposal: proposal)
+                if base.isScrollingList {
+                    // A list contributes its default for keys produced only by its background.
+                    for key in Array(preferences.keys) where contentPreferences[key] == nil {
+                        guard var preference = preferences[key] else { continue }
+                        preference.value = preference.reduce(preference.value, preference.defaultValue())
+                        preference.individualValues = nil
+                        preferences[key] = preference
+                    }
+                }
+                merge(&preferences, contentPreferences)
+                return preferences
+            })
+        }
+        if let members = child.members, inFront || members.count > 1 {
+            let decorated = members.enumerated().map { layered($0.element, memberIndex: $0.offset) }
+            engine.appendUpdates(contentUpdates)
+            let axis = inFront ? stackAxis.value : (EvaluationContext.overlaysContent.value ? nil : stackAxis.value ?? false)
+            var result = stackLayout(decorated, axis: axis, spacing: nil, alignment: .center, environment: environment)
+            result.members = decorated
+            result.options = decorated.flatMap(\.options)
+            result.barButton = child.barButton
+            return result
+        }
+        var result = layered(child, memberIndex: 0)
+        engine.appendUpdates(contentUpdates)
+        result.barButton = child.barButton
+        result.isImage = child.isImage
+        return result
+    }
+}
+
+internal nonisolated struct StyleLayoutView<Content: View, Style: ShapeStyle>: View, LayoutView {
+    let content: Content
+    let style: Style
+    let edges: Edge.Set
+    var inFront = false
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        guard let color = layerColor(style, environment) else {
+            if inFront { nashiUnimplemented("View.overlay(_:ignoresSafeAreaEdges:)") }
+            nashiUnimplemented("View.background(_:ignoresSafeAreaEdges:)")
+        }
+        return LayeredLayoutView(content: content, background: color.ignoresSafeArea(edges: edges), alignment: .center, inFront: inFront)
+            .layout(engine: engine, node: node, environment: environment, revision: revision)
+    }
+}
+
+/// A shape filled behind or in front of a view, in the bounds of that view (D13).
+private nonisolated struct ShapeLayer<S: Shape, Style: ShapeStyle>: View, LayoutView {
+    let shape: S
+    let style: Style
+    let fill: FillStyle
+    let api: String
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let paint = layerColor(style, environment).map {
+            ShapePaint(operation: .fill(fill), color: $0.color.map(environment.resolved))
+        }
+        return shapeLayout(shape, engine: engine, node: node, environment: environment, revision: revision, paint: paint, api: api)
+    }
 }

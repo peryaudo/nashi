@@ -824,7 +824,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let indicator = decoration(indicatorFrame, on: scroll)
             indicator.alpha = 0
             let thumb = UIView(frame: indicator.bounds)
-            thumb.backgroundColor = UIColor(red: 0, green: 0, blue: 0, alpha: 0.35)
+            thumb.backgroundColor = environment.colorScheme == .dark ? UIColor(white: 1, alpha: 0.5) : UIColor(red: 0, green: 0, blue: 0, alpha: 0.35)
             thumb.layer.cornerRadius = 1.5
             indicator.addSubview(thumb)
             return preferences

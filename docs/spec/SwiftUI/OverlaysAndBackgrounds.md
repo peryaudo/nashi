@@ -5,7 +5,7 @@ Spec memo for every form of `overlay` and `background`: a view, a content closur
 ignores. General rules of size and place are in [Layout](Layout.md), the first observations of overlays and style backgrounds in [Appearance](Appearance.md), shapes and fills in [Shapes](Shapes.md).
 What is left out is in [the gaps file](../../known-gaps/SwiftUI/OverlaysAndBackgrounds.md).
 
-The oracle has not run for this area. Answers cited by name below are public goldens of earlier areas.
+Answers cited by name below are public goldens; a bare probe name is one of `SwiftUI/OverlaysAndBackgrounds`.
 
 ## Scope
 
@@ -99,52 +99,61 @@ The window of these probes is 402 x 874 points with a safe area from y 62 to y 8
 - Use opaque, distinct colors, so that a sample tells which layer is frontmost. Give the colors by `Color(UIColor)` or the constants already declared.
 - A flexible `Color` or shape used as a view shows its proposal; a shape layer that does not fill its bounds (`Circle` is not declared) can be told apart with `RoundedRectangle` or a `Shape` of the probe's own.
 
-## Unspecified: confirm with a probe
+## Oracle answers
+
+The items keep the names they had as open questions. Sample values within a few points of a painted edge are filtered in the oracle's one-pixel-per-point bitmap (values between the two colors, or a few
+steps past one of them); the statements below rest on samples away from an edge and on frames.
 
 ### A content closure
 
-- C1. The frames of two views of different sizes in `overlay(alignment:content:)` over a smaller and over a larger view, at `.center`, `.bottomTrailing` and `.topLeading`: aligned as one stack whose size is
-  the union of the two (D4), or each aligned on its own to the view.
-- C2. The proposal such views get: the size of the modified view for each, or less for a flexible one beside a fixed one larger than the view.
-- C3. An empty closure and one with an `if` that is false: size, frames and neighbors, against no modifier. Which view of two is frontmost, by a sample at their overlap (D3).
-- C4. A closure with several views on a `Group` of two views in a stack: one layer for each member, or one for both. And `Spacer` or a fixed `HStack` in the closure: the stacked axis, or a `ZStack`'s.
-- C5. The order in which `reduce` sees the values of two views of one closure, against the modified view's, for both modifiers; whether `onAppear` of the layer runs before or after the view's.
-- C6. Evaluations of a view with its own `body` in the closure when only the modified view's input changes, and the reverse; whether state in the layer is kept when the modified view changes size.
-- C7. `overlay(Text, alignment:)` against `overlay(alignment:) { Text }`: equal frames expected.
+- C1. The views are aligned as one stack of the size of their union, at `.center`, `.bottomTrailing` and `.topLeading`, over a smaller and a larger view (`closure_overlay_over_smaller`,
+  `closure_overlay_over_larger`, `closure_background_over_smaller`, `closure_background_over_larger`).
+- C2. A flexible view beside a fixed one takes, in each axis, the larger of the modified view's size and the fixed view's (`closure_flexible_proposal`).
+- C3. An empty closure changes no frame (`closure_empty_content`). The view listed later is in front, in both modifiers (`closure_drawing_order`).
+- C4. A closure on a `Group` of two views makes a layer for each member (`closure_on_group_members`). A `Spacer` in the closure is centered as in a `ZStack`; a written `HStack` lays its own children
+  (`closure_spacer_and_stack`).
+- C5. `reduce` sees the view's value before the overlay's two, and the background's two before the view's (`closure_preference_order`). `onAppear` of the layer runs before the view's, for both modifiers
+  (`closure_appear_order`).
+- C6. `closure_input_updates` records an evaluation of the layer for a change of the modified view's size in step 1 and none in step 2, one for each change of the layer's own input, and state in the layer
+  kept throughout. The probe uses `ObservedObject`, which the target does not declare.
+- C7. The view form and the closure form of a `Text` give equal frames (`closure_text_against_view_form`).
 
 ### A style
 
-- S1. Extent by samples, on a view inside padding, before and after `padding` in the chain (D6); whether a style layer covers or is covered by the view's own content, for `overlay` and `background`.
-- S2. A view touching the safe area's top or bottom edge, with the default edges, `[]`, `.top` alone and `.bottom` alone: samples in the unsafe strips at y < 62 and y > 840 tell which strips are colored.
-  Also a view 1 point away from the edge: whether the style still extends.
-- S3. A horizontal edge, in a portrait window with no side insets: nothing to extend. Whether `.leading` or `.trailing` alone reaches anything at the window's sides.
-- S4. A style layer on a view inside a `ScrollView` or `List` cell that touches the safe area, if probed at all: whether it extends.
-- S5. Which `.primary` and `.secondary` colors a style layer draws, in light and dark, and under `foregroundStyle` of a color (the hierarchy could follow the foreground or not).
-- S6. A style layer on a `Group` in a stack: one for each member (two samples separated by the spacing) or one over the union (the gap is colored too).
-- S7. Whether a tap or the structural snapshot changes: a UIKit view below the hosting view for a style layer, or none.
-- S8. A translucent color over a colored view: the sample as the blend of both.
+- S1. The layer has the bounds at the modifier's place in the chain (`style_overlay_extent_padding`, `style_background_extent_padding`), over the content for `overlay` and under it for `background`
+  (`style_against_content`).
+- S2. A view touching the top or bottom of the safe area is extended into the unsafe strip by the default edges and by the set naming that edge, not by `[]` or the opposite edge
+  (`style_overlay_top_edges`, `style_overlay_bottom_edges`, `style_background_top_edges`, `style_background_bottom_edges`). A view 1 point away is not extended (`style_one_point_from_top`).
+- S3. In the portrait window a full-width view is colored to both sides under `.leading`, `.trailing` and all; a view inset by 1 point is not extended to the side (`style_side_edges`).
+- S5. `.primary` and `.secondary` draw as `UIColor.label` and `.secondaryLabel` in both schemes (`style_hierarchical_schemes`). Under `foregroundStyle` of an opaque color they draw as that color and as
+  that color at half opacity (`style_hierarchical_under_foreground`).
+- S6. A style layer on a `Group` is one for each member (`style_on_group_members`).
+- S7. A style layer adds no view to the snapshot (`style_snapshot_without_views`).
+- S8. A translucent color blends with what is behind it (`style_translucent_blend`).
 
 ### The default background style
 
-- B1. The sampled color of `background()` in light and in dark scheme (candidates: white and black, or a grouped or secondary system color).
-- B2. The same inside a sheet or a `List` row: whether the color differs from the root's.
-- B3. `background()` against `background(.white)` in frames and in the safe strips, to confirm D10's edges default.
+- B1. White in the light scheme and black in the dark one, as `UIColor.systemBackground` (`default_background_schemes`).
+- B2. The same in a `List` row, whose own color differs in the dark scheme (`default_background_in_list_row`).
+- B3. It extends into the safe area as `.white` does (`default_background_safe_edges`).
 
 ### A style in a shape
 
-- H1. The rectangle the shape is given: the bounds of the modified view, or another size. A shape of the probe's own that fills the rectangle it gets, or half of it, on a view of known size; samples inside
-  and outside the view's edges.
-- H2. Whether a shape layer extends into the safe area (there is no edges parameter): sample y < 62 behind a view touching the top, with `background(Color.red, in: Rectangle())` and `overlay`.
-- H3. The path's rectangle in the shape's own coordinates: origin zero, and whether rounded to pixels for a fractional size (as `custom_shape_plain` of [Shapes](Shapes.md) records for a shape view).
-- H4. A shape whose path reaches outside the rectangle: drawn outside the view's bounds or clipped. Also a stroked path's half width outside.
-- H5. `FillStyle(eoFill: true)` against the default on a shape of two nested rectangles of the same direction: the sample in the middle. Whether `antialiased: false` changes an edge sample.
-- H6. `background(in:)` against `background(.background, in:)` if probed with the same samples; the color of `background(in:)` in light and dark against `background()` (B1).
-- H7. A layer on a `Group` in a stack: one shape for each member or one for both.
-- H8. Frames of the modified view and neighbors with each shape form: equal to those without the modifier is expected (D1).
-- H9. The evaluations of a shape's `path(in:)` owner when only the input of the modified view changes and its size does not; a change of the style or shape by state shows in the next sample.
-- H10. A stroked shape as argument: `stroke(_:style:)` of [Shapes](Shapes.md) gives a view, not a `Shape`, so it cannot be passed. An inset shape (`Rectangle().inset(by: 10)`) can: samples 5 and 15 points inside the edge.
+- H1. The shape is given the bounds of the modified view, padding written before included (`shape_given_bounds`).
+- H2. A shape layer does not extend into the safe area (`shape_safe_area_top`).
+- H3. `path(in:)` gets a zero origin and a size rounded to pixels (`shape_path_rectangle`).
+- H4. A path reaching outside the rectangle is drawn there (`shape_reaching_outside`).
+- H5. `eoFill` leaves the middle of two nested rectangles unfilled; the default fills it (`shape_fill_rules`).
+- H6. `background(in:)` draws white in the light scheme and black in the dark one (`shape_default_style_schemes`).
+- H7. A shape layer on a `Group` is one for each member (`shape_on_group_members`).
+- H8. No shape form changes a frame (`shape_forms_keep_frames`).
+- H9. `shape_state_updates` records `path(in:)` in the first step and when the background's color changes, not when only the host is evaluated again. The probe uses `ObservedObject`.
+- H10. An inset shape paints inside the inset (`shape_inset_argument`).
 
 ## Not probed
 
 - Materials, gradients and container shapes: not declared. Animated changes of a layer.
 - Taps on a layer: no probe can deliver a touch ([TouchEvents](../UIKit/TouchEvents.md)); see the table of [Appearance](Appearance.md#not-probed).
+- The second level of a translucent color or of `Color.red` under `foregroundStyle`, `.primary` under `foregroundStyle(.secondary)`, and a hierarchical style layer in a button's label, a list's header or
+  a dark navigation bar: the target traps. Samples of a layer in each place would settle them.
+- The default background in a sheet, where `systemBackground` may be elevated; a style layer on a view inside a scroll view that touches the safe area (S4).

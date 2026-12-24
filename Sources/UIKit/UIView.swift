@@ -364,7 +364,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
                 }
             }
             if superview == nil && self is UIWindow { return nil }
-            return isTintDimmed ? dimmed(Self.defaultTint) : Self.defaultTint
+            let tint = traitCollection.userInterfaceStyle == .dark ? UIColor.systemBlue.resolvedColor(with: traitCollection) : Self.defaultTint
+            return isTintDimmed ? dimmed(tint) : tint
         }
         set {
             let previous = tintColor

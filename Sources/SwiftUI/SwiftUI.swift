@@ -1176,9 +1176,6 @@ public nonisolated struct WindowGroup<Content>: Scene where Content : View {
 public extension View {
     nonisolated func animation(_ animation: Animation?) -> some View { AppearanceEffectView(content: self, effect: .animation(animation)) }
     nonisolated func aspectRatio(_ aspectRatio: CGFloat? = nil, contentMode: ContentMode) -> some View { LayoutModifierView(content: self, operation: .aspect(aspectRatio, contentMode)) }
-    @_disfavoredOverload nonisolated func background<Background>(_ background: Background, alignment: Alignment = .center) -> some View where Background : View { LayeredLayoutView(content: self, background: background, alignment: alignment) }
-    nonisolated func background<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle { StyleLayoutView(content: self, style: style, edges: edges) }
-    nonisolated func background<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View { LayeredLayoutView(content: self, background: content(), alignment: alignment) }
     nonisolated func blur(radius: CGFloat, opaque: Bool = false) -> some View { BlurLayoutView(content: self, radius: radius, opaque: opaque) }
     nonisolated func colorScheme(_ colorScheme: ColorScheme) -> some View { environment(\.colorScheme, colorScheme) }
     nonisolated func tint(_ tint: Color?) -> some View { environment(\.tint, tint) }
@@ -1217,8 +1214,6 @@ public extension View {
     nonisolated func onReceive<P>(_ publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P : Publisher, P.Failure == Never { ReceiveView(content: self, publisher: publisher, action: action) }
     nonisolated func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View { TapLayoutView(content: self, count: count, action: .gesture(action), isButton: false) }
     nonisolated func opacity(_ opacity: Double) -> some View { AppearanceEffectView(content: self, effect: .opacity(opacity)) }
-    @_disfavoredOverload nonisolated func overlay<Overlay>(_ overlay: Overlay, alignment: Alignment = .center) -> some View where Overlay : View { LayeredLayoutView(content: self, background: overlay, alignment: alignment, inFront: true) }
-    nonisolated func overlay<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle { StyleLayoutView(content: self, style: style, edges: edges, inFront: true) }
     nonisolated func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View { LayoutModifierView(content: self, operation: .padding(EdgeInsets(top: edges.contains(.top) ? length ?? 16 : 0, leading: edges.contains(.leading) ? length ?? 16 : 0, bottom: edges.contains(.bottom) ? length ?? 16 : 0, trailing: edges.contains(.trailing) ? length ?? 16 : 0))) }
     nonisolated func padding(_ length: CGFloat) -> some View { padding(.all, length) }
     nonisolated func padding(_ insets: EdgeInsets) -> some View { LayoutModifierView(content: self, operation: .padding(insets)) }
