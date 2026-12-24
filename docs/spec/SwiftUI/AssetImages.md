@@ -140,13 +140,12 @@ Public probes of `SwiftUI/AssetImages`. Each name in parentheses is one of them.
   enlarging and reducing, with no lower level of detail at a reduction of 64 to 6
   (`interpolation_default_upscale`, `interpolation_downscale`, `interpolation_lower_levels_tenfold`); `.none` takes
   the nearest, a tie going right and up in the image. `.high` equals bilinear enlarging and differs reducing.
-- A17, `.high` reducing (`interpolation_high_reductions`, the gray level of a one-pixel white bar on black along one
-  axis; rows and columns answer alike): at 60 to 30 the two device pixels nearest the bar read 104 and 23 of 255; at
-  60 to 21 a bar halfway between reads 84, others 43 and 55; at 60 to 6 a bar reads 64 or nothing. Reading these as
-  coverage of at most four source pixels per axis by a box, its width is about 2.45 source pixels at a factor of 2,
-  3.02 at 20 to 7, and 4 or more at 10 (an inference from these records). How the width follows the factor is not
-  determined by them, so the target traps. The same probe now also asks for bar and step rows at 60 to 54, 48, 40,
-  36, 24, 18, 15, 12 and 10, which these readings do not include.
+- A17, `.high` reducing: every device pixel of bar and step images reduced from 60 to 54, 48, 40, 36, 30, 24, 21, 18,
+  15, 12, 10 and 6 (`interpolation_high_reductions`), and a two-axis pattern reduced 60 to 21
+  (`interpolation_downscale`), agree within half a level of 255 with this rule, which is fitted to them: a device
+  pixel is the mean of four bilinear samples around its center, at (−1.5, 0.5), (−0.5, −1.5), (0.5, 1.5) and
+  (1.5, −0.5) in source pixels, y downward, each axis multiplied by √min(1, (f − 1) / 3) for its reduction `f`.
+  The one-axis records give the spread; the two-axis record gives how the x and y offsets pair.
 - A18: an image at its own size on the screen of scale 3 is sampled as a resizable one: bilinearly without a level
   and with `.high`, nearest with `.none` (`interpolation_without_resizable`).
 
@@ -222,6 +221,9 @@ scale 3:
 
 ## Not probed
 
+- `.high` reducing by more than 10, and two axes reduced by different factors. Bar rows at 60 to 3 and a two-axis
+  pattern reduced 60 by 60 to 30 by 12 would settle them; the target keeps the spread of one source pixel and spreads
+  each axis by its own factor.
 - A found image made by name under `resizable()`, `scaledToFit()`, `scaledToFill()`, `aspectRatio(_:contentMode:)` and
   `interpolation(_:)` has its lines in `Tests/AssetImagesApp`; its recording has to answer them.
 - An image set found in a bundle other than the main one. It takes a second bundle with a catalog Xcode compiled, which

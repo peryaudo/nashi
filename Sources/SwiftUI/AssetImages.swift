@@ -13,7 +13,7 @@ internal struct ImageRaster {
     let color: UIColor?
     let width: Int
     let height: Int
-    let nearest: Bool
+    let interpolation: Image.Interpolation?
     let drawn: UIImage
 }
 
@@ -123,7 +123,8 @@ extension Image {
     }
 
     // An image that does not lie pixel on pixel is sampled here: bilinear between source pixel centers,
-    // or the nearest one at `.none`; `.low` and `.medium` draw as no level does (memo A16, A17).
+    // or the nearest one at `.none`; `.low` and `.medium` draw as no level does, and `.high` differs only where
+    // it reduces (memo A16, A17).
     @MainActor private func resample(_ image: UIImage, of base: UIImage, color: UIColor?, in rect: CGRect,
                                      engine: ViewEngine, node: ViewNode) {
         let scale = UIScreen.main.scale
@@ -131,12 +132,9 @@ extension Image {
         let width = (rect.maxX * scale).rounded() - left, height = (rect.maxY * scale).rounded() - top
         let sourceWidth = (image.size.width * image.scale).rounded(), sourceHeight = (image.size.height * image.scale).rounded()
         if width == sourceWidth && height == sourceHeight { return engine.drawImage(image, in: rect) }
-        // How `.high` reduces is not established (the known gaps).
-        if content.interpolation == .high && (width < sourceWidth || height < sourceHeight) {
-            nashiUnimplemented("Image.interpolation(_:) .high reducing")
-        }
         guard left.isFinite, top.isFinite, width >= 1, height >= 1 else { return }
-        let nearest = content.interpolation == Image.Interpolation.none
+        let level = content.interpolation
+        let nearest = level == Image.Interpolation.none
         // The whole image is drawn, wherever the window is now, so a later move shows the rest of it.
         // Beyond this many pixels (256 MB) the image view filters instead (the known gaps).
         guard width * height <= 67_108_864 else {
@@ -145,27 +143,29 @@ extension Image {
         }
         let raster: ImageRaster
         if let last = node.imageRaster, last.base === base, last.color == color, last.width == Int(width),
-           last.height == Int(height), last.nearest == nearest {
+           last.height == Int(height), last.interpolation == level {
             raster = last
         } else {
             guard sourceWidth >= 1, sourceHeight >= 1, sourceWidth <= 16_384, sourceHeight <= 16_384 else {
                 nashiUnimplemented("Image drawing raster extent")
             }
-            let drawn = Self.sampled(image, from: (Int(sourceWidth), Int(sourceHeight)), to: (Int(width), Int(height)),
-                                     nearest: nearest)
-            raster = ImageRaster(base: base, color: color, width: Int(width), height: Int(height), nearest: nearest,
+            let from = (width: Int(sourceWidth), height: Int(sourceHeight)), to = (width: Int(width), height: Int(height))
+            let drawn = level == .high && (to.width < from.width || to.height < from.height)
+                ? Self.reducedSmoothly(image, from: from, to: to)
+                : Self.sampled(image, from: from, to: to, nearest: nearest)
+            raster = ImageRaster(base: base, color: color, width: to.width, height: to.height, interpolation: level,
                                  drawn: UIImage(cgImage: drawn, scale: scale, orientation: .up))
             node.imageRaster = raster
         }
         engine.drawImage(raster.drawn, in: CGRect(x: left / scale, y: top / scale, width: width / scale, height: height / scale))
     }
 
-    @MainActor private static func sampled(_ image: UIImage, from: (width: Int, height: Int),
-                                           to: (width: Int, height: Int), nearest: Bool) -> CGImage {
+    // The image in its own pixels, and an empty bitmap of the size it is sampled into.
+    @MainActor private static func bitmaps(_ image: UIImage, from: (width: Int, height: Int),
+                                           to: (width: Int, height: Int)) -> (source: CGContext, output: CGContext) {
         guard let source = bitmap(width: from.width, height: from.height),
               let output = bitmap(width: to.width, height: to.height),
-              let input = source.data?.assumingMemoryBound(to: UInt8.self),
-              let pixels = output.data?.assumingMemoryBound(to: UInt8.self) else {
+              source.data != nil, output.data != nil else {
             nashiUnimplemented("Image drawing raster extent")
         }
         source.translateBy(x: 0, y: CGFloat(from.height))
@@ -173,6 +173,50 @@ extension Image {
         UIGraphicsPushContext(source)
         image.draw(in: CGRect(x: 0, y: 0, width: from.width, height: from.height))
         UIGraphicsPopContext()
+        return (source, output)
+    }
+
+    // `.high` where it reduces: the mean of four bilinear samples on a turned grid around the pixel's center.
+    // Each axis spreads them as the root of `(f - 1) / 3` for a reduction `f`, up to one source pixel from 4 on,
+    // and an enlarged axis not at all (`interpolation_high_reductions`; the pairing, `interpolation_downscale`).
+    @MainActor private static func reducedSmoothly(_ image: UIImage, from: (width: Int, height: Int),
+                                                   to: (width: Int, height: Int)) -> CGImage {
+        let (source, output) = bitmaps(image, from: from, to: to)
+        let input = source.data!.assumingMemoryBound(to: UInt8.self)
+        let pixels = output.data!.assumingMemoryBound(to: UInt8.self)
+        let across = Double(from.width) / Double(to.width), down = Double(from.height) / Double(to.height)
+        let spreadX = min(1, max(0, (across - 1) / 3)).squareRoot(), spreadY = min(1, max(0, (down - 1) / 3)).squareRoot()
+        let grid = [(-1.5, 0.5), (-0.5, -1.5), (0.5, 1.5), (1.5, -0.5)]
+        for row in 0..<to.height {
+            var pixel = pixels + row * output.bytesPerRow
+            for column in 0..<to.width {
+                var sum = SIMD4<Double>.zero
+                for (dx, dy) in grid {
+                    let x = min(Double(from.width - 1), max(0, (Double(column) + 0.5) * across - 0.5 + dx * spreadX))
+                    let y = min(Double(from.height - 1), max(0, (Double(row) + 0.5) * down - 0.5 + dy * spreadY))
+                    let left = Int(x), top = Int(y)
+                    let right = x - Double(left), under = y - Double(top)
+                    func value(_ x: Int, _ y: Int) -> SIMD4<Double> {
+                        let start = input + min(from.height - 1, y) * source.bytesPerRow + min(from.width - 1, x) * 4
+                        return SIMD4(Double(start[0]), Double(start[1]), Double(start[2]), Double(start[3]))
+                    }
+                    let above = value(left, top) * (1 - right) + value(left + 1, top) * right
+                    let below = value(left, top + 1) * (1 - right) + value(left + 1, top + 1) * right
+                    sum += above * (1 - under) + below * under
+                }
+                for channel in 0..<4 { pixel[channel] = UInt8(clamping: Int((sum[channel] / 4).rounded())) }
+                pixel += 4
+            }
+        }
+        guard let drawn = output.makeImage() else { nashiUnimplemented("Image drawing bitmap") }
+        return drawn
+    }
+
+    @MainActor private static func sampled(_ image: UIImage, from: (width: Int, height: Int),
+                                           to: (width: Int, height: Int), nearest: Bool) -> CGImage {
+        let (source, output) = bitmaps(image, from: from, to: to)
+        let input = source.data!.assumingMemoryBound(to: UInt8.self)
+        let pixels = output.data!.assumingMemoryBound(to: UInt8.self)
 
         // The two source pixels a destination pixel reads on one axis, and the weight of the second
         // in parts of twice the destination's length.
