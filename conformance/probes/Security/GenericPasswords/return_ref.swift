@@ -61,6 +61,10 @@ func probe_Security_GenericPasswords_return_ref(_ r: Recorder) {
     func copy(_ query: [String: Any]) -> [String: Any] {
         var result: CFTypeRef?
         let status = SecItemCopyMatching(query as CFDictionary, &result)
+        // A reference may come as data whose bytes name the item: record no bytes of it.
+        if let data = result as? Data {
+            return ["status": Int(status), "result": kind(data), "is_the_secret": data == bytes("secret")]
+        }
         return ["status": Int(status), "result": describe(result)]
     }
     let s = "probe.return_ref"
