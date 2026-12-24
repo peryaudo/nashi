@@ -105,5 +105,12 @@ func probe_SwiftUI_TextModifiers_fixed_size_non_text_children(_ r: Recorder) {
         Text(verbatim: "d").measured("short")
     }.measured("group").fixedSize().frame(width: 50, height: 20).font(gothic(20)))
     layout(r, "color", Color.red.measured("color").fixedSize().frame(width: 50, height: 40))
+    // Padding between the fixed size and the text: what is proposed through it.
+    let padded = Text(verbatim: "aaaa bbbb cccc").measured("text").padding(8).measured("padded")
+    layout(r, "padded_both", padded.fixedSize().measured("fixed").frame(width: 90, height: 20).font(gothic(20)))
+    layout(r, "padded_down", padded.fixedSize(horizontal: false, vertical: true).measured("fixed")
+        .frame(width: 90, height: 20).font(gothic(20)))
+    layout(r, "padded_across", padded.fixedSize(horizontal: true, vertical: false).measured("fixed")
+        .frame(width: 90, height: 20).font(gothic(20)))
     }
 }

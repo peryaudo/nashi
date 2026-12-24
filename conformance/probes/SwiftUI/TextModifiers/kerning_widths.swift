@@ -107,5 +107,18 @@ func probe_SwiftUI_TextModifiers_kerning_widths(_ r: Recorder) {
             Text(verbatim: "").measured("empty")
         }.kerning(kerning).font(gothic(20)))
     }
+    // A proportional font with pair kerning, without and with a kerning of each sign.
+    for (key, kerning) in [("pairs_none", CGFloat?.none), ("pairs_minus", -2), ("pairs_plus", 5)] {
+        let pairs = VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: "AVAVAVAV").measured("alternating")
+            Text(verbatim: "AV").measured("one_pair")
+            Text(verbatim: "To WAVE").measured("words")
+        }
+        if let kerning {
+            layout(r, key, pairs.kerning(kerning).font(sans(40)))
+        } else {
+            layout(r, key, pairs.font(sans(40)))
+        }
+    }
     }
 }
