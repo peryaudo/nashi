@@ -57,7 +57,7 @@ private func observe<V: View>(_ r: Recorder, _ label: String, _ root: V, proposa
 func probe_SwiftUI_ShapeKinds_circle_proposals(_ r: Recorder) {
     let proposals = [CGSize(width: 200, height: 80), CGSize(width: 45, height: 300), CGSize(width: 0, height: 50),
                      CGSize(width: 64.5, height: 64.5)]
-    observe(r, "circle", Circle(), proposals: proposals)
-    observe(r, "ellipse", Ellipse(), proposals: proposals)
-    observe(r, "capsule", Capsule(), proposals: proposals)
+    observe(r, "circle", Circle().measured("shape"), proposals: proposals)
+    observe(r, "ellipse", Ellipse().measured("shape"), proposals: proposals)
+    observe(r, "capsule", Capsule().measured("shape"), proposals: proposals)
 }

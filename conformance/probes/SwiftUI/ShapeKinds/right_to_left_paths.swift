@@ -120,7 +120,7 @@ func probe_SwiftUI_ShapeKinds_right_to_left_paths(_ r: Recorder) {
     let shape = UnevenRoundedRectangle(topLeadingRadius: 30, bottomLeadingRadius: 10, style: .circular)
     for (label, direction) in [("leftToRight", LayoutDirection.leftToRight), ("rightToLeft", LayoutDirection.rightToLeft)] {
         let log = Log()
-        observe(r, label, Recorded(base: shape, log: log).frame(width: 80, height: 50)
+        observe(r, label, Recorded(base: shape, log: log).measured("shape").frame(width: 80, height: 50)
             .environment(\.layoutDirection, direction))
         r.record(label + "Paths", log.paths.map(values))
     }
