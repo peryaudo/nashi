@@ -4,15 +4,14 @@
     {
       "key": "mountedLabels",
       "kind": "value",
-      "value": ["Inbox", "Inbox", "Draft"]
+      "value": ["Inbox", "Draft"]
     },
     {
       "key": "mountedLabelCenters",
       "kind": "geometry",
       "value": [
-        [104.833333, 836.0],
-        [105.5, 836.0],
-        [201.0, 836.0]
+        [105.166667, 836.0],
+        [200.833333, 836.0]
       ]
     },
     {
@@ -52,5 +51,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "21103b828a969d90331c7f63c8d0785eaedab68491c4dac9d49bc0161d32b690"
+  "source_sha256": "4e30eb86a153541ba09401a6844d241bb4cee36c0ce6db2d0899382390a1cc5c"
 }

@@ -9,16 +9,15 @@
     {
       "key": "mountedLabels",
       "kind": "value",
-      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+      "value": ["Inbox", "Draft", "Sent"]
     },
     {
       "key": "mountedLabelCenters",
       "kind": "geometry",
       "value": [
-        [114.833333, 836.0],
-        [115.5, 836.0],
-        [201.0, 836.0],
-        [286.666667, 836.0]
+        [115.166667, 836.0],
+        [200.833333, 836.0],
+        [287.0, 836.0]
       ]
     },
     {
@@ -49,16 +48,15 @@
     {
       "key": "step0Labels",
       "kind": "value",
-      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+      "value": ["Inbox", "Draft", "Sent"]
     },
     {
       "key": "step0LabelCenters",
       "kind": "geometry",
       "value": [
-        [114.833333, 836.0],
-        [115.5, 836.0],
-        [201.0, 836.0],
-        [286.666667, 836.0]
+        [115.166667, 836.0],
+        [200.833333, 836.0],
+        [287.0, 836.0]
       ]
     },
     {
@@ -89,16 +87,15 @@
     {
       "key": "step1Labels",
       "kind": "value",
-      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+      "value": ["Inbox", "Draft", "Sent"]
     },
     {
       "key": "step1LabelCenters",
       "kind": "geometry",
       "value": [
-        [114.833333, 836.0],
-        [115.5, 836.0],
-        [201.0, 836.0],
-        [286.666667, 836.0]
+        [115.166667, 836.0],
+        [200.833333, 836.0],
+        [287.0, 836.0]
       ]
     },
     {
@@ -124,5 +121,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b7f421690b15ea40b536a505acb8e7a6c2973fcc80388f36940116f460479666"
+  "source_sha256": "f2e5123e4fac5e3ba27cd4aabae44c9d3e767e0fe07b3d4489bc79baa907fd57"
 }

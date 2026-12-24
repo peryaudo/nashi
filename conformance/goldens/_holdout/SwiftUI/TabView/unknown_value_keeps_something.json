@@ -9,16 +9,15 @@
     {
       "key": "mountedLabels",
       "kind": "value",
-      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+      "value": ["Inbox", "Draft", "Sent"]
     },
     {
       "key": "mountedLabelCenters",
       "kind": "geometry",
       "value": [
-        [114.833333, 836.0],
-        [115.5, 836.0],
-        [201.0, 836.0],
-        [286.666667, 836.0]
+        [115.166667, 836.0],
+        [200.833333, 836.0],
+        [287.0, 836.0]
       ]
     },
     {
@@ -49,16 +48,15 @@
     {
       "key": "step0Labels",
       "kind": "value",
-      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+      "value": ["Inbox", "Draft", "Sent"]
     },
     {
       "key": "step0LabelCenters",
       "kind": "geometry",
       "value": [
-        [114.833333, 836.0],
-        [115.5, 836.0],
-        [201.0, 836.0],
-        [286.666667, 836.0]
+        [115.166667, 836.0],
+        [200.833333, 836.0],
+        [287.0, 836.0]
       ]
     },
     {
@@ -84,5 +82,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "650a966e578821f06a8d0c95c8122e10a84d7e1f6fc79894134daa4dc91af092"
+  "source_sha256": "119b978d7d287a4bb1e24ac7b20f1ee3f8da37b5440509e8147ddf75d15ec323"
 }

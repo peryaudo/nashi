@@ -4,16 +4,15 @@
     {
       "key": "mountedLabels",
       "kind": "value",
-      "value": ["Inbox", "Inbox", "late", "Draft", "soon", "Sent", "12"]
+      "value": ["Inbox", "late", "Draft", "soon", "Sent", "12"]
     },
     {
       "key": "mountedTitleCenters",
       "kind": "geometry",
       "value": [
-        [114.833333, 836.0],
-        [115.5, 836.0],
-        [201.0, 836.0],
-        [286.666667, 836.0]
+        [115.166667, 836.0],
+        [200.833333, 836.0],
+        [287.0, 836.0]
       ]
     },
     {
@@ -44,5 +43,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8ae3358038b7990047468c8c795e18c7596c7dbc9eb6c398cdc003af20577ea0"
+  "source_sha256": "189086b9fda41509d997829aeeaa66613d9794ad247da4e055a21b63e62aab23"
 }

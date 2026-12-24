@@ -9,16 +9,15 @@
     {
       "key": "mountedLabels",
       "kind": "value",
-      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+      "value": ["Inbox", "Draft", "Sent"]
     },
     {
       "key": "mountedLabelCenters",
       "kind": "geometry",
       "value": [
-        [114.833333, 836.0],
-        [115.5, 836.0],
-        [201.0, 836.0],
-        [286.666667, 836.0]
+        [115.166667, 836.0],
+        [200.833333, 836.0],
+        [287.0, 836.0]
       ]
     },
     {
@@ -59,16 +58,15 @@
     {
       "key": "tap0Labels",
       "kind": "value",
-      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+      "value": ["Inbox", "Draft", "Sent"]
     },
     {
       "key": "tap0LabelCenters",
       "kind": "geometry",
       "value": [
-        [114.833333, 836.0],
-        [115.5, 836.0],
-        [201.0, 836.0],
-        [286.666667, 836.0]
+        [115.166667, 836.0],
+        [200.833333, 836.0],
+        [287.0, 836.0]
       ]
     },
     {
@@ -109,16 +107,15 @@
     {
       "key": "tap1Labels",
       "kind": "value",
-      "value": ["Inbox", "Inbox", "Draft", "Sent"]
+      "value": ["Inbox", "Draft", "Sent"]
     },
     {
       "key": "tap1LabelCenters",
       "kind": "geometry",
       "value": [
-        [114.833333, 836.0],
-        [115.5, 836.0],
-        [201.0, 836.0],
-        [286.666667, 836.0]
+        [115.166667, 836.0],
+        [200.833333, 836.0],
+        [287.0, 836.0]
       ]
     },
     {
@@ -144,5 +141,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "efc8f0b8bcbc9eb02273364f402671ec225a3582ac3f39432e34cad7066b2831"
+  "source_sha256": "d208d2b68a5edd16e12cc5d732156d154adb7ac275b94e43704fc71831321f64"
 }

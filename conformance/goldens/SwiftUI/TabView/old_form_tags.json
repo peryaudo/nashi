@@ -23,8 +23,8 @@
       "key": "mountedLabelCenters",
       "kind": "geometry",
       "value": [
-        [158.166667, 836.0],
-        [244.333333, 836.0]
+        [158.083333, 836.0],
+        [244.25, 836.0]
       ]
     },
     {
@@ -50,8 +50,8 @@
       "key": "step0LabelCenters",
       "kind": "geometry",
       "value": [
-        [158.166667, 836.0],
-        [244.333333, 836.0]
+        [158.083333, 836.0],
+        [244.25, 836.0]
       ]
     },
     {
@@ -87,12 +87,48 @@
       "key": "tap0LabelCenters",
       "kind": "geometry",
       "value": [
-        [158.166667, 836.0],
-        [244.333333, 836.0]
+        [158.083333, 836.0],
+        [244.25, 836.0]
+      ]
+    },
+    {
+      "key": "insideMountedEvents",
+      "kind": "value",
+      "value": ["appear:one"]
+    },
+    {
+      "key": "insideMountedLabels",
+      "kind": "value",
+      "value": ["One", "Home"]
+    },
+    {
+      "key": "insideMountedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.083333, 836.0],
+        [244.083333, 836.0]
+      ]
+    },
+    {
+      "key": "insideSelectedEvents",
+      "kind": "value",
+      "value": ["appear:one", "appear:home", "disappear:one"]
+    },
+    {
+      "key": "insideSelectedLabels",
+      "kind": "value",
+      "value": ["One", "Home"]
+    },
+    {
+      "key": "insideSelectedLabelCenters",
+      "kind": "geometry",
+      "value": [
+        [158.083333, 836.0],
+        [244.083333, 836.0]
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "703ec9df8bc97e0ad2cf9026944e485f1598d9d347f57ad178db53d8721afb2d"
+  "source_sha256": "332db21f1a873b17e84d8d47e8bbc1947be892263a59f264bba47398c393642c"
 }
