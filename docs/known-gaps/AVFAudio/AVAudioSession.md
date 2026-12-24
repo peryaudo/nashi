@@ -54,3 +54,31 @@ setting, each in a process of its own.
 | `set_mode_alone` | 262144, 262145, 262145 | 0, 1, 1 |
 | `options_accepted_output_categories` | each options value with 262144 added | the value without it |
 | `output_override` | 262144 after the speaker override | 0 |
+
+## Disputed probe findings, open
+
+### Disputed probe finding 595efdc5fae3a50c
+
+What sets or clears bit 262144 of `AVAudioSession.categoryOptions` is unverified.
+
+- The oracle records: in `a_fresh_route`, in a session never activated, the bit is clear after `setCategory` with a
+  non-default mode and no options or with options, `setMode` to a non-default mode, `overrideOutputAudioPort(.speaker)`,
+  `setCategory(.multiRoute)`, a long-form policy, and each return to `soloAmbient` with no options. The seven probes in
+  the table above record it set.
+- The target gives: the options asked for, without the bit, after every one of those calls.
+- A recording that could settle it: `categoryOptions` after each of those calls, `setActive(true)`, deactivation and a
+  `farFieldInput` request, each alone in a fresh process, and again after returning to `soloAmbient` with no options.
+
+### Disputed probe finding 58fa178b0c2adc45
+
+`AVAudioSession.sampleRate` and `ioBufferDuration` are unverified for preferred values no golden shows, such as 12000,
+16000 or 24000 Hz, and further preferred buffer durations.
+
+- The oracle records (`preferred_rate_and_buffer`): requests of 8000, 11025, 22050, 32000, 44100, 48000 and 96000 are
+  granted as asked, 44000 gets 32000 and 88200 gets 48000; the buffer is 480 frames until a duration is set, then a power
+  of two of frames from 32 to 4096, which a later rate keeps.
+- The target gives: those values, and for any other request the highest usual hardware rate at or below it, so 12000,
+  16000 and 24000 are granted as asked (with no duration set, buffers of 0.04, 0.03 and 0.02 s). A further duration gets
+  the largest such power of two of frames it holds.
+- A recording that could settle it: `sampleRate` and `ioBufferDuration` after 12000, 16000 and 24000 each set alone, and
+  after further preferred durations, each before and after a new preferred rate.
