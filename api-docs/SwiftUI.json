@@ -24068,7 +24068,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/init(_:bundle:)",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "Image.renderingMode(_:)",
@@ -24086,7 +24086,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/renderingmode(_:)",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "Image.interpolation(_:)",
@@ -24104,7 +24104,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/interpolation(_:)",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "Image.TemplateRenderingMode",
@@ -24122,7 +24122,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode",
       "area": "SwiftUI/Image",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members",
       "membersTranscribed": true
     },
     {
@@ -24141,7 +24141,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_conformances_Image_TemplateRenderingMode"
     },
     {
       "name": "Image.TemplateRenderingMode:Hashable",
@@ -24159,7 +24159,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_conformances_Image_TemplateRenderingMode"
     },
     {
       "name": "Image.TemplateRenderingMode:Sendable",
@@ -24177,7 +24177,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_conformances_Image_TemplateRenderingMode"
     },
     {
       "name": "Image.TemplateRenderingMode:SendableMetatype",
@@ -24195,7 +24195,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_conformances_Image_TemplateRenderingMode"
     },
     {
       "name": "Image.TemplateRenderingMode.template",
@@ -24213,7 +24213,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode/template",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "Image.TemplateRenderingMode.original",
@@ -24231,7 +24231,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/templaterenderingmode/original",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "Image.Interpolation",
@@ -24249,7 +24249,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/interpolation",
       "area": "SwiftUI/Image",
-      "compileProbe": null,
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members",
       "membersTranscribed": true
     },
     {
@@ -24268,7 +24268,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/interpolation",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_conformances_Image_Interpolation"
     },
     {
       "name": "Image.Interpolation:Hashable",
@@ -24286,7 +24286,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/interpolation",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_conformances_Image_Interpolation"
     },
     {
       "name": "Image.Interpolation:Sendable",
@@ -24304,7 +24304,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/interpolation",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_conformances_Image_Interpolation"
     },
     {
       "name": "Image.Interpolation:SendableMetatype",
@@ -24322,7 +24322,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/interpolation",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_conformances_Image_Interpolation"
     },
     {
       "name": "Image.Interpolation.none",
@@ -24340,7 +24340,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/interpolation/none",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "Image.Interpolation.low",
@@ -24358,7 +24358,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/interpolation/low",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "Image.Interpolation.medium",
@@ -24376,7 +24376,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/interpolation/medium",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "Image.Interpolation.high",
@@ -24394,7 +24394,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/interpolation/high",
       "area": "SwiftUI/Image",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "View.scaledToFit()",
@@ -24412,7 +24412,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/scaledtofit()",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "View.scaledToFill()",
@@ -24430,7 +24430,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/scaledtofill()",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     },
     {
       "name": "View.aspectRatio(_:contentMode:)",
@@ -24448,7 +24448,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/aspectratio(_:contentmode:)-771ow",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/AssetImages/compile_asset_image_members"
     }
   ]
 }

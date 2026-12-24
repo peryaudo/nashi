@@ -1,0 +1,134 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import CoreGraphics
+import SwiftUI
+import ProbeKit
+
+private struct Frames: PreferenceKey {
+    static let defaultValue: [String: [Double]] = [:]
+    static func reduce(value: inout [String: [Double]], nextValue: () -> [String: [Double]]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, new in new })
+    }
+}
+
+@MainActor
+private final class Journal {
+    var frames: [String: [Double]] = [:]
+    var counts: [String: Int] = [:]
+    var advance: (() -> Void)?
+}
+
+private extension View {
+    func measured(_ name: String) -> some View {
+        background(alignment: .center) {
+            GeometryReader { proxy in
+                let rect = proxy.frame(in: .global)
+                Color.clear.preference(key: Frames.self, value: [name: [
+                    Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)
+                ]])
+            }
+        }
+    }
+}
+
+@MainActor
+private func capturePixels(_ r: Recorder, _ label: String, _ view: UIView,
+                           cells: [String], frames: [String: [Double]], points: [(Double, Double)]) {
+    let scale = 3
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = CGFloat(scale)
+    format.opaque = false
+    format.preferredRange = .standard
+    let size = view.bounds.size
+    let output = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+        view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
+    }
+    let width = Int(size.width) * scale
+    let height = Int(size.height) * scale
+    guard let cg = output.cgImage,
+          let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                  bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+          let data = context.data else {
+        r.record(label + "PixelsAvailable", false)
+        return
+    }
+    context.setBlendMode(.copy)
+    context.draw(cg, in: CGRect(x: 0, y: 0, width: width, height: height))
+    let bytes = data.assumingMemoryBound(to: UInt8.self)
+    for name in cells {
+        guard let frame = frames[name] else {
+            r.record(label + "Missing_" + name, true)
+            continue
+        }
+        let values = points.map { fx, fy -> [Double] in
+            let x = Int(((frame[0] + fx * frame[2]) * Double(scale)).rounded(.down))
+            let y = Int(((frame[1] + fy * frame[3]) * Double(scale)).rounded(.down))
+            guard x >= 0, x < width, y >= 0, y < height else { return [] }
+            let offset = y * context.bytesPerRow + x * 4
+            return (0..<4).map { Double(bytes[offset + $0]) / 255 }
+        }
+        r.record(label + "Samples_" + name, values, as: .sample)
+    }
+    withExtendedLifetime(context) {}
+}
+
+@MainActor
+private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journal(),
+                              cells: [String] = [], points: [(Double, Double)] = [], steps: Int = 0,
+                              dark: Bool = false, fit: CGSize? = nil) {
+    let host = UIHostingController(rootView: root
+        .environment(\.locale, Locale(identifier: "en_US"))
+        .onPreferenceChange(Frames.self) { journal.frames = $0 })
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    window.overrideUserInterfaceStyle = dark ? .dark : .light
+    defer {
+        window.isHidden = true
+        window.rootViewController = nil
+        journal.advance = nil
+    }
+    window.rootViewController = host
+    window.makeKeyAndVisible()
+    for step in 0...steps {
+        if step > 0 { journal.advance?() }
+        window.layoutIfNeeded()
+        ProbeRunLoop.run(for: 0.05)
+        window.layoutIfNeeded()
+        let label = "step" + String(step)
+        r.record(label + "Frames", journal.frames, as: .geometry)
+        if !journal.counts.isEmpty { r.record(label + "Counts", journal.counts) }
+        if !cells.isEmpty {
+            capturePixels(r, label, host.view, cells: cells, frames: journal.frames, points: points)
+        }
+    }
+    if let fit {
+        let size = host.sizeThatFits(in: fit)
+        r.record("fit", [Double(size.width), Double(size.height)], as: .geometry)
+    }
+}
+
+@MainActor
+func probe_SwiftUI_AssetImages_interpolation_downscale(_ r: Recorder) {
+    var bytes = [UInt8]()
+    for y in 0..<60 {
+        for x in 0..<60 {
+            bytes += [UInt8((x * 37 + y * 11) % 256), x % 4 < 2 ? 255 : 0, UInt8((y * 29) % 256), 255]
+        }
+    }
+    let cg = CGImage(width: 60, height: 60, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: 240,
+                     space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                     bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                     provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil,
+                     shouldInterpolate: true, intent: .defaultIntent)!
+    let image = Image(uiImage: UIImage(cgImage: cg, scale: 1, orientation: .up))
+    let root = VStack(spacing: 10) {
+        image.resizable().frame(width: 7, height: 7).measured("bare")
+        image.interpolation(.none).resizable().frame(width: 7, height: 7).measured("none")
+        image.interpolation(.low).resizable().frame(width: 7, height: 7).measured("low")
+        image.interpolation(.medium).resizable().frame(width: 7, height: 7).measured("medium")
+        image.interpolation(.high).resizable().frame(width: 7, height: 7).measured("high")
+    }
+    observe(r, root, cells: ["bare", "none", "low", "medium", "high"],
+            points: [(0.2, 0.2), (0.5, 0.2), (0.8, 0.2), (0.2, 0.5), (0.5, 0.5), (0.8, 0.8)])
+}
