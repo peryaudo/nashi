@@ -80,7 +80,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journ
                               dark: Bool = false, fit: CGSize? = nil) {
     let host = UIHostingController(rootView: root
         .environment(\.locale, Locale(identifier: "en_US"))
-        .onPreferenceChange(Frames.self) { journal.frames = $0 })
+        .onPreferenceChange(Frames.self) { journal.frames.merge($0, uniquingKeysWith: { _, new in new }) })
     let window = UIWindow(frame: UIScreen.main.bounds)
     window.overrideUserInterfaceStyle = dark ? .dark : .light
     defer {
@@ -127,27 +127,26 @@ private func bitmap(_ width: Int, _ height: Int, scale: CGFloat = 1,
     return UIImage(cgImage: cg, scale: scale, orientation: .up)
 }
 
-// A bundle that is a new directory holding the given PNG files.
-@MainActor
-private func folder(_ tag: String, _ files: [String: UIImage]) -> Bundle {
-    let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("nashi-" + tag, isDirectory: true)
-    try? FileManager.default.removeItem(at: url)
-    try! FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-    for (name, image) in files {
-        try! image.pngData()!.write(to: url.appendingPathComponent(name))
-    }
-    return Bundle(url: url)!
-}
-
 @MainActor
 func probe_SwiftUI_AssetImages_named_template_and_original(_ r: Recorder) {
-    let ink = Color(UIColor(red: 0.6, green: 0.1, blue: 0.7, alpha: 1))
-    let bundle = folder("named_template_and_original", ["glyph.png": bitmap(36, 36)])
-    let glyph = Image("glyph", bundle: bundle)
-    let root = VStack(spacing: 10) {
-        glyph.renderingMode(.template).measured("template")
-        glyph.renderingMode(.original).measured("original")
-        glyph.measured("bare")
-    }.foregroundStyle(ink)
-    observe(r, root, cells: ["template", "original", "bare"], points: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)])
+    let tint = Color(UIColor(red: 0.9, green: 0.5, blue: 0.1, alpha: 1))
+    // No explicit mode: does a control's label draw the pixels, or a template of them?
+    let automatic = Image(uiImage: bitmap(40, 40)).resizable()
+    let original = Image(uiImage: bitmap(40, 40).withRenderingMode(.alwaysOriginal)).resizable()
+    let journal = Journal()
+    let root = NavigationStack {
+        VStack(spacing: 10) {
+            automatic.frame(width: 60, height: 60).measured("outside")
+            Button(action: {}) { automatic.frame(width: 60, height: 60) }.measured("button")
+            Button(action: {}) { automatic.renderingMode(nil).frame(width: 60, height: 60) }.measured("buttonNil")
+            Button(action: {}) { original.frame(width: 60, height: 60) }.measured("buttonAlwaysOriginal")
+            NavigationLink(value: 1) { automatic.frame(width: 60, height: 60) }.measured("link")
+            NavigationLink(value: 2) { original.frame(width: 60, height: 60) }.measured("linkAlwaysOriginal")
+        }
+        .navigationDestination(for: Int.self) { _ in EmptyView() }
+        .onPreferenceChange(Frames.self) { journal.frames.merge($0, uniquingKeysWith: { _, new in new }) }
+    }.tint(tint)
+    observe(r, root, journal: journal,
+            cells: ["outside", "button", "buttonNil", "buttonAlwaysOriginal", "link", "linkAlwaysOriginal"],
+            points: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)])
 }

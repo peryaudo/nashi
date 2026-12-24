@@ -165,6 +165,12 @@ scale 3:
   intent and no intent draw as they are, the original one in the foreground style under `.template`.
 - A12: a template's color reads as through half floats (0.1 as 25 of 255, 0.7 as 179).
 
+### Controls
+
+- A19. An image with no explicit mode (an automatic `UIImage`, and after `renderingMode(nil)`) in the label of a
+  `Button` or a `NavigationLink`: its own pixels, or a template in the tint; and the same for an `alwaysOriginal`
+  `UIImage` (`named_template_and_original`, whose name is from an earlier form).
+
 ### Lookup by name
 
 - A1. Whether `Image(name)` finds what `UIImage(named:)` finds ([UIImage](../UIKit/UIImage.md) records that side only):
@@ -214,6 +220,9 @@ scale 3:
 
 ## Not probed
 
+- A catalog set with no intent or the original intent in the label of a control: the probes' host has no catalog, and
+  the app has no control. Lines of an app that draws `Tile` and `Kept` in a `Button` and a `NavigationLink` would
+  settle it. A19 asks the same of an automatic `UIImage`, which is not known to answer for a set.
 - A3's scale: no found image can be made by name in the probes' host, and `EnvironmentValues.displayScale` is not
   declared. A catalog set drawn under a changed `displayScale` in an app would settle it.
 - `interpolation(.none)` with cap insets or tiling, which traps on the target; `resizable(capInsets:)` with `.high`,
