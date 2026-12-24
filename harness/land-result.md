@@ -19,7 +19,7 @@ backlog line.
 
 When main has gained commits since the tip that passed `make check`, and
 both these commits and the item change a file the build reads (the list is
-`BUILD_READS` in `harness/land`), the landing stands in line behind the
+`BUILD_READS` in `harness/built_main.py`), the landing stands in line behind the
 lock `.git/nashi-land.lock`, rebases, and builds the new tip in the item
 worktree with `tools/build --build-tests` before the fast-forward (ADR-0340).
 The line lock is held from that rebase to the end of the command, the item
@@ -32,6 +32,11 @@ the seconds of all its builds; other landings have neither field. A failed
 build is `check-failed`, with an `output` file of the form of `make check`
 for the one command `tools/build --build-tests`. An exit status of the
 build other than 0 and 3 is `error`.
+
+A merged landing records main's new commit among the
+[built commits of main](failure-origin.md#built-commits-of-main) when its
+build is the one the landing saw succeed. `built_record` is a diagnostic
+about that record; it does not change the status.
 
 For `dirty`, `paths` is a nonempty array of distinct worktree-relative
 paths. It includes staged and unstaged changes, both sides of moves and

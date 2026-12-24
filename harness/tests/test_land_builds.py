@@ -26,7 +26,7 @@ BUILD = "tools/build --build-tests"
 COPIED = [".claude/hooks/pretool.py", "harness/land", "harness/item", "harness/commit-main", "harness/env.sh",
           "harness/checkout_env.py", "harness/check-signature", "harness/check_details.py", "harness/holdout_names.py",
           "harness/failure-origin", "harness/check_worker.py", "harness/flaky_tests.py",
-          "harness/flaky_observations.py", "harness/origin_worktrees.py", "tools/check", "toolchain/SWIFT_VERSION"]
+          "harness/flaky_observations.py", "harness/origin_worktrees.py", "harness/built_main.py", "tools/check", "toolchain/SWIFT_VERSION"]
 HOOK = '''root=$(cd "$(git rev-parse --git-common-dir)/.." && pwd)
 slug=$(basename "$(git rev-parse --show-toplevel)")
 hook="$root/.git/during-%s-$slug"
@@ -43,10 +43,16 @@ if [ -f "$root/.git/pause-$slug" ]; then
 fi
 if [ -f "$root/.git/status-$slug" ]; then exit "$(cat "$root/.git/status-$slug")"; fi
 [ ! -e .build/nashi-target/stage ] || { echo "stale stage"; exit 3; }
-swiftc -typecheck Sources/*.swift || { echo "tools/build: build failed"; exit 3; }
+mkdir -p .build/logs
+log="$PWD/.build/logs/1.log"
+if swiftc -typecheck Sources/*.swift > "$log" 2>&1; then exit 0; fi
+cat "$log"
+echo "tools/build: build failed (1 errors, 0 warnings; log $log)"
+exit 3
 ''',
     "harness/limited": '#!/bin/sh\nexec "$@"\n',
     "harness/push-main": "#!/bin/sh\nexit 0\n",
+    "tools/claudemd-check": "#!/bin/sh\necho 'missing notice'; exit 1\n",
     ".gitignore": ".build/\n.worktrees/\nharness/state/\n__pycache__/\n",
     "BACKLOG.md": "- [ ] fix Demo/First -- one\n- [ ] fix Demo/Second -- two\n",
     "Sources/base.swift": "func base() {}\n",
@@ -55,7 +61,7 @@ swiftc -typecheck Sources/*.swift || { echo "tools/build: build failed"; exit 3;
 }
 
 
-class LandBuildsTests(unittest.TestCase):
+class LandBuilds(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -122,6 +128,16 @@ class LandBuildsTests(unittest.TestCase):
         self.assertIn("Sources/first.swift", self.on_main())
         return report
 
+    def head(self, revision):
+        return self.git("rev-parse", revision).strip()
+
+    def origin(self, name):
+        done = subprocess.run(["harness/failure-origin", "Demo/" + name], cwd=self.root, env=self.env,
+                              check=True, capture_output=True, text=True, timeout=HANG_LIMIT)
+        return json.loads(done.stdout)
+
+
+class LandBuildsTests(LandBuilds):
     def test_second_of_two_items_with_the_same_declaration_fails_as_its_own_build_failure(self):
         report = self.lands_first_during_the_check_of_second("func greet() {}\n", "func greet() {}\n")
         self.assertEqual(report["status"], "check-failed", report)
@@ -139,11 +155,12 @@ class LandBuildsTests(unittest.TestCase):
         self.assertEqual([unit[0] for unit in units], [BUILD])
         self.assertIn("error: invalid redeclaration of 'greet()'", units[0][1])
 
-        origin = subprocess.run(["harness/failure-origin", "Demo/Second"], cwd=self.root, env=self.env,
-                                check=True, capture_output=True, text=True, timeout=HANG_LIMIT)
-        answer = json.loads(origin.stdout)
+        answer = self.origin("Second")
         self.assertNotIn("unavailable", answer)
         self.assertEqual((answer["item"], answer["main"], answer["varying"]), (units, [], []))
+        # First's landing recorded the main it made, so the build over it is not replayed.
+        self.assertEqual(answer["without_replay"], {"command": BUILD, "commit": self.head("main")})
+        self.assertEqual(self.builds(), ["Demo_Second"])
 
     def test_two_items_that_do_not_clash_both_land_and_the_second_builds(self):
         self.item("First", "Sources/first.swift", "func first() {}\n")
@@ -262,6 +279,183 @@ class LandBuildsTests(unittest.TestCase):
         # The build of the killed landing still runs: the lock did not pass to it.
         os.kill(int(paused.read_text()), 0)
         self.assertNotIn("Sources/first.swift", self.on_main())
+
+
+ERROR = "Sources/second.swift:1:6: error: invalid redeclaration of 'greet()'"
+LINT = "tools/claudemd-check"
+
+
+class OriginWithoutReplayTests(LandBuilds):
+    """failure-origin.md, "A build that is not replayed" and "Built commits of main"."""
+
+    def setUp(self):
+        super().setUp()
+        self.item("First", "Sources/first.swift", "func greet() {}\n")
+        self.assertEqual(self.land("First")["status"], "merged")
+        self.landed = self.head("main")
+        self.item("Second", "Sources/second.swift", "func greet() {}\n")
+        self.wt = self.root / ".worktrees/Demo_Second"
+
+    def record(self):
+        return self.root / "harness/state/built-main.json"
+
+    def recorded(self):
+        return json.loads(self.record().read_text())["commits"]
+
+    def report(self, lines=(ERROR,), status=3, log="", lint=False, summary=True, beside=None):
+        path = self.wt / ".build/logs/1.log"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join([*lines, log]) + "\n")
+        for suffix, text in (beside or {}).items():
+            path.with_name(path.name + suffix).write_text(text + "\n")
+        body = list(lines)
+        if summary:
+            body.append(f"tools/build: build failed (1 errors, 0 warnings; log {path})")
+        failed = [(BUILD, status, body)] + ([(LINT, 1, ["missing notice"])] if lint else [])
+        text = "".join(f"$ {command}\n" + "".join(line + "\n" for line in said)
+                       + f"make check: FAILED (status {code}): {command}\n" for command, code, said in failed)
+        (self.wt / ".build/check.out").write_text(
+            text + "make check: FAILED: " + "; ".join(command for command, _, _ in failed) + "\n")
+
+    def answered_without_replay(self, base=None):
+        before = self.builds()
+        answer = self.origin("Second")
+        self.assertEqual(answer.get("without_replay"), {"command": BUILD, "commit": base or self.landed}, answer)
+        self.assertEqual([unit[0] for unit in answer["item"]], [BUILD])
+        self.assertEqual((answer["main"], answer["varying"]), ([], []))
+        self.assertNotIn("unavailable", answer)
+        self.assertEqual(self.builds(), before)
+        return answer
+
+    def replayed(self):
+        before = len(self.builds())
+        answer = self.origin("Second")
+        self.assertNotIn("without_replay", answer)
+        # The item's tree and main's each built.
+        self.assertIn("Demo_Second", self.builds()[before:])
+        self.assertIn("main", self.builds()[before:])
+        return answer
+
+    def test_a_compiler_or_linker_error_over_a_recorded_base_is_the_items(self):
+        self.assertEqual(self.recorded(), [self.landed])
+        for lines in ((ERROR,), ("\x1b[1m/a/b.c:3:1: fatal error: unknown type\x1b[0m",),
+                      ("x.c:(.text+0x1a): undefined reference to `f'",),
+                      ("/usr/bin/ld: a.o: multiple definition of `f'; b.o: first defined here",),
+                      ("ld.lld: error: undefined symbol: f", ">>> referenced by a.c")):
+            with self.subTest(lines=lines):
+                self.report(lines)
+                self.answered_without_replay()
+
+    def test_a_commit_that_changes_nothing_the_build_reads_counts_as_recorded(self):
+        self.write("docs/note.md", "note\n")
+        self.git("add", "--", "docs/note.md")
+        self.git("commit", "-qm", "note")
+        self.git("rebase", "-q", "main", where=self.wt)
+        self.report()
+        self.answered_without_replay(self.head("main"))
+        self.write("Sources/other.swift", "func other() {}\n")
+        self.git("add", "--", "Sources/other.swift")
+        self.git("commit", "-qm", "code nobody built")
+        self.git("rebase", "-q", "main", where=self.wt)
+        self.report()
+        self.replayed()
+
+    def test_a_base_with_a_broken_build_that_nobody_recorded_is_replayed(self):
+        self.write("Sources/broken.swift", "func broken( {}\n")
+        self.git("add", "--", "Sources/broken.swift")
+        self.git("commit", "-qm", "broken")
+        self.git("rebase", "-q", "main", where=self.wt)
+        self.report()
+        answer = self.replayed()
+        self.assertEqual(answer["unavailable"], "main build failed")
+
+    def test_a_build_the_machine_failed_is_replayed(self):
+        for said in ("error: compile command failed due to signal 9 (use -v to see invocation)",
+                     "tools/build: error: the module A was not built for t: the compiler ended with status -11",
+                     "tools/build: error: Sources/x ended with status 137",
+                     "harness/limited: the memory limit of 5 bytes was reached and the kernel killed 1 of them",
+                     "LLVM ERROR: out of memory", "error: No space left on device",
+                     "build-frameworks: line 3: clang: command not found", "/usr/bin/ld: cannot find -lpng",
+                     "tools/build: error: swift: No such file or directory"):
+            # In the report itself, and only in the log, whose middle the report leaves out.
+            for where in (dict(lines=(ERROR, said)), dict(log=said), dict(beside={".package": said})):
+                with self.subTest(said=said, where=list(where)):
+                    self.report(**where)
+                    self.replayed()
+
+    def test_a_source_excerpt_that_quotes_a_failure_is_not_one(self):
+        self.report(log='12 |     fatalError("out of memory")')
+        self.answered_without_replay()
+
+    def test_an_output_without_a_finished_build_or_an_error_at_a_file_is_replayed(self):
+        cut = "make check: ... earlier output omitted ..."
+        for case, report in (("no error at a file", dict(lines=("<unknown>:0: error: no input", "error: Build failed"))),
+                             ("cut before the first error", dict(lines=(cut, ERROR))),
+                             ("did not run to its end", dict(summary=False)),
+                             ("another status", dict(status=1))):
+            with self.subTest(case):
+                self.report(**report)
+                self.replayed()
+        self.report(lines=(ERROR, cut, "tail"))
+        self.answered_without_replay()
+        (self.wt / ".build/logs/1.log").unlink()
+        self.replayed()
+
+    def test_the_other_failed_commands_of_the_landing_are_replayed(self):
+        self.report(lint=True)
+        before = self.builds()
+        answer = self.origin("Second")
+        self.assertEqual(answer["without_replay"]["commit"], self.landed)
+        self.assertEqual([unit[0] for unit in answer["item"]], [BUILD])
+        self.assertEqual(answer["main"], [[LINT, "missing notice"]])
+        self.assertEqual(self.builds()[len(before):], ["main"])
+
+    def test_a_missing_or_malformed_record_means_a_replay(self):
+        self.report()
+        for case, text in (("missing", None), ("not JSON", "{"), ("another version", '{"version":2,"commits":[]}'),
+                           ("a repeated key", '{"version":1,"version":1,"commits":[]}'),
+                           ("a repeated commit", json.dumps(dict(version=1, commits=[self.landed] * 2))),
+                           ("an unknown commit", json.dumps(dict(version=1, commits=["0" * 40]))),
+                           ("a directory", ...)):
+            with self.subTest(case):
+                self.record().unlink()
+                if text is ...:
+                    self.record().mkdir()
+                elif text is not None:
+                    self.record().write_text(text)
+                answer = self.replayed()
+                self.assertEqual("record_error" in answer, text is not None, answer)
+                if text is ...:
+                    self.record().rmdir()
+                self.record().write_text("")
+
+    def test_a_landing_that_built_the_rebased_tip_records_it(self):
+        self.item("Third", "Sources/third.swift", "func third() {}\n")
+        self.during("check", "Third", self.writes("Sources/other.swift"))
+        self.assertEqual(self.land("Third")["status"], "merged")
+        self.assertEqual(self.builds(), ["Demo_Third"])
+        self.assertEqual(self.recorded(), [self.landed, self.head("main")])
+
+    def test_a_main_whose_build_nobody_saw_is_not_recorded(self):
+        self.item("Third", "docs/note.md", "note\n")
+        self.during("check", "Third", self.writes("Sources/other.swift"))
+        self.assertEqual(self.land("Third")["status"], "merged")
+        self.assertEqual(self.recorded(), [self.landed])
+
+    def test_a_malformed_record_is_started_anew_with_a_diagnostic(self):
+        self.record().write_text("{")
+        self.item("Third", "Sources/third.swift", "func third() {}\n")
+        report = self.land("Third")
+        self.assertEqual(report["status"], "merged", report)
+        self.assertIn("started anew", report["built_record"])
+        self.assertEqual(self.recorded(), [self.head("main")])
+
+    def test_the_record_holds_the_last_two_hundred_commits(self):
+        names = [f"{number:040x}" for number in range(200)]
+        self.record().write_text(json.dumps(dict(version=1, commits=names)))
+        self.item("Third", "Sources/third.swift", "func third() {}\n")
+        self.assertEqual(self.land("Third")["status"], "merged")
+        self.assertEqual(self.recorded(), [*names[1:], self.head("main")])
 
 
 if __name__ == "__main__":

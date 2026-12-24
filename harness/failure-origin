@@ -10,7 +10,9 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from check_details import (AREA, CHECK_SUITES, CUT, HOLDOUT_RATCHET, PYTHON_ID, PYTHON_RUNNER,
+import built_main
+from built_main import BUILD
+from check_details import (AREA, CHECK_SUITES, CUT, ESCAPES, HOLDOUT_RATCHET, PYTHON_ID, PYTHON_RUNNER,
                            REDACTED_PROBE, details)
 from check_worker import CHANGED_PROBES, Unavailable, unique_fields, worker
 from flaky_observations import append as record, landing_rows, regular as regular_stream
@@ -23,6 +25,27 @@ MEMORY = Path("harness/state/failure-origin")
 PUBLIC_RATCHET = re.compile(rf"RATCHET (({AREA})/[A-Za-z0-9_]+) is listed in PASSING\.txt and is now ")
 # Lines of `tools/conform --changed` whose failure belongs to no single area.
 NO_AREA = (CUT, "OVERFIT ", "FAIL regression ", "Traceback ", "conform: no probes match the filter ")
+# The last line of a tools/build that ran to its end and failed, with its log.
+BUILD_FAILED = re.compile(r"tools/build: build failed \(\d+ errors, \d+ warnings; log (.+)\)")
+# An error of the Swift or C compiler at a line of a file, or of the linker at a file.
+COMPILER_ERROR = re.compile(r"(?![<\s])[^:]+:\d+:\d+: (?:fatal )?error: ")
+LINKER_ERROR = re.compile(r"(?![<\s])[^:]+:.*(?:undefined reference to|multiple definition of) ")
+# lld names the file on a line of its own below the error.
+LLD_ERROR = re.compile(r"\S*ld(?:\.lld)?: error: (?:undefined|duplicate) symbol: ")
+LLD_FILE = re.compile(r">>> (?:referenced by|defined at|defined in) ")
+# A line of a source excerpt, which quotes whatever the source says.
+EXCERPT = re.compile(r"\s*\d*\s*\|")
+# What a build says when the machine failed it, not its sources: a signal, the memory limit, a full
+# disk or a missing tool or library.
+MACHINE_FAILURE = re.compile(
+    r"due to signal|by signal \d|received signal|Stack dump:|Segmentation fault|Killed signal|(?:^|: )Killed\b"
+    r"|ended with status (?:-\d|12[6-9]\b|1[3-9]\d\b|2\d\d\b)"
+    r"|the memory limit of \d+ bytes was reached|Cannot allocate memory|out of memory|memory exhausted|bad_alloc"
+    r"|No space left on device|Disk quota exceeded|IO failure on output stream"
+    r"|command not found|(?:^|: )\d+: [\w.+-]+: not found$|cannot be run \(|unable to execute command"
+    r"|unable to find utility|invalid linker name|cannot find -l|unable to find library"
+    r"|not found in the pkg-config search path|pkg-config .*ended with status|\[Errno \d+\]"
+    r"|^(?:/usr/bin/env|sh|bash|make|tools/build: error)\b.*No such file or directory")
 
 
 def git(*args):
@@ -70,6 +93,37 @@ def narrow_areas(command, lines, report):
     if not names or not names <= named.keys():
         return None
     return sorted({named[name] for name in names})
+
+
+def names_compiler_error(report, wt):
+    """Whether the report's build ran to its end and failed on an error at a file (failure-origin.md,
+    "A build that is not replayed")."""
+    end = f"make check: FAILED (status 3): {BUILD}"
+    if "$ " + BUILD not in report or end not in report:
+        return False
+    block = [ESCAPES.sub("", line) for line in report[report.index("$ " + BUILD) + 1:report.index(end)]]
+    first = next((index for index, line in enumerate(block)
+                  if COMPILER_ERROR.match(line) or LINKER_ERROR.match(line)
+                  or LLD_ERROR.match(line) and any(map(LLD_FILE.match, block[index + 1:index + 4]))), None)
+    cut = next((index for index, line in enumerate(block) if line.startswith(CUT)), len(block))
+    logs = [match[1] for match in map(BUILD_FAILED.fullmatch, block) if match]
+    if first is None or cut < first or not logs:
+        return False
+    # The report holds only the errors and the log's tail: the machine's failure can be anywhere in the log.
+    log = Path(logs[-1])
+    if os.path.realpath(log.parent) != os.path.realpath(wt / ".build/logs"):
+        return False
+    said = list(block)
+    for suffix in ("", ".progress", ".package", ".package.progress"):
+        try:
+            with regular_stream(log.with_name(log.name + suffix), os.O_RDONLY, "rb") as stream:
+                said += ESCAPES.sub("", stream.read().decode("utf-8", errors="replace")).split("\n")
+        except FileNotFoundError:
+            if not suffix:
+                return False
+        except (OSError, ValueError):
+            return False
+    return not any(MACHINE_FAILURE.search(line) for line in said if not EXCERPT.match(line))
 
 
 def read_record(slug):
@@ -190,6 +244,30 @@ def classify(item):
 
     original = signature["failure_units"](commands, False, held)
     originally_named = {held.safe(command) for command, lines in commands.items() if details(command, lines, False)}
+    # A build that failed on the compiler's error over a main that is known to build is the item's.
+    skipped, unreplayed, built_error = set(), None, None
+    if BUILD in commands and names_compiler_error(text, wt):
+        base = git("merge-base", "refs/heads/main", "HEAD").decode().strip()
+        try:
+            known = built_main.recorded(ROOT, wt, base)
+        except (OSError, ValueError, RecursionError, subprocess.CalledProcessError) as error:
+            known, built_error = False, "built commits of main: " + str(error)
+        if known:
+            skipped = {unit for unit in original if unit[0] == BUILD}
+            original -= skipped
+            originally_named.discard(BUILD)
+            unreplayed = dict(command=BUILD, commit=base)
+            commands = {command: lines for command, lines in commands.items() if command != BUILD}
+
+    def answered(answer):
+        answer["item"] = sorted(set(answer["item"]) | skipped)
+        if unreplayed:
+            answer["without_replay"] = unreplayed
+        if built_error:
+            diagnostic = "diagnostic redacted" if held.named(built_error) else built_error
+            answer["record_error"] = "; ".join(filter(None, (answer.get("record_error"), diagnostic)))
+        return answer
+
     previous, memory_error = [], None
     try:
         previous = recall(slug, landing_time)
@@ -237,20 +315,22 @@ def classify(item):
                 | {unit for unit in original if unit[0] in named and unit[0] not in originally_named})
 
     try:
-        status, item_results = worker(wt, "item", requests)
-        if status == "unknown-command":
-            fail("unknown check command")
-        if status != "results":
-            raise Unavailable(replay_reason(status, item_results, "item"))
-        with main_tree("refs/heads/main") as main:
-            main_tip = git("-C", str(main), "rev-parse", "HEAD").decode().strip()
-            status, main_results = worker(main, "main", requests)
+        branch, baseline, main_tip = set(), set(), None
+        if requests:
+            status, item_results = worker(wt, "item", requests)
+            if status == "unknown-command":
+                fail("unknown check command")
             if status != "results":
-                raise Unavailable(replay_reason(status, main_results, "main"))
-        branch, baseline = units(item_results), units(main_results)
+                raise Unavailable(replay_reason(status, item_results, "item"))
+            with main_tree("refs/heads/main") as main:
+                main_tip = git("-C", str(main), "rev-parse", "HEAD").decode().strip()
+                status, main_results = worker(main, "main", requests)
+                if status != "results":
+                    raise Unavailable(replay_reason(status, main_results, "main"))
+            branch, baseline = units(item_results), units(main_results)
     except (OSError, subprocess.CalledProcessError, Unavailable) as error:
         reason = str(error) if isinstance(error, Unavailable) else "checkout or replay unavailable"
-        return dict(item=sorted(original), main=[], varying=[], unavailable=reason)
+        return answered(dict(item=sorted(original), main=[], varying=[], unavailable=reason))
 
     repeated = original & branch
     varying = sorted(original - branch)
@@ -281,7 +361,7 @@ def classify(item):
         if held.named(memory_error):
             memory_error = "diagnostic redacted"
         answer["record_error"] = "; ".join(filter(None, (answer.get("record_error"), "replay record: " + memory_error)))
-    return answer
+    return answered(answer)
 
 
 if __name__ == "__main__":

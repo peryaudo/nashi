@@ -15,7 +15,8 @@ of sensitive fields. Each array is sorted and may be empty.
 ```
 
 The command checks the item branch and recognizes the commands of
-`tools/check` before running them. Each failed command runs once (a probe run
+`tools/check` before running them. Each failed command (but a
+[build that is not replayed](#a-build-that-is-not-replayed)) runs once (a probe run
 [by its areas](#narrow-replay-of-a-probe-run)) in the
 item worktree without a rebase or repair, and once in a new detached
 worktree of `refs/heads/main`. Each replay loads and runs that checkout’s
@@ -38,6 +39,56 @@ starting, so cleanup preserves such directories until the owner exits.
 Abandoned directories are removed before removing their Git registrations,
 including locked registrations and partially deleted checkouts. The
 dispatcher also cleans abandoned checkouts when cancelling an item.
+
+## A build that is not replayed
+
+The units of a failed `tools/build --build-tests` go to `item` without a
+replay when all of these hold. They are the item's own, or come from its
+meeting with main, which it repairs as well.
+
+- The main commit the landing was based on, the merge base of the item's
+  `HEAD` and `refs/heads/main`, is [recorded](#built-commits-of-main).
+- The report's build ended with status 3, and its block holds the last
+  line of a `tools/build` that ran to its end, `tools/build: build failed
+  (<n> errors, <n> warnings; log <path>)`, with a log in the item
+  worktree's `.build/logs/`.
+- The block names an error of the Swift or C compiler at a file, line and
+  column, or of the linker at a file. If the report cut its output, the
+  cut comes after the first such line.
+- Neither the block nor that log, with the `.progress` and `.package`
+  files beside it, says that the machine failed the build: a signal (also
+  as an exit status), the memory limit, a full disk, or a missing tool or
+  library. Lines of source excerpts, which quote the source, do not count.
+
+The answer then has `"without_replay": {"command": "tools/build
+--build-tests", "commit": "<full id of the base>"}`. Every other failed
+command of the same landing is replayed as below; if there is none, no
+tree is checked out. In every other case the build is replayed too: a base
+that is not recorded, a record that is missing or malformed (the latter
+also gives `record_error`), or a build log that cannot be read.
+
+## Built commits of main
+
+`harness/land` records in the root checkout's
+`harness/state/built-main.json` each commit of main whose build it has
+seen succeed: the new main of a landing whose tip, in `make check` or in
+the build after a rebase ([landing](land-result.md)), was built from the
+same files the build reads (`BUILD_READS`). A
+commit after a recorded one, with no difference from it in those files,
+counts as recorded too, so commits of records, goldens or documents need
+no entry. The file is a regular UTF-8 file with one JSON object of exactly
+these fields, the last two hundred commits, oldest first, without repeats.
+
+```json
+{"version":1,"commits":["0123456789abcdef0123456789abcdef01234567"]}
+```
+
+`harness/land` writes it under the lock of `harness/commit-main` and
+replaces it at once. A landing that finds it malformed starts it anew,
+since every commit it adds was seen to build. It says so, or why it could
+not write, in the `built_record` field of its result; the landing stands.
+A record that names a commit the repository lacks is malformed to its
+reader.
 
 ## Narrow replay of a probe run
 

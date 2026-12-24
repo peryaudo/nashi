@@ -28,18 +28,13 @@ import tempfile
 import time
 
 sys.dont_write_bytecode = True
+import built_main
+from built_main import BUILD, BUILD_READS
 from checkout_env import checkout_env
 
 ROOT_WAIT_S = 30
 JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
 PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/(?:quarantine|VARYING)\.txt|api-docs/)")
-BUILD = "tools/build --build-tests"
-# What BUILD reads: the sources and unit tests of the package, the pins, and the tools that build them.
-BUILD_READS = re.compile(
-    r"(?:Sources|Tests|ThirdParty|toolchain|conformance/ProbeKit|oracle/OracleHost"
-    r"|tools/(?:api-usage|swift-decls|jpeg-flow))/"
-    r"|(?:Package\.(?:swift|resolved)|Makefile|tools/(?:build|build-harfbuzz|gen-registry)"
-    r"|harness/(?:env\.sh|limited|checkout_env\.py|target_modules\.py))\Z")
 
 
 def git(where, *args, check=True, binary=False):
@@ -383,7 +378,22 @@ def main():
                 out.write(f"$ {BUILD}\n{body}\nmake check: FAILED (status {done.returncode}): {BUILD}\n"
                           f"make check: FAILED: {BUILD}\n")
             return end("check-failed", output=output)
-        return left_behind(tip, "the build")
+        failed = left_behind(tip, "the build")
+        if failed is None:
+            nonlocal built_tip
+            built_tip = tip
+        return failed
+
+    def record_build(merged):
+        """Records main's new commit if its build is the one seen to succeed. The merge is final."""
+        if build_reads(built_tip, merged):
+            return
+        try:
+            problem = built_main.add(root, merged)
+        except (OSError, ValueError) as error:
+            problem = str(error)
+        if problem:
+            answer["built_record"] = problem
 
     def lock_main(lock, retry):
         if not retry:
@@ -434,6 +444,8 @@ def main():
             return end("waiting-for-oracle", output=output)
         return end("check-failed", output=output)
 
+    # The check built the tip it passed.
+    built_tip = git(wt, "rev-parse", "HEAD").stdout.strip()
     item_builds = any(BUILD_READS.match(path) for path in changed)
     line = None
     deadline = None
@@ -506,6 +518,7 @@ def main():
                                      "-m", f"Probe-Repair-Record: {record}").stdout.strip()
                     git(root, "merge", "-q", "--ff-only", target)
                     answer["commit"] = git(root, "rev-parse", "--short", "HEAD").stdout.strip()
+                    record_build(git(root, "rev-parse", "HEAD").stdout.strip())
                     break
         if deadline is None:
             deadline = time.monotonic() + ROOT_WAIT_S
