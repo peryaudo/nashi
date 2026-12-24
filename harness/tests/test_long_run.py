@@ -8,6 +8,7 @@ output, a second start of a live run is refused, and a run that was killed is re
 Each agent definition that may wait for a long command must name the script.
 """
 import errno
+import fcntl
 import functools
 import glob
 import json
@@ -21,6 +22,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from contextlib import contextmanager
@@ -283,6 +285,25 @@ class LongRunTest(unittest.TestCase):
         self.assertIn("exit=1", self.wait_exited("a").stdout)
         self.assertEqual(self.run_it("start", "a", "echo", "new").stdout, "start=ok\n")
         self.assertEqual(self.wait_exited("a").stdout, "state=exited\nexit=0\nnew\n")
+
+    def test_a_name_is_free_while_the_worker_of_an_ended_run_still_leaves(self):
+        self.run_it("start", "a", "true")
+        self.assertIn("exit=0", self.wait_exited("a").stdout)
+        run = Path(self.repo, ".harness", "long-run", "a")
+        with open(run / "lock") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            released = threading.Timer(1, fcntl.flock, (lock, fcntl.LOCK_UN))
+            released.start()
+            try:
+                self.assertEqual(self.run_it("start", "a", "echo", "new").stdout, "start=ok\n")
+            finally:
+                released.join()
+            self.assertEqual(self.wait_exited("a").stdout, "state=exited\nexit=0\nnew\n")
+            # Without a published end the holder of the lock is a live run.
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            (run / "exit").unlink()
+            busy = self.run_it("start", "a", "true")
+            self.assertEqual((busy.returncode, busy.stdout), (3, "start=busy\n"))
 
     def test_a_killed_run_is_reported_as_killed(self):
         self.run_it("start", "k", "sleep", str(HANG_LIMIT))
