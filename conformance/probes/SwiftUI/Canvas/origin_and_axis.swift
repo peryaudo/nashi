@@ -160,4 +160,18 @@ func probe_SwiftUI_Canvas_origin_and_axis(_ r: Recorder) {
         journal.values["opacity"] = [context.opacity]
         context.fill(box(0, 0, 20, 20), with: ink(1, 0, 0))
     }
+    let mirrored = Journal()
+    let view = Canvas { context, _ in
+        mirrored.values["transform"] = matrix(context.transform)
+        mirrored.values["clip"] = numbers(context.clipBoundingRect)
+        var clipped = context
+        clipped.clip(to: box(10, 30, 40, 20))
+        mirrored.values["clipped"] = numbers(clipped.clipBoundingRect)
+        clipped.fill(box(0, 0, 100, 100), with: ink(0, 0, 1))
+        context.fill(box(0, 0, 20, 20), with: ink(1, 0, 0))
+    }
+    .frame(width: 100, height: 100)
+    .measured("canvas")
+    .environment(\.layoutDirection, .rightToLeft)
+    show(r, view, journal: mirrored, points: [(5, 5), (95, 5), (15, 40), (45, 40), (55, 40), (85, 40)], label: "rightToLeft")
 }

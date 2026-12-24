@@ -220,5 +220,5 @@ Each point names what a probe must tell apart. "Sample" means a sample point ins
 - E23. A shadow with `x` and `y` under `scaleBy` and `rotate` (offset in user space or in canvas space).
 - E24. The raw values of every member of `BlendMode`, `ClipOptions`, `GradientOptions`, `FilterOptions`, `BlurOptions` and `ShadowOptions`, and the raw type of each. No page
   gives them, and they are data per member with no known rule, so the whole domain must be recorded. The declared raw type `Int` is a placeholder that comes from no source;
-  a compile witness settles it, along with whether `BlendMode.init(rawValue:)` is failable.
+  the raw values probe records the name of the type, and the compile probe settles that `BlendMode.init(rawValue:)` is not failable.
 - E25. `Angle`: `degrees` of `init(radians:)` and the reverse; `init()` against `zero`; `<`.

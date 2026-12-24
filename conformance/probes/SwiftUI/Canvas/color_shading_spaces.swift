@@ -167,4 +167,23 @@ func probe_SwiftUI_Canvas_color_shading_spaces(_ r: Recorder) {
             context.fill(box(Double(index) * 20, 0, 20, 40), with: shading)
         }
     }
+    let wide: [GraphicsContext.Shading] = [
+        .color(.displayP3, red: 1, green: 0, blue: 0),
+        .color(.displayP3, red: 0, green: 1, blue: 0),
+        .color(.displayP3, red: 0, green: 0, blue: 1),
+        .color(.displayP3, red: 0.2, green: 0.7, blue: 0.4),
+        .color(.displayP3, red: 0.55, green: 0.3, blue: 0.85),
+        .color(.displayP3, white: 0.5),
+        .color(.displayP3, white: 0.3, opacity: 0.6),
+        .color(.sRGB, white: 0.3, opacity: 0.6),
+        .color(.sRGBLinear, white: 0.3, opacity: 0.6),
+        .color(Color(.displayP3, red: 0.2, green: 0.7, blue: 0.4, opacity: 1)),
+        .color(.displayP3, red: 0.2, green: 0.7, blue: 0.4, opacity: 0.5),
+    ]
+    let widePoints: [(Int, Int)] = (0..<11).map { ($0 * 20 + 10, 20) }
+    canvas(r, width: 220, height: 40, points: widePoints, label: "wide") { context, _ in
+        for (index, shading) in wide.enumerated() {
+            context.fill(box(Double(index) * 20, 0, 20, 40), with: shading)
+        }
+    }
 }

@@ -169,4 +169,34 @@ func probe_SwiftUI_Canvas_shadow_option_members(_ r: Recorder) {
                                   options: [.shadowAbove, .invertsAlpha]))
         context.fill(box(10, 10, 30, 40), with: ink(1, 0, 0))
     }
+    let inverted: [(String, GraphicsContext.ShadowOptions)] = [
+        ("Composite", .invertsAlpha), ("Alone", [.invertsAlpha, .shadowOnly]),
+    ]
+    let across: [(Int, Int)] = [(12, 30), (20, 30), (28, 30), (35, 30), (45, 30), (52, 30), (60, 30), (70, 30)]
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 1
+    format.opaque = false
+    format.preferredRange = .standard
+    let pane = UIGraphicsImageRenderer(size: CGSize(width: 30, height: 40), format: format).image { context in
+        UIColor(red: 1, green: 0, blue: 0, alpha: 0.4).setFill()
+        context.fill(CGRect(x: 0, y: 0, width: 30, height: 40))
+    }
+    for (suffix, option) in inverted {
+        for (name, alpha) in [("quarter", 0.25), ("most", 0.85)] {
+            canvas(r, width: 80, height: 60, points: across, label: name + suffix) { context, _ in
+                context.addFilter(.shadow(color: paint(0, 0, 1), radius: 0, x: 15, y: 0, options: option))
+                context.fill(box(10, 10, 30, 40), with: ink(1, 0, 0, alpha))
+            }
+        }
+        canvas(r, width: 80, height: 60, points: across, label: "gradient" + suffix) { context, _ in
+            context.addFilter(.shadow(color: paint(0, 0, 1), radius: 0, x: 15, y: 0, options: option))
+            let stops = Gradient(colors: [paint(1, 0, 0, 0.1), paint(1, 0, 0, 0.9)])
+            context.fill(box(10, 10, 30, 40), with: .linearGradient(stops, startPoint: CGPoint(x: 10, y: 0),
+                                                                   endPoint: CGPoint(x: 40, y: 0)))
+        }
+        canvas(r, width: 80, height: 60, points: across, label: "image" + suffix) { context, _ in
+            context.addFilter(.shadow(color: paint(0, 0, 1), radius: 0, x: 15, y: 0, options: option))
+            context.draw(Image(uiImage: pane), in: CGRect(x: 10, y: 10, width: 30, height: 40))
+        }
+    }
 }

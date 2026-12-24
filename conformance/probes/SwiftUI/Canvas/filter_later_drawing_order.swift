@@ -165,4 +165,20 @@ func probe_SwiftUI_Canvas_filter_later_drawing_order(_ r: Recorder) {
         second.addFilter(.shadow(color: paint(0, 0, 1), radius: 0, x: 14, y: 0))
         second.fill(box(65, 5, 30, 30), with: ink(1, 0, 0))
     }
+    let grid: [(Int, Int)] = [(12, 30), (20, 30), (28, 30), (36, 30), (40, 30), (44, 30), (50, 30), (56, 30), (64, 30), (30, 8), (50, 8)]
+    let cases: [(String, Double, GraphicsContext.BlurOptions)] = [
+        ("opaqueBlur", 1.0, .opaque), ("halfShadow", 0.5, []), ("halfShadowOpaque", 0.5, .opaque),
+    ]
+    for (name, alpha, options) in cases {
+        for shadowFirst in [true, false] {
+            let label = name + (shadowFirst ? "ShadowBlur" : "BlurShadow")
+            canvas(r, width: 80, height: 60, points: grid, label: label) { context, _ in
+                let shadow = GraphicsContext.Filter.shadow(color: paint(0, 0, 1, alpha), radius: 0, x: 20, y: 0)
+                let blur = GraphicsContext.Filter.blur(radius: 6, options: options)
+                context.addFilter(shadowFirst ? shadow : blur)
+                context.addFilter(shadowFirst ? blur : shadow)
+                context.fill(box(10, 10, 30, 40), with: ink(1, 0, 0))
+            }
+        }
+    }
 }

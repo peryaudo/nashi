@@ -161,4 +161,9 @@ func probe_SwiftUI_Canvas_style_shading_hierarchical(_ r: Recorder) {
     .frame(width: 60, height: 40)
     show(r, view, points: [(10, 20), (30, 20), (50, 20)], label: "plain")
     show(r, view.foregroundStyle(paint(0, 0.2, 0.8)), points: [(10, 20), (30, 20), (50, 20)], label: "styled")
+    let spots: [(Int, Int)] = [(10, 20), (30, 20)]
+    show(r, view, points: spots, style: .dark, label: "dark")
+    let faint = view.foregroundStyle(paint(0, 0.2, 0.8, 0.5))
+    show(r, faint, points: spots, label: "translucent")
+    show(r, faint, points: spots, style: .dark, label: "translucentDark")
 }

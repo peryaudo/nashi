@@ -66,3 +66,5 @@ font has a narrower glyph, in a `Text` view as in a canvas. Its other records ag
 
 - `SwiftUI/Canvas/size_unproposed_axis` (memo E1) waits for `ScrollView` and `View.fixedSize()`, which the target does not declare. No other setup proposes no size on an
   axis, so the probe stays failing; `size_proposed` records the answers to zero, finite and unbounded proposals.
+- `SwiftUI/Canvas/style_shading_lower_levels` (memo E7) waits for `HierarchicalShapeStyle.tertiary` and `.quaternary`, which belong to another area and which the target does
+  not declare. The probe stays failing; `style_shading_hierarchical` records the first two levels.

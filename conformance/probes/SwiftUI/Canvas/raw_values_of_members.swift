@@ -166,6 +166,15 @@ func probe_SwiftUI_Canvas_raw_values_of_members(_ r: Recorder) {
     r.record("filterOptions", [GraphicsContext.FilterOptions(), .linearColor].map { Int($0.rawValue) })
     r.record("blurOptions", [GraphicsContext.BlurOptions(), .opaque, .dithersResult].map { Int($0.rawValue) })
     r.record("shadowOptions", [GraphicsContext.ShadowOptions(), .shadowAbove, .shadowOnly, .invertsAlpha, .disablesGroup].map { Int($0.rawValue) })
+    let rawTypes: [String] = [
+        String(describing: type(of: GraphicsContext.BlendMode.normal.rawValue)),
+        String(describing: type(of: GraphicsContext.ClipOptions.inverse.rawValue)),
+        String(describing: type(of: GraphicsContext.GradientOptions.repeat.rawValue)),
+        String(describing: type(of: GraphicsContext.FilterOptions.linearColor.rawValue)),
+        String(describing: type(of: GraphicsContext.BlurOptions.opaque.rawValue)),
+        String(describing: type(of: GraphicsContext.ShadowOptions.shadowOnly.rawValue)),
+    ]
+    r.record("rawTypes", rawTypes)
     r.record("unknownBlend", Int(GraphicsContext.BlendMode(rawValue: 1000).rawValue))
     r.record("unknownClip", Int(GraphicsContext.ClipOptions(rawValue: 1000).rawValue))
     r.record("union", Int(GraphicsContext.GradientOptions([.repeat, .linearColor]).rawValue))

@@ -188,4 +188,27 @@ func probe_SwiftUI_Canvas_clip_bounding_rect(_ r: Recorder) {
         outside.clip(to: box(10, 10, 20, 20), options: .inverse)
         journal.values["inverse"] = rect(outside)
     }
+    let layers = Journal()
+    canvas(r, label: "layer", journal: layers) { context, _ in
+        func masked(_ name: String, _ base: GraphicsContext, _ options: GraphicsContext.ClipOptions, _ area: Path, _ alpha: Double) {
+            var copy = base
+            copy.clipToLayer(options: options) { mask in
+                mask.fill(area, with: ink(0, 0, 0, alpha))
+            }
+            layers.values[name] = numbers(copy.clipBoundingRect)
+        }
+        let area = box(10, 20, 30, 40)
+        masked("plain", context, [], area, 1)
+        masked("inverse", context, .inverse, area, 1)
+        masked("faint", context, [], area, 0.25)
+        masked("empty", context, [], Path(), 1)
+        masked("emptyInverse", context, .inverse, Path(), 1)
+        var clipped = context
+        clipped.clip(to: box(25, 5, 60, 30))
+        masked("afterClip", clipped, [], area, 1)
+        masked("afterClipInverse", clipped, .inverse, area, 1)
+        var shifted = context
+        shifted.translateBy(x: 15, y: 5)
+        masked("translated", shifted, [], area, 1)
+    }
 }
