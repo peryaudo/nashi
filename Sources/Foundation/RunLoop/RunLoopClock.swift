@@ -104,6 +104,19 @@ internal enum RunLoopClock {
         return fds[1].revents & Int16(POLLIN) != 0
     }
 
+    /// Waits on `condition`, with the lock of the run loops held, until it is signalled or a
+    /// hundredth of a second of the machine's time has passed.
+    static func waitBriefly(on condition: UnsafeMutablePointer<pthread_cond_t>) {
+        var time = timespec()
+        clock_gettime(CLOCK_REALTIME, &time)
+        time.tv_nsec += 10_000_000
+        if time.tv_nsec >= 1_000_000_000 {
+            time.tv_sec += 1
+            time.tv_nsec -= 1_000_000_000
+        }
+        pthread_cond_timedwait(condition, RunLoopLock.mutex, &time)
+    }
+
     /// Waits on `condition`, with the lock of the run loops held, until it is signalled or the
     /// clock reads `deadline`, whichever is first; it may also return early for no reason.
     static func wait(on condition: UnsafeMutablePointer<pthread_cond_t>, until deadline: Int64) {

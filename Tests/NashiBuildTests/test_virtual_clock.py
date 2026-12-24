@@ -29,6 +29,26 @@ func elapsed() -> Int {
     Int((Date().timeIntervalSinceReferenceDate * 1000).rounded()) - 788_961_600_000
 }
 
+final class Flag: @unchecked Sendable {
+    var raised = false
+}
+
+/// Runs of the main run loop from inside a block of the main queue, where the session serves no command.
+@MainActor func runBlocked() {
+    note("tapped \\(elapsed())")
+    let mode = RunLoop.Mode("test")
+    RunLoop.current.add(Timer(timeInterval: 0.5, repeats: false) { _ in note("own-mode timer \\(elapsed())") }, forMode: mode)
+    _ = RunLoop.current.run(mode: mode, before: .distantFuture)
+    RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.1))
+    note("until \\(elapsed())")
+    let flag = Flag()
+    DispatchQueue.global().asyncAfter(deadline: .now() + 0.3) { @Sendable in flag.raised = true }
+    while !flag.raised {
+        RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.05))
+    }
+    note("flag")
+}
+
 class ClockDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     let button = UIView()
@@ -57,6 +77,10 @@ class ClockDelegate: UIResponder, UIApplicationDelegate {
     }
 
     @objc func start() {
+        if CommandLine.arguments.contains("blocked") {
+            runBlocked()
+            return
+        }
         note("tapped \\(elapsed())")
         let uptime = ProcessInfo.processInfo.systemUptime
         let media = CACurrentMediaTime()
@@ -124,9 +148,9 @@ class VirtualClockTests(unittest.TestCase):
             command("build")
             pids = []
 
-            def launch():
+            def launch(*arguments):
                 lines()
-                session = command("run").strip()
+                session = command("run", *arguments).strip()
                 pids.append(int((package / ".nashi/sessions" / session / "pid").read_text()))
 
             try:
@@ -190,6 +214,22 @@ class VirtualClockTests(unittest.TestCase):
                               ("mode", "fast")):
                 command("clock", *operation, status=1)
             self.assertIn("unimplemented", command("clock", "mode", "realtime", status=4))
+
+    def test_a_run_loop_run_from_a_main_queue_block_ends(self):
+        with self.app() as (command, lines, launch):
+            launch("--arg", "blocked")
+            command("tree")
+            lines()
+            command("tap", "150,122")
+            self.assertEqual(lines(), ["tapped 500", "own-mode timer 1000", "until 1100", "flag"])
+            # No command can be served while the loop blocks, so it moves a manual clock too.
+            command("clock", "mode", "manual")
+            before = json.loads(command("clock", "--json"))["time"]
+            command("tap", "150,122")
+            found = lines()
+            self.assertEqual(found[1:], ["own-mode timer %d" % (int(found[0].split()[1]) + 500),
+                                         "until %d" % (int(found[0].split()[1]) + 600), "flag"])
+            self.assertNotEqual(json.loads(command("clock", "--json"))["time"], before)
 
 
 if __name__ == "__main__":

@@ -18,6 +18,9 @@ Behavior: [the virtual clock](../../spec/NashiHost/VirtualClock.md).
 - A wait of the C library for a `Date` (`Thread.sleep(until:)`, `NSCondition.wait(until:)`, lock limits) lasts as long
   in real time as the date is ahead on the clock, and does not move it. A semaphore that waits on the main thread for a
   block behind `asyncAfter` waits out its limit.
+- In `manual` mode the clock also moves where the main run loop blocks inside a block of the main queue, without a
+  command: it could otherwise never end, as no command is served meanwhile. A block for the main queue that falls due
+  in such a wait runs when the blocking one has returned.
 - A run loop on the main thread that waits for a limit past the 5 seconds of the last input, outside a block of the
   main queue, waits until a command moves the clock; a program without one (`nashi run --wait`) then hangs.
 - The clock runs on the main queue: a program whose main thread blocks or never serves it gets no timer fired by time.

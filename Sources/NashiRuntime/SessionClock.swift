@@ -209,12 +209,37 @@ public final class SessionClock: @unchecked Sendable {
         kick()
     }
 
-    /// Moves a settled clock for a wait that nothing else can end: the main run loop run again
-    /// from inside a block of the main queue, where the driver cannot run.
-    public func advanceForWait(until deadline: Int64) {
-        locked {
-            if currentMode == .settled { uptime = max(uptime, deadline) }
+    /// Waits in real time until no other thread has work, as the driver does before it moves the
+    /// clock; a thread that never stops is given up on.
+    public func awaitThreads() {
+        var turns = 0
+        while Self.othersAtWork() && turns < Self.patience {
+            usleep(useconds_t(Self.turn / 1_000))
+            turns += 1
         }
+    }
+
+    /// Moves the clock for a wait that nothing else can end, where the driver cannot run: to
+    /// `deadline` or to the first queued block before it, and runs what is then due. False when
+    /// there is neither.
+    public func advanceForWait(until deadline: Int64?) -> Bool {
+        let taken: (due: [Item], watchers: [Source])? = locked {
+            guard let next = [deadline, items.first?.deadline].compactMap({ $0 }).min() else { return nil }
+            uptime = max(uptime, next)
+            return (takeDue(), sources)
+        }
+        guard let taken else { return false }
+        for item in taken.due { item.action() }
+        for source in taken.watchers { source.wake() }
+        return true
+    }
+
+    /// Takes the blocks that are due off the queue. Called with the lock held.
+    private func takeDue() -> [Item] {
+        let count = items.firstIndex { $0.deadline > uptime } ?? items.count
+        let due = Array(items.prefix(count))
+        items.removeFirst(count)
+        return due
     }
 
     /// Calls `done` on the main queue once nothing more is due within the clock's reach.
@@ -327,10 +352,8 @@ public final class SessionClock: @unchecked Sendable {
             } else {
                 spins = 0
             }
-            let count = items.firstIndex { $0.deadline > uptime } ?? items.count
-            if count > 0 {
-                due = Array(items.prefix(count))
-                items.removeFirst(count)
+            due = takeDue()
+            if !due.isEmpty {
                 quietDone = false
                 return nil
             }

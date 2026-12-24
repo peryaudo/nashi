@@ -341,9 +341,8 @@ open class RunLoop: NSObject {
                 if !servicesDispatch {
                     let deadline = RunLoopClock.nanoseconds(limit - now.seconds, after: now)
                     let wanted = min(deadline, next ?? deadline)
-                    if isMain && drainingDispatch && limit - now.seconds < RunLoopClock.intervalLimit,
-                       let clock = SessionClock.shared, clock.mode == .settled {
-                        clock.advanceForWait(until: wanted)
+                    if isMain && drainingDispatch, let clock = SessionClock.shared {
+                        moveBlocked(clock, in: name, before: limit)
                     } else {
                         RunLoopClock.wait(on: condition, until: wanted)
                     }
@@ -388,6 +387,28 @@ open class RunLoop: NSObject {
         RunLoopLock.lock()
         defer { RunLoopLock.unlock() }
         for loop in running { loop.signalWaiters() }
+    }
+
+    /// A wait of the main loop run from inside a block of the main queue: the driver cannot run
+    /// and no command can be served, so only the loop can move the clock, in either mode. It goes
+    /// to the next timer, limit or queued block; with none of them another thread has to wake
+    /// the loop. Called with the lock held.
+    private func moveBlocked(_ clock: SessionClock, in name: String, before limit: TimeInterval) {
+        RunLoopLock.unlock()
+        clock.awaitThreads()
+        RunLoopLock.lock()
+        if wakePending { return }
+        let now = RunLoopClock.now()
+        var ends = nextFire(in: name).map { [$0] } ?? []
+        if limit - now.seconds < RunLoopClock.intervalLimit {
+            ends.append(RunLoopClock.nanoseconds(limit - now.seconds, after: now))
+        }
+        RunLoopLock.unlock()
+        let moved = clock.advanceForWait(until: ends.min())
+        RunLoopLock.lock()
+        if !moved && !wakePending {
+            RunLoopClock.waitBriefly(on: condition)
+        }
     }
 
     private func drainDispatch() {
