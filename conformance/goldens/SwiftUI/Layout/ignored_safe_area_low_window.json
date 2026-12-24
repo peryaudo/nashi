@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/Layout/ignored_safe_area_low_window",
+  "records": [
+    {
+      "key": "frames36",
+      "kind": "geometry",
+      "value": {
+        "fixed": [0.0, 44.0, 40.0, 20.0],
+        "outer": [0.0, 44.0, 240.0, 36.0]
+      }
+    },
+    {
+      "key": "frames60",
+      "kind": "geometry",
+      "value": {
+        "fixed": [0.0, -2.0, 40.0, 20.0],
+        "outer": [0.0, -2.0, 240.0, 60.0]
+      }
+    },
+    {
+      "key": "frames64",
+      "kind": "geometry",
+      "value": {
+        "fixed": [0.0, 0.0, 40.0, 20.0],
+        "outer": [0.0, 0.0, 240.0, 64.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1adda0851bb5a2a01d3f7f609bb240a900b87ee47399f089e758bf4f568a2e4"
+}
