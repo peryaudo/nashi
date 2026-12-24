@@ -115,10 +115,12 @@ Scene phase:
   A mounted view that leaves its window runs `onDisappear` in a later turn.
 - Q10. Two calls write false twice and dismiss once. A kept action writes false again, and dismisses a later presentation of the same modifier
   (`dismiss_called_twice`, `dismiss_kept_action_later`). The presenter's action does not dismiss its sheet (`dismiss_action_of_presenter`).
-- Q11. A reader of `dismiss` in a stack is evaluated more often than one that reads nothing: 3 times at mount, 2 more at each presentation and
-  dismissal of a sheet above the stack (`dismiss_reader_body_counts`). The goldens so far do not say by what rule. That probe and the two
-  `dismiss_stack_..._in_sheet` probes now record each count after every single step, beside a sibling that reads nothing: outside and inside a
-  sheet, with a bound path (also in the pushed screen), and without one, with and without a registered destination. These await their goldens.
+- Q11. A reader of `dismiss` in a stack is evaluated again where a sibling that reads nothing is not. After the steps each probe records:
+  at mount 3 times; in a sheet, 2 at the root of a stack with no destination (`dismiss_stack_root_in_sheet`, `bare_`). A sheet presented or
+  dismissed over the stack adds 2 in most cases, and 4 for the presentation in the first case of `dismiss_reader_body_counts`, whose destination
+  captures a value. Closing the sheet around the stack adds 3 (`unbound_`, `bare_`, `dismiss_stack_pushed_in_sheet`). A push leaves the root
+  reader and evaluates the pushed reader twice; a sheet over a pushed screen adds 1 when presented and none when dismissed
+  (`dismiss_stack_pushed_in_sheet`). These counts give no rule; see "Not probed".
 
 `openURL`:
 
@@ -150,8 +152,9 @@ Preferred color scheme:
 
 - Q5. A SwiftUI app that is launched and leaves the active state. `Tests/ScenePhaseApp` records it. Until its recording is compared, the target
   gives a scene of an `App` `inactive` until the scene activates, then follows its activation state (D2). The same value is read in the `App`.
-- The rule by which readers of `dismiss` are evaluated again (Q11), until the new goldens are recorded. The target evaluates such a reader only when
-  its presentation changes. Push and pop in a stack without a bound path have no probe: a probe cannot follow a link there.
+- The rule by which readers of `dismiss` are evaluated again (Q11). The counts are recorded but not derived from anything the target models, and
+  a table of them would fit only the recorded cases, so the target evaluates such a reader only when its presentation changes. Push and pop in a
+  stack without a bound path have no probe: a probe cannot follow a link there.
 - `dismiss` in a controller both presented and pushed, and on a screen that is covered in its stack: the target pops first, and pops the screen with
   those above it.
 - A presenter's preferred scheme changing while its sheet is up.
