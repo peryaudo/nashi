@@ -28,6 +28,7 @@ internal import NashiRuntime
     private var visitOrder: [AnyHashable] = []
     private var mountedOrder: [AnyHashable] = []
     var updateValue: Any?
+    var animated: AnimatedValue?
     var resolvedModifier: Any?
     var removal: (() -> Void)?
     var sheet: SheetMount?
@@ -102,7 +103,7 @@ internal import NashiRuntime
     // A change of state or of an observed value, as against the target's own reevaluations.
     nonisolated func inputChanged() {
         if Thread.isMainThread {
-            MainActor.assumeIsolated { engine?.changePending = true }
+            MainActor.assumeIsolated { engine?.noteChange() }
             invalidate()
         } else {
             RunLoop.main.perform { [weak self] in

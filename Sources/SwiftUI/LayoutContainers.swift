@@ -12,15 +12,16 @@ extension GeometryReader: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let owner = closureOwner?.value
         return ViewLayout(count: 1, draw: { rect, _ in
-            let insets = engine.geometryInsets(for: rect, environment: environment)
-            if node.dirty || node.geometry != rect || node.updateValue as? EdgeInsets != insets || node.body == nil || node.inputRevision != revision {
+            let model = engine.animation.modelRect(rect)
+            let insets = engine.geometryInsets(for: model, environment: environment)
+            if node.dirty || node.geometry != model || node.updateValue as? EdgeInsets != insets || node.body == nil || node.inputRevision != revision {
                 node.dirty = false
                 node.inputRevision = revision
                 node.bodyRevision = engine.nextRevision()
-                node.geometry = rect
+                node.geometry = model
                 node.updateValue = insets
                 node.body = EvaluationContext.deferredOwner.withValue(owner) {
-                    EvaluationContext.evaluate(on: node) { content(GeometryProxy(rect: rect, safeAreaInsets: insets)) }
+                    EvaluationContext.evaluate(on: node) { content(GeometryProxy(rect: model, safeAreaInsets: insets)) }
                 }
             }
             return EvaluationContext.overlaysContent.withValue(true) {

@@ -19,16 +19,19 @@ on the target; "declared" means it traps when used. Pages under https://develope
 - `scaleEffect` with a `CGSize` (`SwiftUI/ViewEffects`), the members of `UnitPoint` beyond the ones declared, `rotationEffect`, `contentTransition`, `matchedGeometryEffect`,
   `geometryGroup()`, `phaseAnimator`, `keyframeAnimator`, `symbolEffect`, `TimelineView`, gestures that drive animations, UIKit's `UIView.animate`.
 
-## Declared and needed by the probes
+## Probes left failing
 
-`CustomAnimation` (`animate`, and the defaults of `velocity` and `shouldMerge`), `Animation.init(_:)`, `Animation.animate(value:time:context:)`, `AnimationContext.withState(_:)`,
-`AnimationState.init()`, `VectorArithmetic` with `Double`: the probes read curve values through them, so they are to be implemented, not left trapping.
+None: all 78 public probes of the area pass.
+
+## Not reproduced
+
+- Declared and trapping: `Animation.description`, `debugDescription`, `customMirror`.
+- `CustomAnimation.velocity` of the built-in animations is not used; a spring takes over position and velocity only from a spring.
+- The deprecated `animation(_:)` changes nothing in motion ([Appearance](Appearance.md)).
+- Only the values the memo names move; the frame of a modifier over several views, a sibling's reflow, text and symbol colors, shape paths and strokes' widths move at once.
+- A scale that is not 1 traps over a control or a shaped tap area, and a negative scale traps.
 
 ## Beyond the bound of the item
 
-Negative, infinite and NaN durations, delays and speeds; a speed of 0; a `repeatCount` of 0 or below; springs with a stiffness or mass of 0. They get at most the probes of the
-first review round.
-
-## Not verified against the oracle
-
-The memo's U1 to U14, and the observation methods of its "How to observe".
+Negative, infinite and NaN durations, delays and speeds; a speed of 0; a `repeatCount` of 0 or below; springs with a stiffness or mass of 0. They trap when the animation is asked
+for a value; the memo lists them under "Not probed".

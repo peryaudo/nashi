@@ -6,7 +6,8 @@ springs and modifiers, `Transaction`, `withTransaction`, and the values that opa
 change is under way. What the earlier area [Appearance](Appearance.md) specifies of animations (D16 to D24 there) stays valid; its
 probes compare only the state at rest. What is left out is in [the gaps file](../../known-gaps/SwiftUI/Animations.md).
 
-No oracle run has been made for this area. Nothing below is an observation unless it names a probe of another area.
+The oracle has answered the area's probes. What it recorded is under [Observed](#observed); a probe is named there as `SwiftUI/Animations/<name>`.
+A statement elsewhere that names no probe is documentation or an inference.
 
 ## Sources
 
@@ -87,7 +88,7 @@ Read 2026-12-23, at most one page per second. `S` stands for `https://developer.
 
   | Animation | Parameters | Source |
   |---|---|---|
-  | `default` (iOS 17) | response 0.55, damping fraction 1, blend 0; equal only to itself | [default] |
+  | `default` (iOS 17) | response 0.55, damping fraction 1, blend 0; equal only to itself. The simulator contradicts the response: see U6 below | [default] |
   | `spring(response:dampingFraction:blendDuration:)` | 0.5, 0.825, 0 | [spring.r] |
   | `spring(duration:bounce:blendDuration:)` | 0.5, 0, 0 | [spring.d] |
   | `interactiveSpring(response:dampingFraction:blendDuration:)` | 0.15, 0.86, 0.25 | [inter.r] |
@@ -111,34 +112,74 @@ Read 2026-12-23, at most one page per second. `S` stands for `https://developer.
   `velocity` returns nil and `shouldMerge` false by default [velocity] [merge].
 - D24. No documented initializer makes an `AnimationContext`. `withState(_:)` makes from a context another one with the given state, possibly of another vector type [context] [withState].
 
-## Unspecified: confirm with a probe
+## Observed
 
-Each states open answers that a probe can tell apart. D is the duration; "value" is the fraction of the change, `animate(value: 1.0, ...)`.
+The questions the documentation left open (U1 to U14), and what the simulator answers. "Value" is `animate(value: 1.0, time:context:)`; D is the duration.
 
-- U1. Values of `easeIn`, `easeOut`, `easeInOut` (with and without duration) and of `timingCurve` with the control points of D12, at 0, 0.25, 0.5, 0.75, 1 D: equal
-  within tolerance, or not. Also `linear` at those times.
-- U2. What `animate` returns at exactly D and just after it: the target value then nil, or nil already at D. And below time 0.
-- U3. `delay(d)`: value before d (0, or nil), and at d + 0.5 D. `speed(2)` and `speed(0.5)`: value at half of the new duration.
-  Order of composition: `delay(d).speed(2)` against `speed(2).delay(d)` at times that separate a delay of d from d / 2.
-- U4. `repeatCount(2)`, `repeatCount(3)` and `repeatCount(2, autoreverses: false)` of `linear`: values at 0.25 D, 1.25 D, 1.75 D, and after the last play (nil, and the model value:
-  whether a reversed last play ends by jumping to the new value). `repeatForever` at 10.25 D and 11.25 D, with and without autoreverses.
-- U5. Springs with negative bounce: values of `spring(duration: 0.5, bounce: -0.5)` at 0.25, 0.5, 1 s.
-- U6. Spring values at 0.25, 0.5, 0.75, 1 of the duration or response, for `spring(response:dampingFraction:)`, `spring(duration:bounce:)` with bounce 0 and 0.3, `smooth`,
-  `snappy`, `bouncy`, `default`, `interpolatingSpring(mass:stiffness:damping:)` with a velocity, and each no-argument property. Candidates: the damped oscillator with the
-  parameters of D18 and, for response and damping fraction, stiffness (2 pi / response)^2 and damping 4 pi fraction / response (an inference). Which of the two
-  forms a call `spring()` or `interactiveSpring()` without arguments gets (compare with `==`).
-- U7. The first time at which `animate` returns nil, for `linear`, `default`, `bouncy` and an interpolating spring: D, a settling time, or another. The last value before it.
-- U8. `timingCurve` with a y control point outside 0...1: whether values leave 0...1.
-- U9. Equality: two equal calls of each curve and spring compare equal or not; `easeInOut` against `easeInOut(duration: 0.35)`; `smooth` against `spring(duration: 0.5, bounce: 0)`.
-- U10. Under `withAnimation`, a change of opacity, offset, scale, frame width and color: whether each is animated, and the presented state at frozen times (see below).
-- U11. Which animation applies: `animation(a, value:)` against `withAnimation(b)` in the same change; `animation(nil, value:)` inside `withAnimation`; a change
-  of another state while `value` stays the same; two `animation(_:value:)` on one view (inner or outer wins); the modifier above a subtree.
-- U12. `Transaction()`: `animation` nil and `disablesAnimations` false, or not. With `disablesAnimations` true, set on the transaction or by the key path:
-  whether an `animation(_:value:)` still applies, and whether the animation of the transaction itself (`withTransaction(\.animation, ...)` or an outer `withAnimation`)
-  still does.
-- U13. Nesting: `withAnimation` inside `withTransaction` and the reverse; `withAnimation(nil)` inside `withAnimation(a)` before and after a write (Appearance records
-  `with_animation_nested`, not explained). Which animation a write after the closure gets.
-- U14. A second change while the first is under way: the presented value right after it (no jump, or a jump), and at later frozen times, for `linear` (adding) and `spring` (merging).
+- U1. `easeIn`, `easeOut`, `easeInOut` are the cubic Bezier curves with the control points of D12, and `linear` moves evenly (`curve_ease_in`, `curve_ease_out`,
+  `curve_ease_in_out`, `curve_linear`, `curve_timing_named`, `curve_timing_free`).
+- U2. A curve returns the target at D and nil after it, 0 before time 0, and nil at every time when D is 0 (`curve_boundaries`).
+- U3. `delay(d)` hands the animation `max(0, t - d)`; `speed(s)` hands it `t * s`. The modifier written last acts on the time first, so `delay(d).speed(s)` delays by d / s
+  (`modifier_delay`, `modifier_delay_speed_order`, `modifier_speed`, `custom_time_passthrough`).
+- U4. A repetition counts its plays in the context: when a play has ended and more are left, the next one starts at the time at which that is seen and the call returns the
+  end of the play that ended. So a context without state answers 1 for any time after the first play. After the last play the value is nil (`modifier_repeat_reversing`,
+  `modifier_repeat_restarting`, `modifier_repeat_forever`, `modifier_repeat_of_delay`, `custom_time_repeated`).
+- U5. A negative bounce b is the damping fraction 1 / (1 + b) (`spring_duration_bounce`).
+- U6. The simulator contradicts D19: `default` moves as `spring(duration: 0.5, bounce: 0)`, not with response 0.55, though it is not equal to
+  `spring(response: 0.55, dampingFraction: 1)` (`spring_unargumented`, `equality_springs`). `spring`, `spring()`, `interactiveSpring` and `interactiveSpring()` are the
+  duration forms (`equality_springs`); `interactiveSpring(duration:extraBounce:)` has the bounce 0.15 + extraBounce (`spring_interactive_forms`), and
+  `interpolatingSpring` is `interpolatingSpring(duration: 0.5, bounce: 0)` (`equality_springs`). The blend duration does not change the value (`spring_response_damping`).
+- U7. See "Springs on the target" (`ending_times`).
+- U8. Control points outside 0...1 in y give values outside 0...1 (`curve_timing_outside_unit`).
+- U9. Equal calls are equal; `easeIn` equals `timingCurve(0.42, 0, 1, 1)` and each curve without a duration equals the one of 0.35 s; `smooth`, `snappy` and `bouncy`
+  equal the springs of D19; `delay(0)` and `speed(1)` differ from the plain animation; the order of modifiers matters (`equality_curves`, `equality_springs`,
+  `equality_modifiers`, `custom_identity`).
+- U10. Opacity, offset, `scaleEffect` with its anchor, the frame and the color of a color view and of a filled shape are animated (`presented_*`). A geometry reader sees
+  the new size from the start (`presented_frame`). Colors move through the Oklab space: the recorded colors at a quarter, half and three quarters are those of an even
+  step in it (`presented_fill_color`, `presented_view_color`), which names no Apple rule.
+- U11. `animation(_:value:)` wins over `withAnimation` when its value changed, with `nil` too; it does nothing when its value did not change; of two on one view the inner
+  wins; it reaches the views below it and none of the effects applied to it afterwards (`applies_*`).
+- U12. `Transaction()` has no animation and does not disable animations. `disablesAnimations` stops `animation(_:value:)` and not the transaction's own animation
+  (`transaction_properties`, `applies_disables_*`).
+- U13. The innermost `withAnimation` or `withTransaction` around a write decides; each write keeps its own, so one made before a nested closure or after a closure ends is
+  not moved by it (`applies_transaction_inside_with`, `applies_with_inside_transaction`, `held_write_outside_closure`, `held_nil_nested_after_write`).
+- U14. An animation that does not merge leaves the earlier ones running: each in turn is asked for the change from where the ones before it have got to the sum of all
+  changes up to its own. One that merges takes the last one's place and is asked for that whole sum, from where the change began. A change without animation moves the
+  end and leaves what is under way (`retarget_further`, `retarget_merging`, `retarget_plain_write`).
+
+## Springs on the target
+
+Both rules below are fitted to the recorded values and agree with all of them (`spring_*`, `ending_times`); no source states them.
+
+- A persistent spring (`default`, `spring`, `interactiveSpring`, `smooth`, `snappy`, `bouncy`) is integrated in steps of 1/300 s while the step ends before the time
+  asked (velocity first, then position). It answers nil at a time when the squared magnitudes of its velocity and acceleration are both at most 0.06 squared; a later time
+  may answer a value again. A spring that follows it on the same value goes on from its position and velocity.
+- An interpolating spring is the closed form of the damped oscillator, critical where the damping is above critical, with `initialVelocity` in changes per second. It
+  answers nil from the settling duration of the equal `CASpringAnimation` on ([AnimationObjects](../QuartzCore/AnimationObjects.md), "Settling").
+
+## The animations of a mounted view
+
+- A value of a view (opacity, offset, scale with anchor, the frame modifier's rect without the offsets around it, a color) keeps the new value and runs the animations
+  toward it (U14).
+- Entering or leaving `withTransaction` with another animation or `disablesAnimations` first draws what changed, so each write is drawn in its own transaction. This is
+  the target's own means; SwiftUI draws later.
+- Time is the number of frames since the animation began, at 60 a second, given by a `Timer` of the main run loop. The framework reads no clock. The target's run loop
+  still waits in real time, so under load an animation takes longer, not fewer steps.
+
+## Not probed
+
+The target takes the least it can for each; the inputs would settle it.
+
+- A negative or unbounded delay or duration, a speed of 0 or below, a repeat count below 1, a spring with response, mass or stiffness of 0 or below or a damping below 0,
+  a timing curve with x outside 0...1, a negative scale: trapped.
+- The rest thresholds of a persistent spring for values far from size 1 (an offset of 1000, a color): record `animate(value: 1000.0, ...)` at the times around the end.
+- The end of an interpolating spring between the recorded times: record the first nil of several on a 0.01 s grid.
+- Equality of `linear` and `timingCurve(0, 0, 1, 1)`, of a response spring and the duration spring with the same numbers (the target takes them as equal).
+- Merging of a spring that is delayed or speeded, or after a curve; a custom animation under a repetition.
+- A spring of a `repeatForever` with autoreverses; a change made in a callback during a pass with another animation.
+- `scaleEffect` in a right-to-left layout (the target mirrors the anchor's x, as it does an offset), over a control (trapped) or a shaped tap area (trapped); the pixels of
+  a shape or text scaled up (the target scales what it drew).
+- The frame of a modifier over several views, and views that move because a sibling's size changes: they move at once.
 
 ## How to observe
 
@@ -157,7 +198,7 @@ The oracle runs in real time and a probe has no way to move the framework's cloc
 4. Give `Sampler` and `Freeze` a plain id, so that their `Hashable` conformance is defined.
 
 A probe uses only what the target declares: `CustomAnimation`, `AnimationContext.withState`, `AnimationState.init`, `VectorArithmetic.scale(by:)` and the conformance of `Double` exist
-for these methods. `scaled(by:)` and `interpolate` are not declared.
+for these methods. `scaled(by:)` and `interpolate` are not declared publicly.
 
 Stay within 80 public probes: put the times of one curve into one probe, and several curves of one family into one probe.
 
@@ -172,7 +213,7 @@ The entries of this area name these, one per group: `compile_animation_curves`, 
 
 ## Declarations
 
-- `Animation`, `Transaction` and `withAnimation` moved from `SwiftUI.swift` into `Sources/SwiftUI/Animations.swift` with their existing behavior; everything new traps.
-- The `duration:` forms of `spring` and `interactiveSpring` are `@_disfavoredOverload`, since a call without arguments would be ambiguous; this is a choice (U6).
+- `Animation`, `Transaction`, `withAnimation` and `withTransaction` are in `Sources/SwiftUI/Animations.swift`; what draws the changes is in `AnimationDriver.swift`.
+- The `response:` forms of `spring` and `interactiveSpring` are `@_disfavoredOverload`, so that a call without arguments is the duration form, as the simulator has it (U6).
 - `scaleEffect(_:anchor:)` with a `CGFloat`, `scaleEffect(x:y:anchor:)` and `UnitPoint` are declared because the goal names scale. Their entries are those of the unlanded item
   `SwiftUI/ViewEffects`, which declares the same; whichever lands second keeps one declaration and one entry.

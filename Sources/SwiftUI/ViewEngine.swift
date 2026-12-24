@@ -42,7 +42,8 @@ internal struct SafeArea {
     var tabInsets: UIEdgeInsets?
     lazy var root = ViewNode(engine: self)
     private var revision = 0
-    private var colorLayers: [CALayer] = []
+    var colorLayers: [CALayer] = []
+    let animation = AnimationDriver()
     private var indicatorViews: [IndicatorContainer] = []
     var listContainers: [UIView] = []
     let accessibility = AccessibilityElements()
@@ -295,6 +296,7 @@ internal struct SafeArea {
             accessibility.begin(active: nashiAccessibilityClientArrived())
             passFollowsChange = changePending
             changePending = false
+            animation.beginPass(followsChange: passFollowsChange)
             if let refreshRoot {
                 refreshRoot()
                 currentView = host?.root ?? currentView
@@ -315,6 +317,7 @@ internal struct SafeArea {
                 let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
                 return layout.render(in: placed(layout.size(currentFrame.size), in: currentFrame, alignment: .center, environment: environment))
             }
+            animation.endPass(of: self)
             finish(root)
             systemParts = SystemPartsPreference { rendered[$0]?.value }
             if let host { accessibility.publish(to: host) }
@@ -477,7 +480,7 @@ internal struct SafeArea {
             return ViewLayout(count: 1, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, draw: { rect, _ in
                 if !HiddenLayout.active, let host = self.host {
                     let layer = CALayer()
-                    layer.backgroundColor = environment.resolved(color.uiColor).cgColor
+                    layer.backgroundColor = self.animatedColor(environment.resolved(color.uiColor), of: node).cgColor
                     self.accessibility.shape(in: rect)
                     let destination = self.drawingView ?? host
                     layer.frame = destination.convert(rect, from: host.window)

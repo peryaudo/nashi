@@ -34,7 +34,7 @@ internal struct ShapePaint {
         var path = node.shapePathInput!.path
         if environment.layoutDirection == .rightToLeft { path = path.mirrored(width: width) }
         engine.accessibility.shape(in: rect)
-        engine.drawShape(path, paint: paint, at: rect.origin)
+        engine.drawShape(path, paint: engine.animatedPaint(paint, of: node), at: rect.origin)
         return [:]
     }).textless()
 }

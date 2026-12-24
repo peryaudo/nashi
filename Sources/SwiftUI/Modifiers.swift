@@ -181,6 +181,8 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
         }
         switch operation {
         case let .frame(x, y, alignment):
+            // Several members share this node, so their rects are not one value that changes.
+            let animated = (child.members?.count ?? 1) <= 1 ? node : nil
             return applyToMembers { child in
                 @MainActor func childSize(_ offer: CGSize) -> CGSize {
                     child.size(CGSize(width: x.proposal(offer.width), height: y.proposal(offer.height)))
@@ -189,8 +191,10 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
                     let size = childSize(offer)
                     return CGSize(width: x.answer(offer.width, child: size.width), height: y.answer(offer.height, child: size.height))
                 }, zeroSpacingEdges: engine.isBuildingList && child.spacer ? child.zeroSpacingEdges : [], draw: { rect, proposal in
-                    child.render(in: placed(childSize(rect.size), in: rect, alignment: alignment, environment: environment),
-                                 proposal: CGSize(width: x.proposal(proposal.width), height: y.proposal(proposal.height)))
+                    engine.drawFrame(rect, of: animated) { place in
+                        child.render(in: place(placed(childSize(rect.size), in: rect, alignment: alignment, environment: environment)),
+                                     proposal: CGSize(width: x.proposal(proposal.width), height: y.proposal(proposal.height)))
+                    }
                 }).withBaselines(of: child) { placed(childSize($0), in: CGRect(origin: .zero, size: $0), alignment: alignment, environment: environment) }
             }
         case let .padding(insets):
@@ -493,10 +497,17 @@ internal nonisolated struct AppearanceEffectView<Content: View>: View, LayoutVie
             result.draw = { rect, proposal in
                 switch effect {
                 case let .offset(distance):
-                    let x = environment.layoutDirection == .rightToLeft ? -distance.width : distance.width
-                    return layout.draw(rect.offsetBy(dx: x, dy: distance.height), proposal)
+                    let shown = engine.animation.shown([distance.width, distance.height].map(Double.init), of: node, engine: engine)
+                    let x = environment.layoutDirection == .rightToLeft ? -shown[0] : shown[0]
+                    return engine.animation.drawing(movedBy: CGSize(width: x, height: shown[1])) {
+                        layout.draw(rect.offsetBy(dx: x, dy: shown[1]), proposal)
+                    }
                 case let .opacity(value):
-                    return engine.withOpacity(value) { layout.draw(rect, proposal) }
+                    let shown = engine.animation.shown([value], of: node, engine: engine)[0]
+                    return engine.withOpacity(shown) { layout.draw(rect, proposal) }
+                case let .animation(animation):
+                    guard !engine.animation.transaction.disablesAnimations else { return layout.draw(rect, proposal) }
+                    return engine.animation.drawing(with: animation) { layout.draw(rect, proposal) }
                 default:
                     return layout.draw(rect, proposal)
                 }
