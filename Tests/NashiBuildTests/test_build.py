@@ -3548,8 +3548,19 @@ import CoreGraphics
                 return result.stdout
 
             bundle = Path(json.loads(command("build", source, "--json"))["bundle"])
+            # The app's own three faces, and those every build stages for the system font.
             self.assertEqual(sorted(path.relative_to(bundle).as_posix() for path in bundle.rglob("*.ttf")),
-                             ["Fonts/BIZUDGothic-Regular.ttf", "Fonts/LiberationSans-Bold.ttf",
+                             [".nashi-fallback-fonts/BIZUDGothic-Bold.ttf",
+                              ".nashi-fallback-fonts/BIZUDGothic-Regular.ttf",
+                              ".nashi-system-fonts/LiberationMono-Bold.ttf",
+                              ".nashi-system-fonts/LiberationMono-BoldItalic.ttf",
+                              ".nashi-system-fonts/LiberationMono-Italic.ttf",
+                              ".nashi-system-fonts/LiberationMono-Regular.ttf",
+                              ".nashi-system-fonts/LiberationSans-Bold.ttf",
+                              ".nashi-system-fonts/LiberationSans-BoldItalic.ttf",
+                              ".nashi-system-fonts/LiberationSans-Italic.ttf",
+                              ".nashi-system-fonts/LiberationSans-Regular.ttf",
+                              "Fonts/BIZUDGothic-Regular.ttf", "Fonts/LiberationSans-Bold.ttf",
                               "LiberationSans-Regular.ttf"])
             session = json.loads(command("run", source, "--json"))["session"]
             running = Path(scratch) / ".nashi/sessions" / session
