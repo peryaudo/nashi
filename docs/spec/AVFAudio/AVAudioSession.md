@@ -1,0 +1,206 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# AVFAudio/AVAudioSession
+
+Spec memo for `AVAudioSession` as a value: one shared object that holds what the app asked for (category, mode, policy,
+options, preferences, activation) and answers about a route that no sound device backs. Nothing is heard and no hardware
+event arrives.
+
+## Sources
+
+Read 2026-12-23, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`.
+`S` stands for `https://developer.apple.com/documentation/avfaudio/avaudiosession`, `F` for
+`https://developer.apple.com/documentation/avfaudio`, `C` for
+`https://developer.apple.com/documentation/coreaudiotypes`.
+
+| Tag | Page |
+|---|---|
+| [session] | S |
+| [shared] | S/sharedinstance() |
+| [category] | S/category-swift.struct and its members |
+| [mode] | S/mode-swift.struct and its members |
+| [options] | S/categoryoptions-swift.struct and its members |
+| [policy] | S/routesharingpolicy-swift.enum |
+| [set] | S/setcategory(_:), S/setcategory(_:options:), S/setcategory(_:mode:options:), S/setcategory(_:mode:policy:options:), S/setmode(_:) |
+| [active] | S/setactive(_:options:), S/setactiveoptions |
+| [error] | C/avaudiosession/errorcode and its cases |
+| [props] | the page of the property named, S/<name> |
+| [routing] | F/audio-routing, F/avaudiosessionroutedescription, F/avaudiosessionportdescription, F/avaudiosessiondatasourcedescription, F/avaudiosessionchanneldescription and their members |
+| [interrupt] | S/interruptionnotification, F/handling-audio-interruptions, S/interruptiontype, S/interruptionoptions, S/interruptionreason, F/avaudiosessioninterruption*key |
+| [route-change] | S/routechangenotification, S/routechangereason, F/responding-to-audio-route-changes, F/avaudiosessionroutechange*key |
+| [media] | S/mediaserviceswereresetnotification, S/mediaserviceswerelostnotification |
+| [other-notes] | the pages of the other notifications and keys named below |
+
+Each member's own page is the `url` of its entry in `api-docs/AVFAudio.json`.
+
+## Scope
+
+All of `AVAudioSession`, its nested types, the route, port, data source, channel and capability classes, the two top-level
+option sets, the error codes and the global `userInfo` keys are transcribed. The oracle is iOS 26.2. Entries introduced
+later (the activation and deactivation methods with completion handlers, the lifecycle notifications, messages and context
+types of iOS 27, `Port.mediaDeviceExtension`) and entries iOS does not have (the delegate protocol, the current-hardware
+properties, `setActive(_:withFlags:)`, the spatial experience types, the Now Playing candidacy) are listed and not
+declared. `AVAudioChannelLayout` is declared as a name without members, because one property needs the type.
+`AudioChannelLabel` (`UInt32`), `AVAudioInteger` (`Int`) and `AVAudioSession.ErrorCode` are documented under
+CoreAudioTypes; Nashi has no such module and declares them in `AVFAudio`.
+
+## Documented behavior
+
+### The session and its configuration
+
+- D1. `sharedInstance()` returns the one shared session [shared]; the class is a singleton [session].
+- D2. Before the app configures anything, the session allows playback and not recording, and its audio silences other
+  background audio [session]. The default category is `soloAmbient` [category] and the default mode `default` [props].
+- D3. There are the categories `ambient`, `soloAmbient`, `playback`, `record`, `playAndRecord`, `multiRoute`, and the
+  deprecated `audioProcessing` [category]. `playback`, `playAndRecord`, `soloAmbient` are nonmixable unless an option says
+  otherwise; `ambient` mixes [category].
+- D4. `category`, `mode`, `categoryOptions` and `routeSharingPolicy` report the current configuration [props]. The setters
+  throw [set]. Setting while the session is active changes the route at once [set].
+- D5. `availableCategories` and `availableModes` list what the device supports; not every device supports each one, for
+  instance `record` needs audio input [props].
+- D6. A mode that the category does not support results in default mode behavior [mode]. Stated restrictions:
+  `gameChat` only with `playAndRecord`; `moviePlayback` and `shortFormVideo` only with `playback`; `videoRecording` with
+  `record` or `playAndRecord`; `measurement` with `playback`, `record` or `playAndRecord`; `voiceChat` with
+  `playAndRecord`; `videoChat` with `playAndRecord` or `record`; `dualRoute` only with `multiRoute` and it requires
+  `allowBluetoothHFP`; `default` with every category [mode].
+- D7. An option that the category does not support makes the setter throw [set]. Allowed [options]: `mixWithOthers`,
+  `duckOthers`, `interruptSpokenAudioAndMixWithOthers` with `playAndRecord`, `playback`, `multiRoute`;
+  `defaultToSpeaker` with `playAndRecord`; `allowBluetoothHFP` with `record`, `playAndRecord`; `allowAirPlay` set
+  explicitly only with `playAndRecord`; `overrideMutedMicrophoneInterruption` only with a category that has input;
+  `farFieldInput` with input categories and only together with `allowBluetoothHFP`; `bluetoothHighQualityRecording` only
+  in default mode.
+- D8. Implied options [options] [mode]: `duckOthers` and `interruptSpokenAudioAndMixWithOthers` also set
+  `mixWithOthers`; `ambient` sets `mixWithOthers` by itself; `record` and `multiRoute` clear `allowAirPlay` and
+  `allowBluetoothA2DP`; `videoChat` applies `allowBluetoothHFP` and `defaultToSpeaker`; `voiceChat` applies
+  `allowBluetoothHFP`. Only a change of category resets `defaultToSpeaker`.
+- D9. Route sharing policies are `default`, `longFormAudio`, `longFormVideo`, `independent`; an app should not set
+  `independent` [policy]. Options go only with the default policy; with a long-form policy the category `playback` and the
+  modes `default`, `moviePlayback`, `spokenAudio` can be used [set].
+- D10. `allowHapticsAndSystemSoundsDuringRecording` and `supportsMultichannelContent` start false;
+  `prefersInterruptionOnRouteDisconnect` starts true; output mute starts false [props]. Each has a throwing setter.
+
+### Activation and errors
+
+- D11. `setActive(_:options:)` activates or deactivates and throws on failure [active]. `notifyOthersOnDeactivation` is
+  only for deactivation [active].
+- D12. Activation fails when a session of higher priority, such as a call, holds audio and neither mixes; activating
+  `record` or `playAndRecord` during another app's call fails with `insufficientPriority`. Deactivating while audio
+  objects run stops them, leaves the session inactive and reports `isBusy` [active].
+- D13. Error meanings [error]: `badParam` illegal property value; `incompatibleCategory` operation not supported by the
+  category (the documented example is `setPreferredInputNumberOfChannels(_:)` under `playback`); `sessionNotActive`;
+  `cannotInterruptOthers` activation of a nonmixable session in the background; `cannotStartPlaying`,
+  `cannotStartRecording`, `expiredSession`, `insufficientPriority`, `isBusy`, `mediaServicesFailed`,
+  `missingEntitlement`, `resourceNotAvailable`, `siriIsRecording`, `unspecified`, `none` (success).
+- D14. A requested channel count below 1 or above the maximum for the route is an error [props]. Input gain is 0.0 to 1.0
+  and `isInputGainSettable` is to be checked first [props].
+
+### Route, hardware values and preferences
+
+- D15. `currentRoute` describes the current inputs and outputs as port descriptions; apps do not create route
+  descriptions [routing]. A port has a type, a name, a UID, channels, data sources and flags; a channel has a name, a
+  number, a label and its port's UID [routing].
+- D16. `availableInputs` depends on category and mode; under `playback` it is empty [props].
+- D17. `preferredInput` is nil until set or when the preferred port is gone; `setPreferredInput(_:)` takes an entry of
+  `availableInputs`, after category and mode are set and the session is active [props].
+- D18. `outputVolume` is the system volume, 0.0 to 1.0, set only by the person [props].
+- D19. `preferredSampleRate` and `preferredIOBufferDuration` report what was set and may be set before or after
+  activation; `sampleRate` and `ioBufferDuration` report the actual values [props]. The channel-count preferences and
+  data source preferences are set after category, mode and activation [props] [routing].
+- D20. `overrideOutputAudioPort(.speaker)` is valid for `playAndRecord` only and lasts until the route changes or
+  `.none` is set [props].
+- D21. `secondaryAudioShouldBeSilencedHint` says another app's nonmixable audio plays; `isOtherAudioPlaying` says any
+  other audio plays [props].
+- D22. `inputDataSource(s)` and `outputDataSource(s)` are nil when the sources cannot be switched [props].
+- D23. `recordPermission` (deprecated) is `undetermined`, `denied` or `granted`; `requestRecordPermission(_:)` prompts the
+  person if undetermined and ends an app that lacks the microphone usage string [props].
+- D24. `renderingMode` is `notApplicable` unless an AirPlay or car route plays through the player classes with an active
+  session; `supportedOutputChannelLayouts` is then empty [props].
+- D25. The data source, port and channel objects and the capability classes have no public initializer [routing].
+
+### Notifications and `userInfo`
+
+| Notification | `userInfo` | Thread |
+|---|---|---|
+| `interruptionNotification` | `AVAudioSessionInterruptionTypeKey`: unsigned number of an `InterruptionType`; when ended, `AVAudioSessionInterruptionOptionKey`: unsigned number of `InterruptionOptions`; `AVAudioSessionInterruptionReasonKey`; deprecated `AVAudioSessionInterruptionWasSuspendedKey`: Boolean number, on a begin caused by suspension [interrupt] | main |
+| `routeChangeNotification` | `AVAudioSessionRouteChangeReasonKey`: unsigned number of a `RouteChangeReason`; `AVAudioSessionRouteChangePreviousRouteKey`: the earlier `AVAudioSessionRouteDescription` [route-change] | a secondary thread |
+| `mediaServicesWereLostNotification`, `mediaServicesWereResetNotification` | none [media] | main |
+| `silenceSecondaryAudioHintNotification` | `AVAudioSessionSilenceSecondaryAudioHintTypeKey`: number of a `SilenceSecondaryAudioHintType`; only to foreground apps with an active session [other-notes] | main |
+| `spatialPlaybackCapabilitiesChangedNotification` | `AVAudioSessionSpatialAudioEnabledKey` [other-notes] | not stated |
+| `renderingModeChangeNotification` | key `AVAudioSessionRenderingModeNewRenderingModeKey`: integer mode [other-notes] | not stated |
+| `renderingCapabilitiesChangeNotification` | not stated | not stated |
+| `microphoneInjectionCapabilitiesChangeNotification` | `AVAudioSessionMicrophoneInjectionIsAvailableKey`: Boolean number [other-notes] | not stated |
+| `outputMuteStateChangeNotification` | `muteStateKey`: Boolean number [other-notes] | not stated |
+| `userIntentToUnmuteOutputNotification` | not stated [other-notes] | not stated |
+| `availableInputsChangeNotification` | none [other-notes] | not stated |
+
+The system deactivates the session of a suspended app and delivers an interruption on return [interrupt]. After a media
+services reset the app configures the session again; observers need not register again [media].
+
+## Domains to record whole
+
+No rule generates these; the probes record every member (R68):
+
+- the raw value of every case of `ErrorCode`, `InterruptionType`, `InterruptionReason`, `RouteChangeReason`,
+  `SilenceSecondaryAudioHintType`, `PortOverride`, `IOType`, `PromptStyle`, `RecordPermission`, `RenderingMode`,
+  `RouteSelection`, `RouteSharingPolicy` (and `longForm`), `StereoOrientation`, `MicrophoneInjectionMode`;
+- the bits of every member of `CategoryOptions`, `InterruptionOptions`, `SetActiveOptions`, and the two deprecated
+  `Int` flag constants;
+- the raw string of every `Category`, `Mode`, `Port`, `Orientation`, `Location`, `PolarPattern` constant;
+- the string of every declared notification name and `userInfo` key.
+
+## Unspecified: confirm with a probe
+
+The oracle has not run for this area; nothing below is an oracle answer.
+
+- U1. The domains above. Among them whether `allowBluetooth` equals `allowBluetoothHFP`, and whether `init?(rawValue:)` of
+  an undeclared number gives nil or a value, per enum.
+- U2. A fresh app's `category`, `mode`, `categoryOptions` (empty, or with bits), `routeSharingPolicy`,
+  `preferredSampleRate` and `preferredIOBufferDuration` (0 or a device value), the preferred channel counts,
+  `preferredInput`, `promptStyle`, `recordPermission`, `prefersNoInterruptionsFromSystemAlerts`,
+  `prefersEchoCancelledInput`, `preferredInputOrientation`, `preferredMicrophoneInjectionMode`.
+- U3. Whether `sharedInstance()` returns the identical object each time.
+- U4. For each category, what `categoryOptions` reads back after setting it with no options: the implied bits of D8
+  present or not. The same after `videoChat`, `voiceChat`, `duckOthers`.
+- U5. For an option the category does not allow (D7): a throw or silent success; the thrown error's domain, code and
+  `userInfo`; whether category, mode and options then stay as before.
+- U6. For a mode the category does not allow (D6): a throw, or success with `mode` reading the asked or the default mode.
+- U7. What `setCategory(_:)`, `setCategory(_:options:)` and `setMode(_:)` do to the parts they do not name (mode after a
+  category change; options after `setMode`; policy after a setter without one).
+- U8. A custom `Category(rawValue:)` or `Mode(rawValue:)` that names nothing: throw and code.
+- U9. Long-form policy with a category, mode or option D9 excludes; setting `independent`.
+- U10. Activation in each category: success or error; a second activation; deactivation of a session never activated;
+  `notifyOthersOnDeactivation` passed with activation.
+- U11. `currentRoute` for each category, before and after activation: the number of inputs and outputs, each port's type,
+  name, UID, channels (name, number, label), data sources and flags; whether two reads give equal or identical objects.
+- U12. `outputVolume`, `sampleRate`, `ioBufferDuration`, the latencies, the current and maximum channel counts,
+  `inputGain`, `isInputGainSettable`, `isInputAvailable`, `availableInputs`, `availableCategories` and `availableModes`
+  with their order, inactive and active. The simulator takes some of these from its host Mac; a probe that reads the same
+  twice, on separate runs, tells a fixed value from a host value.
+- U13. Each setter of a preference (sample rate, buffer duration, channel counts including 0 and above the maximum, input
+  gain outside 0 to 1, preferred input nil or an input port, data sources nil, haptics, multichannel, no system alerts,
+  route-disconnect, echo cancellation, output mute, aggregated I/O, microphone injection, input orientation, output
+  override under a category other than `playAndRecord`): throw and code, or what the matching property reads afterwards,
+  inactive and active.
+- U14. `secondaryAudioShouldBeSilencedHint`, `isOtherAudioPlaying`, `renderingMode`, `supportedOutputChannelLayouts`,
+  `isEchoCancelledInputAvailable`, `isMicrophoneInjectionAvailable`.
+- U15. Which configuration calls post `routeChangeNotification` in a run without hardware events (a category change;
+  activation; output override; none), the reason, the previous route, the posting thread, the notification's `object`, and
+  whether delivery has happened when the call returns. A probe observes for a bounded time and records that none came.
+- U16. Whether `interruptionNotification` or a media services notification is ever posted by a configuration or
+  activation call of one app (expected: a bounded wait tells).
+- U17. The `description` of the session, route and port objects is not asked; it is not part of the value.
+- U18. Whether `outputVolume`, `category`, `currentRoute` and the other properties documented as observable deliver an
+  initial key-value observation.
+
+## Not probed
+
+- Interruptions, route changes by hardware, media services resets, and the `userInfo` values they carry: they need a
+  hardware or system event, which no probe waits for. Their names, keys and raw values are covered by the domains above.
+- `requestRecordPermission(_:)` and `prepareRouteSelectionForPlayback` with a long-form video policy may show a system
+  prompt that no run answers.
+
+## Decisions
+
+- K1. The target keeps the session's configuration in memory and opens no sound device; what a fresh session answers, what
+  each setter accepts and throws, and the route and hardware values are those the goldens record. Where a value comes from
+  the oracle's host, the implementer takes the recorded one, and any member with no record stays a trap.
+- K2. The target posts a notification only where a golden shows the call that posts it.
