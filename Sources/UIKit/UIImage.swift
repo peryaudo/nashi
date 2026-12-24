@@ -9,33 +9,7 @@ internal import NashiRuntime
 // docs/spec/UIKit/UIImage.md, D1–D10 and U1–U10, U50–U52.
 @objc(UIImage)
 open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProviderWriting, @unchecked Sendable {
-    // Type references from the UIImage inventory; their own member inventories remain open.
-    open class Configuration: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
-        private let storedTraits: UITraitCollection?
-
-        private init(storedTraits: UITraitCollection?) {
-            self.storedTraits = storedTraits
-            super.init()
-        }
-        public convenience init(traitCollection: UITraitCollection?) { self.init(storedTraits: traitCollection) }
-        public convenience init(locale: Locale?) { nashiUnimplemented("UIImage.Configuration.init(locale:)") }
-        public required init?(coder: NSCoder) { nashiUnimplemented("UIImage.Configuration.init(coder:)") }
-
-        // https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding
-        public static var supportsSecureCoding: Bool { true }
-        open func encode(with coder: NSCoder) { nashiUnimplemented("UIImage.Configuration.encode(with:)") }
-        open func copy(with zone: NSZone? = nil) -> Any { self }
-
-        public var traitCollection: UITraitCollection? { storedTraits }
-        public var locale: Locale? { nashiUnimplemented("UIImage.Configuration.locale") }
-        public func applying(_ otherConfiguration: UIImage.Configuration?) -> Self {
-            nashiUnimplemented("UIImage.Configuration.applying(_:)")
-        }
-        public func withTraitCollection(_ traitCollection: UITraitCollection?) -> Self {
-            nashiUnimplemented("UIImage.Configuration.withTraitCollection(_:)")
-        }
-        public func withLocale(_ locale: Locale?) -> Self { nashiUnimplemented("UIImage.Configuration.withLocale(_:)") }
-    }
+    // Configuration, SymbolConfiguration and their value types are in UIImageSymbolConfiguration.swift.
     // The raw values are the oracle's (docs/spec/UIKit/UITraitCollection.md, U12).
     @frozen public struct DynamicRange: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public let rawValue: Int
@@ -96,9 +70,19 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         self.init(answering: image)
     }
     public convenience init?(named name: String, in bundle: Bundle? = nil, variableValue: Double, configuration: Configuration? = nil) { nashiUnimplemented("UIImage.init(named:in:variableValue:configuration:)") }
-    public init?(systemName name: String) { nashiUnimplemented("UIImage.init(systemName:)") }
-    public init?(systemName name: String, compatibleWith traitCollection: UITraitCollection?) { nashiUnimplemented("UIImage.init(systemName:compatibleWith:)") }
-    public init?(systemName name: String, withConfiguration configuration: Configuration?) { nashiUnimplemented("UIImage.init(systemName:withConfiguration:)") }
+    public convenience init?(systemName name: String) {
+        guard let image = UIImage.symbol(name, configuration: nil) else { return nil }
+        self.init(answering: image)
+    }
+    public convenience init?(systemName name: String, compatibleWith traitCollection: UITraitCollection?) {
+        let configuration = Configuration(traitCollection: traitCollection)
+        guard let image = UIImage.symbol(name, configuration: configuration) else { return nil }
+        self.init(answering: image)
+    }
+    public convenience init?(systemName name: String, withConfiguration configuration: Configuration?) {
+        guard let image = UIImage.symbol(name, configuration: configuration) else { return nil }
+        self.init(answering: image)
+    }
     public convenience init?(systemName name: String, variableValue: Double, configuration: Configuration? = nil) { nashiUnimplemented("UIImage.init(systemName:variableValue:configuration:)") }
     // UIImage.md, "Files".
     public init?(contentsOfFile path: String) {
@@ -122,7 +106,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open class func animatedImageNamed(_ name: String, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedImageNamed(_:duration:)") }
     open class func animatedImage(with images: [UIImage], duration: TimeInterval) -> UIImage? {
         guard let first = images.first else { return nil }
-        guard first.frames == nil else { nashiUnimplemented("UIImage.animatedImage(with:duration:)") }
+        guard first.frames == nil, first.symbolName == nil else { nashiUnimplemented("UIImage.animatedImage(with:duration:)") }
         let image = UIImage(backing: first.backing, scale: first.storedScale, orientation: first.orientation, mode: first.mode, alignment: first.alignment, caps: first.storedCaps, resizingMode: first.storedResizingMode)
         image.nashiTint = first.nashiTint
         image.frames = images
@@ -134,13 +118,15 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open class func animatedResizableImageNamed(_ name: String, capInsets: UIEdgeInsets, resizingMode: ResizingMode, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedResizableImageNamed(_:capInsets:resizingMode:duration:)") }
     // UIImage.md, "Preparation and thumbnails".
     open func preparingForDisplay() -> UIImage? {
-        backing == nil ? nil : derived("UIImage.preparingForDisplay()")
+        guard symbolName == nil else { nashiUnimplemented("UIImage.preparingForDisplay() of a symbol") }
+        return backing == nil ? nil : derived("UIImage.preparingForDisplay()")
     }
     open func prepareForDisplay(completionHandler: @escaping @Sendable (UIImage?) -> Void) {
         DispatchQueue.global().async { completionHandler(self.preparingForDisplay()) }
     }
     open func byPreparingForDisplay() async -> UIImage? { preparingForDisplay() }
     open func preparingThumbnail(of size: CGSize) -> UIImage? {
+        guard symbolName == nil else { nashiUnimplemented("UIImage.preparingThumbnail(of:) of a symbol") }
         guard let backing else { return nil }
         // What a thumbnail keeps of an animation has not been observed.
         guard frames == nil else { nashiUnimplemented("UIImage.preparingThumbnail(of:)") }
@@ -168,22 +154,44 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         DispatchQueue.global().async { completionHandler(self.preparingThumbnail(of: size)) }
     }
     open func byPreparingThumbnail(ofSize size: CGSize) async -> UIImage? { preparingThumbnail(of: size) }
-    open func withConfiguration(_ configuration: Configuration) -> UIImage { nashiUnimplemented("UIImage.withConfiguration(_:)") }
-    open func applyingSymbolConfiguration(_ configuration: SymbolConfiguration) -> UIImage? { nashiUnimplemented("UIImage.applyingSymbolConfiguration(_:)") }
+    // D12: replaces the image's configuration.
+    open func withConfiguration(_ configuration: Configuration) -> UIImage {
+        guard symbolName != nil else { return configured(configuration) }
+        return reconfigured(SymbolConfiguration.nashiImageConfiguration(configuration))
+    }
+    // D12: applies on top of it.
+    open func applyingSymbolConfiguration(_ configuration: SymbolConfiguration) -> UIImage? {
+        guard symbolName != nil, let current = symbolConfiguration else {
+            return configured(storedConfiguration?.applying(configuration) ?? configuration)
+        }
+        let applied = current.applying(configuration)
+        return applied === current ? self : reconfigured(applied)
+    }
     open func imageFlippedForRightToLeftLayoutDirection() -> UIImage {
         let image = derived("UIImage.imageFlippedForRightToLeftLayoutDirection()")
         image.flips = true
         return image
     }
-    open func imageWithoutBaseline() -> UIImage { nashiUnimplemented("UIImage.imageWithoutBaseline()") }
-    open func withBaselineOffset(fromBottom baselineOffset: CGFloat) -> UIImage { nashiUnimplemented("UIImage.withBaselineOffset(fromBottom:)") }
+    open func imageWithoutBaseline() -> UIImage {
+        let image = derived("UIImage.imageWithoutBaseline()")
+        image.baselineOverride = .some(nil)
+        return image
+    }
+    open func withBaselineOffset(fromBottom baselineOffset: CGFloat) -> UIImage {
+        let image = derived("UIImage.withBaselineOffset(fromBottom:)")
+        image.baselineOverride = .some(baselineOffset)
+        return image
+    }
     open class var add: UIImage { nashiUnimplemented("UIImage.add") }
     open class var remove: UIImage { nashiUnimplemented("UIImage.remove") }
     open class var actions: UIImage { nashiUnimplemented("UIImage.actions") }
     open class var checkmark: UIImage { nashiUnimplemented("UIImage.checkmark") }
     open class var strokedCheckmark: UIImage { nashiUnimplemented("UIImage.strokedCheckmark") }
-    open var configuration: Configuration? { nashiUnimplemented("UIImage.configuration") }
-    open var symbolConfiguration: SymbolConfiguration? { nashiUnimplemented("UIImage.symbolConfiguration") }
+    // D11.
+    open var configuration: Configuration? { storedConfiguration ?? Configuration(traitCollection: nil) }
+    open var symbolConfiguration: SymbolConfiguration? {
+        symbolName == nil ? nil : storedConfiguration as? SymbolConfiguration
+    }
     open var traitCollection: UITraitCollection { nashiUnimplemented("UIImage.traitCollection") }
     open func imageRestrictedToStandardDynamicRange() -> UIImage { nashiUnimplemented("UIImage.imageRestrictedToStandardDynamicRange()") }
     public func heicData() -> Data? { nashiUnimplemented("UIImage.heicData()") }
@@ -206,6 +214,13 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     private var frames: [UIImage]?
     private var frameDuration: TimeInterval = 0
     private var flips = false
+    // A symbol image has a name, a symbol configuration and no backing.
+    private var symbolName: String?
+    private var storedConfiguration: Configuration?
+    private var alignsAsGiven = false
+    private var baselineOverride: CGFloat??
+    private let renderLock = NSLock()
+    private var rendering: CGImage?
 
     public override init() {
         backing = nil
@@ -249,6 +264,93 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         storedCaps = caps
         storedResizingMode = resizingMode
         super.init()
+    }
+
+    private static func symbol(_ name: String, configuration: Configuration?) -> UIImage? {
+        // A name of the table without a recording is a symbol too; its size traps.
+        switch SymbolRecordings.recorded(name) ?? (SystemIconTable.icon(for: name) != nil ? true : nil) {
+        case false: return nil
+        case true: return cachedSymbol(name, SymbolConfiguration.nashiImageConfiguration(configuration))
+        default:
+            // A lookup is exact: a name that differs from a symbol's in case or outer space has none.
+            let plain = name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+            if name.isEmpty || (plain != name && SystemIconTable.icon(for: plain) != nil) { return nil }
+            nashiUnimplemented("UIImage(systemName:) of \(name), which SystemIconTable lacks")
+        }
+    }
+
+    private static func cachedSymbol(_ name: String, _ configuration: SymbolConfiguration) -> UIImage {
+        let traits = configuration.traitCollection
+        let key = SymbolImageCache.Key(name: name, values: configuration.symbolValues,
+                                       traits: traits,
+                                       locale: configuration.locale?.identifier)
+        return SymbolImageCache.shared.image(key) {
+            // The screen's scale.
+            let image = UIImage(backing: nil, scale: 3, orientation: .up, mode: .automatic, alignment: .zero,
+                                caps: .zero, resizingMode: .tile)
+            image.symbolName = name
+            image.storedConfiguration = configuration
+            return image
+        }
+    }
+
+    /// This symbol under another configuration: the lookup's own image where nothing else was changed.
+    private func reconfigured(_ configuration: SymbolConfiguration) -> UIImage {
+        guard let symbolName else { return self }
+        let plain = UIImage.cachedSymbol(symbolName, configuration)
+        if mode == .automatic && nashiTint == nil && !flips && !alignsAsGiven && baselineOverride == nil
+            && !nashiResizable && orientation == .up {
+            return plain
+        }
+        return configured(configuration)
+    }
+
+    private func configured(_ configuration: Configuration) -> UIImage {
+        let image = derived("UIImage.withConfiguration(_:)")
+        image.storedConfiguration = configuration
+        image.frames = frames
+        image.frameDuration = frameDuration
+        return image
+    }
+
+    /// The symbol image a view shows under its preferred configuration: what the image itself
+    /// sets wins, value by value.
+    func nashiPreferring(_ preferred: SymbolConfiguration?) -> UIImage {
+        guard let preferred, let current = symbolConfiguration else { return self }
+        let merged = preferred.applying(current)
+        return merged.symbolValues == current.symbolValues ? self : reconfigured(merged)
+    }
+
+    private var symbolMetrics: SymbolMetrics? {
+        guard let symbolName, let configuration = symbolConfiguration else { return nil }
+        return SymbolMetrics.of(symbolName, configuration.symbolValues, traits: configuration.traitCollection)
+    }
+
+    private var symbolColor: UIColor? { symbolConfiguration?.symbolValues.color?.colors.first }
+
+    /// Whether the image takes the color of where it is drawn (D13).
+    package var nashiIsTemplate: Bool {
+        guard symbolName != nil else { return mode == .alwaysTemplate }
+        if mode == .alwaysOriginal || symbolColor != nil { return false }
+        return mode == .alwaysTemplate || nashiTint == nil
+    }
+
+    // The icon for the name in the recorded size, in the first configured color or else black.
+    private var symbolImage: CGImage? {
+        guard let symbolName, let metrics = symbolMetrics else { return nil }
+        renderLock.lock()
+        defer { renderLock.unlock() }
+        if let rendering { return rendering }
+        guard SystemIconTable.icon(for: symbolName) != nil else {
+            nashiUnimplemented("UIImage.cgImage of \(symbolName), which SystemIconTable lacks")
+        }
+        let raw = symbolConfiguration?.symbolValues.weight.rawValue ?? 0
+        // As in sizing: unspecified is regular, and a raw value outside the cases the nearest case.
+        let weight = UIImage.SymbolWeight.fontWeights[raw == 0 ? 3 : min(max(raw, 1), 9) - 1]
+        rendering = SystemIcon.image(named: symbolName, weight: weight, size: metrics.size,
+                                     fitting: CGRect(origin: .zero, size: metrics.size),
+                                     color: (symbolColor ?? UIColor.black).cgColor, scale: storedScale)?.cgImage
+        return rendering
     }
 
     public init?(data: Data) {
@@ -328,10 +430,11 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         return (image, orientation)
     }
 
-    open var cgImage: CGImage? { backing }
+    open var cgImage: CGImage? { backing ?? symbolImage }
     open var scale: CGFloat { storedScale }
     open var imageOrientation: Orientation { orientation }
     open var size: CGSize {
+        if let symbolMetrics { return symbolMetrics.size }
         guard let backing else { return .zero }
         let w = CGFloat(backing.width) / storedScale
         let h = CGFloat(backing.height) / storedScale
@@ -344,27 +447,45 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open var renderingMode: RenderingMode { mode }
     open var capInsets: UIEdgeInsets { storedCaps }
     open var resizingMode: ResizingMode { storedResizingMode }
-    open var alignmentRectInsets: UIEdgeInsets { alignment }
+    open var alignmentRectInsets: UIEdgeInsets {
+        alignsAsGiven ? alignment : symbolMetrics?.insets ?? alignment
+    }
     // UIImage.md, D29 and U10; UIImageView.md Q37.
     open var images: [UIImage]? { frames }
     // UIImage.md, D29 and U10; UIImageView.md Q37.
     open var duration: TimeInterval { frameDuration }
     // docs/spec/UIKit/UIImage.md, D29 and U10: bitmap rather than symbol backing.
-    open var isSymbolImage: Bool { false }
+    open var isSymbolImage: Bool { symbolName != nil }
     // docs/spec/UIKit/UIImage.md, U2, U10 and D11.
     open var flipsForRightToLeftLayoutDirection: Bool { flips }
     // docs/spec/UIKit/UIImage.md, U10.
-    open var baselineOffsetFromBottom: CGFloat? { nil }
+    open var baselineOffsetFromBottom: CGFloat? {
+        if let baselineOverride { return baselineOverride }
+        return symbolMetrics?.baseline
+    }
     // docs/spec/UIKit/UIImage.md, U10: ordinary bitmap backing.
     open var isHighDynamicRange: Bool { false }
 
     // UIImage.md U51: cap insets and resizing mode do not take part.
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? UIImage else { return false }
-        return self === other || (backing === other.backing && storedScale == other.storedScale && orientation == other.orientation && mode == other.mode && alignment == other.alignment && nashiTint == other.nashiTint && frameDuration == other.frameDuration && frames == other.frames)
+        return self === other || (symbolName == other.symbolName && storedConfiguration == other.storedConfiguration
+            && alignsAsGiven == other.alignsAsGiven && baselineOverride == other.baselineOverride
+            && (symbolName == nil || flips == other.flips) && backing === other.backing && storedScale == other.storedScale && orientation == other.orientation && mode == other.mode && alignment == other.alignment && nashiTint == other.nashiTint && frameDuration == other.frameDuration && frames == other.frames)
     }
 
-    open override var hash: Int { backing.map { ObjectIdentifier($0).hashValue } ?? 0 }
+    open override var hash: Int {
+        guard let symbolName else { return backing.map { ObjectIdentifier($0).hashValue } ?? 0 }
+        // Two names of one glyph hash alike: the same icon and the same recorded values.
+        guard let icon = SystemIconTable.icon(for: symbolName), let recording = SymbolRecordings.shared.of(symbolName) else {
+            return symbolName.hashValue
+        }
+        var hasher = Hasher()
+        hasher.combine(icon.icon)
+        hasher.combine(icon.filled)
+        hasher.combine(recording.atBodyAndHundred)
+        return hasher.finalize()
+    }
 
     private func derived(_ member: String, orientation: Orientation? = nil, mode: RenderingMode? = nil,
                          alignment: UIEdgeInsets? = nil, caps: UIEdgeInsets? = nil,
@@ -377,7 +498,16 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         image.nashiTint = nashiTint
         image.nashiResizable = nashiResizable
         image.flips = flips
+        image.takeSymbol(from: self)
+        if alignment != nil { image.alignsAsGiven = true }
         return image
+    }
+
+    private func takeSymbol(from other: UIImage) {
+        symbolName = other.symbolName
+        storedConfiguration = other.storedConfiguration
+        alignsAsGiven = other.alignsAsGiven
+        baselineOverride = other.baselineOverride
     }
 
     private var isOpaqueBacking: Bool {
@@ -399,6 +529,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         image.flips = flips
         image.frames = frames
         image.frameDuration = frameDuration
+        image.takeSymbol(from: self)
         return image
     }
     // UIImage.md D15; UIImageView.md Q28.
@@ -439,6 +570,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     }
     open func drawAsPattern(in rect: CGRect) { nashiDrawPattern(in: rect) }
     public func pngData() -> Data? {
+        guard symbolName == nil else { nashiUnimplemented("UIImage.pngData() of a symbol") }
         guard let backing else { return nil }
         guard let data = nashiPNGData(backing, orientation: exifOrientation, scale: storedScale) else {
             nashiUnimplemented("UIImage.pngData()")
@@ -446,6 +578,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         return data
     }
     public func jpegData(compressionQuality: CGFloat) -> Data? {
+        guard symbolName == nil else { nashiUnimplemented("UIImage.jpegData(compressionQuality:) of a symbol") }
         guard let backing else { return nil }
         guard let data = nashiJPEGData(backing, quality: compressionQuality,
                                        orientation: exifOrientation, scale: storedScale) else {

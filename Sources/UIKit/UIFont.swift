@@ -96,6 +96,8 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
 
     internal var isScaled: Bool { scaling != nil }
+    internal var nashiWeight: Weight { weight }
+    internal var nashiIsSystem: Bool { isSystem }
 
     /// This font at `pointSize` as the result of the metrics of `textStyle` with the cap `maximumPointSize`.
     internal func scaled(to pointSize: CGFloat, by textStyle: TextStyle, maximumPointSize: CGFloat?) -> UIFont {

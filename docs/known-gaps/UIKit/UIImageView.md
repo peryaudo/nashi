@@ -52,9 +52,9 @@ and fails the warning-free module build. Both `compile_UIImageView_imageDynamicR
 `compile_UIImageView_preferredImageDynamicRange` now pass. Range values and runtime behavior
 remain deferred.
 
-`mode_sizes` records 32×16 for all modes and after symbol configuration (Q8). The target
-cannot compile `UIImage.SymbolConfiguration(pointSize:)`: `api-docs/UIKit.json` lists the
-class and none of its initializers.
+`mode_sizes` records 32×16 for all modes and after symbol configuration (Q8). The run of
+2026-12-22 could not compile `UIImage.SymbolConfiguration(pointSize:)`, which
+`UIKit/SymbolLookup` has since declared.
 
 ### Missing prerequisites in other areas
 
@@ -79,15 +79,15 @@ class and none of its initializers.
 
 Transcribed for the inventory. Their compile probes observe the declaration only.
 
-- Symbol images: `preferredSymbolConfiguration`, the `addSymbolEffect` and `removeSymbolEffect` methods,
-  `setSymbolImage(_:contentTransition:options:completion:)`, `removeAllSymbolEffects(options:animated:)`. The
-  glyphs are Apple's assets and cannot be in the repository (PROMPT.md §2.1 item 8).
+- Symbol effects: the `addSymbolEffect` and `removeSymbolEffect` methods,
+  `setSymbolImage(_:contentTransition:options:completion:)`, `removeAllSymbolEffects(options:animated:)`.
+  `preferredSymbolConfiguration` is specified by `docs/spec/UIKit/SymbolLookup.md`.
 - High dynamic range: `imageDynamicRange`, `preferredImageDynamicRange`.
 - `adjustsImageSizeForAccessibilityContentSizeCategory`, which matters for images with vector data.
 - The conformances, beyond being there.
 
-Types these declarations name that have no entry in any area yet: `UIImage.SymbolConfiguration`,
-`UIImage.DynamicRange`, `UISymbolEffectCompletion`, `UIAccessibilityContentSizeCategoryImageAdjusting`, and the
+Types these declarations name that have no entry in any area yet:
+`UISymbolEffectCompletion`, `UIAccessibilityContentSizeCategoryImageAdjusting`, and the
 types of the Symbols framework.
 
 ## Entries without a compile probe

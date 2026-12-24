@@ -23,6 +23,16 @@ fitted data behind it, and may differ from iOS by pixels, more the farther from 
 - A well-formed name that no recording knows traps, where Apple may give nil. The golden of
   `lookup_made_up` records nil for such a name, and no rule gives it.
 
+## Public probes left failing
+
+- `lookup_made_up`: the made-up name of "Names" above.
+- `default_backing`: reads `UIImage.ciImage`, of the type `CIImage` of the module CoreImage, which
+  the target lacks. It also records the pixel size of Apple's drawing, which is not reproduced.
+- `view_baseline_anchors`: names `NSLayoutConstraint` and the layout anchors
+  (`UIKit/LayoutConstraints`), which the target does not declare yet.
+- `view_preferred_text_style_category`: names `UIView.traitOverrides`
+  (`UIKit/UITraitCollection`), whose type the target does not declare yet.
+
 ## Drawing and members outside the area
 
 - Apple's drawing: Nashi draws similar icons (PROMPT.md §2.2 item 10, ADR-0299). The pixel size of a

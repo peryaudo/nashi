@@ -6,7 +6,6 @@ internal import ObjectiveC
 
 /// The icon that stands for one of Apple's symbol names (PROMPT.md §2.2 item 10): the set's outline,
 /// changed only in size, color and mirroring. For UIKit and SwiftUI alone.
-@MainActor
 package enum SystemIcon {
     private static let largestPixelSide: CGFloat = 4096
 
@@ -37,6 +36,7 @@ package enum SystemIcon {
 
     /// A square image of `size` points in `color`. Nil where `path` is nil, or when the image would
     /// have no pixel or more than 4096 to a side.
+    @MainActor
     package static func image(named name: String, weight: UIFont.Weight, size: CGFloat, color: UIColor,
                              scale: CGFloat? = nil, mirrored: Bool = false) -> UIImage? {
         let scale = scale ?? UIScreen.main.scale

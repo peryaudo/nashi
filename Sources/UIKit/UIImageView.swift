@@ -30,7 +30,7 @@ open class UIImageView: UIView {
         updateContents()
     }
     private func updateContents() {
-        let shown = isHighlighted ? highlightedImage ?? image : image
+        let shown = (isHighlighted ? highlightedImage ?? image : image)?.nashiPreferring(preferredSymbolConfiguration)
         layer.contents = shown?.cgImage
         updateTint(shown)
         layer.isOpaque = shown?.cgImage == nil
@@ -71,7 +71,7 @@ open class UIImageView: UIView {
     // UIImageView Q24–Q28: a template takes the view's tint of the moment it is
     // drawn, even when the image carries its own; any other image keeps its own.
     private func updateTint(_ shown: UIImage?) {
-        if shown?.renderingMode == .alwaysTemplate {
+        if shown?.nashiIsTemplate == true {
             layer.contentsTint = { [weak self] in
                 nonisolated(unsafe) var color: CGColor?
                 MainActor.assumeIsolated { color = self?.tintColor?.cgColor }
@@ -85,7 +85,10 @@ open class UIImageView: UIView {
         }
     }
 
-    internal var sizingImage: UIImage? { animationImages?.first ?? highlightedAnimationImages?.first ?? image ?? highlightedImage }
+    internal var sizingImage: UIImage? {
+        (animationImages?.first ?? highlightedAnimationImages?.first ?? image ?? highlightedImage)?
+            .nashiPreferring(preferredSymbolConfiguration)
+    }
 
     // UIImageView Q32–Q36, Q43: a change of the timing, the highlight or the array
     // in use stops the animation; the layer keeps the still image throughout.
@@ -151,10 +154,7 @@ open class UIImageView: UIView {
         get { nashiUnimplemented("UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory") }
         set { nashiUnimplemented("UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory") }
     }
-    open var preferredSymbolConfiguration: UIImage.SymbolConfiguration? {
-        get { nashiUnimplemented("UIImageView.preferredSymbolConfiguration") }
-        set { nashiUnimplemented("UIImageView.preferredSymbolConfiguration") }
-    }
+    open var preferredSymbolConfiguration: UIImage.SymbolConfiguration? { didSet { updateContents() } }
     open var imageDynamicRange: UIImage.DynamicRange {
         nashiUnimplemented("UIImageView.imageDynamicRange")
     }

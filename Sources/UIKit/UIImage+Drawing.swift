@@ -39,7 +39,7 @@ extension UIImage {
         var image = cgImage
         if let tint = nashiTint {
             image = nashiTintedImage(image, color: tint.cgColor)
-        } else if renderingMode == .alwaysTemplate {
+        } else if nashiIsTemplate {
             image = nashiTintedImage(image, color: context.nashiFillColor)
         }
         context.saveGState()

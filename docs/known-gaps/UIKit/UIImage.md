@@ -12,20 +12,15 @@ remains outside the M6 construction slice.
   gamuts and appearances, vector and single-scale images; `init(named:in:with:)` with a
   configuration and lookups on a subclass trap. The target's lookup without traits is always
   light, and a `UIImageView` under a dark style keeps the image it was given.
-- System symbols: `init(systemName:)`, `init(systemName:compatibleWith:)`,
-  `init(systemName:withConfiguration:)`, `init(systemName:variableValue:configuration:)`,
-  `init(named:in:variableValue:configuration:)`, `applyingSymbolConfiguration(_:)`,
-  `symbolConfiguration`, `UIImage.SymbolConfiguration`, and the standard images `add`, `remove`,
-  `actions`, `checkmark` and `strokedCheckmark`. The glyphs are Apple's assets and cannot be in the
-  repository (PROMPT.md §2.1 item 8).
-- Configurations and traits: `configuration`, `withConfiguration(_:)`, `UIImage.Configuration`,
-  `traitCollection`.
+- System symbols: see [SymbolLookup](SymbolLookup.md). `init(systemName:variableValue:configuration:)`,
+  `init(named:in:variableValue:configuration:)` and the standard images `add`, `remove`,
+  `actions`, `checkmark` and `strokedCheckmark` are missing, as are `traitCollection` and the
+  coding of configurations.
 - Core Image: `init(ciImage:)`, `init(ciImage:scale:orientation:)`, `ciImage`.
 - Animations: `animatedImageNamed(_:duration:)`,
   `animatedResizableImageNamed(_:capInsets:duration:)`,
   `animatedResizableImageNamed(_:capInsets:resizingMode:duration:)`.
 - Image readers: `UIImageReader`.
-- Baseline: `withBaselineOffset(fromBottom:)`, `imageWithoutBaseline()`.
 - Dynamic range: `imageRestrictedToStandardDynamicRange()` and `heicData()`, whose
   codec falls under PROMPT.md §2.3a.
 - Deprecated: `stretchableImage(withLeftCapWidth:topCapHeight:)`, `leftCapWidth`, `topCapHeight`.
@@ -42,8 +37,8 @@ remains outside the M6 construction slice.
 Xcode 26.3 and Swift 6.2.4, so it cannot verify this conformance. The class inventory omits this
 conformance until the oracle supports it, as for CGImage in `docs/spec/CoreGraphics/CGImageInventory.md`.
 
-The newly listed `UIImage.SymbolConfiguration` and `UIImageReader` have type compile probes. Their own member
-inventories remain open. `UIImage.Configuration` and `UIImage.DynamicRange` are covered by
+The newly listed `UIImageReader` has a type compile probe; its member inventory remains open.
+`UIImage.SymbolConfiguration` is in `UIKit/SymbolLookup`. `UIImage.Configuration` and `UIImage.DynamicRange` are covered by
 `UIKit/UITraitCollection`.
 The two asynchronous preparation forms are also transcribed and probed. Oracle request
 `001797767881306-45606a48` rejected all six alternate initializer spellings as renamed. Their entries
@@ -189,7 +184,7 @@ These trap or are undefined by the goldens; none has a public probe.
 ## System icons without one in the set
 
 `Sources/UIKit/SystemIcons/SystemIconTable.swift` maps Apple's symbol names to icons of Material
-Symbols (`ThirdParty/material-symbols`, ADR-0302). No public member uses it yet. The names below are
+Symbols (`ThirdParty/material-symbols`, ADR-0302). A name without an icon traps at the lookup (`UIKit/SymbolLookup`). The names below are
 symbol names that the Swift sources of the 20 pinned apps of `apps/` write as string literals and
 that have no fitting icon in the set, so the table lacks them. The first count is of the literals
 written as a `systemName:` or `systemImage:` argument, alone, in a ternary or after `??`, outside

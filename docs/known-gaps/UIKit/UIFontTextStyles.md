@@ -27,7 +27,6 @@ The target has no declaration of a type in the signature, so the compile probes 
 | Missing type | Member |
 |---|---|
 | `UIFontMetrics` | `UIFont.TextStyle.metrics` |
-| `UIImage.SymbolWeight` | `UIFont.Weight.symbolWeight()` |
 
 ## Without an entry
 
@@ -42,9 +41,7 @@ The target has no declaration of a type in the signature, so the compile probes 
 Widths of system-font text come from the files the setting names. With the test copies of Liberation Sans they differ from the oracle. The strings beyond the `SystemFont/` allowance are
 listed with both widths in [SystemFont](SystemFont.md), including the measurements of `subheadline` and the weights light and bold (S25 of the memo).
 
-The compile probes `compile_UIFont_TextStyle_metrics` and
-`compile_UIFont_Weight_symbolWeight` wait for `UIFontMetrics` and
-`UIImage.SymbolWeight`, respectively.
+The compile probe `compile_UIFont_TextStyle_metrics` waits for `UIFontMetrics`.
 
 ## Japanese text in the system font
 
@@ -77,6 +74,7 @@ missing-type compile probes and the six width comparisons below.
 The two missing-type compile probes remain known gaps:
 `compile_UIFont_TextStyle_metrics` waits for `UIFontMetrics` and
 `compile_UIFont_Weight_symbolWeight` waits for `UIImage.SymbolWeight`.
+`compile_UIFont_Weight_symbolWeight` no longer waits: `UIKit/SymbolLookup` declares the type.
 
 The six exact width comparisons cannot be reproduced by two upright faces. The planner has put them outside the goal
 (amendment of ADR-0261 on result n515 in `DECISIONS.md`); they stay with their

@@ -954,7 +954,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // UIImageView Q4–Q8.
     open var intrinsicContentSize: CGSize {
         guard let view = self as? UIImageView else { nashiUnimplemented("UIView.intrinsicContentSize") }
-        guard let image = view.sizingImage, image.cgImage != nil else { return CGSize(width: -1, height: -1) }
+        guard let image = view.sizingImage, image.isSymbolImage || image.cgImage != nil else { return CGSize(width: -1, height: -1) }
         let insets = image.alignmentRectInsets
         return CGSize(width: image.size.width - insets.left - insets.right,
                       height: image.size.height - insets.top - insets.bottom)

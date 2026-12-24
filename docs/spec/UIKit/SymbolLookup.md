@@ -7,9 +7,8 @@ Spec memo for system symbol images by name: `UIImage(systemName:)` and its two s
 
 State of this memo (2026-12-23): taken from the memo `docs/spec/UIKit/SymbolImages.md` of the branch
 `item/UIKit_SymbolImages`, with the size rule replaced by a closed domain (ADR-0299 for the icons).
-The oracle answers cited here are goldens of that branch,
-`conformance/goldens/UIKit/SymbolImages/<id>.json` (read them with `git show <branch>:<path>`);
-golden ids below are relative to it. This area's own goldens are not yet recorded.
+This area's goldens, `conformance/goldens/UIKit/SymbolLookup/<id>.json`, are recorded; golden ids
+below are relative to it.
 
 ## Sources
 
@@ -148,16 +147,19 @@ computes each of the seven values separately, in pixels. No fitted data stands b
    have at least 17 and 100 under every scale, so two sizes always exist.
 2. A positive point size above 1e300 is computed as 1e300, so that no product overflows.
 3. A point size that is zero, negative or NaN is read as no point size: 17 under the configuration's
-   weight and scale (U9 records it for the default weight and scale only).
+   weight and scale (U9 records it for the default weight and scale). A configuration made with such
+   a point size holds 17: with a weight it equals the configuration of 17 and that weight
+   (`equality_point_size_unusable_with_weight`); with a scale alone beside it, it equals neither the
+   scale alone nor 17 regular at that scale (`equality_point_size_unusable_with_scale`).
 4. Infinity is answered as U9 records: infinite width and height, NaN top and bottom insets and
    baseline, zero left and right insets.
-5. A font weight between those of two symbol weights (`init(font:)` of a system font): each value is
-   interpolated linearly in the font weight (`weight_to_font_weight` gives each symbol weight's)
-   between the two, each first found by 1; outside ultraLight to black the nearest is taken.
+5. A font weight between those of two symbol weights (`init(font:)`) is held as the heaviest symbol
+   weight not above it (U14), and sizes as that one: a system font of weight 0.1 or 0.15 equals
+   regular, 0.27 medium and 0.35 semibold (`font_intermediate_weight_equality`).
 6. A `SymbolWeight` or `SymbolScale` raw value outside the cases sizes as the nearest case.
 
 A font that is not the system font sizes as its point size under regular weight (U8 records it for a
-regular face); its other weights take the font's weight as in 5.
+regular face); its other weights take the font's weight as in 5 (`font_test_face_bold_equality`).
 
 ## Points the documentation leaves open: the recorded answers
 
@@ -166,7 +168,7 @@ regular face); its other weights take the font's weight as in 5.
 - U1. Nil for a made-up dotted name, `""`, `Trash` and `trash `, through all three initializers
   (`lookup_made_up`, `lookup_empty`, `lookup_capital`, `lookup_trailing_space`).
 - U2. Scale 3, mode automatic, orientation up, zero cap insets, no images, duration 0; the baseline
-  is a number (`default_modes`, `domain_default_00`). No right-to-left flag, `chevron.forward`
+  is a number (`default_modes`; `domain_default_00` of the branch's goldens). No right-to-left flag, `chevron.forward`
   included (`default_right_to_left`). Insets are not zero.
 - U3. The default size equals point size 17, text style body, medium and default scale and regular
   weight (`default_matches_configuration`).
@@ -177,7 +179,11 @@ regular face); its other weights take the font's weight as in 5.
   (`equality_distinct_names`).
 - U5. A default lookup's `symbolConfiguration` carries traits and no locale, and equals none of
   `unspecified`, a scale or body (`configuration_of_default_symbol`). A bitmap has a plain
-  configuration and no symbol configuration (`configuration_of_bitmap`).
+  configuration and no symbol configuration (`configuration_of_bitmap`). A lookup with traits
+  of another display scale, horizontal size class or layout direction carries a configuration unequal
+  to the default one; another interface level does not (`symbol_configuration_other_traits`).
+- Every variant of a name in case or outer space that was asked is nil
+  (`lookup_case_and_space_variants`).
 
 ### Sizes
 
@@ -191,7 +197,7 @@ regular face); its other weights take the font's weight as in 5.
   the sizes of point size 23 (`font_test_face`).
 - U9. Point sizes 0, -12 and NaN give the default's size, baseline and insets for `trash`; infinity
   gives an infinite width and height, NaN top and bottom insets and baseline, and zero left and right
-  insets (`point_size_extreme_*`).
+  insets (`point_size_extreme_*` of the branch's goldens; this area asks no such size).
 
 ### Configuration values
 
@@ -206,8 +212,13 @@ regular face); its other weights take the font's weight as in 5.
 - U13. Empty and three-color palettes make images of the plain size (`palette_empty_colors`,
   `palette_three_colors`).
 - U14. Scale raw values are -1 (default), 0, 1, 2, 3, weights 0 to 9, modes 0 to 2; any other raw
-  value is kept (`enum_*`). `fontWeight()` and `symbolWeight()`: `weight_to_font_weight`,
+  value is kept (`enum_*`). The automatic color rendering mode and variable value mode equal
+  `unspecified` and change nothing when applied; of two other modes the latter wins
+  (`equality_color_rendering_modes`, `equality_variable_value_modes`). Palettes with the same first
+  color, and hierarchical of that color, hash alike while unequal (`hash_palette_configurations`). `fontWeight()` and `symbolWeight()`: `weight_to_font_weight`,
   `font_weight_to_symbol_weight` (the heaviest symbol weight not above the font weight).
+- A plain configuration that applies a `SymbolConfiguration` keeps its class and takes none of its
+  values (`applying_symbol_onto_plain`).
 - U15. `copy()` is equal and not identical; traits and locale are part of equality;
   `withTraitCollection(nil)` answers the receiver and `withLocale(nil)` clears
   (`copy_*`, `symbol_configuration_with_*`).
@@ -232,20 +243,15 @@ The area's probes ask only inside the domain or no size, so the sizes below stay
 
 - Every size outside the domain (rules 1 to 6): a golden of the size beside the two neighbors would
   show how far the line is from it.
-- Point size 0, negative or NaN with a weight or scale given: whether the size is that of 17 under
-  them (rule 3) or of the plain default.
-- `init(font:)` of a system font whose weight is between two symbol weights: an interpolated size or
-  that of `symbolWeight()` (U14). Of another font at a weight other than regular: the font's weight
-  or regular.
-- `applying(_:)` of a plain configuration with a `SymbolConfiguration`: the result keeps the
-  receiver's class and takes the argument's traits and locale alone (D4), or also its point size,
-  weight, scale and colors. A probe would record the class and equality with the argument.
-- `symbolConfiguration` of images looked up with traits that differ in more than interface style and
-  content size category: whether the difference shows in equality.
-- `hash` of unequal configurations that both carry palette colors.
-- `init(colorRenderingMode:)` and `init(variableValueMode:)`: what their values change, in equality
-  and in `applying(_:)`.
-- A lookup of a name that differs from a symbol's in case or outer space, other than `Trash` and
-  `trash `.
+- The size at point size 0, negative or NaN with a weight or scale given (rule 3). Equality records
+  17 with a weight; `init(pointSize:)` of such a size alone against `init(pointSize: 17)` is not
+  recorded.
+- `applying(_:)` of the automatic color rendering mode or variable value mode over another mode:
+  Nashi keeps the other.
+- A lookup with traits that name the screen's own display scale, size class or direction: whether
+  its configuration equals the default one. Nashi holds them as given, so it does not. Traits other
+  than those of `symbol_configuration_other_traits` are held as given too.
+- `init(colorRenderingMode:)` and `init(variableValueMode:)`: what flat, gradient, color and draw
+  change in drawing.
 - A name that is an image set of the app's catalog; `draw(in:)` of an automatic symbol without a
   tint (which color).
