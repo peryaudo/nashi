@@ -164,7 +164,8 @@ These are Nashi's own requirements, not oracle answers.
 
 - The time comes from `Date()` and from the run loop's timers and from nothing else, so that a timeline follows whatever clock
   those two read. Which clock that is belongs to the item `NashiHost/VirtualClock`, not to this area.
-- A view that has left the screen leaves no timer behind.
+- A view that has left the screen leaves no timer behind. That is so in a tab that is not shown, and in a row of a
+  `List` that is built and not drawn.
 - An `animation` schedule that is not paused never comes to rest, so waiting for an app to settle must not wait for it.
 
 ## Ended the process

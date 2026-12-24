@@ -157,13 +157,17 @@ extension TimelineView: LayoutView where Content : View {
         let timeline = clock ?? TimelineClock(schedule, node: node, replacing: shown)
         node.updateValue = timeline
         if engine.isRendering {
-            // A screen under a pushed one and a host outside a window are off the screen.
-            if engine.navigationScreen?.isVisible ?? true, engine.host?.window != nil {
-                timeline.run()
-            } else {
+            // A screen under a pushed one, a tab not shown and a host outside a window are off the screen.
+            let onScreen = engine.navigationScreen?.isVisible ?? true && engine.host?.window != nil
+            if !onScreen {
                 timeline.stop()
+            } else if !timeline.undrawn {
+                timeline.run()
             }
             node.removal = { timeline.stop() }
+            // So is a row a list builds and does not draw, which the pass shows once it has drawn.
+            timeline.drawn = false
+            if onScreen { engine.enqueueDelivery { timeline.passEnded() } }
         }
         if node.dirty || node.body == nil || node.inputRevision != revision || timeline.changed {
             node.dirty = false
@@ -182,8 +186,8 @@ extension TimelineView: LayoutView where Content : View {
         }
         let child = engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
         // Several views make one box, stacked as in a VStack; a modifier takes the box.
-        guard let members = child.members, members.count > 1 else { return child }
-        return stackLayout(members, axis: false, spacing: nil, alignment: .center, environment: environment)
+        guard let members = child.members, members.count > 1 else { return timeline.watching(child, engine: engine) }
+        return timeline.watching(stackLayout(members, axis: false, spacing: nil, alignment: .center, environment: environment), engine: engine)
     }
 }
 
@@ -197,6 +201,9 @@ extension TimelineView: LayoutView where Content : View {
     let schedule: Any
     private(set) var date: Date
     var changed = false
+    var drawn = false
+    // Whether the last pass on screen left the view undrawn.
+    private(set) var undrawn = false
     private weak var node: ViewNode?
     private var upcoming: Date?
     private var timer: Timer?
@@ -245,6 +252,33 @@ extension TimelineView: LayoutView where Content : View {
         guard timer == nil else { return }
         advance(to: Date())
         arm()
+    }
+
+    // The layout with its drawing noted, and that of the members a container may draw instead.
+    func watching(_ layout: ViewLayout, engine: ViewEngine) -> ViewLayout {
+        var watched = layout
+        // What is empty, or gives a list its rows, is never drawn itself and counts as drawn.
+        if layout.count == 0 || layout.listEntries != nil || layout.deferredRow != nil {
+            drawn = true
+            return watched
+        }
+        watched.members = layout.members?.map { watching($0, engine: engine) }
+        watched.draw = { [weak self, weak engine] rect, proposal in
+            if engine?.isRendering == true { self?.drawn = true }
+            return layout.draw(rect, proposal)
+        }
+        return watched
+    }
+
+    func passEnded() {
+        let wasUndrawn = undrawn
+        undrawn = !drawn
+        if undrawn {
+            stop()
+        } else if wasUndrawn {
+            run()
+            if changed { node?.inputChanged() }
+        }
     }
 
     // The row is built again, and the clock run again, when it comes back.

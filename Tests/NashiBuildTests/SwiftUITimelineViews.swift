@@ -3,12 +3,14 @@ import SwiftUI
 import UIKit
 
 /// What the target itself promises of a `TimelineView`: it stops while its list row is scrolled
-/// out, and a pause keeps the date that is shown.
+/// out or its tab is not shown, and a pause keeps the date that is shown.
 @main @MainActor struct TimelineViews {
     private final class Journal {
         var dates: [String: [Date]] = [:]
         var pulls: [String: Int] = [:]
         var pause: ((Bool) -> Void)?
+        var select: ((Int) -> Void)?
+        var write: (() -> Void)?
         func count(_ key: String) -> Int { dates[key, default: []].count }
         func note(_ key: String, _ date: Date) -> Color {
             dates[key, default: []].append(date)
@@ -44,6 +46,11 @@ import UIKit
         }
     }
 
+    private struct Around<Content: View>: View {
+        @ViewBuilder let content: Content
+        var body: some View { content }
+    }
+
     private struct Pausing: View {
         let journal: Journal
         @State private var paused = false
@@ -55,14 +62,38 @@ import UIKit
         }
     }
 
+    private struct Tabs: View {
+        let journal: Journal
+        @State private var selection = 0
+        @State private var writes = 0
+        var body: some View {
+            journal.select = { selection = $0 }
+            journal.write = { writes += 1 }
+            return TabView(selection: $selection) {
+                NavigationStack {
+                    VStack {
+                        Color(UIColor.green).frame(height: CGFloat(10 + writes))
+                        Ticking(journal: journal, key: "tab")
+                        TimelineView(Counted(journal: journal, key: "empty")) { context in
+                            if context.date < .distantPast { Color(UIColor.blue) }
+                        }
+                    }
+                }
+                .tag(0)
+                Color(UIColor.green).tag(1)
+            }
+        }
+    }
+
     static func main() {
         rows()
+        tabs()
         pause()
     }
 
     private static func rows() {
         let journal = Journal()
-        let keys = ["bare", "stacked", "custom"]
+        let keys = ["bare", "stacked", "custom", "button", "around"]
         let window = mount(List {
             TimelineView(Counted(journal: journal, key: "bare")) { context in
                 journal.note("bare", context.date)
@@ -73,6 +104,8 @@ import UIKit
                 }
             }
             Ticking(journal: journal, key: "custom")
+            Button {} label: { Ticking(journal: journal, key: "button") }
+            Around { Button {} label: { Ticking(journal: journal, key: "around") } }
             ForEach(0..<60, id: \.self) { _ in Color(UIColor.green).frame(height: 40) }
         })
         defer { window.isHidden = true; window.rootViewController = nil }
@@ -86,7 +119,7 @@ import UIKit
         }
 
         run(0.1)
-        precondition(advancing() == [true, true, true], "Every row in sight advances")
+        precondition(advancing() == [true, true, true, true, true], "Every row in sight advances")
         scroll.setContentOffset(CGPoint(x: 0, y: rest.y + 1500), animated: false)
         run(0.1)
         let gone = keys.map { journal.pulls[$0]! }
@@ -94,7 +127,30 @@ import UIKit
         precondition(keys.map { journal.pulls[$0]! } == gone, "A row out of sight reads no more entries")
         scroll.setContentOffset(rest, animated: false)
         run(0.1)
-        precondition(advancing() == [true, true, true], "A row back in sight advances again")
+        precondition(advancing() == [true, true, true, true, true], "A row back in sight advances again")
+    }
+
+    private static func tabs() {
+        let journal = Journal()
+        let keys = ["tab", "empty"]
+        let window = mount(Tabs(journal: journal))
+        defer { window.isHidden = true; window.rootViewController = nil }
+        func reading() -> [Bool] {
+            let before = keys.map { journal.pulls[$0]! }
+            run(0.3)
+            return keys.indices.map { journal.pulls[keys[$0]]! > before[$0] + 2 }
+        }
+        run(0.1)
+        precondition(reading() == [true, true], "A shown tab advances")
+        journal.select!(1)
+        run(0.1)
+        precondition(reading() == [false, false], "A tab not shown reads no more entries")
+        journal.write!()
+        run(0.1)
+        precondition(reading() == [false, false], "Nor after its parent is evaluated again")
+        journal.select!(0)
+        run(0.1)
+        precondition(reading() == [true, true], "A tab shown again advances again")
     }
 
     private static func pause() {

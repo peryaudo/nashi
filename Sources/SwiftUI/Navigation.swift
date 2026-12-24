@@ -548,7 +548,8 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             screen.search = environment[SearchConfigurationKey.self]
             screens.append(screen)
             screenKeys.append(key)
-            screen.isVisible = screens.count == 1 + mount.path.count + mount.pushed.count || (!mount.didInstall && screens.count == 1)
+            // No screen of a stack that is itself off the screen is visible.
+            screen.isVisible = previousScreen?.isVisible != false && (screens.count == 1 + mount.path.count + mount.pushed.count || (!mount.didInstall && screens.count == 1))
             engine.navigationScreen = screen
             let childNode = node.child(key)
             var screenEnvironment = environment
