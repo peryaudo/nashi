@@ -116,9 +116,133 @@
       "key": "stackTitleLeadingEdges",
       "kind": "geometry",
       "value": [16.0]
+    },
+    {
+      "key": "tabPlainFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "tabPlainOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tabPlainContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [168.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "tabPlainBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "tabPlainBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "tabPlainNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "tabPlainTitles",
+      "kind": "value",
+      "value": ["Title", "One", "One", "Two", "Two"]
+    },
+    {
+      "key": "tabPlainTitleRows",
+      "kind": "geometry",
+      "value": [
+        [140.0, 40.666667],
+        [836.0, 12.0],
+        [836.0, 12.0],
+        [836.0, 12.0],
+        [836.0, 12.0]
+      ]
+    },
+    {
+      "key": "tabPlainTitleCentred",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "tabPlainTitleLeadingEdges",
+      "kind": "geometry",
+      "value": [16.0, 148.0, 148.0, 234.0, 234.0]
+    },
+    {
+      "key": "tabContentFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 168.0, 402.0, 623.0]
+      }
+    },
+    {
+      "key": "tabContentOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tabContentContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [168.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "tabContentBars",
+      "kind": "value",
+      "value": ["navigation shown"]
+    },
+    {
+      "key": "tabContentBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "tabContentNavigationBarHidden",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "tabContentTitles",
+      "kind": "value",
+      "value": ["Title", "One", "One", "Two", "Two"]
+    },
+    {
+      "key": "tabContentTitleRows",
+      "kind": "geometry",
+      "value": [
+        [140.0, 40.666667],
+        [836.0, 12.0],
+        [836.0, 12.0],
+        [836.0, 12.0],
+        [836.0, 12.0]
+      ]
+    },
+    {
+      "key": "tabContentTitleCentred",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "tabContentTitleLeadingEdges",
+      "kind": "geometry",
+      "value": [16.0, 148.0, 148.0, 234.0, 234.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "40f0402a72135b11e11006ae7c405d2c78da7261a13cc420042c993bd0243904"
+  "source_sha256": "5fe7e1dba35c8c150c6ee669e259cc9f96dcadb9d25e7f4c73a96402b4dfd1f3"
 }

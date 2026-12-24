@@ -71,9 +71,43 @@
       "key": "siblingNavigationBarHidden",
       "kind": "value",
       "value": [true]
+    },
+    {
+      "key": "tabContentFrames",
+      "kind": "geometry",
+      "value": {
+        "content": [0.0, 62.0, 402.0, 729.0]
+      }
+    },
+    {
+      "key": "tabContentOrder",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tabContentContentInsets",
+      "kind": "geometry",
+      "value": {
+        "content": [62.0, 0.0, 83.0, 0.0]
+      }
+    },
+    {
+      "key": "tabContentBars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tabContentBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tabContentNavigationBarHidden",
+      "kind": "value",
+      "value": [true]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fa82dda1d1415d37748e3c4fc173aea13583c0273b1ddee50f5139dd43469d3f"
+  "source_sha256": "723ade793693ac0056cdf45da7ca853c00b8ff29ebb5da95e3c90cb9a2eaba52"
 }
