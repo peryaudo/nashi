@@ -326,7 +326,9 @@ nothing. An `unmet` in a repair that the rebase asks for does not end the
 run, since the question after the rebase decides. A protected dirty path or
 a dirty baseline item still ends the run as in Start. A rebase that restored
 judged files requests the areas of the restored goldens and those this run
-already requested, then checks the goldens, before the question.
+already requested, then checks the goldens, before the question. When the
+rebase for an old base runs inside a Start rebase's repair, the areas are
+left to Start, which requests them as after any Start conflict.
 
 ## Unmet work and open goal points (ADR-0151 and ADR-0167)
 

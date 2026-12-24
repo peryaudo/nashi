@@ -138,6 +138,52 @@ class StaleBase(unittest.TestCase):
         self.assertEqual(steps.areas, [("Foundation/Other", 2)])
 
 
+class StartConflictSteps(StaleConflictSteps):
+    """A kept branch behind main; `rebases` are the Start rebase's reports in turn."""
+
+    def __init__(self, implementers, rebases):
+        super().__init__()
+        self.answers["nashi-implementer"] = iter(implementers)
+        self.rebases = iter(rebases)
+
+    def kept_branch(self, slug):
+        return True
+
+    def command(self, directory, command):
+        if command.startswith("harness/preland-lints --rebase-only "):
+            status = next(self.rebases)
+            report = dict(status=status, item="Foundation/Demo")
+            if status == "conflict":
+                report["pending"] = True
+            elif status == "dirty":
+                report.update(paths=["Sources/Demo.swift"], protected=False)
+            reply = json.dumps(report)
+            return dict(exit=0 if status == "clean" else 1, json=reply, output=reply, tail=reply)
+        return super().command(directory, command)
+
+
+class StartBase(unittest.TestCase):
+    def assert_recorded_once_after_the_build(self, steps, implementers_before):
+        run = steps.run(dict(id="Foundation/Demo", kind="fix", milestone=4, goal="Demo"))
+        self.assertEqual(run["result"]["status"], "landed", run["result"])
+        commands = [event.get("command", "") for event in run["events"]]
+        build = commands.index("make build")
+        request, = [i for i, c in enumerate(commands) if c.startswith("harness/oracle-request ")]
+        check, = [i for i, c in enumerate(commands) if c == "tools/conform --goldens"]
+        self.assertLess(build, request)
+        self.assertLess(request, check)
+        self.assertEqual(steps.areas, [("Foundation/Other", implementers_before)])
+
+    def test_start_conflict_leaves_the_restored_goldens_to_start(self):
+        self.assert_recorded_once_after_the_build(StartConflictSteps([work()], ["conflict"]), 0)
+
+    def test_a_rebase_inside_the_start_rebase_leaves_them_to_start_too(self):
+        steps = StartConflictSteps([work(unmet="no type"), work(unmet="no type"), work(), work()],
+                                   ["dirty", "conflict", "clean"])
+        # The dirty repair's two answers and the question on main preceded the request.
+        self.assert_recorded_once_after_the_build(steps, 3)
+
+
 class GateSteps(HandoffSteps):
     """`written` is git grep's exit status for the gaps entry."""
 

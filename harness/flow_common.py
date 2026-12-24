@@ -493,6 +493,7 @@ class ItemStart:
         # The one rebase of a run for unmet work on an old base.
         self.stale_asked = startup.get("stale_asked", False)
         self.stale_rebasing = False
+        self.in_start_rebase = False
         # Golden areas that rebases restored and no caller has taken.
         self.restored_areas = None
         self.codex_checks = startup.get("codex_checks")
@@ -805,6 +806,8 @@ class ItemStart:
         """Bring an old branch onto main as Start does. Return the probe findings of its repairs."""
         self.stale_asked = self.stale_rebasing = True
         held = len(self.start_findings)
+        # A repair inside a rebase can get here. That rebase's caller then records the goldens.
+        nested = self.in_start_rebase
         try:
             areas = self.start_rebase()
         finally:
@@ -812,15 +815,27 @@ class ItemStart:
         findings = self.start_findings[held:]
         del self.start_findings[held:]
         if areas is not None:
-            self.goldens_restored(areas)
+            (self.keep_restored if nested else self.goldens_restored)(areas)
         return findings
 
-    def goldens_restored(self, areas):
-        """Leave the areas for the caller of the Start rebase that is under way."""
+    def keep_restored(self, areas):
         self.restored_areas = (self.restored_areas or set()) | areas
+
+    def goldens_restored(self, areas):
+        """Areas restored by a rebase after Start. A flow that records goldens overrides this."""
+        self.keep_restored(areas)
 
     def start_rebase(self):
         """Rebase onto main. Return the golden areas its conflicts restored, or None."""
+        outer, self.in_start_rebase = self.in_start_rebase, True
+        try:
+            self.rebase_until_clean()
+        finally:
+            self.in_start_rebase = outer
+        areas, self.restored_areas = self.restored_areas, None
+        return areas
+
+    def rebase_until_clean(self):
         if self.phase != "Start":
             self.enter("Start")
         while True:
@@ -830,12 +845,12 @@ class ItemStart:
                 if land["status"] == "conflict":
                     self.steps.repaired_start()
                     if (restored := self.owned_rebase(land)) is not None:
-                        self.goldens_restored(restored)
-                    break
+                        self.keep_restored(restored)
+                    return
             finally:
                 self.steps.record_start_rebase(before, self.steps.branch_tip(self.wt))
             if land["status"] == "clean":
-                break
+                return
             self.steps.repaired_start()
             self.last_judge = self.dirty_repair(land)
             findings, _, _ = self.implement(self.last_judge)
@@ -845,8 +860,6 @@ class ItemStart:
                 findings, _, _ = self.implement(repair)
                 self.start_findings.extend(findings)
             self.enter("Start")
-        areas, self.restored_areas = self.restored_areas, None
-        return areas
 
     def landing_error(self, tool, result, output=None):
         reason = f"{tool}: {result['reason']}" + ("\nOutput: " + output if output else "")
