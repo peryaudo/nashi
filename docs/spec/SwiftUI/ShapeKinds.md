@@ -119,7 +119,8 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
   width gives an empty outline, and an infinite radius a finite one (`infinite_input_stroked`).
 - What the target must do for input that is not finite (a point, a size, a radius or a line width, NaN or infinite): `stroke(style:)` returns, neither trapping nor hanging, and nothing is drawn where
   the recorded points are no numbers. Unit tests hold this. The elements of such outlines follow no rule found, so `nan_input_stroked` and `infinite_input_stroked` stay failing; the other records of
-  them equal their goldens. No golden records pixels of such a stroke.
+  them equal their goldens. No golden records pixels of such a stroke. Nashi gives an empty outline when a point of the shape's path or the line width is not a number or is infinite, and so draws nothing,
+  also where a NaN radius leaves some recorded points finite.
 - U15. A negative `strokeBorder` width draws nothing (`pixels_stroke_border_negative`).
 - U16. An inset of an uneven rectangle reduces the given radius, then limits it (`uneven_inset_oversized`).
 
@@ -150,12 +151,14 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 
 - The child evaluation counts after a state change for these shapes are outside the goal.
 - A NaN height, and a NaN size of one side with a finite radius on the adjacent corner. Would settle: `path(in:)` with a NaN height and with two adjacent radii, one NaN.
-- A miter limit that is not finite. `stroke(style:)` is to return for it as for other input that is not finite. Would settle: the outline for a NaN and an infinite miter limit.
+- A miter limit that is not finite. `stroke(style:)` is to return for it as for other input that is not finite; Nashi strokes with it, comparing each join's miter with the limit. Would settle: the
+  outline for a NaN and an infinite miter limit.
+- A negative finite line width of `stroke(style:)` stops with a diagnostic. Would settle: the outline for a width of -1.
 - `Path.closeSubpath()` (https://developer.apple.com/documentation/swiftui/path/closesubpath()), declared for U18's polygon, stops with a diagnostic on an empty or already closed path.
   Would settle: the elements after it on both.
 - No curve's chord count lies near a whole number. Would settle: dash ends on a curve whose `sqrt(M / 2)` or `sqrt(2 M)` lies just beside one.
-- Dash lengths or a phase that are not finite. `stroke(style:)` is to return for them as for other input that is not finite; drawing keeps what `CGContext.setLineDash` does, which traps on them.
-  Would settle: the outlines and pixels for `dash: [.nan]`, `[.infinity, 5]` and a NaN phase.
+- Dash lengths or a phase that are not finite. `stroke(style:)` is to return for them as for other input that is not finite; Nashi's outline is then that without dashes, and so is its drawing.
+  `stroke(_:style:)` and `strokeBorder` keep what `CGContext.setLineDash` does, which traps on them. Would settle: the outlines and pixels for `dash: [.nan]`, `[.infinity, 5]` and a NaN phase.
 - Finite dash patterns with a negative length or none above zero. Drawing strokes them solid, as `CGContext.setLineDash` does; `stroke(style:)` stops with a diagnostic. Would settle: the outlines and
   pixels for `dash: [0]` and `[-5, 5]`.
 - `fixedSize` of a spacer or of a list's rows stops with a diagnostic. Would settle: the frames of `Spacer().fixedSize()` and of a `ForEach` under `fixedSize()` in a `List`.

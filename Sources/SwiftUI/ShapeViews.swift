@@ -32,8 +32,6 @@ internal struct ShapePaint {
         guard var paint else { nashiUnimplemented(api) }
         paint.mapping = pathRect
         var (path, drawn) = strokeDrawing(of: shape, in: pathRect, paint: paint) ?? (node.shapePathInput!.path, paint)
-        // A stroke's replacement paint keeps the gradient and where it lies.
-        (drawn.gradient, drawn.mapping) = (paint.gradient, paint.mapping)
         if environment.layoutDirection == .rightToLeft { path = path.mirrored(width: width) }
         engine.accessibility.shape(in: rect)
         engine.drawShape(path, paint: engine.animatedPaint(drawn, of: node), at: rect.origin)

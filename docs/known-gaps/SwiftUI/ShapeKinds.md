@@ -26,11 +26,14 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ShapeKinds.md)
 
 ## Public probes left failing
 
-- `nan_input_stroked`, `infinite_input_stroked`: the outline of `stroke(style:)` for NaN points or a line width that is not finite. Core Graphics' stroker on the target gives other elements
-  ([Stroke](../../spec/CoreGraphics/Stroke.md) does not cover non-finite input), so `stroke(style:)` traps with its name. The empty paths and the infinite radius of these probes are handled.
-- `stroked_style_dashed_path`: the records of the dashed inset circle, the circles of radius 5 and 200, the capsule and the quadratics. Dash ends and bounds agree; the control points of the offset
-  of a curve differ, by up to 1.6 points on the circle of radius 200, the oracle cuts the offset of a capsule's corner into more curves and that of a small
-  quadratic into fewer. How its stroker fits an offset curve is not established
-  ([Stroke](../../spec/CoreGraphics/Stroke.md)).
-- `circle_unbounded`: the frames of `textColumnFrames` alone. The default stack spacing between a text in a custom font and a shape is 16.4 points on the target, 6.7 on the oracle: the gap of
-  [Text](Text.md) under "Stack spacing beside a view that is not text". The `fixedSize` sizes of the same probe agree. A stack of spacing zero would measure them without it.
+- `stroked_style_dashed_path`: the elements of the records `circle`, `circleShifted`, `small`, `large`, `capsule20`, `capsule100`, `quadratic`, `smallQuadratic` and `largeQuadratic`, and with them
+  some last digits of `currentPoint` and of `boundingRect` (largest 0.002 points, the height of `quadratic`). Where the curves of a dashed offset are cut and where their control points lie follows no
+  rule found: the oracle records 10 and 22 elements for the capsules and 6 for the small quadratic, the target 11, 25 and 8. The same question for Core Graphics is in
+  [its gaps file](../CoreGraphics/PathDerived.md). The outlines lie on each other: sampled at 101 points on each element of one and measured against chords of the other, both ways, the largest
+  distance is 0.06 points (the circle of radius 200), 0.033 on the capsules and under 0.004 elsewhere. A recording of the offsets of single Bézier pieces of many shapes could settle it.
+- `nan_input_stroked`: all four records. The oracle records 29 elements of NaN for `origin` and `size`, 31 finite and NaN elements with bounds (0, 2, 110, 70) for `radius` and 20 NaN elements for
+  `lineWidth`; the target gives an empty outline for each, so that nothing is drawn. The elements follow no rule found.
+- `infinite_input_stroked`: the record `lineWidth` alone. The oracle records 20 elements of NaN and bounds that reach about 1.7e38 to each side of zero; the target gives an empty outline.
+- `circle_unbounded`: the record `textColumnFrames` alone, where the second view's top and height differ by 9.74 points (447.70 and 93.30 recorded, 457.44 and 83.56 on the target). The default stack
+  spacing between a text in a custom font and a shape is 16.4 points on the target and 6.7 on the oracle, which is `SwiftUI/TextStackSpacing`; see [Text](Text.md) under "Stack spacing beside a view that
+  is not text". A stack of spacing zero would measure the `fixedSize` sizes without it.

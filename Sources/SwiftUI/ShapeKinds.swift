@@ -333,6 +333,8 @@ extension StrokeStyle {
     }
     /// A pattern with a negative length or with no length above zero is none to `setLineDash`.
     fileprivate var hasDashPattern: Bool { dash.allSatisfy { $0 >= 0 } && dash.contains { $0 > 0 } }
+    /// Whether no dash length and not the phase is NaN or infinite.
+    fileprivate var hasNumberDashes: Bool { dash.isEmpty || dashPhase.isFinite && dash.allSatisfy(\.isFinite) }
 }
 
 extension Path {
@@ -383,6 +385,21 @@ extension CGPath {
     }
 }
 
+extension Path {
+    /// Whether every point of the path is a number. A `CGPath` built of it holds only those.
+    fileprivate var hasFiniteElements: Bool {
+        elements.allSatisfy { element in
+            let points: [CGPoint] = switch element {
+            case .move(let p), .line(let p): [p]
+            case .quadCurve(let p, let c): [p, c]
+            case .curve(let p, let a, let b): [p, a, b]
+            case .closeSubpath: []
+            }
+            return points.allSatisfy { $0.x.isFinite && $0.y.isFinite }
+        }
+    }
+}
+
 /// A stroked shape, whose fill is drawn as the stroke: a pen wider than a curve covers what the
 /// nonzero and even-odd rules leave out of the outline (pixels_stroked_style).
 private nonisolated protocol StrokeDrawnShape {
@@ -395,9 +412,12 @@ private nonisolated protocol StrokeDrawnShape {
 /// The path and paint that draw a stroked shape's antialiased fill, or nil where the fill of its
 /// outline paints the same or the drawing is no antialiased fill.
 internal func strokeDrawing(of shape: any Shape, in rect: CGRect, paint: ShapePaint) -> (Path, ShapePaint)? {
+    // With a style that is not finite the outline is filled, which draws nothing where it has no numbers.
     guard case .fill(let fill) = paint.operation, fill.isAntialiased,
-          let stroked = shape as? any StrokeDrawnShape else { return nil }
+          let stroked = shape as? any StrokeDrawnShape, stroked.style.lineWidth.isFinite,
+          stroked.style.miterLimit.isFinite, stroked.style.hasNumberDashes else { return nil }
     let path = stroked.traced(in: rect)
+    guard path.hasFiniteElements else { return nil }
     let half = stroked.style.lineWidth / 2
     guard path.turns(within: half) else { return nil }
     // A solid pen as wide as a convex shape leaves no hole, so the outer contour alone is filled,
@@ -410,7 +430,7 @@ internal func strokeDrawing(of shape: any Shape, in rect: CGRect, paint: ShapePa
     // The painted image is as large as the miter limit lets a join reach. No join is longer
     // than the longest one there is, so that limit paints the same.
     style.miterLimit = min(style.miterLimit, path.longestMiter(dashedBy: style))
-    return (path, ShapePaint(operation: .stroke(style), color: paint.color))
+    return (path, ShapePaint(operation: .stroke(style), color: paint.color, gradient: paint.gradient, mapping: paint.mapping))
 }
 
 extension Path {
@@ -510,18 +530,17 @@ private nonisolated struct StrokedShape<Base: Shape>: SizedShape, StrokeDrawnSha
     var viewSizing: (@MainActor (CGSize) -> CGSize)? { (shape as? any SizedShape)?.viewSizing }
     func path(in rect: CGRect) -> Path {
         let path = shape.path(in: rect)
-        // The outline of a path or width that is not finite is not Core Graphics' stroker's.
-        let finite = path.cgPathElements.hasFinitePoints && style.lineWidth.isFinite
-        let dashes = style.hasFiniteDashes && (style.dash.isEmpty || style.hasDashPattern)
-        guard path.isEmpty || finite && dashes && style.lineWidth >= 0 && style.miterLimit.isFinite else {
-            nashiUnimplemented("Shape.stroke(style:)")
-        }
+        // Points or a width that are not finite have no outline, so that nothing is drawn: the stroker would
+        // join the finite points of a path around those that are not numbers. Such dashes are none.
+        guard path.hasFiniteElements && style.lineWidth.isFinite else { return Path() }
+        let refused = style.hasNumberDashes && !style.dash.isEmpty && !(style.hasFiniteDashes && style.hasDashPattern)
+        guard path.isEmpty || style.lineWidth >= 0 && !refused else { nashiUnimplemented("Shape.stroke(style:)") }
         func outline(of path: Path) -> CGPath {
             path.cgPathElements.copy(strokingWithWidth: style.lineWidth, lineCap: style.lineCap,
                                      lineJoin: style.lineJoin, miterLimit: style.miterLimit)
         }
         var result = Path()
-        outline(of: path.dashed(style)).applyWithBlock { pointer in
+        outline(of: style.hasNumberDashes ? path.dashed(style) : path).applyWithBlock { pointer in
             let element = pointer.pointee
             let points = element.points
             switch element.type {
@@ -552,18 +571,16 @@ private nonisolated struct KindPaintView<S: Shape>: View, LayoutView, InitialInp
     var requiresInitialRefresh: Bool { true }
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let color: UIColor?
-        let painted: Bool
+        let paint: ShapePaint?
         if let content {
-            // A style that is no color has no paint and traps when drawn.
-            painted = content is Color
-            color = (content as? Color)?.color.map(environment.resolved)
+            // A style that has no drawing has no paint and traps when drawn.
+            paint = shapePaint(content, operation: operation, environment: environment)
         } else {
-            painted = true
-            color = foregroundPaint(environment).color
+            let foreground = foregroundPaint(environment)
+            paint = ShapePaint(operation: operation, color: foreground.color, gradient: foreground.gradient)
         }
         return shapeLayout(shape, engine: engine, node: node, environment: environment, revision: revision,
-                           paint: painted ? ShapePaint(operation: operation, color: color) : nil, api: operation.api)
+                           paint: paint, api: operation.api)
     }
 }
 

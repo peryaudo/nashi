@@ -70,6 +70,7 @@ private let clear: Pixel = [0, 0, 0, 0]
         case "updates": updates()
         case "mirroring": mirroring()
         case "tints": tints()
+        case "unbounded-outlines": unboundedOutlines()
         case let input?: stops(input)
         case nil: preconditionFailure("name a section or an input")
         }
@@ -338,6 +339,66 @@ private let clear: Pixel = [0, 0, 0, 0]
                          "a stack's bar takes the tint")
             window.isHidden = true
             window.rootViewController = nil
+        }
+    }
+
+    /// `stroke(style:)` of input that is not finite (SwiftUI/ShapeKinds, U14).
+    private static func unboundedOutlines() {
+        let style = StrokeStyle(lineWidth: 10)
+        let finite = CGRect(x: 5, y: 7, width: 100, height: 60)
+        func points(_ path: Path) -> [CGPoint] {
+            var all: [CGPoint] = []
+            path.forEach {
+                switch $0 {
+                case .move(let p), .line(let p): all.append(p)
+                case .quadCurve(let p, let c): all += [p, c]
+                case .curve(let p, let a, let b): all += [p, a, b]
+                case .closeSubpath: break
+                }
+            }
+            return all
+        }
+        for bad in [CGFloat.nan, .infinity] {
+            for (name, path) in [
+                ("point", Circle().stroke(style: style).path(in: CGRect(x: bad, y: 7, width: 100, height: 60))),
+                ("size", Circle().stroke(style: style).path(in: CGRect(x: 5, y: 7, width: bad, height: 60))),
+                ("width", Circle().stroke(style: StrokeStyle(lineWidth: bad)).path(in: finite)),
+                ("dashed width", Circle().stroke(style: StrokeStyle(lineWidth: bad, dash: [4])).path(in: finite)),
+            ] {
+                precondition(path.isEmpty, "\(name) \(bad) has an outline: \(path)")
+            }
+            // A pattern or a phase that is not finite dashes nothing, and a miter limit still strokes.
+            let solid = Circle().stroke(style: style).path(in: finite)
+            precondition(!solid.isEmpty, "a finite stroke has an outline")
+            for dashed in [StrokeStyle(lineWidth: 10, dash: [bad]), StrokeStyle(lineWidth: 10, dash: [bad, 5]),
+                           StrokeStyle(lineWidth: 10, dash: [4], dashPhase: bad)] {
+                precondition(Circle().stroke(style: dashed).path(in: finite) == solid, "dashes \(bad)")
+            }
+            let limited = Rectangle().stroke(style: StrokeStyle(lineWidth: 10, miterLimit: bad)).path(in: finite)
+            precondition(!limited.isEmpty && points(limited).allSatisfy { $0.x.isFinite && $0.y.isFinite },
+                         "miter limit \(bad)")
+        }
+        let notANumber = UnevenRoundedRectangle(topLeadingRadius: .nan, style: .circular).stroke(style: style)
+        precondition(notANumber.path(in: finite).isEmpty, "a NaN radius has an outline")
+        let limitless = UnevenRoundedRectangle(topLeadingRadius: .infinity, style: .circular).stroke(style: style).path(in: finite)
+        precondition(limitless.boundingRect == CGRect(x: 0, y: 2, width: 110, height: 70), "\(limitless.boundingRect)")
+        precondition(points(limitless).allSatisfy { $0.x.isFinite && $0.y.isFinite }, "an infinite radius is limited")
+
+        // As views, under both kinds of fill, they end no process and paint nothing.
+        let tiles = VStack(spacing: 4) {
+            Circle().stroke(style: StrokeStyle(lineWidth: .nan)).fill(Color(red)).tile("nanWidth")
+            Circle().stroke(style: StrokeStyle(lineWidth: .infinity)).tile("infiniteWidth")
+            notANumber.fill(Color(red)).tile("nanRadius")
+            UnevenRoundedRectangle(topLeadingRadius: .nan).stroke(style: StrokeStyle(lineWidth: 40)).tile("widePen")
+            Circle().stroke(style: StrokeStyle(lineWidth: 40, miterLimit: .nan, dash: [.nan])).fill(Color(red)).tile("solid")
+        }
+        mounted(tiles) { pixel, _ in
+            for name in ["nanWidth", "infiniteWidth", "nanRadius", "widePen"] {
+                for (x, y) in [(50, 30), (50, 1), (20, 30), (80, 30)] {
+                    expect(pixel(name, x, y), clear, name)
+                }
+            }
+            expect(pixel("solid", 50, 1), ink, "dashes that are not numbers are none")
         }
     }
 
