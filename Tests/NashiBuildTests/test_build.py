@@ -4070,7 +4070,7 @@ precondition(germanSize.width > englishSize.width)
             finally:
                 os.kill(pid, signal.SIGKILL)
 
-            environment["NASHI_TOOLBAR_BANNER"] = "1"
+            environment["NASHI_TOOLBAR_SCREEN"] = "banner"
             session, pid = launch()
             try:
                 pixel = picture(session, "banner")
@@ -4078,6 +4078,33 @@ precondition(germanSize.width > englishSize.width)
                     self.assertTrue(near(pixel(*point), blue), (point, pixel(*point)))
                 self.assertEqual(pixel(201, 140), white)
                 self.assertGreater(inked(pixel, (350, 74, 30, 20), plate), 20)
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
+            # Outside a stack the bar is 48 high at the end of the safe area, its shape in the middle.
+            environment["NASHI_TOOLBAR_SCREEN"] = "lone"
+            session, pid = launch()
+            try:
+                pixel = picture(session, "lone")
+                self.assertGreater(inked(pixel, (185, 806, 32, 20), plate), 20)
+                for point in ((201, 796), (201, 836), (175, 816), (227, 816)):
+                    self.assertTrue(near(pixel(*point), plate), (point, pixel(*point)))
+                self.assertTrue(225 < pixel(201, 843)[0] < 255, pixel(201, 843))
+                self.assertEqual(pixel(100, 816)[0] > 240, True, pixel(100, 816))
+                self.assertEqual(pixel(201, 400), white)
+                self.assertEqual(tap(session, 201, 816), ["solo"])
+                self.assertEqual(tap(session, 100, 816), [])
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
+            # The modifiers inside a tab reach the bar of the stack around the tab view.
+            environment["NASHI_TOOLBAR_SCREEN"] = "tabbed"
+            session, pid = launch()
+            try:
+                pixel = picture(session, "tabbed")
+                for point in ((100, 70), (100, 112)):
+                    self.assertTrue(near(pixel(*point), blue), (point, pixel(*point)))
+                self.assertEqual(pixel(100, 130), white)
             finally:
                 os.kill(pid, signal.SIGKILL)
 

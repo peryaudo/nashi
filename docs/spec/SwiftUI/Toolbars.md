@@ -174,8 +174,8 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
   shape that starts 16 points from the leading edge or ends 16 from the trailing one. A view that is no button has 4 points on each side; a
   button's label 10 alone and 11 in a shared shape, an image as a text there (`two_trailing_items`, `group_beside_separate_item_shapes`,
   `plain_two_views`). A group and a separate item share one shape. `SystemFont/paired_text_capsule_points` passes with 11.
-- Order (U1, U2). On one side items stand in the order declared, an outer `toolbar` modifier's before an inner one's
-  (`toolbars_on_same_and_nested_views`). On the trailing side the placement comes first: `automatic`, `topBarTrailing`, `primaryAction`,
+- Order (U1, U2). On one side items stand in the order declared, an outer `toolbar` modifier's before an inner one's,
+  and those of sibling views in the order of the views (`toolbars_on_same_and_nested_views`). On the trailing side the placement comes first: `automatic`, `topBarTrailing`, `primaryAction`,
   then `destructiveAction` and `confirmationAction` together in their declared order, from the leading end (`trailing_placements_mixed`, in two
   declaration orders and with two items of a placement). `confirmationAction` has the shape of `primaryAction`.
 - Pushed screens (U5). The back button stays; `cancellationAction` and `topBarLeading` stand 12 points after it, `navigation` goes to the
@@ -196,6 +196,7 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 - Visibility (U14 to U18). Hidden navigation bar: absent, `isNavigationBarHidden` true, its items not evaluated, also with no bar named. The
   modifier counts inside a screen, not on the stack; outer beats inner; `visible` shows an empty bar. A screen's word on the tab bar holds while
   it shows. A hidden bottom bar's items are evaluated at the origin.
+  What a tab's content asks of the navigation bar reaches the screen around its tab view, as its items do; no probe records this.
 - Background (U19 to U21). A color of the navigation bar shows with `visible`, and with `automatic` once content is scrolled under the bar, from
   the screen's top to the bar's end; of two styles the outer one. No color shows on the tab bar or the bottom toolbar.
 - Title mode (U22 to U24). `inline` gives the 54-point bar, `large` the 106-point one; a pushed screen without a mode takes the one before it;
@@ -204,7 +205,6 @@ The probes named are under `SwiftUI/Toolbars`. Bar width 402, row of items 44 hi
 ## Not probed
 
 - The order of `status`, several leading placements and several `status` or `principal` items declared in other orders.
-- The order of items from `toolbar` modifiers on sibling views is asked by `toolbars_on_same_and_nested_views` and not yet recorded.
 - A button with a system-font text label at the bottom, a lone button there whose label is neither text nor image, and a system symbol as a
   label in a shared shape.
 - The mode of two modifiers that disagree (the outer one is used), `large` without a title, and a bottom bar in a tab view or a sheet.

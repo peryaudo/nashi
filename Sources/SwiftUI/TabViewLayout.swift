@@ -347,6 +347,7 @@ extension TabView: LayoutView {
                 hideNavigation(under: child)
             }
         }
+        if let outerBars { bars.pass(to: outerBars) }
         if engine.isRendering {
             let shown = tabs.indices.contains(selected) ? tabs[selected].key : nil
             if let old = mount.shown, old != shown, tabs.contains(where: { $0.key == old }) {

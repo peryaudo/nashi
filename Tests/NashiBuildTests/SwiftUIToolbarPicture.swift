@@ -30,6 +30,11 @@ private struct Root: View {
                     Spacer()
                     Button(action: { report("switch"); plain.toggle() }) { Text("Switch") }
                 }
+                // Shown above a keyboard alone, so no part of the picture.
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button(action: {}) { Text("Return") }
+                }
             }
             .toolbar(plain ? .hidden : .visible, for: .navigationBar)
         }
@@ -48,10 +53,46 @@ private struct Banner: View {
     }
 }
 
+// A bottom toolbar outside every stack.
+private struct Lone: View {
+    var body: some View {
+        Color.white
+            .toolbar {
+                ToolbarItem(placement: .bottomBar) { Button(action: { report("solo") }) { Text("Solo") } }
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button(action: {}) { Text("Return") }
+                }
+            }
+    }
+}
+
+// What a tab's content asks of the navigation bar around its tab view.
+private struct Tabbed: View {
+    var body: some View {
+        NavigationStack {
+            TabView {
+                Tab("One", systemImage: "star") {
+                    Color.white
+                        .navigationTitle("Heading")
+                        .navigationBarTitleDisplayMode(.inline)
+                        .toolbarBackground(Color(.sRGB, red: 0, green: 0.25, blue: 0.75), for: .navigationBar)
+                        .toolbarBackground(.visible, for: .navigationBar)
+                }
+            }
+        }
+    }
+}
+
 @main private struct ToolbarPictureApp: App {
     var body: some Scene {
         WindowGroup {
-            if ProcessInfo.processInfo.environment["NASHI_TOOLBAR_BANNER"] != nil { Banner() } else { Root() }
+            switch ProcessInfo.processInfo.environment["NASHI_TOOLBAR_SCREEN"] {
+            case "banner": Banner()
+            case "lone": Lone()
+            case "tabbed": Tabbed()
+            default: Root()
+            }
         }
     }
 }

@@ -34,6 +34,7 @@ internal nonisolated enum NavigationTarget {
     var hasLink = false
     var registrations: [ObjectIdentifier: NavigationRegistration] = [:]
     var toolbar: [NavigationToolbarLayout] = []
+    var toolbarModifiers = 0
     var bars = ToolbarScope()
     var hasToolbarItem: Bool { toolbar.contains { $0.isAtTop && $0.layout.count > 0 } }
 }

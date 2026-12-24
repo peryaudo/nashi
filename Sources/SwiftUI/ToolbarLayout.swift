@@ -24,7 +24,8 @@ extension Button: NavigationToolbarButton {}
 @MainActor internal struct NavigationToolbarLayout {
     let layout: ViewLayout
     let input: NavigationToolbarInput
-    // Which `toolbar` modifier of the screen gave the item, counted from the innermost one.
+    // Which `toolbar` modifier of the screen gave the item: an outer one comes before the ones
+    // inside it, and of two beside each other the first.
     var modifier = 0
     var node: ViewNode { input.node }
 
@@ -97,8 +98,7 @@ internal enum ToolbarMetrics {
         var leading: [Int] = [], trailing: [(rank: Int, index: Int)] = [], principal: [Int] = []
         var bottom: [Int] = [], status: [Int] = []
         var hasOverflow = false
-        // The items of an outer modifier stand before those of an inner one.
-        let shownOrder = items.enumerated().sorted { (-$0.element.modifier, $0.offset) < (-$1.element.modifier, $1.offset) }
+        let shownOrder = items.enumerated().sorted { ($0.element.modifier, $0.offset) < ($1.element.modifier, $1.offset) }
         for (index, item) in shownOrder.map({ ($0.offset, $0.element) }) {
             switch item.placement {
             case .cancellationAction, .topBarLeading: leading.append(index)
@@ -112,12 +112,12 @@ internal enum ToolbarMetrics {
             case .principal: principal.append(index)
             case .bottomBar: bottom.append(index)
             case .status: status.append(index)
-            case .secondaryAction: hasOverflow = true
+            case .secondaryAction: hasOverflow = hasOverflow || !(item.input.view is Spacer)
             case .keyboard: break
             }
-            if (item.placement == .principal || item.isAtBottom) == false, item.input.view is Spacer {
-                nashiUnimplemented("ToolbarItemGroup.init(placement:content:) with a Spacer in the navigation bar")
-            }
+        }
+        if (leading + trailing.map(\.index)).contains(where: { items[$0].input.view is Spacer }) {
+            nashiUnimplemented("ToolbarItemGroup.init(placement:content:) with a Spacer in the navigation bar")
         }
         // Items that nothing places stand, unseen, at the origin.
         for (index, item) in items.enumerated() where item.placement == .keyboard || item.placement == .secondaryAction {
@@ -335,6 +335,12 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
         }
         mount.previous = entries.map(\.view)
         let removalStart = engine.removalPosition
+        // Numbered before the content, whose own modifiers come after this one.
+        var modifier = 0
+        if let screen = engine.navigationScreen {
+            modifier = screen.toolbarModifiers
+            screen.toolbarModifiers += 1
+        }
         let child = engine.build(content, node: contentNode, environment: environment, revision: revision)
         guard !entries.isEmpty, engine.navigationScreen?.defersRootBar != true else {
             mount.views.remove()
@@ -353,7 +359,6 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
         }
         engine.appendRemovals(contentRemovals)
         if let screen = engine.navigationScreen {
-            let modifier = screen.toolbar.last.map { $0.modifier + 1 } ?? 0
             screen.toolbar += items.map { var item = $0; item.modifier = modifier; return item }
             return child
         }
