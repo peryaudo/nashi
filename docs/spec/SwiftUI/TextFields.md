@@ -190,7 +190,8 @@ Accessibility:
 - Whether the return key keeps the focus, and what it runs: the app recording of `Tests/TextFieldsApp` shows both.
 - A secure field with text under a client (the same recording).
 - A field's size under a `nil` width proposal (`fixedSize`, which the target lacks).
-- Rounded fields in fonts other than 17 and 34 points, and a plain empty field in a large system font.
+- Rounded fields in fonts other than 17 and 34 points, and a plain empty field in a large system font. `field_system_font` now asks for the latter
+  at 34 points and for an empty rounded field whose prompt alone has a 24 point font; both await the oracle.
 - A field in a `Form`, and a vertical field under `lineLimit`.
 
 ## Declarations
