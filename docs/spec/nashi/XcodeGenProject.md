@@ -34,7 +34,8 @@ keeps its written text. A repeated key stops the build.
   file, project settings, target file, target settings; `$(inherited)` takes the level below,
   and `$()` is empty.
 - `settingPresets`, `bundleIdPrefix`, `developmentLanguage`, `deploymentTarget`,
-  `defaultSourceDirectoryType`, `fileTypes`, `disabledValidations`.
+  `defaultSourceDirectoryType`, `fileTypes`, `disabledValidations`. A target's iOS deployment
+  target also applies when its platform is `auto` and its `supportedDestinations` include iOS.
 - `sources`: `excludes`, `includes` (globs relative to the source, `**` across directories),
   `type` (`file`, `group`, `folder`, `syncedFolder` with `explicitFolders`), `optional`,
   destination filters, and `buildPhase` as `sources`, `resources`, `headers`, `none` or
@@ -45,7 +46,8 @@ keeps its written text. A repeated key stops the build.
 - `info`: `CFBundleIdentifier`, `CFBundleInfoDictionaryVersion`, `CFBundleExecutable` (not for
   bundles), `CFBundleName`, `CFBundleDevelopmentRegion`, `CFBundleShortVersionString`,
   `CFBundleVersion` and `CFBundlePackageType`, under its `properties`. It is used unless the
-  spec's settings name `INFOPLIST_FILE`. Without either, the first `Info.plist` in the sources.
+  spec's settings make `INFOPLIST_FILE` name another file than `path`. Without `info` and the
+  setting, the first `Info.plist` in the sources.
 - `packages` (local `path`, or `url`/`github` with one version requirement) and `localPackages`;
   `dependencies` on targets and package `product`/`products`, with platform filters. A local
   package is built as [XcodeProjReader](XcodeProjReader.md) says of a package: one Swift library

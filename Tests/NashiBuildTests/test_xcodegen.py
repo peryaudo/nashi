@@ -179,6 +179,37 @@ targets:
         self.assertEqual(first["build_settings"]["OVERRIDDEN"], "Kit iOS")
         self.assertEqual(first["build_settings"]["PRODUCT_NAME"], "Kit")
 
+    def test_auto_platform_takes_the_ios_deployment_target(self):
+        for written, expected in (('"17.0"', "17.0"), ('{iOS: "17.0", tvOS: "16.0"}', "17.0")):
+            with self.subTest(written=written):
+                self.write("project.yml", f'''
+name: Sample
+options: {{deploymentTarget: {{iOS: "15.0"}}}}
+targets:
+  App:
+    type: application
+    supportedDestinations: [iOS, tvOS]
+    deploymentTarget: {written}
+''')
+                plan, _ = self.plan()
+                self.assertEqual(plan["targets"][0]["build_settings"]["IPHONEOS_DEPLOYMENT_TARGET"], expected)
+
+    def test_info_properties_hold_when_settings_name_the_same_file(self):
+        self.write("Sources/Info.plist", "stale")
+        for named, composed in (("Sources/Info.plist", True), ("$(SRCROOT)/Sources/../Sources/Info.plist", True),
+                                ("Other.plist", False)):
+            with self.subTest(named=named):
+                self.write("project.yml", DESCRIPTION.replace(
+                    "    GENERATE_INFOPLIST_FILE: NO\n",
+                    f"    GENERATE_INFOPLIST_FILE: NO\n    INFOPLIST_FILE: {named}\n"))
+                plan, _ = self.plan()
+                target, = plan["targets"]
+                self.assertEqual(target["build_settings"]["INFOPLIST_FILE"], named)
+                if composed:
+                    self.assertEqual(target["info_properties"]["SampleMode"], "$(MODE)")
+                else:
+                    self.assertNotIn("info_properties", target)
+
     def test_every_scheme_form(self):
         self.write("project.yml", '''
 name: Sample

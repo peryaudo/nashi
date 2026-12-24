@@ -972,7 +972,7 @@ class XcodeGenProject:
                 walk(path)
         return result, empty_catalogs
 
-    def info_properties(self, name, spec, product_type, settings):
+    def info_properties(self, name, spec, product_type):
         info = as_mapping(spec.get("info"), f"{name} info")
         properties = {"CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
                       "CFBundleInfoDictionaryVersion": "6.0", "CFBundleName": "$(PRODUCT_NAME)",
@@ -1001,10 +1001,13 @@ class XcodeGenProject:
             own["PRODUCT_NAME"] = "$(TARGET_NAME)"
         if product_name != full_name:
             own["PRODUCT_NAME"] = product_name
+        # An `auto` target takes its platforms from its supported destinations.
+        ios = platform == "iOS" or (platform == "auto" and "iOS" in as_list(
+            spec.get("supportedDestinations"), f"{full_name} supportedDestinations"))
         deployment = spec.get("deploymentTarget")
         if isinstance(deployment, dict):
-            deployment = deployment.get(platform)
-        if deployment is not None and platform == "iOS":
+            deployment = deployment.get("iOS")
+        if deployment is not None and ios:
             own["IPHONEOS_DEPLOYMENT_TARGET"] = setting_value(deployment, "deploymentTarget")
         written = self.settings(spec.get("settings"), configuration)
         xcconfig = settings_level(self.config_file(spec, configuration, full_name), configuration)
@@ -1027,11 +1030,17 @@ class XcodeGenProject:
         generated = {Path(os.path.normpath(self.root / path)) for path in plists.values()}
         files, empty_catalogs = self.sources(full_name, spec, generated)
         info = None
-        in_settings = {key.partition("[")[0] for key, _ in
-                       [*self.settings(self.spec.get("settings"), configuration), *written]}
-        if "info" in plists and "INFOPLIST_FILE" not in in_settings:
-            flat["INFOPLIST_FILE"] = plists["info"]
-            info = self.info_properties(full_name, spec, product_type, flat)
+        if "info" in plists:
+            in_settings = {**settings_level(self.settings(self.spec.get("settings"), configuration), configuration),
+                           **settings_level(written, configuration)}
+            if "INFOPLIST_FILE" not in in_settings:
+                flat["INFOPLIST_FILE"] = plists["info"]
+            values = {**flat, "TARGET_NAME": full_name, "SRCROOT": str(self.root),
+                      "SOURCE_ROOT": str(self.root), "PROJECT_DIR": str(self.root)}
+            used = expand_build_settings(flat["INFOPLIST_FILE"], values)
+            # XcodeGen writes the plist at info.path whichever setting names it.
+            if os.path.normpath(self.root / used) == os.path.normpath(self.root / plists["info"]):
+                info = self.info_properties(full_name, spec, product_type)
         elif "INFOPLIST_FILE" not in flat:
             found = self.find_info_plist(spec)
             if found:
