@@ -218,3 +218,10 @@ follows them for the undetermined and denied states; its behavior once authorize
   target (from the meanings in Center D9), `(false, nil)` on deny, one firing per period of a repeating request, keeping a
   tapped notification in the delivered list, and delivering nothing to a denied app.
 - Background delivery, banners, sounds and the icon badge.
+
+## Probe coverage
+
+The area has 77 public probes, 13 of them compile probes. They ask Q-C1 to Q-C5, Q-S1, Q-T1 to Q-T3, Q-A1 to Q-A3 and
+Q-D1 to Q-D5; no oracle run has answered them yet. The holdout covers content defaults, stored texts and `userInfo`,
+copies, equality, sound names and identifier constants, presentation option arithmetic, interval and calendar triggers,
+adding, listing and removing requests in both call forms, and delivery with and without a delegate method.
