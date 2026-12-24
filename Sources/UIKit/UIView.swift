@@ -1200,7 +1200,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         UIView.servesAccessibility ? accessibilityDefaults : AccessibilityDefaults()
     }
     /// The elements a view lists in place of being one, as the session's tree reports them.
-    internal var listedAccessibilityElements: [ListedAccessibilityElement]? { nil }
+    internal var listedAccessibilityElements: [ListedAccessibilityElement]? { hostedAccessibilityElements }
+    internal var hostedAccessibilityElements: [ListedAccessibilityElement]?
     internal func screenRect(_ rect: CGRect) -> CGRect {
         guard let window = (self as? UIWindow) ?? window else { return .zero }
         return convert(rect, to: window)

@@ -35,6 +35,7 @@ internal nonisolated struct CircularIndicator: View, LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         requireNoTint(environment)
         return ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
+            engine.accessibility.unsupported("ProgressView")
             // The dark color is SwiftUI/SystemFont/dark_picker_progress_points.
             engine.drawIndicator(in: rect, color: environment.colorScheme == .dark
                 ? UIColor(red: 110.0 / 255, green: 110.0 / 255, blue: 114.0 / 255, alpha: 1) : .gray)
@@ -225,7 +226,7 @@ extension Toggle: LayoutView {
                     engine.invalidate()
                 }))
             }
-            return label.render(in: labelRect)
+            return engine.accessibility.toggle(value, enabled: environment.isEnabled, in: rect) { label.render(in: labelRect) }
         })
     }
 }
@@ -247,6 +248,7 @@ extension Slider: LayoutView {
             // docs/spec/UIKit/AccessibilityBasics.md, D2: the hosted slider is no element.
             slider.isAccessibilityElement = false
             engine.drawControl(slider, in: rect)
+            engine.accessibility.slider(slider, in: rect)
             // The 37-point thumb keeps its size in a narrower slider: its travel is then negative.
             let inset: CGFloat = 18.5
             let offset = (rect.width - 2 * inset) * fraction
@@ -279,6 +281,7 @@ extension Picker: LayoutView {
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         requireNoTint(environment)
         guard environment[SegmentedPickerStyleKey.self] else { nashiUnimplemented("Picker.body") }
+        engine.accessibility.unsupported("Picker")
         let options = engine.build(content, node: node.child(0), environment: environment.outsideTabContent, revision: revision).options
         let selectedValue = EvaluationContext.evaluate(on: node) { selection.wrappedValue }
         let tags = options.map { option -> SelectionValue? in

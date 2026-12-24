@@ -371,6 +371,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
 
     @MainActor func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        engine.accessibility.unsupported("List")
         if environment[RefreshHandlerKey.self] != nil { engine.navigationScreen?.refreshesList = true }
         if node.listScroll?.hasLaidOut != true { engine.navigationScreen?.hasUnrealizedList = true }
         let updatePosition = engine.updatePosition

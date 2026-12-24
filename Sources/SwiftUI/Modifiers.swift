@@ -496,7 +496,7 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
         func wrap(_ layout: ViewLayout) -> ViewLayout {
             var result = layout
             result.draw = { rect, proposal in
-                let preferences = layout.draw(rect, proposal)
+                let preferences = engine.accessibility.button(isButton, enabled: environment.isEnabled, in: rect) { layout.draw(rect, proposal) }
                 if environment.isEnabled && count > 0 && !rect.isEmpty && !HiddenLayout.active {
                     let masks = layout.hitShape.map {
                         [ViewEngine.HitMask(rect: rect, path: $0(rect), evenOdd: layout.hitEvenOdd)]

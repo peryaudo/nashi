@@ -5,8 +5,8 @@ Spec memo for `accessibilityIdentifier`, `accessibilityLabel`, `accessibilityVal
 `accessibilityAddTraits`, `accessibilityRemoveTraits`, `accessibilityHidden` and `accessibilityElement(children:)`,
 with `AccessibilityTraits`, `AccessibilityChildBehavior` and `AccessibilityAttachmentModifier`.
 
-The public goldens answer the area in a host window without an accessibility client ("Host-window answers"); no
-recording under a client exists yet. "Documented behavior" holds own-words summaries of the cited pages.
+The public goldens answer the area in a host window without an accessibility client ("Host-window answers") and the
+recording of `Tests/AccessibilityModifiersApp` answers it under one ("Under an accessibility client"). "Documented behavior" holds own-words summaries of the cited pages.
 
 ## Sources
 
@@ -138,16 +138,55 @@ Without an accessibility client:
 - `remove(_:)` that leaves nothing answers the empty value, not nil, also on an empty value
   (`trait_remove_only_member`, `trait_remove_all_members`, `trait_remove_from_empty`).
 
+## Under an accessibility client
+
+Read from `Tests/AccessibilityModifiersApp/recorded-trees.json` (pages 1 to 21 of the app), whose log lines also hold
+hints and identifiers, which a tree does not.
+
+- **Carrier.** The hosting view lists one element for each text, button, toggle, image and element written from
+  nothing, in layout order; a slider's view is listed itself (pages 1, 2). A toggle's element has the toggle's frame,
+  value `"0"`/`"1"` and `button` with `toggleButton`; a text's has its frame and `staticText`; a button's has its
+  label's frame and `button`. The `UISwitch` keeps its own entry, unwritten.
+- **Nothing.** A color or shape is no element until any modifier reaches it, an empty label, `hidden(false)` or a
+  removed trait among them (page 4).
+- **Groups.** A modifier on a stack reaches each element in it (page 5). The outer of two writes wins, and an empty
+  string stays empty (page 8).
+- **Traits.** `isButton` 1, `isLink` 2, `isSelected` 8, `isStaticText` 64, `isHeader` 65536, `isToggle` 2^53, added and
+  removed in the order written (pages 6, 12). A slider drops an added trait (pages 2, 7). `isModal` hides the siblings
+  (pages 10, 11).
+- **Hidden.** The element leaves the list, the outer write winning; a hidden slider's view is no element, a hidden
+  toggle's switch stays one (page 13).
+- **`ignore`, `contain`.** One element over the union of the children's frames with no label, value or trait; later
+  writes reach it. `contain` drops an added trait and keeps what was written to a view among the children, `ignore`
+  drops both (pages 14, 17).
+- **`combine`.** The labels and values of the children that are not hidden join with `", "`; an unlabelled image adds
+  nothing. Beside other content a button or toggle gives its trait and value, its label becoming a custom action, and
+  `staticText` is dropped; of several controls alone the first gives the label (pages 15, 16). The frame covers hidden
+  children too.
+
+The target lists these elements only on a hosting view whose content has one of the modifiers; every other SwiftUI
+screen lists none, as before.
+
 ## Not probed
 
-- `insert(_:)` with an argument that overlaps the set in part: it answers as on a bit set.
-- Everything under an accessibility client: `Tests/AccessibilityModifiersApp` records it (U1 and U3 to U13). Until
-  its recording is in, a modified view under a client traps.
+The target traps under a client where a case below is reached. Pages 22 to 24 of the app ask the first four.
+
+- The trait bits of `isImage`, `isModal`, `isKeyboardKey`, `isSearchField`, `isSummaryElement`, `playsSound`,
+  `startsMediaSession`, `updatesFrequently`, `causesPageTurn`, `allowsDirectInteraction` and `isTabBar`; a modal
+  element's own entry (page 22; the constants beyond `isImage` and `isModal` are on pages 10 and 11).
+- `combine` with a slider, or with a labelled image (page 23).
+- A disabled button or toggle (page 24).
+- An `Image(uiImage:)`, and an image's default label (page 24; a symbol's description is Apple's).
+- A button or toggle label of several elements, and `accessibilityElement(children:)` on a group or on nothing.
+- A modifier in content that holds a `List`, `NavigationStack`, `NavigationView`, `NavigationLink`, `Picker` or
+  `ProgressView`: their elements are not listed on the target.
+
+Outside a client, `insert(_:)` with an argument that overlaps the set in part is not probed: it answers as on a bit set.
 
 ## Probe coverage
 
 The public probes are under `conformance/probes/SwiftUI/AccessibilityModifiers/`. They all run in a host window without
-an accessibility client. The answers under a client need the standalone app recording named above; no probe gives them.
+an accessibility client. The answers under a client come from the standalone app recording; no probe gives them.
 
 Each behavior probe records, per variant, every view under the hosting view that has a tag, is an element or holds a
 label, value, trait or element list, with its frames; some also record the snapshot of the hosting view. The target

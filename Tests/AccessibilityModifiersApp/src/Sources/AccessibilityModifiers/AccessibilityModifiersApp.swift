@@ -5,6 +5,8 @@ import UIKit
 // One page of accessibility modifier cases at a time; "Next" shows the following one. Each page prints every
 // object of its windows that is an element or lists elements, with what a client reads from it.
 
+private let modal = 7
+
 private let traitList: [AccessibilityTraits] = [
     .allowsDirectInteraction, .causesPageTurn, .isButton, .isHeader, .isImage, .isKeyboardKey, .isLink,
     .isModal, .isSearchField, .isSelected, .isStaticText, .isSummaryElement, .isToggle, .playsSound,
@@ -97,7 +99,7 @@ private struct Box: UIViewRepresentable {
 #else
 private struct Box: View {
     let element: Bool
-    var body: some View { Color.blue }
+    var body: some View { Color(UIColor.gray) }
 }
 #endif
 
@@ -114,6 +116,15 @@ private func star() -> Image {
     #else
     return Image(uiImage: UIImage())
     #endif
+}
+
+// An image that is not made from a symbol name.
+@MainActor
+private func picture() -> UIImage {
+    UIGraphicsImageRenderer(size: CGSize(width: 20, height: 20)).image { context in
+        UIColor.black.setFill()
+        context.fill(CGRect(x: 0, y: 0, width: 20, height: 20))
+    }
 }
 
 @MainActor
@@ -280,13 +291,15 @@ private func page(_ number: Int) -> AnyView {
         })
     case 10:
         return AnyView(VStack(spacing: 0) {
-            ForEach(0..<17) { index in
+            ForEach(0..<16) { row in
+                let index = row < modal ? row : row + 1
                 Text("T\(index)").frame(width: 300, height: 24).accessibilityAddTraits(traitList[index])
             }
         })
     case 11:
         return AnyView(VStack(spacing: 0) {
-            ForEach(0..<17) { index in
+            ForEach(0..<16) { row in
+                let index = row < modal ? row : row + 1
                 button("B\(index)").frame(width: 300, height: 24).accessibilityAddTraits(traitList[index])
             }
         })
@@ -415,6 +428,60 @@ private func page(_ number: Int) -> AnyView {
             }
             .frame(height: 240)
         })
+    case 22:
+        return AnyView(VStack(spacing: 4) {
+            row(Text("m1").accessibilityAddTraits(.isModal))
+        })
+    case 23:
+        return AnyView(VStack(spacing: 8) {
+            VStack(spacing: 0) {
+                Text("x1")
+                slider()
+            }
+            .frame(width: 260)
+            .accessibilityElement(children: .combine)
+            VStack(spacing: 0) {
+                button("x2")
+                slider()
+            }
+            .frame(width: 260)
+            .accessibilityElement(children: .combine)
+            VStack(spacing: 0) {
+                toggle("x3")
+                toggle("x4")
+            }
+            .frame(width: 260)
+            .accessibilityElement(children: .combine)
+            VStack(spacing: 0) {
+                star().accessibilityLabel("x5")
+                Text("x6")
+            }
+            .accessibilityElement(children: .combine)
+            VStack(spacing: 0) {
+                Text("x7")
+                Text("x8")
+                button("x9")
+                button("x10")
+            }
+            .accessibilityElement(children: .combine)
+        })
+    case 24:
+        return AnyView(VStack(spacing: 4) {
+            row(button("d1").disabled(true).accessibilityAddTraits(.isHeader))
+            row(toggle("d2").disabled(true).accessibilityAddTraits(.isHeader))
+            row(slider().disabled(true).accessibilityLabel("d3"))
+            row(Image(uiImage: picture()))
+            row(Image(uiImage: picture()).accessibilityLabel("d4"))
+            row(VStack { button("d5").accessibilityLabel("d6"); Text("d7") }.accessibilityElement(children: .contain))
+            row(Text("d8").accessibilityAddTraits(.isImage).accessibilityRemoveTraits(.isImage))
+            row(star().accessibilityRemoveTraits(.isImage).accessibilityLabel("d9"))
+            row(button("d10") {}.accessibilityElement(children: .ignore))
+            VStack(spacing: 0) {
+                button("d11")
+                Text("d12")
+            }
+            .accessibilityLabel("d13")
+        })
     default:
         return AnyView(EmptyView())
     }
@@ -445,7 +512,7 @@ struct Pages: View {
                 .frame(height: 44)
             // A view of its own width, so that every page differs in structure.
             Slider(value: .constant(0)).frame(width: 60 + CGFloat(number) * 4)
-            if number < 19 {
+            if number < 19 || number > 21 {
                 page(number)
             } else {
                 Changing(step: number - 19)

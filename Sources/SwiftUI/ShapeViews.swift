@@ -42,6 +42,7 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
         paint.mapping = pathRect
         var path = node.shapePathInput!.path
         if environment.layoutDirection == .rightToLeft { path = path.mirrored(width: width) }
+        engine.accessibility.shape(in: rect)
         engine.drawShape(path, paint: paint, at: rect.origin)
         return [:]
     }).textless()

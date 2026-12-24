@@ -29,5 +29,12 @@ Public probes that wait for a type the target does not declare:
   `representable_string_values`: `UIViewRepresentable`, of SwiftUI. The last also concatenates two `Text` values.
 - `identifier_and_hint_read_back`: `UIAccessibilityIdentification`, of UIKit; it also reads `UIView.accessibilityHint`.
 
-Under an accessibility client, a view with any of the area's modifiers traps until the oracle's recording of
-`Tests/AccessibilityModifiersApp` settles what the tree holds.
+Under an accessibility client (the memo, "Under an accessibility client" and "Not probed"):
+
+- The hosting view lists elements only when its content has one of the area's modifiers.
+- A modifier reached together with a `List`, `NavigationStack`, `NavigationView`, `NavigationLink`, `Picker` or
+  `ProgressView`, a disabled control, an `Image` without a written label, `combine` of a slider or of a labelled image,
+  or a trait whose bit no recording shows, ends the process.
+- A label from a `LocalizedStringKey` with markdown keeps the markup, as `Text` does on the target; the oracle reads it
+  without.
+- Text frames follow the target's fonts.

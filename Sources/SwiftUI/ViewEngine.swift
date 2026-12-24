@@ -45,6 +45,7 @@ internal struct SafeArea {
     private var colorLayers: [CALayer] = []
     private var indicatorViews: [IndicatorContainer] = []
     var listContainers: [UIView] = []
+    let accessibility = AccessibilityElements()
     /// Tells the list drawn under `point` of the window of a touch; its rows are drawn outside its scroll view.
     func touchList(at point: CGPoint) {
         for container in listContainers {
@@ -291,6 +292,7 @@ internal struct SafeArea {
             passes += 1
             renderRequested = false
             requestedFrame = nil
+            accessibility.begin(active: nashiAccessibilityClientArrived())
             passFollowsChange = changePending
             changePending = false
             if let refreshRoot {
@@ -315,6 +317,7 @@ internal struct SafeArea {
             }
             finish(root)
             systemParts = SystemPartsPreference { rendered[$0]?.value }
+            if let host { accessibility.publish(to: host) }
             let actions = preferenceActions
             preferenceActions.removeAll()
             for action in actions { action() }
@@ -456,6 +459,7 @@ internal struct SafeArea {
                 guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
                 if environment.isButtonLabel { requireNoTint(environment) }
                 if !content.isEmpty { self.recordRowTextFrame?(rect) }
+                self.accessibility.text(content, in: rect)
                 let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
                 if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, color: color, environment: environment) {
                     if let painted = environment.paintedText(image, own: text.foreground, visible: visible, mapping: rect) { self.drawImage(painted, in: visible) }
@@ -475,6 +479,7 @@ internal struct SafeArea {
                 if !HiddenLayout.active, let host = self.host {
                     let layer = CALayer()
                     layer.backgroundColor = environment.resolved(color.uiColor).cgColor
+                    self.accessibility.shape(in: rect)
                     let destination = self.drawingView ?? host
                     layer.frame = destination.convert(rect, from: host.window)
                     destination.layer.addSublayer(layer)

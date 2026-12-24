@@ -12,8 +12,8 @@ internal struct AccessibilityDefaults {
 }
 
 internal struct ListedAccessibilityElement {
-    var label: String
-    var value: String
+    var label: String?
+    var value: String?
     var traits: UIAccessibilityTraits
     var frame: CGRect
 }

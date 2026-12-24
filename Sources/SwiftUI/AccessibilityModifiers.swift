@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import Foundation
+import UIKit
 internal import NashiRuntime
 
 // docs/spec/SwiftUI/AccessibilityModifiers.md
@@ -21,12 +22,28 @@ public nonisolated struct AccessibilityAttachmentModifier: ViewModifier {
     internal var writes: [AccessibilityWrite]
 
     // Without a client the written properties reach no view, so the content stands for itself.
+    // With one they change the elements the content makes (AccessibilityElements.swift).
     @MainActor internal func layout<Content: View>(_ content: Content, engine: ViewEngine, node: ViewNode,
                                                    environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        if environment.servesAccessibilityClient {
-            nashiUnimplemented("AccessibilityAttachmentModifier under an accessibility client")
+        var layout = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        if environment.servesAccessibilityClient { layout = applied(layout, engine: engine, environment: environment) }
+        return layout
+    }
+
+    // A stack around a group draws its members one by one, so each takes the writes.
+    @MainActor private func applied(_ layout: ViewLayout, engine: ViewEngine, environment: EnvironmentValues) -> ViewLayout {
+        var result = layout
+        if let members = layout.members {
+            if writes.contains(where: { if case .element = $0 { true } else { false } }) {
+                nashiUnimplemented("View.accessibilityElement(children:) on a group of views")
+            }
+            result.members = members.map { applied($0, engine: engine, environment: environment) }
         }
-        return engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        let draw = layout.draw
+        result.draw = { rect, proposal in
+            engine.accessibility.apply(writes, environment: environment) { draw(rect, proposal) }
+        }
+        return result
     }
 }
 
@@ -63,6 +80,22 @@ public struct AccessibilityTraits: SetAlgebra, Sendable {
     public static var startsMediaSession: AccessibilityTraits { member(14) }
     public static var updatesFrequently: AccessibilityTraits { member(15) }
     public static var isTabBar: AccessibilityTraits { member(16) }
+
+    // The UIKit trait of each constant a client's recording shows; the others are not recorded.
+    internal var uiTraits: UIAccessibilityTraits {
+        let recorded: [(AccessibilityTraits, UIAccessibilityTraits)] = [
+            (.isButton, .button), (.isHeader, .header), (.isLink, .link), (.isSelected, .selected),
+            (.isStaticText, .staticText), (.isToggle, .toggleButton),
+        ]
+        var result: UIAccessibilityTraits = .none
+        var rest = self
+        for (constant, trait) in recorded where rest.contains(constant) {
+            rest.subtract(constant)
+            result.formUnion(trait)
+        }
+        if !rest.isEmpty { nashiUnimplemented("AccessibilityTraits under an accessibility client") }
+        return result
+    }
 
     public init() { members = 0 }
     public func contains(_ member: AccessibilityTraits) -> Bool { members & member.members == member.members }

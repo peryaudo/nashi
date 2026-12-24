@@ -294,6 +294,48 @@
           "changed": true
         }
       }
+    },
+    {
+      "id": "page22",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page23",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
+    },
+    {
+      "id": "page24",
+      "action": "tap",
+      "point": [
+        0.5,
+        0.096
+      ],
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": true
+        }
+      }
     }
   ]
 }
