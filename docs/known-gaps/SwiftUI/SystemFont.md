@@ -325,8 +325,8 @@ is asked:
   widths of those texts as `Text(t).font(.body.weight(w))` for regular, medium and semibold. The label's font and the padding around it are
   therefore not established, and 28 points is the target's choice.
 - Two or more toolbar items. `paired_text_capsule_points` records one shape around `Edit` and `Add` from two `toolbar` modifiers.
-  `several_item_capsule_points`, which asks for other titles and three buttons, is quarantined (three oracle runs did not agree), and no probe asks
-  for a `ToolbarItemGroup`.
+  `several_item_capsule_points`, which asked for other titles and three buttons, was quarantined (three oracle runs did not agree) and is discarded
+  without a golden; no probe asks for those, nor for a `ToolbarItemGroup`.
 - Items that are not buttons. `nonbutton_item_capsule_points` is quarantined (three oracle runs did not agree), so the shape around a
   `NavigationLink`, a `Text` or a view, and its padding, are the target's own.
 - An image label. Its padding is not verified: the one observation, an image 30 by 20 in a shape 44 wide, is from a golden since removed

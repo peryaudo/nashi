@@ -534,6 +534,7 @@ an image label by 4, the content view's inset, to at least 44. That padding is n
 
 `nonbutton_item_capsule_points` (a `NavigationLink`, a `Text`, a colored rectangle, and a button beside a rectangle) and
 `several_item_capsule_points` (two and three buttons with other titles) have no recording at all. Which records varied in the three is not known.
+The second was discarded on 2026-12-23: a later run agreed, which gives a quarantined probe no golden.
 
 ### Not probed
 
