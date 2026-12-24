@@ -2,7 +2,7 @@
 # CryptoKit/Hashes
 
 Spec memo for `HashFunction`, `SHA256`, `SHA384`, `SHA512`, `Insecure.SHA1`, `Insecure.MD5`, their digests,
-`HMAC` with its code, and `SymmetricKey`. The oracle has not run: nothing below is an observed answer. Where the
+`HMAC` with its code, and `SymmetricKey`. The observed answers are the goldens under `conformance/goldens/CryptoKit/Hashes/`. Where the
 documentation or Apple's swift-crypto disagrees with the simulator, the simulator holds.
 
 ## Sources
@@ -119,7 +119,7 @@ Each names the answers to tell apart.
 
 ## Probes
 
-The probes are under `conformance/probes/CryptoKit/Hashes/`: 9 compile probes and 40 others. The holdout covers
+The probes are under `conformance/probes/CryptoKit/Hashes/`: 9 compile probes and 39 others. The holdout covers
 behaviors of the public set with other inputs.
 
 | Item | Public probes |
@@ -135,7 +135,7 @@ behaviors of the public set with other inputs.
 | U7 | `digest_equality_same_type`, `digest_equality_with_bytes`, `code_equality_with_code_and_bytes` |
 | U8 | `equal_values_in_set` |
 | U9 | `hmac_sha256_key_lengths`, `hmac_sha512_key_lengths`, `hmac_sha1_key_lengths`, `hmac_sha384_md5_codes`, `hmac_empty_key` |
-| U10 | `key_size_of_eight_bits`, `key_size_of_zero_bits`, `key_size_of_twelve_bits` |
+| U10 | `key_size_of_eight_bits`, `key_size_of_sixteen_bits` |
 | U11 | `random_key_of_size`, `key_size_constants` |
 | U12 | `validate_code_value`, `validate_code_over_raw_buffer`, `validate_code_as_bytes` |
 | U13 | `key_equality`, `key_from_bytes` |
@@ -147,8 +147,20 @@ Foundation does not make `DispatchData` conform to `DataProtocol`.
 
 - U14: the question is a compile diagnostic, and a probe that does not build would leave the area without an
   oracle answer. Every probe imports Foundation.
-- U10 with a bit count of -8: 0 and 12 stand for the refused sizes, each in a probe of its own, since each may end
-  the process.
+- U10 with a bit count of -8: not probed, since the refused sizes that were probed end the process.
+
+## Ended the process
+
+Observed by the oracle on 2026-12-24 (request 001798137292082-667e028b): the probe's process crashed. Each probe
+made the call and then read `bitCount`; both are discarded.
+
+| Call | Receiver and state | Input | Precondition |
+|---|---|---|---|
+| `SymmetricKeySize(bitCount:)` | an initializer, no state | 0 | `bitCount` is a positive multiple of 8 |
+| `SymmetricKeySize(bitCount:)` | an initializer, no state | 12 | the same |
+
+The precondition is the one swift-crypto states [o-key]; the two crashes and the recorded sizes agree with it.
+`key_size_of_eight_bits` and `key_size_of_sixteen_bits` record the accepted sizes nearest to 0 and 12.
 
 ## Compile probes
 
