@@ -2230,7 +2230,8 @@ def session_request(directory, request, description, payload=None):
         address = f"/proc/self/fd/{fd}/requests.sock"
         deadline = time.monotonic() + 2
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
-            client.settimeout(5)
+            # Drawing a whole screen takes seconds on a loaded machine.
+            client.settimeout(30 if request == 2 else 5)
             while True:
                 try:
                     if not stat.S_ISSOCK(os.lstat(address).st_mode):
