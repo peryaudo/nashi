@@ -7,7 +7,7 @@
       "value": {
         "category": "AVAudioSessionCategoryPlayback",
         "mode": "AVAudioSessionModeSpokenAudio",
-        "options": 262147,
+        "options": 3,
         "policy": 0
       }
     },
@@ -24,7 +24,7 @@
       "value": {
         "category": "AVAudioSessionCategoryPlayback",
         "mode": "AVAudioSessionModeGameChat",
-        "options": 262147,
+        "options": 3,
         "policy": 0
       }
     },
@@ -41,7 +41,7 @@
       "value": {
         "category": "AVAudioSessionCategoryAmbient",
         "mode": "AVAudioSessionModeVideoRecording",
-        "options": 262144,
+        "options": 0,
         "policy": 0
       }
     },
@@ -58,12 +58,12 @@
       "value": {
         "category": "AVAudioSessionCategoryMultiRoute",
         "mode": "AVAudioSessionModeDualRoute",
-        "options": 262148,
+        "options": 4,
         "policy": 0
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5674fd0b1cb8312e0947088d06ca3b2f76c8ffe45ee6f7ec4d67d71c03af5530"
+  "source_sha256": "04d70fba9d6bff885a9d967700cbe63726d411fb79318e24704e1d8c12058e09"
 }

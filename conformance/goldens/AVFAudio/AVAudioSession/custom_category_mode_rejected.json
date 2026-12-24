@@ -47,12 +47,12 @@
       "value": {
         "category": "AVAudioSessionCategoryPlayback",
         "mode": "AVAudioSessionModeMoviePlayback",
-        "options": 262144,
+        "options": 0,
         "policy": 0
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "efe13cb850bd8cf38fc7edec51c04ba0105a05935e5fbe164174d3c7ad019775"
+  "source_sha256": "a7cef9990d5dfde762306f61084a6d091ca6151f69272084c59a9c048bd76437"
 }

@@ -8,7 +8,7 @@
         "after": {
           "category": "AVAudioSessionCategoryPlayAndRecord",
           "mode": "AVAudioSessionModeDefault",
-          "options": 262144,
+          "options": 0,
           "policy": 0
         },
         "mode_back_to_default": {
@@ -18,7 +18,7 @@
         "state": {
           "category": "AVAudioSessionCategoryPlayAndRecord",
           "mode": "AVAudioSessionModeVideoChat",
-          "options": 262144,
+          "options": 0,
           "policy": 0
         }
       }
@@ -30,7 +30,7 @@
         "after": {
           "category": "AVAudioSessionCategoryPlayAndRecord",
           "mode": "AVAudioSessionModeDefault",
-          "options": 262144,
+          "options": 0,
           "policy": 0
         },
         "mode_back_to_default": {
@@ -40,7 +40,7 @@
         "state": {
           "category": "AVAudioSessionCategoryPlayAndRecord",
           "mode": "AVAudioSessionModeVoiceChat",
-          "options": 262144,
+          "options": 0,
           "policy": 0
         }
       }
@@ -52,7 +52,7 @@
         "after": {
           "category": "AVAudioSessionCategoryPlayAndRecord",
           "mode": "AVAudioSessionModeDefault",
-          "options": 262144,
+          "options": 0,
           "policy": 0
         },
         "mode_back_to_default": {
@@ -62,7 +62,7 @@
         "state": {
           "category": "AVAudioSessionCategoryPlayAndRecord",
           "mode": "AVAudioSessionModeGameChat",
-          "options": 262144,
+          "options": 0,
           "policy": 0
         }
       }
@@ -70,5 +70,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "485cd6cb75b137dabcdca1511fdb6bc607689abb63e74b36c552d157e068b18a"
+  "source_sha256": "9d5b5ac7ff02137ae41648e28b2cf92c939843b4b5df5b25145f1a3ddd19aa1c"
 }

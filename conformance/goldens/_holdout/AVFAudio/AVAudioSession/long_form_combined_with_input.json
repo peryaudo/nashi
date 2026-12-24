@@ -17,7 +17,7 @@
       "value": {
         "category": "AVAudioSessionCategorySoloAmbient",
         "mode": "AVAudioSessionModeDefault",
-        "options": 262144,
+        "options": 0,
         "policy": 0
       }
     },
@@ -34,7 +34,7 @@
       "value": {
         "category": "AVAudioSessionCategoryPlayback",
         "mode": "AVAudioSessionModeSpokenAudio",
-        "options": 262144,
+        "options": 0,
         "policy": 1
       }
     },
@@ -51,7 +51,7 @@
       "value": {
         "category": "AVAudioSessionCategoryPlayback",
         "mode": "AVAudioSessionModeSpokenAudio",
-        "options": 262144,
+        "options": 0,
         "policy": 0
       }
     },
@@ -71,12 +71,12 @@
       "value": {
         "category": "AVAudioSessionCategoryPlayback",
         "mode": "AVAudioSessionModeSpokenAudio",
-        "options": 262144,
+        "options": 0,
         "policy": 0
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "118b89162132a952d4b8d60217108e72e28e87d62a8eeea24f5de03daa54d858"
+  "source_sha256": "1147799fa64bb1708b9318072b09d8b17b3a22624deff25a6cfeacf9c1bc2dc7"
 }

@@ -28,7 +28,7 @@
       "value": {
         "category": "AVAudioSessionCategoryRecord",
         "mode": "AVAudioSessionModeMeasurement",
-        "options": 262144,
+        "options": 0,
         "policy": 0
       }
     },
@@ -53,7 +53,7 @@
       "value": {
         "category": "AVAudioSessionCategoryRecord",
         "mode": "AVAudioSessionModeMeasurement",
-        "options": 262144,
+        "options": 0,
         "policy": 0
       }
     },
@@ -68,5 +68,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "facf204e10ab845ab7d2b0c4037f9928525164ed9c2fe681f7191bd323fa4576"
+  "source_sha256": "844523ed00acffdbe30b3f6ff04c0a74eee35f1497ba49cb8c8d95ed6de00a05"
 }

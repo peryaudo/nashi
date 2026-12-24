@@ -47,7 +47,7 @@
     {
       "key": "options",
       "kind": "value",
-      "value": 262144
+      "value": 0
     },
     {
       "key": "active_none",
@@ -67,5 +67,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f0bbb848f1b4222f509121508e3e220334f76c43a2951d470cf5a962a7a442c7"
+  "source_sha256": "2cb69e337793bc3b3f602b3a5b42f5e085dd2856cf65c0ab046d29036fc1fb74"
 }

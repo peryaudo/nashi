@@ -14,7 +14,7 @@
       "value": {
         "category": "AVAudioSessionCategorySoloAmbient",
         "mode": "AVAudioSessionModeMoviePlayback",
-        "options": 262144,
+        "options": 0,
         "policy": 0
       }
     },
@@ -31,7 +31,7 @@
       "value": {
         "category": "AVAudioSessionCategoryPlayback",
         "mode": "AVAudioSessionModeMoviePlayback",
-        "options": 262145,
+        "options": 1,
         "policy": 0
       }
     },
@@ -48,12 +48,12 @@
       "value": {
         "category": "AVAudioSessionCategoryPlayback",
         "mode": "AVAudioSessionModeVoiceChat",
-        "options": 262145,
+        "options": 1,
         "policy": 0
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3ebbebb8cb2c9138462af38a668a3243715a70823b2ad330ebed0b8d2a7df1b5"
+  "source_sha256": "fe20c4025f203e20f626d8ea5a295276938b89a704248b81fc83f0822f56d9f8"
 }

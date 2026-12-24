@@ -37,7 +37,7 @@
         "state": {
           "category": "AVAudioSessionCategoryRecord",
           "mode": "AVAudioSessionModeDefault",
-          "options": 262149,
+          "options": 5,
           "policy": 0
         },
         "userInfoKeys": []
@@ -51,7 +51,7 @@
         "state": {
           "category": "AVAudioSessionCategoryMultiRoute",
           "mode": "AVAudioSessionModeDefault",
-          "options": 262163,
+          "options": 19,
           "policy": 0
         }
       }
@@ -64,7 +64,7 @@
         "state": {
           "category": "AVAudioSessionCategoryAmbient",
           "mode": "AVAudioSessionModeDefault",
-          "options": 262155,
+          "options": 11,
           "policy": 0
         }
       }
@@ -77,7 +77,7 @@
         "state": {
           "category": "AVAudioSessionCategoryPlayback",
           "mode": "AVAudioSessionModeDefault",
-          "options": 262144,
+          "options": 0,
           "policy": 0
         }
       }
@@ -85,5 +85,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4913f08a75afc2688d151d77326be603064992ce8b9964bf6fb37513871cb0b9"
+  "source_sha256": "a3e8d2d2503f8689e51a58dfeb62ba39647861ab7313722268e264c8e1a46bed"
 }

@@ -5,55 +5,55 @@
       "key": "AVAudioSessionCategoryAmbient",
       "kind": "value",
       "value": {
-        "a2dp": "ok AVAudioSessionCategoryAmbient 262176",
-        "airPlay": "ok AVAudioSessionCategoryAmbient 262208",
-        "duck": "ok AVAudioSessionCategoryAmbient 262147",
-        "farField": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategoryAmbient 262144",
-        "farFieldHFP": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategorySoloAmbient 262144",
-        "hfp": "ok AVAudioSessionCategoryAmbient 262148",
-        "highQuality": "ok AVAudioSessionCategoryAmbient 262144",
-        "mix": "ok AVAudioSessionCategoryAmbient 262145",
-        "mutedMic": "ok AVAudioSessionCategoryAmbient 262272",
-        "speaker": "ok AVAudioSessionCategoryAmbient 262152",
-        "spoken": "ok AVAudioSessionCategoryAmbient 262161"
+        "a2dp": "ok AVAudioSessionCategoryAmbient 32",
+        "airPlay": "ok AVAudioSessionCategoryAmbient 64",
+        "duck": "ok AVAudioSessionCategoryAmbient 3",
+        "farField": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategoryAmbient 0",
+        "farFieldHFP": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategorySoloAmbient 0",
+        "hfp": "ok AVAudioSessionCategoryAmbient 4",
+        "highQuality": "ok AVAudioSessionCategoryAmbient 0",
+        "mix": "ok AVAudioSessionCategoryAmbient 1",
+        "mutedMic": "ok AVAudioSessionCategoryAmbient 128",
+        "speaker": "ok AVAudioSessionCategoryAmbient 8",
+        "spoken": "ok AVAudioSessionCategoryAmbient 17"
       }
     },
     {
       "key": "AVAudioSessionCategorySoloAmbient",
       "kind": "value",
       "value": {
-        "a2dp": "ok AVAudioSessionCategorySoloAmbient 262176",
-        "airPlay": "ok AVAudioSessionCategorySoloAmbient 262208",
-        "duck": "ok AVAudioSessionCategorySoloAmbient 262147",
-        "farField": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategorySoloAmbient 262144",
-        "farFieldHFP": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategorySoloAmbient 262144",
-        "hfp": "ok AVAudioSessionCategorySoloAmbient 262148",
-        "highQuality": "ok AVAudioSessionCategorySoloAmbient 262144",
-        "mix": "ok AVAudioSessionCategorySoloAmbient 262145",
-        "mutedMic": "ok AVAudioSessionCategorySoloAmbient 262272",
-        "speaker": "ok AVAudioSessionCategorySoloAmbient 262152",
-        "spoken": "ok AVAudioSessionCategorySoloAmbient 262161"
+        "a2dp": "ok AVAudioSessionCategorySoloAmbient 32",
+        "airPlay": "ok AVAudioSessionCategorySoloAmbient 64",
+        "duck": "ok AVAudioSessionCategorySoloAmbient 3",
+        "farField": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategorySoloAmbient 0",
+        "farFieldHFP": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategorySoloAmbient 0",
+        "hfp": "ok AVAudioSessionCategorySoloAmbient 4",
+        "highQuality": "ok AVAudioSessionCategorySoloAmbient 0",
+        "mix": "ok AVAudioSessionCategorySoloAmbient 1",
+        "mutedMic": "ok AVAudioSessionCategorySoloAmbient 128",
+        "speaker": "ok AVAudioSessionCategorySoloAmbient 8",
+        "spoken": "ok AVAudioSessionCategorySoloAmbient 17"
       }
     },
     {
       "key": "AVAudioSessionCategoryPlayback",
       "kind": "value",
       "value": {
-        "a2dp": "ok AVAudioSessionCategoryPlayback 262176",
-        "airPlay": "ok AVAudioSessionCategoryPlayback 262208",
-        "duck": "ok AVAudioSessionCategoryPlayback 262147",
-        "farField": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategoryPlayback 262144",
-        "farFieldHFP": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategorySoloAmbient 262144",
-        "hfp": "ok AVAudioSessionCategoryPlayback 262148",
-        "highQuality": "ok AVAudioSessionCategoryPlayback 262144",
-        "mix": "ok AVAudioSessionCategoryPlayback 262145",
-        "mutedMic": "ok AVAudioSessionCategoryPlayback 262272",
-        "speaker": "ok AVAudioSessionCategoryPlayback 262152",
-        "spoken": "ok AVAudioSessionCategoryPlayback 262161"
+        "a2dp": "ok AVAudioSessionCategoryPlayback 32",
+        "airPlay": "ok AVAudioSessionCategoryPlayback 64",
+        "duck": "ok AVAudioSessionCategoryPlayback 3",
+        "farField": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategoryPlayback 0",
+        "farFieldHFP": "error NSOSStatusErrorDomain -50 kept AVAudioSessionCategorySoloAmbient 0",
+        "hfp": "ok AVAudioSessionCategoryPlayback 4",
+        "highQuality": "ok AVAudioSessionCategoryPlayback 0",
+        "mix": "ok AVAudioSessionCategoryPlayback 1",
+        "mutedMic": "ok AVAudioSessionCategoryPlayback 128",
+        "speaker": "ok AVAudioSessionCategoryPlayback 8",
+        "spoken": "ok AVAudioSessionCategoryPlayback 17"
       }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0a5b9e6c4235cca87950d80493c37f8203f38675cf40dd54db9f74ff79d1487c"
+  "source_sha256": "c1e4e0051b46d64ca9425809f30b144b8edde13b145b142fd62e7f9827e244a6"
 }
