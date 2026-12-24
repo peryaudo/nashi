@@ -123,10 +123,17 @@ Read 2026-12-23 on developer.apple.com, at most one page per second, in their JS
 - A resizable symbol's drawing is the plain symbol's stretched over the frame.
 - Outside the closed domain the natural size follows the size rule of `UIKit/SymbolLookup`.
 
+## A symbol in a navigation bar item: asked, not yet recorded
+
+A plain `Image` in a toolbar `Button`: its size as the system leaves it and under an explicit medium
+scale (`toolbar_button_image_size`, `toolbar_button_image_explicit_scale`), and its color by the
+darkest point (`toolbar_button_image_color`). The color of a toolbar `Label`'s icon
+(`toolbar_label_icon_color`). Its place in the bar belongs to `SwiftUI/NavigationStack`.
+
 ## Not probed
 
 - Spacing beside a symbol in a `VStack` when the text comes first, and with a bitmap image.
-- The frame of a plain `Image` in a navigation bar item, and a label in a list section header.
+- A label in a list section header.
 - `.secondary` of a `HierarchicalShapeStyle` below the second level, and the color of an icon in a
   disabled list row.
 
