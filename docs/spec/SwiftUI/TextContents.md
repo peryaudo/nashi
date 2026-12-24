@@ -5,7 +5,7 @@ Spec memo for what a `Text` can show besides a plain or looked-up string: a valu
 an interpolation and a sum of texts, with the styles of each part, for the locale of the session. Strings, keys, fonts, wrapping and sizes are in [Text](Text.md); Foundation's
 attributed strings in [AttributedString](../Foundation/AttributedString.md); what is left out in [the gaps file](../../known-gaps/SwiftUI/TextContents.md).
 
-The oracle has not run for this area. Everything under "Unspecified" is open.
+The oracle has run for this area. "Oracle answers" states what its goldens record; an item of "Unspecified" without an answer there is open.
 
 ## Sources
 
@@ -72,11 +72,11 @@ Read 2026-12-24, one page at a time, in their JSON form under `https://developer
 
 ## Declarations
 
-- The new members are in `Sources/SwiftUI/TextContents.swift` and trap.
+- The new members are in `Sources/SwiftUI/TextContents.swift`.
 - `init(_:)` for `AttributedString` is disfavored on the target, so that a literal keeps going to the key initializer.
 - The pages show the styles as `static let`; the target declares computed ones. `DateStyle` has explicit requirement witnesses, as `LineStyle` has for equality and hashing.
 - The `Value` of each attribute key is taken from the pages' examples (`Font`, `Color`, `LineStyle`) and, for `kern`, `tracking` and `baselineOffset`, is assumed `CGFloat`.
-  The pages state no types. The `name` of each key is not documented and traps.
+  The pages state no types. The `name` of each key is not documented; U23 has the recorded ones.
 - The attribute keys do not conform to the coding protocols the pages list (gaps file).
 - The types not transcribed whole, and the types nested in `Text`, are under areas that are not targets: `SwiftUI/TextType`, `SwiftUI/StringInterpolation`, `SwiftUI/AttributeScope`.
 - `underline`, `strikethrough` and `kerning` as modifiers of `Text` belong to `SwiftUI/TextModifiers`; a sum or an interpolation here has to keep what they set on a part.
@@ -93,6 +93,38 @@ Read 2026-12-24, one page at a time, in their JSON form under `https://developer
   solid areas (a background color, a line of an underline) within PROMPT.md §7.6, "Single pixels in a line of an app"; no glyph pixel is sampled (§7.1).
 - **Locale.** Set `\.locale` explicitly, and record the session's time zone and calendar beside each date.
 - **Time.** Fixed dates for `date` and `time`. For the relative styles give a date at a stated distance from now, away from a unit boundary.
+
+## Oracle answers
+
+Probe names are under `SwiftUI/TextContents/`.
+
+- U1: the environment's locale replaces the format's own, `fr_FR` under `de_DE` too (`format_number_locale`, `contents_strings_in_title`).
+- U2, U3, U4: a formatted value is the format's string, its Markdown marks shown, and the attributed output has the size of the plain one (`format_against_verbatim`,
+  `format_markdown_characters`, `format_attributed_output`).
+- U5, U13, U31, U32: an interpolated formatted value, date, `Text` or attributed string is `%@`; a translation moves, repeats or omits it, and an interpolated text is
+  looked up with its own bundle in the environment's locale (`format_interpolation_key`, `date_style_interpolation_key`, `interpolated_*`).
+- U6, U24, U34: texts are equal for equal values, formats, styles and attributes; a sum is equal to a sum of the same grouping only (`format_equality`,
+  `date_style_equality`, `attributed_equality`, `sum_equality`). An empty attributed string is 0 by 14 (`attributed_empty_and_breaks`).
+- U7: `date` is the long form, `time` the short one with U+202F before PM under `en_US` (`date_style_date_forms`, `date_style_time_forms`).
+- U8: `relative` shows the largest unit that is not zero and the next one even at zero, short, truncated, without a direction: "1 min, 0 sec", "2 hr, 23 min"
+  (`date_style_relative`, `date_style_updates`).
+- U9: `offset` shows one full unit, "−2 hours" for a date ahead (U+2212) and "+5 seconds" for one past; "+0 seconds" at the date (`date_style_offset`, the titles).
+- U10: `timer` counts down to and up from the date without a sign, "m:ss" under an hour, else "h:mm:ss" past a day too (`date_style_timer`).
+- U11, U12: the strings change with the clock while `body` is not evaluated, and take their own width only (`date_style_updates`, `date_style_offered_width`).
+- U14: the attribute's font wins; `bold()` and `fontWeight` of the text reach a run with its own font (`attributed_font_precedence`, `attributed_weight_on_own_font`).
+- U15: a line is as high as the greatest ascent and descent of its runs, a baseline offset counted (`attributed_line_metrics`).
+- U16: `kern` and `tracking` add to every character, the last too; `tracking` replaces `kern` (`attributed_kern_and_tracking`).
+- U17 (in part): emphasis is the italic face, strong emphasis the bold one, code a fixed-width face (`markdown_emphasis`).
+- U23: the names are `SwiftUI.` with `Font`, `ForegroundColor`, `BackgroundColor`, `StrikethroughStyle`, `UnderlineStyle`, `Kern`, `Tracking`, `BaselineOffset`
+  (`attribute_names`, `attribute_values_read_back`).
+- `Text.LineStyle(nsUnderlineStyle:)` is nil for no bits and with the thick, double or by-word bit; a pattern without the single bit and bits it does not name make a
+  style equal to none of the others (`line_style_from_underline_style`).
+- The date styles encode as `{"storage": n}`: time 0, date 1, relative 2, offset 3, timer 4 (`date_style_coding`).
+- U25, U26, U27, U28: emphasis, strikethrough, code, links and image descriptions are styled or shown without marks; block marks, inline HTML, escapes and unmatched
+  marks stand as written, entities are read, white space is kept; a bare URL or address takes no other size; only the key or translation is read as Markdown, never an
+  argument, a `String` variable or `verbatim:` (`markdown_*`).
+- U30: what a part sets wins over the whole's (`nested_style_precedence`, `sum_foreground_colors`).
+- U33: a sum wraps and kerns as the one string (`sum_wrapping`).
 
 ## Unspecified: confirm with a probe
 
@@ -162,8 +194,9 @@ takes the general forms from the locale data of ICU and Foundation, and the prob
 
 ## Not probed
 
-No public golden exists for this area yet.
-
+- Whether a bare URL or address is made a link (it has the size of plain text either way); the target makes none. The patterns of a line; the target traps where one
+  would be drawn. Weeks in `relative` and `offset`; the target counts days. Where the underline and strikethrough lie at sizes other than 40 points; the target takes the
+  font's underline metrics, and half the x-height for a strikethrough.
 - A probe runs in a host window without an accessibility client, so no probe reads a label (U35, U37). The public probes learn a string by the size of the text against
   candidate strings, and read it from the title of a navigation bar given `navigationTitle("\(text)")`. The labels under a client need a standalone app recording.
 - A tap on a link and the call of `openURL` (U18): a probe cannot send a touch.

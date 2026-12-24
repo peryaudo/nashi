@@ -54,13 +54,18 @@ extension Text {
             resource.locale = environment.locale
             return String(localized: resource)
         }
+        if let rich = richContent(in: environment) { return rich }
         guard let localized else { return content }
+        let format = translatedFormat(localized, in: environment)
+        guard !localized.arguments.isEmpty else { return format }
+        return String(format: format, locale: environment.locale, arguments: localized.arguments)
+    }
+
+    internal func translatedFormat(_ localized: LocalizedStringKey, in environment: EnvironmentValues) -> String {
         let resource = LocalizedStringResource(String.LocalizationValue(localized.key), table: table,
                                                locale: environment.locale, bundle: bundle ?? .main)
         let translated = String(localized: resource)
-        let format = translated.isEmpty ? localized.key : translated
-        guard !localized.arguments.isEmpty else { return format }
-        return String(format: format, locale: environment.locale, arguments: localized.arguments)
+        return translated.isEmpty ? localized.key : translated
     }
 
     internal func resolvedFont(in environment: EnvironmentValues) -> (font: UIFont, face: FontFace) {
@@ -75,7 +80,7 @@ extension Text {
     }
 
     // A named face falls back to the system font's Latin face, then both to its cascade.
-    private static func runs(_ text: String, font: UIFont, face: FontFace) -> [(face: FontFace, text: String)]? {
+    static func runs(_ text: String, font: UIFont, face: FontFace) -> [(face: FontFace, text: String)]? {
         let bold = font.fontDescriptor.symbolicTraits.contains(.traitBold)
         return face.runs(text, then: [{ bold ? SystemFontFaces.bold : SystemFontFaces.regular }]
                          + SystemFontFaces.cascade(bold: bold, systemSize: nashiTrackedSize(font))) {
@@ -88,6 +93,41 @@ extension Text {
         let parts = line.split(whereSeparator: \.isWhitespace)
         let words = parts.count == 1 ? parts : parts.filter { $0.contains { $0.isLetter || $0.isNumber } }
         return words.count == 1 ? words[0] : nil
+    }
+
+    /// The lines of a paragraph wider than `limit`, broken after spaces and hyphens where it can be.
+    static func wrapped(_ line: Substring, limit: CGFloat, width: (Substring) -> CGFloat) -> [Substring] {
+        var remaining = line
+        var wrapped: [Substring] = []
+        while !remaining.isEmpty {
+            var end = remaining.startIndex
+            var opportunity: String.Index?
+            while end < remaining.endIndex {
+                let next = remaining.index(after: end)
+                let char = remaining[end]
+                let candidate = remaining[..<next]
+                if width(candidate) > limit && !char.isWhitespace { break }
+                end = next
+                if char.isWhitespace || char == "-" { opportunity = end }
+            }
+            if end < remaining.endIndex, let opportunity { end = opportunity }
+            if end == remaining.startIndex { end = remaining.index(after: end) }
+            wrapped.append(remaining[..<end])
+            remaining = remaining[end...]
+        }
+        // Two lines with one word on the second take the word before it down, if that narrows the
+        // widest line (SwiftUI/Text memo, "Short final words").
+        if wrapped.count == 2, loneWord(wrapped[1]) != nil {
+            let words = wrapped[0].split(whereSeparator: \.isWhitespace)
+            if words.count >= 2, let word = words.last {
+                let moved = [wrapped[0][..<word.startIndex], line[word.startIndex..<wrapped[1].endIndex]]
+                func widest(_ parts: [Substring]) -> CGFloat {
+                    parts.map { width(Substring($0.reversed().drop(while: \.isWhitespace).reversed())) }.max() ?? 0
+                }
+                if widest(moved) < widest(wrapped) { wrapped = moved }
+            }
+        }
+        return wrapped
     }
 
     @MainActor static func layout(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
@@ -130,37 +170,9 @@ extension Text {
                 append(line, rest: line[...])
                 continue
             }
-            var remaining = line[...]
-            var wrapped: [Substring] = []
-            while !remaining.isEmpty {
-                var end = remaining.startIndex
-                var opportunity: String.Index?
-                while end < remaining.endIndex {
-                    let next = remaining.index(after: end)
-                    let char = remaining[end]
-                    let candidate = String(remaining[..<next])
-                    if width(candidate) > limit && !char.isWhitespace { break }
-                    end = next
-                    if char.isWhitespace || char == "-" { opportunity = end }
-                }
-                if end < remaining.endIndex, let opportunity { end = opportunity }
-                if end == remaining.startIndex { end = remaining.index(after: end) }
-                wrapped.append(remaining[..<end])
-                remaining = remaining[end...]
+            for part in wrapped(line[...], limit: limit, width: { width(String($0)) }) {
+                append(String(part), rest: line[part.startIndex...])
             }
-            // Two lines with one word on the second take the word before it down, if that narrows the
-            // widest line (SwiftUI/Text memo, "Short final words").
-            if wrapped.count == 2, loneWord(wrapped[1]) != nil {
-                let words = wrapped[0].split(whereSeparator: \.isWhitespace)
-                if words.count >= 2, let word = words.last {
-                    let moved = [wrapped[0][..<word.startIndex], line[word.startIndex..<wrapped[1].endIndex]]
-                    func widest(_ parts: [Substring]) -> CGFloat {
-                        parts.map { width(String($0.reversed().drop(while: \.isWhitespace).reversed())) }.max() ?? 0
-                    }
-                    if widest(moved) < widest(wrapped) { wrapped = moved }
-                }
-            }
-            for part in wrapped { append(String(part), rest: line[part.startIndex...]) }
         }
         guard let stack = TextLineStack(font: font, spacing: modifiers.spacing) else { return (.zero, [], font, false, []) }
         let count = modifiers.limited(stack.count(of: widths.count, in: proposal.height))

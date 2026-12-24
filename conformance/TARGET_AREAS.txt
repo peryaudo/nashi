@@ -254,3 +254,4 @@ SwiftUI/Buttons
 SwiftUI/Covers
 SwiftUI/ScrollContainers
 SwiftUI/AppStorage
+SwiftUI/TextContents

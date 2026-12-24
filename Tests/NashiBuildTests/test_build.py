@@ -3705,6 +3705,96 @@ precondition(germanSize.width > englishSize.width)
                     self.assertLess(trapped.returncode, 0, trapped.stderr)
                     self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr)
 
+    def test_swiftui_text_contents_in_the_picture_of_a_session(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-text-contents-picture-") as scratch:
+            executable = Path(scratch) / "text-contents-picture"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftUITextContentsPicture.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch, env=environment,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("install", "text-contents-picture", executable)
+            session = command("run", "text-contents-picture", "--appearance", "light").strip()
+            pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                time.sleep(2)
+                image = Path(scratch) / "contents.png"
+                command("screenshot", "-o", str(image))
+            finally:
+                os.kill(pid, signal.SIGKILL)
+            pixel = png_pixels(image.read_bytes())
+
+            def black(color):
+                return max(color[:3]) < 80
+
+            def red(color):
+                return color[0] > 200 and max(color[1], color[2]) < 60
+
+            def green(color):
+                return color[1] > 200 and max(color[0], color[2]) < 60
+
+            def blue(color):
+                return color[2] > 200 and max(color[0], color[1]) < 60
+
+            def link(color):
+                return color[2] > 200 and color[0] < 80 and 80 < color[1] < 180
+
+            def found(slot, matches):
+                """The matching pixels of a slot, as (column, row) from its top left corner."""
+                top = (slot + 1) * 80 * 3
+                return [(column, row) for row in range(240) for column in range(402 * 3)
+                        if matches(pixel(column, top + row))]
+
+            def columns(pixels):
+                return [column for column, _ in pixels]
+
+            def rows(pixels):
+                return [row for _, row in pixels]
+
+            # A line of the 40 point system font is between 47 and 49 points high.
+            number, date, filled, under, through, sum_, markdown = range(7)
+            # The formatted number and the date: the date's string is the longer one.
+            for slot, low, high in ((number, 165, 200), (date, 320, 390)):
+                text = found(slot, black)
+                self.assertGreater(len(text), 500, slot)
+                self.assertLess(min(columns(text)), 4 * 3, slot)
+                self.assertTrue(low * 3 < max(columns(text)) < high * 3, (slot, max(columns(text))))
+                self.assertLess(max(rows(text)), 49 * 3, slot)
+            # The background fills the line's height between the two words; the offset word stands higher.
+            background = found(filled, red)
+            left, right = min(columns(background)), max(columns(background))
+            self.assertTrue(40 * 3 < left < right < 160 * 3, (left, right))
+            self.assertGreater(max(rows(background)) - min(rows(background)), 47 * 3)
+            words = found(filled, black)
+            self.assertLess(max(row for column, row in words if column > right),
+                            max(row for column, row in words if column < left) - 6)
+            # A line under and a line through, each in its color, at its own height, and solid.
+            for slot, color, other, low, high in ((under, green, blue, 35, 48), (through, blue, green, 20, 35)):
+                line = found(slot, color)
+                self.assertTrue(line, slot)
+                self.assertTrue(low * 3 <= min(rows(line)) and max(rows(line)) < high * 3, (slot, set(rows(line))))
+                self.assertEqual(len(set(columns(line))), max(columns(line)) - min(columns(line)) + 1, slot)
+                self.assertGreater(len(found(slot, black)), 500, slot)
+                self.assertGreater(max(columns(line)), max(columns(found(slot, black))) - 6)
+                self.assertEqual(found(slot, other), [], slot)
+            # Only the second part of the sum is red.
+            self.assertGreater(min(columns(found(sum_, red))), max(columns(found(sum_, black))))
+            # The Markdown's link is in the tint, after its bold word, and its marks are not shown.
+            self.assertGreater(min(columns(found(markdown, link))), max(columns(found(markdown, black))))
+            self.assertLess(max(columns(found(markdown, link))), 250 * 3)
+
     def test_swiftui_tab_bar_in_the_picture_of_a_session(self):
         with tempfile.TemporaryDirectory(prefix="nashi-tab-bar-picture-") as scratch:
             executable = Path(scratch) / "tab-bar-picture"

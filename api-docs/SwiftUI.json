@@ -45499,6 +45499,278 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/foundation",
       "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.FontAttribute.name",
+      "kind": "property",
+      "declaration": "static var name: String { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/fontattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.FontAttribute.Value",
+      "kind": "typealias",
+      "declaration": "typealias Value = Font",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/fontattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.name",
+      "kind": "property",
+      "declaration": "static var name: String { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/foregroundcolorattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.ForegroundColorAttribute.Value",
+      "kind": "typealias",
+      "declaration": "typealias Value = Color",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/foregroundcolorattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.BackgroundColorAttribute.name",
+      "kind": "property",
+      "declaration": "static var name: String { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/backgroundcolorattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.BackgroundColorAttribute.Value",
+      "kind": "typealias",
+      "declaration": "typealias Value = Color",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/backgroundcolorattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.StrikethroughStyleAttribute.name",
+      "kind": "property",
+      "declaration": "static var name: String { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/strikethroughstyleattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.StrikethroughStyleAttribute.Value",
+      "kind": "typealias",
+      "declaration": "typealias Value = Text.LineStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/strikethroughstyleattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.UnderlineStyleAttribute.name",
+      "kind": "property",
+      "declaration": "static var name: String { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/underlinestyleattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.UnderlineStyleAttribute.Value",
+      "kind": "typealias",
+      "declaration": "typealias Value = Text.LineStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/underlinestyleattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.KerningAttribute.name",
+      "kind": "property",
+      "declaration": "static var name: String { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/kerningattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.KerningAttribute.Value",
+      "kind": "typealias",
+      "declaration": "typealias Value = CGFloat",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/kerningattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.TrackingAttribute.name",
+      "kind": "property",
+      "declaration": "static var name: String { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/trackingattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.TrackingAttribute.Value",
+      "kind": "typealias",
+      "declaration": "typealias Value = CGFloat",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/trackingattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.BaselineOffsetAttribute.name",
+      "kind": "property",
+      "declaration": "static var name: String { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/baselineoffsetattribute",
+      "area": "SwiftUI/AttributeScope"
+    },
+    {
+      "name": "AttributeScopes.SwiftUIAttributes.BaselineOffsetAttribute.Value",
+      "kind": "typealias",
+      "declaration": "typealias Value = CGFloat",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/attributescopes/swiftuiattributes/baselineoffsetattribute",
+      "area": "SwiftUI/AttributeScope"
     }
   ]
 }

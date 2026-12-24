@@ -465,6 +465,8 @@ extension ListStyle where Self == PlainListStyle {
     public struct StringInterpolation: StringInterpolationProtocol {
         internal var parts: [String] = []
         internal var arguments: [any CVarArg] = []
+        // The texts interpolated, by the argument whose place each takes.
+        internal var pieces: [Int: Text] = [:]
         public init(literalCapacity: Int, interpolationCount: Int) {}
         public mutating func appendInterpolation<T>(_ value: T) {
             let specifier: String
@@ -518,7 +520,9 @@ extension ListStyle where Self == PlainListStyle {
     @usableFromInline internal let key: String
     @usableFromInline internal let arguments: [any CVarArg]
     @usableFromInline internal let identity: InterpolationIdentity?
+    @usableFromInline internal let pieces: [Int: Text]
     public init(_ value: String) {
+        pieces = [:]
         key = value
         arguments = []
         identity = nil
@@ -527,6 +531,7 @@ extension ListStyle where Self == PlainListStyle {
     public init(stringInterpolation: StringInterpolation) {
         key = stringInterpolation.parts.joined()
         arguments = stringInterpolation.arguments
+        pieces = stringInterpolation.pieces
         identity = arguments.isEmpty ? nil : InterpolationIdentity()
     }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
@@ -983,6 +988,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
     @usableFromInline internal var weight: Font.Weight? = nil
     @usableFromInline internal var foreground: ForegroundPaint? = nil
     @usableFromInline internal var own = OwnTextModifiers()
+    @usableFromInline internal var source: TextSource? = nil
     @_disfavoredOverload public init<S>(_ content: S) where S: StringProtocol { self.init(verbatim: String(content)) }
     internal var resource: LocalizedStringResource? = nil
     internal init(resource: LocalizedStringResource) {

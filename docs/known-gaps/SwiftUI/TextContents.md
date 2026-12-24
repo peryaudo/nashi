@@ -17,15 +17,30 @@ target. "Declared" here means that it traps when used.
 - The coding conformances (`DecodableAttributedStringKey`, `EncodableAttributedStringKey`) of the SwiftUI keys: an attributed string that holds them is not coded.
 - `AttributedString(markdown:)` and its options are Foundation's and trap ([AttributedString](../../spec/Foundation/AttributedString.md), "Markdown").
 
-## Probes waiting for a declaration
+- Line styles with a pattern trap where a line would be drawn. A gradient over text with a colored part traps.
+- A bare URL or e-mail address in a literal is not made a link.
 
-These public probes under `conformance/probes/SwiftUI/TextContents/` do not build for the target.
+## Probes left failing
+
+All are public probes under `conformance/probes/SwiftUI/TextContents/`.
+
+### Waiting for a declaration
 
 | Probe | Waits for |
 |---|---|
 | `attributed_intent_emphasis`, `attributed_intent_html_and_breaks` | `InlinePresentationIntent` and `inlinePresentationIntent` ([AttributedString](../../spec/Foundation/AttributedString.md)) |
 | `format_date_zone`, `date_style_zone` | `EnvironmentValues.timeZone` |
 | `markdown_in_button_and_label` | `Label`, and the title initializers of `Button` for these arguments |
+
+### Differences
+
+| Probe | Oracle | Target | What could settle it |
+|---|---|---|---|
+| `attributed_background_area`, `attributed_strikethrough_line`, `attributed_underline_line` | in a window 36 points high nothing is drawn; in one 60 high the rows 0 to 41 of two lines | content stands half the window's height lower: a window lower than the top safe area is laid out differently (the hosting view's safe area, not this area's) | the same pixels in windows at least 96 points high; the frames of content that ignores the safe area in low windows |
+| `attributed_uikit_attributes`, `attributed_paragraph_style` | UIKit's font and background attributes of a bridged `NSAttributedString` show | `AttributedString(NSAttributedString)` keeps Foundation's attributes only; UIKit's scope is not declared. Both probes also draw in low windows (above) | the UIKit attribute scope (Foundation's and UIKit's areas) |
+| `format_number_locale`, `date_style_time_forms`, `date_style_interpolation_key` | U+202F in BIZUDGothic at 20 points advances 12.33 | 4.33, from the system face Nashi falls back to | the face and advance the oracle uses for characters a registered font lacks |
+| `markdown_emphasis` (`code.0` alone) | a code run in LiberationSans at 20 points is 23.33 high | 24, the system monospaced face; the target has no face with the recorded metrics | the name, ascender, descender, leading and advance of the font of a code run |
+| `sum_wrapping` (`width60`, `width110`) | widths 60 and 110, the proposals, for the sum and the one string alike | 58 and 80.33, for both alike: the target moves a word down to a short last line, and does not clamp a line's trailing space ([Text](Text.md) gap on wrapping) | the lines of three and more words of different widths under a narrow proposal |
 
 ## Cannot be observed
 

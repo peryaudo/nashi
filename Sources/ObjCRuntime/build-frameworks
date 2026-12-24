@@ -925,6 +925,40 @@ def build_interface_library(clang, triple, include, lib, directory, module, libr
          "-o", os.path.join(lib, "lib%s.so" % library)], timeout)
 
 
+def build_markdown_library(clang, triple, include, lib, objects, timeout):
+    """swift-cmark (ThirdParty/swift-cmark) with Nashi's C interface to it, which SwiftUI imports as
+    CNashiMarkdown to style the Markdown of a text (docs/spec/SwiftUI/TextContents.md)."""
+    engine = os.path.join(ROOT, "ThirdParty", "swift-cmark")
+    interface = os.path.join(HERE, "MarkdownBackend")
+    shim, header, module_map = (os.path.join(interface, name) for name in ("shim.c", "shim.h", "module.modulemap"))
+    directories = [os.path.join(engine, *names) for names in (("src",), ("extensions",))]
+    sources = [path for directory in directories for path in regular_files(directory, ".c")]
+    for path in [shim, header, module_map, *sources]:
+        if not stat.S_ISREG(os.lstat(path).st_mode):
+            raise Failed("%s is not a regular file" % path)
+    staged = os.path.join(include, "CNashiMarkdown")
+    os.makedirs(staged)
+    shutil.copyfile(header, os.path.join(staged, "shim.h"))
+    # SwiftUI is compiled with no flag of this library's own.
+    with open(module_map, encoding="utf-8") as f:
+        text = f.read()
+    if text.count("export *") != 1:
+        raise Failed("%s has not one `export *` line" % module_map)
+    with open(os.path.join(staged, "module.modulemap"), "w", encoding="utf-8") as f:
+        f.write(text.replace("export *", 'link "NashiMarkdown"\n    export *'))
+    includes = [argument for directory in directories for argument in ("-I", directory, "-I", os.path.join(directory, "include"))]
+    # The Nashi Clang configuration adds an Objective-C initializer when linking. swift-cmark's
+    # warnings are not Nashi's; only the shim's one function is visible.
+    common = [clang, "--no-default-config", "-target", triple, "-fPIC", "-O2", "-fvisibility=hidden", "-DCMARK_GFM_STATIC_DEFINE"]
+    made = []
+    for source in [*sources, shim]:
+        target = os.path.join(objects, "markdown-%s-%s.o" % (os.path.basename(os.path.dirname(source)), os.path.basename(source)))
+        run([*common, *(["-Wall", "-Werror"] if source == shim else []), *includes, "-c", source, "-o", target], timeout)
+        made.append(target)
+    run([clang, "--no-default-config", "-target", triple, "-shared", "-Wl,-soname,libNashiMarkdown.so", "-Wl,--no-undefined",
+         *made, "-lpthread", "-o", os.path.join(lib, "libNashiMarkdown.so")], timeout)
+
+
 def build_clipper_archive(third_party_root, modules, objects, timeout):
     """The static library of Clipper2's engine and Nashi's C interface to it (ADR-0289). Swift
     imports the interface from <modules>/CoreGraphics/Clipper; -ffp-contract=off keeps the engine's
@@ -1181,14 +1215,16 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
         lambda: build_interface_library(
             clang, triple, include, lib, os.path.join(HERE, "AudioBackend"), "CNashiAudio", "NashiAudio",
             ["-isystem", os.path.join(ROOT, "ThirdParty", "miniaudio"), "-lm", "-lpthread", "-ldl"], timeout, autolink=True),
+        lambda: build_markdown_library(clang, triple, include, lib, objects, timeout),
     ]
     units.append(Unit("c-interfaces", build=lambda trace: at_once([Step(call) for call in interfaces], threads), swift=False,
                       command=[curl_flags, crypto_flags],
                       claims=[os.path.join(ROOT, "ThirdParty", "libpsl"), os.path.join(SOURCES, "Foundation", "Curl"),
                               os.path.join(SOURCES, "CryptoKit", "Crypto"), os.path.join(HERE, "AudioBackend"),
-                              os.path.join(ROOT, "ThirdParty", "miniaudio")],
-                      outputs=[os.path.join("include", name) for name in ("CNashiPSL", "CNashiCurl", "CNashiCrypto", "CNashiAudio")]
-                      + [os.path.join("lib", "lib%s.so" % name) for name in ("NashiPSL", "NashiCurl", "NashiCrypto", "NashiAudio")]))
+                              os.path.join(ROOT, "ThirdParty", "miniaudio"), os.path.join(ROOT, "ThirdParty", "swift-cmark"),
+                              os.path.join(HERE, "MarkdownBackend")],
+                      outputs=[os.path.join("include", name) for name in ("CNashiPSL", "CNashiCurl", "CNashiCrypto", "CNashiAudio", "CNashiMarkdown")]
+                      + [os.path.join("lib", "lib%s.so" % name) for name in ("NashiPSL", "NashiCurl", "NashiCrypto", "NashiAudio", "NashiMarkdown")]))
     apple_data_object = os.path.join(objects, "Foundation-AppleICUResources.o")
     apple_data = os.path.join(foundation_sources, "LocaleData", "AppleICULocaleData.swift") in foundation_swift
     if apple_data:

@@ -492,6 +492,7 @@ internal struct SafeArea {
         }
         if view is EmptyView { return ViewLayout() }
         if let text = view as? Text {
+            if let styled = styledTextLayout(text, node: node, environment: environment) { return styled }
             let content = text.resolvedContent(in: environment)
             let resolved = text.resolvedFont(in: environment)
             let color = environment.textMaskColor(own: text.foreground)
