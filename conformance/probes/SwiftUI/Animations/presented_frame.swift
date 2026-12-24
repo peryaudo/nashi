@@ -133,7 +133,8 @@ private struct Subject: View {
     @State private var changed = false
     var body: some View {
         driver.steps = [{ withAnimation(hold) { changed = true } }]
-        return Color(UIColor.red)
+        return VStack(alignment: .leading, spacing: 0) {
+            Color(UIColor.red)
             .background {
                 GeometryReader { proxy in
                     let _ = measured.value = [Double(proxy.size.width), Double(proxy.size.height)]
@@ -141,6 +142,13 @@ private struct Subject: View {
                 }
             }
             .frame(width: changed ? 120 : 40, height: changed ? 80 : 40).padding(20)
+            .frame(width: 160, height: 120, alignment: .topLeading)
+            // A frame inside a frame, both changing their own sizes, in a band of its own.
+            Color(UIColor.blue)
+                .frame(width: changed ? 40 : 20, height: changed ? 40 : 20)
+                .frame(width: changed ? 100 : 50, height: changed ? 100 : 50)
+                .padding(20)
+        }
     }
 }
 
@@ -154,7 +162,8 @@ func probe_SwiftUI_Animations_presented_frame(_ r: Recorder) {
         @MainActor func look(_ name: String) {
             ProbeRunLoop.run(for: 0.07)
             let canvas = Canvas(window)
-            ink(r, name, canvas)
+            ink(r, name, canvas, from: 0, to: 115)
+            ink(r, name + "Nested", canvas, from: 115, to: 300)
         r.record(name + "Geometry", measured.value, as: .geometry)
         }
         look("before")
