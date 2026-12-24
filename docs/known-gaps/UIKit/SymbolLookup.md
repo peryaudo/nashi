@@ -47,3 +47,5 @@ fitted data behind it, and may differ from iOS by pixels, more the farther from 
 ## Unverified
 
 - The points of the memo's "Unspecified: confirm with a probe".
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIImage.swift`:352: A dynamic palette or hierarchical color of a symbol image (UIImage.SymbolConfiguration(paletteColors:) or (hierarchicalColor:) with .label) drawn after a change of interface style: Nashi keeps the color resolved at the first render; open, not verified against the oracle.
+- Review finding open, not verified against the oracle: `docs/spec/UIKit/SymbolLookup.md`:200: Size, alignmentRectInsets and baselineOffsetFromBottom of UIImage(systemName:withConfiguration:) with init(pointSize:) of 0, a negative value, NaN or infinity and no weight or scale: open, not verified against the oracle by a golden of this area.
