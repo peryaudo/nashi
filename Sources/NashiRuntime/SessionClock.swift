@@ -49,6 +49,8 @@ public final class SessionClock: @unchecked Sendable {
     private var currentMode = Mode.settled
     private var items: [Item] = []
     private var lastItem: UInt64 = 0
+    /// What each timer source was last set to wait for.
+    private var timers: [UInt: UInt64] = [:]
     private var sources: [Source] = []
     private var windowEnd = SessionClock.startUptime + SessionClock.window
     private var target: Int64?
@@ -66,7 +68,13 @@ public final class SessionClock: @unchecked Sendable {
     private let dispatchStart = DispatchTime.now().uptimeNanoseconds
 
     private init() {
-        pthread_mutex_init(lock, nil)
+        // Recursive: the driver arms its timer with the lock held, which comes back through the
+        // replacement of `dispatch_source_set_timer` below.
+        var attributes = pthread_mutexattr_t()
+        pthread_mutexattr_init(&attributes)
+        pthread_mutexattr_settype(&attributes, CInt(PTHREAD_MUTEX_RECURSIVE))
+        pthread_mutex_init(lock, &attributes)
+        pthread_mutexattr_destroy(&attributes)
     }
 
     private func locked<T>(_ body: () -> T) -> T {
@@ -127,7 +135,23 @@ public final class SessionClock: @unchecked Sendable {
     }
 
     public func cancel(_ id: UInt64) {
-        locked { items.removeAll { $0.id == id } }
+        // What the action holds is released after the lock is left.
+        let removed = locked { () -> [Item] in
+            let removed = items.filter { $0.id == id }
+            items.removeAll { $0.id == id }
+            return removed
+        }
+        _ = removed
+    }
+
+    fileprivate func scheduleTimer(of source: UnsafeMutableRawPointer, after nanoseconds: Int64,
+                                   _ action: @escaping @Sendable () -> Void) {
+        let id = schedule(after: nanoseconds, action)
+        locked { timers[UInt(bitPattern: source)] = id }
+    }
+
+    fileprivate func cancelTimer(of source: UnsafeMutableRawPointer) {
+        if let id = locked({ timers.removeValue(forKey: UInt(bitPattern: source)) }) { cancel(id) }
     }
 
     /// Runs `action` after `first` nanoseconds and then every `interval` until it is cancelled.
@@ -246,10 +270,11 @@ public final class SessionClock: @unchecked Sendable {
 
     /// Calls `step` on the main queue after `nanoseconds` of real time, behind what is queued
     /// there by then. Called with the lock held.
-    /// A timer source, which `dispatch_after`'s replacement below does not reach.
+    /// A repeating timer source that the next turn cancels: the replacements below take
+    /// `dispatch_after` and timers that fire once.
     private func arm(_ nanoseconds: Int) {
         let source = DispatchSource.makeTimerSource(queue: .main)
-        source.schedule(deadline: .now() + .nanoseconds(nanoseconds))
+        source.schedule(deadline: .now() + .nanoseconds(nanoseconds), repeating: .seconds(3600))
         source.setEventHandler { [self] in DispatchQueue.main.async { [self] in step() } }
         timer?.cancel()
         timer = source
@@ -266,19 +291,27 @@ public final class SessionClock: @unchecked Sendable {
             return true
         }
         if wait { return }
-        // Nothing moves while another thread has work, however long the machine takes to run
-        // it. A thread that never stops is given up on.
-        if Self.othersAtWork() {
-            let again = locked { () -> Bool in
-                guard busyTurns < Self.patience else { return false }
-                busyTurns += 1
-                arm(Self.turn)
-                return true
-            }
-            if again { return }
-        } else {
-            locked { busyTurns = 0 }
+        if waitForThreads() { return }
+        // What the now idle threads queued on the main queue runs first.
+        DispatchQueue.main.async { [self] in move() }
+    }
+
+    /// Nothing moves while another thread has work, however long the machine takes to run it: true
+    /// when another turn has been armed for that. A thread that never stops is given up on.
+    private func waitForThreads() -> Bool {
+        let working = Self.othersAtWork()
+        return locked {
+            guard working else { return false }
+            guard busyTurns < Self.patience else { return false }
+            busyTurns += 1
+            arm(Self.turn)
+            return true
         }
+    }
+
+    private func move() {
+        if waitForThreads() { return }
+        locked { busyTurns = 0 }
         let watchers = locked { sources }
         let waiting = watchers.compactMap { $0.next() }.min()
         var due: [Item] = []
@@ -377,20 +410,25 @@ public func nashiSessionUptime() -> Double {
     return Double(clock.now().uptime) * 1.0e-9
 }
 
-// MARK: - `asyncAfter` and `Task.sleep`
+// MARK: - `asyncAfter`, `Task.sleep` and timer sources that fire once
 
-// `DispatchQueue.asyncAfter` of the Dispatch overlay ends in `dispatch_after`, and every sleep of
-// Swift concurrency in `dispatch_after_f`. These two stand before libdispatch's in the search
-// order of a program that links NashiRuntime, and hand on to them where no clock is virtual.
+// `DispatchQueue.asyncAfter` of the Dispatch overlay ends in `dispatch_after`. A sleep of the
+// pinned toolchain's Swift concurrency ends in `dispatch_after_f` or, when it is given a
+// tolerance, in a timer source that fires once, armed by `dispatch_source_set_timer`
+// (Tests/NashiBuildTests/test_virtual_clock.py holds each form to the clock). These three stand
+// before libdispatch's in the search order of a program that links NashiRuntime, and hand on to
+// them where no clock is virtual.
 
 private typealias AfterBlock = @convention(c) (UInt64, UnsafeMutableRawPointer, UnsafeMutableRawPointer) -> Void
 private typealias Work = @convention(c) (UnsafeMutableRawPointer?) -> Void
+private typealias SetTimer = @convention(c) (UnsafeMutableRawPointer, UInt64, UInt64, UInt64) -> Void
 private typealias AfterFunction = @convention(c) (UInt64, UnsafeMutableRawPointer, UnsafeMutableRawPointer?, Work) -> Void
 
 /// What the calls above need of libdispatch and the blocks runtime.
 private struct Libdispatch: @unchecked Sendable {
     let after: AfterBlock
     let afterFunction: AfterFunction
+    let setTimer: SetTimer
     let async: @convention(c) (UnsafeMutableRawPointer, UnsafeMutableRawPointer) -> Void
     let asyncFunction: @convention(c) (UnsafeMutableRawPointer, UnsafeMutableRawPointer?, Work) -> Void
     let retain: @convention(c) (UnsafeMutableRawPointer) -> Void
@@ -409,6 +447,7 @@ private struct Libdispatch: @unchecked Sendable {
         return Libdispatch(
             after: symbol("dispatch_after", in: dispatch, as: AfterBlock.self),
             afterFunction: symbol("dispatch_after_f", in: dispatch, as: AfterFunction.self),
+            setTimer: symbol("dispatch_source_set_timer", in: dispatch, as: SetTimer.self),
             async: symbol("dispatch_async", in: dispatch, as: (@convention(c) (UnsafeMutableRawPointer, UnsafeMutableRawPointer) -> Void).self),
             asyncFunction: symbol("dispatch_async_f", in: dispatch, as: (@convention(c) (UnsafeMutableRawPointer, UnsafeMutableRawPointer?, Work) -> Void).self),
             retain: symbol("dispatch_retain", in: dispatch, as: (@convention(c) (UnsafeMutableRawPointer) -> Void).self),
@@ -418,8 +457,8 @@ private struct Libdispatch: @unchecked Sendable {
     }()
 }
 
-/// The nanoseconds from the machine's now to the `dispatch_time_t` `when`, to the nearest
-/// millisecond so that the time a caller takes to pass `.now() + d` on does not show; nil for
+/// The nanoseconds from the machine's now to the `dispatch_time_t` `when`, rounded up to 10 ms
+/// so that the time a busy machine takes to pass `.now() + d` on does not show; nil for
 /// `DISPATCH_TIME_FOREVER`. The encodings, as the values of the pinned toolchain's libdispatch
 /// read: a clear top bit is uptime, the top two bits set are wall time negated, the top bit
 /// alone is the monotonic clock.
@@ -439,12 +478,45 @@ private func delay(until when: UInt64) -> Int64? {
     clock_gettime(clock, &time)
     let left = deadline - (Int64(time.tv_sec) * 1_000_000_000 + Int64(time.tv_nsec))
     guard left > 0 else { return 0 }
-    return (left / 1_000_000 + (left % 1_000_000 >= 500_000 ? 1 : 0)) * 1_000_000
+    let grain: Int64 = 10_000_000
+    return (left / grain + (left % grain > 0 ? 1 : 0)) * grain
+}
+
+/// A timer source that waits for the clock, held until it is armed or its deadline is dropped.
+private final class HeldSource: @unchecked Sendable {
+    let source: UnsafeMutableRawPointer
+
+    init(_ source: UnsafeMutableRawPointer) {
+        self.source = source
+        Libdispatch.shared.retain(source)
+    }
+
+    deinit {
+        Libdispatch.shared.release(source)
+    }
 }
 
 private struct Pointers: @unchecked Sendable {
     let queue: UnsafeMutableRawPointer
     let context: UnsafeMutableRawPointer?
+}
+
+/// A timer that fires once is left unarmed until the clock reaches its deadline, and then armed
+/// for now. A repeating one keeps the machine's time.
+@_cdecl("dispatch_source_set_timer")
+public func nashiDispatchSourceSetTimer(_ source: UnsafeMutableRawPointer, _ start: UInt64, _ interval: UInt64, _ leeway: UInt64) {
+    let dispatch = Libdispatch.shared
+    guard let clock = SessionClock.shared else { return dispatch.setTimer(source, start, interval, leeway) }
+    // Setting a timer again takes back what it was set to.
+    clock.cancelTimer(of: source)
+    guard interval == UInt64.max, let nanoseconds = delay(until: start) else {
+        return dispatch.setTimer(source, start, interval, leeway)
+    }
+    dispatch.setTimer(source, UInt64.max, UInt64.max, 0)
+    let held = HeldSource(source)
+    clock.scheduleTimer(of: source, after: nanoseconds) {
+        Libdispatch.shared.setTimer(held.source, 0, UInt64.max, 0)
+    }
 }
 
 @_cdecl("dispatch_after")

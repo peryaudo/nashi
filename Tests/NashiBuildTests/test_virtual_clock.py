@@ -35,6 +35,7 @@ class ClockDelegate: UIResponder, UIApplicationDelegate {
     let label = UILabel()
     var ticks = 0
     var held: [AnyCancellable] = []
+    var sources: [any DispatchSourceTimer] = []
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let window = UIWindow(frame: UIScreen.main.bounds)
@@ -73,6 +74,19 @@ class ClockDelegate: UIResponder, UIApplicationDelegate {
             try await Task.sleep(for: .milliseconds(500))
             note("sleep-for \\(elapsed())")
         }
+        _ = Task { @MainActor in
+            try await Task.sleep(for: .milliseconds(1200), tolerance: .seconds(1))
+            note("tolerant \\(elapsed())")
+        }
+        _ = Task { @MainActor in
+            try await ContinuousClock().sleep(for: .milliseconds(1700), tolerance: .milliseconds(100))
+            note("clock-tolerant \\(elapsed())")
+        }
+        let source = DispatchSource.makeTimerSource(queue: .main)
+        source.schedule(deadline: .now() + 2.2)
+        source.setEventHandler { note("source \\(elapsed())") }
+        source.resume()
+        sources.append(source)
         DispatchQueue.main.schedule(after: DispatchQueue.main.now.advanced(by: .seconds(4))) { note("scheduler \\(elapsed())") }
         let timer = Timer(timeInterval: 1, repeats: true) { _ in
             MainActor.assumeIsolated {
@@ -141,8 +155,8 @@ class VirtualClockTests(unittest.TestCase):
             # The tap comes at 500 ms; the clock goes to the last deadline within 5 seconds of it.
             # At one deadline a timer of the run loop fires before a block of a queue.
             self.assertEqual(tapped, [
-                "tapped 500", "tick 1 1500", "sleep 1500", "sleep-for 2000", "tick 2 2500", "after 2500",
-                "global 3000", "timer 3500 3000 3000", "tick 3 3500", "tick 4 4500", "scheduler 4500", "tick 5 5500"])
+                "tapped 500", "tick 1 1500", "sleep 1500", "tolerant 1700", "sleep-for 2000", "clock-tolerant 2200",
+                "tick 2 2500", "after 2500", "source 2700", "global 3000", "timer 3500 3000 3000", "tick 3 3500", "tick 4 4500", "scheduler 4500", "tick 5 5500"])
             self.assertNotIn('"Fired"', launched_tree)
             self.assertIn('"Fired"', fired_tree)
             # A tap that waited the five seconds out in machine time would take longer than this.
@@ -159,11 +173,11 @@ class VirtualClockTests(unittest.TestCase):
             time.sleep(0.5)
             self.assertEqual(lines(), ["tapped 500"])
             command("clock", "advance", "1.5")
-            self.assertEqual(lines(), ["tick 1 1500", "sleep 1500", "sleep-for 2000"])
+            self.assertEqual(lines(), ["tick 1 1500", "sleep 1500", "tolerant 1700", "sleep-for 2000"])
             self.assertEqual(json.loads(command("clock", "--json")),
                              {"time": "2026-01-01T12:00:02Z", "mode": "manual"})
             command("clock", "set", "2026-01-01T12:00:03Z")
-            self.assertEqual(lines(), ["tick 2 2500", "after 2500", "global 3000"])
+            self.assertEqual(lines(), ["clock-tolerant 2200", "tick 2 2500", "after 2500", "source 2700", "global 3000"])
             # Backward changes the time that is read and leaves the timers as far off.
             command("clock", "set", "2026-01-01T11:00:00Z")
             self.assertEqual(lines(), [])

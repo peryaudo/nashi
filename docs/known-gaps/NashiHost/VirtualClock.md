@@ -6,13 +6,15 @@ Behavior: [the virtual clock](../../spec/NashiHost/VirtualClock.md).
 - The value of `CACurrentMediaTime()` is not verified against the oracle: no probe records which origin it counts from
   or how it relates to `ProcessInfo.systemUptime`, whose scale Nashi gives it.
 - No animation is drawn over time yet (`SwiftUI/Animations`), so none reads the clock.
-- `DispatchSource.makeTimerSource` of an app, `DispatchTime.now()`, `DispatchWallTime.now()`, `ContinuousClock.now` and
-  `SuspendingClock.now` read the machine's clock. The first is armed by `dispatch_source_set_timer` on a source that
-  is changed and cancelled afterwards, which takes a replacement of the source itself; the others are what the waits of
-  semaphores, groups and libdispatch are measured on, which a clock that stands still would never end. A
-  `DispatchTime.now() + d` given to the queue's scheduler of Combine is not on that scheduler's scale.
-- `asyncAfter` and `Task.sleep` follow the clock in a program that links NashiRuntime before libdispatch, which what
-  `nashi build` makes does.
+- A repeating timer of `DispatchSource.makeTimerSource` keeps the machine's time: the clock would have to run its
+  handler for every period it passes, which arming the source once for now does not. So do `DispatchTime.now()`,
+  `DispatchWallTime.now()`, `ContinuousClock.now` and `SuspendingClock.now`, which the waits of semaphores, groups and
+  libdispatch are measured on and which a clock that stands still would never end. A `DispatchTime.now() + d` given to
+  the queue's scheduler of Combine is not on that scheduler's scale.
+- `asyncAfter`, `Task.sleep` and one-shot timer sources follow the clock in a program that links NashiRuntime before
+  libdispatch, which what `nashi build` makes does.
+- Their delays are rounded up to 10 ms, since the machine's time the caller took to hand them on must not show; a
+  call that takes 10 ms or more to hand on still does.
 - A wait of the C library for a `Date` (`Thread.sleep(until:)`, `NSCondition.wait(until:)`, lock limits) lasts as long
   in real time as the date is ahead on the clock, and does not move it. A semaphore that waits on the main thread for a
   block behind `asyncAfter` waits out its limit.

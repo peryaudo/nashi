@@ -15,8 +15,9 @@ time.
 - `CACurrentMediaTime()`, on the scale of the uptime.
 - `RunLoop` and `Timer`, `TimelineView`, Combine's `Timer.publish`, run-loop, operation-queue and dispatch-queue
   schedulers, and the trigger dates and deliveries of local notifications.
-- `DispatchQueue.asyncAfter` (deadline and wall deadline) and every form of `Task.sleep` and `Clock.sleep`. How long
-  is left is measured from the machine's clock at the call and rounded to a millisecond.
+- `DispatchQueue.asyncAfter` (deadline and wall deadline), a dispatch timer source that fires once, and `Task.sleep`
+  and `Clock.sleep` with and without a tolerance; a tolerance does not move the time of the wake. How long is left is
+  measured from the machine's clock at the call and rounded up to 10 ms, so that a delay of 16.7 ms is 20 ms.
 
 The session begins at 2026-01-01T12:00:00Z; uptime begins at 1000 seconds.
 
