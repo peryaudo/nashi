@@ -17,7 +17,11 @@ APP = """import Foundation
 import UIKit
 import UserNotifications
 
+let logLock = NSLock()
+
 func note(_ line: String) {
+    logLock.lock()
+    defer { logLock.unlock() }
     let text = (try? String(contentsOfFile: %(log)s, encoding: .utf8)) ?? ""
     try! (text + line + "\\n").write(toFile: %(log)s, atomically: true, encoding: .utf8)
 }

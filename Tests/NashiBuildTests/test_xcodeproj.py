@@ -51,6 +51,7 @@ class PinnedAppPackageTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name).resolve()
         shutil.copy2(REPOSITORY / "nashi", self.root / "nashi")
+        shutil.copy2(REPOSITORY / "nashi_notifications.py", self.root / "nashi_notifications.py")
         (self.root / ".build/nashi-target").mkdir(parents=True)
         shutil.copy(REPOSITORY / ".build/nashi-target/flags.json", self.root / ".build/nashi-target")
         # A build stages the default fonts from beside the command.
