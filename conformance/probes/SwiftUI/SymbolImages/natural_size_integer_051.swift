@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import SwiftUI
+import ProbeKit
+
+private final class Sizes {
+    var values: [Int: [Double]] = [:]
+}
+
+private struct Item {
+    let id: Int
+    let name: String
+    let font: Font?
+    let scale: Image.Scale
+}
+
+// The natural size of each resizable symbol: its size when neither axis is offered one.
+@MainActor
+private func measure(_ items: [Item]) -> [Int: [Double]] {
+    let sizes = Sizes()
+    let host = UIHostingController(rootView: ZStack {
+        ForEach(items, id: \.id) { item in
+            Image(systemName: item.name)
+                .resizable()
+                .background(GeometryReader { proxy in
+                    let _ = (sizes.values[item.id] = [Double(proxy.size.width), Double(proxy.size.height)])
+                    Color.clear
+                })
+                .fixedSize()
+                .font(item.font)
+                .imageScale(item.scale)
+        }
+    })
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    defer {
+        window.isHidden = true
+        window.rootViewController = nil
+    }
+    window.rootViewController = host
+    window.makeKeyAndVisible()
+    window.layoutIfNeeded()
+    ProbeRunLoop.run(for: 0.05)
+    window.layoutIfNeeded()
+    return sizes.values
+}
+
+// One row for each name, one [width, height] for each configuration in order.
+@MainActor
+private func record(_ r: Recorder, _ names: [String], _ configurations: [(Font?, Image.Scale)]) {
+    var items: [Item] = []
+    for name in names {
+        for (font, scale) in configurations {
+            items.append(Item(id: items.count, name: name, font: font, scale: scale))
+        }
+    }
+    let found = measure(items)
+    r.record("sizeCount", found.count)
+    for (index, name) in names.enumerated() {
+        let start = index * configurations.count
+        let row = (start..<(start + configurations.count)).compactMap { found[$0] }
+        if row.count == configurations.count { r.record(name, row, as: .geometry) }
+    }
+}
+
+@MainActor
+func probe_SwiftUI_SymbolImages_natural_size_integer_051(_ r: Recorder) {
+    let names: [String] = [
+        "arrow.up.right.square", "arrow.uturn.backward", "arrow.uturn.backward.circle", "arrow.uturn.down.circle"]
+    // Regular weight, medium scale, every whole point size from 8 to 100.
+    let configurations: [(Font?, Image.Scale)] = (8...100).map { (Font.system(size: CGFloat($0), weight: .regular), .medium) }
+    record(r, names, configurations)
+}
