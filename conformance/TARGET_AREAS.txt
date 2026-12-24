@@ -222,3 +222,4 @@ CoreText/StringAttributes
 UIKit/SymbolLookup
 AVFAudio/AVAudioPlayer
 SwiftUI/Color
+Security/GenericPasswords

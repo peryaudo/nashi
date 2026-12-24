@@ -2,8 +2,8 @@
 # Security/GenericPasswords
 
 Spec memo for `SecItemAdd`, `SecItemCopyMatching`, `SecItemUpdate` and `SecItemDelete` on items of the class generic
-password. No oracle answer exists yet: everything here is what the documentation says, and the rest is under
-"Unspecified".
+password. The oracle answered the constants and nothing else (see "Oracle run"); the rest is what the
+documentation says and the choices under "Not probed".
 
 ## Sources
 
@@ -154,7 +154,35 @@ At most 40 public probes for the area; one probe can record several of these.
 - Q16. Does `Data` come back from `result` through `as? Data`, attributes through `as? [String: Any]` and an array through
   `as? [[String: Any]]`? (A compile probe and any value probe answer it together.)
 
+## Oracle run
+
+- Q1 is answered by `Security/GenericPasswords/constant_values`: `class`, `genp`, `svce`, `acct`, `v_Data`, `pdmn`;
+  the accessibility values `ak`, `ck`, `aku`, `cku`, `akpu`; `m_Limit`, `m_LimitOne`, `m_LimitAll`; `r_Data`,
+  `r_Attributes`, `r_Ref`, `r_PersistentRef`; `errSecSuccess` 0, `errSecItemNotFound` -25300,
+  `errSecDuplicateItem` -25299, `errSecParam` -50.
+- Q2–Q16 have no answer. Every keychain call in the recording host gave -34018, a plain add too (for example
+  `add` in `Security/GenericPasswords/missing_item`): the host could not use the keychain, which is a finding about
+  the host, not about these calls. The probes have to be recorded again with a host that can.
+
 ## Not probed
+
+Each choice below holds until the named inputs are recorded.
 
 - Persistence across two launches of one app and separation of two apps: D14 gives both; a probe runs in one process.
 - Locked devices and passcodes.
+- Status of malformed input (Q12, Q14): `errSecParam` for no class, a value of a wrong type, a match limit that is
+  not a positive whole number or one of the two strings, a return key that is not `true`, `false`, 1 or 0, an
+  accessibility string that is none of the five, a match limit in an add, `kSecReturnData` with
+  `kSecMatchLimitAll`, a return key in an update or delete query, and an empty second dictionary of an update or
+  one with the class, a return key or a limit.
+- A class other than generic password, a key the area lacks, `kSecReturnRef` and `kSecReturnPersistentRef` set
+  (Q7), `kSecValueData` in a search, update or delete query (Q10), and a match limit in an update or delete query
+  (Q12, Q13): they trap, naming the function and the key.
+- An absent service or account is not the empty string (Q3); a returned dictionary leaves it out, and also
+  `kSecClass` (Q6). Accessibility is `ak` when none was given (D13).
+- Strings are compared byte for byte, so letter case distinguishes (Q4). Query attributes, accessibility among
+  them, narrow the match (Q11).
+- An item added without data stores none: a search for its data succeeds and writes no result (Q5).
+- `result` is left as it was after a failure and after a success with nothing to give (Q8).
+- Several items are given in the order they were added (Q9).
+- An update that would give two items one primary key gives `errSecDuplicateItem` and changes nothing (Q12).
