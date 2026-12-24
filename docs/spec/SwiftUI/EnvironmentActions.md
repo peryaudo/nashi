@@ -10,7 +10,23 @@ Spec memo for the environment values `scenePhase`, `dismiss`, `openURL` and `acc
 
 What must match: the values read from the environment, the `Bool` an open action reports and the calls of its handlers, and, after a `dismiss` or a change of
 the preferred scheme, the snapshot, the global frames, the `body` counts and the calls of `onAppear`, `onDisappear` and `onDismiss`. `scenePhase` follows the
-life cycle of the scene. `dismiss` works in a sheet, a full-screen cover and a pushed screen. At most 50 public probes.
+life cycle of the scene. `dismiss` works in a sheet, a full-screen cover and a pushed screen. At most 50 public probes; the set is closed.
+
+One exception, for how often a view that reads `dismiss` is evaluated (Q11): no rule was found, so the target keeps its general behavior and holds no count
+for a single case (PROMPT.md §7.6, "When no rule explains the recordings"). The five probes named under "Records of counts" may fail by those records alone.
+
+## Records of counts
+
+In the goldens of the five probes a record of counts is one whose value maps reader names to numbers. All their other records must be equal on the target, held
+by a unit test there, because a probe that fails guards nothing.
+
+| Probe | Records of counts | Every other record |
+|---|---|---|
+| `dismiss_reader_body_counts` | `mounted`, `present`, `close`, `push`, `presentPushed`, `closePushed`, `pop`, and `mounted`, `present`, `close` after `unbound_` and `bare_` | the keys ending `Presented` |
+| `dismiss_pushed_value_link` | the keys ending `Counts` | the keys ending `Shown`, `Events`, `Presented`, and `settledTree` |
+| `dismiss_stack_pushed_in_sheet` | the keys ending `Counts` | `afterShown`, `afterEvents`, `afterPresented` |
+| `dismiss_stack_root_in_sheet` | the keys ending `Counts` | `afterShown`, `afterEvents`, `afterPresented` |
+| `dismiss_controller_presented_by_uikit` | `presentedCounts`, `afterCounts` | the keys ending `Shown`, `Events`, `Presented`, and `hasWindow` |
 
 ## Sources
 
@@ -160,7 +176,7 @@ Preferred color scheme:
 - Q5 for the return from the background to the foreground: the recording ends in the background. The target follows the same notifications back.
 - The rule by which readers of `dismiss` are evaluated again (Q11). The counts are recorded but not derived from anything the target models, and
   a table of them would fit only the recorded cases, so the target evaluates such a reader only when its presentation changes. Push and pop in a
-  stack without a bound path have no probe: a probe cannot follow a link there.
+  stack without a bound path have no probe: a probe cannot follow a link there. The probe set is closed, so this is a named gap.
 - `dismiss` in a controller both presented and pushed, and on a screen that is covered in its stack: the target pops first, and pops the screen with
   those above it.
 - A presenter's preferred scheme changing while its sheet is up.

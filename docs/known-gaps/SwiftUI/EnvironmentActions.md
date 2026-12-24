@@ -39,7 +39,8 @@ The names below are not declared on the target, so these public probes do not bu
 
 ## Probes that fail on `body` counts
 
-The counts of `body` evaluations of `dismiss` readers differ in these: the goldens record them, the target does not reproduce them (memo, Q11):
+No rule was found for how often a view that reads `dismiss` is evaluated (memo, Q11), so the target keeps its general behavior. These five may fail by their
+records of counts alone; which records those are, and that all others must be equal, is in the memo under "Records of counts":
 `dismiss_reader_body_counts`, `dismiss_pushed_value_link`, `dismiss_stack_pushed_in_sheet`, `dismiss_stack_root_in_sheet`,
 `dismiss_controller_presented_by_uikit`.
 
