@@ -163,6 +163,37 @@ private func host<V: View>(_ root: V, style: UIUserInterfaceStyle = .light,
     body(window, controller)
 }
 
+@MainActor
+private func perItem(_ marks: [Mark]) -> [Mark] {
+    var kept: [Mark] = []
+    for mark in marks where !kept.contains(where: { $0.text == mark.text && abs($0.center[0] - mark.center[0]) < 2 && abs($0.center[1] - mark.center[1]) < 2 }) {
+        kept.append(mark)
+    }
+    return kept
+}
+
+// The long title's width in the system font decides the items' places, so only what holds for any such width is recorded.
+@MainActor
+private func recordLongItems(_ r: Recorder, _ key: String, _ window: UIWindow, normalGap: Double) {
+    let views = subtree(window)
+    let titles = perItem(distinct(views.compactMap { view -> Mark? in
+        guard let label = view as? UILabel, let text = label.text, !text.isEmpty else { return nil }
+        let rect = windowRect(label, window)
+        return Mark(text: text, center: [rect[0] + rect[2] / 2, rect[1] + rect[3] / 2])
+    }))
+    r.record(key + "Titles", titles.map { $0.text })
+    r.record(key + "TitleRows", titles.map { $0.center[1] }, as: titles.isEmpty ? .value : .geometry)
+    let images = perItem(distinct(views.compactMap { view -> Mark? in
+        guard let imageView = view as? UIImageView, imageView.image != nil else { return nil }
+        let rect = windowRect(imageView, window)
+        let size = String(Int(rect[2].rounded())) + "x" + String(Int(rect[3].rounded()))
+        return Mark(text: size, center: [rect[0] + rect[2] / 2, rect[1] + rect[3] / 2])
+    }))
+    r.record(key + "ImageSizes", images.map { $0.text })
+    r.record(key + "ImageRows", images.map { $0.center[1] }, as: images.isEmpty ? .value : .geometry)
+    r.record(key + "GapsWiderThanUsual", zip(images, images.dropFirst()).map { $1.center[0] - $0.center[0] > normalGap })
+}
+
 private struct Owner<Root: View>: View {
     let journal: Journal
     @State var selection: Int
@@ -195,13 +226,11 @@ func probe_SwiftUI_TabView_elements_second_selected(_ r: Recorder) {
     })
     host(root) { window, controller in
         recordElements(r, "mounted", window)
-        recordLabels(r, "mounted", window)
-        recordImages(r, "mounted", window)
+        recordLongItems(r, "mounted", window, normalGap: 100)
         journal.actions["select1"]?()
         settle(window)
         recordElements(r, "step0", window)
-        recordLabels(r, "step0", window)
-        recordImages(r, "step0", window)
+        recordLongItems(r, "step0", window, normalGap: 100)
         journal.actions.removeAll()
     }
 }

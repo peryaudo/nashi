@@ -93,6 +93,24 @@ private struct Owner<Root: View>: View {
     }
 }
 
+private struct PlainOwner: View {
+    let journal: Journal
+    @State var selection = 1
+
+    var body: some View {
+        journal.counts["owner", default: 0] += 1
+        let binding = Binding(get: { selection }, set: { next in
+            journal.events.append("write:" + String(describing: next))
+            selection = next
+        })
+        journal.actions["select2"] = { selection = 2 }
+        return TabView(selection: binding) {
+            Page(journal: journal, name: "one").tabItem { Text("One") }.tag(1)
+            Page(journal: journal, name: "two").tabItem { Text("Two") }.tag(2, includeOptional: false)
+        }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TabView_old_form_tag_without_optional(_ r: Recorder) {
     let journal = Journal()
@@ -110,5 +128,15 @@ func probe_SwiftUI_TabView_old_form_tag_without_optional(_ r: Recorder) {
         r.record("step0" + "Events", journal.events)
         r.record("step0" + "Counts", journal.counts)
         journal.actions.removeAll()
+    }
+    let plain = Journal()
+    host(PlainOwner(journal: plain)) { window, controller in
+        r.record("plainMountedEvents", plain.events)
+        r.record("plainMountedCounts", plain.counts)
+        plain.actions["select2"]?()
+        settle(window)
+        r.record("plainSelectedEvents", plain.events)
+        r.record("plainSelectedCounts", plain.counts)
+        plain.actions.removeAll()
     }
 }

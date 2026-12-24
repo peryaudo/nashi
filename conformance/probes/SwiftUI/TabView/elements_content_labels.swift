@@ -172,23 +172,26 @@ private func perItem(_ marks: [Mark]) -> [Mark] {
     return kept
 }
 
+// The long title's width in the system font decides the items' places, so only what holds for any such width is recorded.
 @MainActor
-private func recordItems(_ r: Recorder, _ key: String, _ window: UIWindow) {
-    let titles = perItem(distinct(subtree(window).compactMap { view -> Mark? in
+private func recordLongItems(_ r: Recorder, _ key: String, _ window: UIWindow, normalGap: Double) {
+    let views = subtree(window)
+    let titles = perItem(distinct(views.compactMap { view -> Mark? in
         guard let label = view as? UILabel, let text = label.text, !text.isEmpty else { return nil }
         let rect = windowRect(label, window)
         return Mark(text: text, center: [rect[0] + rect[2] / 2, rect[1] + rect[3] / 2])
     }))
     r.record(key + "Titles", titles.map { $0.text })
     r.record(key + "TitleRows", titles.map { $0.center[1] }, as: titles.isEmpty ? .value : .geometry)
-    let images = perItem(distinct(subtree(window).compactMap { view -> Mark? in
+    let images = perItem(distinct(views.compactMap { view -> Mark? in
         guard let imageView = view as? UIImageView, imageView.image != nil else { return nil }
         let rect = windowRect(imageView, window)
         let size = String(Int(rect[2].rounded())) + "x" + String(Int(rect[3].rounded()))
         return Mark(text: size, center: [rect[0] + rect[2] / 2, rect[1] + rect[3] / 2])
     }))
     r.record(key + "ImageSizes", images.map { $0.text })
-    r.record(key + "ImageCenters", images.map { $0.center }, as: images.isEmpty ? .value : .geometry)
+    r.record(key + "ImageRows", images.map { $0.center[1] }, as: images.isEmpty ? .value : .geometry)
+    r.record(key + "GapsWiderThanUsual", zip(images, images.dropFirst()).map { $1.center[0] - $0.center[0] > normalGap })
 }
 
 private struct Owner<Root: View>: View {
@@ -226,11 +229,11 @@ func probe_SwiftUI_TabView_elements_content_labels(_ r: Recorder) {
     })
     host(root) { window, controller in
         recordElements(r, "mounted", window)
-        recordItems(r, "mounted", window)
+        recordLongItems(r, "mounted", window, normalGap: 80)
         journal.actions["select2"]?()
         settle(window)
         recordElements(r, "step0", window)
-        recordItems(r, "step0", window)
+        recordLongItems(r, "step0", window, normalGap: 80)
         journal.actions.removeAll()
     }
 }
