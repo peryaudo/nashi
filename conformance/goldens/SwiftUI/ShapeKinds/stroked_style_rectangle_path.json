@@ -226,9 +226,133 @@
         ],
         "empty": false
       }
+    },
+    {
+      "key": "cappedBounds",
+      "kind": "value",
+      "value": [0.0, 2.0, 110.0, 70.0]
+    },
+    {
+      "key": "wedge",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 14.097698, 95.413788, 31.804604],
+        "current": [10.821995, 15.06803],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [9.178005, 24.93197]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [69.178005, 34.93197]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [69.178005, 25.06803]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [9.178005, 35.06803]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [15.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [15.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [9.178005, 24.93197]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [10.821995, 15.06803]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 14.097698]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 20.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 40.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 45.902302]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.821995, 44.93197]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [70.821995, 34.93197]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.413813, 30.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [70.821995, 25.06803]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.821995, 15.06803]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4f454be05fd9dc982fd47ced4c714865d36bdedf2cebccc74736d794e4bb1d66"
+  "source_sha256": "413697105a3d1aaad13e6589796bb2c6c89f33d596721a17d43e850d8d2c8ba5"
 }
