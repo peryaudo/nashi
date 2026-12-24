@@ -71,14 +71,15 @@ public struct AccessibilityTraits: SetAlgebra, Sendable {
         formUnion(newMember)
         return (true, newMember)
     }
-    // Unlike a set's usual answers: remove(_:) answers what is left, and update(with:) adds nothing.
+    // Unlike a set's usual answers: remove(_:) answers what is left, and update(with:) keeps only what
+    // the argument shares and answers it.
     public mutating func remove(_ member: AccessibilityTraits) -> AccessibilityTraits? {
         members &= ~member.members
         return self
     }
     public mutating func update(with newMember: AccessibilityTraits) -> AccessibilityTraits? {
-        let present = intersection(newMember)
-        return present.isEmpty ? nil : present
+        formIntersection(newMember)
+        return isEmpty ? nil : self
     }
     public func union(_ other: AccessibilityTraits) -> AccessibilityTraits { AccessibilityTraits(members: members | other.members) }
     public func intersection(_ other: AccessibilityTraits) -> AccessibilityTraits { AccessibilityTraits(members: members & other.members) }

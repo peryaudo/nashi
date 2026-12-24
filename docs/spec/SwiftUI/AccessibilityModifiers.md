@@ -132,13 +132,11 @@ Without an accessibility client:
   unchanged value (`trait_remove_absent`, `trait_remove_present`, `trait_remove_several`). `insert(_:)` and
   `formUnion(_:)` put a removed trait back. `formUnion`, `formIntersection` and `formSymmetricDifference` behave as on a
   set (`trait_form_operations`). The documented set behavior [set] is contradicted for `remove(_:)`.
-- `update(with:)` answers nil for a trait that is not a member and the trait for a member. That it adds nothing is
-  inferred: in `trait_set_mutations`, after `update(with: .isModal)` and the removal of `isImage`, neither the value nor
-  what the later operations leave equals the literal it would equal had the update added the trait. This contradicts
-  the documented set behavior [set]. `trait_update_absent`, `trait_update_present` and `trait_update_partial` ask what the
-  value holds afterwards; they have no golden yet.
-- What `remove(_:)` answers when it leaves nothing is asked by `trait_remove_only_member`, `trait_remove_all_members`
-  and `trait_remove_from_empty`, which have no golden yet. The target answers the empty value, not nil.
+- `update(with:)` adds nothing: it keeps only the value's traits that the argument also has, and answers them, or nil
+  when there are none. An absent trait empties the value (`trait_update_absent`, `trait_update_present`,
+  `trait_update_partial`; `trait_set_mutations` agrees). The documented set behavior [set] is contradicted.
+- `remove(_:)` that leaves nothing answers the empty value, not nil, also on an empty value
+  (`trait_remove_only_member`, `trait_remove_all_members`, `trait_remove_from_empty`).
 
 ## Not probed
 
