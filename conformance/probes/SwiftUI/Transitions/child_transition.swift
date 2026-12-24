@@ -230,7 +230,14 @@ private func comeAndGo<V: View>(_ r: Recorder, _ content: V, _ driver: Driver, _
     r.record("askedGo", go.asked.value)
 }
 
-/// transition(_:) on a child of the branch, with and without one on the root (U12).
+/// A view whose transition is written inside its own body.
+private struct Toast: View {
+    var body: some View {
+        block(.green, 80, 40).transition(AnyTransition.move(edge: .leading))
+    }
+}
+
+/// transition(_:) on a child of the branch, with and without one on the root, and inside the body of a custom view (U12).
 @MainActor
 func probe_SwiftUI_Transitions_child_transition(_ r: Recorder) {
     let driver = Driver()
@@ -254,8 +261,14 @@ func probe_SwiftUI_Transitions_child_transition(_ r: Recorder) {
                     }
                 }
                 .frame(width: 80, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        Toast()
+                    }
+                }
+                .frame(width: 80, height: 40, alignment: .topLeading)
             }
         }
     }
-    comeAndGo(r, stage, driver, [red, blue])
+    comeAndGo(r, stage, driver, [red, green, blue])
 }

@@ -54,7 +54,8 @@ Probe names are under `conformance/probes/SwiftUI/Transitions/`. "At p" is the h
 - O4 (U4). `move(edge:)` enters from the edge it leaves towards, over the view's own width or height (`move_leading`, `move_trailing`, `move_top`, `move_bottom`).
   A leaving view draws beneath its siblings and an entering one in its own place among them (`neighbors_over_moving_view`).
 - O5 (U5). `slide` moves from the leading edge in and towards the trailing edge out, over the view's width (`slide_both_ways`). In a right-to-left layout `slide` and
-  `move(edge: .leading)` mirror (`slide_right_to_left`).
+  `move(edge: .leading)` mirror (`slide_right_to_left`). Whether `push(from:)` and the anchor of `scale(scale:anchor:)` mirror there is open until that probe is
+  recorded again.
 - O6 (U6). `push(from:)` moves in over the view's size from the edge and out towards the opposite one, with the opacity at the animation's own fraction (`push_*`).
 - O7 (U7). `scale` scales from and to nothing about the center, without fading; `scale(scale:anchor:)` scales from and to that amount about that point of the view
   (`scale_default`, `scale_half`, `scale_double_top_leading`, `scale_free_anchor`).
@@ -69,7 +70,7 @@ Probe names are under `conformance/probes/SwiftUI/Transitions/`. "At p" is the h
   (`siblings_while_going`, `state_change_while_going`). Of two views that replace each other the entering one is above (`replaced_in_stack`, `identity_change`,
   `if_else_each_moving`).
 - O12 (U12). Only a transition of the branch's root counts: one on a view inside a stack that is the root does nothing, and the stack fades unless it has its own
-  (`child_transition`). Modifiers around the root's transition (`padding`, `frame`, `offset`) are part of what moves and scales, over the branch as laid out
+  (`child_transition`). Whether a transition written inside the body of a custom view counts when that view is the branch's root is open (`child_transition`). Modifiers around the root's transition (`padding`, `frame`, `offset`) are part of what moves and scales, over the branch as laid out
   (`outside_padding_and_frame`, `outside_offset_and_opacity`). Of two transitions on one view the inner one counts (`two_transitions`). At the first mounting nothing
   moves; a change made by `onAppear` in `withAnimation` does (`at_first_mounting`).
 - O13 (U13). A change of `id(_:)` and an element added to or removed from a `ForEach` come and go the same way (`identity_change`, `for_each_elements`).
@@ -81,7 +82,7 @@ Probe names are under `conformance/probes/SwiftUI/Transitions/`. "At p" is the h
 `Sources/SwiftUI/Transitions.swift`. Views come and go in an `if`, an `if`/`else`, a `switch`, `AnyView` of another type, `id(_:)` and `ForEach`, outside lists. The values of
 each effect (offset, scale, opacity) are animated as any other value of a view is (O9). The two directions share them where both make the same kinds of change in the same
 order, and each has its own where they differ, which no recording shows. A leaving view is drawn from its last layout, without being evaluated again, beneath the content
-of the stack, overlay or background around it (O4, O11). A transition reaches through modifiers and custom views and stops at `VStack`, `HStack` and `ZStack`; the one nearest to the view counts (O12).
+of the stack, overlay or background around it (O4, O11). A transition reaches through modifiers and custom views (for custom views an inference, O12) and stops at `VStack`, `HStack` and `ZStack`; the one nearest to the view counts (O12).
 
 ## Questions put to the probes
 

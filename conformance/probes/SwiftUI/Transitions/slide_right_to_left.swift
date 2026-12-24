@@ -149,10 +149,10 @@ private struct Canvas {
     }
 
     /// For red, green and blue (0, 1, 2), the rectangle, in points, around the pixels in which that one leads.
-    func inks() -> [[Double]] {
+    func inks(_ rows: Range<Int> = 0..<800) -> [[Double]] {
         var left = [804, 804, 804], right = [-1, -1, -1], first = [800, 800, 800], last = [-1, -1, -1]
         bytes.withUnsafeBufferPointer { data in
-            for row in 0..<800 {
+            for row in rows {
                 var offset = row * rowBytes
                 for column in 0..<804 {
                     let r = data[offset], g = data[offset &+ 1], b = data[offset &+ 2]
@@ -187,10 +187,10 @@ private func look(_ r: Recorder, _ key: String, _ window: UIWindow, _ hues: [Int
                   points: [(Double, Double)] = []) {
     ProbeRunLoop.run(for: 0.03)
     guard let canvas = Canvas(window) else { r.record(key, "not drawn"); return }
-    let inks = hues.isEmpty ? [] : canvas.inks()
-    for hue in hues {
-        let name = key + ["Red", "Green", "Blue"][hue]
-        let found = inks[hue]
+    // Each view has a row of its own, 60 points high from 120 down; two of the rows share a hue.
+    for (row, part) in [("Slide", 0), ("Move", 2), ("Push", 1), ("Scale", 0)].enumerated() where hues.contains(part.1) {
+        let name = key + part.0
+        let found = canvas.inks((240 + 120 * row)..<(360 + 120 * row))[part.1]
         if found.isEmpty {
             r.record(name, found)
         } else {
@@ -230,7 +230,7 @@ private func comeAndGo<V: View>(_ r: Recorder, _ content: V, _ driver: Driver, _
     r.record("askedGo", go.asked.value)
 }
 
-/// slide and move(edge: .leading) in a right-to-left layout (U5).
+/// slide, move(edge: .leading), push(from: .leading) and a scale about .topLeading in a right-to-left layout (U5, U6, U7).
 @MainActor
 func probe_SwiftUI_Transitions_slide_right_to_left(_ r: Recorder) {
     let driver = Driver()
@@ -249,9 +249,21 @@ func probe_SwiftUI_Transitions_slide_right_to_left(_ r: Recorder) {
                     }
                 }
                 .frame(width: 60, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.green, 80, 40).transition(AnyTransition.push(from: .leading))
+                    }
+                }
+                .frame(width: 80, height: 40, alignment: .topLeading)
+                ZStack(alignment: .topLeading) {
+                    if shown == 1 {
+                        block(.red, 80, 40).transition(AnyTransition.scale(scale: 0.5, anchor: .topLeading))
+                    }
+                }
+                .frame(width: 80, height: 40, alignment: .topLeading)
             }
         }
         .environment(\.layoutDirection, .rightToLeft)
     }
-    comeAndGo(r, stage, driver, [red, blue])
+    comeAndGo(r, stage, driver, [red, green, blue])
 }
