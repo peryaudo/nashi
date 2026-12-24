@@ -27450,6 +27450,1219 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/fontweight(_:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/SymbolImages/font_view_weight_modifier"
+    },
+    {
+      "name": "Circle",
+      "kind": "struct",
+      "declaration": "@frozen struct Circle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/circle",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Circle:Animatable",
+      "kind": "conformance",
+      "declaration": "extension Circle : Animatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/circle",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle"
+    },
+    {
+      "name": "Circle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension Circle : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/circle",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle"
+    },
+    {
+      "name": "Circle:InsettableShape",
+      "kind": "conformance",
+      "declaration": "extension Circle : InsettableShape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/circle",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle"
+    },
+    {
+      "name": "Circle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Circle : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/circle",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle"
+    },
+    {
+      "name": "Circle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Circle : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/circle",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle"
+    },
+    {
+      "name": "Circle:Shape",
+      "kind": "conformance",
+      "declaration": "extension Circle : Shape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/circle",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle"
+    },
+    {
+      "name": "Circle:View",
+      "kind": "conformance",
+      "declaration": "extension Circle : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/circle",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle"
+    },
+    {
+      "name": "Circle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/circle/init()",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle"
+    },
+    {
+      "name": "Circle.path(in:)",
+      "kind": "method",
+      "declaration": "nonisolated func path(in rect: CGRect) -> Path",
+      "requirementOf": "Shape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shape/path(in:)",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle",
+      "note": "The member has no page under Circle; the page is that of the Shape requirement. Availability is that of the entry Circle:Shape."
+    },
+    {
+      "name": "Circle.inset(by:)",
+      "kind": "method",
+      "declaration": "nonisolated func inset(by amount: CGFloat) -> Circle.InsetShape",
+      "requirementOf": "InsettableShape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insettableshape/inset(by:)",
+      "area": "SwiftUI/Circle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_circle",
+      "note": "The member has no page under Circle; the page is that of the InsettableShape requirement. Availability is that of the entry Circle:InsettableShape."
+    },
+    {
+      "name": "Ellipse",
+      "kind": "struct",
+      "declaration": "@frozen struct Ellipse",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/ellipse",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Ellipse:Animatable",
+      "kind": "conformance",
+      "declaration": "extension Ellipse : Animatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/ellipse",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse"
+    },
+    {
+      "name": "Ellipse:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension Ellipse : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/ellipse",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse"
+    },
+    {
+      "name": "Ellipse:InsettableShape",
+      "kind": "conformance",
+      "declaration": "extension Ellipse : InsettableShape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/ellipse",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse"
+    },
+    {
+      "name": "Ellipse:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Ellipse : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/ellipse",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse"
+    },
+    {
+      "name": "Ellipse:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Ellipse : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/ellipse",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse"
+    },
+    {
+      "name": "Ellipse:Shape",
+      "kind": "conformance",
+      "declaration": "extension Ellipse : Shape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/ellipse",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse"
+    },
+    {
+      "name": "Ellipse:View",
+      "kind": "conformance",
+      "declaration": "extension Ellipse : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/ellipse",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse"
+    },
+    {
+      "name": "Ellipse.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/ellipse/init()",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse"
+    },
+    {
+      "name": "Ellipse.path(in:)",
+      "kind": "method",
+      "declaration": "nonisolated func path(in rect: CGRect) -> Path",
+      "requirementOf": "Shape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shape/path(in:)",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse",
+      "note": "The member has no page under Ellipse; the page is that of the Shape requirement. Availability is that of the entry Ellipse:Shape."
+    },
+    {
+      "name": "Ellipse.inset(by:)",
+      "kind": "method",
+      "declaration": "nonisolated func inset(by amount: CGFloat) -> Ellipse.InsetShape",
+      "requirementOf": "InsettableShape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insettableshape/inset(by:)",
+      "area": "SwiftUI/Ellipse",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_ellipse",
+      "note": "The member has no page under Ellipse; the page is that of the InsettableShape requirement. Availability is that of the entry Ellipse:InsettableShape."
+    },
+    {
+      "name": "Capsule",
+      "kind": "struct",
+      "declaration": "@frozen struct Capsule",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/capsule",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Capsule:Animatable",
+      "kind": "conformance",
+      "declaration": "extension Capsule : Animatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/capsule",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule"
+    },
+    {
+      "name": "Capsule:InsettableShape",
+      "kind": "conformance",
+      "declaration": "extension Capsule : InsettableShape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/capsule",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule"
+    },
+    {
+      "name": "Capsule:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Capsule : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/capsule",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule"
+    },
+    {
+      "name": "Capsule:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Capsule : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/capsule",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule"
+    },
+    {
+      "name": "Capsule:Shape",
+      "kind": "conformance",
+      "declaration": "extension Capsule : Shape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/capsule",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule"
+    },
+    {
+      "name": "Capsule:View",
+      "kind": "conformance",
+      "declaration": "extension Capsule : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/capsule",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule"
+    },
+    {
+      "name": "Capsule.init(style:)",
+      "kind": "init",
+      "declaration": "init(style: RoundedCornerStyle = .continuous)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/capsule/init(style:)",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule"
+    },
+    {
+      "name": "Capsule.style",
+      "kind": "property",
+      "declaration": "var style: RoundedCornerStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/capsule/style",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule"
+    },
+    {
+      "name": "Capsule.path(in:)",
+      "kind": "method",
+      "declaration": "nonisolated func path(in rect: CGRect) -> Path",
+      "requirementOf": "Shape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shape/path(in:)",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule",
+      "note": "The member has no page under Capsule; the page is that of the Shape requirement. Availability is that of the entry Capsule:Shape."
+    },
+    {
+      "name": "Capsule.inset(by:)",
+      "kind": "method",
+      "declaration": "nonisolated func inset(by amount: CGFloat) -> Capsule.InsetShape",
+      "requirementOf": "InsettableShape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insettableshape/inset(by:)",
+      "area": "SwiftUI/Capsule",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_capsule",
+      "note": "The member has no page under Capsule; the page is that of the InsettableShape requirement. Availability is that of the entry Capsule:InsettableShape."
+    },
+    {
+      "name": "UnevenRoundedRectangle",
+      "kind": "struct",
+      "declaration": "@frozen struct UnevenRoundedRectangle",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UnevenRoundedRectangle:Animatable",
+      "kind": "conformance",
+      "declaration": "extension UnevenRoundedRectangle : Animatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle"
+    },
+    {
+      "name": "UnevenRoundedRectangle:InsettableShape",
+      "kind": "conformance",
+      "declaration": "extension UnevenRoundedRectangle : InsettableShape",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle"
+    },
+    {
+      "name": "UnevenRoundedRectangle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UnevenRoundedRectangle : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle"
+    },
+    {
+      "name": "UnevenRoundedRectangle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UnevenRoundedRectangle : SendableMetatype",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle"
+    },
+    {
+      "name": "UnevenRoundedRectangle:Shape",
+      "kind": "conformance",
+      "declaration": "extension UnevenRoundedRectangle : Shape",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle"
+    },
+    {
+      "name": "UnevenRoundedRectangle:View",
+      "kind": "conformance",
+      "declaration": "extension UnevenRoundedRectangle : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle"
+    },
+    {
+      "name": "UnevenRoundedRectangle.init(cornerRadii:style:)",
+      "kind": "init",
+      "declaration": "init(cornerRadii: RectangleCornerRadii, style: RoundedCornerStyle = .continuous)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle/init(cornerradii:style:)",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle"
+    },
+    {
+      "name": "UnevenRoundedRectangle.init(topLeadingRadius:bottomLeadingRadius:bottomTrailingRadius:topTrailingRadius:style:)",
+      "kind": "init",
+      "declaration": "init(topLeadingRadius: CGFloat = 0, bottomLeadingRadius: CGFloat = 0, bottomTrailingRadius: CGFloat = 0, topTrailingRadius: CGFloat = 0, style: RoundedCornerStyle = .continuous)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle/init(topleadingradius:bottomleadingradius:bottomtrailingradius:toptrailingradius:style:)",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle"
+    },
+    {
+      "name": "UnevenRoundedRectangle.cornerRadii",
+      "kind": "property",
+      "declaration": "var cornerRadii: RectangleCornerRadii",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle/cornerradii",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle"
+    },
+    {
+      "name": "UnevenRoundedRectangle.style",
+      "kind": "property",
+      "declaration": "var style: RoundedCornerStyle",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/unevenroundedrectangle/style",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle"
+    },
+    {
+      "name": "UnevenRoundedRectangle.path(in:)",
+      "kind": "method",
+      "declaration": "nonisolated func path(in rect: CGRect) -> Path",
+      "requirementOf": "Shape",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shape/path(in:)",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle",
+      "note": "The member has no page under UnevenRoundedRectangle; the page is that of the Shape requirement. Availability is that of the entry UnevenRoundedRectangle:Shape."
+    },
+    {
+      "name": "UnevenRoundedRectangle.inset(by:)",
+      "kind": "method",
+      "declaration": "nonisolated func inset(by amount: CGFloat) -> UnevenRoundedRectangle.InsetShape",
+      "requirementOf": "InsettableShape",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insettableshape/inset(by:)",
+      "area": "SwiftUI/UnevenRoundedRectangle",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_uneven_rounded_rectangle",
+      "note": "The member has no page under UnevenRoundedRectangle; the page is that of the InsettableShape requirement. Availability is that of the entry UnevenRoundedRectangle:InsettableShape."
+    },
+    {
+      "name": "RectangleCornerRadii",
+      "kind": "struct",
+      "declaration": "@frozen struct RectangleCornerRadii",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii",
+      "membersTranscribed": false
+    },
+    {
+      "name": "RectangleCornerRadii:Animatable",
+      "kind": "conformance",
+      "declaration": "extension RectangleCornerRadii : Animatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii"
+    },
+    {
+      "name": "RectangleCornerRadii:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension RectangleCornerRadii : BitwiseCopyable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii"
+    },
+    {
+      "name": "RectangleCornerRadii:Equatable",
+      "kind": "conformance",
+      "declaration": "extension RectangleCornerRadii : Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii"
+    },
+    {
+      "name": "RectangleCornerRadii:Sendable",
+      "kind": "conformance",
+      "declaration": "extension RectangleCornerRadii : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii"
+    },
+    {
+      "name": "RectangleCornerRadii:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension RectangleCornerRadii : SendableMetatype",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii"
+    },
+    {
+      "name": "RectangleCornerRadii.init(topLeading:bottomLeading:bottomTrailing:topTrailing:)",
+      "kind": "init",
+      "declaration": "init(topLeading: CGFloat = 0, bottomLeading: CGFloat = 0, bottomTrailing: CGFloat = 0, topTrailing: CGFloat = 0)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii/init(topleading:bottomleading:bottomtrailing:toptrailing:)",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii"
+    },
+    {
+      "name": "RectangleCornerRadii.topLeading",
+      "kind": "property",
+      "declaration": "var topLeading: CGFloat { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii/topleading",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii"
+    },
+    {
+      "name": "RectangleCornerRadii.bottomLeading",
+      "kind": "property",
+      "declaration": "var bottomLeading: CGFloat { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii/bottomleading",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii"
+    },
+    {
+      "name": "RectangleCornerRadii.bottomTrailing",
+      "kind": "property",
+      "declaration": "var bottomTrailing: CGFloat { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii/bottomtrailing",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii"
+    },
+    {
+      "name": "RectangleCornerRadii.topTrailing",
+      "kind": "property",
+      "declaration": "var topTrailing: CGFloat { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/rectanglecornerradii/toptrailing",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii"
+    },
+    {
+      "name": "RectangleCornerRadii.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (a: RectangleCornerRadii, b: RectangleCornerRadii) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftUI/RectangleCornerRadii",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_rectangle_corner_radii",
+      "note": "The member has no page under RectangleCornerRadii; the page is that of the Equatable requirement. Availability is that of the entry RectangleCornerRadii:Equatable."
+    },
+    {
+      "name": "Path.init(ellipseIn:)",
+      "kind": "init",
+      "declaration": "init(ellipseIn rect: CGRect)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/init(ellipsein:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_path_ellipse"
+    },
+    {
+      "name": "Shape.fill(style:)",
+      "kind": "method",
+      "declaration": "nonisolated func fill(style: FillStyle = FillStyle()) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shape/fill(style:)",
+      "area": "SwiftUI/Shape",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_shape_stroke"
+    },
+    {
+      "name": "Shape.stroke(_:lineWidth:)",
+      "kind": "method",
+      "declaration": "nonisolated func stroke<S>(_ content: S, lineWidth: CGFloat = 1) -> some View where S : ShapeStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shape/stroke(_:linewidth:)",
+      "area": "SwiftUI/Shape",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_shape_stroke"
+    },
+    {
+      "name": "Shape.stroke(style:)",
+      "kind": "method",
+      "declaration": "nonisolated func stroke(style: StrokeStyle) -> some Shape",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/shape/stroke(style:)",
+      "area": "SwiftUI/Shape",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_shape_stroke"
+    },
+    {
+      "name": "InsettableShape.strokeBorder(_:lineWidth:antialiased:)",
+      "kind": "method",
+      "declaration": "nonisolated func strokeBorder<S>(_ content: S = .foreground, lineWidth: CGFloat = 1, antialiased: Bool = true) -> StrokeBorderShapeView<Self, S, EmptyView> where S : ShapeStyle",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insettableshape/strokeborder(_:linewidth:antialiased:)",
+      "area": "SwiftUI/InsettableShape",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_stroke_border",
+      "note": "The page declares the result as StrokeBorderShapeView and the content's default as .foreground; Nashi declares an opaque result and no default."
+    },
+    {
+      "name": "InsettableShape.strokeBorder(lineWidth:antialiased:)",
+      "kind": "method",
+      "declaration": "func strokeBorder(lineWidth: CGFloat = 1, antialiased: Bool = true) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insettableshape/strokeborder(linewidth:antialiased:)",
+      "area": "SwiftUI/InsettableShape",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_stroke_border"
+    },
+    {
+      "name": "InsettableShape.strokeBorder(_:style:antialiased:)",
+      "kind": "method",
+      "declaration": "nonisolated func strokeBorder<S>(_ content: S = .foreground, style: StrokeStyle, antialiased: Bool = true) -> StrokeBorderShapeView<Self, S, EmptyView> where S : ShapeStyle",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insettableshape/strokeborder(_:style:antialiased:)",
+      "area": "SwiftUI/InsettableShape",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_stroke_border",
+      "note": "The page declares the result as StrokeBorderShapeView and the content's default as .foreground; Nashi declares an opaque result and no default."
+    },
+    {
+      "name": "InsettableShape.strokeBorder(style:antialiased:)",
+      "kind": "method",
+      "declaration": "func strokeBorder(style: StrokeStyle, antialiased: Bool = true) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insettableshape/strokeborder(style:antialiased:)",
+      "area": "SwiftUI/InsettableShape",
+      "compileProbe": "SwiftUI/ShapeKinds/compile_stroke_border"
     }
   ]
 }

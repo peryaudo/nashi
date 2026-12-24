@@ -7,6 +7,8 @@ https://developer.apple.com/documentation/swiftui/shape.
 
 ## Left out by the item's goal
 
+`SwiftUI/ShapeKinds` has since declared `Circle`, `Ellipse`, `Capsule`, `UnevenRoundedRectangle`, `Path(ellipseIn:)` and further stroke and fill forms; see [its gaps](ShapeKinds.md).
+
 - `Path.cgPath`, and `Path.init(_:)` for a `CGPath` (declared).
 - The other shapes: `Circle`, `Ellipse`, `Capsule`, `UnevenRoundedRectangle`, `ConcentricRectangle`, `ContainerRelativeShape`, `ButtonBorderShape`, `AnyShape`, the glass and text input shapes, and the static
   members of `Shape` that make them (`.circle`, `.capsule`, `.rect` and its forms).
