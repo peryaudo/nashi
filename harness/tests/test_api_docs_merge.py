@@ -138,8 +138,9 @@ class DriverTest(unittest.TestCase):
 
     # The same thing done on both sides
 
-    def test_an_entry_both_sides_added_identically_is_kept_once(self):
-        self.assertMerges([A], [A, B, C], [A, D, B], [A, B, C, D])
+    def test_an_entry_both_sides_added_identically_is_a_conflict_that_names_it(self):
+        self.assertConflict(text([A]), text([A, B, C]), text([A, D, B]),
+                            'the entry {"name": "b", "kind": "method", "declaration": "func b()"} is added in ours and added in theirs')
 
     def test_an_entry_both_sides_changed_identically_is_kept_once(self):
         changed = entry("b", deprecated=True)
@@ -161,6 +162,67 @@ class DriverTest(unittest.TestCase):
     def test_a_corrected_declaration_is_a_removal_and_an_addition(self):
         fixed = entry("b", declaration="func b() throws")
         self.assertMerges([A, B], [A, B, C], [A, fixed], [A, C, fixed])
+
+    # An entry the base holds and both sides changed: field by field
+
+    def test_a_field_only_one_side_changed_is_taken_from_each_side(self):
+        ours = entry("b", area="Foundation/Y", compileProbe="Foundation/Y/p")
+        theirs = entry("b", deprecated=True, note="n")
+        both = entry("b", area="Foundation/Y", compileProbe="Foundation/Y/p")
+        both.update(deprecated=True, note="n")
+        self.assertMerges([A, B], [A, ours], [A, theirs], [A, both])
+
+    def test_a_field_one_side_removed_and_the_other_left_alone_stays_removed(self):
+        base = entry("b", note="n")
+        self.assertMerges([base], [entry("b")], [entry("b", note="n", deprecated=True)], [entry("b", deprecated=True)])
+
+    def test_a_field_one_side_removed_and_the_other_changed_is_a_conflict(self):
+        self.assertConflict(text([entry("b", note="n")]), text([B]), text([entry("b", note="m")]), 'differently in the field "note"')
+
+    def test_a_field_both_sides_changed_alike_is_taken_beside_others(self):
+        self.assertMerges([B], [entry("b", note="n", area="Foundation/Y")], [entry("b", note="n", deprecated=True)],
+                          [entry("b", note="n", area="Foundation/Y", deprecated=True)])
+
+    def test_every_field_that_clashes_is_named(self):
+        self.assertConflict(text([B]), text([entry("b", note="m", area="Foundation/Y")]), text([entry("b", note="n", area="Foundation/Z")]),
+                            'in the field "area"', 'in the field "note"')
+
+    def test_two_different_values_of_an_object_field_are_a_conflict(self):
+        self.assertConflict(text([B]), text([entry("b", availability={"iOS": "9.0"})]), text([entry("b", availability={"iOS": "10.0"})]),
+                            'differently in the field "availability"')
+
+    def test_two_different_flags_added_to_an_entry_are_a_conflict(self):
+        self.assertConflict(text([B]), text([entry("b", membersTranscribed=True)]), text([entry("b", membersTranscribed=False)]),
+                            'differently in the field "membersTranscribed"')
+
+    def test_lists_of_names_or_urls_are_joined_without_repetition(self):
+        self.assertMerges([entry("b", url=["u1"])], [entry("b", url=["u1", "u2", "u3"])], [entry("b", url=["u1", "u3", "u4"])],
+                          [entry("b", url=["u1", "u2", "u3", "u4"])])
+        self.assertMerges([B], [entry("b", seeAlso=["x", "y"])], [entry("b", seeAlso=["y", "z"])], [entry("b", seeAlso=["x", "y", "z"])])
+
+    def test_a_string_either_side_removed_from_a_list_stays_removed(self):
+        self.assertMerges([entry("b", url=["u1", "u2", "u3"])], [entry("b", url=["u2", "u3", "o"])], [entry("b", url=["u1", "u2", "t"])],
+                          [entry("b", url=["u2", "o", "t"])])
+
+    def test_a_list_that_is_not_of_strings_is_not_joined(self):
+        self.assertConflict(text([entry("b", url=[1])]), text([entry("b", url=[1, 2])]), text([entry("b", url=[1, 3])]),
+                            'differently in the field "url"')
+
+    # View.fixedSize(), which two items declared (ADR-0340)
+
+    def test_the_entries_of_fixed_size_added_on_both_sides_stop_whether_equal_or_not(self):
+        def fixed_size(signature, probe):
+            label = "fixedSize(%s)" % signature
+            params = "horizontal: Bool, vertical: Bool" if signature else ""
+            return entry("View." + label, declaration="nonisolated func fixedSize(%s) -> some View" % params,
+                         area="SwiftUI/View", compileProbe=probe)
+        mains = [fixed_size("", None), fixed_size("horizontal:vertical:", None)]
+        items = [fixed_size("", "SwiftUI/X/p"), fixed_size("horizontal:vertical:", "SwiftUI/X/p")]
+        for name, theirs, said in (("equal", mains, "added in theirs"), ("unequal", items, "added in theirs, differently")):
+            with self.subTest(name):
+                self.assertConflict(text([A]), text([A] + mains), text([A] + theirs),
+                                    '"name": "View.fixedSize()", "kind": "method"', '"name": "View.fixedSize(horizontal:vertical:)"')
+                self.assertIn(said, self.drive(text([A]), text([A] + mains), text([A] + theirs))[2])
 
     # Identity
 
@@ -190,8 +252,8 @@ class DriverTest(unittest.TestCase):
     # Real conflicts
 
     def test_the_same_entry_changed_differently_is_a_conflict(self):
-        self.assertConflict(text([A, B]), text([A, entry("b", deprecated=True)]), text([A, entry("b", area="Foundation/Y")]),
-                            'the entry {"name": "b", "kind": "method", "declaration": "func b()"} is changed in ours and changed in theirs, differently')
+        self.assertConflict(text([A, B]), text([A, entry("b", area="Foundation/Z")]), text([A, entry("b", area="Foundation/Y")]),
+                            'the entry {"name": "b", "kind": "method", "declaration": "func b()"} is changed in ours and changed in theirs, differently in the field "area"')
 
     def test_an_entry_changed_in_ours_and_removed_in_theirs_is_a_conflict(self):
         self.assertConflict(text([A, B]), text([A, entry("b", deprecated=True)]), text([A]), "is changed in ours and removed in theirs")
@@ -332,9 +394,10 @@ class DriverTest(unittest.TestCase):
     # No common ancestor
 
     def test_an_empty_base_means_both_sides_added_the_file(self):
-        status, after, stderr = self.drive("", text([A, B]), text([C, A]))
+        status, after, stderr = self.drive("", text([A, B]), text([C, D]))
         self.assertEqual((status, stderr), (0, ""))
-        self.assertEqual(after, text([A, B, C]))
+        self.assertEqual(after, text([A, B, C, D]))
+        self.assertConflict("", text([A, B]), text([C, A]), '"name": "a"')
         self.assertConflict("", text([A, B]), text([entry("b", deprecated=True)]), "is added in ours and added in theirs, differently")
 
     def test_an_empty_ours_or_theirs_is_refused(self):
@@ -573,6 +636,50 @@ class Fixture(unittest.TestCase):
         self.assertEqual(self.git(top, "ls-files", "--unmerged"), "")
 
 class RebaseReplayTest(Fixture):
+    def stops(self, commit, held):
+        """The rebase onto main stops at the commit, leaving the file as main has it."""
+        self.git(self.root, "config", "--local", KEY, registered(self.root))
+        proc = subprocess.run(["git", "-C", self.shard, "rebase", "main"], env=self.env,
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
+        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+        self.assertEqual(self.git(self.shard, "rev-parse", "REBASE_HEAD").strip(), commit)
+        self.assertEqual(self.git(self.shard, "diff", "--name-only", "--diff-filter=U"), DOC + "\n")
+        self.assertEqual(self.read(self.shard), text(held))
+        return proc.stdout + proc.stderr
+
+    def test_an_entry_main_added_too_stops_even_when_the_original_tip_agrees(self):
+        for name, mine in (("equal from the start", entry("shared", area="Foundation/Main")),
+                           ("equal in the end", entry("shared", area="Foundation/Branch"))):
+            with self.subTest(name):
+                self.setUp()
+                main_entry = entry("shared", area="Foundation/Main")
+                self.commit("U/main", {DOC: text([A, B, main_entry])}, top=self.root)
+                first = self.append("U/a", mine, C)
+                if mine != main_entry:
+                    self.commit("U/a", {DOC: text([A, B, main_entry, C, D])})
+                said = self.stops(first, [A, B, main_entry])
+                self.assertIn('"name": "shared", "kind": "method", "declaration": "func shared()"} is added in ours and added in theirs', said)
+
+    def test_rebase_takes_the_original_tip_s_entry_where_the_base_holds_it(self):
+        shared = entry("shared")
+        self.commit("U/base", {DOC: text([A, B, shared])}, top=self.root)
+        self.git(self.shard, "reset", "-q", "--keep", "main")
+        final = entry("shared", area="Foundation/Main")
+        self.commit("U/main", {DOC: text([A, B, final])}, top=self.root)
+        self.commit("U/a", {DOC: text([A, B, entry("shared", area="Foundation/Branch"), C])})
+        self.commit("U/a", {DOC: text([A, B, final, C, D])})
+        self.rebase()
+        self.assertEqual(self.read(self.shard), text([A, B, final, C, D]))
+
+    def test_an_entry_the_branch_added_and_ours_holds_as_the_tip_does_is_taken(self):
+        kept = entry("shared", area="Foundation/Branch")
+        self.commit("U/main", {"other.txt": "moved\n"}, top=self.root)
+        self.append("U/a", kept)
+        self.commit("U/a", {DOC: text([A, B])})
+        self.commit("U/a", {DOC: text([A, B, kept])})
+        self.rebase()
+        self.assertEqual(self.read(self.shard), text([A, B, kept]))
+
     def prepare_replay(self, tip_entry):
         main_entry = entry("shared", area="Foundation/Main")
         branch_entry = entry("shared", area="Foundation/Branch")
@@ -581,11 +688,9 @@ class RebaseReplayTest(Fixture):
         self.commit("U/a", {DOC: text([A, B, tip_entry, C, D])})
         return first, main_entry
 
-    def test_rebase_uses_ours_when_the_original_tip_agrees(self):
-        _, main_entry = self.prepare_replay(entry("shared", area="Foundation/Main"))
-        self.rebase()
-        self.assertEqual(self.read(self.shard), text([A, B, main_entry, C, D]))
-        self.assertEqual(self.git(self.shard, "rev-list", "--count", "main..HEAD").strip(), "2")
+    def test_an_entry_main_added_stops_although_the_original_tip_holds_main_s(self):
+        first, main_entry = self.prepare_replay(entry("shared", area="Foundation/Main"))
+        self.stops(first, [A, B, main_entry])
 
     def test_rebase_stops_when_the_original_tip_differs(self):
         first, main_entry = self.prepare_replay(entry("shared", area="Foundation/Other"))
@@ -661,7 +766,7 @@ class RegisterTest(Fixture):
             line = command.replace("%O", "O").replace("%A", "A").replace("%B", "B").replace("%P", "api-docs/X.json")
             return subprocess.run(["sh", "-c", line], cwd=work, env=self.env, capture_output=True, text=True, timeout=HANG_LIMIT)
 
-        changed = entry("b", deprecated=True)
+        changed = entry("b", area="Foundation/Z")
         cases = [
             ("merged", (text([A]), text([A, B]), text([A, C])), 0, ""),
             ("conflict", (text([A, B]), text([A, changed]), text([A, entry("b", area="Foundation/Y")])), 1, "conflict: the entry"),

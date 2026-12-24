@@ -1922,3 +1922,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (3): `fix harness/overfit-named-gaps` builds it, and PROMPT.md §7.4 states it. This narrows a check, which only this decision allows; no worker changes it further.
 - Rejected: comparing only when the public rate is higher (a lower one with no named reason still shows that the two sets ask different things); leaving the named gaps out of the one comparison (an area whose holdout meets the same gap would fail anew); counting apart holdout probes that "fail the same way" (it needs a judgment about sealed probes, and what it says could leak); more points; asking for fewer gaps or more passing public probes to lift a rate.
 - Not verified: whether an item landed or failed near this limit before was not searched.
+
+## ADR-0341 — What the merge drivers of ADR-0340 take for held whole, and for joined
+
+- Purpose: settle what does not contradict without hiding a clash (item `harness/merge-drivers-settle`; ADR-0340, decision 3).
+- Decision (1), held whole (`tools/appends-merge`): the lines of one side stand in the other's one after the other, the first at the end of a line and the last at the start of one; a single line anywhere in a line. A part that cuts a word or a number is not held. A side with no line, or empty lines alone, is held by none, and the longer text is not taken where it keeps a line of the base that the shorter one does not: both would turn a removal back.
+- Decision (2), lists (`tools/api-docs-merge`): arrays of strings are joined, less what either side removed from the base's.
+- Implementation statuses: no key of an `api-docs` entry states one and no document orders any, so the driver takes no value for more complete than another. Two different values of a key stop. A key that states a status needs its order written in the driver's docstring first.
+- The four conflicts of `SwiftUI/NamedSystemFonts`, taken from the rebases of its branch, still stop: main had inserted entries before the line that the item rewrote, so neither text holds the other. Settling an insertion beside a rewritten line is not part of ADR-0340's rule, and an existing test keeps the touching case a conflict. ADR-0340's decision 5, the planner writing at the top, keeps the planner's own collision from recurring.
+- Rejected: a union of lists (it brings a removed name back); taking `true` over `false` as a status (no document says so).

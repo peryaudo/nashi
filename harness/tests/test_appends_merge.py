@@ -218,6 +218,76 @@ class DriverTest(unittest.TestCase):
         base = lines("# D")
         self.assertMerged(base, base + adr(2, "two"), base + adr(2, "deux"), base + adr(2, "two") + adr(2, "deux"), "docs/x.md")
 
+    # One side's text holds the other's whole
+
+    def assertBothWays(self, base, shorter, longer, shown=DECISIONS):
+        self.assertMerged(base, shorter, longer, longer, shown)
+        self.assertMerged(base, longer, shorter, longer, shown)
+
+    def test_an_insertion_that_holds_the_other_s_insertion_whole_is_taken(self):
+        base = lines("# D") + adr(1, "one")
+        self.assertBothWays(base, base + adr(2, "two"), base + adr(2, "two") + adr(3, "three"))
+        self.assertBothWays(base, base + adr(2, "two"), base + adr(9, "nine") + adr(2, "two") + adr(3, "three"))
+
+    def test_a_line_extended_by_one_side_and_further_by_the_other_takes_the_longer(self):
+        base = lines("- Not verified: nothing.")
+        self.assertBothWays(base, lines("- Not verified: nothing was run."), lines("- Not verified: nothing was run. Nor built."), NOTICE)
+
+    def test_a_line_the_longer_text_holds_within_one_of_its_lines_is_taken(self):
+        base = lines("x", "old", "y")
+        self.assertBothWays(base, lines("x", "kept", "y"), lines("x", "it is kept here", "y"), NOTICE)
+
+    def test_a_text_of_lines_that_ends_and_starts_within_longer_lines_is_held(self):
+        base = lines("x", "old", "y")
+        self.assertBothWays(base, lines("x", "one", "two", "y"), lines("x", "and one", "two, three", "y"), NOTICE)
+
+    def test_a_part_of_a_word_or_of_a_number_is_not_held(self):
+        for name, one, other in (("number", "version 1", "version 10"), ("decimal", "version 1", "version 1.5"),
+                                 ("word", "the cat", "the category"), ("start of a word", "able", "unable")):
+            with self.subTest(name):
+                self.assertConflict(lines("x", "old"), lines("x", one), lines("x", other), "both sides changed lines 2 to 2 of the base", NOTICE)
+
+    def test_lines_the_other_holds_apart_or_in_another_order_are_not_held(self):
+        for name, other in (("apart", ("p", "x", "q")), ("turned", ("q", "p"))):
+            with self.subTest(name):
+                self.assertConflict(lines("old"), lines("p", "q"), lines(*other), "both sides changed lines 1 to 1 of the base", NOTICE)
+
+    def test_a_removal_against_a_change_is_a_conflict(self):
+        base = lines("a", "b", "c")
+        self.assertConflict(base, lines("a", "c"), lines("a", "B", "c"), "both sides changed lines 2 to 2 of the base", NOTICE)
+        self.assertConflict(base, lines("a", "", "c"), lines("a", "B", "", "c"), "both sides changed lines 2 to 2 of the base", NOTICE)
+
+    def test_a_line_one_side_removed_and_the_longer_text_keeps_is_a_conflict(self):
+        base = lines("p", "a", "b", "q")
+        self.assertConflict(base, lines("p", "a", "q"), lines("p", "a", "b", "c", "q"), "both sides changed", NOTICE)
+
+    def test_a_longer_text_that_holds_the_name_of_an_entry_twice_is_still_a_conflict(self):
+        base = lines("# D") + adr(1, "one")
+        self.assertConflict(base, base + adr(2, "two"), base + adr(2, "two") + adr(2, "deux"), 'the entry "## ADR-0002" would be held 2 times')
+
+    # The conflicts of SwiftUI/NamedSystemFonts, rebuilt from the branch's rebases (ADR-0340)
+
+    def test_the_conflicts_of_the_named_system_fonts_rebases_still_stop(self):
+        """Each time main had appended entries behind the base's last one, and the item had
+        rewritten the heading of its own entry there: neither text holds the other."""
+        old = "## ADR-0329 — Zen Maru Gothic stands for Hiragino Maru Gothic asked for by name"
+        new = "## ADR-0329 — M PLUS Rounded 1c stands for Hiragino Maru Gothic asked for by name"
+        base = lines("# D") + adr(1, "one") + lines("", old, "", "- Purpose: draw a font of iOS.")
+        mains = {"onto 29e4a0c5c0": ("0331", "0333", "0335", "0334"), "onto 708104792b": ("0324",),
+                 "onto 2e4ac24990": ("0332",), "onto 3428653a25": ("0337", "0339")}
+        for name, numbers in mains.items():
+            with self.subTest(name):
+                added = "".join(lines("", "## ADR-%s — Main's" % n, "", "- Purpose: main's.") for n in numbers)
+                ours = base.replace("\n" + old, added + "\n" + old)
+                self.assertNotEqual(ours, base)
+                after = self.assertConflict(base, ours, base.replace(old, new), "both sides changed lines")
+                self.assertIn(new, after)
+
+    def test_an_entry_the_planner_extended_while_an_item_appended_behind_it_stops(self):
+        base = lines("# D") + adr(1, "one")
+        ours = base.replace("decision one.", "decision one. Added later.")
+        self.assertConflict(base, ours, base + adr(2, "two"), "both sides changed lines")
+
     # Inputs that are not such files
 
     def test_a_last_line_without_its_newline_is_refused(self):

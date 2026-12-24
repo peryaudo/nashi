@@ -15,14 +15,26 @@ api-docs/*.json; its definition is not versioned, so tools/setup sets it with --
 An entry is identified by its `name`, `kind`, and `declaration`, together with its `where` clause
 when it has one (two overloads of an operator differ in nothing else). For each identity, with the
 entry of the base, of ours, and of theirs (or none):
-  both sides hold the same entry, or both hold none   that is the result;
   one side holds what the base holds                  the other side's is the result (its change,
                                                       its addition, or its removal);
-  anything else                                       a conflict: the entry was changed differently
-                                                      on the two sides, changed on one and removed
-                                                      on the other, or added differently by both.
-During a rebase, a conflicting identity takes ours' entry if the file at the branch's original
-tip (the rebase's orig-head) holds that same entry. Other conflicts are handled as above.
+  the base lacks it and both sides hold it            a conflict, whether the two are equal or not:
+                                                      each entry stands for code on its side;
+  the base holds it and both sides removed it         it is removed;
+  the base holds it, one side removed it and the
+  other changed it                                    a conflict;
+  the base holds it and both sides changed it         merged field by field (below).
+Field by field, a field (a key of the entry; its absence is a value) that only one side changed,
+or both changed alike, is taken. A field that is on every side that has it an array of strings
+(names or URLs) and that both sides hold is joined without repetition: ours' strings, then those
+theirs added, without those either side removed. Two different values of any other field are a
+conflict that names the field. No key of this format states an implementation status, so no value
+of a field counts as more complete than another. The result has ours' keys in ours' order, then
+those only theirs added.
+
+During a rebase, an identity that would be a conflict or be merged takes ours' entry if the file at
+the branch's original tip (the rebase's orig-head) holds that same entry, unless main added the
+identity too: it is in the file at the commit rebased onto and not at that commit's merge base with
+the original tip.
 The result holds ours' entries in ours' order, then those only theirs added, in theirs' order. Two
 entries are the same when their keys, the order of the keys, and the values are. Theirs moving
 entries the base holds, in a way ours did not, is a conflict too: the result follows ours' order
@@ -190,12 +202,14 @@ def state(entry, base):
     return "unchanged" if same(entry) == same(base) else "changed"
 
 
-def original_tip_entries(shown):
+def rebase_entries(shown):
+    """Returns (the entries of the file at the rebase's original tip, the identities main added):
+    both empty outside a rebase."""
     if not shown or os.path.dirname(shown) != "api-docs" or not shown.endswith(".json"):
-        return {}
+        return {}, set()
     directory = git("rev-parse", "--absolute-git-dir")
     if directory.returncode == 128 and directory.stderr.startswith("fatal: not a git repository"):
-        return {}
+        return {}, set()
     if directory.returncode != 0:
         raise Failed("cannot locate rebase state: %s" % directory.stderr.strip())
     git_dir = Path(directory.stdout.removesuffix("\n"))
@@ -206,27 +220,78 @@ def original_tip_entries(shown):
     elif (apply_state / "rebasing").exists():
         state = apply_state
     else:
-        return {}
+        return {}, set()
 
-    orig_head = state / "orig-head"
-    if not stat.S_ISREG(orig_head.lstat().st_mode):
-        raise Failed("%s: not a regular file" % orig_head)
-    tip = orig_head.read_text(encoding="ascii").rstrip("\n")
-    if len(tip) not in (40, 64) or any(c not in "0123456789abcdef" for c in tip):
-        raise Failed("%s: expected a commit hash" % orig_head)
+    def commit(name):
+        path = state / name
+        if not stat.S_ISREG(path.lstat().st_mode):
+            raise Failed("%s: not a regular file" % path)
+        held = path.read_text(encoding="ascii").rstrip("\n")
+        if len(held) not in (40, 64) or any(c not in "0123456789abcdef" for c in held):
+            raise Failed("%s: expected a commit hash" % path)
+        return held
+
+    tip, onto = commit("orig-head"), commit("onto")
+    tip_entries = committed_entries(tip, shown, "rebase orig-head")
+    base = git("merge-base", onto, tip)
+    if base.returncode not in (0, 1):
+        raise Failed("cannot find the merge base of the rebase: %s" % base.stderr.strip())
+    before = committed_entries(base.stdout.strip(), shown, "rebase merge base") if base.returncode == 0 else {}
+    return tip_entries, set(committed_entries(onto, shown, "rebase onto")) - set(before)
+
+
+def committed_entries(commit, shown, role):
+    """The entries of the file at the commit; none when the commit lacks the file."""
     tree = git("--literal-pathspecs", "ls-tree", "--full-tree", "--format=%(objectmode) %(objectname)",
-               tip + "^{commit}", "--", shown)
+               commit + "^{commit}", "--", shown)
     if tree.returncode != 0:
-        raise Failed("cannot look up %s at rebase orig-head: %s" % (shown, tree.stderr.strip()))
+        raise Failed("cannot look up %s at %s: %s" % (shown, role, tree.stderr.strip()))
     if not tree.stdout:
         return {}
     mode, oid = tree.stdout.split()
     if mode not in ("100644", "100755"):
-        raise Malformed("%s (rebase orig-head): not a regular file" % shown)
+        raise Malformed("%s (%s): not a regular file" % (shown, role))
     blob = git("cat-file", "blob", oid, text=False)
     if blob.returncode != 0:
-        raise Failed("cannot read %s at rebase orig-head: %s" % (shown, os.fsdecode(blob.stderr).strip()))
-    return Side("rebase orig-head", tip + ":" + shown, shown, must_be_written=False, raw=blob.stdout).entries
+        raise Failed("cannot read %s at %s: %s" % (shown, role, os.fsdecode(blob.stderr).strip()))
+    return Side(role, commit + ":" + shown, shown, must_be_written=False, raw=blob.stdout).entries
+
+
+ABSENT = object()
+
+
+def value_key(value):
+    return None if value is ABSENT else same(value)
+
+
+def strings(value):
+    return value is ABSENT or isinstance(value, list) and all(isinstance(item, str) for item in value)
+
+
+def joined(base, ours, theirs):
+    """Both sides' strings without repetition, less those either side removed from the base."""
+    held = [] if base is ABSENT else base
+    removed = {item for item in held if item not in ours or item not in theirs}
+    return [item for item in dict.fromkeys(ours + theirs) if item not in removed]
+
+
+def merge_fields(base, ours, theirs):
+    """Returns (the entry, the fields both sides changed to different values)."""
+    made, clashed = {}, []
+    for key in list(ours) + [k for k in theirs if k not in ours] + [k for k in base if k not in ours and k not in theirs]:
+        b, o, t = base.get(key, ABSENT), ours.get(key, ABSENT), theirs.get(key, ABSENT)
+        if value_key(o) == value_key(t) or value_key(t) == value_key(b):
+            value = o
+        elif value_key(o) == value_key(b):
+            value = t
+        elif o is not ABSENT and t is not ABSENT and all(map(strings, (b, o, t))):
+            value = joined(b, o, t)
+        else:
+            clashed.append(key)
+            continue
+        if value is not ABSENT:
+            made[key] = value
+    return made, clashed
 
 
 def merge(base, ours, theirs, shown):
@@ -239,25 +304,39 @@ def merge(base, ours, theirs, shown):
         if not conflicts:
             conflicts.append("the top-level keys are in a different order in ours and theirs")
     resolved = {}
-    tip_entries = None
+    rebased = None
     for identity in list(ours.entries) + [i for i in theirs.entries if i not in ours.entries] + \
             [i for i in base.entries if i not in ours.entries and i not in theirs.entries]:
         b, o, t = base.entries.get(identity), ours.entries.get(identity), theirs.entries.get(identity)
-        if (o is None) == (t is None) and (o is None or same(o) == same(t)):
-            resolved[identity] = o
+        if b is None and None not in (o, t):
+            said = "added in ours and added in theirs%s" % ("" if same(o) == same(t) else ", differently")
         elif (o is None) == (b is None) and (o is None or same(o) == same(b)):
             resolved[identity] = t
+            continue
         elif (t is None) == (b is None) and (t is None or same(t) == same(b)):
             resolved[identity] = o
+            continue
+        elif o is None and t is None:
+            resolved[identity] = None
+            continue
         else:
-            if o is not None:
-                if tip_entries is None:
-                    tip_entries = original_tip_entries(shown)
-                if same(o) == same(tip_entries.get(identity)):
-                    resolved[identity] = o
-                    continue
-            conflicts.append("the entry %s is %s in ours and %s in theirs%s" % (
-                describe(identity), state(o, b), state(t, b), "" if None in (o, t) else ", differently"))
+            said = None
+        if o is not None:
+            if rebased is None:
+                rebased = rebase_entries(shown)
+            tip_entries, main_added = rebased
+            if identity not in main_added and identity in tip_entries and same(o) == same(tip_entries[identity]):
+                resolved[identity] = o
+                continue
+        if said is None and None not in (o, t):
+            entry, clashed = merge_fields(b, o, t)
+            if not clashed:
+                resolved[identity] = entry
+                continue
+            conflicts += ["the entry %s is changed in ours and changed in theirs, differently in the field %s" % (
+                describe(identity), json.dumps(key)) for key in clashed]
+            continue
+        conflicts.append("the entry %s is %s" % (describe(identity), said or "%s in ours and %s in theirs" % (state(o, b), state(t, b))))
     shared = set(base.entries) & set(ours.entries) & set(theirs.entries)
     order = {role: [i for i in side.entries if i in shared] for role, side in (("base", base), ("ours", ours), ("theirs", theirs))}
     if order["theirs"] != order["base"] and order["theirs"] != order["ours"]:

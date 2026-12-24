@@ -10,18 +10,26 @@ Usage:
 
 Two items that each append an entry at the same place (an ADR at the end of DECISIONS.md, a row
 at the end of a table, a change at the end of the README) make git's line merge report a
-conflict. This driver merges the lines of the three files as git does, and settles that one case.
+conflict. This driver merges the lines of the three files as git does, and settles that case and
+a change one side's text holds whole.
 It cannot correct a count, so none of these files states a number that every append would have to
 change.
 
 The changes of each side are the hunks of a diff of the base with it. Hunks of the two sides that
 overlap, or touch at a line boundary, form one region, and a region is merged so:
   only one side changed it, or both changed it alike     that text;
+  one side's text holds the other's whole                the longer text (below);
   both sides only inserted lines there, at one place     ours' lines, then theirs': in a rebase
                                                          ours is main and theirs the commit
                                                          replayed on it, so what landed first
                                                          stays first;
   anything else                                          a conflict.
+One text holds another whole when the other's lines stand in it one after the other, the first of
+them possibly at the end of a longer line and the last at the start of one; a single line may
+stand anywhere within a line. A part of a line does not begin or end inside a word or a number
+("1" is not held by "10" or "1.5"). A text of no line, or of empty lines alone, is held by none:
+a removal against a change is a conflict. So is a longer text that keeps a line of the base
+which the shorter one does not: one side removed or rewrote it.
 Two entries may share lines of their bodies (two README changes that end with the same file, two
 NOTICE entries under one license), so a shared line is no conflict. The same entry made twice is:
 in a file of KEYS, no name of KEYS may be held more than once in the result that ours held at most
@@ -131,6 +139,48 @@ def applied(base, start, end, side_hunks):
     return result + base[at:end]
 
 
+def standing(line, part, first=False, last=False):
+    """Whether the part stands in the line without cutting a word or a number: anywhere, at its
+    end (first: the part is the first line of a longer text), or at its start (last)."""
+    def joined(a, b, c):
+        """Whether the characters a and b, with c after or before them, belong to one word or number."""
+        word = lambda x: x.isalnum() or x == "_"
+        return word(a) and word(b) or a.isdigit() and b in ".," and c.isdigit()
+
+    if not part:
+        return not line
+    at = line.find(part)
+    while at >= 0:
+        end = at + len(part)
+        left = at == 0 or not joined(part[0], line[at - 1], line[at - 2:at - 1])
+        right = end == len(line) or not joined(part[-1], line[end], line[end + 1:end + 2])
+        if left and right and (not first or end == len(line)) and (not last or at == 0):
+            return True
+        at = line.find(part, at + 1)
+    return False
+
+
+def holds(longer, shorter):
+    """Whether the lines of shorter stand whole in the lines of longer."""
+    outer = [line.decode("utf-8").rstrip("\n") for line in longer]
+    inner = [line.decode("utf-8").rstrip("\n") for line in shorter]
+    if not any(line.strip() for line in inner):
+        return False
+    if len(inner) == 1:
+        return any(standing(line, inner[0]) for line in outer)
+    return any(standing(outer[i], inner[0], first=True) and standing(outer[i + len(inner) - 1], inner[-1], last=True)
+               and outer[i + 1:i + len(inner) - 1] == inner[1:-1] for i in range(len(outer) - len(inner) + 1))
+
+
+def longer_of(was, mine, yours):
+    """The text of the side that holds the other's whole and keeps no line of the base that the
+    other dropped, or None."""
+    for longer, shorter in ((mine, yours), (yours, mine)):
+        if holds(longer, shorter) and all(holds(shorter, [line]) or not holds(longer, [line]) for line in was if line.strip()):
+            return longer
+    return None
+
+
 def head(lines):
     """The first line of an insertion that is not blank, or None."""
     return next((line for line in lines if line.strip()), None)
@@ -151,6 +201,8 @@ def merge(base, ours, theirs, keys):
             result += yours
         elif yours == was:
             result += mine
+        elif (held := longer_of(was, mine, yours)) is not None:
+            result += held
         elif start == end:
             if keys is None and head(mine) == head(yours):
                 conflicts.append("both sides inserted lines after line %d of the base that begin with the line %s" % (start, shown_line(head(mine))))
