@@ -38489,6 +38489,827 @@
       "area": "SwiftUI/FormParts",
       "compileProbe": "SwiftUI/FormParts/compile_content_unavailable",
       "note": "The member has no page under SearchUnavailableContent.Actions; the page is that of the View requirement. Availability is that of the type."
+    },
+    {
+      "name": "ToolbarItemPlacement.principal",
+      "kind": "property",
+      "declaration": "static let principal: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/principal",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.status",
+      "kind": "property",
+      "declaration": "static let status: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "18.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/status",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.primaryAction",
+      "kind": "property",
+      "declaration": "static let primaryAction: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/primaryaction",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.secondaryAction",
+      "kind": "property",
+      "declaration": "static let secondaryAction: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/secondaryaction",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.confirmationAction",
+      "kind": "property",
+      "declaration": "static let confirmationAction: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/confirmationaction",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.cancellationAction",
+      "kind": "property",
+      "declaration": "static let cancellationAction: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/cancellationaction",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.destructiveAction",
+      "kind": "property",
+      "declaration": "static let destructiveAction: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/destructiveaction",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.navigation",
+      "kind": "property",
+      "declaration": "static let navigation: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/navigation",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.topBarLeading",
+      "kind": "property",
+      "declaration": "static var topBarLeading: ToolbarItemPlacement { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/topbarleading",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.topBarTrailing",
+      "kind": "property",
+      "declaration": "static var topBarTrailing: ToolbarItemPlacement { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/topbartrailing",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.bottomBar",
+      "kind": "property",
+      "declaration": "static let bottomBar: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "18.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/bottombar",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.keyboard",
+      "kind": "property",
+      "declaration": "static let keyboard: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/keyboard",
+      "area": "SwiftUI/ToolbarItemPlacement"
+    },
+    {
+      "name": "ToolbarItemPlacement.navigationBarLeading",
+      "kind": "property",
+      "declaration": "static let navigationBarLeading: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/navigationbarleading",
+      "area": "SwiftUI/ToolbarItemPlacement",
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3"
+      }
+    },
+    {
+      "name": "ToolbarItemPlacement.navigationBarTrailing",
+      "kind": "property",
+      "declaration": "static let navigationBarTrailing: ToolbarItemPlacement",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/navigationbartrailing",
+      "area": "SwiftUI/ToolbarItemPlacement",
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3"
+      }
+    },
+    {
+      "name": "ToolbarItemGroup",
+      "kind": "struct",
+      "declaration": "nonisolated struct ToolbarItemGroup<Content> where Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemgroup",
+      "area": "SwiftUI/Toolbars",
+      "membersTranscribed": true
+    },
+    {
+      "name": "ToolbarItemGroup:ToolbarContent",
+      "kind": "conformance",
+      "declaration": "extension ToolbarItemGroup : ToolbarContent",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemgroup",
+      "area": "SwiftUI/Toolbars"
+    },
+    {
+      "name": "ToolbarItemGroup.init(placement:content:)",
+      "kind": "initializer",
+      "declaration": "nonisolated init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemgroup/init(placement:content:)",
+      "area": "SwiftUI/Toolbars"
+    },
+    {
+      "name": "ToolbarItemGroup.init(placement:content:label:)",
+      "kind": "initializer",
+      "declaration": "nonisolated init<C, L>(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> C, @ViewBuilder label: () -> L) where Content == LabeledToolbarItemGroupContent<C, L>, C : View, L : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbaritemgroup/init(placement:content:label:)",
+      "area": "SwiftUI/Toolbars",
+      "note": "Not declared; docs/known-gaps/SwiftUI/Toolbars.md."
+    },
+    {
+      "name": "ToolbarContentBuilder.buildBlock(_:_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func buildBlock<C0, C1>(_ c0: C0, _ c1: C1) -> some ToolbarContent where C0 : ToolbarContent, C1 : ToolbarContent",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildblock(_:_:)-1fjnr",
+      "area": "SwiftUI/ToolbarContentBuilder"
+    },
+    {
+      "name": "ToolbarContentBuilder.buildBlock(_:_:_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func buildBlock<C0, C1, C2>(_ c0: C0, _ c1: C1, _ c2: C2) -> some ToolbarContent where C0 : ToolbarContent, C1 : ToolbarContent, C2 : ToolbarContent",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildblock(_:_:_:)-7ansp",
+      "area": "SwiftUI/ToolbarContentBuilder"
+    },
+    {
+      "name": "ToolbarContentBuilder.buildBlock(_:_:_:_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func buildBlock<C0, C1, C2, C3>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3) -> some ToolbarContent where C0 : ToolbarContent, C1 : ToolbarContent, C2 : ToolbarContent, C3 : ToolbarContent",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildblock(_:_:_:_:)-59oav",
+      "area": "SwiftUI/ToolbarContentBuilder"
+    },
+    {
+      "name": "ToolbarContentBuilder.buildBlock(_:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func buildBlock<C0, C1, C2, C3, C4>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4) -> some ToolbarContent where C0 : ToolbarContent, C1 : ToolbarContent, C2 : ToolbarContent, C3 : ToolbarContent, C4 : ToolbarContent",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildblock(_:_:_:_:_:)-61jaj",
+      "area": "SwiftUI/ToolbarContentBuilder"
+    },
+    {
+      "name": "ToolbarContentBuilder.buildBlock(_:_:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func buildBlock<C0, C1, C2, C3, C4, C5>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5) -> some ToolbarContent where C0 : ToolbarContent, C1 : ToolbarContent, C2 : ToolbarContent, C3 : ToolbarContent, C4 : ToolbarContent, C5 : ToolbarContent",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildblock(_:_:_:_:_:_:)-5vqsj",
+      "area": "SwiftUI/ToolbarContentBuilder"
+    },
+    {
+      "name": "ToolbarContentBuilder.buildBlock(_:_:_:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func buildBlock<C0, C1, C2, C3, C4, C5, C6>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6) -> some ToolbarContent where C0 : ToolbarContent, C1 : ToolbarContent, C2 : ToolbarContent, C3 : ToolbarContent, C4 : ToolbarContent, C5 : ToolbarContent, C6 : ToolbarContent",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildblock(_:_:_:_:_:_:_:)-6f1h8",
+      "area": "SwiftUI/ToolbarContentBuilder"
+    },
+    {
+      "name": "ToolbarContentBuilder.buildBlock(_:_:_:_:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func buildBlock<C0, C1, C2, C3, C4, C5, C6, C7>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6, _ c7: C7) -> some ToolbarContent where C0 : ToolbarContent, C1 : ToolbarContent, C2 : ToolbarContent, C3 : ToolbarContent, C4 : ToolbarContent, C5 : ToolbarContent, C6 : ToolbarContent, C7 : ToolbarContent",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildblock(_:_:_:_:_:_:_:_:)-7t10z",
+      "area": "SwiftUI/ToolbarContentBuilder"
+    },
+    {
+      "name": "ToolbarContentBuilder.buildBlock(_:_:_:_:_:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func buildBlock<C0, C1, C2, C3, C4, C5, C6, C7, C8>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6, _ c7: C7, _ c8: C8) -> some ToolbarContent where C0 : ToolbarContent, C1 : ToolbarContent, C2 : ToolbarContent, C3 : ToolbarContent, C4 : ToolbarContent, C5 : ToolbarContent, C6 : ToolbarContent, C7 : ToolbarContent, C8 : ToolbarContent",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildblock(_:_:_:_:_:_:_:_:_:)-6pokm",
+      "area": "SwiftUI/ToolbarContentBuilder"
+    },
+    {
+      "name": "ToolbarContentBuilder.buildBlock(_:_:_:_:_:_:_:_:_:_:)",
+      "kind": "method",
+      "declaration": "@export(implementation) static func buildBlock<C0, C1, C2, C3, C4, C5, C6, C7, C8, C9>(_ c0: C0, _ c1: C1, _ c2: C2, _ c3: C3, _ c4: C4, _ c5: C5, _ c6: C6, _ c7: C7, _ c8: C8, _ c9: C9) -> some ToolbarContent where C0 : ToolbarContent, C1 : ToolbarContent, C2 : ToolbarContent, C3 : ToolbarContent, C4 : ToolbarContent, C5 : ToolbarContent, C6 : ToolbarContent, C7 : ToolbarContent, C8 : ToolbarContent, C9 : ToolbarContent",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildblock(_:_:_:_:_:_:_:_:_:_:)-51l35",
+      "area": "SwiftUI/ToolbarContentBuilder"
+    },
+    {
+      "name": "ToolbarContentBuilder.buildIf(_:)",
+      "kind": "method",
+      "declaration": "static func buildIf<Content>(_ content: Content?) -> Content? where Content : ToolbarContent",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildif(_:)-8nv4q",
+      "area": "SwiftUI/ToolbarContentBuilder"
+    },
+    {
+      "name": "Optional:ToolbarContent",
+      "kind": "conformance",
+      "declaration": "extension Optional : ToolbarContent",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildif(_:)-8nv4q",
+      "area": "SwiftUI/Toolbars",
+      "where": "Wrapped : ToolbarContent",
+      "note": "Follows from buildIf(_:) returning Content? into a ToolbarContent builder; the protocol's page does not list it."
+    },
+    {
+      "name": "ToolbarPlacement",
+      "kind": "struct",
+      "declaration": "struct ToolbarPlacement",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarplacement",
+      "area": "SwiftUI/ToolbarPlacement",
+      "membersTranscribed": false
+    },
+    {
+      "name": "ToolbarPlacement.automatic",
+      "kind": "property",
+      "declaration": "static var automatic: ToolbarPlacement { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarplacement/automatic",
+      "area": "SwiftUI/ToolbarPlacement"
+    },
+    {
+      "name": "ToolbarPlacement.navigationBar",
+      "kind": "property",
+      "declaration": "static var navigationBar: ToolbarPlacement { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarplacement/navigationbar",
+      "area": "SwiftUI/ToolbarPlacement"
+    },
+    {
+      "name": "ToolbarPlacement.tabBar",
+      "kind": "property",
+      "declaration": "static var tabBar: ToolbarPlacement { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarplacement/tabbar",
+      "area": "SwiftUI/ToolbarPlacement"
+    },
+    {
+      "name": "ToolbarPlacement.bottomBar",
+      "kind": "property",
+      "declaration": "static var bottomBar: ToolbarPlacement { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/toolbarplacement/bottombar",
+      "area": "SwiftUI/ToolbarPlacement"
+    },
+    {
+      "name": "NavigationBarItem",
+      "kind": "struct",
+      "declaration": "struct NavigationBarItem",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationbaritem",
+      "area": "SwiftUI/Toolbars",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NavigationBarItem:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NavigationBarItem : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationbaritem",
+      "area": "SwiftUI/Toolbars"
+    },
+    {
+      "name": "NavigationBarItem.TitleDisplayMode",
+      "kind": "enum",
+      "declaration": "enum TitleDisplayMode",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationbaritem/titledisplaymode",
+      "area": "SwiftUI/Toolbars",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NavigationBarItem.TitleDisplayMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NavigationBarItem.TitleDisplayMode : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationbaritem/titledisplaymode",
+      "area": "SwiftUI/Toolbars"
+    },
+    {
+      "name": "NavigationBarItem.TitleDisplayMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NavigationBarItem.TitleDisplayMode : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationbaritem/titledisplaymode",
+      "area": "SwiftUI/Toolbars"
+    },
+    {
+      "name": "NavigationBarItem.TitleDisplayMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NavigationBarItem.TitleDisplayMode : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationbaritem/titledisplaymode",
+      "area": "SwiftUI/Toolbars"
+    },
+    {
+      "name": "NavigationBarItem.TitleDisplayMode.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationbaritem/titledisplaymode/automatic",
+      "area": "SwiftUI/Toolbars"
+    },
+    {
+      "name": "NavigationBarItem.TitleDisplayMode.inline",
+      "kind": "case",
+      "declaration": "case inline",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationbaritem/titledisplaymode/inline",
+      "area": "SwiftUI/Toolbars"
+    },
+    {
+      "name": "NavigationBarItem.TitleDisplayMode.large",
+      "kind": "case",
+      "declaration": "case large",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationbaritem/titledisplaymode/large",
+      "area": "SwiftUI/Toolbars"
+    },
+    {
+      "name": "View.toolbar(content:)",
+      "kind": "method",
+      "declaration": "nonisolated func toolbar<Content>(@ViewBuilder content: () -> Content) -> some View where Content : View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/toolbar(content:)-7vdkx",
+      "area": "SwiftUI/View"
+    },
+    {
+      "name": "View.toolbar(_:for:)",
+      "kind": "method",
+      "declaration": "nonisolated func toolbar(_ visibility: Visibility, for bars: ToolbarPlacement...) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/swiftui/view/toolbar(_:for:)",
+      "area": "SwiftUI/View",
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "watchOS": "27.3"
+      }
+    },
+    {
+      "name": "View.toolbarBackground(_:for:)",
+      "kind": "method",
+      "declaration": "nonisolated func toolbarBackground<S>(_ style: S, for bars: ToolbarPlacement...) -> some View where S : ShapeStyle",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/toolbarbackground(_:for:)",
+      "area": "SwiftUI/View"
+    },
+    {
+      "name": "View.toolbarBackground(_:for:)",
+      "kind": "method",
+      "declaration": "nonisolated func toolbarBackground(_ visibility: Visibility, for bars: ToolbarPlacement...) -> some View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/swiftui/view/toolbarbackground(_:for:)-7lv0f",
+      "area": "SwiftUI/View",
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "watchOS": "27.3"
+      }
+    },
+    {
+      "name": "View.navigationBarTitleDisplayMode(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func navigationBarTitleDisplayMode(_ displayMode: NavigationBarItem.TitleDisplayMode) -> some View",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/navigationbartitledisplaymode(_:)",
+      "area": "SwiftUI/View"
     }
   ]
 }
