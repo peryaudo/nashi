@@ -28,6 +28,9 @@ directory below `Tests/` whose components hold ASCII letters, digits, `_` and
 | `app-launch` | `harness/oracle-request --kind app-launch --app-source <source>/src` | `<source>/recorded-launch.json` |
 | `app-launch`, `<source>` without `src/` | `harness/oracle-request --kind app-launch --app-source <source>` | `<source>.recorded-launch.json` |
 
+On a branch that changes `harness/oracle-daemon`, an `app-scenario` request
+adds `--checkout-daemon`, so that the item's own daemon answers it.
+
 `app-scenario` needs the directory the scenario runner reads: `scenario.json`,
 `src/` and `fixtures/` (oracle/README.md, "App scenario"). `steps` is the
 number of the scenario's steps to run, from 1 to 30; 1 gives the tree at

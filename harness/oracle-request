@@ -23,6 +23,14 @@ run of many probes takes
 longer than the 600 seconds an agent's foreground command gets: start it detached, as
 harness/flows/area.py does in its oracle step.
 
+An app-scenario takes an app that an XcodeGen project.yml describes: the daemon writes its Xcode
+project here (harness/xcodegen_project.py). An app of apps/ that has no scenario yet records its
+launch. For the private app fizzlemo-ios, with its clone in apps/fizzlemo-ios/src:
+  tools/clone-apps fizzlemo-ios
+  harness/oracle-request --kind app-scenario --app fizzlemo-ios --screenshots
+The recording, the generated project, the list of files left out and the logs are then in
+apps/fizzlemo-ios/private/, which git ignores, and the picture is in the bucket (PROMPT.md §7.8).
+
 The app-tree landing judge uses --checkout-daemon to verify the requesting checkout's handler
 under the shared oracle lock before that handler has landed on main (oracle/README.md, "App tree").
 

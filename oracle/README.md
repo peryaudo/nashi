@@ -427,9 +427,45 @@ numbered stand-ins, equal ones alike, and logs as their line counts. Build
 output, the app's output and every other diagnostic go to
 `private/replay.log`, which each replay writes anew.
 
+### XcodeGen descriptions
+
+The `project` of a scenario may be `project.yml`. The daemon then has
+`harness/xcodegen_project.py` read the description in `src/` with `nashi`'s
+reader (`docs/spec/nashi/XcodeGenProject.md`) and sends beside the sources
+`NashiGenerated.xcodeproj` with one configuration, `Debug`, holding the
+description's debug settings (its `.xcconfig` files among them) and the
+application target with its local packages, and the Info.plist and
+entitlements files the description generates. Nothing of it is made on the
+Mac and XcodeGen runs nowhere. A source path or configuration file that the
+description names and `src/` lacks is left out; the report lists them in
+`missing_files`. Missing files do not end the recording; a missing local
+package, a path outside `src/` or a description the reader refuses does.
+
+An app of `apps/` without a scenario records one step, its launch:
+`harness/oracle-request --kind app-scenario --app <name> [--screenshots]`.
+The project is the `project.yml` or single `.xcodeproj` at the root of `src/`
+and the target its one iOS application target. After a success the daemon
+writes the scenario it used to `scenario.json` (with an empty `fixtures/`) in
+the worktree that asked, where no file of that name was.
+
+For the private app:
+
+```
+tools/clone-apps fizzlemo-ios
+harness/oracle-request --kind app-scenario --app fizzlemo-ios --screenshots
+```
+
+A private app also keeps `private/xcodegen/` (the generated files),
+`private/missing-files.txt` (one path a line) and `private/xcodegen.log` (the
+reader's warnings); each job removes what an earlier one left of them. The
+printed result holds only the number of files left out and the path of the
+list.
+
 A scenario, `apps/<name>/scenario.json` unless the app is private, is an object with integer
-`version: 1`, the Xcode project filename (`project`), its application
-target name (`target`), and two arrays:
+`version: 1`, the project (`project`, an Xcode project filename or
+`project.yml`), its application target name (`target`), optionally
+`arguments`, a list of at most 64 nonempty strings that are added to the
+launch arguments, and two arrays:
 
 - `fixtures` entries have a unique pair of HTTP `method` and absolute
   `url`, a regular `file` directly under `fixtures/`, and a

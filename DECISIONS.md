@@ -1849,3 +1849,11 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 
 - Purpose: give a search of `Sources/Security` the order the simulator records, which is that of the SHA-1 of the account and service (`apple-oss-distributions/Security`, `keychain/securityd/SecItemSchema.c`), with a library and no hash of our own (PROMPT.md §2.2 item 2).
 - Decision: `dlopen("libcrypto.so.3")` and its `SHA1`, a one-call interface of OpenSSL 3 (Apache-2.0, already listed for libcurl). A system without it ends the process with a message that names it. Rejected: a system library target, since the item may not change `Package.swift`; CryptoKit's `Insecure.SHA1`, which the module does not declare yet.
+
+## ADR-0326 — The oracle's Xcode project of an XcodeGen description is written here from nashi's reading of it
+
+- Purpose: record the launch of an app that only a `project.yml` describes (item `harness/xcodegen-launch`; ADR-0313 (5)). Source: XcodeGen's published project specification; XcodeGen cannot be installed on the oracle (PROMPT.md §2.4.2).
+- Decision (1): `harness/xcodegen_project.py` writes an `.xcodeproj` with one configuration and the one application target from the plan of `nashi`'s reader, and the oracle daemon adds it to what it sends. Rejected: running XcodeGen on the oracle or vendoring it here (a second reader of the description, which could disagree with the one the target is built from).
+- Decision (2): the generator runs with an empty environment, since `${NAME}` in a description would otherwise copy the daemon's credentials into what is sent.
+- Decision (3): an app of `apps/` without a scenario records its launch, and the daemon keeps the scenario it used beside the recording. A missing source path or configuration file is left out and listed; `nashi build` still refuses it.
+- Decision (4): on a branch that changes the daemon, the flow's app recording asks with `--checkout-daemon`, since the root's daemon has not yet received the change.

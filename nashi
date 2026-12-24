@@ -664,9 +664,12 @@ class XcodeGenProject:
                    "findCarthageFrameworks", "localPackagesGroup", "fileTypes", "useBaseInternationalization",
                    "schemePathPrefix", "defaultSourceDirectoryType")
 
-    def __init__(self, path):
+    def __init__(self, path, missing=None):
+        """With a list as `missing`, a source path or configuration file that the description names
+        and the directory lacks is left out and added to it, and does not stop the reading."""
         self.path = path
         self.root = path.parent
+        self.missing = missing
         spec = self.load(path, ())
         check_keys(spec, "the project", self.PROJECT_KEYS, ("aggregateTargets",))
         self.name = as_string(spec.get("name"), "name")
@@ -774,10 +777,20 @@ class XcodeGenProject:
             return []
         path = self.root / as_string(files[configuration], f"{where} configFiles")
         if not os.path.lexists(path):
+            if self.leave_out(path):
+                return []
             if "missingConfigFiles" in self.disabled:
                 return []
             raise ValueError(f"missing configuration file {path}")
         return parse_xcconfig(path)
+
+    def leave_out(self, path):
+        if self.missing is None:
+            return False
+        name = os.path.relpath(path, self.root)
+        if name not in self.missing:
+            self.missing.append(name)
+        return True
 
     def packages(self):
         result = {}
@@ -882,7 +895,7 @@ class XcodeGenProject:
                 continue
             path = Path(os.path.normpath(self.root / relative))
             if not os.path.lexists(path):
-                if entry.get("optional"):
+                if self.leave_out(path) or entry.get("optional"):
                     continue
                 raise ValueError(f"missing source path {path}")
             infer = entry.get("inferDestinationFiltersByPath") and "destinationFilters" not in entry

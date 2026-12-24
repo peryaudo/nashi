@@ -78,13 +78,214 @@ def private_app_of(root, name="own", marked=True):
     return app, report
 
 
+DEMO = ROOT / "Tests/XcodeGenLaunchApp"
+
+
+def described_app(root, name="own", *, private=True):
+    """apps/<name> below `root`, described by the XcodeGen description of the item's own app."""
+    app = root / "apps" / name
+    shutil.copytree(DEMO / "src", app / "src")
+    entry = {"index": 1, "name": name, **({"private": True} if private else {})}
+    (root / "apps/PINS.json").write_text(json.dumps({"schema": 1, "apps": [entry]}))
+    return app
+
+
+class DescribedAppTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+
+    def read(self, source, *extra):
+        out = self.root / "out"
+        shutil.rmtree(out, ignore_errors=True)
+        done = subprocess.run([sys.executable, "-B", str(ROOT / "harness/xcodegen_project.py"), "--source",
+                               str(source), "--out", str(out), *extra], capture_output=True, text=True,
+                              timeout=HANG_LIMIT, env={"PATH": os.environ["PATH"], "DEMO_HOME": "kept"})
+        return done, out
+
+    def test_the_project_holds_sources_settings_the_local_package_and_the_generated_plist(self):
+        done, out = self.read(DEMO / "src")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        report = json.loads(done.stdout)
+        self.assertEqual(report, {"project": "project.yml", "target": "LaunchDemo", "missing": ["Art/Built"],
+                                  "files": ["Generated/Info.plist", "NashiGenerated.xcodeproj/project.pbxproj"]})
+        plist = plistlib.loads((out / "Generated/Info.plist").read_bytes())
+        self.assertEqual((plist["DemoMotto"], plist["UILaunchScreen"], plist["CFBundleExecutable"]),
+                         ("$(DEMO_MOTTO)", {}, "$(EXECUTABLE_NAME)"))
+        objects = plistlib.loads((out / "NashiGenerated.xcodeproj/project.pbxproj").read_bytes())["objects"]
+        def of(isa):
+            return [value for value in objects.values() if value["isa"] == isa]
+        self.assertEqual([r["relativePath"] for r in of("XCLocalSwiftPackageReference")], ["LocalKit"])
+        self.assertEqual([p["productName"] for p in of("XCSwiftPackageProductDependency")], ["LocalKit"])
+        self.assertEqual([r["path"] for r in of("PBXFileReference") if "path" in r and r.get("sourceTree") == "SOURCE_ROOT"],
+                         ["Sources/main.swift"])
+        [target] = of("PBXNativeTarget")
+        [configuration] = [objects[key] for key in objects[target["buildConfigurationList"]]["buildConfigurations"]]
+        settings = configuration["buildSettings"]
+        self.assertEqual((configuration["name"], settings["DEMO_MOTTO"], settings["INFOPLIST_FILE"],
+                          settings["SDKROOT"], settings["PRODUCT_BUNDLE_IDENTIFIER"]),
+                         ("Debug", "from the settings file", "Generated/Info.plist", "iphoneos",
+                          "org.nashi.LaunchDemo"))
+
+    def test_an_environment_variable_of_the_daemon_is_not_read_into_the_project(self):
+        daemon = load("environment_daemon", ROOT / "harness/oracle-daemon")
+        app = described_app(self.root)
+        text = (app / "src/project.yml").read_text().replace("UILaunchScreen: {}",
+                                                             "UILaunchScreen: {}\n        Secret: ${NASHI_TEST_SECRET}")
+        (app / "src/project.yml").write_text(text)
+        out = self.root / "out"
+        out.mkdir()
+        with patch.dict(os.environ, {"NASHI_TEST_SECRET": "credential"}):
+            daemon.read_project(app_scenario.run, str(app / "src"), str(out), None, None)
+        self.assertEqual(plistlib.loads((out / "Generated/Info.plist").read_bytes())["Secret"], "${NASHI_TEST_SECRET}")
+
+    def test_what_cannot_be_sent_to_the_oracle_is_refused(self):
+        original = (DEMO / "src/project.yml").read_text()
+        for name, change, said in (("outside", ("- Sources", "- ../elsewhere"), "outside the source directory"),
+                                   ("package", ("path: LocalKit", "path: Nowhere"), "has no Package.swift")):
+            with self.subTest(name):
+                source = self.root / name / "src"
+                shutil.copytree(DEMO / "src", source)
+                (source.parent / "elsewhere").mkdir()
+                (source.parent / "elsewhere/a.swift").write_text("")
+                (source / "project.yml").write_text(original.replace(*change))
+                done, out = self.read(source)
+                self.assertEqual(done.returncode, 1, done.stdout)
+                self.assertIn(said, done.stderr)
+                self.assertFalse(out.exists())
+        source = self.root / "taken"
+        shutil.copytree(DEMO / "src", source)
+        (source / "NashiGenerated.xcodeproj").mkdir()
+        done, _ = self.read(source)
+        self.assertIn("holds no project.yml and no single .xcodeproj" if done.returncode == 0 else "NashiGenerated",
+                      done.stderr)
+        self.assertEqual(done.returncode, 1)
+
+    def record(self, daemon, job, *, status=0, screenshot=None):
+        """One job against a stand-in Mac, which reports what it was sent."""
+        sent = {}
+
+        def snapshot(run, worktree, archive_path, synced):
+            digests = {"oracle/ORACLE_ENV.json": "env"}
+            with tarfile.open(archive_path, "w") as archive:
+                for relative in synced:
+                    path = self.root / relative
+                    for found in ([path] if path.is_file() else sorted(path.rglob("*"))):
+                        if found.is_file():
+                            name = found.relative_to(self.root).as_posix()
+                            archive.add(found, arcname=name)
+                            digests[name] = app_scenario.run.sha256(found.read_bytes())
+            return digests
+
+        def remote(script, timeout=600, stdin=None, stdout=None, timeout_fails=False):
+            if stdin is not None:
+                with tarfile.open(fileobj=io.BytesIO(stdin.read())) as archive:
+                    for member in archive.getmembers():
+                        sent[member.name] = archive.extractfile(member).read() if member.isfile() else None
+            if "app-scenario" not in script:
+                return 0, b"", ""
+            sent["command"] = script
+            scenario = next(value for name, value in sent.items() if name.endswith("scenario.json"))
+            step = {"id": "launch", "waitHeldAtFirstReading": True, "tree": snapshot_node("UIWindow", [])}
+            if screenshot:
+                step["screenshot"] = base64.b64encode(screenshot).decode()
+            report = {"result": 1, "exit": status, "ok": status == 0, "schema": app_scenario.run.RESULT_SCHEMA,
+                      "scenario_sha256": app_scenario.run.sha256(scenario), "oracle_env_sha256": "env",
+                      "unmatched_requests": [], "steps": [step]}
+            if status:
+                report["error"] = "the build of LaunchDemo failed"
+            return status, json.dumps(report).encode(), ""
+
+        with patch.object(daemon, "asking_worktree", return_value=str(self.root)), \
+                patch.object(daemon, "snapshot", side_effect=snapshot), patch.object(daemon, "reached"), \
+                patch.object(daemon, "upload") as upload, patch.object(daemon, "remote_raw", side_effect=remote):
+            return daemon.job_app_scenario(dict({"id": "test", "kind": "app-scenario", "probes": []}, **job)), \
+                sent, upload
+
+    def test_a_private_app_without_a_scenario_records_its_launch_into_private(self):
+        daemon = load("launch_daemon", ROOT / "harness/oracle-daemon")
+        app = described_app(self.root)
+        image = b"\x89PNG\r\n\x1a\nbody"
+        result, sent, upload = self.record(daemon, {"app": "own", "screenshots": True}, screenshot=image)
+        self.assertEqual((result["ok"], result.get("missing_files"), result.get("missing_list")),
+                         (True, 1, "apps/own/private/missing-files.txt"), result)
+        for text in ("LaunchDemo", "LocalKit", "Art/Built", "Generated"):
+            self.assertNotIn(text, json.dumps(result))
+        self.assertIn("apps/own/src/NashiGenerated.xcodeproj/project.pbxproj", sent)
+        self.assertTrue(sent["command"].endswith("--app own --screenshots --private"), sent["command"])
+        private = app / "private"
+        scenario = json.loads((private / "scenario.json").read_text())
+        self.assertEqual((scenario["project"], scenario["target"], [s["action"] for s in scenario["steps"]]),
+                         ("project.yml", "LaunchDemo", ["launch"]))
+        self.assertEqual(sent["apps/own/private/scenario.json"], (private / "scenario.json").read_bytes())
+        self.assertEqual((private / "missing-files.txt").read_text(), "Art/Built\n")
+        self.assertTrue((private / "xcodegen/NashiGenerated.xcodeproj/project.pbxproj").is_file())
+        recorded = json.loads((private / "recorded-trees.json").read_text())
+        self.assertEqual(upload.call_args.args[:2], (image, recorded["steps"][0]["screenshot"]))
+        self.assertEqual(sorted(path.name for path in app.iterdir()), ["private", "src"])
+        self.assertFalse((app / "src/NashiGenerated.xcodeproj").exists())
+        # A second job takes the scenario that the first one kept.
+        again, sent, _ = self.record(daemon, {"app": "own"})
+        self.assertTrue(again["ok"], again)
+
+    def test_a_private_description_that_cannot_be_read_says_why_only_in_private(self):
+        daemon = load("unreadable_daemon", ROOT / "harness/oracle-daemon")
+        app = described_app(self.root)
+        text = (app / "src/project.yml").read_text().replace("path: LocalKit", "path: SecretKit")
+        (app / "src/project.yml").write_text("moonlitMarch: 1\n" + text)
+        result, sent, _ = self.record(daemon, {"app": "own"})
+        self.assertEqual((result["ok"], result["error"]), (False,
+                         "the scenario of a private app failed; why is in apps/own/private/oracle-error.txt"))
+        self.assertEqual(sent, {})
+        self.assertIn("SecretKit", (app / "private/oracle-error.txt").read_text())
+        self.assertIn("moonlitMarch", (app / "private/xcodegen.log").read_text())
+        self.assertFalse((app / "private/scenario.json").exists())
+
+    def test_a_public_app_without_a_scenario_keeps_it_only_after_a_recording(self):
+        daemon = load("public_daemon", ROOT / "harness/oracle-daemon")
+        app = described_app(self.root, private=False)
+        result, _, _ = self.record(daemon, {"app": "own"}, status=4)
+        self.assertEqual(result["exit"], 4, result)
+        self.assertFalse((app / "scenario.json").exists())
+        result, sent, _ = self.record(daemon, {"app": "own"})
+        self.assertEqual((result["ok"], result["missing_files"]), (True, ["Art/Built"]), result)
+        self.assertEqual(sent["apps/own/scenario.json"], (app / "scenario.json").read_bytes())
+        self.assertTrue((app / "fixtures").is_dir())
+        self.assertFalse((app / "private").exists())
+
+    def test_launch_arguments_are_strings_and_reach_the_mac_and_the_replay(self):
+        manifest, _ = app_scenario.manifest(DEMO)
+        self.assertEqual((manifest["project"], manifest["arguments"]), ("project.yml", ["--demo-evening"]))
+        for invalid in ("-a", [1], [""], ["a\0"], ["a"] * 65):
+            with self.subTest(invalid=invalid):
+                (self.root / "scenario.json").write_text(json.dumps(dict(manifest, arguments=invalid)))
+                with self.assertRaisesRegex(ValueError, "launch arguments"):
+                    app_scenario.manifest(self.root)
+        swift = (ROOT / "oracle/OracleHost/Sources/AppScenario/ScenarioTests.swift").read_text()
+        self.assertIn("+ (manifest.arguments ?? [])", swift)
+        with patch.object(app_scenario.run, "empty_directory"), patch.object(app_scenario.shutil, "copytree"), \
+                patch.object(app_scenario.run, "swiftc", return_value=(0, "")), \
+                patch.object(app_scenario.run, "swift_sources", return_value=[]), \
+                patch.object(app_scenario.run, "public_class_names", return_value=[]), \
+                patch.object(app_scenario, "project_for", side_effect=OSError("stop")) as built, \
+                self.assertRaisesRegex(OSError, "stop"):
+            (self.root / "Tests/Demo").mkdir(parents=True)
+            shutil.copy(DEMO / "scenario.json", self.root / "Tests/Demo")
+            shutil.copytree(DEMO / "fixtures", self.root / "Tests/Demo/fixtures")
+            work = self.root / "work"
+            work.mkdir()
+            app_scenario.execute(self.root, work, None, {}, source_directory="Tests/Demo")
+        self.assertEqual(built.call_args.args[0], work / "src/NashiGenerated.xcodeproj")
+
+
 class PrivateAppTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
 
-    def replay(self, tree, build="exit 0"):
+    def replay(self, tree, build="exit 0", ran=":"):
         """tools/app-scenario on the app "own" below self.root, with a stand-in for nashi."""
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
         (self.root / "actual.json").write_text(json.dumps(tree))
@@ -93,6 +294,7 @@ class PrivateAppTests(unittest.TestCase):
 if [ $1 = build ]; then {build}; fi
 if [ $1 = tree ]; then cat '{self.root / "actual.json"}'; fi
 if [ $1 = run ]; then
+  {ran}
   id={'a' * 32}; mkdir -p .nashi/sessions/$id
   echo "Own: Moonlit March" > .nashi/sessions/$id/output.log
   sleep {HANG_LIMIT} >/dev/null 2>&1 & echo $! > .nashi/sessions/$id/pid
@@ -133,6 +335,17 @@ fi
         log = (app / "private/replay.log").read_text()
         for secret in ("Moonlit March", "Bedtime Waltz"):
             self.assertIn(secret, log)
+
+    def test_the_launch_arguments_of_a_scenario_are_replayed(self):
+        app, report = private_app_of(self.root, marked=False)
+        data = (app / "scenario.json").read_bytes()
+        changed = json.dumps(dict(json.loads(data), arguments=["--demo", "two words"])).encode()
+        (app / "scenario.json").write_bytes(changed)
+        report["scenario_sha256"] = app_scenario.run.sha256(changed)
+        (app / "recorded-trees.json").write_text(json.dumps(report))
+        said = self.root / "arguments"
+        self.replay(report["steps"][0]["tree"], ran=f"printf '%s\\n' \"$@\" > '{said}'")
+        self.assertIn("--arg=--demo\n--arg=two words\n", said.read_text())
 
     def test_a_private_build_failure_keeps_its_diagnostics_in_private(self):
         app, report = private_app_of(self.root)

@@ -139,6 +139,16 @@ def current(output, key):
     return said.decode(errors="replace").strip() == key
 
 
+def changes_daemon():
+    """Whether this branch changes the oracle daemon, so that the root's one cannot answer for it."""
+    done = subprocess.run(["git", "diff", "--quiet", "refs/heads/main...HEAD", "--", "harness/oracle-daemon"],
+                          capture_output=True)
+    if done.returncode not in (0, 1):
+        raise Failed(f"git diff failed (exit {done.returncode}): "
+                     + done.stderr.decode(errors="replace").strip()[-1000:])
+    return done.returncode == 1
+
+
 def ask(arguments, kind):
     """The daemon's response bytes, or Invalid with its refusal; None if the oracle did not answer."""
     done = subprocess.run(["harness/oracle-request", *arguments], capture_output=True)
@@ -220,12 +230,13 @@ def record(milestone, item):
         raise Invalid("commit these before the flow records the app: " + ", ".join(dirty[:10]))
     if not git("ls-files", "--", path) or not git("ls-files", "--", source):
         raise Invalid(f"{path} and the files of {source} must be committed")
+    checkout = ["--checkout-daemon"] if changes_daemon() else []
     recorded = []
     for entry, arguments, output in wanted:
         key = input_key(source, entry, outputs)
         if current(output, key):
             continue
-        data = ask(arguments, entry["kind"])
+        data = ask(arguments + (checkout if entry["kind"] == "app-scenario" else []), entry["kind"])
         if data is None:
             return dict(status="waiting", paths=recorded)
         commit(milestone, output, data, key)

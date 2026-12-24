@@ -34,6 +34,7 @@ final class ScenarioTests: XCTestCase {
     struct Manifest: Decodable {
         let steps: [Step]
         let logPrefix: String?
+        let arguments: [String]?
     }
 
     @MainActor
@@ -95,6 +96,7 @@ final class ScenarioTests: XCTestCase {
         let language = locale.split(whereSeparator: { $0 == "_" || $0 == "-" }).first ?? "en"
         app.launchEnvironment["TZ"] = try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_TZ"])
         app.launchArguments = ["-AppleLocale", locale, "-AppleLanguages", "(\(language))"]
+            + (manifest.arguments ?? [])
         let actionDiagnostic = directory.appendingPathComponent("action-point.txt")
         var serial = 0
         var previous: SnapshotNode.Structure?

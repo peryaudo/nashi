@@ -72,7 +72,7 @@ BUILD_TOOLS_SILENT_TEST = "python3 harness/tests/test_build_tools_silent.py"
 INPUT_TESTS = ((SIMILARITY_TEST, re.compile(r"(?:Sources|ThirdParty)/")),
                (API_DOCS_MERGE_TEST, re.compile(r"api-docs/")),
                (BUILD_TOOLS_SILENT_TEST, re.compile(r"Sources/ObjCRuntime/build-frameworks$")))
-APP_SCENARIO_PATHS = re.compile(r"(?:harness/tests/(?:test_oracle_app_scenario|minimal_scenario)\.py$|tools/app-scenario$|oracle/OracleHost/(?:app_scenario\.py$|Sources/AppScenario/)|apps/clean-architecture-swiftui/)")
+APP_SCENARIO_PATHS = re.compile(r"(?:harness/tests/(?:test_oracle_app_scenario|minimal_scenario)\.py$|tools/app-scenario$|oracle/OracleHost/(?:app_scenario\.py$|Sources/AppScenario/)|harness/xcodegen_project\.py$|apps/clean-architecture-swiftui/)")
 APP_LAUNCH_LIVE = "python3 harness/tests/test_oracle_app_launch.py --live"
 APP_LAUNCH_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/tests/test_oracle_app_launch\.py$|tools/app-launch-log$|oracle/OracleHost/(?:app_launch\.py$|run\.py$))")
 APP_TREE_LIVE = "python3 harness/tests/test_oracle_app_tree.py --live"

@@ -1,0 +1,2 @@
+{"version": 1, "project": "project.yml", "target": "LaunchDemo", "arguments": ["--demo-evening"], "fixtures": [],
+ "steps": [{"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [], "changed": false}}}]}

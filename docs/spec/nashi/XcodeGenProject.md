@@ -58,6 +58,11 @@ keeps its written text. A repeated key stops the build.
   as a map or list; each action's `config` defaulted to the debug configuration (`run`, `test`,
   `analyze`) or release (`profile`, `archive`). `nashi build` runs no scheme.
 
+For the oracle's recording, `harness/xcodegen_project.py` writes an Xcode project from the same
+reading (ADR-0326, `oracle/README.md`, "XcodeGen descriptions"). There, unlike in `nashi build`,
+a source path or configuration file that the description names and the directory lacks is left
+out and listed.
+
 ## Unknown and unsupported keys
 
 A key the specification does not document is ignored with a warning, as XcodeGen ignores it;

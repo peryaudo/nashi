@@ -357,6 +357,7 @@ def replay(app, limit, *, nashi=ROOT / "nashi", private=None):
     language = next((part for part in re.split("[_-]", locale) if part), "en")
     launch_args = ["--arg=-AppleLocale", f"--arg={locale}",
                    "--arg=-AppleLanguages", f"--arg=({language})"]
+    launch_args += [f"--arg={argument}" for argument in manifest.get("arguments", [])]
     with tempfile.TemporaryDirectory(prefix="nashi-scenario-") as scratch:
         def command(*args):
             env = run_environment(pin) if args[0] == "run" else None

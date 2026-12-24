@@ -119,6 +119,18 @@ class Script(unittest.TestCase):
         self.assertEqual(self.record()["status"], "recorded")
         self.assertEqual(len(self.jobs()), 4)
 
+    def test_a_branch_that_changes_the_daemon_has_its_scenario_answered_by_it(self):
+        daemon = self.wt / "harness/oracle-daemon"
+        daemon.write_text("""#!/usr/bin/env python3
+import json, sys
+job = json.load(sys.stdin)
+print(json.dumps({"result": 1, "id": job["id"], "kind": job["kind"], "ok": True, "exit": 0, "by": "checkout"}))
+""")
+        self.commit()
+        self.assertEqual(self.record()["status"], "recorded")
+        self.assertIn('"by": "checkout"', self.git(self.wt, "show", "HEAD:Tests/DemoApp/recorded-trees.json"))
+        self.assertEqual([job["kind"] for job in self.jobs()], ["app-launch"])
+
     def test_a_launch_without_src_is_recorded_beside_the_source(self):
         self.write("Tests/LaunchApp/main.swift", "// app\n")
         self.write(REQUEST, json.dumps({"version": 1, "source": "Tests/LaunchApp",

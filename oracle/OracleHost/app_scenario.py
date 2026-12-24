@@ -18,6 +18,10 @@ import run
 
 # Of the scenario's own, so that its data is apart from the other oracle apps'.
 BUNDLE_ID = "dev.nashi.OracleScenario"
+# A scenario names an XcodeGen description by its file name. The daemon then sends the project that
+# harness/xcodegen_project.py writes for it under this name (oracle/README.md).
+DESCRIPTION = "project.yml"
+GENERATED_PROJECT = "NashiGenerated.xcodeproj"
 
 
 def manifest(directory):
@@ -63,12 +67,16 @@ def manifest(directory):
                 and all(type(i) is int and 0 <= i < len(doc["fixtures"]) for i in fixtures)
                 and len(set(fixtures)) == len(fixtures)
                 and ("match" not in value or selectors(value["match"])))
-    require(isinstance(doc, dict) and {"version", "project", "target", "fixtures", "steps"} <= set(doc) <= {"version", "project", "target", "fixtures", "steps", "logPrefix"}
+    require(isinstance(doc, dict) and {"version", "project", "target", "fixtures", "steps"} <= set(doc) <= {"version", "project", "target", "fixtures", "steps", "logPrefix", "arguments"}
             and type(doc.get("version")) is int and doc["version"] == 1, "version or fields")
     require("logPrefix" not in doc or (isinstance(doc["logPrefix"], str) and bool(doc["logPrefix"])
             and "\n" not in doc["logPrefix"] and "\r" not in doc["logPrefix"]), "log prefix")
-    require(isinstance(doc.get("project"), str) and doc["project"].endswith(".xcodeproj")
-            and name(doc["project"][:-10]) and name(doc.get("target")), "project or target")
+    require(isinstance(doc.get("project"), str) and (doc["project"] == DESCRIPTION
+            or doc["project"].endswith(".xcodeproj") and name(doc["project"][:-10]))
+            and name(doc.get("target")), "project or target")
+    arguments = doc.get("arguments", [])
+    require(isinstance(arguments, list) and len(arguments) <= 64
+            and all(isinstance(a, str) and a and "\0" not in a for a in arguments), "launch arguments")
     require(isinstance(doc.get("fixtures"), list) and len(doc["fixtures"]) <= 1024, "fixtures")
     seen = set()
     for fixture in doc["fixtures"]:
@@ -390,7 +398,7 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
                                run.swift_sources(str(root / "conformance/ProbeKit/Sources"), "ProbeKit"))
     if status != 0:
         raise run.Stop(run.EXIT_FAILED, "ProbeKit did not build:\n" + run.shorten(output))
-    project = source / doc["project"]
+    project = source / (GENERATED_PROJECT if doc["project"] == DESCRIPTION else doc["project"])
     project_for(project, doc["target"], root / "oracle/OracleHost/Sources/AppScenario", kit, exchange, pin)
     udid = run.prepare_simulator(pin)
     # Data an earlier run left would keep the app from asking for its fixtures.

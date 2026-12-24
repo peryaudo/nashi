@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+# A small app of the item harness/xcodegen-launch. Art/Built is not in the repository: it stands for
+# files that a tool of an app makes, which a recording leaves out and lists.
+name: LaunchDemo
+options:
+  bundleIdPrefix: org.nashi
+configFiles:
+  Debug: Config/Demo.xcconfig
+targets:
+  LaunchDemo:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - Sources
+      - path: Art/Built
+        type: folder
+    info:
+      path: Generated/Info.plist
+      properties:
+        UILaunchScreen: {}
+        DemoMotto: $(DEMO_MOTTO)
+    dependencies:
+      - package: LocalKit
+packages:
+  LocalKit:
+    path: LocalKit
