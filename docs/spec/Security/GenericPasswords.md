@@ -221,8 +221,8 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
 - Q14 `malformed_missing_class`, `malformed_unknown_class_or_key`, `malformed_value_types`,
   `malformed_limit_or_return_value`: no class -50; a string that is no class -25306; a key that is no key -50, in an
   update's second dictionary -25303; data that is no data -50. Account and service may be numbers or data (D2 says
-  strings), and data matches a string of the same bytes. A limit of 0 finds nothing (-25300), a negative one all, another
-  string -50; a delete with limit 0 -50; a return key that is a string -50.
+  strings), and data matches a string of the same bytes. A limit of 0 finds nothing (-25300), -1 all (other negative numbers:
+  see "Not probed"), another string -50; a delete with limit 0 -50; a return key that is a string -50.
 - Q15 `return_keys_as_numbers`: a number is no return key: 1, 0 and 2 give -50.
 - Q16 `search_result_casts`: the three casts work.
 - Q17 `return_attributes_only`: `sha1` has 20 bytes, differs between items with equal data, and changes with an update
@@ -253,6 +253,8 @@ Recorded by the host variant of "Notes for the probes". The probe names are thos
 
 Each choice below holds until the named inputs are recorded.
 
+- A negative limit other than -1: taken as -1, which is not verified. `match_all_with_data` asks -2 and -5 over
+  several items (the `negative_two` and `negative_five` records); the oracle has not answered them yet.
 - Persistence and separation of apps (D14) are held by a test on the target; a probe runs in one process.
 - Locked devices and passcodes.
 - The statuses of other numbers: an infinite or fractional limit or account gives -26275 as 1.5 does; a whole number

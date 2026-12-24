@@ -114,7 +114,11 @@ func probe_Security_GenericPasswords_match_all_with_data(_ r: Recorder) {
         ("data_ref", [retData, kSecReturnRef as String]),
         ("data_persistent", [retData, kSecReturnPersistentRef as String]),
     ]
-    let limits: [(String, Any)] = [("all", kSecMatchLimitAll), ("negative", -1), ("two", 2)]
+    // -2 and -5 are asked beside -1: a negative number need not stand for all.
+    let limits: [(String, Any)] = [
+        ("all", kSecMatchLimitAll), ("negative", -1), ("two", 2),
+        ("negative_two", -2), ("negative_five", -5),
+    ]
     for (order, accounts) in orders {
         let u = "probe.match_all_with_data." + order
         wipe([u])
