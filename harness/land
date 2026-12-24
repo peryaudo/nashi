@@ -601,8 +601,8 @@ def main():
         write_passed(wt, dict(tip=tip, built=built, head=tip, stopped=False, elsewhere=False, pending=False,
                               broken=False))
 
-    # The check built the tip it passed.
-    built_tip = git(wt, "rev-parse", "HEAD").stdout.strip()
+    # The check built the tip it passed; a kept one built the tip it judged then, not this one.
+    built_tip = kept["tip"] if kept else head_of(wt)
     item_builds = any(BUILD_READS.match(path) for path in changed)
     line = None
     deadline = None

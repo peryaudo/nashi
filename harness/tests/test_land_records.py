@@ -144,6 +144,30 @@ class LandRecordsTests(unittest.TestCase):
         self.resolve(self.both(RECORDS))
         self.assert_kept()
         self.assertEqual(self.builds(), ["Demo_First"])
+        self.assertEqual(self.recorded(), [self.head()])
+
+    def recorded(self):
+        path = self.root / "harness/state/built-main.json"
+        return json.loads(path.read_text())["commits"] if path.exists() else []
+
+    def head(self):
+        return self.git("rev-parse", "main").strip()
+
+    def test_a_kept_landing_records_a_main_as_built_only_with_the_build_inputs_it_built(self):
+        for number, brought in enumerate((False, True)):
+            with self.subTest(new_code_on_main=brought):
+                if number:
+                    self.setUp()
+                # The item changes nothing the build reads, so this landing builds nothing.
+                self.start_item({"DECISIONS.md": "item\n"})
+                self.during("check", "First", self.writes("DECISIONS.md", "main\n")
+                            + (self.writes("Sources/other.swift") if brought else ""))
+                self.assertEqual(self.land()["status"], "conflict")
+                self.resolve(self.both(["DECISIONS.md"]))
+                report = self.land()
+                self.assertEqual((report["status"], report["judged"]["way"]), ("merged", "kept"), report)
+                self.assertEqual(self.builds(), [])
+                self.assertEqual(self.recorded(), [] if brought else [self.head()])
 
     def test_a_conflict_in_api_docs_runs_the_whole_check(self):
         path = "api-docs/Demo.json"
