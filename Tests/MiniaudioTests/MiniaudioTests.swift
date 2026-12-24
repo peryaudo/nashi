@@ -43,6 +43,7 @@ final class MixerTests: XCTestCase {
         voice.clip = NashiAudioClip(samples: samples, frames: frames, channels: channels, sample_rate: 8)
         voice.volume = 1
         voice.target_volume = 1
+        voice.speed = 1
         return voice
     }
 
@@ -90,14 +91,14 @@ final class MixerTests: XCTestCase {
         var samples: [Float] = [0.5, 0.25]
         samples.withUnsafeMutableBufferPointer {
             var looped = voice($0.baseAddress!, frames: 2)
-            looped.passes_left = 1
+            looped.last_pass = 1
             looped.delay = 0.125
             let heard = mix(&looped, frames: 6)
             XCTAssertFalse(heard.more)
             XCTAssertEqual(heard.out, [0, 0, 0.5, 0.5, 0.25, 0.25, 0.5, 0.5, 0.25, 0.25, 0, 0])
 
             var endless = voice($0.baseAddress!, frames: 2)
-            endless.passes_left = -1
+            endless.last_pass = -1
             XCTAssertTrue(mix(&endless, frames: 9).more)
 
             var fading = voice($0.baseAddress!, frames: 2)
@@ -118,15 +119,85 @@ final class MixerTests: XCTestCase {
         XCTAssertEqual(nashi_audio_output_open(1), 0)
         var short = NashiAudioVoice()
         short.clip = NashiAudioClip(samples: samples, frames: 800, channels: 1, sample_rate: 8000)
+        short.speed = 1
         var endless = short
-        endless.passes_left = -1
-        nashi_audio_output_set(1, &short)
-        nashi_audio_output_set(2, &endless)
+        endless.last_pass = -1
+        XCTAssertEqual(nashi_audio_output_set(1, &short), 0)
+        XCTAssertEqual(nashi_audio_output_set(2, &endless), 0)
         XCTAssertEqual(nashi_audio_output_is_playing(2), 1)
         for _ in 0..<500 where nashi_audio_output_is_playing(1) == 1 { Thread.sleep(forTimeInterval: 0.01) }
         XCTAssertEqual(nashi_audio_output_is_playing(1), 0)
         XCTAssertEqual(nashi_audio_output_is_playing(2), 1)
         nashi_audio_output_set(2, nil)
         XCTAssertEqual(nashi_audio_output_is_playing(2), 0)
+    }
+}
+
+final class StretchAndUpdateTests: XCTestCase {
+    /// A tone of `cycle` frames a cycle at 8000 Hz.
+    private func tone(frames: Int, cycle: Int) -> [Float] {
+        (0..<frames).map { 0.5 * sin(2 * Float.pi * Float($0) / Float(cycle)) }
+    }
+
+    func testStretchingChangesTheLengthAndKeepsThePitch() {
+        var samples = tone(frames: 8000, cycle: 40)
+        samples.withUnsafeMutableBufferPointer {
+            var clip = NashiAudioClip(samples: $0.baseAddress, frames: 8000, channels: 1, sample_rate: 8000)
+            for speed in [0.5, 2.0] {
+                var out = NashiAudioClip()
+                XCTAssertEqual(nashi_audio_stretch(&clip, speed, &out), 0)
+                let expected = 8000 / speed
+                XCTAssertEqual(Double(out.frames), expected, accuracy: expected * 0.05)
+                if let made = out.samples, out.frames > 2000 {
+                    let middle = (1000..<2000).filter { made[$0 - 1] < 0 && made[$0] >= 0 }.count
+                    // 25 cycles in 1000 frames, as before: half or twice that would be a moved pitch.
+                    XCTAssertEqual(Double(middle), 25, accuracy: 2)
+                } else {
+                    XCTFail("no samples at speed \(speed)")
+                }
+                nashi_audio_clip_free(&out)
+            }
+            var out = NashiAudioClip()
+            for refused in [0.01, 30, Double.nan] {
+                XCTAssertEqual(nashi_audio_stretch(&clip, refused, &out), -1)
+                XCTAssertNil(out.samples)
+            }
+        }
+    }
+
+    func testAVoiceAtSpeedZeroIsSilentAndStaysWhereItIs() {
+        var samples: [Float] = [0.5, 0.25]
+        samples.withUnsafeMutableBufferPointer {
+            var voice = NashiAudioVoice()
+            voice.clip = NashiAudioClip(samples: $0.baseAddress, frames: 2, channels: 1, sample_rate: 8)
+            voice.target_volume = 1
+            var out = [Float](repeating: 0, count: 8)
+            let more = out.withUnsafeMutableBufferPointer { nashi_audio_mix(&voice, $0.baseAddress, 4, 8) }
+            XCTAssertEqual(more, 1)
+            XCTAssertEqual(out, [Float](repeating: 0, count: 8))
+            XCTAssertEqual(voice.position, 0)
+        }
+    }
+
+    func testAChangeKeepsTheDevicesPositionAndANewStartDoesNot() {
+        // A voice that waits an hour does not move, so what the device holds can be told apart.
+        let samples = UnsafeMutablePointer<Float>.allocate(capacity: 800)
+        samples.initialize(repeating: 0, count: 800)
+        defer { samples.deallocate() }
+        XCTAssertEqual(nashi_audio_output_open(1), 0)
+        var voice = NashiAudioVoice()
+        voice.clip = NashiAudioClip(samples: samples, frames: 800, channels: 1, sample_rate: 8000)
+        voice.speed = 1
+        voice.delay = 3600
+        voice.start = 1
+        XCTAssertEqual(nashi_audio_output_set(3, &voice), 0)
+        // Past the end with no later pass: taken as it stands, it would read as ended.
+        voice.position = 800
+        XCTAssertEqual(nashi_audio_output_set(3, &voice), 0)
+        XCTAssertEqual(nashi_audio_output_is_playing(3), 1)
+        voice.start = 2
+        XCTAssertEqual(nashi_audio_output_set(3, &voice), 0)
+        XCTAssertEqual(nashi_audio_output_is_playing(3), 0)
+        nashi_audio_output_set(3, nil)
     }
 }

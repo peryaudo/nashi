@@ -174,11 +174,15 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
 - A sound device is opened only under `nashi run --audio device` (`NASHI_AUDIO=device` in the app), PulseAudio or
   ALSA; without either the player traps. The decoded samples are mixed with volume, pan, fades and loops. Without
   the option nothing is opened and the public state is the same.
+- The device keeps its own place in the sound: only a start and a seek move it. A natural end lets it finish what it
+  has; `pause()` and `stop()` take the sound off.
 - The mixer is `nashi_audio_mix` of `Sources/ObjCRuntime/AudioBackend/shim.h`, tested on samples in memory
-  (`Tests/MiniaudioTests`).
+  (`Tests/MiniaudioTests`); `Tests/NashiBuildTests/test_audio.py` reads what an app's player puts on an ALSA device.
 - Decoding is miniaudio's: MP3 and WAV. Other formats (AAC among them) and compressed WAV trap by name.
 - On a device, pan lowers the other side linearly and volume and pan are held to their ranges; a NaN volume is
-  silence, a NaN pan the center. A rate other than 1 traps there, since resampling would change the pitch (D9).
+  silence, a NaN pan the center. A rate that takes effect keeps the pitch (D9), by libsonic (ADR-0323); at 0 and
+  below nothing is heard. A speed above 20 or between 0 and 0.05, or a changed one of samples outside
+  1000...500000 Hz, traps there.
 - The meter's average is the largest magnitude of the last 0.2 s and its peak that of the last second, two windows
   within the bounds of O20.
 - Traps, none of them a recorded end of a process: `currentTime` set to NaN; a rate that is not finite, taking effect;

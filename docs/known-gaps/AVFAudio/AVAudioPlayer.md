@@ -14,7 +14,9 @@
 - The error domain and codes of a failed creation have no documentation page; they are specified from oracle
   records alone.
 - Interruption callbacks are deprecated and never come: a run has no interruption source.
-- On a sound device (`--audio device`) a rate other than 1 and more than two channels trap: no pitch-keeping time
-  stretch is chosen. The device path is tested on miniaudio's silent backend only; nothing checks what is heard.
+- On a sound device (`--audio device`) more than two channels trap, and so does a rate above 20 or between 0 and
+  0.05, or a changed rate of samples outside 1000...500000 Hz. A change of rate makes the whole sound anew on the
+  caller's thread, which a long file feels. The device path is tested against ALSA's file and null devices only;
+  nobody has listened to it.
 - A decoding error during playback cannot happen, since the whole file is decoded at creation:
   `audioPlayerDecodeErrorDidOccur` is never called.

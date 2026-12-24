@@ -47,6 +47,10 @@ its own, beside Nashi's Apache-2.0 code:
   Unlicense (ThirdParty/miniaudio/LICENSE). Tag 0.11.26, commit
   877ea4a7c2601c7b0f2a44e83dfac42e6470fea6, of
   https://github.com/mackron/miniaudio, unmodified.
+  Sonic (ThirdParty/sonic/), Copyright 2010 Bill Cox. Apache License 2.0
+  (ThirdParty/sonic/LICENSE). Commit
+  b93885dcb70aae50c6f76b0fe4e0868f029a077e of
+  https://github.com/waywardgeek/sonic, sonic.c and sonic.h unmodified.
   libpsl 0.21.5 (ThirdParty/libpsl/), Copyright 2014-2024 Tim Rühsen.
   MIT (ThirdParty/libpsl/LICENSE). The DAFSA lookup and generator retain
   their Chromium Authors copyrights and BSD-3-Clause license

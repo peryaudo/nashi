@@ -1833,3 +1833,10 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Decision (2): only the areas of `KEYCHAIN_AREAS` in `oracle/OracleHost/run.py` get the host variant, and only their cache keys name it, so every other recorded answer stays valid.
 - Observed: in the Xcode build of `Tests/KeychainApp`, `SecItemAdd`, `SecItemCopyMatching` and `SecItemDelete` gave 0 (`Tests/KeychainApp.recorded-launch.json`).
 - Not verified: the `swiftc` build that the host variant uses. The live app-tree judge records it in the probe host, through a `host-probe` job (`oracle/README.md`); a status other than 0 there replaces this decision. The app-recording step knows no such kind, and it runs from main, so a recording of it cannot be committed by this item.
+
+## ADR-0323 — A changed rate is heard through the vendored libsonic
+
+- Purpose: let `nashi run --audio device` play a player whose rate takes effect (item `AVFAudio/AVAudioPlayer`), which Apple documents to keep the pitch.
+- Situation: miniaudio resamples, which moves the pitch.
+- Decision: vendor `sonic.c` and `sonic.h` of https://github.com/waywardgeek/sonic (Apache-2.0) at a pinned commit, since the last tag is far behind. By PROMPT.md §2.2 item 6: widely used for speech speed (Android and espeak-ng ship it), maintained, plain C for x86_64 and arm64, no network. `nashi_audio_stretch` makes the whole clip at the new speed; the mixer reads it. Rejected: SoundTouch (LGPL as a part the rate needs); Rubber Band (GPL); a stretcher of our own (§2.2.2); the system package (one more thing to install for two files).
+- Consequence: a change of rate on a long file costs one pass over it on the caller's thread. Speeds outside 0.05...20 trap by name; speed 0 is silence.

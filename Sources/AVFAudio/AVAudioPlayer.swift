@@ -125,20 +125,23 @@ open class AVAudioPlayer: NSObject {
         return fade.from + (storedVolume - fade.from) * Float((now - fade.start) / fade.duration)
     }
 
+    /// Puts the player on the device while it plays. A natural end leaves it there to finish, which
+    /// the device does a little before or after the clock; `pause` and `stop` take it off.
     private func sendToDevice(_ now: Double) {
-        guard AudioOutput.isWanted else { return }
-        guard playback.isPlaying, !playback.isWrapPending, let clip = sound.clip, let layout = sound.layout else {
+        guard AudioOutput.isWanted, playback.isPlaying, let clip = sound.clip, let layout = sound.layout else { return }
+        guard !playback.isWrapPending else {
             AudioOutput.set(nil, for: key)
             return
         }
         if layout.channels > 2 { nashiUnimplemented("AVAudioPlayer: more than two channels on a sound device") }
-        // The mixer resamples, which would move the pitch that a changed rate keeps.
-        if playback.speed != 1 { nashiUnimplemented("AVAudioPlayer.rate on a sound device") }
         var voice = NashiAudioVoice()
         voice.clip = clip.raw
+        voice.speed = playback.speed
         voice.position = playback.currentTime * layout.sampleRate
-        voice.passes_left = Int64(playback.passesLeft)
         voice.delay = playback.delay(at: now)
+        voice.start = playback.starts
+        voice.pass = Int64(playback.pass)
+        voice.last_pass = Int64(playback.lastPass)
         voice.volume = audibleVolume(now)
         voice.target_volume = storedVolume
         voice.fade = fade.map { max(0, $0.start + $0.duration - now) } ?? 0
@@ -179,12 +182,14 @@ open class AVAudioPlayer: NSObject {
         change { _ in
             playback.pause()
             fade = nil
+            AudioOutput.set(nil, for: key)
         }
     }
     open func stop() {
         change { _ in
             playback.stop()
             fade = nil
+            AudioOutput.set(nil, for: key)
         }
     }
     open var isPlaying: Bool {

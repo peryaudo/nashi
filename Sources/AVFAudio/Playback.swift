@@ -11,6 +11,9 @@ struct Playback {
     private var position = 0.0
     private var anchor = 0.0
     private var completedPasses = 0
+    /// How many places playback has started from: a new one after a start or a seek, so that a
+    /// device goes on where it is through every other change.
+    private(set) var starts: UInt64 = 0
     /// Set by a seek to the end while playing: playback goes back to the start at the next turn.
     private(set) var isWrapPending = false
     /// Natural ends that no delegate has been told of.
@@ -36,10 +39,15 @@ struct Playback {
     /// Seconds of silence before a delayed start.
     func delay(at now: Double) -> Double { max(0, anchor - now) }
 
-    /// Passes left after the one being played, or -1 without end.
-    var passesLeft: Int {
-        numberOfLoops < 0 ? -1 : max(0, max(numberOfLoops, 1) - 1 - completedPasses)
+    /// The pass being played, from 0.
+    var pass: Int { completedPasses }
+
+    /// The pass after which playback ends, or -1 without end.
+    var lastPass: Int {
+        numberOfLoops < 0 ? -1 : max(numberOfLoops, 1) - 1
     }
+
+    private var passesLeft: Int { max(0, lastPass - completedPasses) }
 
     /// The clock reading at which the timer has something to do.
     var nextEvent: Double? {
@@ -82,6 +90,7 @@ struct Playback {
         isWrapPending = false
         position = 0
         anchor = max(anchor, now)
+        starts += 1
     }
 
     mutating func prepare() {
@@ -93,6 +102,7 @@ struct Playback {
         guard !isPlaying else { return }
         anchor = now
         isPlaying = true
+        starts += 1
     }
 
     /// Starts when the clock reads `time`; a player that plays or waits goes on as it was.
@@ -101,6 +111,7 @@ struct Playback {
         guard !isPlaying, time > now else { return }
         isPlaying = true
         anchor = time
+        starts += 1
     }
 
     mutating func pause() {
@@ -116,6 +127,7 @@ struct Playback {
 
     mutating func seek(to time: Double) {
         position = min(max(time, 0), duration)
+        starts += 1
         isWrapPending = isPlaying && duration > 0 && position >= duration
     }
 

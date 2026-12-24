@@ -23,9 +23,11 @@ enum AudioOutput {
         guard isWanted else { return }
         if var voice {
             _ = opened
-            nashi_audio_output_set(key, &voice)
+            if nashi_audio_output_set(key, &voice) != 0 {
+                nashiUnimplemented("AVAudioPlayer: a rate of \(voice.speed) for samples at \(voice.clip.sample_rate) Hz on a sound device")
+            }
         } else {
-            nashi_audio_output_set(key, nil)
+            _ = nashi_audio_output_set(key, nil)
         }
     }
 }
