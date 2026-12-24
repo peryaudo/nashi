@@ -158,7 +158,9 @@ func probe_SwiftUI_SystemFont_secondary_text_over_color(_ r: Recorder) {
                 r.record(name + "Missing", true)
                 continue
             }
-            r.record(name, name.hasSuffix("White") ? canvas.darkest(frame) : canvas.lightest(frame), as: .sample)
+            // Inside the ground: the pixels at the cell's edges may show the window behind it.
+            let inside = frame.insetBy(dx: 1, dy: 1)
+            r.record(name, name.hasSuffix("White") ? canvas.darkest(inside) : canvas.lightest(inside), as: .sample)
         }
     }
 }

@@ -156,11 +156,13 @@ private func recordBar(_ r: Recorder, _ prefix: String, _ window: UIWindow, _ ca
 func probe_SwiftUI_SystemFont_pushed_screen_tinted(_ r: Recorder) {
     let tint = paint(0.8, 0.2, 0.5)
     let screen = NavigationStack(path: .constant([1])) {
-        Color.clear.navigationDestination(for: Int.self) { _ in
-            Color.clear
-                .navigationTitle("MMMM")
-                .toolbar { ToolbarItem { Button(action: {}) { Text(verbatim: "MMMM") } } }
-        }
+        Color.clear
+            .navigationTitle("MM")
+            .navigationDestination(for: Int.self) { _ in
+                Color.clear
+                    .navigationTitle("MMMM")
+                    .toolbar { ToolbarItem { Button(action: {}) { Text(verbatim: "MMMM") } } }
+            }
     }
     present(screen.tint(tint), style: .dark) { window in
         guard let canvas = draw(window) else {

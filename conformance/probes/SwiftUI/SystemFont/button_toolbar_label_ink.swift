@@ -42,12 +42,13 @@ private struct Canvas {
 }
 
 @MainActor
-private func draw(_ view: UIView) -> Canvas? {
+private func draw(_ view: UIView, upTo bottom: CGFloat) -> Canvas? {
     let format = UIGraphicsImageRendererFormat()
     format.scale = 3
     format.opaque = false
     format.preferredRange = .standard
-    let size = view.bounds.size
+    // Only the rows down to the given one are kept; the hierarchy is drawn at its own size.
+    let size = CGSize(width: view.bounds.width, height: min(bottom.rounded(.up), view.bounds.height))
     let output = UIGraphicsImageRenderer(size: size, format: format).image { _ in
         view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
     }
@@ -163,7 +164,9 @@ func probe_SwiftUI_SystemFont_button_toolbar_label_ink(_ r: Recorder) {
             }
             let name = (tinted ? "tinted" : "plain") + (disabled ? "Disabled" : "Enabled")
             let check: (UIWindow) -> Void = { window in
-                guard let canvas = draw(window) else {
+                let bottom = views(UINavigationBar.self, window).first
+                    .map { $0.convert($0.bounds, to: window).maxY } ?? window.bounds.height
+                guard let canvas = draw(window, upTo: bottom) else {
                     r.record(name + "Drawn", false)
                     return
                 }
