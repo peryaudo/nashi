@@ -884,7 +884,7 @@ CHECK_OWNERS = {
     (r"python3 harness/tests/test_(?:api_docs_merge|lines_merge|appends_merge|adr_number|adr_purpose|long_run"
      r"|next_work|run_priority|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"
      r"|thirdparty_similarity|dispatch|profiler|role_handoffs|flaky_tests|flaky_loop|build_tools_silent)\.py"): "implementer",
-    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|hang_limits|check|dev|fuzz_flow|in_parts|app_recording|hook_state)\.py": "implementer",
+    r"python3 -B harness/tests/test_(?:api_docs_check|module_cache|private_text|hang_limits|check|dev|fuzz_flow|in_parts|app_recording|hook_state)\.py": "implementer",
     CHECK_SCRIPT: _script_mode_owner,
 }
 

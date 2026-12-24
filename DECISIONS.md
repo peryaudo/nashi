@@ -1816,3 +1816,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Situation: the license at curl.se and in the system's package is `curl`, a relative of MIT that is not the MIT license, so it is not on the list of PROMPT.md §2.2 item 3. Item 8 names libcurl among the dependencies of the official toolchain that may be used. OpenSSL 3 is Apache-2.0.
 - Decision: `tools/license-check` accepts `curl` only in a row named `libcurl` of kind `system`. Rejected: recording it as MIT (not what the file says); adding `curl` to the allowlist (only item 8 carries it, and only for this library).
 - Not covered: what the distribution's build of libcurl loads in turn (LGPL libraries among them) is the system's choice and is not recorded row by row.
+
+## ADR-0318 — A worker's commit is compared with the private app's clone before it is made
+
+- Purpose: keep a private app's text out of history, which cannot be cleaned afterwards (PROMPT.md §2.4, §9.2).
+- Decision: `harness/git-hooks/commit-msg` runs `harness/private_text.py` in a worker's session, so it reads the message and the index git is about to commit, however the command was written. The pre-tool hook refuses a worker's `--no-verify`, `-n` and `core.hooksPath`.
+- Private apps: `fizzlemo-ios`, and any app that `apps/PINS.json` marks `"private": true`.
+- Readings of the goal: lines are compared without outer white space; a line main holds, or an empty one, stays part of a run but is not counted toward the three; a quoted text is what stands between a pair of quotes, backquotes or Japanese brackets; Japanese text is any six characters in a row with a kana or ideograph among them; a text that a file on main holds does not count either.
+- Speed: `conformance/`, the bulk of main, is searched only for what would otherwise be refused.
+- Not covered: the commits of the flow and the console, binary files of the clone, and file names.

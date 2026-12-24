@@ -4,11 +4,20 @@
   subject   "[M<n>][<module>] <summary>", at most 72 characters, no trailing period
   line 2    blank
   body      at least one line of description
-Merges, reverts, and replays made by git are not checked."""
+Merges, reverts, and replays made by git are not checked.
+A worker's commit of any kind is first checked for text of a private app (harness/private_text.py)."""
 import os
 import re
 import subprocess
 import sys
+
+
+def private_text(message_file):
+    common = subprocess.check_output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"])
+    # A repository without apps/ has no clone of one.
+    if not os.path.lexists(os.path.join(os.path.dirname(os.fsdecode(common.rstrip(b"\n"))), "apps")):
+        return 0
+    return subprocess.run([sys.executable, "-I", "harness/private_text.py", message_file]).returncode
 
 
 def main():
@@ -21,6 +30,10 @@ def main():
         if changed:
             sys.stderr.write("commit-msg: BACKLOG.md is the planner's file. Workers may not commit it.\n")
             return 1
+    if session:
+        refused = private_text(sys.argv[1])
+        if refused:
+            return refused
     with open(sys.argv[1], "rb") as f:
         lines = [line.decode("utf-8", "replace") for line in f.read().split(b"\n") if not line.startswith(b"#")]
     while lines and not lines[-1].strip():

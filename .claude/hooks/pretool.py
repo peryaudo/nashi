@@ -638,6 +638,17 @@ def check_rebase_bash(raw, cwd):
             check_owned_path(path, cwd, read=read, link_entry=prog == "rm")
 
 
+def check_hooks_kept(args, sub, rest):
+    """Refuses what would commit past harness/git-hooks, which keeps a private app's text out of history."""
+    words = args[:len(args) - len(rest)] + (rest if sub == "config" else [])
+    skips = any(re.search(r"(?i)^core\.hookspath(=|$)", word) for word in words)
+    if sub == "commit":
+        # A short cluster ends at the first option that takes the rest of the word as its value.
+        skips = skips or any(long_opt(f, "--no-verify") or re.match(r"^-[^-mFCct=]*n", f) for f in rest)
+    if skips:
+        deny("workers commit only through the repository's git hooks: no --no-verify, -n or core.hooksPath (PROMPT.md §2.4).")
+
+
 def check_git(args, role, cwd):
     directory = cwd
     for i, a in enumerate(args[:-1]):
@@ -692,6 +703,7 @@ def check_git(args, role, cwd):
     if sub in {"clone", "fetch", "submodule", "ls-remote"} and any(FORBIDDEN_SOURCE.search(a) for a in rest):
         deny("that repository is an SDK copy or a third-party reimplementation of Apple frameworks (PROMPT.md §2.1 item 2, §2.2 item 1).")
     if worker:
+        check_hooks_kept(args, sub, before_dashes)
         if sub == "worktree" and rest and rest[0] in {"add", "remove", "prune", "move"}:
             deny("worktrees are managed by harness/item only (PROMPT.md §4).")
         if sub in {"merge", "cherry-pick", "am"} and not has("--abort"):
