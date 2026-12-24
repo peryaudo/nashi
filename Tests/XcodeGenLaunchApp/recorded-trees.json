@@ -1,0 +1,442 @@
+{
+ "result": 1,
+ "ok": true,
+ "exit": 0,
+ "schema": 1,
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "scenario_sha256": "d7157230c6ce4527c56d710ef4b9795d8f0845b303c48c7a1a1eeff46d35e672",
+ "steps": [
+  {
+   "id": "launch",
+   "tree": {
+    "alpha": 1.0,
+    "backgroundColor": null,
+    "bounds": [
+     0.0,
+     0.0,
+     402.0,
+     874.0
+    ],
+    "children": [
+     {
+      "alpha": 1.0,
+      "backgroundColor": null,
+      "bounds": [
+       0.0,
+       0.0,
+       402.0,
+       874.0
+      ],
+      "children": [
+       {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [
+         0.0,
+         0.0,
+         402.0,
+         874.0
+        ],
+        "children": [
+         {
+          "alpha": 1.0,
+          "backgroundColor": [
+           1.0,
+           1.0,
+           1.0,
+           1.0
+          ],
+          "bounds": [
+           0.0,
+           0.0,
+           402.0,
+           874.0
+          ],
+          "children": [
+           {
+            "accessibility": {
+             "frame": [
+              20.0,
+              100.0,
+              300.0,
+              30.0
+             ],
+             "label": "Good evening",
+             "traits": 64,
+             "value": null
+            },
+            "alpha": 1.0,
+            "backgroundColor": [
+             0.0,
+             0.0,
+             0.0,
+             0.0
+            ],
+            "bounds": [
+             0.0,
+             0.0,
+             300.0,
+             30.0
+            ],
+            "children": [],
+            "class": "UILabel",
+            "frame": [
+             20.0,
+             100.0,
+             300.0,
+             30.0
+            ],
+            "isHidden": false,
+            "layer": {
+             "bounds": [
+              0.0,
+              0.0,
+              300.0,
+              30.0
+             ],
+             "cornerRadius": 0.0,
+             "opacity": 1.0,
+             "position": [
+              170.0,
+              115.0
+             ],
+             "transform": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+             ]
+            },
+            "rootFrame": [
+             20.0,
+             100.0,
+             300.0,
+             30.0
+            ],
+            "text": {
+             "pointSize": 17.0,
+             "string": "Good evening"
+            },
+            "tintColor": [
+             0.0,
+             0.533333,
+             1.0,
+             1.0
+            ]
+           },
+           {
+            "accessibility": {
+             "frame": [
+              20.0,
+              140.0,
+              300.0,
+              30.0
+             ],
+             "label": "from the settings file",
+             "traits": 64,
+             "value": null
+            },
+            "alpha": 1.0,
+            "backgroundColor": [
+             0.0,
+             0.0,
+             0.0,
+             0.0
+            ],
+            "bounds": [
+             0.0,
+             0.0,
+             300.0,
+             30.0
+            ],
+            "children": [],
+            "class": "UILabel",
+            "frame": [
+             20.0,
+             140.0,
+             300.0,
+             30.0
+            ],
+            "isHidden": false,
+            "layer": {
+             "bounds": [
+              0.0,
+              0.0,
+              300.0,
+              30.0
+             ],
+             "cornerRadius": 0.0,
+             "opacity": 1.0,
+             "position": [
+              170.0,
+              155.0
+             ],
+             "transform": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.0
+             ]
+            },
+            "rootFrame": [
+             20.0,
+             140.0,
+             300.0,
+             30.0
+            ],
+            "text": {
+             "pointSize": 17.0,
+             "string": "from the settings file"
+            },
+            "tintColor": [
+             0.0,
+             0.533333,
+             1.0,
+             1.0
+            ]
+           }
+          ],
+          "class": "UIView",
+          "frame": [
+           0.0,
+           0.0,
+           402.0,
+           874.0
+          ],
+          "isHidden": false,
+          "layer": {
+           "bounds": [
+            0.0,
+            0.0,
+            402.0,
+            874.0
+           ],
+           "cornerRadius": 0.0,
+           "opacity": 1.0,
+           "position": [
+            201.0,
+            437.0
+           ],
+           "transform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+           ]
+          },
+          "rootFrame": [
+           0.0,
+           0.0,
+           402.0,
+           874.0
+          ],
+          "tintColor": [
+           0.0,
+           0.533333,
+           1.0,
+           1.0
+          ]
+         }
+        ],
+        "class": "<private>",
+        "frame": [
+         0.0,
+         0.0,
+         402.0,
+         874.0
+        ],
+        "isHidden": false,
+        "layer": {
+         "bounds": [
+          0.0,
+          0.0,
+          402.0,
+          874.0
+         ],
+         "cornerRadius": 0.0,
+         "opacity": 1.0,
+         "position": [
+          201.0,
+          437.0
+         ],
+         "transform": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+         ]
+        },
+        "rootFrame": [
+         0.0,
+         0.0,
+         402.0,
+         874.0
+        ],
+        "tintColor": [
+         0.0,
+         0.533333,
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "class": "<private>",
+      "frame": [
+       0.0,
+       0.0,
+       402.0,
+       874.0
+      ],
+      "isHidden": false,
+      "layer": {
+       "bounds": [
+        0.0,
+        0.0,
+        402.0,
+        874.0
+       ],
+       "cornerRadius": 0.0,
+       "opacity": 1.0,
+       "position": [
+        201.0,
+        437.0
+       ],
+       "transform": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      "rootFrame": [
+       0.0,
+       0.0,
+       402.0,
+       874.0
+      ],
+      "tintColor": [
+       0.0,
+       0.533333,
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "class": "UIWindow",
+    "frame": [
+     0.0,
+     0.0,
+     402.0,
+     874.0
+    ],
+    "isHidden": false,
+    "layer": {
+     "bounds": [
+      0.0,
+      0.0,
+      402.0,
+      874.0
+     ],
+     "cornerRadius": 0.0,
+     "opacity": 1.0,
+     "position": [
+      201.0,
+      437.0
+     ],
+     "transform": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    },
+    "rootFrame": [
+     0.0,
+     0.0,
+     402.0,
+     874.0
+    ],
+    "tintColor": null
+   },
+   "waitHeldAtFirstReading": true
+  }
+ ],
+ "unmatched_requests": [],
+ "missing_files": [
+  "Art/Built"
+ ],
+ "id": "001798098597268-3fc8236a",
+ "kind": "app-scenario"
+}
