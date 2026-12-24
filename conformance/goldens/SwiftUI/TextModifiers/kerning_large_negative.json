@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/kerning_large_negative",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "most_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "most_stack",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "most_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 20.0]
+    },
+    {
+      "key": "beyond_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "beyond_stack",
+      "kind": "geometry",
+      "value": [0.0, 20.0]
+    },
+    {
+      "key": "beyond_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86710d1ddf4a7a491e6686766272c9248efb1519db25f5475a534aa96ee79f02"
+}

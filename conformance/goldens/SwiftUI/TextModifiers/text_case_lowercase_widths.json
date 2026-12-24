@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextModifiers/text_case_lowercase_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cased_names",
+      "kind": "value",
+      "value": ["control", "converted", "original", "stack"]
+    },
+    {
+      "key": "cased_control",
+      "kind": "geometry",
+      "value": [0.0, 22.666667, 153.666667, 22.666667]
+    },
+    {
+      "key": "cased_converted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 153.666667, 22.666667]
+    },
+    {
+      "key": "cased_original",
+      "kind": "geometry",
+      "value": [0.0, 45.333333, 168.0, 22.666667]
+    },
+    {
+      "key": "cased_stack",
+      "kind": "geometry",
+      "value": [168.0, 68.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba143228ee3e7f0099506d1d66dc38e511515736bb13256ba90f84b883ae4bb0"
+}

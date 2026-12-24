@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/TextModifiers/copper_meadow_signal",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "from_two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "from_two_stack",
+      "kind": "geometry",
+      "value": [17.666667, 70.0]
+    },
+    {
+      "key": "from_two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 17.666667, 70.0]
+    },
+    {
+      "key": "closed_two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "closed_two_stack",
+      "kind": "geometry",
+      "value": [17.666667, 52.666667]
+    },
+    {
+      "key": "closed_two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 17.666667, 52.666667]
+    },
+    {
+      "key": "from_seven_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "from_seven_stack",
+      "kind": "geometry",
+      "value": [9.0, 122.666667]
+    },
+    {
+      "key": "from_seven_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 9.0, 122.666667]
+    },
+    {
+      "key": "closed_seven_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "closed_seven_stack",
+      "kind": "geometry",
+      "value": [26.333333, 87.666667]
+    },
+    {
+      "key": "closed_seven_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 26.333333, 87.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4dc4401d36c90ee8bb8446f129a82a81896d2301006efcb17e0bcf78be7c861"
+}

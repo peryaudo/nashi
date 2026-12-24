@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/silver_thicket_drum",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "one_stack",
+      "kind": "geometry",
+      "value": [21.0, 84.0]
+    },
+    {
+      "key": "one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 84.0]
+    },
+    {
+      "key": "two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_stack",
+      "kind": "geometry",
+      "value": [21.0, 42.0]
+    },
+    {
+      "key": "two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 42.0]
+    },
+    {
+      "key": "three_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "three_stack",
+      "kind": "geometry",
+      "value": [7.0, 98.0]
+    },
+    {
+      "key": "three_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 7.0, 98.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "872688a05ea1676bed47c9632dc2655d1282beb38280e044c5e4da2054e509d0"
+}

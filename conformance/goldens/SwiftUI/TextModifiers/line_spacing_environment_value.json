@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_spacing_environment_value",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "inner": "limit=nil spacing=2.0 factor=1.0 mode=tail case=nil",
+        "negative": "limit=nil spacing=-5.0 factor=1.0 mode=tail case=nil",
+        "seven": "limit=nil spacing=7.0 factor=1.0 mode=tail case=nil"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20f91a718088568bf7696bb52f4d31af670955259a7660918a427c3a1391da49"
+}

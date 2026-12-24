@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextModifiers/fixed_size_both_axes",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame_names",
+      "kind": "value",
+      "value": ["fixed", "frame", "stack", "text"]
+    },
+    {
+      "key": "frame_fixed",
+      "kind": "geometry",
+      "value": [-70.0, 0.0, 240.0, 20.0]
+    },
+    {
+      "key": "frame_frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 100.0, 20.0]
+    },
+    {
+      "key": "frame_stack",
+      "kind": "geometry",
+      "value": [100.0, 20.0]
+    },
+    {
+      "key": "frame_text",
+      "kind": "geometry",
+      "value": [-70.0, 0.0, 240.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9c297ee44c54324ba40a195cada9d906479318e182de8dd994f7eeba4ea0228"
+}

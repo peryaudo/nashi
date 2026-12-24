@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextModifiers/dusky_lagoon_bell",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lines_names",
+      "kind": "value",
+      "value": ["stack", "strike", "text_both", "underline"]
+    },
+    {
+      "key": "lines_stack",
+      "kind": "geometry",
+      "value": [46.0, 92.0]
+    },
+    {
+      "key": "lines_strike",
+      "kind": "geometry",
+      "value": [0.0, 23.0, 46.0, 46.0]
+    },
+    {
+      "key": "lines_text_both",
+      "kind": "geometry",
+      "value": [0.0, 69.0, 46.0, 23.0]
+    },
+    {
+      "key": "lines_underline",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 46.0, 23.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d76d393b2bdf01d5851bd15cd6d82048152daf2fecbbc6b0425b905023f3746"
+}

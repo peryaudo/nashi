@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/underline_precedence",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text_in_off_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text_in_off_bounds",
+      "kind": "geometry",
+      "value": [0.0, 39.333333, 133.333333, 3.0]
+    },
+    {
+      "key": "off_in_view_drawn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inner_off_drawn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inner_on_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner_on_bounds",
+      "kind": "geometry",
+      "value": [0.0, 39.333333, 133.333333, 3.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b455e3fd79a3b35efa4c493696aded1d6b1ff7578bfc82d3ea6e29a44a85f4e"
+}

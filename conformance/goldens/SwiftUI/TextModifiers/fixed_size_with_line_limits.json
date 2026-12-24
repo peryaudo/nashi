@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/fixed_size_with_line_limits",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_stack",
+      "kind": "geometry",
+      "value": [95.0, 20.0]
+    },
+    {
+      "key": "two_text",
+      "kind": "geometry",
+      "value": [0.0, -10.0, 95.0, 40.0]
+    },
+    {
+      "key": "reserved_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "reserved_stack",
+      "kind": "geometry",
+      "value": [95.0, 20.0]
+    },
+    {
+      "key": "reserved_text",
+      "kind": "geometry",
+      "value": [37.5, -20.0, 20.0, 60.0]
+    },
+    {
+      "key": "scalable_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "scalable_stack",
+      "kind": "geometry",
+      "value": [95.0, 20.0]
+    },
+    {
+      "key": "scalable_text",
+      "kind": "geometry",
+      "value": [-72.5, 0.0, 240.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff956cf94c2bef69cfb33cad26387ed02dc07995fcdb271a80fb7218097a9400"
+}

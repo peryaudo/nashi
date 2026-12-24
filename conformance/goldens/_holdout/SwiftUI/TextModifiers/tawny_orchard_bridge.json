@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/tawny_orchard_bridge",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "first_stack",
+      "kind": "geometry",
+      "value": [130.0, 48.0]
+    },
+    {
+      "key": "first_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 120.0, 48.0]
+    },
+    {
+      "key": "second_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "second_stack",
+      "kind": "geometry",
+      "value": [72.0, 48.0]
+    },
+    {
+      "key": "second_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 72.0, 48.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa592f10084491d0e65ea06134a3bb42582e30f7bced60f7dce21defd201fd67"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TextModifiers/strikethrough_text_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lines_names",
+      "kind": "value",
+      "value": ["colored", "dashed_lines", "default", "inactive", "patterned", "plain", "stack"]
+    },
+    {
+      "key": "lines_colored",
+      "kind": "geometry",
+      "value": [0.0, 42.666667, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_dashed_lines",
+      "kind": "geometry",
+      "value": [0.0, 85.333333, 77.333333, 42.666667]
+    },
+    {
+      "key": "lines_default",
+      "kind": "geometry",
+      "value": [0.0, 21.333333, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_inactive",
+      "kind": "geometry",
+      "value": [0.0, 64.0, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_patterned",
+      "kind": "geometry",
+      "value": [0.0, 128.0, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_plain",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_stack",
+      "kind": "geometry",
+      "value": [77.333333, 149.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8777c284c16676087fdb3f263e0c399f3660570ca2e8e0cd04f6d7a15351adeb"
+}

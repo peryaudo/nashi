@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/truncation_explicit_breaks",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "roomy_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "roomy_stack",
+      "kind": "geometry",
+      "value": [200.0, 40.0]
+    },
+    {
+      "key": "roomy_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 40.0, 40.0]
+    },
+    {
+      "key": "tight_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "tight_stack",
+      "kind": "geometry",
+      "value": [40.0, 40.0]
+    },
+    {
+      "key": "tight_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 40.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d644454d270179116f18689c6e844206f9e4f0df67d1c1857e2a662fe2748f8"
+}

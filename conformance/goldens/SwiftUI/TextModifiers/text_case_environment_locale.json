@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftUI/TextModifiers/text_case_environment_locale",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "latin_names",
+      "kind": "value",
+      "value": ["dotless", "dotted", "english", "stack", "turkish"]
+    },
+    {
+      "key": "latin_dotless",
+      "kind": "geometry",
+      "value": [0.0, 90.0, 89.0, 45.0]
+    },
+    {
+      "key": "latin_dotted",
+      "kind": "geometry",
+      "value": [0.0, 135.0, 71.333333, 45.0]
+    },
+    {
+      "key": "latin_english",
+      "kind": "geometry",
+      "value": [0.0, 45.0, 71.333333, 45.0]
+    },
+    {
+      "key": "latin_stack",
+      "kind": "geometry",
+      "value": [89.0, 180.0]
+    },
+    {
+      "key": "latin_turkish",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 89.0, 45.0]
+    },
+    {
+      "key": "greek_names",
+      "kind": "value",
+      "value": ["converted", "final", "medial", "stack"]
+    },
+    {
+      "key": "greek_converted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 86.333333, 45.0]
+    },
+    {
+      "key": "greek_final",
+      "kind": "geometry",
+      "value": [0.0, 45.0, 86.333333, 45.0]
+    },
+    {
+      "key": "greek_medial",
+      "kind": "geometry",
+      "value": [0.0, 90.0, 91.666667, 45.0]
+    },
+    {
+      "key": "greek_stack",
+      "kind": "geometry",
+      "value": [91.666667, 135.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "921c758a6346142f6873b26e1add6f0b66481ff2947ffbb469bdc907150b0c50"
+}

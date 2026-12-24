@@ -1,0 +1,118 @@
+{
+  "probe": "SwiftUI/TextModifiers/truncation_word_or_character",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "a_stack",
+      "kind": "geometry",
+      "value": [45.0, 20.0]
+    },
+    {
+      "key": "a_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    },
+    {
+      "key": "b_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "b_stack",
+      "kind": "geometry",
+      "value": [65.0, 20.0]
+    },
+    {
+      "key": "b_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 20.0]
+    },
+    {
+      "key": "c_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "c_stack",
+      "kind": "geometry",
+      "value": [75.0, 20.0]
+    },
+    {
+      "key": "c_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 70.0, 20.0]
+    },
+    {
+      "key": "d_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "d_stack",
+      "kind": "geometry",
+      "value": [105.0, 20.0]
+    },
+    {
+      "key": "d_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 100.0, 20.0]
+    },
+    {
+      "key": "word_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "word_stack",
+      "kind": "geometry",
+      "value": [40.0, 20.0]
+    },
+    {
+      "key": "word_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 40.0, 20.0]
+    },
+    {
+      "key": "space_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "space_stack",
+      "kind": "geometry",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "space_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 50.0, 20.0]
+    },
+    {
+      "key": "letter_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "letter_stack",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "letter_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e9427d8a849659cdc565a0dad7ca291cb379144d3f51c48aaa6feed8591c6c8"
+}

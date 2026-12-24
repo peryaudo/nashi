@@ -1,0 +1,17 @@
+{
+  "probe": "SwiftUI/TextModifiers/truncation_mode_environment_value",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "head": "limit=nil spacing=0.0 factor=1.0 mode=head case=nil",
+        "inner": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil",
+        "middle": "limit=nil spacing=0.0 factor=1.0 mode=middle case=nil"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5346fc9afd6989c856c632f51f6ab7e7cf9b4fdd42affa47d5c2fc7267d1909"
+}

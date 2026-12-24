@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_range_narrow_offer",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wide_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "wide_stack",
+      "kind": "geometry",
+      "value": [300.0, 40.0]
+    },
+    {
+      "key": "wide_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 240.0, 40.0]
+    },
+    {
+      "key": "middle_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "middle_stack",
+      "kind": "geometry",
+      "value": [95.0, 60.0]
+    },
+    {
+      "key": "middle_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 95.0, 60.0]
+    },
+    {
+      "key": "narrow_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "narrow_stack",
+      "kind": "geometry",
+      "value": [45.0, 80.0]
+    },
+    {
+      "key": "narrow_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 45.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be44bb0213e4500c50f426cd201563fd8c0cf96067fa83abb0324180cfa547be"
+}

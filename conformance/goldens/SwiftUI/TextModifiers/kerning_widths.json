@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/TextModifiers/kerning_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minus_names",
+      "kind": "value",
+      "value": ["empty", "five", "single", "stack"]
+    },
+    {
+      "key": "minus_empty",
+      "kind": "geometry",
+      "value": [0.0, 40.0, 0.0, 14.0]
+    },
+    {
+      "key": "minus_five",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 35.0, 20.0]
+    },
+    {
+      "key": "minus_single",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 7.0, 20.0]
+    },
+    {
+      "key": "minus_stack",
+      "kind": "geometry",
+      "value": [35.0, 54.0]
+    },
+    {
+      "key": "zero_names",
+      "kind": "value",
+      "value": ["empty", "five", "single", "stack"]
+    },
+    {
+      "key": "zero_empty",
+      "kind": "geometry",
+      "value": [0.0, 40.0, 0.0, 14.0]
+    },
+    {
+      "key": "zero_five",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 50.0, 20.0]
+    },
+    {
+      "key": "zero_single",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 10.0, 20.0]
+    },
+    {
+      "key": "zero_stack",
+      "kind": "geometry",
+      "value": [50.0, 54.0]
+    },
+    {
+      "key": "three_names",
+      "kind": "value",
+      "value": ["empty", "five", "single", "stack"]
+    },
+    {
+      "key": "three_empty",
+      "kind": "geometry",
+      "value": [0.0, 40.0, 0.0, 14.0]
+    },
+    {
+      "key": "three_five",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 65.0, 20.0]
+    },
+    {
+      "key": "three_single",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 13.0, 20.0]
+    },
+    {
+      "key": "three_stack",
+      "kind": "geometry",
+      "value": [65.0, 54.0]
+    },
+    {
+      "key": "ten_names",
+      "kind": "value",
+      "value": ["empty", "five", "single", "stack"]
+    },
+    {
+      "key": "ten_empty",
+      "kind": "geometry",
+      "value": [0.0, 40.0, 0.0, 14.0]
+    },
+    {
+      "key": "ten_five",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 100.0, 20.0]
+    },
+    {
+      "key": "ten_single",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 20.0, 20.0]
+    },
+    {
+      "key": "ten_stack",
+      "kind": "geometry",
+      "value": [100.0, 54.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "530f81de1200ca2b72b6375451b43184c93b469706f5d842e30a260820fbe8e4"
+}

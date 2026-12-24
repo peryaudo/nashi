@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/linen_marsh_teacup",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "center_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "center_stack",
+      "kind": "geometry",
+      "value": [110.0, 83.666667]
+    },
+    {
+      "key": "center_text",
+      "kind": "geometry",
+      "value": [15.333333, 0.0, 79.333333, 83.666667]
+    },
+    {
+      "key": "trailing_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "trailing_stack",
+      "kind": "geometry",
+      "value": [110.0, 83.666667]
+    },
+    {
+      "key": "trailing_text",
+      "kind": "geometry",
+      "value": [15.333333, 0.0, 79.333333, 83.666667]
+    },
+    {
+      "key": "disabled_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "disabled_stack",
+      "kind": "geometry",
+      "value": [38.333333, 18.0]
+    },
+    {
+      "key": "disabled_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 38.333333, 18.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e877592949ed510fcc0512035cb2c2fd9c662d89a7ab9041209e0e73491a59e"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_spacing_wrapped_lines",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wrapped_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "wrapped_stack",
+      "kind": "geometry",
+      "value": [95.0, 48.0]
+    },
+    {
+      "key": "wrapped_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 95.0, 48.0]
+    },
+    {
+      "key": "inner_wins_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "inner_wins_stack",
+      "kind": "geometry",
+      "value": [95.0, 43.0]
+    },
+    {
+      "key": "inner_wins_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 95.0, 43.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feb16a6332a1b1139b06f821f53c262fdea0a2e6beb981b2cc698dcde576b498"
+}

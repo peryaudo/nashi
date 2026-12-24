@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_zero_and_negative",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "zero_stack",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "zero_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "negative_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "negative_stack",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "negative_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "477a1bbedfd31433ccab8911e598ff6baad823786b5403e2290913235d7b8027"
+}

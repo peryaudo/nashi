@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/TextModifiers/opal_tundra_melody",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tight_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "tight_stack",
+      "kind": "geometry",
+      "value": [60.0, 49.333333]
+    },
+    {
+      "key": "tight_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 49.333333]
+    },
+    {
+      "key": "wrap_tight_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "wrap_tight_stack",
+      "kind": "geometry",
+      "value": [105.0, 18.0]
+    },
+    {
+      "key": "wrap_tight_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 82.666667, 18.0]
+    },
+    {
+      "key": "loose_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "loose_stack",
+      "kind": "geometry",
+      "value": [102.0, 49.333333]
+    },
+    {
+      "key": "loose_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 102.0, 49.333333]
+    },
+    {
+      "key": "wrap_loose_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "wrap_loose_stack",
+      "kind": "geometry",
+      "value": [105.0, 36.0]
+    },
+    {
+      "key": "wrap_loose_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 87.0, 36.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f38308761e5e189edf1d310d69a456837743c274a489ee07cb42cf5edef4cd8f"
+}

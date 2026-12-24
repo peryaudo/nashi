@@ -1,0 +1,113 @@
+{
+  "probe": "SwiftUI/TextModifiers/truncation_tail_single_word",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "small_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "small_stack",
+      "kind": "geometry",
+      "value": [60.0, 22.666667]
+    },
+    {
+      "key": "small_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 55.666667, 22.666667]
+    },
+    {
+      "key": "middle_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "middle_stack",
+      "kind": "geometry",
+      "value": [105.0, 22.666667]
+    },
+    {
+      "key": "middle_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 93.333333, 22.666667]
+    },
+    {
+      "key": "large_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "large_stack",
+      "kind": "geometry",
+      "value": [160.0, 22.666667]
+    },
+    {
+      "key": "large_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 152.666667, 22.666667]
+    },
+    {
+      "key": "candidates_names",
+      "kind": "value",
+      "value": ["kept1", "kept10", "kept12", "kept14", "kept2", "kept3", "kept4", "kept6", "kept8", "stack"]
+    },
+    {
+      "key": "candidates_kept1",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 24.666667, 22.666667]
+    },
+    {
+      "key": "candidates_kept10",
+      "kind": "geometry",
+      "value": [0.0, 136.0, 93.333333, 22.666667]
+    },
+    {
+      "key": "candidates_kept12",
+      "kind": "geometry",
+      "value": [0.0, 158.666667, 131.333333, 22.666667]
+    },
+    {
+      "key": "candidates_kept14",
+      "kind": "geometry",
+      "value": [0.0, 181.333333, 152.666667, 22.666667]
+    },
+    {
+      "key": "candidates_kept2",
+      "kind": "geometry",
+      "value": [0.0, 22.666667, 29.0, 22.666667]
+    },
+    {
+      "key": "candidates_kept3",
+      "kind": "geometry",
+      "value": [0.0, 45.333333, 33.333333, 22.666667]
+    },
+    {
+      "key": "candidates_kept4",
+      "kind": "geometry",
+      "value": [0.0, 68.0, 38.0, 22.666667]
+    },
+    {
+      "key": "candidates_kept6",
+      "kind": "geometry",
+      "value": [0.0, 90.666667, 46.666667, 22.666667]
+    },
+    {
+      "key": "candidates_kept8",
+      "kind": "geometry",
+      "value": [0.0, 113.333333, 55.666667, 22.666667]
+    },
+    {
+      "key": "candidates_stack",
+      "kind": "geometry",
+      "value": [152.666667, 204.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e15503722d49a6576ef5cb80101fce289dd07243c05d46e8a724846ea80c6d0e"
+}

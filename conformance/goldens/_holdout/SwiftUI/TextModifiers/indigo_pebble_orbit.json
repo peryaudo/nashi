@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/indigo_pebble_orbit",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "both_stack",
+      "kind": "geometry",
+      "value": [70.0, 12.0]
+    },
+    {
+      "key": "both_text",
+      "kind": "geometry",
+      "value": [-83.833333, -3.0, 237.666667, 18.0]
+    },
+    {
+      "key": "across_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "across_stack",
+      "kind": "geometry",
+      "value": [70.0, 12.0]
+    },
+    {
+      "key": "across_text",
+      "kind": "geometry",
+      "value": [-83.833333, -3.0, 237.666667, 18.0]
+    },
+    {
+      "key": "down_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "down_stack",
+      "kind": "geometry",
+      "value": [70.0, 12.0]
+    },
+    {
+      "key": "down_text",
+      "kind": "geometry",
+      "value": [2.0, -38.833333, 66.0, 89.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0756661eee326f9a7637c809f939acc9ee8ca569e408ebaa86a80c1c3b64954b"
+}

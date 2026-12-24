@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/TextModifiers/environment_default_values",
+  "records": [
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil"
+    },
+    {
+      "key": "mounted",
+      "kind": "value",
+      "value": {
+        "mounted": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db8eef1e841dc6973f8b124999ceb30416e072aa05443219e122a983f9ca9da0"
+}

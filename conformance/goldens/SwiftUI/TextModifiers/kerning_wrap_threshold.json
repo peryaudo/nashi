@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/TextModifiers/kerning_wrap_threshold",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "w108_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w108_stack",
+      "kind": "geometry",
+      "value": [108.0, 40.0]
+    },
+    {
+      "key": "w108_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 72.0, 40.0]
+    },
+    {
+      "key": "w110_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w110_stack",
+      "kind": "geometry",
+      "value": [110.0, 40.0]
+    },
+    {
+      "key": "w110_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 72.0, 40.0]
+    },
+    {
+      "key": "w118_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w118_stack",
+      "kind": "geometry",
+      "value": [118.0, 40.0]
+    },
+    {
+      "key": "w118_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 72.0, 40.0]
+    },
+    {
+      "key": "w120_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w120_stack",
+      "kind": "geometry",
+      "value": [120.0, 40.0]
+    },
+    {
+      "key": "w120_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 72.0, 40.0]
+    },
+    {
+      "key": "w130_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w130_stack",
+      "kind": "geometry",
+      "value": [130.0, 40.0]
+    },
+    {
+      "key": "w130_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 72.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54dc401824fc462e770927746a9ca0018874f01103a1b39b32cf20e4e40d9385"
+}

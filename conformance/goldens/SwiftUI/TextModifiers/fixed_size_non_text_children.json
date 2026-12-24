@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TextModifiers/fixed_size_non_text_children",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "column_names",
+      "kind": "value",
+      "value": ["group", "long", "short", "stack"]
+    },
+    {
+      "key": "column_group",
+      "kind": "geometry",
+      "value": [-45.0, -10.0, 140.0, 40.0]
+    },
+    {
+      "key": "column_long",
+      "kind": "geometry",
+      "value": [-45.0, -10.0, 140.0, 20.0]
+    },
+    {
+      "key": "column_short",
+      "kind": "geometry",
+      "value": [20.0, 10.0, 10.0, 20.0]
+    },
+    {
+      "key": "column_stack",
+      "kind": "geometry",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "color_names",
+      "kind": "value",
+      "value": ["color", "stack"]
+    },
+    {
+      "key": "color_color",
+      "kind": "geometry",
+      "value": [20.0, 15.0, 10.0, 10.0]
+    },
+    {
+      "key": "color_stack",
+      "kind": "geometry",
+      "value": [50.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c6e4c12feded33daecf7d06d6b2613305729b3a5fee4aa182696771083d8cd8"
+}

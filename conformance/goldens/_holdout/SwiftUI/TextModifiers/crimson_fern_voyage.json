@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TextModifiers/crimson_fern_voyage",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "row_names",
+      "kind": "value",
+      "value": ["plain", "scalable", "stack"]
+    },
+    {
+      "key": "row_plain",
+      "kind": "geometry",
+      "value": [2.5, 0.0, 60.0, 12.0]
+    },
+    {
+      "key": "row_scalable",
+      "kind": "geometry",
+      "value": [62.5, 1.333333, 65.0, 9.333333]
+    },
+    {
+      "key": "row_stack",
+      "kind": "geometry",
+      "value": [130.0, 12.0]
+    },
+    {
+      "key": "fixed_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "fixed_stack",
+      "kind": "geometry",
+      "value": [40.0, 12.0]
+    },
+    {
+      "key": "fixed_text",
+      "kind": "geometry",
+      "value": [-25.0, 0.0, 90.0, 12.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41934c6764b2cf16cc62a497c68f4768ad81f6c1472ced25350a2a5423b721a1"
+}

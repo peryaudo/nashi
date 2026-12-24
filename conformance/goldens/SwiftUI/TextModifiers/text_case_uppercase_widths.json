@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextModifiers/text_case_uppercase_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cased_names",
+      "kind": "value",
+      "value": ["control", "converted", "original", "stack"]
+    },
+    {
+      "key": "cased_control",
+      "kind": "geometry",
+      "value": [0.0, 22.666667, 161.333333, 22.666667]
+    },
+    {
+      "key": "cased_converted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 161.333333, 22.666667]
+    },
+    {
+      "key": "cased_original",
+      "kind": "geometry",
+      "value": [0.0, 45.333333, 104.666667, 22.666667]
+    },
+    {
+      "key": "cased_stack",
+      "kind": "geometry",
+      "value": [161.333333, 68.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54e2845f92ede1af58517412cf08e75c8d97672ff62ee3574ef75c809c3eb37c"
+}

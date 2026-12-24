@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextModifiers/russet_comet_garden",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wrapped_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "wrapped_stack",
+      "kind": "geometry",
+      "value": [140.0, 75.0]
+    },
+    {
+      "key": "wrapped_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 127.666667, 58.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e46b6721d536e29758ed0b0564e5105372fc7922dcc229ef25efaff6875c897"
+}

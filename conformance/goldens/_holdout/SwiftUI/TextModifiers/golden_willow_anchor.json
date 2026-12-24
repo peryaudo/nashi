@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/golden_willow_anchor",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "head_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "head_stack",
+      "kind": "geometry",
+      "value": [97.0, 57.0]
+    },
+    {
+      "key": "head_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 95.666667, 57.0]
+    },
+    {
+      "key": "middle_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "middle_stack",
+      "kind": "geometry",
+      "value": [97.0, 57.0]
+    },
+    {
+      "key": "middle_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 91.0, 57.0]
+    },
+    {
+      "key": "tail_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "tail_stack",
+      "kind": "geometry",
+      "value": [97.0, 57.0]
+    },
+    {
+      "key": "tail_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 89.0, 57.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "009d5291a7161a8cff44da372f69a09d5b01d285ad2a265d51c11e44d1f8ab47"
+}

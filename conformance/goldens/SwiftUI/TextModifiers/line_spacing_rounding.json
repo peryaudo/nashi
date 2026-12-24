@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_spacing_rounding",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "third_two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "third_two_stack",
+      "kind": "geometry",
+      "value": [21.0, 41.333333]
+    },
+    {
+      "key": "third_two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 41.333333]
+    },
+    {
+      "key": "third_five_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "third_five_stack",
+      "kind": "geometry",
+      "value": [21.0, 108.333333]
+    },
+    {
+      "key": "third_five_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 108.333333]
+    },
+    {
+      "key": "small_two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "small_two_stack",
+      "kind": "geometry",
+      "value": [21.0, 38.666667]
+    },
+    {
+      "key": "small_two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 38.666667]
+    },
+    {
+      "key": "small_five_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "small_five_stack",
+      "kind": "geometry",
+      "value": [21.0, 96.666667]
+    },
+    {
+      "key": "small_five_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 96.666667]
+    },
+    {
+      "key": "large_two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "large_two_stack",
+      "kind": "geometry",
+      "value": [21.0, 48.333333]
+    },
+    {
+      "key": "large_two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 48.333333]
+    },
+    {
+      "key": "large_five_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "large_five_stack",
+      "kind": "geometry",
+      "value": [21.0, 136.0]
+    },
+    {
+      "key": "large_five_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 136.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3850151a1e2251aa86fc650b09f201b3c2be35d35570ccae827b95970713d486"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/kerning_precedence",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kerned_names",
+      "kind": "value",
+      "value": ["stack", "text_over_view", "text_twice", "text_twice_reversed", "view_only"]
+    },
+    {
+      "key": "kerned_stack",
+      "kind": "geometry",
+      "value": [90.0, 80.0]
+    },
+    {
+      "key": "kerned_text_over_view",
+      "kind": "geometry",
+      "value": [0.0, 40.0, 60.0, 20.0]
+    },
+    {
+      "key": "kerned_text_twice",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 20.0]
+    },
+    {
+      "key": "kerned_text_twice_reversed",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 90.0, 20.0]
+    },
+    {
+      "key": "kerned_view_only",
+      "kind": "geometry",
+      "value": [0.0, 60.0, 80.0, 20.0]
+    },
+    {
+      "key": "views_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "views_stack",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "views_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e77ea666b273f1fcc4300f0c0f1dd27cb446f6aa653efe6e8898008488ae8e70"
+}

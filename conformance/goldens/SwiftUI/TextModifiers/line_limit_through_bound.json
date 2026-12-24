@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_through_bound",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_one_stack",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "two_one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "four_one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "four_one_stack",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "four_one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "two_three_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_three_stack",
+      "kind": "geometry",
+      "value": [60.0, 40.0]
+    },
+    {
+      "key": "two_three_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 40.0]
+    },
+    {
+      "key": "four_three_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "four_three_stack",
+      "kind": "geometry",
+      "value": [40.0, 60.0]
+    },
+    {
+      "key": "four_three_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 40.0, 60.0]
+    },
+    {
+      "key": "two_six_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_six_stack",
+      "kind": "geometry",
+      "value": [30.0, 40.0]
+    },
+    {
+      "key": "two_six_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 40.0]
+    },
+    {
+      "key": "four_six_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "four_six_stack",
+      "kind": "geometry",
+      "value": [30.0, 80.0]
+    },
+    {
+      "key": "four_six_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e8b7a8c5a967806e72311ee2d383d427e0023b88d9ab7add58b8ec063b8d78"
+}

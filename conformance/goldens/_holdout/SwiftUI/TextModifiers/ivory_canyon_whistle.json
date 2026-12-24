@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/TextModifiers/ivory_canyon_whistle",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "w130_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w130_stack",
+      "kind": "geometry",
+      "value": [130.0, 17.333333]
+    },
+    {
+      "key": "w130_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 128.333333, 17.333333]
+    },
+    {
+      "key": "w104_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w104_stack",
+      "kind": "geometry",
+      "value": [104.0, 14.0]
+    },
+    {
+      "key": "w104_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 100.333333, 14.0]
+    },
+    {
+      "key": "w91_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w91_stack",
+      "kind": "geometry",
+      "value": [91.0, 14.0]
+    },
+    {
+      "key": "w91_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 86.333333, 14.0]
+    },
+    {
+      "key": "w70_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w70_stack",
+      "kind": "geometry",
+      "value": [70.0, 14.0]
+    },
+    {
+      "key": "w70_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 69.666667, 14.0]
+    },
+    {
+      "key": "w30_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w30_stack",
+      "kind": "geometry",
+      "value": [30.0, 14.0]
+    },
+    {
+      "key": "w30_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 25.333333, 14.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e045d124a81b0e3900ffc77fbbd80b3fd2e7a6ab826bb085324f4573447b40e5"
+}

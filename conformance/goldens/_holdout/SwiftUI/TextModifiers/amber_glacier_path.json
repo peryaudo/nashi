@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TextModifiers/amber_glacier_path",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "short_names",
+      "kind": "value",
+      "value": ["below", "stack", "text"]
+    },
+    {
+      "key": "short_below",
+      "kind": "geometry",
+      "value": [4.166667, 59.666667, 12.0, 6.0]
+    },
+    {
+      "key": "short_stack",
+      "kind": "geometry",
+      "value": [20.333333, 65.666667]
+    },
+    {
+      "key": "short_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.333333, 59.666667]
+    },
+    {
+      "key": "long_names",
+      "kind": "value",
+      "value": ["below", "stack", "text"]
+    },
+    {
+      "key": "long_below",
+      "kind": "geometry",
+      "value": [4.166667, 59.666667, 12.0, 6.0]
+    },
+    {
+      "key": "long_stack",
+      "kind": "geometry",
+      "value": [20.333333, 65.666667]
+    },
+    {
+      "key": "long_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.333333, 59.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc83dc31f51133c73c75647e5da81eb5947697fe6774fa28c0a8e92f1d5ce072"
+}

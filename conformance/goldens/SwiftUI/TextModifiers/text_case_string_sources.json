@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TextModifiers/text_case_string_sources",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cased_names",
+      "kind": "value",
+      "value": ["key", "key_control", "stack", "string", "string_control", "verbatim", "verbatim_control"]
+    },
+    {
+      "key": "cased_key",
+      "kind": "geometry",
+      "value": [0.0, 45.333333, 215.333333, 22.666667]
+    },
+    {
+      "key": "cased_key_control",
+      "kind": "geometry",
+      "value": [0.0, 113.333333, 215.333333, 22.666667]
+    },
+    {
+      "key": "cased_stack",
+      "kind": "geometry",
+      "value": [215.333333, 136.0]
+    },
+    {
+      "key": "cased_string",
+      "kind": "geometry",
+      "value": [0.0, 22.666667, 165.333333, 22.666667]
+    },
+    {
+      "key": "cased_string_control",
+      "kind": "geometry",
+      "value": [0.0, 90.666667, 165.333333, 22.666667]
+    },
+    {
+      "key": "cased_verbatim",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 183.0, 22.666667]
+    },
+    {
+      "key": "cased_verbatim_control",
+      "kind": "geometry",
+      "value": [0.0, 68.0, 183.0, 22.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e2ba661edee27135dbbd706a0da8e7ce77d3922c18809c2b64daeba88a8cb27"
+}

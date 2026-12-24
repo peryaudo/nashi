@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/TextModifiers/plum_ridge_weathervane",
+  "records": [
+    {
+      "key": "written",
+      "kind": "value",
+      "value": "limit=0 spacing=-0.5 factor=1.0 mode=head case=uppercase"
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "written": "limit=3 spacing=2.5 factor=1.0 mode=tail case=lowercase"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f233105ff425c7ed52b5e8cd77ea4d6cc1a671faa79667d8763deee4fb3aa46"
+}

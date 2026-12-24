@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextModifiers/compile_modifier_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4252cbddf17e045b0746f6ccc91cffbcebac86331ef5adceb146ad90617ece6"
+}

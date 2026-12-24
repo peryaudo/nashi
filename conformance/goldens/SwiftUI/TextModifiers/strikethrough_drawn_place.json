@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextModifiers/strikethrough_drawn_place",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "active_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "active_bounds",
+      "kind": "geometry",
+      "value": [0.0, 24.333333, 133.333333, 3.0]
+    },
+    {
+      "key": "inactive_drawn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text_form_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text_form_bounds",
+      "kind": "geometry",
+      "value": [20.0, 34.333333, 133.333333, 3.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6db5c7406419fec3aba3208e63954fac04f134eb709d561f26248d6e506e8246"
+}

@@ -1,0 +1,118 @@
+{
+  "probe": "SwiftUI/TextModifiers/tightening_slightly_narrow",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gothic99_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "gothic99_stack",
+      "kind": "geometry",
+      "value": [99.0, 20.0]
+    },
+    {
+      "key": "gothic99_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 90.0, 20.0]
+    },
+    {
+      "key": "gothic98_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "gothic98_stack",
+      "kind": "geometry",
+      "value": [98.0, 20.0]
+    },
+    {
+      "key": "gothic98_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 90.0, 20.0]
+    },
+    {
+      "key": "gothic97_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "gothic97_stack",
+      "kind": "geometry",
+      "value": [97.0, 20.0]
+    },
+    {
+      "key": "gothic97_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 90.0, 20.0]
+    },
+    {
+      "key": "ideal_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "ideal_stack",
+      "kind": "geometry",
+      "value": [144.666667, 22.666667]
+    },
+    {
+      "key": "ideal_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 144.666667, 22.666667]
+    },
+    {
+      "key": "sans146_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "sans146_stack",
+      "kind": "geometry",
+      "value": [146.0, 22.666667]
+    },
+    {
+      "key": "sans146_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 144.666667, 22.666667]
+    },
+    {
+      "key": "sans145_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "sans145_stack",
+      "kind": "geometry",
+      "value": [145.0, 22.666667]
+    },
+    {
+      "key": "sans145_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 144.666667, 22.666667]
+    },
+    {
+      "key": "sans143_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "sans143_stack",
+      "kind": "geometry",
+      "value": [143.0, 22.666667]
+    },
+    {
+      "key": "sans143_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 137.0, 22.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4100fb64c8ebad1e8f61e90d8b8ee1b26925c8e2733c5388ee91bb997b9150d2"
+}

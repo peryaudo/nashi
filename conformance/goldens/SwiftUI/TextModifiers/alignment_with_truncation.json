@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/alignment_with_truncation",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leading_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "leading_stack",
+      "kind": "geometry",
+      "value": [80.0, 40.0]
+    },
+    {
+      "key": "leading_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 80.0, 40.0]
+    },
+    {
+      "key": "center_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "center_stack",
+      "kind": "geometry",
+      "value": [80.0, 40.0]
+    },
+    {
+      "key": "center_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 80.0, 40.0]
+    },
+    {
+      "key": "trailing_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "trailing_stack",
+      "kind": "geometry",
+      "value": [80.0, 40.0]
+    },
+    {
+      "key": "trailing_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 80.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf8fc068f4364bb32036a6665d5858280aad4b2ce4bdf54fe890e37003426b7c"
+}

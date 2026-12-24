@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TextModifiers/selection_allows_selection",
+  "records": [
+    {
+      "key": "enabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabled",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b8df07ac48eec1e8800678608c6ef9127ad8338579f1449f8f65fbbf45ea840"
+}

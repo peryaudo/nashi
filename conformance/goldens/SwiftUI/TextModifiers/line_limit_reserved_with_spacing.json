@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_reserved_with_spacing",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reserved_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "reserved_stack",
+      "kind": "geometry",
+      "value": [20.0, 60.0]
+    },
+    {
+      "key": "reserved_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 60.0]
+    },
+    {
+      "key": "from_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "from_stack",
+      "kind": "geometry",
+      "value": [20.0, 60.0]
+    },
+    {
+      "key": "from_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 60.0]
+    },
+    {
+      "key": "closed_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "closed_stack",
+      "kind": "geometry",
+      "value": [20.0, 40.0]
+    },
+    {
+      "key": "closed_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37683f9bffb9e13e2626ddf2bf238fe1ad94f6a3ae9f61ae9c44a75bbde1f21a"
+}

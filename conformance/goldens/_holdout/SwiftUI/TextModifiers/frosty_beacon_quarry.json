@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/frosty_beacon_quarry",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "one_stack",
+      "kind": "geometry",
+      "value": [120.0, 21.0]
+    },
+    {
+      "key": "one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 61.333333, 17.666667]
+    },
+    {
+      "key": "two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_stack",
+      "kind": "geometry",
+      "value": [120.0, 37.0]
+    },
+    {
+      "key": "two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 61.333333, 35.0]
+    },
+    {
+      "key": "four_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "four_stack",
+      "kind": "geometry",
+      "value": [120.0, 75.0]
+    },
+    {
+      "key": "four_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 61.333333, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a46e84e7ad80c8212930b876c1b73a48d40e287430c8eca1c0b50450e973fb2"
+}

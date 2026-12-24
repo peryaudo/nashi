@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/alignment_with_spacing",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leading_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "leading_stack",
+      "kind": "geometry",
+      "value": [60.0, 78.0]
+    },
+    {
+      "key": "leading_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 78.0]
+    },
+    {
+      "key": "center_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "center_stack",
+      "kind": "geometry",
+      "value": [60.0, 78.0]
+    },
+    {
+      "key": "center_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 78.0]
+    },
+    {
+      "key": "trailing_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "trailing_stack",
+      "kind": "geometry",
+      "value": [60.0, 78.0]
+    },
+    {
+      "key": "trailing_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 78.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5d50d906eebcf214041b1a8244efa9dd4401c7c3326ebe878fc0e9bf41fd15c"
+}

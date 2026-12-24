@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TextModifiers/scale_factor_in_row",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_names",
+      "kind": "value",
+      "value": ["plain", "scalable", "stack"]
+    },
+    {
+      "key": "first_plain",
+      "kind": "geometry",
+      "value": [77.5, 0.0, 70.0, 20.0]
+    },
+    {
+      "key": "first_scalable",
+      "kind": "geometry",
+      "value": [2.5, 2.5, 75.0, 15.0]
+    },
+    {
+      "key": "first_stack",
+      "kind": "geometry",
+      "value": [150.0, 20.0]
+    },
+    {
+      "key": "second_names",
+      "kind": "value",
+      "value": ["plain", "scalable", "stack"]
+    },
+    {
+      "key": "second_plain",
+      "kind": "geometry",
+      "value": [50.0, 0.0, 50.0, 20.0]
+    },
+    {
+      "key": "second_scalable",
+      "kind": "geometry",
+      "value": [0.0, 5.0, 50.0, 10.0]
+    },
+    {
+      "key": "second_stack",
+      "kind": "geometry",
+      "value": [100.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15eb72411e5095e6247ff5e53f3ee7f2104ab429e120bf233114bb9063c6fd86"
+}

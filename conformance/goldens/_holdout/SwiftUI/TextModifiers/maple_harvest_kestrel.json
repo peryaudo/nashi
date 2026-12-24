@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextModifiers/maple_harvest_kestrel",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kerned_names",
+      "kind": "value",
+      "value": ["first_wins_or_last", "stack", "view_only", "zero_over_view"]
+    },
+    {
+      "key": "kerned_first_wins_or_last",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 73.666667, 18.0]
+    },
+    {
+      "key": "kerned_stack",
+      "kind": "geometry",
+      "value": [91.0, 54.0]
+    },
+    {
+      "key": "kerned_view_only",
+      "kind": "geometry",
+      "value": [0.0, 36.0, 91.0, 18.0]
+    },
+    {
+      "key": "kerned_zero_over_view",
+      "kind": "geometry",
+      "value": [0.0, 18.0, 63.0, 18.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe888480a0cbeddb1620f9a62844ddca1d3617f469360b936b29fc317417abce"
+}

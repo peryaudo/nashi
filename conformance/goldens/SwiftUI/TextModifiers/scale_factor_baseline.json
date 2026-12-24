@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/TextModifiers/scale_factor_baseline",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fits_names",
+      "kind": "value",
+      "value": ["other", "scaled", "stack"]
+    },
+    {
+      "key": "fits_other",
+      "kind": "geometry",
+      "value": [160.0, 0.0, 10.0, 20.0]
+    },
+    {
+      "key": "fits_scaled",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 160.0, 20.0]
+    },
+    {
+      "key": "fits_stack",
+      "kind": "geometry",
+      "value": [170.0, 20.0]
+    },
+    {
+      "key": "scaled_names",
+      "kind": "value",
+      "value": ["other", "scaled", "stack"]
+    },
+    {
+      "key": "scaled_other",
+      "kind": "geometry",
+      "value": [90.0, 0.0, 10.0, 20.0]
+    },
+    {
+      "key": "scaled_scaled",
+      "kind": "geometry",
+      "value": [0.0, 1.666667, 90.0, 18.0]
+    },
+    {
+      "key": "scaled_stack",
+      "kind": "geometry",
+      "value": [100.0, 20.0]
+    },
+    {
+      "key": "floor_names",
+      "kind": "value",
+      "value": ["other", "scaled", "stack"]
+    },
+    {
+      "key": "floor_other",
+      "kind": "geometry",
+      "value": [50.0, 0.0, 10.0, 20.0]
+    },
+    {
+      "key": "floor_scaled",
+      "kind": "geometry",
+      "value": [0.0, 9.0, 50.0, 10.0]
+    },
+    {
+      "key": "floor_stack",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acc5b5ac6d4ed162cad4cc6fd7e383acfc3c9cd411bc6b063b08157d87105cd6"
+}

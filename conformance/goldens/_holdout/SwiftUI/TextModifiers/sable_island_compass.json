@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/sable_island_compass",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cased_names",
+      "kind": "value",
+      "value": ["inner", "lower", "stack", "turkish", "upper"]
+    },
+    {
+      "key": "cased_inner",
+      "kind": "geometry",
+      "value": [0.0, 81.0, 139.666667, 27.0]
+    },
+    {
+      "key": "cased_lower",
+      "kind": "geometry",
+      "value": [0.0, 27.0, 171.0, 27.0]
+    },
+    {
+      "key": "cased_stack",
+      "kind": "geometry",
+      "value": [232.333333, 108.0]
+    },
+    {
+      "key": "cased_turkish",
+      "kind": "geometry",
+      "value": [0.0, 54.0, 173.666667, 27.0]
+    },
+    {
+      "key": "cased_upper",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 232.333333, 27.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5043b688a074e2a5c33d7248abcc5205617def99f4b116e35fe8c17535ea283f"
+}

@@ -1,0 +1,37 @@
+{
+  "probe": "SwiftUI/TextModifiers/quiet_cedar_valley",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negative_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "negative_stack",
+      "kind": "geometry",
+      "value": [33.0, 23.666667]
+    },
+    {
+      "key": "negative_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 33.0, 23.666667]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "negative": "limit=-7 spacing=0.0 factor=1.0 mode=tail case=nil",
+        "outer": "limit=6 spacing=0.0 factor=1.0 mode=tail case=nil",
+        "range": "limit=9 spacing=0.0 factor=1.0 mode=tail case=nil"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63a076de2f06ddb25958c611cdab45873c496c91c394faa19caa91dc2e74ca06"
+}

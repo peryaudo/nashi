@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_spacing_baseline_alignment",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_names",
+      "kind": "value",
+      "value": ["single", "spaced", "stack"]
+    },
+    {
+      "key": "first_single",
+      "kind": "geometry",
+      "value": [10.0, 0.0, 17.666667, 35.0]
+    },
+    {
+      "key": "first_spaced",
+      "kind": "geometry",
+      "value": [0.0, 13.0, 10.0, 51.0]
+    },
+    {
+      "key": "first_stack",
+      "kind": "geometry",
+      "value": [27.666667, 64.0]
+    },
+    {
+      "key": "last_names",
+      "kind": "value",
+      "value": ["single", "spaced", "stack"]
+    },
+    {
+      "key": "last_single",
+      "kind": "geometry",
+      "value": [10.0, 18.0, 17.666667, 35.0]
+    },
+    {
+      "key": "last_spaced",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 51.0]
+    },
+    {
+      "key": "last_stack",
+      "kind": "geometry",
+      "value": [27.666667, 53.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8915dc6089dfb6a1c73c5b68ba3bfaeaa1c89a05a2a619c68eb0034e06ccdf09"
+}

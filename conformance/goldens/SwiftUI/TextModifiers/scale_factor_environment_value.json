@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/TextModifiers/scale_factor_environment_value",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "above": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil",
+        "half": "limit=nil spacing=0.0 factor=0.5 mode=tail case=nil",
+        "inner": "limit=nil spacing=0.0 factor=0.25 mode=tail case=nil",
+        "zero": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37d9818af78622d255e85f33dcb7b161e0843b56508975b18367387236574cda"
+}

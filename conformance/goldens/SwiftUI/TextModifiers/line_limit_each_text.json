@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_each_text",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "column_names",
+      "kind": "value",
+      "value": ["first", "second", "stack", "third"]
+    },
+    {
+      "key": "column_first",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 40.0]
+    },
+    {
+      "key": "column_second",
+      "kind": "geometry",
+      "value": [0.0, 40.0, 30.0, 40.0]
+    },
+    {
+      "key": "column_stack",
+      "kind": "geometry",
+      "value": [30.0, 100.0]
+    },
+    {
+      "key": "column_third",
+      "kind": "geometry",
+      "value": [0.0, 80.0, 10.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ee1e0149c0cb10a02675465a5b8e24a0f4a263095bb0a7eea5c64db01d0f1ca"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextModifiers/fixed_size_in_row",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "row_names",
+      "kind": "value",
+      "value": ["fixed", "flexible", "free", "stack"]
+    },
+    {
+      "key": "row_fixed",
+      "kind": "geometry",
+      "value": [0.0, 20.0, 140.0, 20.0]
+    },
+    {
+      "key": "row_flexible",
+      "kind": "geometry",
+      "value": [140.0, 0.0, 20.0, 60.0]
+    },
+    {
+      "key": "row_free",
+      "kind": "geometry",
+      "value": [160.0, 0.0, 20.0, 60.0]
+    },
+    {
+      "key": "row_stack",
+      "kind": "geometry",
+      "value": [180.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6d94ba61260b420960556839a279e275ebf3c36588c8c87fc5beecf5c4ef4f9"
+}

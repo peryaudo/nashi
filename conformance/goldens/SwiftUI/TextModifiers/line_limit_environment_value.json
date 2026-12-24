@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_environment_value",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "closed": "limit=4 spacing=0.0 factor=1.0 mode=tail case=nil",
+        "from": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil",
+        "none": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil",
+        "plain": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil",
+        "reserved": "limit=2 spacing=0.0 factor=1.0 mode=tail case=nil",
+        "through": "limit=4 spacing=0.0 factor=1.0 mode=tail case=nil",
+        "two": "limit=2 spacing=0.0 factor=1.0 mode=tail case=nil",
+        "unreserved": "limit=2 spacing=0.0 factor=1.0 mode=tail case=nil",
+        "zero": "limit=0 spacing=0.0 factor=1.0 mode=tail case=nil"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "021a2779cf707e2b6a395e0c8339a3c9c471eb53a0da55e98429a9000deca968"
+}

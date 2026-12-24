@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_spacing_negative",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "small_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "small_stack",
+      "kind": "geometry",
+      "value": [30.0, 60.0]
+    },
+    {
+      "key": "small_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 60.0]
+    },
+    {
+      "key": "large_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "large_stack",
+      "kind": "geometry",
+      "value": [30.0, 60.0]
+    },
+    {
+      "key": "large_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43a51e86f276feb30c7eb362baea87870faecbcc0674fba4bcf30001957d3629"
+}

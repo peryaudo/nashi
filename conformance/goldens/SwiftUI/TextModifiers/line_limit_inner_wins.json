@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_inner_wins",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_in_one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "nil_in_one_stack",
+      "kind": "geometry",
+      "value": [10.0, 100.0]
+    },
+    {
+      "key": "nil_in_one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 100.0]
+    },
+    {
+      "key": "three_in_one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "three_in_one_stack",
+      "kind": "geometry",
+      "value": [30.0, 60.0]
+    },
+    {
+      "key": "three_in_one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 60.0]
+    },
+    {
+      "key": "one_in_three_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "one_in_three_stack",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "one_in_three_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c92d9035a2d396c9aeca053012ed070588f1d756357ced84924ee4ab41de3448"
+}

@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/TextModifiers/scale_factor_out_of_range",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "one_stack",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 20.0]
+    },
+    {
+      "key": "above_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "above_stack",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "above_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 20.0]
+    },
+    {
+      "key": "zero_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "zero_stack",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "zero_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 20.0]
+    },
+    {
+      "key": "negative_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "negative_stack",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "negative_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8040ef33163792e346a7dd29093d95e57fdd7b41888f63d14da608cb5e4a4f36"
+}

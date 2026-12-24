@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/TextModifiers/selection_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one_plain_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "one_plain_stack",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "one_plain_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "one_enabled_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "one_enabled_stack",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "one_enabled_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "one_disabled_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "one_disabled_stack",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "one_disabled_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "one_nested_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "one_nested_stack",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "one_nested_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    },
+    {
+      "key": "two_plain_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_plain_stack",
+      "kind": "geometry",
+      "value": [50.0, 40.0]
+    },
+    {
+      "key": "two_plain_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 50.0, 40.0]
+    },
+    {
+      "key": "two_enabled_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_enabled_stack",
+      "kind": "geometry",
+      "value": [50.0, 40.0]
+    },
+    {
+      "key": "two_enabled_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 50.0, 40.0]
+    },
+    {
+      "key": "two_disabled_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_disabled_stack",
+      "kind": "geometry",
+      "value": [50.0, 40.0]
+    },
+    {
+      "key": "two_disabled_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 50.0, 40.0]
+    },
+    {
+      "key": "two_nested_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_nested_stack",
+      "kind": "geometry",
+      "value": [50.0, 40.0]
+    },
+    {
+      "key": "two_nested_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 50.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b565a5172c3d04757cae48ae123d5ec8981ca585e227ee39bbc30468c7d573e"
+}

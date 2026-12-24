@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_spacing_in_limited_height",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sixty_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "sixty_stack",
+      "kind": "geometry",
+      "value": [95.0, 60.0]
+    },
+    {
+      "key": "sixty_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 95.0, 50.0]
+    },
+    {
+      "key": "eighty_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "eighty_stack",
+      "kind": "geometry",
+      "value": [95.0, 80.0]
+    },
+    {
+      "key": "eighty_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 95.0, 80.0]
+    },
+    {
+      "key": "hundred_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "hundred_stack",
+      "kind": "geometry",
+      "value": [95.0, 100.0]
+    },
+    {
+      "key": "hundred_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 95.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2693e5c42e2644eabb40f7962a5fd62d5cb9f3365a31eeddf996c8387c00b1b0"
+}

@@ -1,0 +1,148 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_spacing_line_counts",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero_one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "zero_one_stack",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "zero_one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "zero_two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "zero_two_stack",
+      "kind": "geometry",
+      "value": [20.0, 40.0]
+    },
+    {
+      "key": "zero_two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 40.0]
+    },
+    {
+      "key": "zero_four_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "zero_four_stack",
+      "kind": "geometry",
+      "value": [10.0, 80.0]
+    },
+    {
+      "key": "zero_four_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 80.0]
+    },
+    {
+      "key": "seven_one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "seven_one_stack",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "seven_one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "seven_two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "seven_two_stack",
+      "kind": "geometry",
+      "value": [20.0, 47.0]
+    },
+    {
+      "key": "seven_two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 47.0]
+    },
+    {
+      "key": "seven_four_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "seven_four_stack",
+      "kind": "geometry",
+      "value": [10.0, 101.0]
+    },
+    {
+      "key": "seven_four_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 101.0]
+    },
+    {
+      "key": "half_one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "half_one_stack",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "half_one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "half_two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "half_two_stack",
+      "kind": "geometry",
+      "value": [20.0, 50.666667]
+    },
+    {
+      "key": "half_two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 50.666667]
+    },
+    {
+      "key": "half_four_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "half_four_stack",
+      "kind": "geometry",
+      "value": [10.0, 111.666667]
+    },
+    {
+      "key": "half_four_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 10.0, 111.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b09fc145398800afcfb713ddd9b11a5d08c7e256186d0df8a1248716e88353d3"
+}

@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/TextModifiers/velvet_prairie_clock",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tail_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "tail_stack",
+      "kind": "geometry",
+      "value": [90.0, 20.333333]
+    },
+    {
+      "key": "tail_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 90.0, 20.333333]
+    },
+    {
+      "key": "head_tail_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "head_tail_stack",
+      "kind": "geometry",
+      "value": [90.0, 20.333333]
+    },
+    {
+      "key": "head_tail_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 89.0, 20.333333]
+    },
+    {
+      "key": "middle_tail_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "middle_tail_stack",
+      "kind": "geometry",
+      "value": [90.0, 20.333333]
+    },
+    {
+      "key": "middle_tail_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 80.0, 20.333333]
+    },
+    {
+      "key": "wide_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "wide_stack",
+      "kind": "geometry",
+      "value": [143.0, 20.333333]
+    },
+    {
+      "key": "wide_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 133.0, 20.333333]
+    },
+    {
+      "key": "head_wide_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "head_wide_stack",
+      "kind": "geometry",
+      "value": [143.0, 20.333333]
+    },
+    {
+      "key": "head_wide_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 142.0, 20.333333]
+    },
+    {
+      "key": "middle_wide_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "middle_wide_stack",
+      "kind": "geometry",
+      "value": [143.0, 20.333333]
+    },
+    {
+      "key": "middle_wide_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 140.0, 20.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0f66ec2c1e3b219e02f15e7785e8f96543612baf50f30eb885274cced99b058"
+}

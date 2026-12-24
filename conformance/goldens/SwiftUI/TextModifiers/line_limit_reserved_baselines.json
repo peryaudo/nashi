@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_reserved_baselines",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_names",
+      "kind": "value",
+      "value": ["other", "reserved", "stack"]
+    },
+    {
+      "key": "first_other",
+      "kind": "geometry",
+      "value": [20.0, 0.0, 17.666667, 35.0]
+    },
+    {
+      "key": "first_reserved",
+      "kind": "geometry",
+      "value": [0.0, 13.0, 20.0, 60.0]
+    },
+    {
+      "key": "first_stack",
+      "kind": "geometry",
+      "value": [37.666667, 73.0]
+    },
+    {
+      "key": "last_names",
+      "kind": "value",
+      "value": ["other", "reserved", "stack"]
+    },
+    {
+      "key": "last_other",
+      "kind": "geometry",
+      "value": [20.0, 0.0, 17.666667, 35.0]
+    },
+    {
+      "key": "last_reserved",
+      "kind": "geometry",
+      "value": [0.0, 13.0, 20.0, 60.0]
+    },
+    {
+      "key": "last_stack",
+      "kind": "geometry",
+      "value": [37.666667, 73.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1154bae2cc692ee613cf5a3f2810febc22ab211a8359c080ac2faa292777270"
+}

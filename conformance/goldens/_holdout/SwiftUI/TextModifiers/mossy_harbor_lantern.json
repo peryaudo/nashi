@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/mossy_harbor_lantern",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "four_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "four_stack",
+      "kind": "geometry",
+      "value": [41.0, 67.333333]
+    },
+    {
+      "key": "four_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 41.0, 67.333333]
+    },
+    {
+      "key": "six_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "six_stack",
+      "kind": "geometry",
+      "value": [34.333333, 100.666667]
+    },
+    {
+      "key": "six_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.333333, 100.666667]
+    },
+    {
+      "key": "nine_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "nine_stack",
+      "kind": "geometry",
+      "value": [40.333333, 117.333333]
+    },
+    {
+      "key": "nine_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 40.333333, 117.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bdf683eafc1bd6a6f61975a169b28d5359f2913edd56b017e069b6073d3acf0"
+}

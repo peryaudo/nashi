@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/TextModifiers/scale_factor_proportional_font",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "w190_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w190_stack",
+      "kind": "geometry",
+      "value": [190.0, 22.666667]
+    },
+    {
+      "key": "w190_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 189.0, 22.666667]
+    },
+    {
+      "key": "w180_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w180_stack",
+      "kind": "geometry",
+      "value": [180.0, 21.333333]
+    },
+    {
+      "key": "w180_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 179.666667, 21.333333]
+    },
+    {
+      "key": "w170_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w170_stack",
+      "kind": "geometry",
+      "value": [170.0, 20.0]
+    },
+    {
+      "key": "w170_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 168.0, 20.0]
+    },
+    {
+      "key": "w155_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w155_stack",
+      "kind": "geometry",
+      "value": [155.0, 18.333333]
+    },
+    {
+      "key": "w155_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 153.666667, 18.333333]
+    },
+    {
+      "key": "w141_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w141_stack",
+      "kind": "geometry",
+      "value": [141.0, 16.666667]
+    },
+    {
+      "key": "w141_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 139.666667, 16.666667]
+    },
+    {
+      "key": "w130_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w130_stack",
+      "kind": "geometry",
+      "value": [130.0, 15.666667]
+    },
+    {
+      "key": "w130_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 130.0, 15.666667]
+    },
+    {
+      "key": "w115_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w115_stack",
+      "kind": "geometry",
+      "value": [115.0, 13.666667]
+    },
+    {
+      "key": "w115_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 113.666667, 13.666667]
+    },
+    {
+      "key": "w100_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w100_stack",
+      "kind": "geometry",
+      "value": [100.0, 12.0]
+    },
+    {
+      "key": "w100_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 99.333333, 12.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f4fc10a88e4648478101a7dbb15e3a22298b2755dd92bf4667b221b15280794"
+}

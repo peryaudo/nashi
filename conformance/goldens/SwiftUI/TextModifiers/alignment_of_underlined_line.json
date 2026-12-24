@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/alignment_of_underlined_line",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leading_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leading_bounds",
+      "kind": "geometry",
+      "value": [0.0, 19.666667, 34.0, 1.666667]
+    },
+    {
+      "key": "center_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "center_bounds",
+      "kind": "geometry",
+      "value": [50.0, 19.666667, 34.0, 1.666667]
+    },
+    {
+      "key": "trailing_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "trailing_bounds",
+      "kind": "geometry",
+      "value": [100.0, 19.666667, 33.333333, 1.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff1ace6d0f23353da0b0714e3261c1204401945112ae3ca563a98994ca9dbd1b"
+}

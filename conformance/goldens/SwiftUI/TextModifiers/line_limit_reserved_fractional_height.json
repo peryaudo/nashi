@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_reserved_fractional_height",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lines1_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "lines1_stack",
+      "kind": "geometry",
+      "value": [21.0, 19.0]
+    },
+    {
+      "key": "lines1_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 19.0]
+    },
+    {
+      "key": "lines2_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "lines2_stack",
+      "kind": "geometry",
+      "value": [21.0, 38.666667]
+    },
+    {
+      "key": "lines2_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 38.666667]
+    },
+    {
+      "key": "lines3_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "lines3_stack",
+      "kind": "geometry",
+      "value": [21.0, 58.333333]
+    },
+    {
+      "key": "lines3_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 58.333333]
+    },
+    {
+      "key": "lines6_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "lines6_stack",
+      "kind": "geometry",
+      "value": [21.0, 117.0]
+    },
+    {
+      "key": "lines6_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 117.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49e6c2728cc925c2bbec40aea49030a0434fb0225d9534238d008d9bfe8767ea"
+}

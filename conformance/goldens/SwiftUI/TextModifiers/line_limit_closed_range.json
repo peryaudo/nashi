@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_closed_range",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closed_one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "closed_one_stack",
+      "kind": "geometry",
+      "value": [20.0, 40.0]
+    },
+    {
+      "key": "closed_one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 40.0]
+    },
+    {
+      "key": "closed_three_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "closed_three_stack",
+      "kind": "geometry",
+      "value": [40.0, 60.0]
+    },
+    {
+      "key": "closed_three_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 40.0, 60.0]
+    },
+    {
+      "key": "closed_six_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "closed_six_stack",
+      "kind": "geometry",
+      "value": [30.0, 80.0]
+    },
+    {
+      "key": "closed_six_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42482dce156c3c3095fca08942b828c4511b24a3914eaf8706156b5f59f68a2e"
+}

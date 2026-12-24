@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/truncation_head_two_lines",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "narrow_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "narrow_stack",
+      "kind": "geometry",
+      "value": [75.0, 45.0]
+    },
+    {
+      "key": "narrow_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 75.0, 45.0]
+    },
+    {
+      "key": "wide_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "wide_stack",
+      "kind": "geometry",
+      "value": [118.0, 45.0]
+    },
+    {
+      "key": "wide_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 114.666667, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1034b9c838d64df4835cad8146507456bb6cd09da343037e1141ae7d7d469f7c"
+}

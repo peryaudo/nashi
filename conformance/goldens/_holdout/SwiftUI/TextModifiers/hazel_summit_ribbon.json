@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/TextModifiers/hazel_summit_ribbon",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "small_three_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "small_three_stack",
+      "kind": "geometry",
+      "value": [8.0, 54.0]
+    },
+    {
+      "key": "small_three_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 8.0, 54.0]
+    },
+    {
+      "key": "small_six_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "small_six_stack",
+      "kind": "geometry",
+      "value": [8.0, 111.666667]
+    },
+    {
+      "key": "small_six_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 8.0, 111.666667]
+    },
+    {
+      "key": "large_three_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "large_three_stack",
+      "kind": "geometry",
+      "value": [8.0, 73.0]
+    },
+    {
+      "key": "large_three_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 8.0, 73.0]
+    },
+    {
+      "key": "large_six_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "large_six_stack",
+      "kind": "geometry",
+      "value": [8.0, 159.0]
+    },
+    {
+      "key": "large_six_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 8.0, 159.0]
+    },
+    {
+      "key": "negative_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "negative_stack",
+      "kind": "geometry",
+      "value": [8.0, 47.0]
+    },
+    {
+      "key": "negative_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 8.0, 47.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ec082b55e75c83d1fde431b5b7b620cd73e39fca93f4aeaff2c17c72c2f615c"
+}

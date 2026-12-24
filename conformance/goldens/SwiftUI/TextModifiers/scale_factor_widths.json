@@ -1,0 +1,103 @@
+{
+  "probe": "SwiftUI/TextModifiers/scale_factor_widths",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "w100_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w100_stack",
+      "kind": "geometry",
+      "value": [100.0, 20.0]
+    },
+    {
+      "key": "w100_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 100.0, 20.0]
+    },
+    {
+      "key": "w90_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w90_stack",
+      "kind": "geometry",
+      "value": [90.0, 18.0]
+    },
+    {
+      "key": "w90_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 90.0, 18.0]
+    },
+    {
+      "key": "w75_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w75_stack",
+      "kind": "geometry",
+      "value": [75.0, 15.0]
+    },
+    {
+      "key": "w75_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 75.0, 15.0]
+    },
+    {
+      "key": "w60_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w60_stack",
+      "kind": "geometry",
+      "value": [60.0, 12.0]
+    },
+    {
+      "key": "w60_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 60.0, 12.0]
+    },
+    {
+      "key": "w50_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w50_stack",
+      "kind": "geometry",
+      "value": [50.0, 10.0]
+    },
+    {
+      "key": "w50_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 50.0, 10.0]
+    },
+    {
+      "key": "w40_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "w40_stack",
+      "kind": "geometry",
+      "value": [40.0, 10.0]
+    },
+    {
+      "key": "w40_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 40.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5530273e00fa2eb91f41a06e0d804336b9beffb00228b152db0a8a4396821dbf"
+}

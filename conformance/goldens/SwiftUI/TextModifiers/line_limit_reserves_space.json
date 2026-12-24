@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_reserves_space",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reserved_one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "reserved_one_stack",
+      "kind": "geometry",
+      "value": [20.0, 60.0]
+    },
+    {
+      "key": "reserved_one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 60.0]
+    },
+    {
+      "key": "free_one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "free_one_stack",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "free_one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 20.0, 20.0]
+    },
+    {
+      "key": "reserved_five_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "reserved_five_stack",
+      "kind": "geometry",
+      "value": [30.0, 60.0]
+    },
+    {
+      "key": "reserved_five_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 60.0]
+    },
+    {
+      "key": "free_five_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "free_five_stack",
+      "kind": "geometry",
+      "value": [30.0, 60.0]
+    },
+    {
+      "key": "free_five_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 60.0]
+    },
+    {
+      "key": "zero_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "zero_stack",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "zero_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 30.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1afaa0aaa163a33a6d61fdf4a45ec4ef846cdca094e899dcec4f86dfa58d1447"
+}

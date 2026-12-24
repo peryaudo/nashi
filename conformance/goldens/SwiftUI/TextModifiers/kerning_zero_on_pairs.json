@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/kerning_zero_on_pairs",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pairs_names",
+      "kind": "value",
+      "value": ["gothic_plain", "gothic_zero", "sans_plain", "sans_zero", "stack"]
+    },
+    {
+      "key": "pairs_gothic_plain",
+      "kind": "geometry",
+      "value": [0.0, 90.0, 160.0, 40.0]
+    },
+    {
+      "key": "pairs_gothic_zero",
+      "kind": "geometry",
+      "value": [0.0, 130.0, 160.0, 40.0]
+    },
+    {
+      "key": "pairs_sans_plain",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 192.666667, 45.0]
+    },
+    {
+      "key": "pairs_sans_zero",
+      "kind": "geometry",
+      "value": [0.0, 45.0, 192.666667, 45.0]
+    },
+    {
+      "key": "pairs_stack",
+      "kind": "geometry",
+      "value": [192.666667, 170.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15a8409b4208fb67823d1db10963ce98a48fefd1be6ded52e48267e10e5edafa"
+}

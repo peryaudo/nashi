@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/scale_factor_without_limit",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tall_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "tall_stack",
+      "kind": "geometry",
+      "value": [75.0, 100.0]
+    },
+    {
+      "key": "tall_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 50.0, 60.0]
+    },
+    {
+      "key": "short_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "short_stack",
+      "kind": "geometry",
+      "value": [75.0, 20.0]
+    },
+    {
+      "key": "short_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 73.666667, 10.666667]
+    },
+    {
+      "key": "medium_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "medium_stack",
+      "kind": "geometry",
+      "value": [75.0, 40.0]
+    },
+    {
+      "key": "medium_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 75.0, 33.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f8195fd1aff6cda445396020ed588a23aa41bb984287172aad2a3e0891886e5"
+}

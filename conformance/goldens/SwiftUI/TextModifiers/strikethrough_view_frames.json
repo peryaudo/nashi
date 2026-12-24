@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextModifiers/strikethrough_view_frames",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lines_names",
+      "kind": "value",
+      "value": ["dash", "dash_dot", "default", "dot", "inactive", "plain", "stack", "two_lines"]
+    },
+    {
+      "key": "lines_dash",
+      "kind": "geometry",
+      "value": [0.0, 64.0, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_dash_dot",
+      "kind": "geometry",
+      "value": [0.0, 85.333333, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_default",
+      "kind": "geometry",
+      "value": [0.0, 21.333333, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_dot",
+      "kind": "geometry",
+      "value": [0.0, 42.666667, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_inactive",
+      "kind": "geometry",
+      "value": [0.0, 149.333333, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_plain",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 36.0, 21.333333]
+    },
+    {
+      "key": "lines_stack",
+      "kind": "geometry",
+      "value": [77.333333, 170.666667]
+    },
+    {
+      "key": "lines_two_lines",
+      "kind": "geometry",
+      "value": [0.0, 106.666667, 77.333333, 42.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8254b847f34165e8318dd03835d980d9ff251d9c854db3ef87b25fbf8ffc0604"
+}

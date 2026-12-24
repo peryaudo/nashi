@@ -1,0 +1,16 @@
+{
+  "probe": "SwiftUI/TextModifiers/text_case_section_header",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "header": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil",
+        "row": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b8814b3fcb12a3d6bd94db6990d020c3ffd2f3c81bc96cef5477076866c3cda"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/TextModifiers/line_limit_fractional_height",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "none_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "none_stack",
+      "kind": "geometry",
+      "value": [21.0, 114.0]
+    },
+    {
+      "key": "none_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 21.0, 114.0]
+    },
+    {
+      "key": "one_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "one_stack",
+      "kind": "geometry",
+      "value": [38.0, 19.0]
+    },
+    {
+      "key": "one_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 38.0, 19.0]
+    },
+    {
+      "key": "two_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "two_stack",
+      "kind": "geometry",
+      "value": [38.0, 38.0]
+    },
+    {
+      "key": "two_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 38.0, 38.0]
+    },
+    {
+      "key": "three_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "three_stack",
+      "kind": "geometry",
+      "value": [38.0, 57.0]
+    },
+    {
+      "key": "three_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 38.0, 57.0]
+    },
+    {
+      "key": "five_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "five_stack",
+      "kind": "geometry",
+      "value": [38.0, 95.0]
+    },
+    {
+      "key": "five_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 38.0, 95.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e39ccc30a18be1ec4047af1cdbdf0eef9e744b0dc4925073960bae2c306ecf42"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextModifiers/kerning_text_modifier",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kerned_names",
+      "kind": "value",
+      "value": ["ligature_letters", "pairs", "stack", "two_lines"]
+    },
+    {
+      "key": "kerned_ligature_letters",
+      "kind": "geometry",
+      "value": [0.0, 67.666667, 71.666667, 22.666667]
+    },
+    {
+      "key": "kerned_pairs",
+      "kind": "geometry",
+      "value": [0.0, 45.0, 67.333333, 22.666667]
+    },
+    {
+      "key": "kerned_stack",
+      "kind": "geometry",
+      "value": [75.333333, 90.333333]
+    },
+    {
+      "key": "kerned_two_lines",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 75.333333, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31c05bdf333134007eade012d2582792189f541d22e6ea536ca593da6210a2ea"
+}

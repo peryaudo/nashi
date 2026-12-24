@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TextModifiers/pearl_heath_signpost",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "under_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "under_bounds",
+      "kind": "geometry",
+      "value": [12.0, 27.666667, 121.333333, 2.333333]
+    },
+    {
+      "key": "strike_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strike_bounds",
+      "kind": "geometry",
+      "value": [0.0, 30.666667, 121.333333, 2.333333]
+    },
+    {
+      "key": "view_off_drawn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "view_on_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "view_on_bounds",
+      "kind": "geometry",
+      "value": [0.0, 27.666667, 141.666667, 34.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7282d14221ff2338262498102d8c0d1895a2459a1ca96c2d71673436ecd2a0e"
+}

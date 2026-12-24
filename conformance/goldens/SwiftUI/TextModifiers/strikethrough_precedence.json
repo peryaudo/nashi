@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextModifiers/strikethrough_precedence",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text_in_off_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text_in_off_bounds",
+      "kind": "geometry",
+      "value": [0.0, 24.333333, 133.333333, 3.0]
+    },
+    {
+      "key": "off_in_view_drawn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inner_off_drawn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inner_on_drawn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner_on_bounds",
+      "kind": "geometry",
+      "value": [0.0, 24.333333, 133.333333, 3.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68a02b00a84d19ad0b5b3a15f94ce68ae82f0ade3c6566bf916b2c334ad99b4e"
+}

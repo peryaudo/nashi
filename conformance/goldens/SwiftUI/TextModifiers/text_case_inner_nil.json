@@ -1,0 +1,46 @@
+{
+  "probe": "SwiftUI/TextModifiers/text_case_inner_nil",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cased_names",
+      "kind": "value",
+      "value": ["inherited", "inner_lower", "inner_nil", "stack"]
+    },
+    {
+      "key": "cased_inherited",
+      "kind": "geometry",
+      "value": [0.0, 90.0, 113.666667, 45.0]
+    },
+    {
+      "key": "cased_inner_lower",
+      "kind": "geometry",
+      "value": [0.0, 45.0, 93.666667, 45.0]
+    },
+    {
+      "key": "cased_inner_nil",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 93.666667, 45.0]
+    },
+    {
+      "key": "cased_stack",
+      "kind": "geometry",
+      "value": [113.666667, 135.0]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "inherited": "limit=nil spacing=0.0 factor=1.0 mode=tail case=uppercase",
+        "inner_nil": "limit=nil spacing=0.0 factor=1.0 mode=tail case=nil"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c1266ad56f6398993a21bc2c2e1412bc019f681645bcde6366d1a3301a56fa1"
+}

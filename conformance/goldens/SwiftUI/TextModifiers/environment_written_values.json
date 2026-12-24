@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TextModifiers/environment_written_values",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": "limit=-2 spacing=-4.0 factor=1.0 mode=middle case=lowercase"
+    },
+    {
+      "key": "set_names",
+      "kind": "value",
+      "value": ["stack", "text"]
+    },
+    {
+      "key": "set_stack",
+      "kind": "geometry",
+      "value": [95.0, 46.0]
+    },
+    {
+      "key": "set_text",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 95.0, 46.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a32aa5796693d6df723e1a2685c1b4ef58124a9010c0e1fee996e253fdecb974"
+}
