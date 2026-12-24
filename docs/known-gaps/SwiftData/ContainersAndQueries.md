@@ -8,6 +8,5 @@
 - `Transaction` has no public initializer on the target (it belongs to SwiftUI), so `@Query(transaction:)` cannot be written with a
   value made by app code; `transaction: nil` in the other forms works.
 - The sixteen macros with `sectionBy` date from iOS 27.0 and are not declared.
-- The entries of this area have no compile probe yet.
 - Migration plans stay with [Store](Store.md).
-- Not verified against the oracle: what the memo lists under "Not probed".
+- Not verified against the oracle: what the memo lists under "Not probed", and every probe of the area until it has a golden.

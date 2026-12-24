@@ -7792,7 +7792,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:transaction:)",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_macro_Query_transaction"
     },
     {
       "name": "Query(filter:sort:order:transaction:)",
@@ -7809,7 +7810,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:order:transaction:)-6kkiu",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_macro_Query_transaction"
     },
     {
       "name": "Query(filter:sort:order:transaction:)",
@@ -7826,7 +7828,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:order:transaction:)-8tk8u",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_macro_Query_transaction"
     },
     {
       "name": "Query(_:transaction:)",
@@ -7843,7 +7846,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/query(_:transaction:)",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_macro_Query_transaction"
     },
     {
       "name": "Query(transaction:)",
@@ -7860,7 +7864,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/query(transaction:)",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_macro_Query_transaction"
     },
     {
       "name": "Query(filter:sort:animation:)",
@@ -7877,7 +7882,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:animation:)",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_macro_Query_animation"
     },
     {
       "name": "Query(filter:sort:order:animation:)",
@@ -7894,7 +7900,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:order:animation:)-80h6f",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_macro_Query_animation"
     },
     {
       "name": "Query(filter:sort:order:animation:)",
@@ -7911,7 +7918,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/query(filter:sort:order:animation:)-pb15",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_macro_Query_animation"
     },
     {
       "name": "Query(_:animation:)",
@@ -7928,7 +7936,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/query(_:animation:)",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_macro_Query_animation"
     },
     {
       "name": "Query(animation:)",
@@ -7945,7 +7954,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/query(animation:)",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_macro_Query_animation"
     },
     {
       "name": "View.modelContainer(for:inMemory:isAutosaveEnabled:isUndoEnabled:onSetup:)",
@@ -7961,7 +7971,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/modelcontainer(for:inmemory:isautosaveenabled:isundoenabled:onsetup:)-18hhy",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_View_modelContainer_types"
     },
     {
       "name": "View.modelContainer(for:inMemory:isAutosaveEnabled:isUndoEnabled:onSetup:)",
@@ -7977,7 +7988,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/modelcontainer(for:inmemory:isautosaveenabled:isundoenabled:onsetup:)-8oc48",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_View_modelContainer_types"
     },
     {
       "name": "View.modelContext(_:)",
@@ -7993,7 +8005,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/modelcontext(_:)",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_modelContext_modifiers"
     },
     {
       "name": "Scene.modelContainer(for:inMemory:isAutosaveEnabled:isUndoEnabled:onSetup:)",
@@ -8009,7 +8022,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scene/modelcontainer(for:inmemory:isautosaveenabled:isundoenabled:onsetup:)",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_Scene_modelContainer_types"
     },
     {
       "name": "Scene.modelContainer(for:inMemory:isAutosaveEnabled:isUndoEnabled:onSetup:)",
@@ -8025,7 +8039,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scene/modelcontainer(for:inmemory:isautosaveenabled:isundoenabled:onsetup:)-2ake3",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_Scene_modelContainer_types"
     },
     {
       "name": "Scene.modelContext(_:)",
@@ -8041,7 +8056,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scene/modelcontext(_:)",
-      "area": "SwiftData/ContainersAndQueries"
+      "area": "SwiftData/ContainersAndQueries",
+      "compileProbe": "SwiftData/ContainersAndQueries/compile_modelContext_modifiers"
     }
   ]
 }

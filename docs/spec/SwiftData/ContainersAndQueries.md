@@ -37,12 +37,29 @@ in `api-docs/SwiftData.json` gives the declaration's page.
 scene's `modelContainer(for:inMemory:onSetup:)`, nested containers on views with types and with a ready container, `modelContext(_:)`,
 a versioned schema, the `@Query` forms with filter, sort, order and animation, and changes saved by a model actor.
 
+## Probes
+
+The public set is in `conformance/probes/SwiftData/ContainersAndQueries`; none has a golden yet, so nothing below is an observation.
+
+| Probes | Question |
+|---|---|
+| `compile_*` | the signatures of the area's entries |
+| `macro_sort_forms_*`, `macro_descriptor_*` | results of the `@Query` forms initially, after insert, delete and save, and after another context saves |
+| `animation_query_*` | results and `body` counts of an animated query beside a plain one |
+| `container_types_*` | the environment's context, `autosaveEnabled`, the order and count of `onSetup`, other types given later, and a store that cannot be opened |
+| `versioned_schema_*` | version, entity names, insert and fetch |
+| `several_types_*` | entity names, configuration count, insert and fetch |
+
+The holdout set samples the same behaviors with other data; see `conformance/holdout/`.
+
+The probes that use the default store on disk (`container_types_damaged_store`, `versioned_schema_default_store`,
+`several_types_without_configuration`) move its files aside first and put them back, so that no other probe of the process sees them. The
+damaged file is the input that `SwiftData/StoreOnDisk/damaged_file` observed to throw.
+
 ## Not probed
 
-- The moment of `onSetup` relative to the first evaluation of the content and to the scene's activation, and whether it runs for a view
-  that never appears. Input: an app that logs `onSetup`, the content's `body` and `onAppear`.
-- `onSetup` after a failure, and the environment then. Input: two types that cannot open one store, with `onSetup` logging the error and
-  a child logging its context's container.
-- `modelContainer(for:)` given other types on a later evaluation.
-- A query with an `animation`: the number of evaluations after an insert, and after a save from another context.
-- `Scene.modelContainer(_:)` with a ready container, and `Scene.modelContext(_:)`, in a launched app.
+- `onSetup` for a view that never appears, and its moment relative to a scene's activation.
+- A query with a non-nil `transaction`: app code on the target cannot make a `Transaction`.
+- `isUndoEnabled: true`.
+- `Scene.modelContainer` and `Scene.modelContext(_:)` at run time: a probe launches no app. Compile probes cover their signatures, and the
+  app recording covers the form with types.
