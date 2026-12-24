@@ -210,5 +210,29 @@ func probe_SwiftUI_Canvas_clip_bounding_rect(_ r: Recorder) {
         var shifted = context
         shifted.translateBy(x: 15, y: 5)
         layers.values["translated"] = masked(shifted, [], area, 1)
+        func stroked(_ path: Path, _ width: Double) -> [Double] {
+            var copy = context
+            copy.clipToLayer { mask in
+                mask.stroke(path, with: ink(0, 0, 0), lineWidth: width)
+            }
+            return numbers(copy.clipBoundingRect)
+        }
+        let fraction = box(10.1, 20.45, 30.4, 40.2)
+        layers.values["fraction"] = masked(context, [], fraction, 1)
+        layers.values["fractionFaint"] = masked(context, [], fraction, 0.25)
+        layers.values["fractionPath"] = {
+            var copy = context
+            copy.clip(to: fraction)
+            return numbers(copy.clipBoundingRect)
+        }()
+        layers.values["diamondMask"] = masked(context, [], diamond(CGRect(x: 20.2, y: 10.6, width: 41.3, height: 33.7)), 1)
+        var scaled = context
+        scaled.scaleBy(x: 1.7, y: 2.3)
+        layers.values["fractionScaled"] = masked(scaled, [], fraction, 1)
+        var slant = Path()
+        slant.move(to: CGPoint(x: 15.2, y: 25.6))
+        slant.addLine(to: CGPoint(x: 55.7, y: 66.3))
+        layers.values["strokedSlant"] = stroked(slant, 7)
+        layers.values["strokedBox"] = stroked(fraction, 3.3)
     }
 }

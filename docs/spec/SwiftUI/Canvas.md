@@ -209,6 +209,7 @@ Each point names what a probe must tell apart. "Sample" means a sample point ins
 - E15. Each blend mode over an opaque and a half transparent destination; whether the blend composites against the canvas only or also against views behind it (a canvas
   with `multiply` over a colored background).
 - E16. `clipBoundingRect` with no clip (null, infinite or the canvas' bounds), after one clip, two disjoint ones, under a transform, and under an inverse clip.
+  After `clipToLayer`, whether it follows the bounds of what the mask drew or of the pixels it touched: fractional, diamond and stroked masks.
 - E17. Whether a clip path is taken with the transform at the time of `clip` or at the time of drawing; `clipToLayer` with a half transparent color (partial mask).
 - E18. `resolve` of a `UIImage` of scale 1, 2 and 3 and of a template image: `size`, `baseline`, `shading` nil or not; `draw(_:in:)` of a resizable and a non-resizable image
   into a rectangle of another aspect (stretched or not); the `anchor` of `draw(_:at:)` at the four corners.
