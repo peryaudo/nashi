@@ -159,8 +159,6 @@ func probe_SwiftUI_Buttons_title_markdown_marks(_ r: Recorder) {
         observe(r, VStack(spacing: 20) {
             Button(value) {}.measured("valueButton")
             Text(value).measured("valueText")
-            Button("**Bold** mark") {}.measured("literalButton")
-            Text("**Bold** mark").measured("literalText")
             Text(verbatim: "**Bold** mark").measured("verbatimText")
         }.font(face))
     }

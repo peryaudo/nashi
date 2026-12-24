@@ -87,22 +87,23 @@ The goldens of iOS 26.2 under `conformance/goldens/SwiftUI/Buttons`; each name b
 
 Forms, roles and titles
 - A title is as large as the same `Text` with or without a role, in the same font (`title_literal_frames`, `title_role_frames`). Roles are
-  distinct values and no role is `nil` (`role_value_equality`). A custom style reads the role of each initializer (`custom_reads_role` and
-  `primitive_reads_role` record nothing, see below).
+  distinct values and no role is `nil` (`role_value_equality`). What a custom style reads as the role of each initializer is recorded by
+  `custom_reads_role` and `primitive_reads_role`, whose styles return `configuration.label.padding(0)` (to be recorded).
 - Under the automatic and borderless styles a title and an unfilled shape are the accent, (0, 136, 255), dark (0, 145, 255); destructive is the
   system red, cancel is the accent (`title_colors_by_role`, `title_colors_dark`, `role_label_shape_colors`). Disabled they are the tertiary
   label whatever the role (`title_colors_disabled`). A `foregroundStyle` around the button or on its label wins over the role's color
   (`role_against_foreground`).
-- A `LocalizedStringKey` title styles its Markdown, a `String` value shows its marks (`title_markdown_marks`; the target does not style a key's
-  Markdown, see the gaps file).
+- A `String` value shows its Markdown marks, as a verbatim `Text` does (`title_markdown_marks`). A key's Markdown is `Text`'s behavior: an
+  earlier recording of this probe had the literal title as wide as the same literal in `Text`, marks removed (`SwiftUI/TextContents`).
 
 Styles
 - A custom style's label is drawn as content outside a button: title and shape are the primary color, also when disabled, and nothing is dimmed
   (`custom_echo_colors`, `custom_echo_disabled`, `primitive_echo_style`). The button's frame is the body's (`custom_padded_background`,
   `custom_flexible_offer`, `custom_label_twice`, `custom_label_omitted`).
-- `makeBody` of a style whose body is `configuration.label` itself leaves no trace of having run: what it writes is not recorded
-  (`custom_reads_role`, `primitive_reads_role`, `pressed_at_rest`). The target does not run a `makeBody` whose type is the label's own.
-  With another body type it runs once on mount and again only when the style or configuration changes (`body_counts_on_state`).
+- A style whose body is `configuration.label` itself wrote nothing from `makeBody` on mount in the first recordings, and the target does not
+  run such a `makeBody`. `pressed_at_rest` and `primitive_reads_role` count its calls on mount and after a change of a value the style holds,
+  beside a style that returns `configuration.label.padding(0)` (to be recorded). With another body type it runs once on mount and again only when
+  the style or configuration changes (`body_counts_on_state`).
 - The innermost `buttonStyle` applies, whether it is a `ButtonStyle` or a `PrimitiveButtonStyle`; `Button(configuration)` takes the style
   around the one being built (`nested_same_kind_styles`, `nested_mixed_kind_styles`, `style_on_button_itself`,
   `configuration_button_under_styles`, `configuration_button_restyled`).
@@ -122,7 +123,7 @@ Bordered styles
   over it (`bordered_platter_disabled`, `prominent_platter_disabled`, `bordered_content_disabled`).
 - A template image takes the content color, an original or automatic one its own (`image_label_by_style`).
 - Between bordered buttons and views the default stack spacing is 8; a text's spacing to a neighbor is the text's own
-  (`bordered_row_spacing`, `bordered_column_spacing`).
+  (`bordered_row_spacing`; `bordered_column_spacing` records the column with no text in it).
 
 Shapes and control sizes
 - `automatic` and `capsule` are capsules at every size; `circle` leaves the frame and draws a circle of the smaller side in its middle; a
@@ -140,8 +141,9 @@ Shapes and control sizes
   to between 12 and 19. The target takes 8 up to regular and 14 from large. Samples at finer offsets would fix it.
 - The corner curve of each shape (the target: continuous capsule, circular circle, continuous rounded rectangle).
 - A given radius that is negative (the target: zero) or NaN (the target traps with the member's name).
-- Dark scheme: the tinted bordered fill and the disabled bordered content (the target keeps the light opacities). A destructive role under a
-  tint (the target: red content and prominent fill, tinted bordered fill). A disabled plain shape with its own color.
+- To be recorded: the tinted bordered fill and the disabled bordered and prominent content in the dark scheme (`bordered_dark_scheme`; the
+  target keeps the light opacities), a destructive role under a tint (`bordered_tinted`; the target: red content and prominent fill, tinted
+  bordered fill), and disabled plain and custom styles in a `List` row with painted and unpainted shapes (`list_row_title_colors`).
 
 ## Not probed: the pressed state
 

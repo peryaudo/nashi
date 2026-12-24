@@ -152,6 +152,10 @@ private func withFace(_ r: Recorder, _ observe: () -> Void) {
 private let face = Font.custom("BIZUDGothic-Regular", fixedSize: 20)
 private let blockFace = Font.custom("BIZUDGothic-Regular", fixedSize: 40)
 
+private struct Passing: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { configuration.label.padding(0) }
+}
+
 @MainActor
 func probe_SwiftUI_Buttons_list_row_title_colors(_ r: Recorder) {
     withFace(r) {
@@ -159,6 +163,15 @@ func probe_SwiftUI_Buttons_list_row_title_colors(_ r: Recorder) {
             Button("■■■") {}.measured("plainRow")
             Button("■■■", role: .destructive) {}.measured("destructiveRow")
             Button("■■■") {}.disabled(true).measured("disabledRow")
-        }.font(blockFace), cells: ["plainRow", "destructiveRow", "disabledRow"].map { ($0, [Spot.middle]) })
+            Button(action: {}) { paint(0.9, 0.5, 0.1).frame(width: 60, height: 24) }
+                .buttonStyle(.plain).disabled(true).measured("plainPainted")
+            Button(action: {}) { Rectangle().frame(width: 60, height: 24) }
+                .buttonStyle(.plain).disabled(true).measured("plainUnpainted")
+            Button(action: {}) { paint(0.9, 0.5, 0.1).frame(width: 60, height: 24) }
+                .buttonStyle(Passing()).disabled(true).measured("customPainted")
+            Button(action: {}) { Rectangle().frame(width: 60, height: 24) }
+                .buttonStyle(Passing()).disabled(true).measured("customUnpainted")
+        }.font(blockFace), cells: ["plainRow", "destructiveRow", "disabledRow",
+                     "plainPainted", "plainUnpainted", "customPainted", "customUnpainted"].map { ($0, [Spot.middle]) })
     }
 }

@@ -161,7 +161,12 @@ func probe_SwiftUI_Buttons_bordered_tinted(_ r: Recorder) {
             Button("■■■") {}.buttonStyle(.bordered).measured("borderedTitle")
             Button("■■■") {}.buttonStyle(.borderedProminent).measured("prominentTitle")
             Button("■■■") {}.buttonStyle(.borderless).measured("borderlessTitle")
+            Button(role: .destructive, action: {}) { Rectangle().frame(width: 60, height: 20) }
+                .buttonStyle(.bordered).measured("borderedDestructive")
+            Button(role: .destructive, action: {}) { Rectangle().frame(width: 60, height: 20) }
+                .buttonStyle(.borderedProminent).measured("prominentDestructive")
         }.font(blockFace).tint(paint(0.1, 0.55, 0.3)),
-        cells: ["borderedFill", "prominentFill", "borderedTitle", "prominentTitle", "borderlessTitle"].map { ($0, [Spot.middle]) })
+        cells: ["borderedFill", "prominentFill", "borderedTitle", "prominentTitle", "borderlessTitle"].map { ($0, [Spot.middle]) }
+            + ["borderedDestructive", "prominentDestructive"].map { ($0, [Spot.middle, .leadingInset]) })
     }
 }

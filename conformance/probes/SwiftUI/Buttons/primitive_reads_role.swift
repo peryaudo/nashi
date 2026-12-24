@@ -129,21 +129,45 @@ private func roleName(_ role: ButtonRole?) -> String {
 private struct Reading: PrimitiveButtonStyle {
     let journal: Journal
     let key: String
+    let stamp: Int
     func makeBody(configuration: Configuration) -> some View {
+        journal.counts[key, default: 0] += 1
         journal.values[key] = roleName(configuration.role)
+        return configuration.label.padding(0)
+    }
+}
+
+private struct Unchanged: PrimitiveButtonStyle {
+    let journal: Journal
+    let stamp: Int
+    func makeBody(configuration: Configuration) -> Configuration.Label {
+        journal.counts["unchanged", default: 0] += 1
         return configuration.label
+    }
+}
+
+private struct Panel: View {
+    let journal: Journal
+    @State private var stamp = 0
+    var body: some View {
+        journal.advance = { stamp += 1 }
+        func read(_ key: String) -> Reading { Reading(journal: journal, key: key, stamp: stamp) }
+        let title = "Value"
+        return VStack {
+            Button(role: .cancel, action: {}) { Color.red.frame(width: 20, height: 20) }.buttonStyle(read("labelForm"))
+            Button(title, role: .destructive) {}.buttonStyle(read("valueDestructive"))
+            Button(title) {}.buttonStyle(read("valueNoRole"))
+            Button(action: {}) { Color.red.frame(width: 20, height: 20) }.buttonStyle(read("actionLabel"))
+            Button(action: {}) { Color.blue.frame(width: 40, height: 20) }
+                .buttonStyle(Unchanged(journal: journal, stamp: stamp))
+                .measured("unchanged")
+        }
     }
 }
 
 @MainActor
 func probe_SwiftUI_Buttons_primitive_reads_role(_ r: Recorder) {
     let journal = Journal()
-    func read(_ key: String) -> Reading { Reading(journal: journal, key: key) }
-    let title = "Value"
-    observe(r, VStack {
-        Button(role: .cancel, action: {}) { Color.red.frame(width: 20, height: 20) }.buttonStyle(read("labelForm"))
-        Button(title, role: .destructive) {}.buttonStyle(read("valueDestructive"))
-        Button(title) {}.buttonStyle(read("valueNoRole"))
-        Button(action: {}) { Color.red.frame(width: 20, height: 20) }.buttonStyle(read("actionLabel"))
-    }, journal: journal)
+    observe(r, Panel(journal: journal), journal: journal, steps: 1)
+    r.record("unchangedCalls", journal.counts["unchanged", default: 0])
 }

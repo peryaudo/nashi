@@ -123,7 +123,17 @@ private struct Watching: ButtonStyle {
     let journal: Journal
     let stamp: Int
     func makeBody(configuration: Configuration) -> some View {
+        journal.counts["padded", default: 0] += 1
         journal.log.append(String(stamp) + ":" + String(configuration.isPressed))
+        return configuration.label.padding(0)
+    }
+}
+
+private struct Unchanged: ButtonStyle {
+    let journal: Journal
+    let stamp: Int
+    func makeBody(configuration: Configuration) -> Configuration.Label {
+        journal.counts["unchanged", default: 0] += 1
         return configuration.label
     }
 }
@@ -133,8 +143,14 @@ private struct Panel: View {
     @State private var stamp = 0
     var body: some View {
         journal.advance = { stamp += 1 }
-        return Button(action: { journal.log.append("action") }) { Color.red.frame(width: 40, height: 20) }
-            .buttonStyle(Watching(journal: journal, stamp: stamp))
+        return VStack(spacing: 10) {
+            Button(action: { journal.log.append("action") }) { Color.red.frame(width: 40, height: 20) }
+                .buttonStyle(Watching(journal: journal, stamp: stamp))
+                .measured("padded")
+            Button(action: {}) { Color.blue.frame(width: 40, height: 20) }
+                .buttonStyle(Unchanged(journal: journal, stamp: stamp))
+                .measured("unchanged")
+        }
     }
 }
 
@@ -142,4 +158,5 @@ private struct Panel: View {
 func probe_SwiftUI_Buttons_pressed_at_rest(_ r: Recorder) {
     let journal = Journal()
     observe(r, Panel(journal: journal), journal: journal, steps: 1)
+    r.record("unchangedCalls", journal.counts["unchanged", default: 0])
 }

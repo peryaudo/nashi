@@ -123,7 +123,7 @@ private struct Sparking: PrimitiveButtonStyle {
     let journal: Journal
     func makeBody(configuration: Configuration) -> some View {
         journal.fire = { configuration.trigger() }
-        return configuration.label
+        return configuration.label.padding(0)
     }
 }
 

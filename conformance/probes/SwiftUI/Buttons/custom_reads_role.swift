@@ -131,7 +131,7 @@ private struct Reading: ButtonStyle {
     let key: String
     func makeBody(configuration: Configuration) -> some View {
         journal.values[key] = roleName(configuration.role)
-        return configuration.label
+        return configuration.label.padding(0)
     }
 }
 

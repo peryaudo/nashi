@@ -160,7 +160,14 @@ func probe_SwiftUI_Buttons_bordered_dark_scheme(_ r: Recorder) {
             Button(action: {}) { Color.clear.frame(width: 90, height: 28) }.buttonStyle(.borderedProminent).measured("prominentFill")
             Button("■■■") {}.buttonStyle(.bordered).measured("borderedTitle")
             Button("■■■") {}.buttonStyle(.borderedProminent).measured("prominentTitle")
+            Button(action: {}) { Rectangle().frame(width: 60, height: 20) }
+                .buttonStyle(.bordered).tint(paint(0.1, 0.55, 0.3)).measured("tintedBordered")
+            Button(action: {}) { Rectangle().frame(width: 60, height: 20) }
+                .buttonStyle(.bordered).disabled(true).measured("disabledBordered")
+            Button(action: {}) { Rectangle().frame(width: 60, height: 20) }
+                .buttonStyle(.borderedProminent).disabled(true).measured("disabledProminent")
         }.font(blockFace),
-        cells: ["borderedFill", "prominentFill", "borderedTitle", "prominentTitle"].map { ($0, [Spot.middle]) }, dark: true)
+        cells: ["borderedFill", "prominentFill", "borderedTitle", "prominentTitle"].map { ($0, [Spot.middle]) }
+            + ["tintedBordered", "disabledBordered", "disabledProminent"].map { ($0, [Spot.middle, .leadingInset]) }, dark: true)
     }
 }
