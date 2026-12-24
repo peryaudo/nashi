@@ -102,7 +102,8 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   the child reads the object or not, and, for the optional form, also with no object in the environment (`parent_reevaluation_same_instance`). A stored `@Bindable` property given the same object
   is not evaluated again (`parent_reevaluation_bindable_property`).
 - U9. Another instance evaluates the readers again with the new one. A later change of the old one still evaluates an earlier reader once
-  (`replace_instance`, `reference_property_change`). An instance that compares equal to the old one evaluates the reader once but the reader
+  (`replace_instance`, `reference_property_change`), also when `environment(nil)` took its place (`optional_object_arrives`). After two
+  replacements in a row the first instance still does, and the second no longer (`replace_instance`). An instance that compares equal to the old one evaluates the reader once but the reader
   keeps the old instance (`replace_equal_instance`).
 - U10. Making `$object.property` is a dependency of the view that makes it (`projection_dependency`). Passing the object on is not
   (`bindable_child_parameter`).
@@ -118,14 +119,6 @@ Probe names are those under `conformance/probes/SwiftUI/ObservableEnvironment/`.
   `Identifiable` or `Sendable` only if the object is (`compile_conformances_Bindable`).
 - U16. A parent passes a `Bindable`'s object to a child, and `Bindable(projectedValue:)` compiles on the simulator (`compile_Bindable`).
 
-## Awaiting a golden
-
-The earlier goldens of these probes give the answers above; what was added to them has no recorded value yet.
-
-- U9: `replace_instance` also puts three instances in, one after another, over one reader of `name`, then writes the first, the second
-  and the third.
-- U9: `optional_object_arrives` also writes the object after `environment(nil)` has taken its place.
-
 ## Not probed
 
 Each takes the behavior that assumes the least.
@@ -134,6 +127,10 @@ Each takes the behavior that assumes the least.
   one does (U4). A probe cannot run a scene; an app recording that reads the object in the window, with and without an inner modifier, would
   settle it.
 - A full-screen cover: its modifier is not declared on the target.
+- A write of the new instance and then of the replaced one: the target drops the old dependency at the evaluation the first write brings
+  about. `replace_instance` with those two writes in that order would settle it.
+- A view that stops reading its object altogether because its own state changed: the target cannot tell this from a removed object and
+  evaluates it once more on a write. A view with `flag ? model.a : ""`, its `flag` in `@State`, would settle it.
 
 ## Ended the process
 

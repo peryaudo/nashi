@@ -101,7 +101,7 @@ private final class ObservationRegistration: @unchecked Sendable {
 }
 
 // A node's registrations, at most two for each closure it evaluates: the latest one, and the
-// one before it that read an object which another has replaced, so that a change of the old
+// first before it whose object has since been replaced or removed, so that a change of that
 // object still reaches the node once.
 internal final class ObservedReads: @unchecked Sendable {
     private var sites: [AnyHashable: (latest: ObservationRegistration, replaced: ObservationRegistration?)] = [:]
@@ -126,12 +126,16 @@ internal final class ObservedReads: @unchecked Sendable {
             return body()
         }, willSet: { [weak next] tracking in next?.receive(tracking, onChange: onChange) })
         sentinel.report()
+        let last = sites[site]?.latest
         var replaced = sites[site]?.replaced
-        if let last = sites[site]?.latest, !last.fired,
-           !last.objects.isSubset(of: next.objects), !next.objects.isSubset(of: last.objects) {
-            replaced = last
-        } else if let old = replaced, old.fired || old.objects.isSubset(of: next.objects) {
+        // An evaluation that a change brought about depends on what it reads and nothing older.
+        if let old = replaced, old.fired || last?.fired == true || old.objects.isSubset(of: next.objects) {
             replaced = nil
+        }
+        // Reading only some of the same objects drops a property, not an object.
+        if replaced == nil, let last, !last.fired, !last.objects.isSubset(of: next.objects),
+           next.objects.isEmpty || !next.objects.isSubset(of: last.objects) {
+            replaced = last
         }
         sites[site] = (next, replaced)
         return result
