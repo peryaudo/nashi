@@ -88,8 +88,3 @@ See [SystemFont](SystemFont.md) for the additional system-font probe results.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Modifiers.swift`:193: `VStack` default spacing between two `Text`s when one is inside `frame(width:)`, `frame(maxWidth:)` or `frame(minWidth:)`, and between a `Text` in `frame(maxWidth:)`, `frame(minWidth:)` or `frame(idealHeight:)` and a view that is no text.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/Modifiers.swift`:193: `VStack` default spacing between an `HStack` of only `Text`s, one or more of them inside `frame(width:)` or `frame(maxWidth:)`, and another such row or a `Text`.
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/LazyStacks.swift`:9: The raw type of `PinnedScrollableViews` (`rawValue`, `init(rawValue:)`); the target takes `UInt32`.
-
-The first recording of `default_spacing_beside_named_font` did not register `LiberationSans`, so its three cases of that
-name observed the face drawn for an unknown name (ascender 0.77, cap height 0.717 of the size; at 20 points the space is
-6.60 above and 7.65 below), which the target does not have. The probe now registers the face and waits for a new
-recording.
