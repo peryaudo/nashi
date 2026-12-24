@@ -148,7 +148,7 @@ func probe_SwiftUI_Animations_retarget_plain_write(_ r: Recorder) {
     let first = Animation(Freeze(id: 1, dial: early, asked: earlyAsked))
     let second = Animation(Freeze(id: 2, dial: late, asked: lateAsked))
     mounted(Subject(driver: driver, first: first, second: second)) { window in
-        func look(_ name: String) {
+        @MainActor func look(_ name: String) {
             ProbeRunLoop.run(for: 0.08)
             ink(r, name, Canvas(window))
         }

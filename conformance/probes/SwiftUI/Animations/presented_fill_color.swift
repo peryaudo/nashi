@@ -144,7 +144,7 @@ func probe_SwiftUI_Animations_presented_fill_color(_ r: Recorder) {
     let measured = Cell<[Double]>([0])
     let driver = Driver()
     mounted(Subject(driver: driver, hold: Animation(Freeze(id: 1, dial: dial, asked: asked)), measured: measured)) { window in
-        func look(_ name: String) {
+        @MainActor func look(_ name: String) {
             ProbeRunLoop.run(for: 0.07)
             let canvas = Canvas(window)
             dot(r, name, canvas, 40, 40)
