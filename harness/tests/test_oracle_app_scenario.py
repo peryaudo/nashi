@@ -189,7 +189,7 @@ class DescribedAppTests(unittest.TestCase):
         unpacked = self.root / "tree"
         unpacked.mkdir()
 
-        def remote(script, timeout=600, stdin=None, stdout=None, timeout_fails=False):
+        def remote(script, stdin=None, **unused):
             if stdin is not None:
                 subprocess.run(["tar", "-xf", "-", "-C", str(unpacked)], stdin=stdin, check=True, timeout=HANG_LIMIT)
             if "app-scenario" in script:
@@ -250,7 +250,7 @@ class DescribedAppTests(unittest.TestCase):
                             digests[name] = app_scenario.run.sha256(found.read_bytes())
             return digests
 
-        def remote(script, timeout=600, stdin=None, stdout=None, timeout_fails=False):
+        def remote(script, stdin=None, **unused):
             if stdin is not None:
                 with tarfile.open(fileobj=io.BytesIO(stdin.read())) as archive:
                     for member in archive.getmembers():
