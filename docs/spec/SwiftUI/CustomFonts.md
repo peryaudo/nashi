@@ -168,6 +168,13 @@ System font
   Nashi ends the last shown line with it, dropping characters until it fits.
 - The multi-line height of system fonts (Nashi: O10).
 
+Cut and multi-line text
+
+- Q27. A wrapping paragraph in a test font under narrow widths and heights of one and two lines: where the text
+  is cut, seen in the size. Truncation itself stays outside the goal ([Text](Text.md) gaps).
+- Q28. System-font `Text` of 1, 4 and 10 explicit lines: whether the height is rounded once or per line. The
+  heights are recorded exactly, not with the `SystemFont/` text tolerance.
+
 ## Compilation
 
 Every declared member is named by a compile probe. `Text.italic()` and `Text.italic(_:)` stand beside

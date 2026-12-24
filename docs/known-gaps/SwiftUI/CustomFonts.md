@@ -34,6 +34,22 @@ Unless marked "declared", the name has no declaration on the target. "Declared" 
 
 - `Color.blue` as a shape style, the system blue, which the baseline probes paint with.
 
+## Probes the setting's faces cannot meet
+
+The system font setting is Liberation Sans. It has no face for most of the nine weights, its digits are already
+of one width, and its italic is not wider than its upright. These public probes of `SwiftUI/SystemFont/` record
+widths or size comparisons that depend on such faces, so those records wait for a setting that has them. They
+stay as recorded:
+
+- `fonts_nine_weights`: the widths of the nine weights.
+- `fonts_fixed_digits_sized`, `fonts_fixed_digits_styles_and_orders`: proportional digits without
+  `monospacedDigit()` and the widths of fixed digits.
+- `fonts_italic_forms`, `fonts_italic_with_bold`: an italic wider than the upright form.
+
+What does not depend on the faces is observed apart, by `fonts_weights_agree_with_uikit` and
+`fonts_fixed_digits_equalize_only_digits`, and for `italic()` by `custom_italic_without_italic_face` and
+`system_font_value_equality` of `SwiftUI/CustomFonts/`.
+
 ## Not settled by any probe of this item
 
 - The face shown for a name no font has ([Text](Text.md)).
