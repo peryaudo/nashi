@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/compile_View_overlay_shape",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c316de99b2dca7ab43927e8250d710f170937cd1a1d4addf05c84f3f60d276b"
+}

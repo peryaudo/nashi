@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/tapir_mends_fences",
+  "records": [
+    {
+      "key": "fullFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 62.0, 402.0, 35.0],
+        "b": [0.0, 795.0, 402.0, 45.0]
+      }
+    },
+    {
+      "key": "fullTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [0.0, 0.0, 0.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.568627, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "fullWindow",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa052bb11f7febe3b436e2e47a86ef70af39c5e4c73a89028bb0311010303634"
+}

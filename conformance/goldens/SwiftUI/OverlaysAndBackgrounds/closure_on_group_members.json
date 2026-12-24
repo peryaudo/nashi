@@ -1,0 +1,70 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/closure_on_group_members",
+  "records": [
+    {
+      "key": "overlayFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [171.0, 415.0, 20.0, 10.0, 161.0, 457.0, 20.0, 10.0],
+        "second": [176.0, 410.0, 10.0, 20.0, 166.0, 452.0, 10.0, 20.0]
+      }
+    },
+    {
+      "key": "overlayTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "backgroundFrames",
+      "kind": "geometry",
+      "value": {
+        "first": [141.0, 410.0, 90.0, 10.0, 151.0, 462.0, 90.0, 10.0],
+        "second": [181.0, 390.0, 10.0, 50.0, 191.0, 442.0, 10.0, 50.0]
+      }
+    },
+    {
+      "key": "backgroundTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b66f82dad4b041571726f23404f8d015b3e4cd285a8dcef61261f6173055ff1c"
+}

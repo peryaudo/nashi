@@ -1,0 +1,210 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/shape_state_updates",
+  "records": [
+    {
+      "key": "updateStep0Frames",
+      "kind": "geometry",
+      "value": {
+        "cell": [171.0, 440.0, 60.0, 40.0],
+        "step0": [196.0, 422.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "updateStep0Counts",
+      "kind": "value",
+      "value": {
+        "host": 1
+      }
+    },
+    {
+      "key": "updateStep0PathRects",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "updateStep0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "updateStep0Samples_cell",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0]
+      ]
+    },
+    {
+      "key": "updateStep1Frames",
+      "kind": "geometry",
+      "value": {
+        "cell": [171.0, 440.0, 60.0, 40.0],
+        "step1": [196.0, 422.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "updateStep1Counts",
+      "kind": "value",
+      "value": {
+        "host": 2
+      }
+    },
+    {
+      "key": "updateStep1Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "updateStep1Samples_cell",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0]
+      ]
+    },
+    {
+      "key": "updateStep2Frames",
+      "kind": "geometry",
+      "value": {
+        "cell": [171.0, 440.0, 60.0, 40.0],
+        "step2": [196.0, 422.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "updateStep2Counts",
+      "kind": "value",
+      "value": {
+        "host": 3
+      }
+    },
+    {
+      "key": "updateStep2PathRects",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "updateStep2Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "updateStep2Samples_cell",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0]
+      ]
+    },
+    {
+      "key": "updateStep3Frames",
+      "kind": "geometry",
+      "value": {
+        "cell": [171.0, 440.0, 60.0, 40.0],
+        "step3": [196.0, 422.0, 10.0, 10.0]
+      }
+    },
+    {
+      "key": "updateStep3Counts",
+      "kind": "value",
+      "value": {
+        "host": 4
+      }
+    },
+    {
+      "key": "updateStep3Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "updateStep3Samples_cell",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "124c69d4618476224f6f14f33f42b7f95a5a79ed6a8b324ce4b59a960067ee09"
+}

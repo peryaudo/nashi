@@ -1,0 +1,85 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/shape_inset_argument",
+  "records": [
+    {
+      "key": "insetFrames",
+      "kind": "geometry",
+      "value": {
+        "background": [161.0, 376.0, 80.0, 60.0],
+        "defaultStyle": [161.0, 466.0, 80.0, 60.0],
+        "outset": [161.0, 556.0, 80.0, 60.0],
+        "overlay": [161.0, 286.0, 80.0, 60.0]
+      }
+    },
+    {
+      "key": "insetTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "insetSamples_overlay",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "insetSamples_background",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "insetSamples_defaultStyle",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.098039, 0.2, 0.8, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.098039, 0.2, 0.8, 1.0]
+      ]
+    },
+    {
+      "key": "insetSamples_outset",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59e3bab3ecd0f8be57eda7c0fce7611f1e2dc424fd666c733be444664d20d787"
+}

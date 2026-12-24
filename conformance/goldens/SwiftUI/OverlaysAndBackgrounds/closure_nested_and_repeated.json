@@ -1,0 +1,76 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/closure_nested_and_repeated",
+  "records": [
+    {
+      "key": "nestedFrames",
+      "kind": "geometry",
+      "value": {
+        "base": [151.0, 411.0, 100.0, 80.0],
+        "combined": [151.0, 411.0, 100.0, 80.0],
+        "small": [181.0, 451.0, 10.0, 40.0],
+        "stack": [181.0, 451.0, 70.0, 40.0],
+        "wide": [181.0, 451.0, 70.0, 20.0]
+      }
+    },
+    {
+      "key": "nestedTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "repeatedFrames",
+      "kind": "geometry",
+      "value": {
+        "base": [151.0, 411.0, 100.0, 80.0],
+        "combined": [151.0, 411.0, 100.0, 80.0],
+        "first": [221.0, 411.0, 30.0, 20.0],
+        "second": [151.0, 461.0, 20.0, 30.0],
+        "third": [136.0, 481.0, 130.0, 10.0]
+      }
+    },
+    {
+      "key": "repeatedTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcbcd59045dc0cdd6829d9f7525dd3c0951c55205a6ac78f071a3b4df0528479"
+}

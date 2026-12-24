@@ -1,0 +1,107 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/closure_spacer_and_stack",
+  "records": [
+    {
+      "key": "spacerFrames",
+      "kind": "geometry",
+      "value": {
+        "base": [151.0, 411.0, 100.0, 80.0],
+        "chip": [191.0, 446.0, 20.0, 10.0],
+        "combined": [151.0, 411.0, 100.0, 80.0],
+        "spacer": [191.0, 446.0, 20.0, 10.0]
+      }
+    },
+    {
+      "key": "spacerTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "rowFrames",
+      "kind": "geometry",
+      "value": {
+        "base": [151.0, 411.0, 100.0, 80.0],
+        "combined": [151.0, 411.0, 100.0, 80.0],
+        "left": [151.0, 411.0, 20.0, 10.0],
+        "right": [221.0, 411.0, 30.0, 10.0],
+        "row": [151.0, 411.0, 100.0, 10.0]
+      }
+    },
+    {
+      "key": "rowTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "backgroundFrames",
+      "kind": "geometry",
+      "value": {
+        "base": [151.0, 411.0, 100.0, 80.0],
+        "combined": [151.0, 411.0, 100.0, 80.0],
+        "spacer": [136.0, 386.0, 130.0, 130.0]
+      }
+    },
+    {
+      "key": "backgroundTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03992333ed21382c3b53e4bab06fa5789b969daca60d6084a351e8000b888927"
+}

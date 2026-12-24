@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/compile_View_background_insettable_shape",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08d7ee5b13ec0cb205c29bc2ed611890d1bd419ae989b8c209edee03d4eca0de"
+}

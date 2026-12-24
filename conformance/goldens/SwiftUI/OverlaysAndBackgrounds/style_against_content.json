@@ -1,0 +1,64 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/style_against_content",
+  "records": [
+    {
+      "key": "coverFrames",
+      "kind": "geometry",
+      "value": {
+        "background": [176.0, 426.0, 50.0, 50.0],
+        "between": [256.0, 426.0, 50.0, 50.0],
+        "overlay": [96.0, 426.0, 50.0, 50.0]
+      }
+    },
+    {
+      "key": "coverTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "coverSamples_overlay",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0]
+      ]
+    },
+    {
+      "key": "coverSamples_background",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.2, 0.8, 1.0],
+        [0.098039, 0.2, 0.8, 1.0]
+      ]
+    },
+    {
+      "key": "coverSamples_between",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a94a4992c52f88758a8f212edd97232f817b66ed811bf016c9c45fef53929740"
+}

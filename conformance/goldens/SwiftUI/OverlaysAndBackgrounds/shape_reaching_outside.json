@@ -1,0 +1,63 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/shape_reaching_outside",
+  "records": [
+    {
+      "key": "outsideFrames",
+      "kind": "geometry",
+      "value": {
+        "background": [171.0, 481.0, 60.0, 40.0],
+        "overlay": [171.0, 381.0, 60.0, 40.0]
+      }
+    },
+    {
+      "key": "outsideTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "outsideSamples_overlay",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0]
+      ]
+    },
+    {
+      "key": "outsideSamples_background",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "384129065c0bb0aa87f2e826258c1ae01d8182d1ba15c27a2a4d2368ad0e9feb"
+}

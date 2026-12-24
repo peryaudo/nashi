@@ -1,0 +1,54 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/badger_stacks_lanterns",
+  "records": [
+    {
+      "key": "bothFrames",
+      "kind": "geometry",
+      "value": {
+        "cell": [166.0, 429.0, 70.0, 44.0]
+      }
+    },
+    {
+      "key": "bothEvents",
+      "kind": "value",
+      "value": ["rearOne", "rearTwo", "middle", "foreOne", "foreTwo"]
+    },
+    {
+      "key": "bothTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "bothSamples_cell",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.501961, 0.501961, 0.501961, 1.0],
+        [0.098039, 0.701961, 0.098039, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.098039, 0.2, 0.8, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95c1619b4111ea1803cd45b28c0df54223b8caa2441e55ba5b3eb5c55fd54c53"
+}

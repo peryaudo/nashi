@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/puffin_counts_pebbles",
+  "records": [
+    {
+      "key": "mixedFrames",
+      "kind": "geometry",
+      "value": {
+        "base": [156.0, 416.0, 90.0, 70.0],
+        "combined": [156.0, 416.0, 90.0, 70.0],
+        "fixed": [146.0, 443.0, 110.0, 16.0],
+        "flexible": [146.0, 416.0, 110.0, 70.0],
+        "narrow": [186.0, 403.5, 30.0, 95.0],
+        "spacer": [146.0, 401.0, 110.0, 100.0],
+        "tall": [194.0, 403.5, 14.0, 95.0]
+      }
+    },
+    {
+      "key": "mixedTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c70002ebaf0255562cb2678b073c41ab2ceb67ba501750f63bb35790ed0660f"
+}

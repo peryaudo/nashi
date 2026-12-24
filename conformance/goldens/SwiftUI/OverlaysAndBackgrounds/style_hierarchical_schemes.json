@@ -1,0 +1,130 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/style_hierarchical_schemes",
+  "records": [
+    {
+      "key": "lightFrames",
+      "kind": "geometry",
+      "value": {
+        "backPrimary": [211.0, 431.0, 40.0, 40.0],
+        "backSecondary": [271.0, 431.0, 40.0, 40.0],
+        "primary": [91.0, 431.0, 40.0, 40.0],
+        "secondary": [151.0, 431.0, 40.0, 40.0]
+      }
+    },
+    {
+      "key": "lightTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "lightSamples_primary",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightSamples_secondary",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    },
+    {
+      "key": "lightSamples_backPrimary",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "lightSamples_backSecondary",
+      "kind": "sample",
+      "value": [
+        [0.541176, 0.541176, 0.556863, 1.0]
+      ]
+    },
+    {
+      "key": "darkFrames",
+      "kind": "geometry",
+      "value": {
+        "backPrimary": [211.0, 431.0, 40.0, 40.0],
+        "backSecondary": [271.0, 431.0, 40.0, 40.0],
+        "primary": [91.0, 431.0, 40.0, 40.0],
+        "secondary": [151.0, 431.0, 40.0, 40.0]
+      }
+    },
+    {
+      "key": "darkTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [0.0, 0.0, 0.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.568627, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "darkSamples_primary",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkSamples_secondary",
+      "kind": "sample",
+      "value": [
+        [0.552941, 0.552941, 0.576471, 1.0]
+      ]
+    },
+    {
+      "key": "darkSamples_backPrimary",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "darkSamples_backSecondary",
+      "kind": "sample",
+      "value": [
+        [0.552941, 0.552941, 0.576471, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fb42062f7375861aa3193a979e15ab1d89e2817778c61a6f51f038985fe9136"
+}

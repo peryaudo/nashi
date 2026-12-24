@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/OverlaysAndBackgrounds/quokka_whistles_tunes",
+  "records": [
+    {
+      "key": "sequenceFrames",
+      "kind": "geometry",
+      "value": {
+        "cell": [173.5, 433.5, 55.0, 35.0]
+      }
+    },
+    {
+      "key": "sequenceEvents",
+      "kind": "value",
+      "value": ["fore", "rear", "core"]
+    },
+    {
+      "key": "sequenceTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "sequenceSamples_cell",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.098039, 0.098039, 1.0],
+        [0.501961, 0.501961, 0.501961, 1.0],
+        [0.098039, 0.2, 0.8, 1.0],
+        [0.8, 0.098039, 0.098039, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "588e5a3eb25f4b678ba7f73797aa2e6f8ffdc396f45f35be9d037659156c4e7c"
+}
