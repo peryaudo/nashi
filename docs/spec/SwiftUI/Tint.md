@@ -34,7 +34,8 @@ The documentation leaves these unspecified; each line is what the named probe re
   not (`SystemFont/link_label_outside_list`, `link_label_in_list`).
 - A tinted stack's bar reports the tint, its toolbar items are painted in it and its large title is not, in both styles
   (`SystemFont/navigation_title_tinted`, `pushed_screen_tinted`). The back mark stays neutral in the light style
-  (`return_mark_ink_tinted`).
+  (`return_mark_ink_tinted`); in the dark style it is the neutral (243, 243, 243) under a tint (`pushed_screen_tinted`), where an
+  untinted one is (244, 243, 244) ([NavigationStack](NavigationStack.md)).
 - A tint around a `NavigationStack` colors the search field and its insertion point. A tint on the searchable content, around the
   modifier or inside it, does not. The magnifier stays black (`SystemFont/search_field_tint_outside`,
   `search_field_tint_around_searchable`, `search_field_tint_on_content`).
@@ -63,6 +64,4 @@ The tint is also the `tintColor` of a hosted `Slider`, segmented control, progre
 - A disabled title in a list row or a toolbar in the dark style: the target takes white at the light style's opacity. A dark
   sample of each would settle it.
 - A shape in a disabled button, a toolbar item or a disabled link, and a disabled link's title: samples of those points.
-- Secondary text over black: the golden `SystemFont/secondary_text_over_color` was recorded from a box that took in the white
-  window, so the level's opacity for text rests on its white grounds until the repaired probe has a new golden.
 - A level inside another level over a color, and the quinary level in a list header (the target stops with a diagnostic).

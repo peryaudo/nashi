@@ -19,7 +19,11 @@ extension EnvironmentValues {
     internal func textColor(own: ForegroundPaint?, inList: Bool) -> UIColor {
         guard isButtonLabel, own == nil, foregroundPaint == nil else { return foregroundColor(own: own) }
         if self[BarItemKey.self] {
-            guard isEnabled else { return disabledTitle(opacity: 78.0 / 255) }
+            // Over the bar the light gray is recorded as it looks, not as an opacity.
+            guard isEnabled else {
+                return colorScheme == .dark ? disabledTitle(opacity: 78.0 / 255)
+                    : UIColor(red: 177.0 / 255, green: 177.0 / 255, blue: 177.0 / 255, alpha: 1)
+            }
             return tintColor ?? foregroundColor()
         }
         guard isEnabled else { return inList ? disabledTitle(opacity: 0.25) : resolved(.tertiaryLabel) }

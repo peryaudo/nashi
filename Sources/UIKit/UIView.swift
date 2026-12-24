@@ -344,6 +344,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         lastDimmedTint = (color, result)
         return result
     }
+    /// Whether this view or one around it was given a tint.
+    internal var hasSetTint: Bool { ownTint != nil || superview?.hasSetTint == true }
     open var tintColor: UIColor! {
         get {
             if reportsNilTint { return nil }
