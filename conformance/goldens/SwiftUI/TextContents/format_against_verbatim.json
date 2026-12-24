@@ -1,0 +1,157 @@
+{
+  "probe": "SwiftUI/TextContents/format_against_verbatim",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "number.0.size",
+      "kind": "geometry",
+      "value": [61.333333, 22.666667]
+    },
+    {
+      "key": "number.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [61.333333, 22.666667],
+        [55.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "number.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "number.1.size",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "number.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [60.0, 20.0],
+        [50.0, 20.0]
+      ]
+    },
+    {
+      "key": "number.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "percent.0.size",
+      "kind": "geometry",
+      "value": [40.333333, 22.666667]
+    },
+    {
+      "key": "percent.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [40.333333, 22.666667],
+        [39.0, 22.666667]
+      ]
+    },
+    {
+      "key": "percent.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "percent.1.size",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "percent.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [30.0, 20.0],
+        [40.0, 20.0]
+      ]
+    },
+    {
+      "key": "percent.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "currency.0.size",
+      "kind": "geometry",
+      "value": [61.333333, 22.666667]
+    },
+    {
+      "key": "currency.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [61.333333, 22.666667],
+        [39.0, 22.666667]
+      ]
+    },
+    {
+      "key": "currency.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "currency.1.size",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "currency.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [60.0, 20.0],
+        [40.0, 20.0]
+      ]
+    },
+    {
+      "key": "currency.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "list.0.size",
+      "kind": "geometry",
+      "value": [121.333333, 22.666667]
+    },
+    {
+      "key": "list.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [121.333333, 22.666667],
+        [82.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "list.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "list.1.size",
+      "kind": "geometry",
+      "value": [140.0, 20.0]
+    },
+    {
+      "key": "list.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [140.0, 20.0],
+        [100.0, 20.0]
+      ]
+    },
+    {
+      "key": "list.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c134102ee6ae8dc98c84da6b9a357b82ff114f9bd4f106c4555bc1957f4dea"
+}

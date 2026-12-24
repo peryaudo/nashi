@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_kern_and_tracking",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a",
+      "kind": "geometry",
+      "value": [
+        [11.333333, 22.666667],
+        [13.333333, 22.666667],
+        [13.333333, 22.666667],
+        [13.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "mmmm",
+      "kind": "geometry",
+      "value": [
+        [66.666667, 22.666667],
+        [74.666667, 22.666667],
+        [74.666667, 22.666667],
+        [74.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "office fi",
+      "kind": "geometry",
+      "value": [
+        [63.0, 22.666667],
+        [81.0, 22.666667],
+        [81.0, 22.666667],
+        [81.0, 22.666667]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3c9360c814508a54034a20daf2b8a3fdcaab25c0d91132c65eafb2dffb47a30"
+}

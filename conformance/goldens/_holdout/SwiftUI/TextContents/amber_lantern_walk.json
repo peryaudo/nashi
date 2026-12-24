@@ -1,0 +1,131 @@
+{
+  "probe": "SwiftUI/TextContents/amber_lantern_walk",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "date.0.size",
+      "kind": "geometry",
+      "value": [122.333333, 22.666667]
+    },
+    {
+      "key": "date.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [128.0, 22.666667],
+        [107.0, 22.666667],
+        [55.666667, 22.666667],
+        [122.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "date.0.matches",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "date.1.size",
+      "kind": "geometry",
+      "value": [120.0, 20.0]
+    },
+    {
+      "key": "date.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [130.0, 20.0],
+        [110.0, 20.0],
+        [60.0, 20.0],
+        [120.0, 20.0]
+      ]
+    },
+    {
+      "key": "date.1.matches",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "french.0.size",
+      "kind": "geometry",
+      "value": [111.333333, 22.666667]
+    },
+    {
+      "key": "french.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [111.333333, 22.666667],
+        [100.333333, 22.666667],
+        [61.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "french.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "french.1.size",
+      "kind": "geometry",
+      "value": [110.0, 20.0]
+    },
+    {
+      "key": "french.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [110.0, 20.0],
+        [100.0, 20.0],
+        [60.0, 20.0]
+      ]
+    },
+    {
+      "key": "french.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "time.0.size",
+      "kind": "geometry",
+      "value": [50.333333, 22.666667]
+    },
+    {
+      "key": "time.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.333333, 22.666667],
+        [39.0, 22.666667],
+        [73.0, 22.666667],
+        [73.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "time.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "time.1.size",
+      "kind": "geometry",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "time.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.0, 20.0],
+        [40.0, 20.0],
+        [72.333333, 20.0],
+        [70.0, 20.0]
+      ]
+    },
+    {
+      "key": "time.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9149eaac626912a947aff819ac4c259d33683e97ed3fb8b040b17d3c0e8ae69"
+}

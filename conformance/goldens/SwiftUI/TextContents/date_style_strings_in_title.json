@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_strings_in_title",
+  "records": [
+    {
+      "key": "date.title",
+      "kind": "value",
+      "value": "November 14, 2023"
+    },
+    {
+      "key": "date.labels",
+      "kind": "value",
+      "value": ["November 14, 2023"]
+    },
+    {
+      "key": "time.title",
+      "kind": "value",
+      "value": "10:13 PM"
+    },
+    {
+      "key": "time.labels",
+      "kind": "value",
+      "value": ["10:13 PM"]
+    },
+    {
+      "key": "germanDate.title",
+      "kind": "value",
+      "value": "14. November 2023"
+    },
+    {
+      "key": "germanDate.labels",
+      "kind": "value",
+      "value": ["14. November 2023"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0992b5960c32151eb08cd20f681a617f14aeb8f0c79121141318b992004be083"
+}

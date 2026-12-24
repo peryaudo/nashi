@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftUI/TextContents/format_date_zone",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "environment.size",
+      "kind": "geometry",
+      "value": [182.666667, 22.666667]
+    },
+    {
+      "key": "environment.candidates",
+      "kind": "geometry",
+      "value": [
+        [194.0, 22.666667],
+        [182.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "environment.matches",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "styleZone.size",
+      "kind": "geometry",
+      "value": [148.666667, 22.666667]
+    },
+    {
+      "key": "styleZone.candidates",
+      "kind": "geometry",
+      "value": [
+        [194.0, 22.666667],
+        [182.666667, 22.666667],
+        [160.0, 22.666667]
+      ]
+    },
+    {
+      "key": "styleZone.matches",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "580284eaa2d04b3e55a4070a26881b0e5392271bd62c4f807806da93197be456"
+}

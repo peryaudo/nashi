@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_link_underline",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "link.0.size",
+      "kind": "geometry",
+      "value": [86.0, 22.666667]
+    },
+    {
+      "key": "link.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [86.0, 22.666667],
+        [91.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "link.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "link.1.size",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "link.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [90.0, 20.0],
+        [90.0, 20.0]
+      ]
+    },
+    {
+      "key": "link.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "plain.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "tinted.rows",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "695da68d35b2c81f443907639d106561b530c90cef1ea8f617a83ccf87265e63"
+}

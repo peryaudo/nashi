@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_font_precedence",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain",
+      "kind": "geometry",
+      "value": [70.333333, 33.666667]
+    },
+    {
+      "key": "textFont",
+      "kind": "geometry",
+      "value": [70.333333, 33.666667]
+    },
+    {
+      "key": "environmentFont",
+      "kind": "geometry",
+      "value": [70.333333, 33.666667]
+    },
+    {
+      "key": "reference30",
+      "kind": "geometry",
+      "value": [70.333333, 33.666667]
+    },
+    {
+      "key": "reference12",
+      "kind": "geometry",
+      "value": [28.333333, 13.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18ed80a403203b5f98579d4e306bdbfd187fd7f42a441a265ffb361cdad068e4"
+}

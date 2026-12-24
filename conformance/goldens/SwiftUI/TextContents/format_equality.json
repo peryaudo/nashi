@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextContents/format_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherFormat",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "verbatim",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93840e86e77ac9074d08e91ed3d2f284057b671d57c160f2092e2049f919e421"
+}

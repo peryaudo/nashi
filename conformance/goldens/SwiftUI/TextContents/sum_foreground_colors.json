@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TextContents/sum_foreground_colors",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "partColor.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "partOverWhole.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "wholeStyle.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nilColor.rows",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59c0e93db82adcdcb570fd14b97d8cf5d7b61b4f01ae265678caf97ad2dc6ce6"
+}

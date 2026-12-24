@@ -1,0 +1,45 @@
+{
+  "probe": "SwiftUI/TextContents/granite_sparrow_field",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "WAVE",
+      "kind": "geometry",
+      "value": [
+        [79.666667, 31.333333],
+        [95.666667, 31.333333],
+        [75.666667, 31.333333]
+      ]
+    },
+    {
+      "key": "To fly",
+      "kind": "geometry",
+      "value": [
+        [65.666667, 31.333333],
+        [89.666667, 31.333333],
+        [59.666667, 31.333333]
+      ]
+    },
+    {
+      "key": "i",
+      "kind": "geometry",
+      "value": [
+        [6.333333, 31.333333],
+        [10.333333, 31.333333],
+        [5.333333, 31.333333]
+      ]
+    },
+    {
+      "key": "half",
+      "kind": "geometry",
+      "value": [78.666667, 22.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "146b411eac0d38db8c0194972a064629e4c2bfba8ea6653e34670b57cf8dfd7a"
+}

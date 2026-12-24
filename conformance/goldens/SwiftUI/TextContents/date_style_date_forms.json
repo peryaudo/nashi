@@ -1,0 +1,114 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_date_forms",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "en.0.size",
+      "kind": "geometry",
+      "value": [175.666667, 22.666667]
+    },
+    {
+      "key": "en.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [175.666667, 22.666667],
+        [119.0, 22.666667],
+        [76.666667, 22.666667],
+        [98.666667, 22.666667],
+        [261.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "en.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "en.1.size",
+      "kind": "geometry",
+      "value": [170.0, 20.0]
+    },
+    {
+      "key": "en.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [170.0, 20.0],
+        [120.0, 20.0],
+        [80.0, 20.0],
+        [100.0, 20.0],
+        [260.0, 20.0]
+      ]
+    },
+    {
+      "key": "en.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "de.0.size",
+      "kind": "geometry",
+      "value": [175.666667, 22.666667]
+    },
+    {
+      "key": "de.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [175.666667, 22.666667],
+        [98.666667, 22.666667],
+        [76.666667, 22.666667],
+        [123.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "de.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "de.1.size",
+      "kind": "geometry",
+      "value": [170.0, 20.0]
+    },
+    {
+      "key": "de.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [170.0, 20.0],
+        [100.0, 20.0],
+        [80.0, 20.0],
+        [130.0, 20.0]
+      ]
+    },
+    {
+      "key": "de.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "ja.0.size",
+      "kind": "geometry",
+      "value": [140.0, 20.0]
+    },
+    {
+      "key": "ja.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [140.0, 20.0],
+        [100.0, 20.0],
+        [80.0, 20.0]
+      ]
+    },
+    {
+      "key": "ja.0.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0bee4dc047bd056a7f766c0a79bdad3b993b976f5748562ee2c7b45e30f4935"
+}

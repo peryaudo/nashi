@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_line_patterns",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "solidRows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dotRows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dashRows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dashDotRows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dashDotDotRows",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d9aaa38229083155da798a4b9e360b8a70b50cd7e0882d6959d2f156bd449e6"
+}

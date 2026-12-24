@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/TextContents/orchid_station_clock",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "moved.0.size",
+      "kind": "geometry",
+      "value": [145.0, 31.333333]
+    },
+    {
+      "key": "moved.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [145.0, 31.333333],
+        [127.333333, 31.333333]
+      ]
+    },
+    {
+      "key": "moved.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "repeated.0.size",
+      "kind": "geometry",
+      "value": [116.666667, 22.666667]
+    },
+    {
+      "key": "repeated.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [116.666667, 22.666667],
+        [88.0, 22.666667]
+      ]
+    },
+    {
+      "key": "repeated.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "repeated.1.size",
+      "kind": "geometry",
+      "value": [130.0, 20.0]
+    },
+    {
+      "key": "repeated.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [130.0, 20.0],
+        [90.0, 20.0]
+      ]
+    },
+    {
+      "key": "repeated.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1e16607f6564e15cb6a574f146833494a280926d76b311e54c919d8c98ac97f"
+}

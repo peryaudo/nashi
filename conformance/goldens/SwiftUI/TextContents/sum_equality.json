@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextContents/sum_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grouping",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oneString",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bdcbbd5987762c4182c4a30e4d19dbde812f201087555607022d1cfec82fecd"
+}

@@ -1,0 +1,30 @@
+{
+  "probe": "SwiftUI/TextContents/velvet_orchard_path",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sizes",
+      "kind": "geometry",
+      "value": [
+        [91.0, 26.0],
+        [91.0, 26.0],
+        [91.0, 26.0],
+        [91.0, 26.0],
+        [91.0, 26.0],
+        [91.0, 26.0]
+      ]
+    },
+    {
+      "key": "mixed",
+      "kind": "geometry",
+      "value": [50.666667, 36.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e62f9c6384610fdee26f9c6d240ea4ca24cb9005ede2c3e816202d23ce90a8d5"
+}

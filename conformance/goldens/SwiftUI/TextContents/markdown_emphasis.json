@@ -1,0 +1,223 @@
+{
+  "probe": "SwiftUI/TextContents/markdown_emphasis",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.0.size",
+      "kind": "geometry",
+      "value": [51.666667, 22.666667]
+    },
+    {
+      "key": "bold.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.666667, 22.666667],
+        [51.666667, 22.666667],
+        [50.666667, 22.666667],
+        [51.666667, 22.666667],
+        [81.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "bold.0.matches",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "bold.1.size",
+      "kind": "geometry",
+      "value": [40.0, 20.0]
+    },
+    {
+      "key": "bold.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [80.0, 20.0]
+      ]
+    },
+    {
+      "key": "bold.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "italic.0.size",
+      "kind": "geometry",
+      "value": [50.666667, 22.666667]
+    },
+    {
+      "key": "italic.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.666667, 22.666667],
+        [51.666667, 22.666667],
+        [50.666667, 22.666667],
+        [51.666667, 22.666667],
+        [72.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "italic.0.matches",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "italic.1.size",
+      "kind": "geometry",
+      "value": [40.0, 20.0]
+    },
+    {
+      "key": "italic.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [60.0, 20.0]
+      ]
+    },
+    {
+      "key": "italic.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "both.0.size",
+      "kind": "geometry",
+      "value": [51.666667, 22.666667]
+    },
+    {
+      "key": "both.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.666667, 22.666667],
+        [51.666667, 22.666667],
+        [50.666667, 22.666667],
+        [51.666667, 22.666667],
+        [97.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "both.0.matches",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "both.1.size",
+      "kind": "geometry",
+      "value": [40.0, 20.0]
+    },
+    {
+      "key": "both.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [100.0, 20.0]
+      ]
+    },
+    {
+      "key": "both.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "strike.0.size",
+      "kind": "geometry",
+      "value": [50.666667, 22.666667]
+    },
+    {
+      "key": "strike.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.666667, 22.666667],
+        [51.666667, 22.666667],
+        [50.666667, 22.666667],
+        [51.666667, 22.666667],
+        [97.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "strike.0.matches",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "strike.1.size",
+      "kind": "geometry",
+      "value": [40.0, 20.0]
+    },
+    {
+      "key": "strike.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [80.0, 20.0]
+      ]
+    },
+    {
+      "key": "strike.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "code.0.size",
+      "kind": "geometry",
+      "value": [48.333333, 23.333333]
+    },
+    {
+      "key": "code.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.666667, 22.666667],
+        [51.666667, 22.666667],
+        [50.666667, 22.666667],
+        [51.666667, 22.666667],
+        [64.0, 22.666667]
+      ]
+    },
+    {
+      "key": "code.0.matches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "code.1.size",
+      "kind": "geometry",
+      "value": [40.0, 20.0]
+    },
+    {
+      "key": "code.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0],
+        [60.0, 20.0]
+      ]
+    },
+    {
+      "key": "code.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e0cef5c7d3387f77de8ec76bceb5aa3b926ab224e1f1c29df421ccdda6c73a0"
+}

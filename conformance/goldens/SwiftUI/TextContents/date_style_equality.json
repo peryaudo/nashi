@@ -1,0 +1,34 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_equality",
+  "records": [
+    {
+      "key": "styles",
+      "kind": "value",
+      "value": [
+        [true, false, false, false, false],
+        [false, true, false, false, false],
+        [false, false, true, false, false],
+        [false, false, false, true, false],
+        [false, false, false, false, true]
+      ]
+    },
+    {
+      "key": "sameText",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherStyle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherDate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "173ebd750ecd75b33d4583c33a905a99fdc06144ffde70ed6f8838d3a4bce65e"
+}

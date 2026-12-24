@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextContents/attribute_names",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["SwiftUI.Font", "SwiftUI.ForegroundColor", "SwiftUI.BackgroundColor", "SwiftUI.StrikethroughStyle", "SwiftUI.UnderlineStyle", "SwiftUI.Kern", "SwiftUI.Tracking", "SwiftUI.BaselineOffset"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33ac7f233edc40fcec108f90f1e219620088c042251ca658e2680d0174935730"
+}

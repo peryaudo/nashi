@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/TextContents/quiet_river_stone",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain.0.size",
+      "kind": "geometry",
+      "value": [114.0, 22.666667]
+    },
+    {
+      "key": "plain.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [117.0, 22.666667],
+        [117.0, 22.666667],
+        [114.0, 22.666667],
+        [105.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "plain.0.matches",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "plain.1.size",
+      "kind": "geometry",
+      "value": [124.333333, 20.0]
+    },
+    {
+      "key": "plain.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [120.0, 20.0],
+        [120.0, 20.0],
+        [124.333333, 20.0],
+        [100.0, 20.0]
+      ]
+    },
+    {
+      "key": "plain.1.matches",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "styled.0.size",
+      "kind": "geometry",
+      "value": [117.0, 22.666667]
+    },
+    {
+      "key": "styled.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [117.0, 22.666667],
+        [117.0, 22.666667],
+        [114.0, 22.666667],
+        [105.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "styled.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "styled.1.size",
+      "kind": "geometry",
+      "value": [120.0, 20.0]
+    },
+    {
+      "key": "styled.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [120.0, 20.0],
+        [120.0, 20.0],
+        [124.333333, 20.0],
+        [100.0, 20.0]
+      ]
+    },
+    {
+      "key": "styled.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "percent.0.size",
+      "kind": "geometry",
+      "value": [34.666667, 22.666667]
+    },
+    {
+      "key": "percent.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [29.0, 22.666667],
+        [34.666667, 22.666667],
+        [34.666667, 22.666667],
+        [39.0, 22.666667]
+      ]
+    },
+    {
+      "key": "percent.0.matches",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "percent.1.size",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "percent.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [20.0, 20.0],
+        [30.0, 20.0],
+        [30.0, 20.0],
+        [40.0, 20.0]
+      ]
+    },
+    {
+      "key": "percent.1.matches",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c66256ecd8fc1f34c8e2170a40c5b9234809d864af35440845379433a2bd786"
+}

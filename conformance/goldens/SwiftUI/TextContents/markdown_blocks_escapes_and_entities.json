@@ -1,0 +1,273 @@
+{
+  "probe": "SwiftUI/TextContents/markdown_blocks_escapes_and_entities",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "escaped.0.size",
+      "kind": "geometry",
+      "value": [66.0, 22.666667]
+    },
+    {
+      "key": "escaped.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [66.0, 22.666667],
+        [77.333333, 22.666667],
+        [50.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "escaped.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "escaped.1.size",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "escaped.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [60.0, 20.0],
+        [80.0, 20.0],
+        [40.0, 20.0]
+      ]
+    },
+    {
+      "key": "escaped.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "unmatched.0.size",
+      "kind": "geometry",
+      "value": [66.0, 22.666667]
+    },
+    {
+      "key": "unmatched.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [66.0, 22.666667],
+        [50.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "unmatched.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "unmatched.1.size",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "unmatched.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [60.0, 20.0],
+        [40.0, 20.0]
+      ]
+    },
+    {
+      "key": "unmatched.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "heading.0.size",
+      "kind": "geometry",
+      "value": [67.333333, 22.666667]
+    },
+    {
+      "key": "heading.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [67.333333, 22.666667],
+        [50.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "heading.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "heading.1.size",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "heading.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [60.0, 20.0],
+        [40.0, 20.0]
+      ]
+    },
+    {
+      "key": "heading.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "item.0.size",
+      "kind": "geometry",
+      "value": [62.666667, 22.666667]
+    },
+    {
+      "key": "item.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [62.666667, 22.666667],
+        [50.666667, 22.666667],
+        [63.0, 22.666667]
+      ]
+    },
+    {
+      "key": "item.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "item.1.size",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "item.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [60.0, 20.0],
+        [40.0, 20.0],
+        [60.0, 20.0]
+      ]
+    },
+    {
+      "key": "item.1.matches",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "html.0.size",
+      "kind": "geometry",
+      "value": [125.0, 22.666667]
+    },
+    {
+      "key": "html.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [125.0, 22.666667],
+        [50.666667, 22.666667],
+        [51.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "html.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "html.1.size",
+      "kind": "geometry",
+      "value": [110.0, 20.0]
+    },
+    {
+      "key": "html.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [110.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0]
+      ]
+    },
+    {
+      "key": "html.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "entity.0.size",
+      "kind": "geometry",
+      "value": [58.0, 22.666667]
+    },
+    {
+      "key": "entity.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [58.0, 22.666667],
+        [102.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "entity.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "entity.1.size",
+      "kind": "geometry",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "entity.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.0, 20.0],
+        [90.0, 20.0]
+      ]
+    },
+    {
+      "key": "entity.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "spaces.0.size",
+      "kind": "geometry",
+      "value": [97.333333, 45.0]
+    },
+    {
+      "key": "spaces.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [97.333333, 45.0],
+        [114.0, 22.666667],
+        [86.0, 45.0]
+      ]
+    },
+    {
+      "key": "spaces.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "spaces.1.size",
+      "kind": "geometry",
+      "value": [110.0, 40.0]
+    },
+    {
+      "key": "spaces.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [110.0, 40.0],
+        [120.0, 20.0],
+        [90.0, 40.0]
+      ]
+    },
+    {
+      "key": "spaces.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b173de137870d1bd917893098da62039e0495591b3451a91f7a43efc6c2cdd8"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "SwiftUI/TextContents/attribute_values_read_back",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        ["abc", "Optional(2.0)", "nil", "Optional(1.0)", "true"],
+        ["def", "nil", "Optional(3.0)", "Optional(1.0)", "true"]
+      ]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b66f8a6ba4e779863769bca199214be552fd2ca224ba77aae02a5a8033b90c3"
+}

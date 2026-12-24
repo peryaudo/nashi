@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_strikethrough_line",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilColor.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "ownColor.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "large.rows",
+      "kind": "value",
+      "value": [24, 25, 26]
+    },
+    {
+      "key": "large.color",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03acc506fdf3824103d383a974dcc4942535ea78d92aa32318e7e451787ae89a"
+}

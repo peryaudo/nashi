@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftUI/TextContents/interpolated_attributed_key",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string.0.size",
+      "kind": "geometry",
+      "value": [148.0, 33.666667]
+    },
+    {
+      "key": "string.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [148.0, 33.666667],
+        [91.333333, 33.666667]
+      ]
+    },
+    {
+      "key": "string.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "substring.0.size",
+      "kind": "geometry",
+      "value": [148.0, 33.666667]
+    },
+    {
+      "key": "substring.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [148.0, 33.666667],
+        [91.333333, 33.666667]
+      ]
+    },
+    {
+      "key": "substring.0.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe1d13d13a9c97d3385b0ffab594e8925d3f98cc3f98628a4a26b948f9f81c05"
+}

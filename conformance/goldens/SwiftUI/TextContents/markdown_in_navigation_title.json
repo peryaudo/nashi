@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextContents/markdown_in_navigation_title",
+  "records": [
+    {
+      "key": "literal.title",
+      "kind": "value",
+      "value": "Wave mill x"
+    },
+    {
+      "key": "literal.labels",
+      "kind": "value",
+      "value": ["Wave mill x"]
+    },
+    {
+      "key": "verbatim.title",
+      "kind": "value",
+      "value": "**Wave**"
+    },
+    {
+      "key": "verbatim.labels",
+      "kind": "value",
+      "value": ["**Wave**"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba634a9bd1c42743dcb6ef6999de304c7b3e65a599f75318a179047de4d8ebaa"
+}

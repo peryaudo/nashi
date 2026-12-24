@@ -1,0 +1,45 @@
+{
+  "probe": "SwiftUI/TextContents/line_style_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [
+        [true, true, true, false, false, false, false, false, false, false],
+        [true, true, true, false, false, false, false, false, false, false],
+        [true, true, true, false, false, false, false, false, false, false],
+        [false, false, false, true, false, false, false, false, false, false],
+        [false, false, false, false, true, true, false, false, false, false],
+        [false, false, false, false, true, true, false, false, false, false],
+        [false, false, false, false, false, false, true, false, false, false],
+        [false, false, false, false, false, false, false, true, false, false],
+        [false, false, false, false, false, false, false, false, true, false],
+        [false, false, false, false, false, false, false, false, false, true]
+      ]
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": [
+        [true, true, true, false, false, false, false, false, false, false],
+        [true, true, true, false, false, false, false, false, false, false],
+        [true, true, true, false, false, false, false, false, false, false],
+        [false, false, false, true, false, false, false, false, false, false],
+        [false, false, false, false, true, true, false, false, false, false],
+        [false, false, false, false, true, true, false, false, false, false],
+        [false, false, false, false, false, false, true, false, false, false],
+        [false, false, false, false, false, false, false, true, false, false],
+        [false, false, false, false, false, false, false, false, true, false],
+        [false, false, false, false, false, false, false, false, false, true]
+      ]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f71d9b3bf55b39095e0868078d6c9c7354734ee258002d1c67eebe89829fc73"
+}

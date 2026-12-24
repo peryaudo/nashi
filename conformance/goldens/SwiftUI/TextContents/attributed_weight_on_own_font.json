@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_weight_on_own_font",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.0.size",
+      "kind": "geometry",
+      "value": [111.333333, 22.666667]
+    },
+    {
+      "key": "bold.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [102.333333, 22.666667],
+        [111.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "bold.0.matches",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "weight.0.size",
+      "kind": "geometry",
+      "value": [111.333333, 22.666667]
+    },
+    {
+      "key": "weight.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [102.333333, 22.666667],
+        [111.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "weight.0.matches",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f397e3b8483999c2246bb35c83dc3aff81dcfb65658d1aeb6a47c4fbfbe2979"
+}

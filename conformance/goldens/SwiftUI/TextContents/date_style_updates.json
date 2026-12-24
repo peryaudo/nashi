@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_updates",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": {
+        "offset": [147.0, 462.333333, 88.666667, 22.666667],
+        "relative": [147.0, 439.666667, 108.0, 22.666667],
+        "timer": [147.0, 417.0, 50.333333, 22.666667]
+      }
+    },
+    {
+      "key": "bodiesBefore",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after",
+      "kind": "geometry",
+      "value": {
+        "offset": [144.0, 462.333333, 114.0, 22.666667],
+        "relative": [144.0, 439.666667, 59.0, 22.666667],
+        "timer": [144.0, 417.0, 39.0, 22.666667]
+      }
+    },
+    {
+      "key": "bodiesAfter",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa0eac245f60b43e1597164613cb5326c0e87f60464ff830ab05355ac67795ce"
+}

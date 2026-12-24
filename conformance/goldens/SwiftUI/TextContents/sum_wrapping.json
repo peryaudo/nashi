@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/TextContents/sum_wrapping",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width60",
+      "kind": "geometry",
+      "value": [
+        [60.0, 112.0],
+        [60.0, 112.0]
+      ]
+    },
+    {
+      "key": "width110",
+      "kind": "geometry",
+      "value": [
+        [110.0, 67.333333],
+        [110.0, 67.333333]
+      ]
+    },
+    {
+      "key": "width150",
+      "kind": "geometry",
+      "value": [
+        [146.666667, 45.0],
+        [146.666667, 45.0]
+      ]
+    },
+    {
+      "key": "kerningPair",
+      "kind": "geometry",
+      "value": [
+        [75.666667, 67.333333],
+        [75.666667, 67.333333],
+        [40.333333, 67.333333],
+        [40.333333, 67.333333]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffeb71e7adf7fd6dcf99b804daed0e52441dfe2f7b616e2558eba9d0822d707c"
+}

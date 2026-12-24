@@ -1,0 +1,87 @@
+{
+  "probe": "SwiftUI/TextContents/markdown_string_and_verbatim",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "variable.0.size",
+      "kind": "geometry",
+      "value": [81.666667, 22.666667]
+    },
+    {
+      "key": "variable.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [81.666667, 22.666667],
+        [50.666667, 22.666667],
+        [51.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "variable.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "variable.1.size",
+      "kind": "geometry",
+      "value": [80.0, 20.0]
+    },
+    {
+      "key": "variable.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [80.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 20.0]
+      ]
+    },
+    {
+      "key": "variable.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "verbatim.0.size",
+      "kind": "geometry",
+      "value": [81.666667, 22.666667]
+    },
+    {
+      "key": "verbatim.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.666667, 22.666667],
+        [51.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "verbatim.0.matches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "verbatim.1.size",
+      "kind": "geometry",
+      "value": [80.0, 20.0]
+    },
+    {
+      "key": "verbatim.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [40.0, 20.0],
+        [40.0, 20.0]
+      ]
+    },
+    {
+      "key": "verbatim.1.matches",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20de59d75e7d3374e8f998076c58ca703ae5ad3ac869e84e694ac68328f1a880"
+}

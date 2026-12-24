@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_relative_strings_in_title",
+  "records": [
+    {
+      "key": "relative.title",
+      "kind": "value",
+      "value": "2 hr, 23 min"
+    },
+    {
+      "key": "relative.labels",
+      "kind": "value",
+      "value": ["2 hr, 23 min"]
+    },
+    {
+      "key": "offset.title",
+      "kind": "value",
+      "value": "−2 hours"
+    },
+    {
+      "key": "offset.labels",
+      "kind": "value",
+      "value": ["−2 hours"]
+    },
+    {
+      "key": "timer.title",
+      "kind": "value",
+      "value": "2:23:40"
+    },
+    {
+      "key": "timer.labels",
+      "kind": "value",
+      "value": ["2:23:40"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4223175c3acaf0ac1590f2cd70b595bbad6f81f5459a4a50f7cad1edf3ea036a"
+}

@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_uikit_attributes",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.0.size",
+      "kind": "geometry",
+      "value": [129.0, 33.666667]
+    },
+    {
+      "key": "font.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [86.0, 22.666667],
+        [129.0, 33.666667]
+      ]
+    },
+    {
+      "key": "font.0.matches",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "background.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "swiftUIWins.rows",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "942efb0044e987bfd6a0d43509e5cac53822cbd7ad43c0b2457a7d7a9a9ed7af"
+}

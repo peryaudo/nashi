@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/TextContents/interpolated_text_translation",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "moved.0.size",
+      "kind": "geometry",
+      "value": [142.333333, 33.666667]
+    },
+    {
+      "key": "moved.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [117.333333, 22.666667],
+        [111.666667, 22.666667],
+        [142.333333, 33.666667]
+      ]
+    },
+    {
+      "key": "moved.0.matches",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "repeated.0.size",
+      "kind": "geometry",
+      "value": [227.0, 33.666667]
+    },
+    {
+      "key": "repeated.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [227.0, 33.666667],
+        [75.666667, 33.666667]
+      ]
+    },
+    {
+      "key": "repeated.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "omitted.0.size",
+      "kind": "geometry",
+      "value": [44.666667, 22.666667]
+    },
+    {
+      "key": "omitted.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [44.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "omitted.0.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adf1bb6ac086a1d8adaeca1286eec8336e977f1f4c69939d2577b8bc6df35c01"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/TextContents/compile_date_style",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61edad9afb9065c04ee8c9c19cae3564a7e94a47afb8e8f9240fec24d462ff37"
+}

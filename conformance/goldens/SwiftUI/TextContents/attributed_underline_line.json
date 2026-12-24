@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_underline_line",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilColor.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "ownColor.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "textColor.rows",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "large.rows",
+      "kind": "value",
+      "value": [39, 40, 41]
+    },
+    {
+      "key": "large.color",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fbe75ef94f06cdf510beb915ed4aeece1432e37b1890281191efe611129edab"
+}

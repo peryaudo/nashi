@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_coding",
+  "records": [
+    {
+      "key": "encoded0",
+      "kind": "value",
+      "value": "[{\"storage\":1}]"
+    },
+    {
+      "key": "back0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "encoded1",
+      "kind": "value",
+      "value": "[{\"storage\":0}]"
+    },
+    {
+      "key": "back1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "encoded2",
+      "kind": "value",
+      "value": "[{\"storage\":2}]"
+    },
+    {
+      "key": "back2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "encoded3",
+      "kind": "value",
+      "value": "[{\"storage\":3}]"
+    },
+    {
+      "key": "back3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "encoded4",
+      "kind": "value",
+      "value": "[{\"storage\":4}]"
+    },
+    {
+      "key": "back4",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ab82d0f21214c55a0682944e6de084e63d2f2feeac83dfa3560d82bb9dc18b0"
+}

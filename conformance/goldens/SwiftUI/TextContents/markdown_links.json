@@ -1,0 +1,161 @@
+{
+  "probe": "SwiftUI/TextContents/markdown_links",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "link.0.size",
+      "kind": "geometry",
+      "value": [50.666667, 22.666667]
+    },
+    {
+      "key": "link.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.666667, 22.666667],
+        [254.0, 22.666667]
+      ]
+    },
+    {
+      "key": "link.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "link.1.size",
+      "kind": "geometry",
+      "value": [40.0, 20.0]
+    },
+    {
+      "key": "link.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [40.0, 20.0],
+        [270.0, 20.0]
+      ]
+    },
+    {
+      "key": "link.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "url.0.size",
+      "kind": "geometry",
+      "value": [245.666667, 22.666667]
+    },
+    {
+      "key": "url.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [245.666667, 22.666667],
+        [22.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "url.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "url.1.size",
+      "kind": "geometry",
+      "value": [250.0, 20.0]
+    },
+    {
+      "key": "url.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [250.0, 20.0],
+        [20.0, 20.0]
+      ]
+    },
+    {
+      "key": "url.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "mail.0.size",
+      "kind": "geometry",
+      "value": [244.0, 22.666667]
+    },
+    {
+      "key": "mail.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [244.0, 22.666667],
+        [17.0, 22.666667]
+      ]
+    },
+    {
+      "key": "mail.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "mail.1.size",
+      "kind": "geometry",
+      "value": [220.0, 20.0]
+    },
+    {
+      "key": "mail.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [220.0, 20.0],
+        [20.0, 20.0]
+      ]
+    },
+    {
+      "key": "mail.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "image.0.size",
+      "kind": "geometry",
+      "value": [84.0, 22.666667]
+    },
+    {
+      "key": "image.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [84.0, 22.666667],
+        [33.666667, 22.666667],
+        [341.666667, 22.666667],
+        [89.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "image.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "image.1.size",
+      "kind": "geometry",
+      "value": [80.0, 20.0]
+    },
+    {
+      "key": "image.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [80.0, 20.0],
+        [40.0, 20.0],
+        [380.0, 20.0],
+        [90.0, 20.0]
+      ]
+    },
+    {
+      "key": "image.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dbff54093a5889e8e0c6a3d88d5955390c935d1fd5c31f627798b03b3501f2a"
+}

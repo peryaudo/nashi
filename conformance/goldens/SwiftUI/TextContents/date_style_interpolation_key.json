@@ -1,0 +1,89 @@
+{
+  "probe": "SwiftUI/TextContents/date_style_interpolation_key",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "time.0.size",
+      "kind": "geometry",
+      "value": [11.333333, 22.666667]
+    },
+    {
+      "key": "time.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [11.333333, 22.666667],
+        [111.333333, 22.666667],
+        [200.0, 22.666667],
+        [106.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "time.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "time.1.size",
+      "kind": "geometry",
+      "value": [10.0, 20.0]
+    },
+    {
+      "key": "time.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [10.0, 20.0],
+        [100.0, 20.0],
+        [200.0, 20.0],
+        [112.333333, 20.0]
+      ]
+    },
+    {
+      "key": "time.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "untranslated.0.size",
+      "kind": "geometry",
+      "value": [106.333333, 22.666667]
+    },
+    {
+      "key": "untranslated.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [106.333333, 22.666667],
+        [108.0, 22.666667]
+      ]
+    },
+    {
+      "key": "untranslated.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "untranslated.1.size",
+      "kind": "geometry",
+      "value": [112.333333, 20.0]
+    },
+    {
+      "key": "untranslated.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [112.333333, 20.0],
+        [110.0, 20.0]
+      ]
+    },
+    {
+      "key": "untranslated.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8de583563a6bfed256d98ad99e8d1b29a86a4c7f5f0533f77b2b1b58e942f674"
+}

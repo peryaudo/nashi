@@ -1,0 +1,108 @@
+{
+  "probe": "SwiftUI/TextContents/line_style_from_underline_style",
+  "records": [
+    {
+      "key": "made0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals1",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "made2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made4",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals5",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "made6",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals6",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "made7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals7",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "made8",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals8",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "made9",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals9",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "made10",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made11",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made12",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals12",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c081b18be1e88ed604e6c05729e5f316a549a7507eb4cecb9fe5c1f5262bf025"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextContents/walnut_signal_lamp",
+  "records": [
+    {
+      "key": "percent.title",
+      "kind": "value",
+      "value": "35%"
+    },
+    {
+      "key": "percent.labels",
+      "kind": "value",
+      "value": ["35%"]
+    },
+    {
+      "key": "list.title",
+      "kind": "value",
+      "value": "x or y"
+    },
+    {
+      "key": "list.labels",
+      "kind": "value",
+      "value": ["x or y"]
+    },
+    {
+      "key": "markdown.title",
+      "kind": "value",
+      "value": "kept and more"
+    },
+    {
+      "key": "markdown.labels",
+      "kind": "value",
+      "value": ["kept and more"]
+    },
+    {
+      "key": "interpolated.title",
+      "kind": "value",
+      "value": "n 8 m"
+    },
+    {
+      "key": "interpolated.labels",
+      "kind": "value",
+      "value": ["n 8 m"]
+    },
+    {
+      "key": "french.title",
+      "kind": "value",
+      "value": "9 mars 2025"
+    },
+    {
+      "key": "french.labels",
+      "kind": "value",
+      "value": ["9 mars 2025"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7c0300e115f1dc6b8828d997a14a16880377fd619db0e59741e0a1d9805628d"
+}

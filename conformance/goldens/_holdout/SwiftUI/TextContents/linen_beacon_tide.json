@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/TextContents/linen_beacon_tide",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "made0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSingle0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "made3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSingle3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strikethroughAbsent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51369e4ada13bfbaf36263996ec9e0ebe091df10bac844ce009a4641a5dccb1f"
+}

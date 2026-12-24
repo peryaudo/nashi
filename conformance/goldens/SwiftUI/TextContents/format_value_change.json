@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/TextContents/format_value_change",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [195.333333, 439.666667, 11.333333, 22.666667]
+    },
+    {
+      "key": "after",
+      "kind": "geometry",
+      "value": [156.5, 439.666667, 89.0, 22.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44cc641bdec67e21f218ab7c69f00a085da12ff7e003abd8f0ed5dc36826d042"
+}

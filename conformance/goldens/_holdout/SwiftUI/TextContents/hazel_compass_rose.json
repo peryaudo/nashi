@@ -1,0 +1,313 @@
+{
+  "probe": "SwiftUI/TextContents/hazel_compass_rose",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold.0.size",
+      "kind": "geometry",
+      "value": [50.333333, 22.666667]
+    },
+    {
+      "key": "bold.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [46.666667, 22.666667],
+        [50.333333, 22.666667],
+        [46.666667, 22.666667],
+        [91.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "bold.0.matches",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "bold.1.size",
+      "kind": "geometry",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "bold.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.0, 20.0],
+        [50.0, 20.0],
+        [50.0, 20.0],
+        [90.0, 20.0]
+      ]
+    },
+    {
+      "key": "bold.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "italic.0.size",
+      "kind": "geometry",
+      "value": [46.666667, 22.666667]
+    },
+    {
+      "key": "italic.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [46.666667, 22.666667],
+        [50.333333, 22.666667],
+        [46.666667, 22.666667],
+        [62.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "italic.0.matches",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "italic.1.size",
+      "kind": "geometry",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "italic.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.0, 20.0],
+        [50.0, 20.0],
+        [50.0, 20.0],
+        [70.0, 20.0]
+      ]
+    },
+    {
+      "key": "italic.1.matches",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "nested.0.size",
+      "kind": "geometry",
+      "value": [50.333333, 22.666667]
+    },
+    {
+      "key": "nested.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.333333, 22.666667],
+        [50.333333, 22.666667],
+        [100.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "nested.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "nested.1.size",
+      "kind": "geometry",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "nested.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.0, 20.0],
+        [50.0, 20.0],
+        [110.0, 20.0]
+      ]
+    },
+    {
+      "key": "nested.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "partial.0.size",
+      "kind": "geometry",
+      "value": [120.333333, 22.666667]
+    },
+    {
+      "key": "partial.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [120.333333, 22.666667],
+        [148.0, 22.666667]
+      ]
+    },
+    {
+      "key": "partial.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "partial.1.size",
+      "kind": "geometry",
+      "value": [120.0, 20.0]
+    },
+    {
+      "key": "partial.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [120.0, 20.0],
+        [160.0, 20.0]
+      ]
+    },
+    {
+      "key": "partial.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "quote.0.size",
+      "kind": "geometry",
+      "value": [64.0, 22.666667]
+    },
+    {
+      "key": "quote.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [64.0, 22.666667],
+        [46.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "quote.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "quote.1.size",
+      "kind": "geometry",
+      "value": [70.0, 20.0]
+    },
+    {
+      "key": "quote.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [70.0, 20.0],
+        [50.0, 20.0]
+      ]
+    },
+    {
+      "key": "quote.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "numbered.0.size",
+      "kind": "geometry",
+      "value": [69.0, 22.666667]
+    },
+    {
+      "key": "numbered.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [69.0, 22.666667],
+        [46.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "numbered.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "numbered.1.size",
+      "kind": "geometry",
+      "value": [80.0, 20.0]
+    },
+    {
+      "key": "numbered.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [80.0, 20.0],
+        [50.0, 20.0]
+      ]
+    },
+    {
+      "key": "numbered.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "link.0.size",
+      "kind": "geometry",
+      "value": [110.333333, 22.666667]
+    },
+    {
+      "key": "link.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [110.333333, 22.666667],
+        [112.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "link.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "link.1.size",
+      "kind": "geometry",
+      "value": [110.0, 20.0]
+    },
+    {
+      "key": "link.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [110.0, 20.0],
+        [110.0, 20.0]
+      ]
+    },
+    {
+      "key": "link.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "value.0.size",
+      "kind": "geometry",
+      "value": [24.666667, 22.666667]
+    },
+    {
+      "key": "value.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [24.666667, 22.666667],
+        [11.333333, 22.666667],
+        [47.0, 22.666667]
+      ]
+    },
+    {
+      "key": "value.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "value.1.size",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "value.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [30.0, 20.0],
+        [10.0, 20.0],
+        [50.0, 20.0]
+      ]
+    },
+    {
+      "key": "value.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b47189b9a8057e15a77fa9e6df23fee50088d4edc088bed0791dc79be84ce2a"
+}

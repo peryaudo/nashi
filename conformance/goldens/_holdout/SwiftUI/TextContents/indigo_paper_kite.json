@@ -1,0 +1,125 @@
+{
+  "probe": "SwiftUI/TextContents/indigo_paper_kite",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "number.0.size",
+      "kind": "geometry",
+      "value": [50.333333, 22.666667]
+    },
+    {
+      "key": "number.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.333333, 22.666667],
+        [50.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "number.0.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "number.1.size",
+      "kind": "geometry",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "number.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [50.0, 20.0],
+        [50.0, 20.0]
+      ]
+    },
+    {
+      "key": "number.1.matches",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "format.0.size",
+      "kind": "geometry",
+      "value": [11.333333, 22.666667]
+    },
+    {
+      "key": "format.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [11.333333, 22.666667],
+        [156.0, 22.666667],
+        [73.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "format.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "format.1.size",
+      "kind": "geometry",
+      "value": [10.0, 20.0]
+    },
+    {
+      "key": "format.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [10.0, 20.0],
+        [140.0, 20.0],
+        [70.0, 20.0]
+      ]
+    },
+    {
+      "key": "format.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "date.0.size",
+      "kind": "geometry",
+      "value": [11.333333, 22.666667]
+    },
+    {
+      "key": "date.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [11.333333, 22.666667],
+        [156.0, 22.666667],
+        [209.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "date.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "date.1.size",
+      "kind": "geometry",
+      "value": [10.0, 20.0]
+    },
+    {
+      "key": "date.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [10.0, 20.0],
+        [140.0, 20.0],
+        [210.0, 20.0]
+      ]
+    },
+    {
+      "key": "date.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "123ac3399d9ca9dcbae47dfa2a2acd9ca4c4afb4a66eec8b5cc51161473d2b49"
+}

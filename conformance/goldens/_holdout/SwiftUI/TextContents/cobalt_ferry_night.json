@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/TextContents/cobalt_ferry_night",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "under.rows",
+      "kind": "value",
+      "value": [19, 20, 21]
+    },
+    {
+      "key": "under.color",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.960784, 0.960784]
+    },
+    {
+      "key": "struck.rows",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "struck.color",
+      "kind": "sample",
+      "value": [0.933333, 0.0, 0.0, 0.933333]
+    },
+    {
+      "key": "filled.rows",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+    },
+    {
+      "key": "filled.color",
+      "kind": "sample",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ab371c13f1ce347a3f49913623d955661c4b6c7d45089573f93c4abbe90d639"
+}

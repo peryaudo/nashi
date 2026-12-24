@@ -1,0 +1,20 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_paragraph_style",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondLine",
+      "kind": "value",
+      "value": [
+        [0, 22]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b3e51b22d6c1b3f10766df649070388f3d3d259f24b15d649f6f2740db25361"
+}

@@ -1,0 +1,97 @@
+{
+  "probe": "SwiftUI/TextContents/format_interpolation_key",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string.0.size",
+      "kind": "geometry",
+      "value": [11.333333, 22.666667]
+    },
+    {
+      "key": "string.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [11.333333, 22.666667],
+        [111.333333, 22.666667],
+        [200.0, 22.666667],
+        [44.666667, 22.666667],
+        [67.0, 22.666667]
+      ]
+    },
+    {
+      "key": "string.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "string.1.size",
+      "kind": "geometry",
+      "value": [10.0, 20.0]
+    },
+    {
+      "key": "string.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [10.0, 20.0],
+        [100.0, 20.0],
+        [200.0, 20.0],
+        [40.0, 20.0],
+        [70.0, 20.0]
+      ]
+    },
+    {
+      "key": "string.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "attributed.0.size",
+      "kind": "geometry",
+      "value": [11.333333, 22.666667]
+    },
+    {
+      "key": "attributed.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [11.333333, 22.666667],
+        [111.333333, 22.666667],
+        [200.0, 22.666667],
+        [44.666667, 22.666667],
+        [67.0, 22.666667]
+      ]
+    },
+    {
+      "key": "attributed.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "attributed.1.size",
+      "kind": "geometry",
+      "value": [10.0, 20.0]
+    },
+    {
+      "key": "attributed.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [10.0, 20.0],
+        [100.0, 20.0],
+        [200.0, 20.0],
+        [40.0, 20.0],
+        [70.0, 20.0]
+      ]
+    },
+    {
+      "key": "attributed.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee7521874ec292d7eb9bb4b0622cd6a3d925105e251a460bf5167d44dd9e2c35"
+}

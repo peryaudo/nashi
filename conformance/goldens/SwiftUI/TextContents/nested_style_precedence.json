@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/TextContents/nested_style_precedence",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolated",
+      "kind": "geometry",
+      "value": [114.666667, 33.666667]
+    },
+    {
+      "key": "sum",
+      "kind": "geometry",
+      "value": [99.0, 33.666667]
+    },
+    {
+      "key": "boldPart",
+      "kind": "geometry",
+      "value": [90.666667, 22.666667]
+    },
+    {
+      "key": "boldWhole",
+      "kind": "geometry",
+      "value": [92.666667, 22.666667]
+    },
+    {
+      "key": "lightWhole",
+      "kind": "geometry",
+      "value": [90.666667, 22.666667]
+    },
+    {
+      "key": "references",
+      "kind": "geometry",
+      "value": [
+        [89.333333, 22.666667],
+        [92.666667, 22.666667],
+        [75.666667, 33.666667],
+        [39.0, 22.666667]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3103e86fdcb41ae78242f2ea7785eb23575bb2e6eb985bc444cc6b41123cfb57"
+}

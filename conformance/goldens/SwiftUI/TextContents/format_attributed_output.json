@@ -1,0 +1,115 @@
+{
+  "probe": "SwiftUI/TextContents/format_attributed_output",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integer.0.size",
+      "kind": "geometry",
+      "value": [89.0, 22.666667]
+    },
+    {
+      "key": "integer.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [89.0, 22.666667]
+      ]
+    },
+    {
+      "key": "integer.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "integer.1.size",
+      "kind": "geometry",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "integer.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [90.0, 20.0]
+      ]
+    },
+    {
+      "key": "integer.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "currency.0.size",
+      "kind": "geometry",
+      "value": [61.333333, 22.666667]
+    },
+    {
+      "key": "currency.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [61.333333, 22.666667]
+      ]
+    },
+    {
+      "key": "currency.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "currency.1.size",
+      "kind": "geometry",
+      "value": [60.0, 20.0]
+    },
+    {
+      "key": "currency.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [60.0, 20.0]
+      ]
+    },
+    {
+      "key": "currency.1.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "date.0.size",
+      "kind": "geometry",
+      "value": [175.666667, 22.666667]
+    },
+    {
+      "key": "date.0.candidates",
+      "kind": "geometry",
+      "value": [
+        [175.666667, 22.666667]
+      ]
+    },
+    {
+      "key": "date.0.matches",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "date.1.size",
+      "kind": "geometry",
+      "value": [170.0, 20.0]
+    },
+    {
+      "key": "date.1.candidates",
+      "kind": "geometry",
+      "value": [
+        [170.0, 20.0]
+      ]
+    },
+    {
+      "key": "date.1.matches",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2b6b0c2c618f6bb53f20e772dfee743e0a991c673c7783505481d066cd2029d"
+}

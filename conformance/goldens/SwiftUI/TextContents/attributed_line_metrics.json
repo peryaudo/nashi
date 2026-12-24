@@ -1,0 +1,45 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_line_metrics",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain",
+      "kind": "geometry",
+      "value": {
+        "reference": [122.666667, 119.666667, 10.0, 22.666667],
+        "subject": [132.666667, 119.666667, 44.666667, 22.666667]
+      }
+    },
+    {
+      "key": "mixed",
+      "kind": "geometry",
+      "value": {
+        "reference": [113.833333, 125.5, 10.0, 22.666667],
+        "subject": [123.833333, 110.833333, 62.333333, 40.333333]
+      }
+    },
+    {
+      "key": "raised",
+      "kind": "geometry",
+      "value": {
+        "reference": [122.666667, 123.666667, 10.0, 22.666667],
+        "subject": [132.666667, 115.666667, 44.666667, 30.666667]
+      }
+    },
+    {
+      "key": "lowered",
+      "kind": "geometry",
+      "value": {
+        "reference": [122.666667, 115.666667, 10.0, 22.666667],
+        "subject": [132.666667, 115.666667, 44.666667, 30.666667]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8744d466158df6a92aa5d22ac4352cddaab9f795440f259b04125770d38012a"
+}

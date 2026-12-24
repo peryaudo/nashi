@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextContents/attributed_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameAttributes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "verbatim",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4500a274e0d71fcf68ee1fae20101b52213897504c4b151a9a8f0d1827a6a898"
+}

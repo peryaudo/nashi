@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/TextContents/pewter_bridge_echo",
+  "records": [
+    {
+      "key": "sums",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "formats",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "styles",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08f0b3ede52f42494498d99fd7967f48bd38f50aa5088fd42faed3dd634fbb31"
+}
