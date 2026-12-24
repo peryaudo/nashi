@@ -179,7 +179,10 @@ extension DispatchQueue: Scheduler {
     }
 
     public var now: DispatchQueue.SchedulerTimeType {
-        SchedulerTimeType(.now())
+        if let clock = SessionClock.shared {
+            return SchedulerTimeType(DispatchTime(uptimeNanoseconds: clock.dispatchUptimeNanoseconds))
+        }
+        return SchedulerTimeType(.now())
     }
 
     public var minimumTolerance: DispatchQueue.SchedulerTimeType.Stride {
@@ -192,12 +195,27 @@ extension DispatchQueue: Scheduler {
     }
 
     public func schedule(after date: DispatchQueue.SchedulerTimeType, tolerance: DispatchQueue.SchedulerTimeType.Stride, options: DispatchQueue.SchedulerOptions?, _ action: @escaping () -> Void) {
+        let call = DispatchSchedulerAction(action)
+        if let clock = SessionClock.shared {
+            clock.schedule(after: clock.nanoseconds(until: date.dispatchTime)) { [self] in
+                async(qos: options?.qos ?? .unspecified, flags: options?.flags ?? [], execute: call.call)
+            }
+            return
+        }
         asyncAfter(deadline: date.dispatchTime, qos: options?.qos ?? .unspecified, flags: options?.flags ?? [],
-                   execute: DispatchSchedulerAction(action).call)
+                   execute: call.call)
     }
 
     public func schedule(after date: DispatchQueue.SchedulerTimeType, interval: DispatchQueue.SchedulerTimeType.Stride, tolerance: DispatchQueue.SchedulerTimeType.Stride, options: DispatchQueue.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable {
         precondition(interval.magnitude >= 0, "A repeating DispatchQueue interval must be nonnegative")
+        if let clock = SessionClock.shared {
+            let call = DispatchSchedulerAction(action)
+            let repeating = clock.repeating(after: clock.nanoseconds(until: date.dispatchTime),
+                                            every: Int64(max(1, interval.magnitude))) { [self] in
+                async(qos: options?.qos ?? .unspecified, flags: options?.flags ?? [], execute: call.call)
+            }
+            return AnyCancellable { repeating.cancel() }
+        }
         let source = DispatchSource.makeTimerSource(queue: self)
         source.schedule(deadline: date.dispatchTime, repeating: .nanoseconds(max(1, interval.magnitude)),
                         leeway: .nanoseconds(max(0, tolerance.magnitude)))

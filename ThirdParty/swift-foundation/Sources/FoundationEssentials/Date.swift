@@ -234,6 +234,9 @@ public struct Date : Comparable, Hashable, Equatable, Sendable {
 
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
 extension Date {
+    private static let sessionWallTime: (@convention(c) () -> Double)? = dlsym(nil, "_NashiSessionWallTime")
+        .map { unsafeBitCast($0, to: (@convention(c) () -> Double).self) }
+
     private static func getCurrentAbsoluteTime() -> TimeInterval {
 #if canImport(WinSDK)
         var ft: FILETIME = FILETIME()
@@ -244,6 +247,11 @@ extension Date {
         // FILETIME represents 100-ns intervals since January 1, 1601 (UTC)
         return TimeInterval(Double(li.QuadPart) / 10_000_000.0 - Self.timeIntervalBetween1601AndReferenceDate)
 #else
+        // Nashi: a session of `nashi run` has a clock of its own (NashiRuntime).
+        if let read = Self.sessionWallTime {
+            let time = read()
+            if !time.isNaN { return time }
+        }
         var ts: timespec = timespec()
         clock_gettime(CLOCK_REALTIME, &ts)
         var ret = TimeInterval(ts.tv_sec) - Self.timeIntervalBetween1970AndReferenceDate

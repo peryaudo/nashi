@@ -1,0 +1,425 @@
+// SPDX-License-Identifier: Apache-2.0
+// The virtual clock of a session of `nashi run`: docs/spec/NashiHost/VirtualClock.md.
+
+#if canImport(Glibc)
+import Dispatch
+import Glibc
+
+/// One timeline that moves only when the driver moves it. `uptime` orders and measures
+/// everything that waits; the wall time that `Date()` reads is a fixed distance from it,
+/// which only `set` changes.
+public final class SessionClock: @unchecked Sendable {
+    public enum Mode: String, Sendable {
+        case settled, manual
+    }
+
+    /// Nil in a program that `nashi run` did not start: it keeps the machine's time.
+    public static let shared: SessionClock? =
+        getenv("NASHI_CLOCK").map { String(cString: $0) } == "virtual" ? SessionClock() : nil
+
+    /// 2026-01-01T12:00:00Z, in seconds since the reference date.
+    private static let startWallNanoseconds: Int64 = 788_961_600 * 1_000_000_000
+    private static let startUptime: Int64 = 1_000 * 1_000_000_000
+    /// How far one input lets the settled clock go: 5 virtual seconds, and a microsecond for
+    /// the rounding of a deadline that lies just there.
+    private static let window: Int64 = 5_000_001_000
+    /// The most deadlines one explicit advance stops at; what is left of it is one step, and a
+    /// repeating timer fires once for all of it.
+    private static let steps = 20_000
+    /// The real time the driver gives other threads before it moves the clock or rests.
+    private static let quiet = 20_000_000
+    private static let turn = 1_000_000
+
+    private struct Item {
+        var deadline: Int64
+        var id: UInt64
+        var action: @Sendable () -> Void
+    }
+
+    private struct Source {
+        var next: @Sendable () -> Int64?
+        var wake: @Sendable () -> Void
+    }
+
+    private let lock = UnsafeMutablePointer<pthread_mutex_t>.allocate(capacity: 1)
+    private var uptime = SessionClock.startUptime
+    private var offset = SessionClock.startWallNanoseconds - SessionClock.startUptime
+    private var currentMode = Mode.settled
+    private var items: [Item] = []
+    private var lastItem: UInt64 = 0
+    private var sources: [Source] = []
+    private var windowEnd = SessionClock.startUptime + SessionClock.window
+    private var target: Int64?
+    private var targetSteps = 0
+    private var waiters: [@Sendable () -> Void] = []
+    private var driving = false
+    private var quietDone = false
+    private var spins = 0
+    private var timer: (any DispatchSourceTimer)?
+
+    /// Where `DispatchTime` stood when the session began.
+    private let dispatchStart = DispatchTime.now().uptimeNanoseconds
+
+    private init() {
+        pthread_mutex_init(lock, nil)
+    }
+
+    private func locked<T>(_ body: () -> T) -> T {
+        pthread_mutex_lock(lock)
+        defer { pthread_mutex_unlock(lock) }
+        return body()
+    }
+
+    // MARK: Reading
+
+    /// Nanoseconds of uptime and, in seconds since the reference date, the wall time.
+    public func now() -> (uptime: Int64, wall: Double) {
+        locked {
+            let wall = uptime + offset
+            return (uptime, Double(wall / 1_000_000_000) + Double(wall % 1_000_000_000) * 1.0e-9)
+        }
+    }
+
+    public var mode: Mode { locked { currentMode } }
+
+    /// The clock on the scale of `DispatchTime.uptimeNanoseconds`.
+    public var dispatchUptimeNanoseconds: UInt64 {
+        locked { dispatchStart + UInt64(uptime - Self.startUptime) }
+    }
+
+    /// How far `time`, on that scale, lies ahead; nothing when it has passed.
+    public func nanoseconds(until time: DispatchTime) -> Int64 {
+        let now = dispatchUptimeNanoseconds, then = time.uptimeNanoseconds
+        return then > now ? Int64(clamping: then - now) : 0
+    }
+
+    // MARK: What waits for the clock
+
+    /// Something outside this file that waits: `next` gives the earliest uptime it waits for
+    /// and `wake` makes it look at the clock again.
+    public func addSource(next: @escaping @Sendable () -> Int64?, wake: @escaping @Sendable () -> Void) {
+        locked { sources.append(Source(next: next, wake: wake)) }
+    }
+
+    /// A source has a new deadline.
+    public func changed() {
+        kick()
+    }
+
+    /// Runs `action`, on the driver's thread, when the clock has moved `nanoseconds` on.
+    @discardableResult
+    public func schedule(after nanoseconds: Int64, _ action: @escaping @Sendable () -> Void) -> UInt64 {
+        let id = locked {
+            lastItem += 1
+            let (sum, overflow) = uptime.addingReportingOverflow(max(0, nanoseconds))
+            let deadline = overflow ? Int64.max : sum
+            let index = items.firstIndex { $0.deadline > deadline } ?? items.count
+            items.insert(Item(deadline: deadline, id: lastItem, action: action), at: index)
+            return lastItem
+        }
+        kick()
+        return id
+    }
+
+    public func cancel(_ id: UInt64) {
+        locked { items.removeAll { $0.id == id } }
+    }
+
+    /// Runs `action` after `first` nanoseconds and then every `interval` until it is cancelled.
+    public func repeating(after first: Int64, every interval: Int64,
+                          _ action: @escaping @Sendable () -> Void) -> Repetition {
+        let repetition = Repetition()
+        rearm(repetition, after: first, every: max(1, interval), action)
+        return repetition
+    }
+
+    private func rearm(_ repetition: Repetition, after nanoseconds: Int64, every interval: Int64,
+                         _ action: @escaping @Sendable () -> Void) {
+        schedule(after: nanoseconds) { [self] in
+            guard !repetition.isCancelled else { return }
+            rearm(repetition, after: interval, every: interval, action)
+            action()
+        }
+    }
+
+    public final class Repetition: @unchecked Sendable {
+        private let lock = UnsafeMutablePointer<pthread_mutex_t>.allocate(capacity: 1)
+        private var cancelled = false
+
+        fileprivate init() {
+            pthread_mutex_init(lock, nil)
+        }
+
+        deinit {
+            pthread_mutex_destroy(lock)
+            lock.deallocate()
+        }
+
+        fileprivate var isCancelled: Bool {
+            pthread_mutex_lock(lock)
+            defer { pthread_mutex_unlock(lock) }
+            return cancelled
+        }
+
+        public func cancel() {
+            pthread_mutex_lock(lock)
+            cancelled = true
+            pthread_mutex_unlock(lock)
+        }
+    }
+
+    // MARK: Moving
+
+    /// An input has reached the app: the settled clock may go 5 seconds from here.
+    public func openWindow() {
+        locked {
+            windowEnd = uptime + Self.window
+            quietDone = false
+        }
+        kick()
+    }
+
+    /// Moves a settled clock for a wait that nothing else can end: the main run loop run again
+    /// from inside a block of the main queue, where the driver cannot run.
+    public func advanceForWait(until deadline: Int64) {
+        locked {
+            if currentMode == .settled { uptime = max(uptime, deadline) }
+        }
+    }
+
+    /// Calls `done` on the main queue once nothing more is due within the clock's reach.
+    public func rest(_ done: @escaping @Sendable () -> Void) {
+        locked {
+            waiters.append(done)
+            quietDone = false
+        }
+        kick()
+    }
+
+    /// Moves the clock `nanoseconds` on, stopping at each deadline on the way.
+    public func advance(by nanoseconds: Int64, _ done: @escaping @Sendable () -> Void) {
+        locked {
+            let (sum, overflow) = uptime.addingReportingOverflow(max(0, nanoseconds))
+            target = overflow ? Int64.max / 2 : sum
+            targetSteps = 0
+            windowEnd = uptime
+        }
+        rest(done)
+    }
+
+    /// Makes the wall time `seconds` since the reference date. Forward is an advance; backward
+    /// changes what `Date()` reads and leaves what is waited for as far off as it was.
+    public func set(wall seconds: Double, _ done: @escaping @Sendable () -> Void) {
+        let wanted = Int64(seconds * 1.0e9)
+        let forward: Int64 = locked {
+            let difference = wanted - (uptime + offset)
+            if difference < 0 { offset += difference }
+            return max(0, difference)
+        }
+        advance(by: forward, done)
+    }
+
+    public func setMode(_ mode: Mode, _ done: @escaping @Sendable () -> Void) {
+        locked {
+            currentMode = mode
+            windowEnd = uptime
+        }
+        rest(done)
+    }
+
+    // MARK: The driver
+
+    private func kick() {
+        locked {
+            guard !driving else { return }
+            driving = true
+            quietDone = false
+            arm(Self.quiet)
+        }
+    }
+
+    /// Calls `step` on the main queue after `nanoseconds` of real time. Called with the lock held.
+    /// A timer source, which `dispatch_after`'s replacement below does not reach.
+    private func arm(_ nanoseconds: Int) {
+        let source = DispatchSource.makeTimerSource(queue: .main)
+        source.schedule(deadline: .now() + .nanoseconds(nanoseconds))
+        source.setEventHandler { [self] in step() }
+        timer?.cancel()
+        timer = source
+        source.resume()
+    }
+
+    private func step() {
+        let watchers = locked { sources }
+        let waiting = watchers.compactMap { $0.next() }.min()
+        var due: [Item] = []
+        let finished: [@Sendable () -> Void]? = locked {
+            // What a source is due for is taken by its owner first, so that at one deadline a
+            // timer of a run loop fires before a block of a queue. An owner that cannot take it
+            // (a callout that runs the loop again) is given up on.
+            if let waiting, waiting <= uptime, spins < 2_000 {
+                spins += 1
+                return nil
+            }
+            spins = 0
+            let count = items.firstIndex { $0.deadline > uptime } ?? items.count
+            if count > 0 {
+                due = Array(items.prefix(count))
+                items.removeFirst(count)
+                quietDone = false
+                return nil
+            }
+            let limit = target ?? (currentMode == .settled ? windowEnd : uptime)
+            let next = [items.first?.deadline, waiting.flatMap { $0 > uptime ? $0 : nil }].compactMap { $0 }.min()
+            if let next, next <= limit {
+                if target != nil {
+                    targetSteps += 1
+                }
+                uptime = targetSteps > Self.steps ? limit : next
+                quietDone = false
+                return nil
+            }
+            if !quietDone {
+                quietDone = true
+                return nil
+            }
+            if let end = target {
+                uptime = max(uptime, end)
+                target = nil
+                quietDone = false
+                return nil
+            }
+            driving = false
+            timer?.cancel()
+            timer = nil
+            let finished = waiters
+            waiters = []
+            return finished
+        }
+        guard let finished else {
+            for item in due { item.action() }
+            for source in watchers { source.wake() }
+            locked {
+                arm(spins > 0 ? Self.turn / 5 : quietDone ? Self.quiet : Self.turn)
+            }
+            return
+        }
+        for done in finished { done() }
+    }
+}
+
+// MARK: - What Foundation's value types read
+
+/// The wall time in seconds since the reference date, or NaN where the machine's clock holds.
+@_cdecl("_NashiSessionWallTime")
+public func nashiSessionWallTime() -> Double {
+    SessionClock.shared?.now().wall ?? .nan
+}
+
+/// The uptime in seconds, or NaN where the machine's clock holds.
+@_cdecl("_NashiSessionUptime")
+public func nashiSessionUptime() -> Double {
+    guard let clock = SessionClock.shared else { return .nan }
+    return Double(clock.now().uptime) * 1.0e-9
+}
+
+// MARK: - `asyncAfter` and `Task.sleep`
+
+// `DispatchQueue.asyncAfter` of the Dispatch overlay ends in `dispatch_after`, and every sleep of
+// Swift concurrency in `dispatch_after_f`. These two stand before libdispatch's in the search
+// order of a program that links NashiRuntime, and hand on to them where no clock is virtual.
+
+private typealias AfterBlock = @convention(c) (UInt64, UnsafeMutableRawPointer, UnsafeMutableRawPointer) -> Void
+private typealias Work = @convention(c) (UnsafeMutableRawPointer?) -> Void
+private typealias AfterFunction = @convention(c) (UInt64, UnsafeMutableRawPointer, UnsafeMutableRawPointer?, Work) -> Void
+
+/// What the calls above need of libdispatch and the blocks runtime.
+private struct Libdispatch: @unchecked Sendable {
+    let after: AfterBlock
+    let afterFunction: AfterFunction
+    let async: @convention(c) (UnsafeMutableRawPointer, UnsafeMutableRawPointer) -> Void
+    let asyncFunction: @convention(c) (UnsafeMutableRawPointer, UnsafeMutableRawPointer?, Work) -> Void
+    let retain: @convention(c) (UnsafeMutableRawPointer) -> Void
+    let release: @convention(c) (UnsafeMutableRawPointer) -> Void
+    let copyBlock: @convention(c) (UnsafeMutableRawPointer) -> UnsafeMutableRawPointer
+    let releaseBlock: @convention(c) (UnsafeMutableRawPointer) -> Void
+
+    static let shared: Libdispatch = {
+        func symbol<T>(_ name: String, in library: String, as type: T.Type) -> T {
+            guard let handle = dlopen(library, RTLD_LAZY), let address = dlsym(handle, name) else {
+                fatalError("SessionClock: \(library) has no \(name)")
+            }
+            return unsafeBitCast(address, to: type)
+        }
+        let dispatch = "libdispatch.so", blocks = "libBlocksRuntime.so"
+        return Libdispatch(
+            after: symbol("dispatch_after", in: dispatch, as: AfterBlock.self),
+            afterFunction: symbol("dispatch_after_f", in: dispatch, as: AfterFunction.self),
+            async: symbol("dispatch_async", in: dispatch, as: (@convention(c) (UnsafeMutableRawPointer, UnsafeMutableRawPointer) -> Void).self),
+            asyncFunction: symbol("dispatch_async_f", in: dispatch, as: (@convention(c) (UnsafeMutableRawPointer, UnsafeMutableRawPointer?, Work) -> Void).self),
+            retain: symbol("dispatch_retain", in: dispatch, as: (@convention(c) (UnsafeMutableRawPointer) -> Void).self),
+            release: symbol("dispatch_release", in: dispatch, as: (@convention(c) (UnsafeMutableRawPointer) -> Void).self),
+            copyBlock: symbol("_Block_copy", in: blocks, as: (@convention(c) (UnsafeMutableRawPointer) -> UnsafeMutableRawPointer).self),
+            releaseBlock: symbol("_Block_release", in: blocks, as: (@convention(c) (UnsafeMutableRawPointer) -> Void).self))
+    }()
+}
+
+/// The nanoseconds from the machine's now to the `dispatch_time_t` `when`, to the nearest
+/// millisecond so that the time a caller takes to pass `.now() + d` on does not show; nil for
+/// `DISPATCH_TIME_FOREVER`. The encodings are those of libdispatch's shims/time.h
+/// (swiftlang/swift-corelibs-libdispatch): a clear top bit is uptime, the top two bits are wall
+/// time negated, the top bit alone is the monotonic clock.
+private func delay(until when: UInt64) -> Int64? {
+    if when == UInt64.max { return nil }
+    if when == 0 { return 0 }
+    let clock: clockid_t
+    let deadline: Int64
+    if when >> 63 == 0 {
+        (clock, deadline) = (CLOCK_MONOTONIC, Int64(when))
+    } else if when >> 62 & 1 == 1 {
+        (clock, deadline) = (CLOCK_REALTIME, 0 &- Int64(bitPattern: when))
+    } else {
+        (clock, deadline) = (CLOCK_BOOTTIME, Int64(when & ~(1 << 63)))
+    }
+    var time = timespec()
+    clock_gettime(clock, &time)
+    let left = deadline - (Int64(time.tv_sec) * 1_000_000_000 + Int64(time.tv_nsec))
+    guard left > 0 else { return 0 }
+    return (left / 1_000_000 + (left % 1_000_000 >= 500_000 ? 1 : 0)) * 1_000_000
+}
+
+private struct Pointers: @unchecked Sendable {
+    let queue: UnsafeMutableRawPointer
+    let context: UnsafeMutableRawPointer?
+}
+
+@_cdecl("dispatch_after")
+public func nashiDispatchAfter(_ when: UInt64, _ queue: UnsafeMutableRawPointer, _ block: UnsafeMutableRawPointer) {
+    let dispatch = Libdispatch.shared
+    guard let clock = SessionClock.shared else { return dispatch.after(when, queue, block) }
+    guard let nanoseconds = delay(until: when) else { return }
+    dispatch.retain(queue)
+    let held = Pointers(queue: queue, context: dispatch.copyBlock(block))
+    clock.schedule(after: nanoseconds) {
+        let dispatch = Libdispatch.shared
+        dispatch.async(held.queue, held.context!)
+        dispatch.releaseBlock(held.context!)
+        dispatch.release(held.queue)
+    }
+}
+
+@_cdecl("dispatch_after_f")
+public func nashiDispatchAfterFunction(_ when: UInt64, _ queue: UnsafeMutableRawPointer, _ context: UnsafeMutableRawPointer?,
+                                       _ work: @convention(c) (UnsafeMutableRawPointer?) -> Void) {
+    let dispatch = Libdispatch.shared
+    guard let clock = SessionClock.shared else { return dispatch.afterFunction(when, queue, context, work) }
+    guard let nanoseconds = delay(until: when) else { return }
+    dispatch.retain(queue)
+    let held = Pointers(queue: queue, context: context)
+    clock.schedule(after: nanoseconds) {
+        let dispatch = Libdispatch.shared
+        dispatch.asyncFunction(held.queue, held.context, work)
+        dispatch.release(held.queue)
+    }
+}
+#endif

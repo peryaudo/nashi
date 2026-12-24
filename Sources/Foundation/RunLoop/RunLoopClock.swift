@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // The one place where the run loop reads the time and waits for it (tools/lint-integrity, check 11).
 // The reading is the clock `Date()` reads, taken the way `Date()` takes it, so that a date a
-// caller builds from `Date()` and a limit the loop waits for are on one scale. Everything of
-// RunLoop and Timer that depends on time goes through this file, which moves to the virtual
-// clock together with `Date()` when the target has one.
+// caller builds from `Date()` and a limit the loop waits for are on one scale. In a session of
+// `nashi run` both are the session's virtual clock (docs/spec/NashiHost/VirtualClock.md).
 
 import FoundationEssentials
 import Glibc
+internal import NashiRuntime
 
 @_silgen_name("_NashiRunLoopOnMainThread")
 internal func runLoopOnMainThread() -> Int32
@@ -26,7 +26,7 @@ private func runLoopAcknowledgeFD(_ fd: Int32)
 // Glibc's Swift module does not import this GNU extension.
 @_silgen_name("ppoll")
 private func ppoll(_ fds: UnsafeMutablePointer<pollfd>, _ count: nfds_t,
-                   _ timeout: UnsafePointer<timespec>, _ mask: UnsafePointer<sigset_t>?) -> CInt
+                   _ timeout: UnsafePointer<timespec>?, _ mask: UnsafePointer<sigset_t>?) -> CInt
 
 @_silgen_name("_NashiRunLoopDrainDispatch")
 internal func runLoopDrainDispatch()
@@ -50,6 +50,10 @@ internal enum RunLoopClock {
     private static let secondsBeforeReferenceDate: Int64 = 978_307_200
 
     static func now() -> RunLoopInstant {
+        if let clock = SessionClock.shared {
+            let reading = clock.now()
+            return RunLoopInstant(nanoseconds: reading.uptime, seconds: reading.wall)
+        }
         var time = timespec()
         clock_gettime(CLOCK_REALTIME, &time)
         var seconds = TimeInterval(time.tv_sec) - TimeInterval(secondsBeforeReferenceDate)
@@ -81,8 +85,12 @@ internal enum RunLoopClock {
         ]
         RunLoopLock.unlock()
         defer { RunLoopLock.lock() }
+        // A virtual deadline that has not come is waited for until the clock wakes the loop.
+        let endless = SessionClock.shared != nil && deadline > now.nanoseconds
         let ready = fds.withUnsafeMutableBufferPointer { fds in
-            ppoll(fds.baseAddress!, nfds_t(fds.count), &timeout, nil)
+            withUnsafePointer(to: &timeout) { timeout in
+                ppoll(fds.baseAddress!, nfds_t(fds.count), endless ? nil : timeout, nil)
+            }
         }
         if ready < 0 {
             if errno == EINTR { return false }
@@ -99,6 +107,10 @@ internal enum RunLoopClock {
     /// Waits on `condition`, with the lock of the run loops held, until it is signalled or the
     /// clock reads `deadline`, whichever is first; it may also return early for no reason.
     static func wait(on condition: UnsafeMutablePointer<pthread_cond_t>, until deadline: Int64) {
+        if let clock = SessionClock.shared {
+            if deadline > clock.now().uptime { pthread_cond_wait(condition, RunLoopLock.mutex) }
+            return
+        }
         let (seconds, rest) = deadline.quotientAndRemainder(dividingBy: 1_000_000_000)
         var time = timespec(tv_sec: Int(seconds + secondsBeforeReferenceDate), tv_nsec: Int(rest))
         if time.tv_nsec < 0 {

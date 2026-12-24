@@ -587,6 +587,11 @@ extension _ProcessInfo {
 #elseif os(Windows)
         return TimeInterval(GetTickCount64()) / 1000.0
 #else
+        // Nashi: a session of `nashi run` has a clock of its own (NashiRuntime).
+        if let session = dlsym(nil, "_NashiSessionUptime") {
+            let time = unsafeBitCast(session, to: (@convention(c) () -> Double).self)()
+            if !time.isNaN { return time }
+        }
         var ts = timespec()
         #if os(iOS) && canImport(Glibc)
         let uptimeClock = CLOCK_MONOTONIC_RAW

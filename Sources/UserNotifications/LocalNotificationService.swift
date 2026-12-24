@@ -26,6 +26,7 @@ final class LocalNotificationService: @unchecked Sendable {
     private var waitingOptions: UInt = 0
     private var decision = LocalNotificationSession.Decision(status: .notDetermined, options: 0)
     private var timer: (any DispatchSourceTimer)?
+    private var clockItem: UInt64?
     /// Due in the foreground and not yet given to the delegate, in order of delivery.
     private var backlog: [UNNotification] = []
     private var isPresenting = false
@@ -39,9 +40,9 @@ final class LocalNotificationService: @unchecked Sendable {
         }
     }
 
-    /// The notification clock: the session's, or real time in a process without one.
+    /// The clock of `Date()`, which in a session of `nashi run` is the session's.
     func now() -> Date {
-        session?.now() ?? Date()
+        Date()
     }
 
     // MARK: Authorization
@@ -49,6 +50,7 @@ final class LocalNotificationService: @unchecked Sendable {
     private func current() -> LocalNotificationSession.Decision {
         if let stored = session?.storedDecision() { decision = stored }
         if let grant = session?.answer(), decision.status != .notDetermined || !waiting.isEmpty {
+            SessionClock.shared?.openWindow()
             if decision.status == .notDetermined { decision.options = waitingOptions }
             decision.status = grant ? .authorized : .denied
             session?.store(decision)
@@ -196,9 +198,18 @@ final class LocalNotificationService: @unchecked Sendable {
         arm()
     }
 
-    /// In a process without a session, wakes at the earliest due time.
+    /// Wakes at the earliest due time.
     private func arm() {
-        guard session == nil else { return }
+        if let clock = SessionClock.shared {
+            if let clockItem { clock.cancel(clockItem) }
+            clockItem = nil
+            guard let due = scheduled.compactMap(\.due).min() else { return }
+            let seconds = min(max(due.timeIntervalSince(now()), 0), 366 * 86_400)
+            clockItem = clock.schedule(after: Int64((seconds * 1.0e9).rounded(.up))) { [self] in
+                queue.async { [self] in deliverDue() }
+            }
+            return
+        }
         timer?.cancel()
         timer = nil
         guard let due = scheduled.compactMap(\.due).min() else { return }
@@ -279,6 +290,7 @@ final class LocalNotificationService: @unchecked Sendable {
             guard let notification = tappable[identifier] else {
                 return reply("no notification to tap with identifier \(identifier)")
             }
+            SessionClock.shared?.openWindow()
             nonisolated(unsafe) let response = UNNotificationResponse(
                 actionIdentifier: UNNotificationDefaultActionIdentifier, notification: notification)
             DispatchQueue.main.async { [self] in

@@ -19,6 +19,12 @@ internal final class SessionTouches {
     func deliver(_ input: SessionInput) {
         let application = UIApplication.shared
         switch input {
+        case .key(down: true, _), .touch(_, .ended, _, _), .touch(_, .cancelled, _, _):
+            SessionClock.shared?.openWindow()
+        default:
+            break
+        }
+        switch input {
         case let .key(down, key):
             guard down, !application.isAway, let target = focusedInput() else { return }
             switch key {

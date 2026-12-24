@@ -5,6 +5,7 @@
 
 import FoundationEssentials
 import Glibc
+internal import NashiRuntime
 
 /// A mutex of the C library and one condition variable that waits on it.
 internal final class ThreadingMonitor: @unchecked Sendable {
@@ -98,6 +99,13 @@ internal struct ThreadingDeadline {
 
     init(_ date: Date) {
         var seconds = date.timeIntervalSinceReferenceDate + ThreadingDeadline.secondsBeforeReferenceDate
+        // The C library waits on the machine's clock: as long from its now as the date is from
+        // the session's.
+        if let clock = SessionClock.shared {
+            var now = timespec()
+            clock_gettime(CLOCK_REALTIME, &now)
+            seconds = Double(now.tv_sec) + 1.0e-9 * Double(now.tv_nsec) + (date.timeIntervalSinceReferenceDate - clock.now().wall)
+        }
         if !(seconds < ThreadingDeadline.latest) {
             seconds = ThreadingDeadline.latest
         }

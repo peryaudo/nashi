@@ -22,7 +22,6 @@ final class LocalNotificationSession: Sendable {
 
     private let directory: String
     private let library: String
-    private let launch: Date
 
     /// Nil in a process that no `nashi` session started.
     init?() {
@@ -30,14 +29,6 @@ final class LocalNotificationSession: Sendable {
               let container = getenv("NASHI_DATA_CONTAINER").map({ String(cString: $0) }) else { return nil }
         self.directory = directory
         library = container + "/Library"
-        // The command makes this link just before it starts the app.
-        var status = stat()
-        if lstat(directory + "/app", &status) == 0 {
-            launch = Date(timeIntervalSince1970: Double(status.st_mtim.tv_sec) + Double(status.st_mtim.tv_nsec) / 1e9)
-        } else {
-            precondition(errno == ENOENT, "cannot read the session's launch time")
-            launch = Date()
-        }
     }
 
     /// The content of a regular file without its final newline, or nil where there is none.
@@ -51,14 +42,6 @@ final class LocalNotificationSession: Sendable {
         guard let data = FileManager.default.contents(atPath: path),
               let text = String(data: data, encoding: .utf8) else { preconditionFailure("cannot read \(path)") }
         return text.hasSuffix("\n") ? String(text.dropLast()) : text
-    }
-
-    func now() -> Date {
-        guard let text = read(directory + "/notification-clock") else { return launch }
-        guard let advanced = Double(text), advanced.isFinite, advanced >= 0 else {
-            preconditionFailure("malformed notification clock: \(text)")
-        }
-        return launch.addingTimeInterval(advanced)
     }
 
     private var answerPath: String { library + "/org.nashi.notification-answer" }

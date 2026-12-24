@@ -3,6 +3,7 @@
 
 import argparse
 import base64
+import datetime
 import fcntl
 import hashlib
 import json
@@ -20,6 +21,10 @@ import tempfile
 import time
 import uuid
 from xml.parsers.expat import ExpatError
+
+
+LONGEST_ADVANCE = 366 * 86400
+REFERENCE_DATE = datetime.datetime(2001, 1, 1, tzinfo=datetime.timezone.utc)
 
 
 class SessionNotFound(ValueError):
@@ -2391,8 +2396,12 @@ def launch(root, args, name):
         env.pop("NASHI_NETWORK_FIXTURES", None)
         # Only this option lets the app open a sound device, whatever the caller's environment says.
         env.pop("NASHI_AUDIO", None)
+        # A sound device plays in the machine's time, so such a session keeps it.
+        env.pop("NASHI_CLOCK", None)
         if args.audio == "device":
             env["NASHI_AUDIO"] = "device"
+        else:
+            env["NASHI_CLOCK"] = "virtual"
         env["NASHI_APPEARANCE"] = args.appearance
         env["NASHI_NETWORK"] = args.network
         if fixtures is not None:
@@ -2427,8 +2436,9 @@ def session_request(directory, request, description, payload=None):
         address = f"/proc/self/fd/{fd}/requests.sock"
         deadline = time.monotonic() + 2
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
-            # Drawing a whole screen takes seconds on a loaded machine.
-            client.settimeout(30 if request == 2 else 5)
+            # Drawing a whole screen takes seconds on a loaded machine, and so does a long way
+            # of the clock (19, 20).
+            client.settimeout(600 if request in (19, 20) else 30 if request == 2 else 5)
             while True:
                 try:
                     if not stat.S_ISSOCK(os.lstat(address).st_mode):
@@ -2461,8 +2471,70 @@ def session_request(directory, request, description, payload=None):
         os.close(fd)
 
 
+def app_alive(directory):
+    try:
+        status = Path(f"/proc/{int(regular_file(directory / 'pid').read_text())}/stat").read_text()
+    except FileNotFoundError:
+        return False
+    return status.rpartition(")")[2].split()[0] not in ("Z", "X")
+
+
+def rest(directory, description):
+    """Waits until the session's clock has nothing more to do (docs/spec/NashiHost/VirtualClock.md).
+    An app that has ended has nothing left to wait for; what follows reports it."""
+    try:
+        if session_request(directory, 19, description):
+            raise ValueError("invalid clock response")
+    except (OSError, ValueError):
+        if app_alive(directory):
+            raise
+
+
+def clock_session(root, args):
+    if args.operation == "advance":
+        seconds = positive_seconds(args.value or "")
+        # A repeating timer fires for each period, so the advance bounds the work of one command.
+        if seconds > LONGEST_ADVANCE:
+            raise ValueError(f"nashi clock advance takes at most {LONGEST_ADVANCE} seconds at once")
+        payload = f"advance {max(1, round(seconds * 1e9))}"
+    elif args.operation == "set":
+        moment = datetime.datetime.fromisoformat(args.value or "")
+        if moment.tzinfo is None:
+            raise ValueError("nashi clock set takes a time with its zone, as 2026-01-01T12:00:00Z")
+        if not 1970 <= moment.astimezone(datetime.timezone.utc).year < 2200:
+            raise ValueError("nashi clock set takes a time from 1970 to 2199")
+        payload = f"set {(moment - REFERENCE_DATE).total_seconds()!r}"
+    elif args.operation == "mode":
+        if args.value == "realtime":
+            raise UnimplementedInput("unimplemented API reached: nashi clock mode realtime")
+        if args.value not in ("settled", "manual"):
+            raise ValueError("nashi clock mode takes settled, manual or realtime")
+        payload = f"mode {args.value}"
+    else:
+        payload = "status"
+    directory = session_directory(root, args.session)
+    if args.operation is not None:
+        rest(directory, "clock")
+    report = session_request(directory, 20, "clock", payload.encode("ascii")).decode("utf-8").split()
+    if len(report) != 2:
+        raise ValueError("invalid clock response")
+    if args.operation in ("advance", "set"):
+        import nashi_notifications
+        nashi_notifications.command(directory, "s")
+        rest(directory, "clock")
+    machine = args.json or os.environ.get("NASHI_OUTPUT") == "json"
+    if args.operation is not None:
+        if machine:
+            print(json.dumps({"ok": True}))
+        return
+    mode, wall = report[0], float(report[1])
+    time = (REFERENCE_DATE + datetime.timedelta(seconds=wall)).isoformat().replace("+00:00", "Z")
+    print(json.dumps({"time": time, "mode": mode}) if machine else f"time: {time}\nmode: {mode}")
+
+
 def observe_session(root, args):
     directory = session_directory(root, args.session)
+    rest(directory, "tree" if args.command == "tree" else "screenshot")
     if args.command == "tree":
         request = 7 if args.no_client else 8 if args.bring_client else 1
         document = session_request(directory, request, "tree").decode("utf-8")
@@ -2546,8 +2618,13 @@ def lifecycle_session(root, args):
     if args.state == "memory-warning":
         raise UnimplementedInput("unimplemented API reached: nashi lifecycle memory-warning (memory warning delivery)")
     request = {"background": 9, "foreground": 10, "terminate": 11}[args.state]
-    if session_request(session_directory(root, args.session), request, "life cycle"):
+    directory = session_directory(root, args.session)
+    rest(directory, "life cycle")
+    if session_request(directory, request, "life cycle"):
         raise ValueError("invalid life cycle response")
+    # An app that is told to terminate ends; there is no clock left to wait for.
+    if args.state != "terminate":
+        rest(directory, "life cycle")
     if args.json or os.environ.get("NASHI_OUTPUT") == "json":
         print(json.dumps({"ok": True}))
 
@@ -2555,16 +2632,22 @@ def lifecycle_session(root, args):
 def network_session(root, args):
     # Wire format: docs/spec/NashiHost/SessionRequests.md.
     request = {"offline": 12, "online": 13}[args.state]
-    if session_request(session_directory(root, args.session), request, "network state"):
+    directory = session_directory(root, args.session)
+    rest(directory, "network state")
+    if session_request(directory, request, "network state"):
         raise ValueError("invalid network response")
+    rest(directory, "network state")
     if args.json or os.environ.get("NASHI_OUTPUT") == "json":
         print(json.dumps({"ok": True}))
 
 
 def set_session(root, args):
     request = {"light": 15, "dark": 16}[args.value]
-    if session_request(session_directory(root, args.session), request, f"{args.setting} change"):
+    directory = session_directory(root, args.session)
+    rest(directory, f"{args.setting} change")
+    if session_request(directory, request, f"{args.setting} change"):
         raise ValueError(f"invalid {args.setting} response")
+    rest(directory, f"{args.setting} change")
     if args.json or os.environ.get("NASHI_OUTPUT") == "json":
         print(json.dumps({args.setting: args.value}))
     else:
@@ -2574,8 +2657,11 @@ def set_session(root, args):
 def orientation_session(root, args):
     # Wire format: docs/spec/NashiHost/SessionRequests.md.
     request = {"portrait": 17, "landscape": 18}[args.orientation]
-    if session_request(session_directory(root, args.session), request, "orientation"):
+    directory = session_directory(root, args.session)
+    rest(directory, "orientation")
+    if session_request(directory, request, "orientation"):
         raise ValueError("invalid orientation response")
+    rest(directory, "orientation")
     if args.json or os.environ.get("NASHI_OUTPUT") == "json":
         print(json.dumps({"ok": True}))
 
@@ -2609,6 +2695,9 @@ def input_session(root, args):
         response = session_request(directory, request, args.command, payload.encode("utf-8"))
         if response:
             raise ValueError("invalid input response")
+        rest(directory, args.command)
+
+    rest(directory, args.command)
 
     if args.command == "tap":
         x, y = input_point(directory, args.selector, args.nth)
@@ -2688,9 +2777,12 @@ def main():
     orientation.add_argument("orientation", choices=("portrait", "landscape"))
     sys.path.insert(0, str(Path(__file__).resolve().parent))  # runpy does not add it.
     import nashi_notifications
-    notification_commands = nashi_notifications.add_commands(commands, positive_seconds)
+    notification_commands = nashi_notifications.add_commands(commands)
+    clock = commands.add_parser("clock", help="show or move the session's clock")
+    clock.add_argument("operation", nargs="?", choices=("advance", "set", "mode"))
+    clock.add_argument("value", nargs="?")
     for command in (tree, screenshot, tap, type_text, lifecycle, network, appearance, orientation,
-                    *notification_commands):
+                    clock, *notification_commands):
         command.add_argument("--session", type=session_id)
     fs = commands.add_parser("fs")
     paths = fs.add_subparsers(dest="operation", required=True)
@@ -2699,7 +2791,7 @@ def main():
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
     for command in (build, install, run, path, tree, screenshot, tap, type_text, lifecycle, network, appearance,
-                    orientation, *notification_commands):
+                    orientation, clock, *notification_commands):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -2727,7 +2819,9 @@ def main():
             network_session(root, args)
         elif args.command == "set":
             {"appearance": set_session, "orientation": orientation_session}[args.setting](root, args)
-        elif args.command in ("permission", "clock", "notification"):
+        elif args.command == "clock":
+            clock_session(root, args)
+        elif args.command in ("permission", "notification"):
             nashi_notifications.run(sys.modules[__name__], root, args)
         elif args.command == "fs":
             name = args.app or app_for_session(root, args.session)

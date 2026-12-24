@@ -1062,3 +1062,13 @@ SwiftSyntax and the external plugin server (ADR-0265).
 
 Files added: `Sources/FoundationMacros/FoundationMacros.swift`,
 `Sources/FoundationMacros/BundleMacro.swift`, `Sources/FoundationMacros/PredicateMacro.swift`.
+
+### `session-clock`
+
+`Date()` and `ProcessInfo.systemUptime` read the virtual clock of a session of
+`nashi run` where there is one (`docs/spec/NashiHost/VirtualClock.md`), through
+the functions NashiRuntime exports, and the machine's clocks otherwise. The
+functions are looked up by name, so that FoundationEssentials links nothing more.
+
+Files changed: `Sources/FoundationEssentials/Date.swift`,
+`Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.

@@ -46,6 +46,7 @@ public final class SessionNetwork: @unchecked Sendable {
 
     /// Answers a session request on `client`, which it closes, once every delivery of the change has run.
     func answer(_ client: Int32, online: Bool) {
+        SessionClock.shared?.openWindow()
         set(online: online).notify(queue: .global()) {
             // Success with an empty payload: a status byte and an eight byte length, all zero.
             let response = [UInt8](repeating: 0, count: 9)

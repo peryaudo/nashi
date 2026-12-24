@@ -155,7 +155,12 @@ extension OperationQueue: Scheduler {
     public func schedule(after date: OperationQueue.SchedulerTimeType, tolerance: OperationQueue.SchedulerTimeType.Stride, options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void) {
         let operation = ScheduledQueueOperation(IntegrationAction(action))
         addOperation(operation)
-        DispatchQueue.global().asyncAfter(deadline: integrationDeadline(for: date.date)) { operation.makeReady() }
+        let deadline = integrationDeadline(for: date.date)
+        if let clock = SessionClock.shared {
+            clock.schedule(after: clock.nanoseconds(until: deadline)) { operation.makeReady() }
+            return
+        }
+        DispatchQueue.global().asyncAfter(deadline: deadline) { operation.makeReady() }
     }
 
     public func schedule(after date: OperationQueue.SchedulerTimeType, interval: OperationQueue.SchedulerTimeType.Stride, tolerance: OperationQueue.SchedulerTimeType.Stride, options: OperationQueue.SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable {
@@ -163,28 +168,41 @@ extension OperationQueue: Scheduler {
         let operation = ScheduledQueueOperation(IntegrationAction(repeating.run))
         operation.completionBlock = { repeating.deliveryCompleted() }
         addOperation(operation)
-        let source = DispatchSource.makeTimerSource()
-        source.schedule(deadline: integrationDeadline(for: date.date), repeating: queueRepeatInterval(interval.timeInterval),
-                        leeway: .nanoseconds(max(0, DispatchQueue.SchedulerTimeType.Stride.seconds(tolerance.timeInterval).magnitude)))
-        source.setEventHandler { [weak self] in
+        let fire: @Sendable () -> Void = { [weak self] in
             if operation.makeReady() { return }
             guard let self, repeating.reserveDelivery() else { return }
             let next = BlockOperation { repeating.run() }
             next.completionBlock = { repeating.deliveryCompleted() }
             self.addOperation(next)
         }
-        source.resume()
+        let stop: @Sendable () -> Void
+        if let clock = SessionClock.shared {
+            let step = DispatchQueue.SchedulerTimeType.Stride.seconds(interval.timeInterval).magnitude
+            // A NaN interval never repeats.
+            let repetition = clock.repeating(after: clock.nanoseconds(until: integrationDeadline(for: date.date)),
+                                             every: interval.timeInterval.isNaN ? Int64.max : Int64(max(1, step)), fire)
+            stop = { repetition.cancel() }
+        } else {
+            let source = DispatchSource.makeTimerSource()
+            source.schedule(deadline: integrationDeadline(for: date.date), repeating: queueRepeatInterval(interval.timeInterval),
+                            leeway: .nanoseconds(max(0, DispatchQueue.SchedulerTimeType.Stride.seconds(tolerance.timeInterval).magnitude)))
+            source.setEventHandler(handler: fire)
+            source.resume()
+            nonisolated(unsafe) let held = source
+            stop = { held.cancel() }
+        }
         return AnyCancellable {
             repeating.cancel()
             operation.cancel()
-            source.cancel()
+            stop()
         }
     }
 }
 
 private func integrationDeadline(for date: Date) -> DispatchTime {
     let delay = date.timeIntervalSince(integrationDateNow())
-    return .now() + .nanoseconds(max(0, DispatchQueue.SchedulerTimeType.Stride.seconds(delay).magnitude))
+    let now = SessionClock.shared.map { DispatchTime(uptimeNanoseconds: $0.dispatchUptimeNanoseconds) } ?? .now()
+    return now + .nanoseconds(max(0, DispatchQueue.SchedulerTimeType.Stride.seconds(delay).magnitude))
 }
 
 private func queueRepeatInterval(_ seconds: TimeInterval) -> DispatchTimeInterval {

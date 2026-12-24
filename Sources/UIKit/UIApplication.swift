@@ -462,6 +462,7 @@ open class UIApplication: UIResponder {
             sessionRequests = source
             let live = SessionLive(picture: { sessionPicture() }, deliver: { sessionTouches.deliver($0) })
             sessionLive = live
+            transport.drivesClock = true
             UIWindow.sessionDidCommit = { [weak live] in live?.pictureMayHaveChanged() }
             transport.live = { connection in MainActor.assumeIsolated { live.add(connection) } }
             source.resume()

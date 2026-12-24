@@ -14,6 +14,7 @@ import ObjectiveC
 import FoundationEssentials
 import Glibc
 internal import NashiRuntime
+internal import NashiRuntime
 
 /// What one mode of a loop holds. The timers are in the order they fire in.
 internal struct RunLoopModeItems {
@@ -59,6 +60,8 @@ open class RunLoop: NSObject {
     internal var currentModeName: String?
     internal var wakePending = false
     internal var sendingMessages = false
+    /// The limit of the run that is running, as `timeIntervalSinceReferenceDate`.
+    private var passLimit: TimeInterval = 0
     internal var lastMessageID: UInt64 = 0
     internal let condition: UnsafeMutablePointer<pthread_cond_t> = {
         let condition = UnsafeMutablePointer<pthread_cond_t>.allocate(capacity: 1)
@@ -286,10 +289,17 @@ open class RunLoop: NSObject {
         if name == RunLoop.Mode.common.rawValue || isEmpty(name) {
             return .notStarted
         }
-        let outer = (mode: currentModeName, sending: sendingMessages)
+        let outer = (mode: currentModeName, sending: sendingMessages, limit: passLimit)
         currentModeName = name
         sendingMessages = false
-        defer { (currentModeName, sendingMessages) = outer }
+        passLimit = limit
+        Self.running.append(self)
+        defer {
+            (currentModeName, sendingMessages, passLimit) = outer
+            if let index = Self.running.lastIndex(where: { $0 === self }) { Self.running.remove(at: index) }
+        }
+        _ = Self.clockSource
+        SessionClock.shared?.changed()
         // A wake from before the run is for nothing the first iteration does not do anyway.
         wakePending = false
         let servicesDispatch = isMain && runLoopOnMainThread() != 0
@@ -330,7 +340,13 @@ open class RunLoop: NSObject {
                 }
                 if !servicesDispatch {
                     let deadline = RunLoopClock.nanoseconds(limit - now.seconds, after: now)
-                    RunLoopClock.wait(on: condition, until: min(deadline, next ?? deadline))
+                    let wanted = min(deadline, next ?? deadline)
+                    if isMain && drainingDispatch && limit - now.seconds < RunLoopClock.intervalLimit,
+                       let clock = SessionClock.shared, clock.mode == .settled {
+                        clock.advanceForWait(until: wanted)
+                    } else {
+                        RunLoopClock.wait(on: condition, until: wanted)
+                    }
                 }
             }
             fireTimers(in: name)
@@ -342,6 +358,36 @@ open class RunLoop: NSObject {
                 return .finished
             }
         }
+    }
+
+    // MARK: - The session's clock
+
+    /// The loops that are running, under the lock of the run loops.
+    nonisolated(unsafe) private static var running: [RunLoop] = []
+
+    private static let clockSource: Void = {
+        SessionClock.shared?.addSource(next: { RunLoop.nextVirtualDeadline() }, wake: { RunLoop.wakeRunning() })
+    }()
+
+    /// The earliest uptime a running loop waits for: a timer of its mode, or the limit of its run.
+    private static func nextVirtualDeadline() -> Int64? {
+        RunLoopLock.lock()
+        defer { RunLoopLock.unlock() }
+        let now = RunLoopClock.now()
+        return running.flatMap { loop -> [Int64] in
+            var deadlines: [Int64] = []
+            if let mode = loop.currentModeName, let next = loop.nextFire(in: mode) { deadlines.append(next) }
+            if loop.passLimit - now.seconds < RunLoopClock.intervalLimit {
+                deadlines.append(RunLoopClock.nanoseconds(loop.passLimit - now.seconds, after: now))
+            }
+            return deadlines
+        }.min()
+    }
+
+    private static func wakeRunning() {
+        RunLoopLock.lock()
+        defer { RunLoopLock.unlock() }
+        for loop in running { loop.signalWaiters() }
     }
 
     private func drainDispatch() {
@@ -424,6 +470,8 @@ open class RunLoop: NSObject {
     }
 
     private func insert(_ timer: Timer, into name: String) {
+        _ = Self.clockSource
+        SessionClock.shared?.changed()
         var items = modes[name] ?? RunLoopModeItems()
         let index = items.timers.firstIndex { $0.fireNanoseconds > timer.fireNanoseconds } ?? items.timers.count
         items.timers.insert(timer, at: index)

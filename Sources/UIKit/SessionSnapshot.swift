@@ -10,6 +10,7 @@ internal import NashiRuntime
 private func bringAccessibilityClient() {
     guard !UIView.accessibilityClientArrived else { return }
     UIView.accessibilityClientArrived = true
+    SessionClock.shared?.openWindow()
     UIView.lastSessionReading = nil
     NotificationCenter.default.post(name: NSNotification.Name("NashiAccessibilityClientDidArrive"), object: nil)
 }
@@ -33,6 +34,13 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
     switch request {
     case .tap, .focus, .type, .orientation:
         if application.isAway { return .failure("app is not in the foreground") }
+    default:
+        break
+    }
+    // What an input sets going runs on the settled clock (docs/spec/NashiHost/VirtualClock.md).
+    switch request {
+    case .tap, .focus, .type, .orientation, .appearance, .background, .foreground, .terminate:
+        SessionClock.shared?.openWindow()
     default:
         break
     }
