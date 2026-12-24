@@ -73,8 +73,10 @@ keys that no probe sets.
 Each needs an oracle answer. The two probes the item's goal counts are used, so each of these needs
 a changed or new probe or a recording.
 
-- An embedded thumbnail of a detailed image: the bytes of the thumbnails that are written, and images
-  between those that have one and those that have none. They would say what drops it.
+- Review finding open, not verified against the oracle: which images get no embedded thumbnail from
+  `CGImageDestinationFinalize` with `kCGImageDestinationEmbedThumbnail`. For images of growing detail
+  at 160 x 120 and 640 x 480: whether a thumbnail is embedded, and the byte length of each one that
+  is. They would say what drops it.
 - JPEG at quality 0.1 from a JPEG source, and at 0 from an image: the marker segments with their
   lengths and the bytes of the scan, and the same of the quality-1 input file. They would say why
   decoded samples differ under the same tables.

@@ -462,8 +462,8 @@ Nothing above decides these; each is the writer's own.
 - JPEG qualities between 0.994 and 0.995: where the tables become all 1 and the subsampling ends.
   Here that is at 0.995.
 - CMYK qualities between two hundredths, above all where the percentage steps.
-- Which images get an embedded thumbnail: what limit drops it. The JPEG bytes of the thumbnails that
-  are there, and images between the two groups, would settle it.
+- Which images get an embedded thumbnail: what limit drops it. Images of growing detail at
+  160 x 120 and 640 x 480, with the byte length of each thumbnail that is embedded, would settle it.
 - The coded data of a JPEG: with the recorded tables and sampling, decoded samples at qualities 0 and
   0.1 still differ by more than 2/255, and the oracle's file is longer (known gaps). The marker
   segments with their lengths and the bytes of the scan would show what differs.
