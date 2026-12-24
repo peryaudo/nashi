@@ -99,6 +99,7 @@ extension Path {
             context.setFillColor(color)
             context.fillPath(using: style.isEOFilled ? .evenOdd : .winding)
         case .stroke(let style):
+            context.unionStroke()
             context.setStrokeColor(color)
             context.setLineWidth(style.lineWidth)
             context.setLineCap(style.lineCap)

@@ -18,7 +18,7 @@ declaration on the target. "Declared" here means that it traps when used.
 
 - `Divider`. Its entry is in this area because the area owns the type; its behavior is in [FormControls](../../spec/SwiftUI/FormControls.md).
 - The forms of `overlay` and `background` are in [OverlaysAndBackgrounds](OverlaysAndBackgrounds.md).
-- `View.fixedSize()` and `fixedSize(horizontal:vertical:)`, `position`,
+- `position`,
   `safeAreaInset`, `safeAreaPadding`, `edgesIgnoringSafeArea(_:)`, `containerRelativeFrame`.
 - The safe area of the keyboard while a keyboard is on screen.
 - The drawn pixels of `Rectangle` and of a background: the area judges frames.

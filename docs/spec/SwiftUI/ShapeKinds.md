@@ -56,7 +56,7 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2). `C
 
 ## Declarations
 
-- `Capsule.style`, the two properties of `UnevenRoundedRectangle` and the four of `RectangleCornerRadii` are stored; the initializers trap until they are written.
+- `Capsule.style`, the two properties of `UnevenRoundedRectangle` and the four of `RectangleCornerRadii` are stored.
 - `strokeBorder` is declared with an opaque result. The current pages declare `StrokeBorderShapeView` and a default `.foreground` for the content for the two forms with a
   content; neither is declared (see the gaps file).
 - Every new type and member has an entry in `api-docs` under `SwiftUI/<Type>`, as for `Rectangle`, with `membersTranscribed` false. Each entry names a compile probe in this area:
@@ -69,32 +69,38 @@ As in [Shapes](Shapes.md#how-to-observe). Use rectangles with a nonzero origin a
 swapped axes or corners show. Read elements by `forEach` with `boundingRect` and `currentPoint`. Take frames of each shape as a view in a fixed frame of unequal sides, in a
 stack beside another view, and unbounded (`fixedSize()`). Sample pixels at least two points from every expected edge, plus samples that tell inner from centered strokes.
 
-## Unspecified: confirm with a probe
+## Unspecified: answered by the oracle
 
-- U1. Elements of `Path(ellipseIn:)`: the start point (middle of the right edge or elsewhere), the number of curves (four or more), whether "clockwise" means toward growing y
-  from the right on screen, and the control points (circle constant 0.5522847498 or another); for a rectangle with negative width or height (standardized or not), with zero
-  width or height, and `CGRect.null` (empty path or not); `boundingRect`, `currentPoint`, `description`, and equality with the path of `Ellipse().path(in:)`.
-- U2. `Ellipse().path(in:)` of a plain and of a negative-sized rectangle: the same elements as U1 or not.
-- U3. `Circle().path(in:)` in a wider and in a taller rectangle: an ellipse in a centered square with the elements of U1, or another construction or start point.
-- U4. `Capsule().path(in:)` for both styles, wider, taller and square: whether it equals `RoundedRectangle(cornerRadius: smaller / 2, style:)` element for element
-  (compare also with the recorded shortened continuous corners of [Shapes](Shapes.md)), and whether a square capsule equals the circle.
-- U5. `UnevenRoundedRectangle.path(in:)` for both styles: the start point, the sense and the elements of each corner; a radius of zero at one corner (a plain point or degenerate
-  curves); all radii equal against `RoundedRectangle`; all zero against `Rectangle`; radii of two adjacent corners whose sum exceeds the side (scaled together, or each limited
-  to half the side); a radius above half a side whose neighbor is zero; negative radii.
-- U6. `inset(by:)` of each shape: the path for a positive, a negative and an excessive amount, and after two insets; what happens to each uneven radius (reduced by the amount,
-  kept at zero, limited); whether `Circle`'s inset is centered in the inset rectangle; whether the concrete `InsetShape` type differs from the shape's type.
-- U7. Frames: whether a `Circle` view takes all of an unequal proposal or a square of the smaller side, and where that square stands; the same for `Ellipse`, `Capsule`,
-  `UnevenRoundedRectangle` and a `Path` used as a view; each in an unbounded proposal ([Shapes](Shapes.md) records 10 for its shapes); whether `inset(by:)`, `fill`, `stroke` and
-  `strokeBorder` keep those frames.
-- U8. `strokeBorder`: pixels of each form against `inset(by: w / 2).stroke(..., lineWidth: w)`; a width larger than half the smaller side; width 0; where dashes start on each
-  shape (the start point shows through `dashPhase`); `antialiased: false`.
-- U9. Right-to-left: whether `topLeadingRadius` shows at the top right in a view, and what `path(in:)` returns in that environment.
-- U10. `stroke(style:)`: the elements of the stroked shape's `path(in:)` for a rectangle, a circle and a dashed style; its frame as a view and filled with a color; the fill
-  rule that shows the ring (nonzero or even-odd); its `inset` is not offered.
-- U11. `stroke(_:lineWidth:)`: whether pixels and frames equal `stroke(_:style: StrokeStyle(lineWidth:))`, for the default width, 0 and a negative width.
-- U12. `fill(style:)` and `strokeBorder` without a content inside `foregroundStyle` and in a button's label: which color they take.
-- U13. `Path.contains` on an ellipse path near its corners of the bounding box and at its edge.
+Each answer names its public probes.
+
+- U1, U2. The ellipse is a move to the middle of the right edge, four curves toward growing y first with the constant 0.5522847498, and a close. A negative size gives the elements of the standardized
+  rectangle but keeps the given rectangle as `boundingRect`. A zero width or height keeps all four curves; `.null` gives an empty path. `Ellipse().path(in:)` equals `Path(ellipseIn:)`, and a path
+  parsed from its `description` does not (`ellipse_path_initializer`, `ellipse_path_degenerate`, `ellipse_shape_path`, `ellipse_path_equality`).
+- U3. A circle is that ellipse in the rectangle whose larger side is shortened to the smaller one and moved by half the difference. The origin and the sign of the other size stay as given
+  (`circle_path_wide`, `circle_path_tall`, `circle_path_degenerate`).
+- U4. A capsule is the rounded rectangle with half the smaller side as radius, for both styles, and keeps the given rectangle as bounds. Without width or height it is `Path(rect)`. A square capsule
+  is not the circle's path (`capsule_path_*`).
+- U5. Corners run bottom trailing, bottom leading, top leading, top trailing, from the right edge halfway between the circular ends of the two right corners. Each radius is limited to 0 through the
+  smaller side, then to the larger of what a neighbor leaves of the shared side and half of that side, along both sides. A continuous corner is that of a rounded rectangle whose half sides are the
+  shares of the two sides in proportion to the two radii on each. A corner of radius 0 is a line and one degenerate curve, three in the continuous style. With all radii 0 the path is a move, four lines
+  and a close (`uneven_path_*`).
+- U6. An inset shape takes the path of the inset rectangle, empty when that is null, and insets add up. Uneven radii are reduced by the amount and kept at 0 or more. The inset type differs from the
+  shape's and is kept by a second inset (`circle_inset_paths`, `ellipse_inset_paths`, `capsule_inset_paths`, `uneven_inset_circular`, `uneven_inset_continuous`, `inset_types`).
+- U7. A circle view takes a square of the smaller side of the proposal, 10 with neither side specified, and so do its fill and both stroke forms. Its inset and `strokeBorder` views take the whole
+  proposal, as every other shape and a `Path` do (`circle_frames`, `circle_styled_frames`, `circle_unbounded`, `inset_frames`, `stroked_style_frames`, `path_view_frames`).
+- U8, U11. `strokeBorder` paints all the pen covers when the width exceeds the circle, nothing for width 0 or a capsule inset to nothing (`pixels_stroke_border_width`). A negative width of
+  `stroke(_:lineWidth:)` draws nothing (`pixels_stroke_width`).
+- U9. `path(in:)` is the same in a right-to-left environment (`right_to_left_paths`); the drawing is mirrored as for every shape.
+- U10. `stroke(style:)` gives the dashed and stroked outline of `CGPath` (`stroked_style_rectangle_path`, `stroked_style_dashed_path`).
+- U13. An ellipse path does not contain the points of its outline at the left and right ends (`ellipse_path_containment`); Nashi excludes the whole outline.
+
+U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](../../known-gaps/SwiftUI/ShapeKinds.md) for those the target does not match.
 
 ## Not probed
 
-The child evaluation counts after a state change for these shapes are outside the goal.
+- The child evaluation counts after a state change for these shapes are outside the goal.
+- Non-finite input. A null rectangle gives an empty path. A NaN corner radius counts as 0 and an infinite one is limited as a large one. A non-finite or negative width or a non-finite miter limit in
+  `stroke(style:)` stops with a diagnostic, as drawing a non-finite path does. Would settle: `path(in:)` of each shape and of its stroked outline for NaN and infinite coordinates, radii and widths.
+- Negative widths of `strokeBorder` draw nothing, as of `stroke(_:lineWidth:)`. Would settle: its pixels for width -10.
+- Uneven radii above the sides under an inset: the target reduces the given radius and then limits it. Would settle: `inset(by: 10).path(in:)` with a radius of 200.
+- The ellipse's outline at its top and bottom: excluded as at the ends. Would settle: `contains` of (60, 20) and (60, 80) for `Path(ellipseIn: CGRect(x: 10, y: 20, width: 100, height: 60))`.

@@ -28,7 +28,7 @@ extension Path {
     }
 
     internal func containsForHitTesting(_ point: CGPoint, evenOdd: Bool) -> Bool {
-        nashiSwiftUIPathContains(geometryCommands, point, evenOdd)
+        ellipseContainment?(point) ?? nashiSwiftUIPathContains(geometryCommands, point, evenOdd)
     }
 
     public var currentPoint: CGPoint? {

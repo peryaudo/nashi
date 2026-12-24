@@ -20,7 +20,7 @@ internal struct ShapePaint {
 
 /// `paint` is nil for a style that has no drawing.
 @MainActor internal func shapeLayout(_ shape: any Shape, engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int, paint: ShapePaint?, api: String) -> ViewLayout {
-    ViewLayout(count: 1, draw: { rect, _ in
+    ViewLayout(count: 1, sizing: (shape as? any SizedShape)?.viewSizing, draw: { rect, _ in
         let scale = UIScreen.main.scale
         let width = (rect.width * scale).rounded(.toNearestOrEven) / scale
         let height = (rect.height * scale).rounded(.toNearestOrEven) / scale

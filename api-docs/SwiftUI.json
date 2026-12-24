@@ -27413,7 +27413,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/fixedsize()",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ShapeKinds/circle_unbounded"
     },
     {
       "name": "View.fixedSize(horizontal:vertical:)",
@@ -27431,7 +27431,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/fixedsize(horizontal:vertical:)",
       "area": "SwiftUI/View",
-      "compileProbe": null
+      "compileProbe": "SwiftUI/ShapeKinds/circle_unbounded"
     },
     {
       "name": "View.fontWeight(_:)",
