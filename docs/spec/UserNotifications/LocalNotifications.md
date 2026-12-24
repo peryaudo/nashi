@@ -148,7 +148,7 @@ No Apple behavior is defined by these; they are the way PROMPT.md §8 injects a 
 - Delivery: a request that is due becomes a notification dated by its due time on the notification clock. A
   non-repeating one leaves the pending list. In the foreground with a delegate that implements `willPresent` (either
   form, L23; the completion-handler form is asked first), the delegate is called on the main thread and the chosen
-  options decide: `list`, `banner` or `alert` puts it in the delivered list. `badge` alone does not (Q-D6, no golden yet).
+  options decide: `list`, `banner` or `alert` puts it in the delivered list. `badge` alone does not (Q-D6).
   With a delegate lacking the method, or without a delegate, it is not listed. In the background it is listed and no
   method is called. Calls are made one at a time, the next after the handler of the one before (Nashi's choice).
   Nothing is drawn or played, and no icon changes. A denied app receives nothing and its delegate is not called (L16);
@@ -198,9 +198,8 @@ Each cites its public probe; the recordings are of an authorized app (below).
   `interval_next_date_pending`).
 - Q-T3: the date is later than the call (`calendar_current_second`); empty components and a past full date give nil
   (`calendar_empty_components`, `calendar_full_date_past`); 30 February gives 1 March (`calendar_impossible_date`).
-  An earlier recording of `calendar_next_leap_day` gave 1 March at hour 1 for 29 February, from a run at that hour, so
-  Nashi reads the time of day as that of the call and uses Foundation's `.nextTimePreservingSmallerComponents` (an
-  inference). The probe now records whether the hour, minute and second are the call's.
+  29 February gives 1 March at the hour, minute and second of the call (`calendar_next_leap_day`); Foundation's
+  `.nextTimePreservingSmallerComponents` gives these results.
   Nanoseconds are kept, and a missing calendar or zone is the current one (`calendar_nanosecond_field`,
   `calendar_without_calendar_or_zone`, `calendar_zone_without_calendar`).
 - Q-A1 to Q-A3: `add` reports no error; the pending list is in the order of adding (`add_future_request`,
@@ -214,6 +213,9 @@ Each cites its public probe; the recordings are of an authorized app (below).
   `delivered_delegate_without_method`, `delivered_without_delegate`). The last contradicts L19, by which the system
   uses the notification's own options. The `async` form is called (`present_async_delegate`); a delivered identifier
   added again replaces the entry (`delivered_replacement_by_identifier`).
+- Q-D6, Q-D7: an answer of `badge` alone does not list the notification (`delivered_with_badge_only`). With an empty
+  identifier and nil trigger `add` reports no error, `willPresent` is not called, and both lists stay empty
+  (`present_empty_identifier`).
 
 ## Unspecified: confirm with a probe
 
