@@ -151,11 +151,6 @@ Public probes of `SwiftUI/AssetImages`. Each name in parentheses is one of them.
 
 ## Unspecified: confirm with a probe
 
-Asked by probes whose records are not summarized above: the `.high` filter, from every device pixel of bar and step
-images reduced 60 to 30, 21 and 6 (`interpolation_high_reductions`); whether no level, `.low` and `.medium` take a
-lower level of detail at a reduction of 64 to 6 (`interpolation_lower_levels_tenfold`); nearest against bilinear for an
-image at its own size, at the device pixels beside its quadrant boundaries (`interpolation_without_resizable`, A18; the target samples it bilinearly, as a resizable one).
-
 The answers above settle what they name. What is left of A1 to A4 waits for the recording of `Tests/AssetImagesApp`;
 until then the target looks only for an image set of the exact name, takes the variant of the environment's color
 scheme, and of its scales the largest.
