@@ -51,7 +51,8 @@ case "$verb" in
     # Helpers belong to the invoked script's checkout. Only run state uses the caller's worktree.
     script="$(realpath -- "$0")" || exit 1
     helpers="${script%/*}"
-    if [ -n "${NASHI_LONG_RUN_SOCKET:-}" ]; then
+    # A Claude session has the socket for cache discards only and starts its runs itself.
+    if [ -n "${NASHI_LONG_RUN_SOCKET:-}" ] && [ "${NASHI_LONG_RUN_DIRECT:-}" != 1 ]; then
         exec python3 "$helpers/long_run_client.py" "$name" "$@"
     fi
     mkdir -p "$dir" || exit 1

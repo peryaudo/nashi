@@ -288,6 +288,7 @@ def child_env(role):
     """The environment of the session: nothing of a Claude Code session this script may run under."""
     env = {k: v for k, v in os.environ.items() if not (k == "CLAUDECODE" or k.startswith("CLAUDE_CODE_") or k in ("CLAUDE_PID", "CLAUDE_EFFORT"))}
     env.pop(SOCKET_ENV, None)
+    env.pop("NASHI_LONG_RUN_DIRECT", None)
     env.pop("NASHI_WORKER_OUTPUT_FD", None)
     env["NASHI_ROLE"] = role
     env["NASHI_AGENT_SESSION"] = "1"
@@ -623,6 +624,8 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
                 env.pop("NASHI_ITEM", None)
             if listener is not None:
                 env[SOCKET_ENV] = listener.getsockname()
+                if not allow_start:
+                    env["NASHI_LONG_RUN_DIRECT"] = "1"
             child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=stdout, stderr=stderr,
                                      cwd=scratch or ROOT, env=env, start_new_session=True, pass_fds=pass_fds)
             sandboxed = "--dangerously-bypass-approvals-and-sandbox" not in command

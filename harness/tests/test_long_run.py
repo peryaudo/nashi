@@ -604,6 +604,42 @@ class AgentLongRunTest(unittest.TestCase):
                 with self.subTest(expected=expected, path_bytes=len(os.fsencode(path))):
                     self.assertIs(names_file(path), expected)
 
+    def test_a_claude_probe_author_starts_and_awaits_a_run(self):
+        scratch = Path(HARNESS).parent / ".harness"
+        scratch.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch, prefix="test-long-run-") as temp:
+            root = Path(temp)
+            repo = root / "repo"
+            subprocess.run(["git", "init", "-q", repo], check=True)
+            (root / "codex").write_text("#!/bin/sh\necho 'test_long_run: codex was started' >&2\nexit 1\n")
+            (root / "claude").write_text("""#!/usr/bin/env python3
+import json, os, stat, subprocess, sys
+sys.stdin.read()
+def long_run(*args):
+    done = subprocess.run([os.environ["TEST_LONG_RUN"], *args], cwd=os.environ["TEST_REPO"], capture_output=True, text=True)
+    return [done.returncode, done.stdout, done.stderr]
+answer = [stat.S_ISSOCK(os.stat(os.environ["NASHI_LONG_RUN_SOCKET"]).st_mode),
+          long_run("start", "built", "bash", "-c", "echo ran; exit 7"), long_run("wait", "built", os.environ["TEST_WAIT"])]
+print(json.dumps(dict(type="result", subtype="success", is_error=False, session_id="s", num_turns=1, result=json.dumps(answer))))
+""")
+            for program in ("codex", "claude"):
+                (root / program).chmod(0o755)
+            agents = root / "agents"
+            agents.mkdir()
+            (agents / "nashi-probe-author.md").write_text("---\nmodel: test-model\nharness: claude\n---\nTest definition.\n")
+            agent_run = root / "agent-run"
+            agent_run.write_text(AGENT_RUN_WITH_DEFINITIONS)
+            env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"], TEST_LONG_RUN=LONG_RUN,
+                       TEST_REPO=str(repo), TEST_WAIT=str(HANG_LIMIT), NASHI_RUN_DIR=str(root),
+                       NASHI_AGENT_STEP_CAP_S=str(HANG_LIMIT))
+            env.pop("NASHI_ITEM", None)
+            done = subprocess.run([sys.executable, agent_run, os.path.join(HARNESS, "agent-run"), agents, "probe-author"],
+                                  input="test a long command", capture_output=True, env=env, text=True, timeout=HANG_LIMIT)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            answer = json.loads(done.stdout)
+            self.assertEqual(json.loads(answer) if isinstance(answer, str) else answer,
+                             [True, [0, "start=ok\n", ""], [0, "state=exited\nexit=7\nran\n", ""]])
+
     def run_case(self, sandbox, case, *, tool_cleanup=False):
         scratch = Path(HARNESS).parent / ".harness"
         scratch.mkdir(exist_ok=True)

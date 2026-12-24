@@ -221,7 +221,9 @@ includes these workers and the runner reaps them before continuing or
 returning an answer. `harness/tests/test_long_run.py` exercises the exchange
 through separate tool calls and verifies cleanup at the step deadline.
 
-The runner also gives Claude probe-author sessions this socket for discard requests.
+The runner also gives Claude probe-author sessions this socket, for discard requests only.
+`NASHI_LONG_RUN_DIRECT=1` beside it has `long-run start` launch the worker itself, as in a
+Claude implementer's session; the broker refuses a start from such a session.
 In a worker session, a missing or unavailable socket stops the discard with a
 diagnostic.
 
