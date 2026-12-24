@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/TextFields/quiet_marble_orbit",
+  "records": [
+    {
+      "key": "0.on.immediate",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "0.on.later",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "0.on.state",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "1.off.immediate",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "1.off.later",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "1.off.state",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "2.on.immediate",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "2.on.later",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "2.on.state",
+      "kind": "value",
+      "value": "true"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eeceeefe38460e866a82ccb5bd69cd042185b66eece563d8b7a1e1ca57c0ff29"
+}
