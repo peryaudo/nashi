@@ -30,7 +30,9 @@ open class UIImageView: UIView {
         updateContents()
     }
     private func updateContents() {
-        let shown = (isHighlighted ? highlightedImage ?? image : image)?.nashiPreferring(preferredSymbolConfiguration)
+        let shown = (isHighlighted ? highlightedImage ?? image : image)?
+            .nashiPreferring(preferredSymbolConfiguration)
+            .nashiVariant(dark: effectiveUserInterfaceStyle == .dark)
         layer.contents = shown?.cgImage
         updateTint(shown)
         layer.isOpaque = shown?.cgImage == nil
@@ -74,15 +76,29 @@ open class UIImageView: UIView {
         if shown?.nashiIsTemplate == true {
             layer.contentsTint = { [weak self] in
                 nonisolated(unsafe) var color: CGColor?
-                MainActor.assumeIsolated { color = self?.tintColor?.cgColor }
+                MainActor.assumeIsolated {
+                    if let self { color = self.tintColor?.resolvedColor(with: self.styleTraits).cgColor }
+                }
                 guard let color else { nashiUnimplemented("UIImageView.tintColor") }
                 return color
             }
         } else if let tint = shown?.nashiTint {
-            layer.contentsTint = { tint.cgColor }
+            layer.contentsTint = { [weak self] in
+                nonisolated(unsafe) var color: CGColor?
+                MainActor.assumeIsolated {
+                    if let self { color = tint.resolvedColor(with: self.styleTraits).cgColor }
+                }
+                return color ?? tint.cgColor
+            }
         } else {
             layer.contentsTint = nil
         }
+    }
+
+    internal override func userInterfaceStyleDidChange() {
+        super.userInterfaceStyleDidChange()
+        let shown = isHighlighted ? highlightedImage ?? image : image
+        if shown?.counterpart != nil { updateContents() }
     }
 
     internal var sizingImage: UIImage? {

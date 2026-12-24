@@ -2197,6 +2197,7 @@ def launch(root, args, name):
         env.pop("NASHI_AUDIO", None)
         if args.audio == "device":
             env["NASHI_AUDIO"] = "device"
+        env["NASHI_APPEARANCE"] = args.appearance
         if fixtures is not None:
             snapshot = directory / "network-fixtures.json"
             snapshot.write_text(json.dumps(fixtures), encoding="utf-8")
@@ -2362,6 +2363,16 @@ def network_session(root, args):
         print(json.dumps({"ok": True}))
 
 
+def set_session(root, args):
+    request = {"light": 14, "dark": 15}[args.value]
+    if session_request(session_directory(root, args.session), request, f"{args.setting} change"):
+        raise ValueError(f"invalid {args.setting} response")
+    if args.json or os.environ.get("NASHI_OUTPUT") == "json":
+        print(json.dumps({args.setting: args.value}))
+    else:
+        print(f"{args.setting}: {args.value}")
+
+
 def positive_integer(value):
     number = int(value)
     if number <= 0:
@@ -2426,6 +2437,8 @@ def main():
     run.add_argument("--wait", action="store_true", help="wait for the app to exit")
     run.add_argument("--audio", choices=("off", "device"), default="off",
                      help="device: open a sound device and play what the app plays")
+    run.add_argument("--appearance", choices=("light", "dark"), default="light",
+                     help="the device's appearance at launch")
     run.add_argument("--fixtures", type=Path, help="answer URL loads exclusively from this fixture directory")
     tree = commands.add_parser("tree", help="print the session snapshot document")
     client = tree.add_mutually_exclusive_group()
@@ -2449,7 +2462,11 @@ def main():
     lifecycle.add_argument("state", choices=("background", "foreground", "terminate", "memory-warning"))
     network = commands.add_parser("network", help="take the session's network offline or online")
     network.add_argument("state", choices=("offline", "online"))
-    for command in (tree, screenshot, tap, type_text, lifecycle, network):
+    setting = commands.add_parser("set", help="change a setting of the running session")
+    settings = setting.add_subparsers(dest="setting", required=True)
+    appearance = settings.add_parser("appearance", help="change the device's appearance")
+    appearance.add_argument("value", choices=("light", "dark"))
+    for command in (tree, screenshot, tap, type_text, lifecycle, network, appearance):
         command.add_argument("--session", type=session_id)
     fs = commands.add_parser("fs")
     paths = fs.add_subparsers(dest="operation", required=True)
@@ -2457,7 +2474,7 @@ def main():
     selection = path.add_mutually_exclusive_group()
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
-    for command in (build, install, run, path, tree, screenshot, tap, type_text, lifecycle, network):
+    for command in (build, install, run, path, tree, screenshot, tap, type_text, lifecycle, network, appearance):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -2483,6 +2500,8 @@ def main():
             lifecycle_session(root, args)
         elif args.command == "network":
             network_session(root, args)
+        elif args.command == "set":
+            set_session(root, args)
         elif args.command == "fs":
             name = args.app or app_for_session(root, args.session)
             _, container = installed_app(private_directory(root), name)

@@ -41,6 +41,18 @@ empty one. A UIKit app answers them after its launch
 While the app is off the screen, tap and text requests fail. An explicit host server has no life cycle and answers with
 an error. `nashi lifecycle memory-warning` sends nothing and reports the unimplemented delivery.
 
+## Appearance
+
+`nashi run --appearance light|dark` (default light) gives the app the variable `NASHI_APPEARANCE`, which UIKit reads as
+the device's appearance; a value other than `light` and `dark` ends the app. Request bytes 14 (light) and 15 (dark),
+sent by `nashi set appearance light|dark`, carry no payload and succeed with an empty one; an explicit host server has
+no appearance and answers with an error. Any other value of either command is a usage error, exit 2.
+
+The device's appearance is the style of every view that neither sets one nor has a superview that does, of
+`UITraitCollection.current` outside callbacks, of the lookup of a catalog image without traits, and so of the picture's
+status bar and keyboard and of SwiftUI's `colorScheme`, the content of an open sheet included. What a view gets on a
+change is in [UIView](../UIKit/UIView.md#appearance-changes). No golden records a dark device: the probes run light.
+
 ## Network requests
 
 Request bytes 12 and 13 (`nashi network offline|online`) carry no payload and succeed with an empty one. Every app

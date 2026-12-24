@@ -585,7 +585,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             view.refreshRetainedSafeAreaInsets()
             if windowChanged { view.didChangeWindow() }
             view.didMoveToSuperview()
-            if view.effectiveUserInterfaceStyle != previousStyle { view.userInterfaceStyleDidChange() }
+            if view.needsStyleRefresh(from: previousStyle) { view.userInterfaceStyleDidChange() }
             view.refreshSafeArea()
             if newWindow != nil {
                 for controller in controllers { controller.childViewDidAttach() }
@@ -690,7 +690,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         parent.markForSubviewChange()
         if hadWindow { didChangeWindow() }
         didMoveToSuperview()
-        if effectiveUserInterfaceStyle != previousStyle { userInterfaceStyleDidChange() }
+        if needsStyleRefresh(from: previousStyle) { userInterfaceStyleDidChange() }
     }
     open func convert(_ point: CGPoint, to view: UIView?) -> CGPoint {
         guard let target = view ?? window else { return point }
@@ -742,10 +742,13 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // What the backing layer's default layoutSublayers() asks of its view.
     package func nashiLayoutSublayers() {
         let controller = owningController.flatMap { $0.participatesInLayout ? $0 : nil }
-        controller?.viewWillLayoutSubviews()
-        layoutSubviews()
-        layoutBackingContents()
-        controller?.viewDidLayoutSubviews()
+        // `current` holds the view's traits in layout methods (UITraitCollection.md, "Current collection").
+        styleTraits.performAsCurrent {
+            controller?.viewWillLayoutSubviews()
+            layoutSubviews()
+            layoutBackingContents()
+            controller?.viewDidLayoutSubviews()
+        }
     }
 
     // The drawing state is observed for plain views and the app's subclasses of
@@ -1095,9 +1098,16 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     private var ownSemanticContentAttribute = UISemanticContentAttribute.unspecified
     internal var keepsDirectionUnderRightToLeft = false
-    // The nearest override above, else the screen's light style.
+    // The nearest override above, else the device's appearance.
     internal var effectiveUserInterfaceStyle: UIUserInterfaceStyle {
-        ownUserInterfaceStyle != .unspecified ? ownUserInterfaceStyle : superview?.effectiveUserInterfaceStyle ?? .light
+        ownUserInterfaceStyle != .unspecified ? ownUserInterfaceStyle
+            : superview?.effectiveUserInterfaceStyle ?? DeviceAppearance.style
+    }
+    // The style the app's methods last ran for, and the device's changes seen by then.
+    private var appliedUserInterfaceStyle = DeviceAppearance.style
+    private var seenAppearanceChanges = DeviceAppearance.changes
+    private func needsStyleRefresh(from previous: UIUserInterfaceStyle) -> Bool {
+        effectiveUserInterfaceStyle != previous || seenAppearanceChanges != DeviceAppearance.changes
     }
     internal var userInterfaceStyleHandler: (() -> Void)?
     internal var styleTraits: UITraitCollection {
@@ -1109,9 +1119,24 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open var traitCollection: UITraitCollection { styleTraits }
     // Runs when the effective style may have changed: an override or a new superview.
     internal func userInterfaceStyleDidChange() {
+        seenAppearanceChanges = DeviceAppearance.changes
         resolveDynamicBackground()
         userInterfaceStyleHandler?()
+        redrawForStyle()
         for child in subviews { child.userInterfaceStyleDidChange() }
+    }
+    // The methods a view gets for a changed appearance (docs/spec/UIKit/UIView.md, "Appearance changes").
+    private func redrawForStyle() {
+        let style = effectiveUserInterfaceStyle
+        guard style != appliedUserInterfaceStyle else { return }
+        appliedUserInterfaceStyle = style
+        guard window != nil else { return }
+        if nashiDrawsContent {
+            layer.setNeedsDisplay()
+            UIView.scheduleDrawing()
+        }
+        setNeedsLayout()
+        tintColorDidChange()
     }
     open func resizableSnapshotView(from rect: CGRect, afterScreenUpdates afterUpdates: Bool, withCapInsets capInsets: UIEdgeInsets) -> UIView? { nashiUnimplemented("UIView.resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)") }
     open func snapshotView(afterScreenUpdates afterUpdates: Bool) -> UIView? { nashiUnimplemented("UIView.snapshotView(afterScreenUpdates:)") }

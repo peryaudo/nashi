@@ -52,7 +52,7 @@ internal final class NavigationBackIndicator: UIView {
         } else if hasRecordedDarkColor {
             color = UIColor(red: 244.0 / 255, green: 243.0 / 255, blue: 244.0 / 255, alpha: 1).cgColor
         } else {
-            color = tintColor.cgColor
+            color = tintColor.resolvedColor(with: styleTraits).cgColor
         }
         return SystemIcon.image(named: "chevron.backward", weight: .regular, size: glyph.bounds.size,
                                 fitting: glyph.bounds, color: color,

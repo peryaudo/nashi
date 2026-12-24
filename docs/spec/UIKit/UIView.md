@@ -828,3 +828,21 @@ arrays, retaining the same coordinates and comparison kind.
   non-finite sibling inputs. Direct outward layer conversion preserves the
   single signed infinity when the other input component is finite, returning
   NaN on that other axis; the other non-finite inputs yield two NaNs.
+
+## Appearance changes
+
+[Supporting Dark Mode](https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface) (read
+2026-12-23): when the appearance changes the system redraws windows and views, with the new traits in place before it
+calls, for a view, `layoutSubviews()`, `draw(_:)`, `updateConstraints()`, `tintColorDidChange()` and
+`traitCollectionDidChange(_:)`, and for its controller the layout methods. Colors and catalog images resolve for the
+appearance in effect. `UITraitCollection.current` is set for the drawing and layout methods
+([UITraitCollection](UITraitCollection.md#current-collection)).
+
+The target does this when a view's effective style changes, by the device's appearance or an override: a view in a
+window is marked for layout, and for drawing if it draws, and gets `tintColorDidChange()`; a view out of a window
+meanwhile is brought up to date when it is added. A view under its own override, and its subviews, get nothing when the
+device changes.
+
+Not probed (a change of the appearance on the simulator, with each method logged, would settle them): the order of the
+calls; whether `tintColorDidChange()` comes where the tint resolves to the same color; whether `layoutSubviews()` comes
+for a view that reads no trait; the calls of a view that enters a window of another style.

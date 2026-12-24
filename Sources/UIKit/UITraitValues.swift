@@ -73,7 +73,7 @@ internal struct TraitValues: Hashable {
     }
 
     /// The device as it stands: what `current` holds before anything sets it.
-    static let device: TraitValues = {
+    static var device: TraitValues {
         var values = filled
         values.horizontalSizeClass = .compact
         values.verticalSizeClass = .regular
@@ -83,13 +83,13 @@ internal struct TraitValues: Hashable {
         values.sceneCaptureState = .inactive
         values.imageDynamicRange = .standard
         return values
-    }()
+    }
 
     /// The traits a collection made current takes from the device when it lacks them.
-    static let filled: TraitValues = {
+    static var filled: TraitValues {
         var values = TraitValues()
         values.userInterfaceIdiom = .phone
-        values.userInterfaceStyle = .light
+        values.userInterfaceStyle = DeviceAppearance.style
         values.layoutDirection = .leftToRight
         values.displayScale = 3
         values.preferredContentSizeCategory = .large
@@ -98,7 +98,7 @@ internal struct TraitValues: Hashable {
         values.userInterfaceLevel = .base
         values.legibilityWeight = .regular
         return values
-    }()
+    }
 }
 
 private protocol OptionalValue {}

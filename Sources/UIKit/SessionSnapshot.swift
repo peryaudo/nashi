@@ -37,6 +37,9 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         break
     }
     switch request {
+    case .appearance(let dark):
+        DeviceAppearance.change(to: dark ? .dark : .light)
+        return .success([])
     case .background, .foreground, .terminate:
         guard application.hasLaunched else { return .failure("app has not finished launching") }
         if case .background = request {

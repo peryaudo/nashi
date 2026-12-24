@@ -119,7 +119,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     // UIImage.md, "Preparation and thumbnails".
     open func preparingForDisplay() -> UIImage? {
         guard symbolName == nil else { nashiUnimplemented("UIImage.preparingForDisplay() of a symbol") }
-        return backing == nil ? nil : derived("UIImage.preparingForDisplay()")
+        return backing == nil ? nil
+            : adapting(derived("UIImage.preparingForDisplay()")) { $0.preparingForDisplay() ?? $0 }
     }
     open func prepareForDisplay(completionHandler: @escaping @Sendable (UIImage?) -> Void) {
         DispatchQueue.global().async { completionHandler(self.preparingForDisplay()) }
@@ -148,7 +149,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
                             alignment: .zero, caps: .zero, resizingMode: .tile)
         image.nashiTint = nashiTint
         image.flips = flips
-        return image
+        return adapting(image) { $0.preparingThumbnail(of: size) ?? $0 }
     }
     open func prepareThumbnail(of size: CGSize, completionHandler: @escaping @Sendable (UIImage?) -> Void) {
         DispatchQueue.global().async { completionHandler(self.preparingThumbnail(of: size)) }
@@ -170,17 +171,17 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open func imageFlippedForRightToLeftLayoutDirection() -> UIImage {
         let image = derived("UIImage.imageFlippedForRightToLeftLayoutDirection()")
         image.flips = true
-        return image
+        return adapting(image) { $0.imageFlippedForRightToLeftLayoutDirection() }
     }
     open func imageWithoutBaseline() -> UIImage {
         let image = derived("UIImage.imageWithoutBaseline()")
         image.baselineOverride = .some(nil)
-        return image
+        return adapting(image) { $0.imageWithoutBaseline() }
     }
     open func withBaselineOffset(fromBottom baselineOffset: CGFloat) -> UIImage {
         let image = derived("UIImage.withBaselineOffset(fromBottom:)")
         image.baselineOverride = .some(baselineOffset)
-        return image
+        return adapting(image) { $0.withBaselineOffset(fromBottom: baselineOffset) }
     }
     open class var add: UIImage { nashiUnimplemented("UIImage.add") }
     open class var remove: UIImage { nashiUnimplemented("UIImage.remove") }
@@ -221,6 +222,23 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     private var baselineOverride: CGFloat??
     private let renderLock = NSLock()
     private var rendering: CGImage?
+    /// Set on a catalog image whose other appearance uses another file, with that image.
+    internal var followsAppearance = false
+    internal var counterpart: (isDark: Bool, make: () -> UIImage?)?
+
+    /// The variant of the image for an appearance; the image itself where it has only one.
+    package func nashiVariant(dark: Bool) -> UIImage {
+        guard let counterpart, counterpart.isDark != dark else { return self }
+        return counterpart.make() ?? self
+    }
+
+    // A copy of an image with variants has the same copy as its other variant.
+    private func adapting(_ copy: UIImage, _ same: @escaping (UIImage) -> UIImage) -> UIImage {
+        if let counterpart {
+            copy.counterpart = (counterpart.isDark, { counterpart.make().map(same) })
+        }
+        return copy
+    }
 
     public override init() {
         backing = nil
@@ -310,7 +328,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         image.storedConfiguration = configuration
         image.frames = frames
         image.frameDuration = frameDuration
-        return image
+        return adapting(image) { $0.configured(configuration) }
     }
 
     /// The symbol image a view shows under its preferred configuration: what the image itself
@@ -530,18 +548,18 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         image.frames = frames
         image.frameDuration = frameDuration
         image.takeSymbol(from: self)
-        return image
+        return adapting(image) { $0.withRenderingMode(renderingMode) }
     }
     // UIImage.md D15; UIImageView.md Q28.
     open func withTintColor(_ color: UIColor) -> UIImage {
         let image = derived("UIImage.withTintColor(_:)")
         image.nashiTint = color
-        return image
+        return adapting(image) { $0.withTintColor(color) }
     }
     open func withTintColor(_ color: UIColor, renderingMode: RenderingMode) -> UIImage {
         let image = derived("UIImage.withTintColor(_:renderingMode:)", mode: renderingMode)
         image.nashiTint = color
-        return image
+        return adapting(image) { $0.withTintColor(color, renderingMode: renderingMode) }
     }
     open func resizableImage(withCapInsets capInsets: UIEdgeInsets) -> UIImage { resizableImage(withCapInsets: capInsets, resizingMode: .tile) }
     open func resizableImage(withCapInsets capInsets: UIEdgeInsets, resizingMode: ResizingMode) -> UIImage {
@@ -549,14 +567,18 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         let image = derived("UIImage.resizableImage(withCapInsets:resizingMode:)", caps: capInsets,
                             resizingMode: capInsets == .zero && resizingMode == .tile ? storedResizingMode : resizingMode)
         image.nashiResizable = true
-        return image
+        return adapting(image) { $0.resizableImage(withCapInsets: capInsets, resizingMode: resizingMode) }
     }
     open func withAlignmentRectInsets(_ alignmentInsets: UIEdgeInsets) -> UIImage {
-        derived("UIImage.withAlignmentRectInsets(_:)", alignment: alignmentInsets)
+        adapting(derived("UIImage.withAlignmentRectInsets(_:)", alignment: alignmentInsets)) {
+            $0.withAlignmentRectInsets(alignmentInsets)
+        }
     }
     open func withHorizontallyFlippedOrientation() -> UIImage {
         let flipped = Orientation(rawValue: orientation.rawValue ^ 4)!
-        return derived("UIImage.withHorizontallyFlippedOrientation()", orientation: flipped)
+        return adapting(derived("UIImage.withHorizontallyFlippedOrientation()", orientation: flipped)) {
+            $0.withHorizontallyFlippedOrientation()
+        }
     }
     open func draw(at point: CGPoint) {
         nashiDraw(in: CGRect(origin: point, size: size), blendMode: .normal, alpha: 1)

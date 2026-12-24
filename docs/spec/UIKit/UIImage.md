@@ -654,6 +654,14 @@ Rules of the target that the recording does not decide:
 The initializers delegate to the initializer of an internal protocol: only there can a Swift
 initializer answer with an existing instance.
 
+Appearance (documented by [Supporting Dark
+Mode](https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface), not recorded): a catalog
+image resolves for the appearance in effect. In the target a lookup without a style in its traits takes the device's,
+and an image of a set whose dark and light files differ is shown by an image view in the view's style, and drawn in the
+style of `UITraitCollection.current`; copies such as `withRenderingMode(_:)` keep this. Not probed: whether an image
+looked up with explicit traits also follows the view that shows it (it does in the target), and what `cgImage` and
+`size` give after a change (in the target those of the image as looked up).
+
 ## Ended the process
 
 No public golden for this area records a process ending. `init(imageLiteralResourceName:)` for a

@@ -20,7 +20,7 @@ extension ExistingImageAnswering {
 extension UIImage: ExistingImageAnswering {}
 
 enum NamedImages {
-    private struct Key: Hashable {
+    fileprivate struct Key: Hashable {
         let root: String
         let name: String
         let dark: Bool
@@ -43,13 +43,23 @@ enum NamedImages {
         let bundle = bundle ?? .main
         guard !name.contains("\0"), parts.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." }),
               let root = bundle.resourceURL else { return nil }
-        let key = Key(root: root.path, name: name, dark: traits?.userInterfaceStyle == .dark)
+        let asked = traits?.userInterfaceStyle ?? .unspecified
+        let style = asked == .unspecified ? DeviceAppearance.style : asked
+        return image(Key(root: root.path, name: name, dark: style == .dark), in: bundle)
+    }
+
+    private static func image(_ key: Key, in bundle: Bundle) -> UIImage? {
+        let name = key.name, root = URL(fileURLWithPath: key.root, isDirectory: true)
         if let image = found.withLock({ $0[key] }) { return image }
         // An image set answers to its name with `.png` too, before a file of that name does.
         let stem = name.hasSuffix(".png") ? String(name.dropLast(4)) : name
         guard let loaded = catalogImage(name, root: root, dark: key.dark)
             ?? (stem == name ? nil : catalogImage(stem, root: root, dark: key.dark))
             ?? looseImage(stem, in: bundle) else { return nil }
+        if loaded.followsAppearance {
+            let other = Key(root: key.root, name: key.name, dark: !key.dark)
+            loaded.counterpart = (key.dark, { NamedImages.image(other, in: bundle) })
+        }
         return found.withLock {
             if let first = $0[key] { return first }
             $0[key] = loaded
@@ -63,10 +73,13 @@ enum NamedImages {
         guard let record = try? PropertyListDecoder().decode(Record.self, from: data) else {
             preconditionFailure("the built record of the image set \(name) is malformed")
         }
-        var variants = record.images.filter { $0.appearance == (dark ? "dark" : "light") }
-        if variants.isEmpty { variants = record.images.filter { $0.appearance == "any" } }
-        // The screen's scale is 3, the largest a set holds: the largest present is the nearest.
-        guard let variant = variants.max(by: { $0.scale < $1.scale }),
+        func chosen(_ dark: Bool) -> Record.Variant? {
+            var variants = record.images.filter { $0.appearance == (dark ? "dark" : "light") }
+            if variants.isEmpty { variants = record.images.filter { $0.appearance == "any" } }
+            // The screen's scale is 3, the largest a set holds: the largest present is the nearest.
+            return variants.max(by: { $0.scale < $1.scale })
+        }
+        guard let variant = chosen(dark),
               let bytes = try? Data(contentsOf: catalog.appendingPathComponent(name + ".imageset")
                   .appendingPathComponent(variant.filename)) else { return nil }
         let mode: UIImage.RenderingMode
@@ -75,7 +88,9 @@ enum NamedImages {
         case "original": mode = .alwaysOriginal
         default: mode = .automatic
         }
-        return UIImage.nashiNamedImage(data: bytes, scale: CGFloat(variant.scale), mode: mode)
+        let image = UIImage.nashiNamedImage(data: bytes, scale: CGFloat(variant.scale), mode: mode)
+        image?.followsAppearance = chosen(!dark).map { $0.filename != variant.filename } ?? false
+        return image
     }
 
     // Only a PNG file is found without its suffix.

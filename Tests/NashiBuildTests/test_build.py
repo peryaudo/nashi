@@ -31,6 +31,141 @@ let package = Package(
 """
 
 
+def solid_png(width, height, color):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    rows = (b"\0" + bytes(color) * width) * height
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+
+
+def png_pixels(data):
+    """A reader of the opaque pixels of the 8-bit RGBA PNG that a screenshot is."""
+    offset, compressed = 8, b""
+    while offset < len(data):
+        length, kind = struct.unpack(">I4s", data[offset:offset + 8])
+        body = data[offset + 8:offset + 8 + length]
+        if kind == b"IHDR":
+            width, height, depth, color = struct.unpack(">IIBB", body[:10])
+            assert (depth, color) == (8, 6), (depth, color)
+        elif kind == b"IDAT":
+            compressed += body
+        offset += length + 12
+    raw, stride, rows, previous = zlib.decompress(compressed), width * 4, [], bytes(width * 4)
+    for y in range(height):
+        kind, line = raw[y * (stride + 1)], bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for x in range(stride):
+            left = line[x - 4] if x >= 4 else 0
+            up = previous[x]
+            corner = previous[x - 4] if x >= 4 else 0
+            if kind == 1:
+                line[x] = (line[x] + left) & 255
+            elif kind == 2:
+                line[x] = (line[x] + up) & 255
+            elif kind == 3:
+                line[x] = (line[x] + (left + up) // 2) & 255
+            elif kind == 4:
+                guess = left + up - corner
+                line[x] = (line[x] + min((left, up, corner), key=lambda value: abs(guess - value))) & 255
+        rows.append(line)
+        previous = line
+    return lambda x, y: tuple(rows[y][x * 4:x * 4 + 3])
+
+
+APPEARANCE_APP = """import UIKit
+import SwiftUI
+
+func note(_ line: String) {
+    let text = (try? String(contentsOfFile: %(log)s, encoding: .utf8)) ?? ""
+    try! (text + line + "\\n").write(toFile: %(log)s, atomically: true, encoding: .utf8)
+}
+
+func name(_ style: UIUserInterfaceStyle) -> String { style == .dark ? "dark" : "light" }
+
+let twoColors = UIColor { $0.userInterfaceStyle == .dark
+    ? UIColor(red: 0, green: 0, blue: 1, alpha: 1) : UIColor(red: 1, green: 0, blue: 0, alpha: 1) }
+
+final class Drawing: UIView {
+    override func draw(_ rect: CGRect) {
+        note("draw " + name(UITraitCollection.current.userInterfaceStyle))
+        guard let context = UIGraphicsGetCurrentContext() else { return }
+        context.setFillColor(twoColors.cgColor)
+        context.fill(bounds)
+    }
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        note("layout " + name(UITraitCollection.current.userInterfaceStyle))
+    }
+    override func tintColorDidChange() {
+        super.tintColorDidChange()
+        if window != nil { note("tint " + name(traitCollection.userInterfaceStyle)) }
+    }
+}
+
+final class Stamp: UIView {
+    let picture = UIImage(named: "Swatch")!
+    override func draw(_ rect: CGRect) { picture.draw(in: bounds) }
+}
+
+struct SheetContent: View {
+    let appeared: () -> Void
+    @Environment(\\.colorScheme) private var scheme
+    var body: some View {
+        let _ = note("sheet " + (scheme == .dark ? "dark" : "light"))
+        Color(UIColor(red: scheme == .dark ? 0 : 1, green: 1, blue: 0, alpha: 1))
+            .onAppear(perform: appeared)
+    }
+}
+
+struct Screen: View {
+    let appeared: () -> Void
+    @State private var shown = true
+    var body: some View {
+        Color.clear.sheet(isPresented: $shown) { SheetContent(appeared: appeared) }
+    }
+}
+
+class AppearanceDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let controller = UIHostingController(rootView: Screen(appeared: { [weak self] in
+            DispatchQueue.main.async { MainActor.assumeIsolated { self?.cover() } }
+        }))
+        window.rootViewController = controller
+        self.window = window
+        window.makeKeyAndVisible()
+        note("launch " + name(controller.view.traitCollection.userInterfaceStyle) + " "
+             + name(UITraitCollection.current.userInterfaceStyle))
+        return true
+    }
+
+    // Views of UIKit's over the open sheet, so that the picture shows them all.
+    func cover() {
+        let overlay = UIView(frame: CGRect(x: 0, y: 100, width: 300, height: 180))
+        let image = UIImageView(image: UIImage(named: "Swatch"))
+        image.frame = CGRect(x: 20, y: 20, width: 20, height: 20)
+        overlay.addSubview(image)
+        let stamp = Stamp(frame: CGRect(x: 20, y: 80, width: 20, height: 20))
+        overlay.addSubview(stamp)
+        let dynamic = UIView(frame: CGRect(x: 120, y: 20, width: 20, height: 20))
+        dynamic.backgroundColor = twoColors
+        overlay.addSubview(dynamic)
+        let own = UIView(frame: CGRect(x: 120, y: 80, width: 20, height: 20))
+        own.overrideUserInterfaceStyle = .light
+        own.backgroundColor = twoColors
+        overlay.addSubview(own)
+        overlay.addSubview(Drawing(frame: CGRect(x: 220, y: 80, width: 20, height: 20)))
+        let field = UITextField(frame: CGRect(x: 20, y: 130, width: 200, height: 40))
+        overlay.addSubview(field)
+        window?.addSubview(overlay)
+        _ = field.becomeFirstResponder()
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(AppearanceDelegate.self))
+"""
+
+
 class BuildTests(unittest.TestCase):
     def make_package(self, scratch, manifest=MANIFEST):
         package = Path(scratch) / "Minimal App"
@@ -540,6 +675,76 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertEqual(verified.returncode, 0, verified.stderr)
             finally:
                 os.kill(pid, signal.SIGTERM)
+
+    def test_appearance_at_launch_and_changed_in_a_session(self):
+        # docs/spec/NashiHost/SessionRequests.md, "Appearance".
+        with tempfile.TemporaryDirectory(prefix="nashi-app-appearance-") as scratch:
+            package = self.make_package(scratch, MANIFEST.replace(
+                'name: "MinimalApp")]', 'name: "MinimalApp", resources: [.process("Assets.xcassets")])]'))
+            catalog = package / "Sources/MinimalApp/Assets.xcassets"
+            swatch = catalog / "Swatch.imageset"
+            swatch.mkdir(parents=True)
+            metadata = {"author": "xcode", "version": 1}
+            (catalog / "Contents.json").write_text(json.dumps({"info": metadata}))
+            (swatch / "Contents.json").write_text(json.dumps({"info": metadata, "images": [
+                {"idiom": "universal", "scale": "3x", "filename": "any.png"},
+                {"idiom": "universal", "scale": "3x", "filename": "dark.png",
+                 "appearances": [{"appearance": "luminosity", "value": "dark"}]}]}))
+            (swatch / "any.png").write_bytes(solid_png(30, 30, (255, 128, 0)))
+            (swatch / "dark.png").write_bytes(solid_png(30, 30, (0, 128, 255)))
+            log = Path(scratch) / "appearance.log"
+            (package / "Sources/MinimalApp/main.swift").write_text(APPEARANCE_APP % {"log": json.dumps(str(log))})
+
+            def command(*arguments, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments], cwd=package,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, status, result.stdout + result.stderr)
+                return result.stdout
+
+            command("build")
+            command("run", "--appearance", "blue", status=2)
+            for start in ("light", "dark"):
+                other = "dark" if start == "light" else "light"
+                with self.subTest(start=start):
+                    log.write_text("")
+                    session = json.loads(command("run", "--appearance", start, "--json"))["session"]
+                    pid = int((package / ".nashi/sessions" / session / "pid").read_text())
+                    try:
+                        command("set", "appearance", "sepia", status=2)
+                        self.check_appearance(command, scratch, start)
+                        self.assertIn(f"launch {start} {start}\n", log.read_text())
+                        log.write_text("")
+                        self.assertEqual(command("set", "appearance", other), f"appearance: {other}\n")
+                        self.check_appearance(command, scratch, other)
+                        lines = log.read_text().splitlines()
+                        for call in ("draw", "layout", "tint"):
+                            self.assertIn(f"{call} {other}", lines)
+                            self.assertNotIn(f"{call} {start}", lines)
+                        self.assertIn(f"sheet {other}", lines)
+                        self.assertEqual(json.loads(command("set", "appearance", start, "--json")),
+                                         {"appearance": start})
+                        self.check_appearance(command, scratch, start)
+                    finally:
+                        os.kill(pid, signal.SIGTERM)
+
+    def check_appearance(self, command, scratch, style):
+        dark = style == "dark"
+        command("tree")
+        image = Path(scratch) / "appearance.png"
+        command("screenshot", "-o", str(image))
+        pixel = png_pixels(image.read_bytes())
+        # The points are those of APPEARANCE_APP, at the device's scale of 3.
+        def at(x, y):
+            return pixel(x * 3, y * 3)
+        self.assertEqual(at(30, 130), (0, 128, 255) if dark else (255, 128, 0), "catalog image")
+        self.assertEqual(at(30, 190), (0, 128, 255) if dark else (255, 128, 0), "drawn catalog image")
+        self.assertEqual(at(130, 130), (0, 0, 255) if dark else (255, 0, 0), "dynamic color")
+        self.assertEqual(at(130, 190), (255, 0, 0), "a view's own light style")
+        self.assertEqual(at(230, 190), (0, 0, 255) if dark else (255, 0, 0), "color drawn by draw(_:)")
+        self.assertEqual(at(350, 450), (0, 255, 0) if dark else (255, 255, 0), "SwiftUI colorScheme in a sheet")
+        # The keyboard's ground, left of its second row, and the home indicator below it.
+        self.assertEqual(max(at(4, 874 - 200)) < 100, dark, at(4, 874 - 200))
+        self.assertEqual(at(201, 863), (255, 255, 255) if dark else (0, 0, 0), "system chrome")
 
     def test_lifecycle_command_moves_a_running_app(self):
         with tempfile.TemporaryDirectory(prefix="nashi-app-lifecycle-") as scratch:

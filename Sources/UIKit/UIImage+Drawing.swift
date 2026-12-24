@@ -34,6 +34,8 @@ extension UIImage {
     // U23: without a current context nothing happens. U16–U17, U21: the call's
     // mode and alpha replace the context's.
     func nashiDraw(in rect: CGRect, blendMode: CGBlendMode, alpha: CGFloat) {
+        let variant = nashiVariant(dark: UITraitCollection.current.userInterfaceStyle == .dark)
+        guard variant === self else { return variant.nashiDraw(in: rect, blendMode: blendMode, alpha: alpha) }
         guard let context = UIGraphicsGetCurrentContext(), nashiDraws(rect), let cgImage else { return }
         guard images == nil else { nashiUnimplemented("UIImage.draw(in:)") }
         var image = cgImage

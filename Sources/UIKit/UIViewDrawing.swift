@@ -66,7 +66,7 @@ extension UIView: @preconcurrency NashiLayerViewDrawing {
         context.translateBy(x: -bounds.minX, y: -bounds.minY)
         nashiBeginViewDrawing(context)
         UIGraphicsPushContext(context)
-        draw(bounds)
+        styleTraits.performAsCurrent { draw(bounds) }
         UIGraphicsPopContext()
         // DrawRect Q38: a redraw that draws nothing keeps the last image, except
         // that a clearing, nonopaque view loses it and stays marked.

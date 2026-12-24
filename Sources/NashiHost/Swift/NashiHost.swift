@@ -51,6 +51,8 @@ public final class SessionRequestServer {
                 return type(text) ? .success([]) : .failure("session rejected text input")
             case .background, .foreground, .terminate:
                 return .failure("session provides no life cycle")
+            case .appearance:
+                return .failure("session provides no appearance")
             @unknown default:
                 return .failure("unknown session request")
             }

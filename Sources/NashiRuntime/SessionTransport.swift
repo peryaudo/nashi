@@ -19,6 +19,7 @@ public enum SessionRequest {
     case focus(Double, Double)
     case type(String)
     case background, foreground, terminate
+    case appearance(dark: Bool)
 }
 
 // Wire format: docs/spec/NashiHost/SessionRequests.md.
@@ -105,6 +106,7 @@ public final class SessionTransport {
         case 9: decoded = .background
         case 10: decoded = .foreground
         case 11: decoded = .terminate
+        case 14, 15: decoded = .appearance(dark: request == 15)
         case 12, 13: SessionNetwork.shared.answer(dup(client), online: request == 13); return true
         case 14:
             guard let live else {
