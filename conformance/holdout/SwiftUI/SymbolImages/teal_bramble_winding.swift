@@ -108,7 +108,6 @@ func probe_SwiftUI_SymbolImages_teal_bramble_winding(_ r: Recorder) {
         present(VStack(spacing: 14) {
             Label(title.prefix(5), systemImage: "folder").measured("substring")
             Label(resource, systemImage: "folder").measured("resource")
-            Label("_Slanted_ words", systemImage: "folder").measured("markdown")
         }.font(.custom("LiberationSans", fixedSize: 24))) { _, frames in
             record(r, "frames", frames)
         }

@@ -101,7 +101,7 @@ Waiting on members the target does not declare; they stay unedited until the mem
 
 - `first_baseline_tall_symbol`, `first_baseline_flat_symbol`, `last_baseline_large_symbol`,
   `label_first_baseline_row`: `VerticalAlignment.firstTextBaseline` and `lastTextBaseline`.
-- `resizable_fixed_size`: `View.fixedSize()`, and the natural size below.
+- `resizable_fixed_size` and `natural_size_*`: `View.fixedSize()`.
 - `font_view_weight_modifier`: `View.fontWeight(_:)` and `View.bold()`.
 - `accessibility_symbol_images`: the accessibility members of `NSObject`, through which elements
   that are not views are read.
@@ -109,25 +109,19 @@ Waiting on members the target does not declare; they stay unedited until the mem
 Waiting on recordings:
 
 - `resizable_aspect_fit`, `resizable_aspect_fill`: the natural size of a resizable symbol, which
-  is one datum per name and configuration and is recorded for no name of the table.
+  `natural_size_*` record and the target does not yet hold.
 - `font_bold_modifiers`, `font_system_weights`, `image_scale_with_font`,
   `size_category_small_category`: point sizes outside the closed domain of `UIKit/SymbolLookup`
   (under another weight or scale), which the size approximation misses by one to five pixels.
 
-Waiting on a name of the table:
+Waiting on other areas (probes revised on 2026-12-23, not yet judged in this form):
 
-- `color_resizable_foreground`: `square.fill`, which `SystemIconTable` lacks and whose size no
-  recording holds.
-
-Waiting on other areas:
-
-- `label_color_foreground`, `label_color_plain_dark`, `label_color_secondary`: the width of
-  "MMMMMM" in the system font at 34 points is 2 points short (`SwiftUI/SystemFont`).
-- `label_wrapping_title`: a wrapped text in a custom face is higher and wider than recorded
-  (`SwiftUI/Text`).
-- `label_title_key_against_string`: `Text` of a localized key shows its Markdown literally.
-- `label_in_toolbar_item`: the global position of a navigation bar item's content
-  (`SwiftUI/NavigationStack`); its size agrees.
+- `label_title_markdown_key`: `Text` of a localized key shows its Markdown literally.
+- The `Text` sizes that the label probes no longer record are asked by
+  `SwiftUI/Text/wrapped_custom_face_paragraph` and
+  `SwiftUI/SystemFont/repeated_capital_line_sizes`.
+- `label_in_toolbar_item` records the label's size alone; where a navigation bar places its item
+  belongs to `SwiftUI/NavigationStack`.
 
 ## Drawing
 

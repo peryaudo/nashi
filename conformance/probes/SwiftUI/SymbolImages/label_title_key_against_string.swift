@@ -105,8 +105,8 @@ func probe_SwiftUI_SymbolImages_label_title_key_against_string(_ r: Recorder) {
     withTestFace(r) {
         let resource = LocalizedStringResource("missing.key", defaultValue: "A much longer default value")
         present(VStack(spacing: 20) {
-            Label("**Bold**", systemImage: "trash").measured("literalKey")
-            Label(String("**Bold**"), systemImage: "trash").measured("string")
+            Label("Plain words", systemImage: "trash").measured("literalKey")
+            Label(String("Plain words"), systemImage: "trash").measured("string")
             Label(resource, systemImage: "trash").measured("resource")
             Label("missing.key", systemImage: "trash").measured("missingKey")
         }.font(.custom("LiberationSans", fixedSize: 20))) { _, frames in

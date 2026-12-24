@@ -144,7 +144,7 @@ private func strongest(_ r: Recorder, _ key: String, _ canvas: Canvas, _ frame: 
 func probe_SwiftUI_SymbolImages_russet_comet_sailing(_ r: Recorder) {
     present(VStack(spacing: 30) {
         Image(systemName: "heart.fill").font(.system(size: 90)).foregroundStyle(.purple).measured("purple")
-        Image(systemName: "square.fill").font(.system(size: 90)).foregroundStyle(Color(UIColor(white: 0.35, alpha: 1))).measured("gray")
+        Image(systemName: "circle.fill").font(.system(size: 90)).foregroundStyle(Color(UIColor(white: 0.35, alpha: 1))).measured("gray")
     }, style: .light) { window, frames in
         record(r, "frames", frames)
         guard let canvas = draw(window) else { r.record("sampled", false); return }

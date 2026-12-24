@@ -128,6 +128,35 @@ Read 2026-12-23 on developer.apple.com, at most one page per second, in their JS
 - `.secondary` of a `HierarchicalShapeStyle` below the second level, and the color of an icon in a
   disabled list row.
 
+## Natural size of a resizable symbol: recorded whole
+
+The natural size of `Image(systemName:).resizable()`, its size when neither axis is offered one, is
+smaller than the plain frame by an amount of its own for each name (`resizable_fixed_size`: `trash`
+is 16.333333 by 18.666668, its plain frame 19 by 20.666667), and `resizable_aspect_fit` and `_fill`
+keep its proportions. UIKit's size, insets and baseline do not give it, so it is one datum per name
+and configuration. The public probes `natural_size_*` record it, as `[width, height]`, for every name
+of the table of `UIKit/SymbolLookup` over that memo's closed domain of point sizes, weights and
+scales, asked through `.font(.system(size:weight:))`, `imageScale` and `resizable().fixedSize()`:
+
+| Probes | Configurations of one row, in order |
+|---|---|
+| `natural_size_default_*` | no font, medium |
+| `natural_size_integer_*` | regular, medium, each whole point size 8 to 100 |
+| `natural_size_styles_*` | 11, 12, 13, 15, 16, 17, 20, 22, 28, 34; regular, semibold, bold; small, medium, large; without regular medium |
+| `natural_size_weights_*` | 17 and 100; the nine weights; small, medium, large; without those of the two rows above |
+
+Outside this domain the natural size is as open as the size itself (next section).
+
+## Sizes outside the closed domain
+
+`UIKit/SymbolLookup`, "Sizes on the target", fixes the domain whose sizes are data (ADR-0299) and
+computes every other size by its rule, which may be off by pixels (ADR-0300). Fonts reach sizes
+outside it: the text styles at other content size categories, and system fonts of other point sizes
+or weights. This area records no further UIKit sizes: the point sizes have no documented end, a
+wider domain is a change of `UIKit/SymbolLookup`, and the probes that show the difference keep
+their goldens and are named in the gaps file (PROMPT.md §7.6, "When no rule explains the
+recordings").
+
 ## Scope of the implementation
 
 `Image.init(systemName:)`, `View.imageScale(_:)` with `Image.Scale` and the environment value,

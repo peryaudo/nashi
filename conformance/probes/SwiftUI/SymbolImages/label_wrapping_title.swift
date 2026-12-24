@@ -3,7 +3,6 @@ import Foundation
 import UIKit
 import SwiftUI
 import CoreGraphics
-import CoreText
 import ProbeKit
 
 private struct Frames: PreferenceKey {
@@ -71,43 +70,98 @@ private func record(_ r: Recorder, _ key: String, _ frames: [String: [Double]]) 
     if !frames.isEmpty { r.record(key, frames, as: .geometry) }
 }
 
+// The hierarchy drawn at three pixels per point.
+private struct Canvas {
+    let width: Int
+    let height: Int
+    let stride: Int
+    let bytes: [UInt8]
+
+    func at(_ x: Int, _ y: Int) -> [Int] {
+        guard x >= 0, x < width, y >= 0, y < height else { return [0, 0, 0, 0] }
+        let offset = y * stride + x * 4
+        return [Int(bytes[offset]), Int(bytes[offset + 1]), Int(bytes[offset + 2]), Int(bytes[offset + 3])]
+    }
+}
+
 @MainActor
-private func withTestFace(_ r: Recorder, _ observe: () -> Void) {
-    let file = "LiberationSans-Regular"
-    let manager = FileManager.default
-    var url = Bundle.main.url(forResource: file, withExtension: "ttf")
-    if url == nil {
-        var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
-        for _ in 0..<32 {
-            let candidate = directory.appendingPathComponent("conformance/fonts/" + file + ".ttf")
-            if manager.fileExists(atPath: candidate.path) { url = candidate; break }
-            let parent = directory.deletingLastPathComponent()
-            if parent == directory { break }
-            directory = parent
+private func draw(_ view: UIView) -> Canvas? {
+    let format = UIGraphicsImageRendererFormat()
+    format.scale = 3
+    format.opaque = false
+    format.preferredRange = .standard
+    let size = view.bounds.size
+    let output = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+        view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
+    }
+    let width = Int(size.width) * 3
+    let height = Int(size.height) * 3
+    guard let image = output.cgImage,
+          let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                  bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+          let data = context.data else { return nil }
+    context.setBlendMode(.copy)
+    context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+    let stride = context.bytesPerRow
+    let pointer = data.assumingMemoryBound(to: UInt8.self)
+    let bytes = Array(UnsafeBufferPointer(start: pointer, count: stride * height))
+    withExtendedLifetime(context) {}
+    return Canvas(width: width, height: height, stride: stride, bytes: bytes)
+}
+
+// The pixel of a frame that differs most from the ground beside it: on a light ground the darkest
+// point of dark content. The ground is read above the frame; no shape of the drawing is recorded.
+@MainActor
+private func strongest(_ r: Recorder, _ key: String, _ canvas: Canvas, _ frame: [Double]) {
+    let left = Int(frame[0] * 3)
+    let top = Int(frame[1] * 3)
+    let right = Int((frame[0] + frame[2]) * 3)
+    let bottom = Int((frame[1] + frame[3]) * 3)
+    let ground = canvas.at((left + right) / 2, top - 9)
+    var best = ground
+    var amount = 0
+    var y = top
+    while y < bottom {
+        var x = left
+        while x < right {
+            let pixel = canvas.at(x, y)
+            let found = abs(pixel[0] - ground[0]) + abs(pixel[1] - ground[1]) + abs(pixel[2] - ground[2])
+            if found > amount {
+                amount = found
+                best = pixel
+            }
+            x += 1
         }
+        y += 1
     }
-    guard let url else { r.record("testFontAvailable", false); return }
-    let registered = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
-    defer {
-        #if canImport(Darwin)
-        if registered { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
-        #endif
-    }
-    guard UIFont(name: "LiberationSans", size: 20) != nil else {
-        r.record("testFontAvailable", false); return
-    }
-    r.record("testFontAvailable", true)
-    observe()
+    r.record(key + "Ground", ground.map { Double($0) / 255 }, as: .sample)
+    r.record(key + "HasInk", amount > 12)
+    r.record(key + "Color", best.map { Double($0) / 255 }, as: .sample)
 }
 
 @MainActor
 func probe_SwiftUI_SymbolImages_label_wrapping_title(_ r: Recorder) {
-    withTestFace(r) {
-        present(VStack(spacing: 20) {
-            Label("Alpha beta gamma delta epsilon zeta", systemImage: "trash").measured("wrapped").frame(width: 130)
-            Text(verbatim: "Alpha beta gamma delta epsilon zeta").measured("text").frame(width: 100)
-        }.font(.custom("LiberationSans", fixedSize: 20))) { _, frames in
-            record(r, "frames", frames)
+    present(VStack(spacing: 30) {
+        Label(String("One\nTwo\nThree\nFour"), systemImage: "trash").font(.system(size: 20)).measured("lines")
+    }) { window, frames in
+        guard let canvas = draw(window), let frame = frames["lines"] else { r.record("sampled", false); return }
+        let left = Int(frame[0] * 3)
+        let top = Int(frame[1] * 3)
+        let height = Int(frame[3] * 3)
+        let ground = canvas.at(left + 30, top - 9)
+        // Whether the icon's column has ink in each third of the label's height.
+        var inked: [Bool] = []
+        for third in 0..<3 {
+            var found = false
+            for y in (top + height * third / 3)..<(top + height * (third + 1) / 3) {
+                for x in left..<(left + 60) {
+                    let pixel = canvas.at(x, y)
+                    if abs(pixel[0] - ground[0]) + abs(pixel[1] - ground[1]) + abs(pixel[2] - ground[2]) > 12 { found = true }
+                }
+            }
+            inked.append(found)
         }
+        r.record("iconThirds", inked)
     }
 }

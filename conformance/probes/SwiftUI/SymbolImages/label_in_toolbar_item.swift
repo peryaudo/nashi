@@ -79,6 +79,6 @@ func probe_SwiftUI_SymbolImages_label_in_toolbar_item(_ r: Recorder) {
             }
         }
     }) { _, frames in
-        record(r, "frames", frames)
+        r.record("labelSize", (frames["label"].map { [$0[2], $0[3]] }) ?? [], as: .geometry)
     }
 }

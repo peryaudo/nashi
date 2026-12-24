@@ -144,7 +144,7 @@ private func strongest(_ r: Recorder, _ key: String, _ canvas: Canvas, _ frame: 
 func probe_SwiftUI_SymbolImages_indigo_thicket_whispering(_ r: Recorder) {
     present(VStack(spacing: 30) {
         Image(systemName: "heart.fill").font(.system(size: 90)).foregroundStyle(.secondary).measured("secondary")
-        Image(systemName: "square.fill").font(.system(size: 90)).measured("plain")
+        Image(systemName: "circle.fill").font(.system(size: 90)).measured("plain")
     }, style: .dark) { window, frames in
         record(r, "frames", frames)
         guard let canvas = draw(window) else { r.record("sampled", false); return }

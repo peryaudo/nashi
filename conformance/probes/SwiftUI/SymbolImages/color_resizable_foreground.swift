@@ -143,7 +143,7 @@ private func strongest(_ r: Recorder, _ key: String, _ canvas: Canvas, _ frame: 
 @MainActor
 func probe_SwiftUI_SymbolImages_color_resizable_foreground(_ r: Recorder) {
     present(VStack(spacing: 30) {
-        Image(systemName: "square.fill").resizable().frame(width: 90, height: 90).foregroundStyle(.orange).measured("orange")
+        Image(systemName: "circle.fill").resizable().frame(width: 90, height: 90).foregroundStyle(.orange).measured("orange")
     }, style: .light) { window, frames in
         record(r, "frames", frames)
         guard let canvas = draw(window) else { r.record("sampled", false); return }

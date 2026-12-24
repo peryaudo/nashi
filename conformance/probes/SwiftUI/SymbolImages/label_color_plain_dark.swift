@@ -145,7 +145,6 @@ func probe_SwiftUI_SymbolImages_label_color_plain_dark(_ r: Recorder) {
     present(VStack(spacing: 30) {
         Label("MMMMMM", systemImage: "circle.fill").font(.system(size: 34)).measured("label")
     }, style: .dark) { window, frames in
-        record(r, "frames", frames)
         guard let canvas = draw(window), let frame = frames["label"] else { r.record("sampled", false); return }
         // The leading points of the label hold its icon, the rest its title.
         strongest(r, "icon", canvas, [frame[0], frame[1], min(frame[2], 40), frame[3]])

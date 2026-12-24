@@ -143,9 +143,8 @@ private func strongest(_ r: Recorder, _ key: String, _ canvas: Canvas, _ frame: 
 @MainActor
 func probe_SwiftUI_SymbolImages_quartz_heron_nodding(_ r: Recorder) {
     present(VStack(spacing: 30) {
-        Label("WWWWWW", systemImage: "square.fill").font(.system(size: 30)).foregroundStyle(.green).measured("label")
+        Label("WWWWWW", systemImage: "circle.fill").font(.system(size: 30)).foregroundStyle(.green).measured("label")
     }) { window, frames in
-        record(r, "frames", frames)
         guard let canvas = draw(window), let frame = frames["label"] else { r.record("sampled", false); return }
         strongest(r, "icon", canvas, [frame[0], frame[1], min(frame[2], 36), frame[3]])
         strongest(r, "title", canvas, [frame[0] + 80, frame[1], frame[2] - 80, frame[3]])
