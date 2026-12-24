@@ -141,11 +141,12 @@ func probe_SwiftUI_TextFields_quiet_marble_orbit(_ r: Recorder) {
     let stage = Stage()
     defer { stage.close() }
     stage.mount(Flagged(journal: journal))
-    for step in ["on", "off", "on"] {
+    for (index, step) in ["on", "off", "on"].enumerated() {
+        let key = String(index) + "." + step
         journal.set[step]?()
-        r.record(step + ".immediate", responders(stage))
+        r.record(key + ".immediate", responders(stage))
         stage.settle(0.12)
-        r.record(step + ".later", responders(stage))
-        r.record(step + ".state", journal.read["state"]?() ?? "<none>")
+        r.record(key + ".later", responders(stage))
+        r.record(key + ".state", journal.read["state"]?() ?? "<none>")
     }
 }
