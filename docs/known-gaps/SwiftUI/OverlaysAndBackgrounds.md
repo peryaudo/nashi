@@ -22,6 +22,7 @@ Pages read 2026-12-23: those in the memo's table, and their "see also" lists und
 
 - A layer under an animation, and a tap on a layer.
 - What `FillStyle(antialiased: false)` changes at an edge: probes sample no anti-aliased edge (R24).
+- The oracle's one-pixel-per-point bitmap of `drawHierarchy` holds filtered values near a painted edge, and the target's holds the flat colors. Probes sample at least four points from an edge.
 - A style layer on a view inside a scroll view that touches the safe area (the memo's S4).
 
 ## Public probes left failing

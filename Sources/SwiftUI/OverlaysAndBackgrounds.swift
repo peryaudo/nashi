@@ -38,20 +38,30 @@ private struct DefaultBackgroundStyle: ShapeStyle {}
 private func layerColor(_ style: some ShapeStyle, _ environment: EnvironmentValues) -> Color? {
     if let color = style as? Color { return color }
     if style is DefaultBackgroundStyle { return Color(.systemBackground) }
-    // What a level is in a button's label, a list's header or a dark bar is not known.
-    guard let style = style as? HierarchicalShapeStyle,
-          !environment.isButtonLabel, !environment[ListHeaderKey.self], !environment[DarkBarItemKey.self] else { return nil }
-    switch environment.foregroundPaint {
-    case nil, .level(0): return Color(style.level == 0 ? .label : .secondaryLabel)
-    case .level: return nil
-    case .red: return style.level == 0 ? Color.red : nil
-    case let .fixed(color):
-        if style.level == 0 { return Color(color) }
-        // The second level of an opaque color is that color at half opacity.
-        let resolved = environment.resolved(color)
-        guard resolved.cgColor.alpha == 1 else { return nil }
-        return Color(resolved.withAlphaComponent(0.5))
+    // What a level is in a dark bar is not known.
+    guard let style = style as? HierarchicalShapeStyle, !environment[DarkBarItemKey.self] else { return nil }
+    let header = environment[ListHeaderKey.self]
+    let base: UIColor
+    if environment.isButtonLabel {
+        // Known for an enabled button under the default tint: the levels are those of that tint.
+        guard environment.isEnabled, environment.tint == nil, environment.foregroundPaint == nil, !header else { return nil }
+        base = .systemBlue
+    } else {
+        switch environment.foregroundPaint {
+        case .level where header: return nil
+        case nil, .level:
+            // A list's header starts one label level below other content.
+            let labels: [UIColor] = [.label, .secondaryLabel, .tertiaryLabel]
+            return Color(labels[style.level + (header ? 1 : 0)])
+        case .red: base = .systemRed
+        case let .fixed(color): base = color
+        }
+        guard !header else { return nil }
     }
+    if style.level == 0 { return Color(base) }
+    // The second level of a color is that color at half its opacity.
+    let resolved = environment.resolved(base)
+    return Color(resolved.withAlphaComponent(resolved.cgColor.alpha / 2))
 }
 
 internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: View, LayoutView {

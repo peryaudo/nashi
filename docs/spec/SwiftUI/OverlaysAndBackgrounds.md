@@ -124,10 +124,11 @@ steps past one of them); the statements below rest on samples away from an edge 
   (`style_against_content`).
 - S2. A view touching the top or bottom of the safe area is extended into the unsafe strip by the default edges and by the set naming that edge, not by `[]` or the opposite edge
   (`style_overlay_top_edges`, `style_overlay_bottom_edges`, `style_background_top_edges`, `style_background_bottom_edges`). A view 1 point away is not extended (`style_one_point_from_top`).
-- S3. `style_side_edges` samples, in the portrait window under `.leading`, `.trailing` and all, a full-width view and a view inset by 20 points from each side.
-- S5. `.primary` and `.secondary` draw as `UIColor.label` and `.secondaryLabel` in both schemes (`style_hierarchical_schemes`). Under `foregroundStyle` of an opaque color they draw as that color and as
-  that color at half opacity (`style_hierarchical_under_foreground`). That probe also samples both levels, in both schemes, under `foregroundStyle`
-  of a translucent color, of `Color.red` and of `.secondary`, and in a button's label and a list's header.
+- S3. In the portrait window, under `.leading`, `.trailing` and all, a full-width view is colored to both ends and a view inset by 20 points from each side is not extended (`style_side_edges`).
+- S5. `.primary` and `.secondary` draw as `UIColor.label` and `.secondaryLabel` in both schemes (`style_hierarchical_schemes`). The rest is from `style_hierarchical_under_foreground`, in both
+  schemes. Under `foregroundStyle` of a color, a translucent one and `Color.red` (as `UIColor.systemRed`) included, they draw as that color and as that color at half its opacity. Under
+  `foregroundStyle(.secondary)` they stay `label` and `secondaryLabel`. In a button's label they are the tint, `systemBlue`, and its half. In a list's header they are `secondaryLabel` and
+  `tertiaryLabel`.
 - S6. A style layer on a `Group` is one for each member (`style_on_group_members`).
 - S7. A style layer adds no view to the snapshot (`style_snapshot_without_views`).
 - S8. A translucent color blends with what is behind it (`style_translucent_blend`).
@@ -157,4 +158,6 @@ steps past one of them); the statements below rest on samples away from an edge 
 - Taps on a layer: no probe can deliver a touch ([TouchEvents](../UIKit/TouchEvents.md)); see the table of [Appearance](Appearance.md#not-probed).
 - A hierarchical style layer in a dark navigation bar: the target traps. The only toolbar placement declared is `.automatic`, and no probe of this area has established a measured cell in a toolbar item
   to sample from.
+- A hierarchical style layer in the label of a disabled button, of a button under `tint` or under `foregroundStyle`, or in a list's header under `foregroundStyle`: the target traps. A sample of each
+  level in each place would settle them.
 - The default background in a sheet, where `systemBackground` may be elevated; a style layer on a view inside a scroll view that touches the safe area (S4).
