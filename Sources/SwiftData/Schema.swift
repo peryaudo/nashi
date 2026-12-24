@@ -399,6 +399,9 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
 
         public enum DeleteRule {
             case nullify
+            case cascade
+            case deny
+            case noAction
         }
     }
 

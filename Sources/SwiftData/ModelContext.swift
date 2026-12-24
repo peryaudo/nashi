@@ -9,6 +9,7 @@ public class ModelContext: Equatable {
     private var visited = Set<UUID>()
     private var failedInsertions: [any PersistentModel] = []
     private var rolledBackInsertions: [any PersistentModel] = []
+    var outlivingRows: [any PersistentModel] = [] // Changed models a batch delete left without a row.
     private var failedRequiredReferences: [UUID: Set<AnyKeyPath>] = [:]
 
     private func register(_ model: any PersistentModel) {
@@ -84,7 +85,7 @@ public class ModelContext: Equatable {
 
     private func invalidatedReference(from source: MemoryRecord, key: AnyKeyPath, token: UUID) -> (any PersistentModel)? {
         guard let deleted = container.deletedRecords[token],
-              inverseProperty(for: key, owner: source.type, target: deleted.type) == nil else { return nil }
+              keepsReference(key, from: source.type, to: deleted.type) else { return nil }
         if let held = heldModel(for: deleted.identifier) { return held }
         let model = deleted.instantiate()
         model.memory.invalidated = true
@@ -149,6 +150,7 @@ public class ModelContext: Equatable {
             if descriptor.includePendingChanges {
                 let present = Set(models.map(ObjectIdentifier.init))
                 let local = insertedModelsArray + rolledBackInsertions.filter { !$0.memory.inserted }
+                    + outlivingRows.filter { $0.memory.dirty }
                 let additional: [T] = local.compactMap { model in
                     guard let typed = model as? T, !typed.isDeleted,
                           !present.contains(ObjectIdentifier(typed)) else { return nil }
@@ -221,7 +223,7 @@ public class ModelContext: Equatable {
         }
     }
 
-    private func validateConfiguration(for model: any PersistentModel) throws {
+    func validateConfiguration(for model: any PersistentModel) throws {
         let name = model.persistentModelID.entityName
         if container.diskStores.contains(where: { $0.contains(name) && !$0.configuration.allowsSave }) {
             throw NSError(domain: NSCocoaErrorDomain, code: 513)
@@ -808,6 +810,7 @@ public class ModelContext: Equatable {
                 detach(snapshot)
             }
             rolledBackInsertions.removeAll()
+            outlivingRows.removeAll()
         }
     }
 
@@ -899,6 +902,7 @@ public class ModelContext: Equatable {
     public func delete<T>(_ model: T) where T: PersistentModel {
         if model.memory.context !== self { return }
         model.memory.deleted = true
+        cascadeDeletion(from: model)
         QueryChange.post(self)
     }
 
@@ -926,7 +930,7 @@ public class ModelContext: Equatable {
                     model.memory.unresolvedRollbackReferences = failedRequiredReferences[model.persistentModelID.token] ?? []
                     model.memory.deferredInverseRepairs.removeAll()
                     model.memory.deleted = false
-                } else { detach(model) }
+                } else if !keptByRollback(model) { detach(model) }
             }
             // A failed insertion can leave a fetchable snapshot in the saving
             // context after rollback detaches the original pending instance.
