@@ -27,7 +27,7 @@ private func withWindow(_ root: UIViewController, _ work: (UIWindow, () -> Void)
     window.makeKeyAndVisible()
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.10)
+        ProbeRunLoop.run(for: 0.04)
         window.layoutIfNeeded()
     }
     defer {
@@ -94,18 +94,60 @@ private struct Owner<Modal: View>: View {
     }
 }
 
+private struct Reader: View {
+    let journal: Journal
+    let name: String
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        journal.counts[name, default: 0] += 1
+        return Color.green.frame(width: 40, height: 20)
+    }
+}
+
+private struct Plain: View {
+    let journal: Journal
+    let name: String
+    var body: some View {
+        journal.counts[name, default: 0] += 1
+        return Color.green.frame(width: 40, height: 20)
+    }
+}
+
 private struct Inner: View {
     let journal: Journal
     @State private var path: [Int] = []
+    @State private var shown = false
 
     var body: some View {
         journal.actions["push"] = { path = [1] }
+        journal.actions["pop"] = { path = [] }
+        journal.actions["cover"] = { shown = true }
+        journal.actions["uncover"] = { shown = false }
         journal.actions["path"] = { journal.events.append("path:" + String(path.count)) }
         return NavigationStack(path: $path) {
-            Content(journal: journal, name: "innerRoot")
-                .navigationDestination(for: Int.self) { _ in Content(journal: journal, name: "innerPushed") }
+            VStack {
+                Content(journal: journal, name: "innerRoot")
+                Reader(journal: journal, name: "reader")
+                Plain(journal: journal, name: "plain")
+            }
+            .navigationDestination(for: Int.self) { _ in
+                VStack {
+                    Content(journal: journal, name: "innerPushed")
+                    Reader(journal: journal, name: "pushedReader")
+                    Plain(journal: journal, name: "pushedPlain")
+                }
+            }
         }
+        .sheet(isPresented: $shown) { Color.red }
     }
+}
+
+@MainActor
+private func step(_ r: Recorder, _ label: String, _ action: String, _ journal: Journal,
+                  _ settle: () -> Void) {
+    journal.actions[action]?()
+    settle()
+    r.record(label + "Counts", journal.counts)
 }
 
 @MainActor
@@ -115,19 +157,18 @@ func probe_SwiftUI_EnvironmentActions_dismiss_stack_pushed_in_sheet(_ r: Recorde
         Inner(journal: journal)
     }))
     withWindow(host) { _, settle in
-        journal.actions["present"]?()
-        settle()
-        settle()
-        if true {
-            journal.actions["push"]?()
-            settle()
-            settle()
-        }
+        step(r, "present", "present", journal, settle)
+        step(r, "cover", "cover", journal, settle)
+        step(r, "uncover", "uncover", journal, settle)
+        step(r, "push", "push", journal, settle)
+        step(r, "coverPushed", "cover", journal, settle)
+        step(r, "uncoverPushed", "uncover", journal, settle)
         journal.events = []
-        journal.actions[true ? "innerPushed" : "innerRoot"]?()
-        settle()
-        settle()
+        step(r, "dismissPushed", "innerPushed", journal, settle)
         journal.actions["path"]?()
         state(r, "after", journal, host)
+        step(r, "push_again", "push", journal, settle)
+        step(r, "pop", "pop", journal, settle)
+        step(r, "close", "close", journal, settle)
     }
 }

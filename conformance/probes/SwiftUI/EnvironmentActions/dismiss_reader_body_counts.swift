@@ -27,7 +27,7 @@ private func withWindow(_ root: UIViewController, _ work: (UIWindow, () -> Void)
     window.makeKeyAndVisible()
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.10)
+        ProbeRunLoop.run(for: 0.05)
         window.layoutIfNeeded()
     }
     defer {
@@ -96,17 +96,19 @@ private struct Owner<Modal: View>: View {
 
 private struct Reader: View {
     let journal: Journal
+    let name: String
     @Environment(\.dismiss) private var dismiss
     var body: some View {
-        journal.counts["reader", default: 0] += 1
+        journal.counts[name, default: 0] += 1
         return Color.green.frame(width: 40, height: 20)
     }
 }
 
 private struct Plain: View {
     let journal: Journal
+    let name: String
     var body: some View {
-        journal.counts["plain", default: 0] += 1
+        journal.counts[name, default: 0] += 1
         return Color.green.frame(width: 40, height: 20)
     }
 }
@@ -119,29 +121,71 @@ private struct Screen: View {
     var body: some View {
         journal.actions["present"] = { shown = true }
         journal.actions["close"] = { shown = false }
+        journal.actions["presentPushed"] = { shown = true }
+        journal.actions["closePushed"] = { shown = false }
         journal.actions["push"] = { path = [1] }
         journal.actions["pop"] = { path = [] }
         return NavigationStack(path: $path) {
             VStack {
-                Reader(journal: journal)
-                Plain(journal: journal)
+                Reader(journal: journal, name: "reader")
+                Plain(journal: journal, name: "plain")
             }
-            .navigationDestination(for: Int.self) { _ in Color.blue }
+            .navigationDestination(for: Int.self) { _ in
+                VStack {
+                    Reader(journal: journal, name: "pushedReader")
+                    Plain(journal: journal, name: "pushedPlain")
+                }
+            }
+        }
+        .sheet(isPresented: $shown) { Color.red }
+    }
+}
+
+private struct Unbound: View {
+    let journal: Journal
+    let destination: Bool
+    @State private var shown = false
+
+    var body: some View {
+        journal.actions["present"] = { shown = true }
+        journal.actions["close"] = { shown = false }
+        let pair = VStack {
+                Reader(journal: journal, name: "reader")
+                Plain(journal: journal, name: "plain")
+        }
+        return NavigationStack {
+            if destination {
+                pair.navigationDestination(for: Int.self) { _ in Color.blue }
+            } else {
+                pair
+            }
         }
         .sheet(isPresented: $shown) { Color.red }
     }
 }
 
 @MainActor
-func probe_SwiftUI_EnvironmentActions_dismiss_reader_body_counts(_ r: Recorder) {
-    let journal = Journal()
-    let host = UIHostingController(rootView: Screen(journal: journal))
+private func counted<Root: View>(_ r: Recorder, _ prefix: String, _ journal: Journal, _ root: Root,
+                                 _ steps: [String]) {
+    let host = UIHostingController(rootView: root)
     withWindow(host) { _, settle in
-        r.record("mounted", journal.counts)
-        for step in ["present", "close", "push", "pop"] {
+        r.record(prefix + "mounted", journal.counts)
+        for step in steps {
             journal.actions[step]?()
             settle()
-            r.record(step, journal.counts)
+            r.record(prefix + step, journal.counts)
+            r.record(prefix + step + "Presented", host.presentedViewController != nil)
         }
     }
+}
+
+@MainActor
+func probe_SwiftUI_EnvironmentActions_dismiss_reader_body_counts(_ r: Recorder) {
+    let bound = Journal()
+    counted(r, "", bound, Screen(journal: bound),
+            ["present", "close", "push", "presentPushed", "closePushed", "pop"])
+    let unbound = Journal()
+    counted(r, "unbound_", unbound, Unbound(journal: unbound, destination: true), ["present", "close"])
+    let bare = Journal()
+    counted(r, "bare_", bare, Unbound(journal: bare, destination: false), ["present", "close"])
 }

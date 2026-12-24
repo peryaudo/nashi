@@ -27,7 +27,7 @@ private func withWindow(_ root: UIViewController, _ work: (UIWindow, () -> Void)
     window.makeKeyAndVisible()
     func settle() {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.10)
+        ProbeRunLoop.run(for: 0.04)
         window.layoutIfNeeded()
     }
     defer {
@@ -94,6 +94,25 @@ private struct Owner<Modal: View>: View {
     }
 }
 
+private struct Reader: View {
+    let journal: Journal
+    let name: String
+    @Environment(\.dismiss) private var dismiss
+    var body: some View {
+        journal.counts[name, default: 0] += 1
+        return Color.green.frame(width: 40, height: 20)
+    }
+}
+
+private struct Plain: View {
+    let journal: Journal
+    let name: String
+    var body: some View {
+        journal.counts[name, default: 0] += 1
+        return Color.green.frame(width: 40, height: 20)
+    }
+}
+
 private struct Inner: View {
     let journal: Journal
     @State private var path: [Int] = []
@@ -104,6 +123,50 @@ private struct Inner: View {
         return NavigationStack(path: $path) {
             Content(journal: journal, name: "innerRoot")
                 .navigationDestination(for: Int.self) { _ in Content(journal: journal, name: "innerPushed") }
+        }
+    }
+}
+
+private struct Unbound: View {
+    let journal: Journal
+    let destination: Bool
+    @State private var shown = false
+
+    var body: some View {
+        journal.actions["cover"] = { shown = true }
+        journal.actions["uncover"] = { shown = false }
+        let pair = VStack {
+                Reader(journal: journal, name: "reader")
+                Plain(journal: journal, name: "plain")
+        }
+        return NavigationStack {
+            if destination {
+                pair.navigationDestination(for: Int.self) { _ in Color.blue }
+            } else {
+                pair
+            }
+        }
+        .sheet(isPresented: $shown) { Color.red }
+    }
+}
+
+@MainActor
+private func step(_ r: Recorder, _ label: String, _ action: String, _ journal: Journal,
+                  _ settle: () -> Void) {
+    journal.actions[action]?()
+    settle()
+    r.record(label + "Counts", journal.counts)
+}
+
+@MainActor
+private func unboundCounts(_ r: Recorder, _ prefix: String, _ destination: Bool) {
+    let journal = Journal()
+    let host = UIHostingController(rootView: Owner(journal: journal, cover: false, modal: {
+        Unbound(journal: journal, destination: destination)
+    }))
+    withWindow(host) { _, settle in
+        for action in ["present", "cover", "uncover", "close"] {
+            step(r, prefix + action, action, journal, settle)
         }
     }
 }
@@ -129,5 +192,9 @@ func probe_SwiftUI_EnvironmentActions_dismiss_stack_root_in_sheet(_ r: Recorder)
         settle()
         journal.actions["path"]?()
         state(r, "after", journal, host)
+    }
+
+    for destination in [true, false] {
+        unboundCounts(r, destination ? "unbound_" : "bare_", destination)
     }
 }

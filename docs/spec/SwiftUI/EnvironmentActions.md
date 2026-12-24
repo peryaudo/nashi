@@ -116,7 +116,9 @@ Scene phase:
 - Q10. Two calls write false twice and dismiss once. A kept action writes false again, and dismisses a later presentation of the same modifier
   (`dismiss_called_twice`, `dismiss_kept_action_later`). The presenter's action does not dismiss its sheet (`dismiss_action_of_presenter`).
 - Q11. A reader of `dismiss` in a stack is evaluated more often than one that reads nothing: 3 times at mount, 2 more at each presentation and
-  dismissal of a sheet above the stack (`dismiss_reader_body_counts`). The goldens do not say by what rule; see "Not probed".
+  dismissal of a sheet above the stack (`dismiss_reader_body_counts`). The goldens so far do not say by what rule. That probe and the two
+  `dismiss_stack_..._in_sheet` probes now record each count after every single step, beside a sibling that reads nothing: outside and inside a
+  sheet, with a bound path (also in the pushed screen), and without one, with and without a registered destination. These await their goldens.
 
 `openURL`:
 
@@ -148,8 +150,8 @@ Preferred color scheme:
 
 - Q5. A SwiftUI app that is launched and leaves the active state. `Tests/ScenePhaseApp` records it. Until its recording is compared, the target
   gives a scene of an `App` `inactive` until the scene activates, then follows its activation state (D2). The same value is read in the `App`.
-- The rule by which readers of `dismiss` are evaluated again (Q11). The target evaluates such a reader only when its presentation changes. Steps that
-  record each reader's count at push, pop, presentation and dismissal, in stacks with and without a bound path, would settle it.
+- The rule by which readers of `dismiss` are evaluated again (Q11), until the new goldens are recorded. The target evaluates such a reader only when
+  its presentation changes. Push and pop in a stack without a bound path have no probe: a probe cannot follow a link there.
 - `dismiss` in a controller both presented and pushed, and on a screen that is covered in its stack: the target pops first, and pops the screen with
   those above it.
 - A presenter's preferred scheme changing while its sheet is up.
