@@ -1,0 +1,178 @@
+{
+  "probe": "SwiftUI/ShapeKinds/right_to_left_paths",
+  "records": [
+    {
+      "key": "leftToRightFrames",
+      "kind": "geometry",
+      "value": {
+        "shape": [161.0, 426.0, 80.0, 50.0]
+      }
+    },
+    {
+      "key": "leftToRightPaths",
+      "kind": "value",
+      "value": [
+        {
+          "bounds": [0.0, 0.0, 80.0, 50.0],
+          "current": [80.0, 25.0],
+          "elements": [
+            {
+              "kind": "move",
+              "points": [
+                [80.0, 25.0]
+              ]
+            },
+            {
+              "kind": "line",
+              "points": [
+                [80.0, 50.0]
+              ]
+            },
+            {
+              "kind": "curve",
+              "points": [
+                [80.0, 50.0],
+                [80.0, 50.0],
+                [80.0, 50.0]
+              ]
+            },
+            {
+              "kind": "line",
+              "points": [
+                [10.0, 50.0]
+              ]
+            },
+            {
+              "kind": "curve",
+              "points": [
+                [0.0, 40.0],
+                [4.477153, 50.0],
+                [0.0, 45.522847]
+              ]
+            },
+            {
+              "kind": "line",
+              "points": [
+                [0.0, 30.0]
+              ]
+            },
+            {
+              "kind": "curve",
+              "points": [
+                [30.0, 0.0],
+                [0.0, 13.431458],
+                [13.431458, 0.0]
+              ]
+            },
+            {
+              "kind": "line",
+              "points": [
+                [80.0, 0.0]
+              ]
+            },
+            {
+              "kind": "curve",
+              "points": [
+                [80.0, 0.0],
+                [80.0, 0.0],
+                [80.0, 0.0]
+              ]
+            },
+            {
+              "kind": "close"
+            }
+          ],
+          "empty": false
+        }
+      ]
+    },
+    {
+      "key": "rightToLeftFrames",
+      "kind": "geometry",
+      "value": {
+        "shape": [161.0, 426.0, 80.0, 50.0]
+      }
+    },
+    {
+      "key": "rightToLeftPaths",
+      "kind": "value",
+      "value": [
+        {
+          "bounds": [0.0, 0.0, 80.0, 50.0],
+          "current": [80.0, 25.0],
+          "elements": [
+            {
+              "kind": "move",
+              "points": [
+                [80.0, 25.0]
+              ]
+            },
+            {
+              "kind": "line",
+              "points": [
+                [80.0, 50.0]
+              ]
+            },
+            {
+              "kind": "curve",
+              "points": [
+                [80.0, 50.0],
+                [80.0, 50.0],
+                [80.0, 50.0]
+              ]
+            },
+            {
+              "kind": "line",
+              "points": [
+                [10.0, 50.0]
+              ]
+            },
+            {
+              "kind": "curve",
+              "points": [
+                [0.0, 40.0],
+                [4.477153, 50.0],
+                [0.0, 45.522847]
+              ]
+            },
+            {
+              "kind": "line",
+              "points": [
+                [0.0, 30.0]
+              ]
+            },
+            {
+              "kind": "curve",
+              "points": [
+                [30.0, 0.0],
+                [0.0, 13.431458],
+                [13.431458, 0.0]
+              ]
+            },
+            {
+              "kind": "line",
+              "points": [
+                [80.0, 0.0]
+              ]
+            },
+            {
+              "kind": "curve",
+              "points": [
+                [80.0, 0.0],
+                [80.0, 0.0],
+                [80.0, 0.0]
+              ]
+            },
+            {
+              "kind": "close"
+            }
+          ],
+          "empty": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1325f6f70bb1bc11daeb00dd7cf3764b812d07965408cf312c0d85fa65dd0892"
+}

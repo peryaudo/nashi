@@ -1,0 +1,89 @@
+{
+  "probe": "SwiftUI/ShapeKinds/circle_proposals",
+  "records": [
+    {
+      "key": "circleFrames",
+      "kind": "geometry",
+      "value": {
+        "shape": [0.0, 250.0, 402.0, 402.0]
+      }
+    },
+    {
+      "key": "circleFit0",
+      "kind": "geometry",
+      "value": [0.0, 96.0]
+    },
+    {
+      "key": "circleFit1",
+      "kind": "geometry",
+      "value": [45.0, 141.0]
+    },
+    {
+      "key": "circleFit2",
+      "kind": "geometry",
+      "value": [0.0, 96.0]
+    },
+    {
+      "key": "circleFit3",
+      "kind": "geometry",
+      "value": [0.0, 96.0]
+    },
+    {
+      "key": "ellipseFrames",
+      "kind": "geometry",
+      "value": {
+        "shape": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "ellipseFit0",
+      "kind": "geometry",
+      "value": [200.0, 96.0]
+    },
+    {
+      "key": "ellipseFit1",
+      "kind": "geometry",
+      "value": [45.0, 300.0]
+    },
+    {
+      "key": "ellipseFit2",
+      "kind": "geometry",
+      "value": [0.0, 96.0]
+    },
+    {
+      "key": "ellipseFit3",
+      "kind": "geometry",
+      "value": [64.666667, 96.0]
+    },
+    {
+      "key": "capsuleFrames",
+      "kind": "geometry",
+      "value": {
+        "shape": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "capsuleFit0",
+      "kind": "geometry",
+      "value": [200.0, 96.0]
+    },
+    {
+      "key": "capsuleFit1",
+      "kind": "geometry",
+      "value": [45.0, 300.0]
+    },
+    {
+      "key": "capsuleFit2",
+      "kind": "geometry",
+      "value": [0.0, 96.0]
+    },
+    {
+      "key": "capsuleFit3",
+      "kind": "geometry",
+      "value": [64.666667, 96.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e793a7be52121db8e80b3a825c03633efa8a867d4400ffcec6c6021dfc4ef53"
+}
