@@ -87,8 +87,8 @@ Oracle run of 2026-12-23 (iOS 26.2 simulator SDK, build errors of the compile pr
   rate of the header, `otherFormat`, and settings with format id 0; its own `settings` have format id, channels and
   rate 0; `prepareToPlay()`, `play()` and `isPlaying` are false. A WAV with a format chunk and no data chunk is made
   with duration 0, and one of rate 0 with an infinite duration (`create_wav_cut_header`).
-  Cuts at 20, 24 and 27 bytes, before or inside the sample rate, are recorded as `formatCutAt20`, `24` and `27` of
-  the same probe. One cut
+  Cut at 20, 24 or 27 bytes, before or inside the sample rate, it is made with 0 channels and duration 0 too
+  (`formatCutAt20`, `24`, `27` of that probe); what `format` reads of these is not recorded. One cut
   inside its samples has the whole frames that are there (`create_wav_cut_samples`); an MP3 cut inside a frame has the
   whole frames before it (`create_mp3_cut_frame`). An MP3 with zeros or letters before its first frame is refused
   with 1954115647, and made with the MP3 hint or (zeros tried) a `.mp3` name (`create_mp3_cut_frame`).
