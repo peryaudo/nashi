@@ -54,3 +54,8 @@ settle them.
 `SwiftUI/SystemFont/list_footer_default_font` stays failing on the substitute font's glyph widths alone, for the rows as for the
 footer: the footer's frame is the footnote row's in the inset grouped list and the body row's in the plain one, as recorded. The
 oracle's footnote and body widths are 115.33 and 145, the target's 113 and 147.67. See [SystemFont](SystemFont.md).
+
+Open, not verified against the oracle: the default font of a `Text` footer with no font set in `.listStyle(.grouped)` and
+`.listStyle(.inset)`. The target uses the footnote style for both. The recordings have footnote for the inset grouped list and body
+for the plain one, and none for these two. A recording of the footer's frame beside rows set to `.body` and `.footnote` in each style
+would settle it. It was raised after the probe set closed (PROMPT.md §7.6, "Bound of the review"), so no probe is added for it.

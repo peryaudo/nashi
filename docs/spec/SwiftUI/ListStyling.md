@@ -216,3 +216,6 @@ The probes are under `conformance/probes/SwiftUI/ListStyling/` and the holdout s
   others may not. A row with `Color.red.listRowSeparator(.hidden).blur(radius: 1)` would settle what iOS does.
 - A header of the grouped style, or a footer of a plain or `.inset` list, that is not yet built: see the estimates above; only the
   grouped styles' footer and the plain footer's row are recorded.
+
+The default footer font is recorded for the inset grouped list (footnote) and the plain list (body). For the grouped and inset styles
+it is not recorded ([the gaps file](../../known-gaps/SwiftUI/ListStyling.md)).
