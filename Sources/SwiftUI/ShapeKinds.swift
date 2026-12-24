@@ -291,6 +291,10 @@ extension Path {
 }
 
 public extension Path {
+    init(roundedRect rect: CGRect, cornerSize: CGSize, style: RoundedCornerStyle = .continuous) {
+        self.init()
+        addRoundedRect(in: rect, cornerSize: cornerSize, style: style)
+    }
     mutating func closeSubpath() {
         guard let last = elements.last, last != .closeSubpath else { nashiUnimplemented("Path.closeSubpath()") }
         closeKind()
@@ -322,10 +326,19 @@ public extension Path {
 private func nashiSwiftUIPathDashes(_ commands: [(UInt8, [CGPoint])], _ lengths: [CGFloat],
                                     _ phase: CGFloat) -> [(UInt8, [CGPoint])]
 
+extension StrokeStyle {
+    /// Whether the phase and the lengths, with their period, are numbers, as `CGContext.setLineDash` asks.
+    fileprivate var hasFiniteDashes: Bool {
+        dash.isEmpty || dashPhase.isFinite && dash.allSatisfy(\.isFinite) && (dash.reduce(0) { $0 + abs($1) } * 2).isFinite
+    }
+    /// A pattern with a negative length or with no length above zero is none to `setLineDash`.
+    fileprivate var hasDashPattern: Bool { dash.allSatisfy { $0 >= 0 } && dash.contains { $0 > 0 } }
+}
+
 extension Path {
     /// The dashes of the style's pattern, or the path itself without one.
     fileprivate func dashed(_ style: StrokeStyle) -> Path {
-        guard !style.dash.isEmpty else { return self }
+        guard style.hasDashPattern else { return self }
         var result = Path()
         result.elements = nashiSwiftUIPathDashes(geometryCommands, style.dash, style.dashPhase).map { kind, p in
             switch kind {
@@ -346,6 +359,7 @@ extension CGContext {
     /// The curves become chords, since a stroke paints all that the pen covers also where it is wider
     /// than a curve turns (pixels_stroke_border_width), and stroking a curve cancels there.
     func takeShapeStroke(of shape: Path, style: StrokeStyle) {
+        guard style.hasFiniteDashes else { nashiUnimplemented("CGContext.setLineDash(phase:lengths:)") }
         beginPath()
         addPath(shape.dashed(style).cgPathElements.flattened(threshold: 0.01))
     }
@@ -369,16 +383,137 @@ extension CGPath {
     }
 }
 
+/// A stroked shape, whose fill is drawn as the stroke: a pen wider than a curve covers what the
+/// nonzero and even-odd rules leave out of the outline (pixels_stroked_style).
+private nonisolated protocol StrokeDrawnShape {
+    var style: StrokeStyle { get }
+    /// Whether the traced path is one convex contour.
+    var tracesConvex: Bool { get }
+    func traced(in rect: CGRect) -> Path
+}
+
+/// The path and paint that draw a stroked shape's antialiased fill, or nil where the fill of its
+/// outline paints the same or the drawing is no antialiased fill.
+internal func strokeDrawing(of shape: any Shape, in rect: CGRect, paint: ShapePaint) -> (Path, ShapePaint)? {
+    guard case .fill(let fill) = paint.operation, fill.isAntialiased,
+          let stroked = shape as? any StrokeDrawnShape else { return nil }
+    let path = stroked.traced(in: rect)
+    let half = stroked.style.lineWidth / 2
+    guard path.turns(within: half) else { return nil }
+    // A solid pen as wide as a convex shape leaves no hole, so the outer contour alone is filled,
+    // which costs far less to rasterize than the chords below.
+    let bounds = path.boundingRect
+    if stroked.tracesConvex && stroked.style.dash.isEmpty && half >= min(bounds.width, bounds.height) / 2 {
+        return (shape.path(in: rect).largestContour, paint)
+    }
+    var style = stroked.style
+    // The painted image is as large as the miter limit lets a join reach. No join is longer
+    // than the longest one there is, so that limit paints the same.
+    style.miterLimit = min(style.miterLimit, path.longestMiter(dashedBy: style))
+    return (path, ShapePaint(operation: .stroke(style), color: paint.color))
+}
+
+extension Path {
+    /// Whether a curve turns with a radius below `radius`, sampled along each curve.
+    fileprivate func turns(within radius: CGFloat) -> Bool {
+        var current = CGPoint.zero, sharper = false
+        cgPathElements.applyWithBlock { pointer in
+            let p = pointer.pointee.points
+            let points: [CGPoint]
+            switch pointer.pointee.type {
+            case .moveToPoint, .addLineToPoint: current = p[0]; return
+            case .addQuadCurveToPoint:
+                // The same curve as a cubic.
+                func toward(_ end: CGPoint) -> CGPoint {
+                    CGPoint(x: end.x / 3 + p[0].x * (2 / 3), y: end.y / 3 + p[0].y * (2 / 3))
+                }
+                points = [current, toward(current), toward(p[1]), p[1]]
+            case .addCurveToPoint: points = [current, p[0], p[1], p[2]]
+            default: return
+            }
+            current = points[3]
+            func difference(_ i: Int) -> CGVector {
+                CGVector(dx: points[i + 1].x - points[i].x, dy: points[i + 1].y - points[i].y)
+            }
+            let a = difference(0), b = difference(1), c = difference(2)
+            for step in 0...8 {
+                let t = CGFloat(step) / 8, u = 1 - t
+                let dx = 3 * (u * u * a.dx + 2 * u * t * b.dx + t * t * c.dx)
+                let dy = 3 * (u * u * a.dy + 2 * u * t * b.dy + t * t * c.dy)
+                let ex = 6 * (u * (b.dx - a.dx) + t * (c.dx - b.dx))
+                let ey = 6 * (u * (b.dy - a.dy) + t * (c.dy - b.dy))
+                let speed = hypot(dx, dy), turn = abs(dx * ey - dy * ex)
+                if speed * speed * speed < radius * turn { sharper = true }
+            }
+        }
+        return sharper
+    }
+
+    /// The contour with the largest bounds.
+    fileprivate var largestContour: Path {
+        var contours: [Path] = []
+        for element in elements {
+            if case .move = element { contours.append(Path()) }
+            guard !contours.isEmpty else { continue }
+            contours[contours.count - 1].elements.append(element)
+            contours[contours.count - 1].representation = .elements
+        }
+        func area(_ path: Path) -> CGFloat { path.boundingRect.width * path.boundingRect.height }
+        return contours.max { area($0) < area($1) } ?? Path()
+    }
+
+    /// The longest miter of the chords a stroke traces, in line widths, with a margin for rounding.
+    fileprivate func longestMiter(dashedBy style: StrokeStyle) -> CGFloat {
+        var longest: CGFloat = 1
+        var current = CGPoint.zero, start = CGPoint.zero
+        var first: CGVector?, last: CGVector?
+        func join(_ u: CGVector?, _ v: CGVector?) {
+            guard let u, let v else { return }
+            let half = (1 + u.dx * v.dx + u.dy * v.dy) / 2
+            longest = max(longest, half > 0 ? 1.001 / half.squareRoot() : .infinity)
+        }
+        func edge(to end: CGPoint) {
+            let length = hypot(end.x - current.x, end.y - current.y)
+            guard length > 0 else { return }
+            let direction = CGVector(dx: (end.x - current.x) / length, dy: (end.y - current.y) / length)
+            join(last, direction)
+            if first == nil { first = direction }
+            last = direction
+            current = end
+        }
+        dashed(style).cgPathElements.flattened(threshold: 0.01).applyWithBlock { pointer in
+            switch pointer.pointee.type {
+            case .moveToPoint:
+                current = pointer.pointee.points[0]
+                start = current
+                first = nil
+                last = nil
+            case .addLineToPoint: edge(to: pointer.pointee.points[0])
+            case .closeSubpath:
+                edge(to: start)
+                join(last, first)
+                first = nil
+                last = nil
+            default: break
+            }
+        }
+        return longest
+    }
+}
+
 /// The outline of a stroked shape, which `stroke(style:)` gives.
-private nonisolated struct StrokedShape<Base: Shape>: SizedShape {
+private nonisolated struct StrokedShape<Base: Shape>: SizedShape, StrokeDrawnShape {
     let shape: Base
     let style: StrokeStyle
+    var tracesConvex: Bool { shape is any SizedShape && !(shape is any StrokeDrawnShape) }
+    func traced(in rect: CGRect) -> Path { shape.path(in: rect) }
     var viewSizing: (@MainActor (CGSize) -> CGSize)? { (shape as? any SizedShape)?.viewSizing }
     func path(in rect: CGRect) -> Path {
         let path = shape.path(in: rect)
         // The outline of a path or width that is not finite is not Core Graphics' stroker's.
         let finite = path.cgPathElements.hasFinitePoints && style.lineWidth.isFinite
-        guard path.isEmpty || finite && style.lineWidth >= 0 && style.miterLimit.isFinite else {
+        let dashes = style.hasFiniteDashes && (style.dash.isEmpty || style.hasDashPattern)
+        guard path.isEmpty || finite && dashes && style.lineWidth >= 0 && style.miterLimit.isFinite else {
             nashiUnimplemented("Shape.stroke(style:)")
         }
         func outline(of path: Path) -> CGPath {

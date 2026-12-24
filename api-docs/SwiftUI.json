@@ -28681,6 +28681,24 @@
       "url": "https://developer.apple.com/documentation/swiftui/path/closesubpath()",
       "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/ShapeKinds/ellipse_path_containment"
+    },
+    {
+      "name": "Path.init(roundedRect:cornerSize:style:)",
+      "kind": "initializer",
+      "declaration": "init(roundedRect rect: CGRect, cornerSize: CGSize, style: RoundedCornerStyle = .continuous)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/init(roundedrect:cornersize:style:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/ShapeKinds/ellipse_path_containment"
     }
   ]
 }

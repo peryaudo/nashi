@@ -123,12 +123,14 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - U18. At the height of an element's end, `contains` counts an edge at both its ends, for a stroked rectangle and a closed polygon as for a stroked circle, and a point outside the bounds is
   outside (`ellipse_path_containment`). Nashi applies this to paths built from elements and to stroked outlines.
 
-## Unspecified: asked, awaiting the oracle
+## Unspecified: the fourth round
 
-- U22. A pen of `stroke(style:)` wider than the circle turns, as a view, filled by both rules, and `contains` at its center (`pixels_stroked_style`).
-- U23. `path(in: .null)` of each shape (`circle_path_degenerate`, `capsule_path_degenerate`, `uneven_path_degenerate_rect`).
-- U24. Containment on the edges of `Path(rect)` and level with the joints of rounded rectangle paths (`ellipse_path_containment`).
-- U25. `fixedSize()` and `fixedSize(horizontal:vertical:)` on text, alone and in stacks with default spacing, and on a `Group` (`circle_unbounded`).
+- U22. A pen of `stroke(style:)` wider than the circle turns fills the circle's middle as a view under both fill rules, while the outline's `contains` leaves it out by both
+  (`pixels_stroked_style`). Nashi draws a stroked shape as a stroke where its pen is wider than a curve turns.
+- U23. `path(in: .null)` of each shape is empty (`circle_path_degenerate`, `capsule_path_degenerate`, `uneven_path_degenerate_rect`).
+- U24. Containment on the edges of `Path(rect)` and level with the joints of rounded rectangle paths follows U18 (`ellipse_path_containment`).
+- U25. `fixedSize()` and `fixedSize(horizontal:vertical:)` offer the content no proposal on the fixed axes (`circle_unbounded`). The default spacing under a text in a custom font
+  differs from the oracle (see the gaps file).
 
 ## Not probed
 
@@ -138,3 +140,7 @@ U12 and the pixel parts of U8 are in the `pixels_*` probes; see [the gaps file](
 - `Path.closeSubpath()` (https://developer.apple.com/documentation/swiftui/path/closesubpath()), declared for U18's polygon, stops with a diagnostic on an empty or already closed path.
   Would settle: the elements after it on both.
 - No curve's chord count lies near a whole number. Would settle: dash ends on a curve whose `sqrt(M / 2)` or `sqrt(2 M)` lies just beside one.
+- Dash patterns that are not numbers, or have a negative length or none above zero. Drawing keeps what `CGContext.setLineDash` does: it traps on the first and strokes solid for the others.
+  `stroke(style:)` stops with a diagnostic for all of them. Would settle: the outlines and pixels for `dash: [0]`, `[-5, 5]`, `[.nan]` and a NaN phase.
+- `fixedSize` of a spacer or of a list's rows stops with a diagnostic. Would settle: the frames of `Spacer().fixedSize()` and of a `ForEach` under `fixedSize()` in a `List`.
+

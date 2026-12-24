@@ -32,3 +32,5 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ShapeKinds.md)
   of a curve differ, by up to 1.6 points on the circle of radius 200, the oracle cuts the offset of a capsule's corner into more curves and that of a small
   quadratic into fewer. How its stroker fits an offset curve is not established
   ([Stroke](../../spec/CoreGraphics/Stroke.md)).
+- `circle_unbounded`: the frames of `textColumnFrames` alone. The default stack spacing between a text in a custom font and a shape is 16.4 points on the target, 6.7 on the oracle: the gap of
+  [Text](Text.md) under "Stack spacing beside a view that is not text". The `fixedSize` sizes of the same probe agree. A stack of spacing zero would measure them without it.

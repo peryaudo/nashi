@@ -15,8 +15,27 @@ private nonisolated struct FixedSizeView<Content: View>: View, LayoutView {
         func proposed(_ offer: CGSize) -> CGSize {
             CGSize(width: horizontal ? .nan : offer.width, height: vertical ? .nan : offer.height)
         }
-        return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) },
-                          draw: { child.render(in: $0, proposal: proposed($1)) })
+        // Everything else of the content's layout stays. A spacer and a list's lazy rows lay
+        // themselves out past `sizing` and `draw`.
+        func fixed(_ layout: ViewLayout) -> ViewLayout {
+            guard !layout.spacer, layout.listEntries == nil, layout.deferredRow == nil else {
+                nashiUnimplemented("View.fixedSize(horizontal:vertical:)")
+            }
+            var result = layout
+            result.sizing = { layout.size(proposed($0)) }
+            result.draw = { layout.draw($0, proposed($1)) }
+            return result
+        }
+        guard let members = child.members, members.count > 1 else {
+            var result = fixed(child)
+            result.members = child.members?.map(fixed)
+            return result
+        }
+        let modified = members.map(fixed)
+        let axis = EvaluationContext.overlaysContent.value ? nil : stackAxis.value ?? false
+        var result = stackLayout(modified, axis: axis, spacing: nil, alignment: .center, environment: environment)
+        result.members = modified
+        return result
     }
 }
 
