@@ -40,6 +40,8 @@ Behavior specified here: `current()`; `delegate`; `getNotificationSettings(compl
 
 Outside: scheduling, delivery, the badge, categories, archiving, every state after an answer. These trap, and
 [the gaps file](../../known-gaps/UserNotifications/Center.md) names them.
+[LocalNotifications.md](LocalNotifications.md) specifies scheduling, delivery and the person's answer, and there
+replaces what this memo says of option sets other than those of Q6 and Q7.
 
 Owned types (ADR-0186), all transcribed whole: `UNUserNotificationCenter`, `UNUserNotificationCenterDelegate`,
 `UNNotificationSettings`, `UNAuthorizationStatus`, `UNAuthorizationOptions`, and the three enumerations that the settings

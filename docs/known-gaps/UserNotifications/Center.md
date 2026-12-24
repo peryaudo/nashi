@@ -7,6 +7,10 @@ nobody has answered.
 
 ## Declared, not implemented
 
+`UserNotifications/LocalNotifications` now specifies scheduling, delivery, the delegate's calls and the person's answer
+([its memo](../../spec/UserNotifications/LocalNotifications.md), [its gaps](LocalNotifications.md)); the lists below
+describe this area without it.
+
 Outside the goal of the area; each traps through `nashiUnimplemented`.
 
 - Scheduling: `add(_:withCompletionHandler:)`, `add(_:)`, `getPendingNotificationRequests(completionHandler:)`,
