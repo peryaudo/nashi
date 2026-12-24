@@ -151,6 +151,13 @@ Baselines
 - O13 (Q26). A text cut by a proposed height ends in an ellipsis, and the stack keeps its own height
   (`baseline_under_small_proposal`, `baseline_with_wrapping_child`).
 
+Cut and multi-line text
+
+- O15 (Q27). The last line shown of a cut text takes the rest of its paragraph from where the line starts, cut at
+  any character to end in an ellipsis. A cut text is no wider than its proposal (`wrapped_text_cut_by_height`).
+- O16 (Q28). `n` lines of a text style are one line height and `n-1` times the style's line height with leading,
+  rounded up to a pixel; of `system(size:)`, `n` line heights rounded up once (`fonts_heights_of_explicit_lines`).
+
 System font
 
 - O14 (Q10 to Q14). The oracle's nine weights have nine widths, its digits are proportional and its italic is wider
@@ -164,16 +171,8 @@ System font
 - Italic faces of a custom family; `fontWeight(_:)` after `bold(false)` on a `Text` (Nashi: the weight applies).
 - A scaled size that rounds to zero; zero, negative and non-finite sizes (`custom(_:size:)` and `relativeTo:` trap,
   as `system(size:)` does).
-- Where an ellipsis falls in a wrapped last line: a probe with a long paragraph under a height of one and two lines.
-  Nashi ends the last shown line with it, dropping characters until it fits.
-- The multi-line height of system fonts (Nashi: O10).
-
-Cut and multi-line text
-
-- Q27. A wrapping paragraph in a test font under narrow widths and heights of one and two lines: where the text
-  is cut, seen in the size. Truncation itself stays outside the goal ([Text](Text.md) gaps).
-- Q28. System-font `Text` of 1, 4 and 10 explicit lines: whether the height is rounded once or per line. The
-  heights are recorded exactly, not with the `SystemFont/` text tolerance.
+- The leading of a text style whose font takes another weight (Nashi keeps the style's).
+- Baselines of the further lines of a text style (Nashi: O10 with the step of O16).
 
 ## Compilation
 

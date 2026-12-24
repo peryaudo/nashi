@@ -96,7 +96,9 @@ extension Text {
         let limit = proposal.width.isFinite ? max(0, proposal.width) : .greatestFiniteMagnitude
         var widths: [(full: CGFloat, visible: CGFloat)] = []
         var lines: [String] = []
-        func append(_ line: String) {
+        var rests: [Substring] = []
+        func append(_ line: String, rest: Substring) {
+            rests.append(rest)
             let visible = String(line.reversed().drop(while: \.isWhitespace).reversed())
             widths.append((width(line), width(visible)))
             lines.append(line)
@@ -104,7 +106,7 @@ extension Text {
         for paragraph in text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
             let line = String(paragraph)
             if width(line) <= limit || line.isEmpty {
-                append(line)
+                append(line, rest: line[...])
                 continue
             }
             var remaining = line[...]
@@ -136,26 +138,29 @@ extension Text {
                     wrapped[wrapped.count - 1] = line[word.startIndex..<last.endIndex]
                 }
             }
-            for line in wrapped { append(String(line)) }
+            for part in wrapped { append(String(part), rest: line[part.startIndex...]) }
         }
-        let lineHeight = font.lineHeight
-        guard lineHeight.isFinite, lineHeight > 0 else { return (.zero, []) }
+        let lineHeight = font.lineHeight, step = lineStep(font)
+        guard lineHeight.isFinite, lineHeight > 0, step.isFinite, step > 0 else { return (.zero, []) }
         let count: Int
         if proposal.height.isFinite {
-            let fitted = min(CGFloat(widths.count), max(0, proposal.height / lineHeight))
-            count = min(widths.count, max(1, Int(fitted)))
+            let further = min(CGFloat(widths.count), max(0, (proposal.height - lineHeight) / step))
+            count = min(widths.count, 1 + Int(further))
         } else {
             count = widths.count
         }
-        if count < widths.count, count > 0 {
-            lines[count - 1] = truncatedTail(lines[count - 1], limit: limit, width: width)
+        let truncated = count < widths.count
+        if truncated {
+            lines[count - 1] = truncatedTail(String(rests[count - 1]), limit: limit, width: width)
             widths[count - 1] = (width(lines[count - 1]), width(lines[count - 1]))
         }
-        let frames = alignedLineFrames(Array(widths.prefix(count)), lineHeight: lineHeight,
+        let frames = alignedLineFrames(Array(widths.prefix(count)), lineHeight: step,
                                        alignment: alignment, direction: direction)
             .map { CGRect(x: $0.minX, y: rounded($0.minY), width: $0.width, height: rounded(lineHeight)) }
-        let boundsWidth = frames.map(\.maxX).max() ?? 0
-        return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(CGFloat(count) * lineHeight)), Array(zip(lines, frames)))
+        var boundsWidth = frames.map(\.maxX).max() ?? 0
+        // A breaking space does not take a cut text past its proposal.
+        if truncated { boundsWidth = min(boundsWidth, limit) }
+        return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: rounded(CGFloat(count - 1) * step + lineHeight)), Array(zip(lines, frames)))
     }
 
     @MainActor internal static func image(_ text: String, font: UIFont, face: FontFace, rect: CGRect,

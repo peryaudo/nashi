@@ -18,6 +18,9 @@ private func nashiPreferredFont(forTextStyle style: UIFont.TextStyle, category: 
 @_silgen_name("_NashiFontFace")
 private func nashiFontFace(_ font: UIFont) -> AnyObject
 
+@_silgen_name("_NashiStyleFont")
+private func nashiStyleFont(_ base: UIFont, weight: UIFont.Weight, italic: Bool, monospacedDigits: Bool) -> UIFont
+
 @frozen public struct Font: Equatable, Hashable, Sendable {
     @frozen public struct Weight: BitwiseCopyable, Equatable, Hashable, Sendable {
         @usableFromInline internal let value: Int
@@ -203,7 +206,7 @@ private func nashiFontFace(_ font: UIFont) -> AnyObject
     private static func styleFont(_ style: TextStyle, category: Int, request: Request) -> UIFont {
         var font = nashiPreferredFont(forTextStyle: style.uiStyle, category: category)
         if let weight = request.weight {
-            return systemFont(size: font.pointSize, weight: weight, design: nil, request: request)
+            return nashiStyleFont(font, weight: weight.uiWeight, italic: request.italic, monospacedDigits: request.digits)
         }
         if request.emphasis, let descriptor = font.fontDescriptor.withSymbolicTraits(.traitBold) {
             font = UIFont(descriptor: descriptor, size: font.pointSize)
@@ -214,7 +217,7 @@ private func nashiFontFace(_ font: UIFont) -> AnyObject
                 let heavier = request.emphasis && [.largeTitle, .title, .title2].contains(style)
                 weight = heavier ? .bold : .semibold
             }
-            return systemFont(size: font.pointSize, weight: weight, design: nil, request: request)
+            return nashiStyleFont(font, weight: weight.uiWeight, italic: request.italic, monospacedDigits: true)
         }
         return request.italic ? italic(font) : font
     }

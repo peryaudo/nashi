@@ -32,6 +32,9 @@ Unless marked "declared", the name has no declaration on the target. "Declared" 
 
 ## Added beside the item
 
+- The default tail truncation of a text cut by a proposed height, as far as
+  `baseline_under_small_proposal` and `wrapped_text_cut_by_height` show it. Truncation modes and line limits stay
+  uncovered ([Text](Text.md)).
 - `Color.blue` as a shape style, the system blue, which the baseline probes paint with.
 
 ## Probes the setting's faces cannot meet

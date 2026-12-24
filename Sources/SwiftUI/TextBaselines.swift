@@ -19,11 +19,11 @@ internal struct TextBaselines {
     init(first: CGFloat, last: CGFloat) { (self.first, self.last) = (first, last) }
 
     /// A text's baselines: the ascender to the nearest pixel below the top of its line, which is
-    /// the lines before it rounded up to a pixel.
+    /// the line steps before it rounded up to a pixel.
     init?(lines: Int, font: UIFont, scale: CGFloat) {
         guard lines > 0 else { return nil }
         first = (font.ascender * scale).rounded() / scale
-        last = (CGFloat(lines - 1) * font.lineHeight * scale).rounded(.up) / scale + first
+        last = (CGFloat(lines - 1) * lineStep(font) * scale).rounded(.up) / scale + first
     }
 
     /// A container has the topmost first baseline and the bottommost last one of its children.
@@ -37,6 +37,12 @@ internal struct TextBaselines {
     }
 
     subscript(_ baseline: TextBaseline) -> CGFloat { baseline == .first ? first : last }
+}
+
+/// The distance from one line's top to the next: a text style's system font adds the style's leading
+/// (SwiftUI/SystemFont/fonts_heights_of_explicit_lines); a named font's leading does not count.
+internal func lineStep(_ font: UIFont) -> CGFloat {
+    font.fontName.hasPrefix("NashiSystem") ? font.lineHeight + font.leading : font.lineHeight
 }
 
 extension ViewLayout {
@@ -60,8 +66,9 @@ extension ViewLayout {
     }
 }
 
-/// The last line of a text that lines are cut from, ending in an ellipsis within `limit`
-/// (SwiftUI/CustomFonts/baseline_under_small_proposal).
+/// The last line of a text that lines are cut from: the rest of its paragraph from the line's start,
+/// cut at any character to end in an ellipsis within `limit`
+/// (SwiftUI/CustomFonts/wrapped_text_cut_by_height).
 @MainActor internal func truncatedTail(_ line: String, limit: CGFloat, width: (String) -> CGFloat) -> String {
     var kept = Substring(line)
     while true {
