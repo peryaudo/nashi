@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SystemFont/named_round_gothic_text_sizes",
+  "records": [
+    {
+      "key": "size17.one",
+      "kind": "geometry",
+      "value": [197.666667, 17.0]
+    },
+    {
+      "key": "size17.three",
+      "kind": "geometry",
+      "value": [136.0, 51.0]
+    },
+    {
+      "key": "size28.one",
+      "kind": "geometry",
+      "value": [325.666667, 28.0]
+    },
+    {
+      "key": "size28.three",
+      "kind": "geometry",
+      "value": [224.0, 84.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "543ec0432aab226ea8ceb5a437bd90b24104a46d504f8b09f922894ee97f33da"
+}

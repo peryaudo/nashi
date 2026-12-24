@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/SystemFont/named_app_font_text_sizes",
+  "records": [
+    {
+      "key": "system",
+      "kind": "geometry",
+      "value": [155.333333, 20.333333]
+    },
+    {
+      "key": "familyAlone",
+      "kind": "geometry",
+      "value": [154.333333, 19.666667]
+    },
+    {
+      "key": "systemFamily",
+      "kind": "geometry",
+      "value": [155.333333, 20.333333]
+    },
+    {
+      "key": "systemFamilyBold",
+      "kind": "geometry",
+      "value": [166.666667, 20.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53d6853ef3dcac54e696bd9b32e75ea0b6b406ffb03d43ba761015f8945d4cf9"
+}

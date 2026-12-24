@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/SystemFont/named_round_gothic_text_scaled",
+  "records": [
+    {
+      "key": "large",
+      "kind": "geometry",
+      "value": [197.666667, 17.0]
+    },
+    {
+      "key": "accessibility3",
+      "kind": "geometry",
+      "value": [430.333333, 37.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2d87ceb5bc74be6b31fffefa05182ab6331798d952c8d27f3d2740309a2a24f"
+}
