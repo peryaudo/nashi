@@ -444,7 +444,8 @@ REFERENCE_LIMITS = {
 }
 # ADR-0333: these follow the files compared, so they are bounded per character of Sources/, in
 # proportion to the characters of ThirdParty/. Set for the trees of 3a558b2626, where the judge
-# counts 7,625,929 span postings, 8,401 window fingerprints and 150 candidate pairs.
+# counts 7,625,929 span postings, 8,401 window fingerprints and 150 candidate pairs; before it
+# counted 92,770,137, 447,202 and 150, under limits of 98,052,665, 490,263 and 245.
 SOURCES_CHARACTERS = 9_892_849
 THIRDPARTY_CHARACTERS = 57_439_865
 SOURCES_LIMITS = {
