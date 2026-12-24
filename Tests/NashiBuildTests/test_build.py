@@ -3167,7 +3167,21 @@ precondition(germanSize.width > englishSize.width)
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
-            run = subprocess.run([executable], capture_output=True, text=True, timeout=HANG_LIMIT)
+            # A catalog image set with a light and a dark file, in a bundle of its own.
+            catalog, bundle = Path(scratch) / "Assets.xcassets", Path(scratch) / "Pair.bundle"
+            swatch = catalog / "Swatch.imageset"
+            swatch.mkdir(parents=True)
+            bundle.mkdir()
+            metadata = {"author": "xcode", "version": 1}
+            (catalog / "Contents.json").write_text(json.dumps({"info": metadata}))
+            (swatch / "Contents.json").write_text(json.dumps({"info": metadata, "images": [
+                {"idiom": "universal", "scale": "3x", "filename": "any.png"},
+                {"idiom": "universal", "scale": "3x", "filename": "dark.png",
+                 "appearances": [{"appearance": "luminosity", "value": "dark"}]}]}))
+            (swatch / "any.png").write_bytes(solid_png(180, 180, (255, 0, 0)))
+            (swatch / "dark.png").write_bytes(solid_png(180, 180, (0, 0, 255)))
+            runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]([catalog], bundle, {})
+            run = subprocess.run([executable, bundle], capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(run.returncode, 0, run.stderr)
 
     def test_swiftui_list_header_text(self):

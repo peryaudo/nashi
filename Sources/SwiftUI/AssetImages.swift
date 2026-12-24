@@ -164,8 +164,8 @@ extension Image {
             }
             let from = (width: Int(sourceWidth), height: Int(sourceHeight)), to = (width: Int(width), height: Int(height))
             let drawn = level == .high && (to.width < from.width || to.height < from.height)
-                ? Self.reducedSmoothly(image, from: from, to: to)
-                : Self.sampled(image, from: from, to: to, nearest: nearest)
+                ? Self.reducedSmoothly(image, scheme: scheme, from: from, to: to)
+                : Self.sampled(image, scheme: scheme, from: from, to: to, nearest: nearest)
             raster = ImageRaster(base: base, scheme: scheme, color: color, width: to.width, height: to.height,
                                  interpolation: level, drawn: UIImage(cgImage: drawn, scale: scale, orientation: .up))
             node.imageRaster = raster
@@ -175,7 +175,7 @@ extension Image {
     }
 
     // The image in its own pixels, and an empty bitmap of the size it is sampled into.
-    @MainActor private static func bitmaps(_ image: UIImage, from: (width: Int, height: Int),
+    @MainActor private static func bitmaps(_ image: UIImage, scheme: ColorScheme, from: (width: Int, height: Int),
                                            to: (width: Int, height: Int)) -> (source: CGContext, output: CGContext) {
         guard let source = bitmap(width: from.width, height: from.height),
               let output = bitmap(width: to.width, height: to.height),
@@ -185,7 +185,10 @@ extension Image {
         source.translateBy(x: 0, y: CGFloat(from.height))
         source.scaleBy(x: 1, y: -1)
         UIGraphicsPushContext(source)
-        image.draw(in: CGRect(x: 0, y: 0, width: from.width, height: from.height))
+        // `draw(in:)` takes the variant of the current traits, which here are still the hosting view's.
+        UITraitCollection(userInterfaceStyle: scheme == .dark ? .dark : .light).performAsCurrent {
+            image.draw(in: CGRect(x: 0, y: 0, width: from.width, height: from.height))
+        }
         UIGraphicsPopContext()
         return (source, output)
     }
@@ -193,9 +196,9 @@ extension Image {
     // `.high` where it reduces: the mean of four bilinear samples on a turned grid around the pixel's center.
     // Each axis spreads them as the root of `(f - 1) / 3` for a reduction `f`, up to one source pixel from 4 on,
     // and an enlarged axis not at all (`interpolation_high_reductions`; the pairing, `interpolation_downscale`).
-    @MainActor private static func reducedSmoothly(_ image: UIImage, from: (width: Int, height: Int),
+    @MainActor private static func reducedSmoothly(_ image: UIImage, scheme: ColorScheme, from: (width: Int, height: Int),
                                                    to: (width: Int, height: Int)) -> CGImage {
-        let (source, output) = bitmaps(image, from: from, to: to)
+        let (source, output) = bitmaps(image, scheme: scheme, from: from, to: to)
         let input = source.data!.assumingMemoryBound(to: UInt8.self)
         let pixels = output.data!.assumingMemoryBound(to: UInt8.self)
         let across = Double(from.width) / Double(to.width), down = Double(from.height) / Double(to.height)
@@ -226,9 +229,9 @@ extension Image {
         return drawn
     }
 
-    @MainActor private static func sampled(_ image: UIImage, from: (width: Int, height: Int),
+    @MainActor private static func sampled(_ image: UIImage, scheme: ColorScheme, from: (width: Int, height: Int),
                                            to: (width: Int, height: Int), nearest: Bool) -> CGImage {
-        let (source, output) = bitmaps(image, from: from, to: to)
+        let (source, output) = bitmaps(image, scheme: scheme, from: from, to: to)
         let input = source.data!.assumingMemoryBound(to: UInt8.self)
         let pixels = output.data!.assumingMemoryBound(to: UInt8.self)
 
