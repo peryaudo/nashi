@@ -24,8 +24,7 @@ No probe can deliver a touch in the oracle's host app ([TouchEvents](../../spec/
 ## Left out by the item's goal
 
 - Split views: `NavigationSplitView` with its style, column, width and visibility modifiers and types; `NavigationLink.isDetailLink(_:)`; links that change the selection of a list in a leading column.
-- Toolbar placements beyond the default: every member of `ToolbarItemPlacement` except `automatic`, that is `principal`, `status`, the ones for actions, `navigation`, `topBarLeading`, `topBarTrailing`,
-  `topBarPinnedTrailing`, `bottomBar`, `bottomOrnament`, `keyboard`, `accessoryBar(id:)`, the titles and subtitles, `navigationBarLeading`, `navigationBarTrailing` and `init(id:)`.
+- Toolbar placements, item groups, bar visibility and background, and the title display mode: [SwiftUI/Toolbars](Toolbars.md).
 - State restoration: `NavigationPath.codable`, `NavigationPath.CodableRepresentation` and the initializer from it. The path records which append/initialization overload was used for equality, but does not yet serialize elements.
 
 ## Not named by the goal
@@ -34,12 +33,10 @@ No probe can deliver a touch in the oracle's host app ([TouchEvents](../../spec/
 - `NavigationLink` with a `LocalizedStringResource` as title, and the deprecated `init(_:destination:)` with a view in place of a closure.
 - `EnvironmentValues.dismiss` with `DismissAction`, and `isPresented`.
 - `NavigationView`, `navigationViewStyle(_:)`, `StackNavigationViewStyle`, `NavigationViewStyle` and its other styles: [the area SwiftUI/NavigationView](NavigationView.md).
-- The bar: `navigationBarTitleDisplayMode(_:)`, `navigationBarBackButtonHidden(_:)`, `navigationBarHidden(_:)`, `navigationBarItems`, `navigationBarTitle(_:displayMode:)`, `NavigationBarItem`, `toolbarTitleDisplayMode(_:)`, `navigationSubtitle(_:)`,
-  `navigationDocument(_:)`, the title menu, `toolbarRole(_:)`, and the visibility, background and color scheme of a toolbar.
+- The bar: `navigationBarBackButtonHidden(_:)`, `navigationBarHidden(_:)`, `navigationBarItems`, `navigationBarTitle(_:displayMode:)`, `toolbarTitleDisplayMode(_:)`, `navigationSubtitle(_:)`,
+  `navigationDocument(_:)`, the title menu, `toolbarRole(_:)`, and the color scheme of a toolbar.
 - `navigationTitle(_:)` and `navigationBarTitle(_:)` with a `Text`, a `LocalizedStringResource` or a binding.
-- `toolbar(content:)` whose content is plain views without a `ToolbarItem`, `toolbar(id:content:)`, `toolbar(removing:)`.
-- Other toolbar content: `ToolbarItemGroup`, `ToolbarItem` with an id, `ToolbarSpacer`, `DefaultToolbarItem`, `ToolbarTitleMenu`, `ToolbarOverflowMenu`, `CustomizableToolbarContent`, and the modifiers of `ToolbarContent`. Two or more items in one
-  `toolbar` closure and an `if` in it need `buildBlock` with two to ten parameters, `buildIf`, `buildEither` and `buildLimitedAvailability` of `ToolbarContentBuilder`.
+- Other toolbar forms and content: [SwiftUI/Toolbars](Toolbars.md).
 - The overflow of toolbar items that do not fit.
 
 The entries of the types named here that exist are under `SwiftUI/<Type>`, which are not target areas, with `membersTranscribed` false. What is missing stays so until these areas are queued.
