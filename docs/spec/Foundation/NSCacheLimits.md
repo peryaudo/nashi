@@ -107,22 +107,25 @@ The public probes of `conformance/probes/Foundation/NSCacheLimits/`:
 | Delegate on removal, replacement and release (U5) | `delegate_removals`, `delegate_replacement`, `delegate_cache_released` |
 | The cache during the delegate call (U6) | `delegate_during_eviction`, `delegate_during_removal` |
 | Mutable and equal keys (U7) | `mutable_and_equal_keys` |
+| Other limits, a negative cost beside other objects, the same object set again (U2, U4) | `limit_and_cost_extremes`, no golden yet |
 
 Four holdout probes sample the count limit with a read, uneven costs, negative inputs and the
 delegate on removal and replacement. Memory pressure is not probed.
 
 ## Not probed
 
-The target takes the following; the inputs named would settle them.
+The target takes the following. `limit_and_cost_extremes` has the inputs that would settle the
+first three, and has no golden yet, so they are not verified against the oracle.
 
 - A negative `countLimit` other than -1 reads back as its low 32 bits, and a positive one as
-  written: `countLimit` set to -2, 4294967296, 4294967297 and `Int.max`, read back, then three
-  objects set.
+  written.
 - An object of negative cost is evicted as one that alone passes the total limit, after every
-  other object, and stays where there is no total limit: a negative cost set into a cache
-  holding objects under a limit, and into one without a total limit.
+  other object, and stays where there is no total limit.
 - Setting a key again with the same object makes it the most recently used and takes the new
-  cost: that call before a third key under `countLimit` 2.
+  cost (the probe gives no cost, so the new cost stays unprobed).
+
+No probe has the inputs for these:
+
 - The order of the calls at `removeAllObjects()` and at release is the least recently used
   first.
 - Of the calls listed under "Ended the process", only `object(forKey:)` was run; each of the
