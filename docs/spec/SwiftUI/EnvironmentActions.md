@@ -100,6 +100,11 @@ Scene phase:
 - Q3. `EnvironmentValues()` gives `background`, `accessibilityReduceMotion` false, a `dismiss` that returns, and an `openURL` that reports false
   for a scheme nobody handles (`phase_default_value`, `motion_default_value`, `dismiss_default_environment`, `url_default_environment`).
 - Q4. Posting the four scene notifications from app code changes nothing there (`phase_posted_deactivation`, `phase_posted_background_cycle`).
+- Q5. In a launched SwiftUI app (`Tests/ScenePhaseApp`, recorded in `Tests/ScenePhaseApp.recorded-launch.json`) `App.body` first reads
+  `background` and reads `inactive` before `UIScene.willEnterForegroundNotification`, `active` before `didActivateNotification`, `inactive` before
+  `willDeactivateNotification` and `background` before `didEnterBackgroundNotification`, each ahead of the app's own observers. A view's first
+  evaluation reads `inactive`; its later ones and its `onChange(of:)` come after the notification. The change to the background reports
+  `inactive` as the old value.
 - Q6. A written value is read beneath it and stays over the posted notifications (`phase_environment_override`, `phase_override_after_posted_change`).
 
 `dismiss`:
@@ -150,8 +155,7 @@ Preferred color scheme:
 
 ## Not probed
 
-- Q5. A SwiftUI app that is launched and leaves the active state. `Tests/ScenePhaseApp` records it. Until its recording is compared, the target
-  gives a scene of an `App` `inactive` until the scene activates, then follows its activation state (D2). The same value is read in the `App`.
+- Q5 for the return from the background to the foreground: the recording ends in the background. The target follows the same notifications back.
 - The rule by which readers of `dismiss` are evaluated again (Q11). The counts are recorded but not derived from anything the target models, and
   a table of them would fit only the recorded cases, so the target evaluates such a reader only when its presentation changes. Push and pop in a
   stack without a bound path have no probe: a probe cannot follow a link there.

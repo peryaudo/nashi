@@ -157,7 +157,6 @@ public extension View {
 
     // `scenes` holds the app and its scenes, whose own readers of the phase are evaluated again.
     func followScene(engine: ViewEngine, scenes: ViewNode) {
-        phase = .inactive
         let changes: [(Notification.Name, ScenePhase)] = [
             (UIScene.willEnterForegroundNotification, .inactive),
             (UIScene.didActivateNotification, .active),
@@ -172,6 +171,8 @@ public extension View {
                     // With nothing that reads the phase, a change of it asks for no update.
                     let inApp = scenes?.invalidateScenePhaseReaders() == true
                     let inViews = engine?.root.invalidateScenePhaseReaders() == true
+                    // The app reads the phase inside the transition, its views in the next update.
+                    if inApp { engine?.refreshRoot?() }
                     if inApp || inViews { engine?.invalidate() }
                 }
             }

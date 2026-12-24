@@ -113,11 +113,18 @@ extension Group: LaunchScene where Content: Scene {
 
 @MainActor private final class AppLaunch<Application: App> {
     let app: Application
-    private let engine = ViewEngine()
-    private lazy var node = ViewNode(engine: engine)
+    private let engine: ViewEngine
+    private let node: ViewNode
     private var installed = false
 
-    init() { app = Application() }
+    init() {
+        let engine = ViewEngine()
+        self.engine = engine
+        node = ViewNode(engine: engine)
+        // Ahead of the app's own observers, which hear of a phase the app has already read.
+        engine.environmentActions.followScene(engine: engine, scenes: node)
+        app = Application()
+    }
 
     private func evaluateContent() -> any View {
         let initial = !installed
@@ -147,7 +154,6 @@ extension Group: LaunchScene where Content: Scene {
             }
             controller.rootView = content
         }
-        engine.environmentActions.followScene(engine: engine, scenes: node)
         return controller
     }
 

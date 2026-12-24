@@ -2237,6 +2237,38 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                         capture_output=True, text=True, timeout=400)
                     self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_scene_phase_log_matches_oracle(self):
+        # docs/spec/SwiftUI/EnvironmentActions.md, Q5: the recorded app leaves for Settings and is in
+        # the background a moment later; a target app gets there when its host sends it.
+        replay = runpy.run_path(str(REPOSITORY / "tools/app-launch-log"))
+        golden = json.loads((REPOSITORY / "Tests/ScenePhaseApp.recorded-launch.json").read_bytes())
+        with tempfile.TemporaryDirectory(prefix="nashi-scene-phase-") as scratch:
+            app = Path(scratch) / "ScenePhaseApp"
+            shutil.copytree(REPOSITORY / "Tests/ScenePhaseApp", app, ignore=shutil.ignore_patterns(".build"))
+            self.assertEqual(replay["run"].launch_fingerprint(app), golden["source_sha256"])
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch,
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("build", app)
+            session = json.loads(command("run", app, "--json"))["session"]
+            directory = Path(scratch) / ".nashi/sessions" / session
+            pid = int((directory / "pid").read_text())
+            try:
+                output = directory / "output.log"
+                resigned = "NASHI_LAUNCH: view change active>inactive"
+                deadline = time.monotonic() + HANG_LIMIT
+                while resigned not in (output.read_text() if output.exists() else ""):
+                    self.assertLess(time.monotonic(), deadline, "the app did not resign")
+                    time.sleep(0.1)
+                command("lifecycle", "background", "--session", session)
+                self.assertEqual(replay["app_launch"].wait_log(output), golden["lines"])
+            finally:
+                os.kill(pid, signal.SIGKILL)
+
     def test_touch_delivery_matches_recording(self):
         from contextlib import redirect_stdout
         import io
