@@ -139,6 +139,62 @@ private func look(_ r: Recorder, _ key: String, _ stage: Stage) {
     r.record(key + ".alignments", fields.map { $0.textAlignment.rawValue })
 }
 
+// The keyboard notifications, each with the height of its end frame.
+@MainActor
+private final class Keyboard {
+    private final class Log: @unchecked Sendable {
+        var entries: [String] = []
+        var heights: [Double] = []
+    }
+    private let log = Log()
+    private var tokens: [any NSObjectProtocol] = []
+
+    init() {
+        let names = [
+            ("willShow", UIResponder.keyboardWillShowNotification),
+            ("didShow", UIResponder.keyboardDidShowNotification),
+            ("willHide", UIResponder.keyboardWillHideNotification),
+            ("didHide", UIResponder.keyboardDidHideNotification),
+        ]
+        let log = self.log
+        for (label, notification) in names {
+            tokens.append(NotificationCenter.default.addObserver(forName: notification, object: nil, queue: nil) { note in
+                let value = note.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? NSValue
+                log.entries.append(label)
+                log.heights.append(value.map { Double($0.cgRectValue.height) } ?? -1)
+            })
+        }
+    }
+
+    // Records which kinds arrived since the last record, and clears them.
+    func record(_ r: Recorder, _ key: String) {
+        let kinds = ["willShow", "didShow", "willHide", "didHide"]
+        r.record(key + ".shown", kinds.map { log.entries.contains($0) })
+        let heights = zip(log.entries, log.heights).filter { $0.0 == "willShow" }.map { $0.1 }
+        if let height = heights.last { r.record(key + ".height", height, as: .geometry) }
+        log.entries = []
+        log.heights = []
+    }
+
+    func close() {
+        tokens.forEach { NotificationCenter.default.removeObserver($0) }
+        tokens = []
+    }
+}
+
+private struct Listed: View {
+    let journal: Journal
+    @FocusState private var focused: Bool
+    var body: some View {
+        journal.set["on"] = { focused = true }
+        journal.read["state"] = { String(focused) }
+        return List {
+            TextField("Typed", text: journal.binding).focused($focused)
+            Text("Below")
+        }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_TextFields_styles_in_list(_ r: Recorder) {
     let journal = Journal()
@@ -152,4 +208,21 @@ func probe_SwiftUI_TextFields_styles_in_list(_ r: Recorder) {
     }, settle: 0.15)
     read(r, "fields", stage)
     look(r, "look", stage)
+    let typed = Journal()
+    let keyboard = Keyboard()
+    defer { keyboard.close() }
+    stage.mount(Listed(journal: typed), settle: 0.12)
+    keyboard.record(r, "rest")
+    typed.set["on"]?()
+    stage.settle(0.15)
+    r.record("focused.first", responders(stage))
+    for (index, text) in ["a", "b"].enumerated() {
+        stage.field()?.insertText(text)
+        stage.settle(0.1)
+        r.record("typed" + String(index) + ".first", responders(stage))
+    }
+    r.record("typed.state", typed.read["state"]?() ?? "<none>")
+    r.record("typed.binding", typed.text)
+    r.record("typed.field", stage.field()?.text ?? "<nil>")
+    keyboard.record(r, "typed")
 }

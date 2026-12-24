@@ -202,6 +202,9 @@ The app recording of `Tests/TextFieldsApp` (`recorded-trees.json`), under a sess
 - A rounded field whose placeholder is in a registered face.
 - A field in a `Form`, and a vertical field under `lineLimit`.
 
+`styles_in_list` also asks whether a field in a `List`, focused by its state, keeps the focus, the binding and the
+keyboard over two insertions; no golden holds it yet.
+
 ## Declarations
 
 In `Sources/SwiftUI/TextFields.swift`, and the three trait properties in `Sources/UIKit/UITextField+Traits.swift`; implemented in the same file and in
