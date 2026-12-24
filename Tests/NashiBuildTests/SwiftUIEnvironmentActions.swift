@@ -79,7 +79,8 @@ struct Presenter: View {
 
 @main struct Main {
     @MainActor static func main() {
-        switch CommandLine.arguments.dropFirst().first {
+        let drawing = CommandLine.arguments.dropFirst().first
+        switch drawing {
         case "fill": draw(Rectangle().fill(.blue))
         case "stroke": draw(RoundedRectangle(cornerRadius: 4).stroke(Color.green, style: StrokeStyle(lineWidth: 2)))
         case "tint": draw(Button(action: {}) { Rectangle() }.tint(.blue))
@@ -89,5 +90,6 @@ struct Presenter: View {
                 if style != "none" { print("\(style) dismissed \(released(style, presents: true))") }
             }
         }
+        if let drawing { print("drawn \(drawing)") }
     }
 }

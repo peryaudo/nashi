@@ -1113,10 +1113,6 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // The nearest override above, else the device's appearance.
     internal var effectiveUserInterfaceStyle: UIUserInterfaceStyle {
         if ownUserInterfaceStyle != .unspecified { return ownUserInterfaceStyle }
-        // With no superview and no override of a controller, only the device is left to ask.
-        if superview == nil && (owningController?.overrideUserInterfaceStyle ?? .unspecified) == .unspecified {
-            return DeviceAppearance.style
-        }
         return inheritedUserInterfaceStyle
     }
     // The style the app's methods last ran for, and the device's changes seen by then.

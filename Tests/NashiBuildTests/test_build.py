@@ -2247,7 +2247,7 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 capture_output=True, text=True, timeout=400)
             self.assertEqual(result.returncode, 0, result.stderr)
 
-    def test_swiftui_environment_actions_release_and_trap_names(self):
+    def test_swiftui_environment_actions_release_and_draw_colors(self):
         with tempfile.TemporaryDirectory(prefix="nashi-environment-actions-") as scratch:
             executable = Path(scratch) / "environment-actions"
             flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
@@ -2266,12 +2266,49 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
             self.assertEqual(run.stdout.splitlines(), [
                 "none unpresented true", "sheet unpresented true", "sheet dismissed true",
                 "cover unpresented true", "cover dismissed true"])
-            for case, member in (("fill", "ShapeStyle.blue"), ("stroke", "ShapeStyle.green"),
-                                 ("tint", "ShapeStyle.blue")):
-                trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True,
-                                         timeout=HANG_LIMIT)
-                self.assertNotEqual(trapped.returncode, 0, case)
-                self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)
+            for case in ("fill", "stroke", "tint"):
+                drawn = subprocess.run([executable, case], env=environment, capture_output=True, text=True,
+                                       timeout=HANG_LIMIT)
+                self.assertEqual(drawn.returncode, 0, f"{case}: {drawn.stderr}")
+                self.assertEqual(drawn.stdout.splitlines(), [f"drawn {case}"], case)
+
+    def test_dismiss_probes_match_all_but_their_counts(self):
+        # docs/spec/SwiftUI/EnvironmentActions.md, "Records of counts": these probes may fail by the
+        # records named here alone, and a failing probe guards nothing.
+        def counts_of(prefixes, keys):
+            return {prefix + key for prefix in prefixes for key in keys}
+
+        steps = ("mounted", "present", "close", "push", "presentPushed", "closePushed", "pop")
+        in_sheet = ("present", "cover", "uncover", "push", "coverPushed", "uncoverPushed", "dismissPushed",
+                    "after", "push_again", "pop", "close")
+        probes = {
+            "dismiss_reader_body_counts":
+                counts_of([""], steps) | counts_of(["unbound_", "bare_"], steps[:3]),
+            "dismiss_pushed_value_link": {"pushedCounts", "settledCounts"},
+            "dismiss_stack_pushed_in_sheet": {step + "Counts" for step in in_sheet},
+            "dismiss_stack_root_in_sheet":
+                {"afterCounts"} | {prefix + step + "Counts" for prefix in ("unbound_", "bare_")
+                                   for step in ("present", "cover", "uncover", "close")},
+            "dismiss_controller_presented_by_uikit": {"presentedCounts", "afterCounts"},
+        }
+        area = "SwiftUI/EnvironmentActions"
+        results = REPOSITORY / ".build/conform/results" / area
+        for name in probes:
+            (results / f"{name}.json").unlink(missing_ok=True)
+        run = subprocess.run([REPOSITORY / "tools/conform", "--filter", area, "--no-write"],
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
+        # 1 is "not everything passes"; any other failure is one of the machinery.
+        self.assertIn(run.returncode, (0, 1), run.stdout + run.stderr)
+        comparator = runpy.run_path(str(REPOSITORY / "tools/comparator/compare.py"))
+        for name, counts in probes.items():
+            golden = comparator["loads"]((REPOSITORY / "conformance/goldens" / area / f"{name}.json").read_text())
+            actual = comparator["loads"]((results / f"{name}.json").read_text())
+            for document in (golden, actual):
+                kept = [record for record in document["records"] if record["key"] not in counts]
+                self.assertEqual(len(document["records"]) - len(kept), len(counts), name)
+                self.assertTrue(kept, name)
+                document["records"] = kept
+            self.assertEqual(comparator["compare_documents"](golden, actual), [], name)
 
     def test_touch_delivery_matches_recording(self):
         from contextlib import redirect_stdout

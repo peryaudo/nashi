@@ -16,7 +16,7 @@ extension UIView {
     // The controller's override stands for a view without one of its own.
     var inheritedUserInterfaceStyle: UIUserInterfaceStyle {
         let controllerStyle = owningController?.overrideUserInterfaceStyle ?? .unspecified
-        return controllerStyle != .unspecified ? controllerStyle : superview?.effectiveUserInterfaceStyle ?? .light
+        return controllerStyle != .unspecified ? controllerStyle : superview?.effectiveUserInterfaceStyle ?? DeviceAppearance.style
     }
 }
 

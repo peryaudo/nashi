@@ -39,12 +39,15 @@ The names below are not declared on the target, so these public probes do not bu
 
 ## Probes that fail on `body` counts
 
-No rule was found for how often a view that reads `dismiss` is evaluated (memo, Q11), so the target keeps its general behavior. These five may fail by their
-records of counts alone; which records those are, and that all others must be equal, is in the memo under "Records of counts":
-`dismiss_reader_body_counts`, `dismiss_pushed_value_link`, `dismiss_stack_pushed_in_sheet`, `dismiss_stack_root_in_sheet`,
-`dismiss_controller_presented_by_uikit`.
+No rule was found for how often a view that reads `dismiss` is evaluated (memo, Q11), so the target keeps its general behavior, which evaluates such a
+reader once unless its presentation changes. These five probes fail by their records of counts alone; every other record equals its golden, which
+`test_dismiss_probes_match_all_but_their_counts` in `Tests/NashiBuildTests/test_build.py` holds. A recording that isolates which update evaluates a
+reader again could settle them.
 
-## Colors
-
-`Color.blue` and `Color.green` are semantic colors like `Color.red`: a view can be built with them, and resolving their pixels, comparing them or
-using them as a foreground style traps.
+| Probe | Records that differ | Largest difference (oracle, target) |
+|---|---|---|
+| `dismiss_reader_body_counts` | `mounted`, `present`, `close`, `push`, `presentPushed`, `closePushed`, `pop`, and `mounted`, `present`, `close` after `unbound_` and `bare_` | `reader` at `pop`: 11, 1 |
+| `dismiss_pushed_value_link` | `pushedCounts`, `settledCounts` | `pushed`: 2, 1 at `pushedCounts`; 1, not counted at `settledCounts` |
+| `dismiss_stack_pushed_in_sheet` | the eleven keys ending `Counts` | `reader` and `innerRoot` at `closeCounts`: 12, 1 |
+| `dismiss_stack_root_in_sheet` | `afterCounts`, and `presentCounts`, `coverCounts`, `uncoverCounts`, `closeCounts` after `unbound_` and `bare_` | `reader` at `unbound_closeCounts`: 10, 1 |
+| `dismiss_controller_presented_by_uikit` | `afterCounts` | `hosted`: 2, 1 |
