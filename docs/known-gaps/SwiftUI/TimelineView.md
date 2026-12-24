@@ -16,6 +16,11 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/TimelineView.m
 - Pre-rendering for Always On Display, and watchOS behavior.
 - Behavior when the scene is inactive or in the background.
 
+## Waiting for the target
+
+- A timeline whose content is empty at the time, in a row that a list builds but does not draw, goes on while the row is
+  scrolled out: the target learns that such a row is out of sight from its content not being drawn.
+
 ## No documentation page
 
 - `AnimationTimelineSchedule.Entries`: S/animationtimelineschedule/entries did not give a documentation page. The type is known only
