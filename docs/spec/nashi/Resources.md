@@ -10,7 +10,9 @@ Resources are written to the staged app bundle before publishing it.
 
 A plain file among an Xcode target's resources is copied to the
 bundle's root, wherever it lies in the project; one that lies directly in an
-`.lproj` directory goes into a directory of that name. A folder reference is
+`.lproj` directory goes into a directory of that name. So do the files of an
+`.lproj` directory that a project names as one resource; its hidden files are
+left out, and a directory in it, or no file at all, fails. A folder reference is
 copied with its name and everything in it, hidden files too. Plain files are
 those without a suffix, fonts, and the data, text, image, audio and video
 suffixes listed in `COPIED_SUFFIXES` of `nashi`. A kind Xcode compiles or

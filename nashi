@@ -1492,13 +1492,39 @@ def compile_asset_catalog(path, bundle):
     compile_asset_folder(path, bundle, "")
 
 
+def resource_directory(path, bundle):
+    # A file lying directly in a language's directory goes into a directory of that name.
+    if path.parent.suffix != ".lproj":
+        return bundle
+    name = resource_name(path.parent.name)
+    if any(entry.name != name and entry.name.casefold() == name.casefold() for entry in bundle.iterdir()):
+        raise ValueError(f"{path}: another resource has the bundle path {name}")
+    (bundle / name).mkdir(exist_ok=True)
+    return bundle / name
+
+
+def localized_files(resources):
+    # A project's reader may name a language's directory as one resource; it stands for its files.
+    for path in resources:
+        if path.suffix != ".lproj" or not stat.S_ISDIR(path.lstat().st_mode):
+            yield path
+            continue
+        children = sorted(child for child in path.iterdir() if not child.name.startswith("."))
+        if not children:
+            yield path  # One without a file is no resource, and copy_resource says so.
+        for child in children:
+            if stat.S_ISDIR(child.lstat().st_mode):
+                raise ValueError(f"{child}: unsupported resource kind directory in a language's directory")
+            yield child
+
+
 def compile_loose_image(path, bundle):
     # A name with a device modifier would be preferred over the plain one, which is not implemented.
     if "~" in path.name:
         raise ValueError(f"{path}: unsupported resource kind device-specific image")
     if not image_signature(path, ".png"):
         raise ValueError(f"{path}: not a PNG image")
-    with (bundle / resource_name(path.name)).open("xb") as stream:
+    with (resource_directory(path, bundle) / resource_name(path.name)).open("xb") as stream:
         stream.write(path.read_bytes())
 
 
@@ -1565,10 +1591,7 @@ def copy_resource(path, bundle):
     if (path.suffix in (".lproj", ".bundle") or path.name.casefold() == "info.plist"
             or not folder and path.suffix not in COPIED_SUFFIXES and path.suffix.lower() not in fonts):
         raise ValueError(f"{path}: unsupported resource kind {path.suffix or path.name}")
-    destination = bundle
-    if path.parent.suffix == ".lproj" and not folder:
-        destination = bundle / resource_name(path.parent.name)
-        destination.mkdir(exist_ok=True)
+    destination = bundle if folder else resource_directory(path, bundle)
     taken = {entry.name.casefold() for entry in destination.iterdir()}
     if destination == bundle:
         taken |= {"info.plist", "nashicolors", "nashiimages", "nashiappicons", ".nashi-system-fonts",
@@ -1592,7 +1615,7 @@ def copy_resource(path, bundle):
 def compile_resources(resources, bundle, info):
     # Bundle resource format and consumers: docs/spec/nashi/Resources.md.
     languages = set()
-    for path in resources:
+    for path in localized_files(resources):
         try:
             if path.suffix == ".xcassets":
                 compile_asset_catalog(path, bundle)

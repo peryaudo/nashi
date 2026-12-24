@@ -3197,6 +3197,38 @@ import CoreGraphics
             with self.assertRaisesRegex(ValueError, "another resource has the bundle path"):
                 compile_resources([root / "en.lproj/Words.txt"], bundle, {})
 
+    def test_resource_compiler_places_the_files_of_a_language_directory(self):
+        compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
+        png = b"\x89PNG\r\n\x1a\n"
+        with tempfile.TemporaryDirectory(prefix="nashi-language-files-") as scratch:
+            root = Path(scratch)
+            (root / "en.lproj").mkdir()
+            (root / "ja.lproj").mkdir()
+            (root / "en.lproj/Words.txt").write_bytes(b"en")
+            (root / "en.lproj/.hidden").write_bytes(b"x")
+            (root / "ja.lproj/picture.png").write_bytes(png)
+            bundle = root / "App.app"
+            bundle.mkdir()
+            compile_resources([root / "en.lproj", root / "ja.lproj/picture.png"], bundle, {})
+            self.assertEqual({path.relative_to(bundle).as_posix(): path.read_bytes()
+                              for path in bundle.rglob("*") if path.is_file()},
+                             {"en.lproj/Words.txt": b"en", "ja.lproj/picture.png": png})
+            for name, reason in (("Main.storyboard", "unsupported resource kind .storyboard"),
+                                 ("Words.strings", "unsupported resource kind .strings"),
+                                 ("Sub", "directory in a language's directory")):
+                directory = root / name / "de.lproj"
+                directory.mkdir(parents=True)
+                if name == "Sub":
+                    (directory / name).mkdir()
+                else:
+                    (directory / name).write_bytes(b"x")
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, reason):
+                    compile_resources([directory], bundle, {})
+            (root / "EN.lproj").mkdir()
+            (root / "EN.lproj/Other.txt").write_bytes(b"x")
+            with self.assertRaisesRegex(ValueError, "another resource has the bundle path"):
+                compile_resources([root / "EN.lproj"], bundle, {})
+
     def test_resource_compiler_compiles_image_sets_without_scales(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
         png = b"\x89PNG\r\n\x1a\n"
@@ -3258,6 +3290,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: org.nashi.Pantry
 """,
             "Data/shelf.json": "[1]",
+            "Sources/en.lproj/note.txt": "fig",
             "Jars/Top/label.txt": "plum",
             "Assets.xcassets/Contents.json": json.dumps(metadata),
             "Assets.xcassets/Apple.imageset/Contents.json": json.dumps(
@@ -3268,7 +3301,9 @@ final class Delegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let shelf = Bundle.main.url(forResource: "shelf", withExtension: "json")
         let label = Bundle.main.url(forResource: "label", withExtension: "txt", subdirectory: "Jars/Top")
+        let note = Bundle.main.url(forResource: "note", withExtension: "txt")
         let image = UIImage(named: "Apple")
+        print("note \\(note.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "nil")")
         print("shelf \\(shelf.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "nil")")
         print("label \\(label.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "nil")")
         print("image \\(image.map { "\\($0.size.width) \\($0.size.height) \\($0.scale)" } ?? "nil")")
@@ -3306,8 +3341,8 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                     log = (running / "output.log").read_text()
             finally:
                 os.kill(pid, signal.SIGKILL)
-            self.assertEqual([line for line in log.splitlines() if line.startswith(("shelf ", "label ", "image "))],
-                             ["shelf [1]", "label plum", "image 5.0 7.0 1.0"])
+            self.assertEqual([line for line in log.splitlines() if line.startswith(("shelf ", "label ", "note ", "image "))],
+                             ["note fig", "shelf [1]", "label plum", "image 5.0 7.0 1.0"])
 
     def test_resource_compiler_copies_fonts_and_folders(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
